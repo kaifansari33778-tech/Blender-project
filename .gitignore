@@ -4,3 +4,8 @@ __pycache__/
 frames/
 out/work/
 out/preview_*
+video/*/build/cache*/
+video/*/build/out/
+video/*/build/parts/
+__pycache__/
+*.pyc
