@@ -1,0 +1,2875 @@
+{
+ "fps": 60,
+ "total_frames": 4979,
+ "audio": "narration.wav",
+ "voice": "v1 (locked 2026-12-09: tightened + 3 picture beats + lead's 1.2 s beat + Memer pauses P2 P4 P5 P7 P9)",
+ "frame_rule": "frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows (except after 'revenge.', a 1.16 s pause: cleared 0.4 s after the word ends)",
+ "style": {
+  "case": "capitals",
+  "cap_height_px": 42,
+  "fill": "white",
+  "red": "#f0262c (kit red)",
+  "outline_px": 6,
+  "centre_x": 540,
+  "line1_top_y": 1321,
+  "line_pitch_px": 68,
+  "pop_frames_scale": [
+   0.8,
+   1.1,
+   1.03,
+   1.0
+  ],
+  "enlarged_scale": 1.5,
+  "font": "ARLRDBD.TTF (kit CAPTION_FONT)",
+  "width_note": "est_width_px measured with fonts/ARLRDBD.TTF (the Linux stand-in the kit resolves) at 42 px capital height, word gap = space x 0.9 + 12 px; limit 800"
+ },
+ "end_card_from": 4804,
+ "phrases": [
+  {
+   "n": 1,
+   "sentence": 1,
+   "in": 0,
+   "out": 40,
+   "text": "A BOY THREW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A BOY THREW",
+     "scale": 1.0,
+     "est_width_px": 491,
+     "words": [
+      {
+       "i": 1,
+       "text": "A",
+       "frame": 0,
+       "t0": 0.002,
+       "red": false
+      },
+      {
+       "i": 2,
+       "text": "BOY",
+       "frame": 6,
+       "t0": 0.12,
+       "red": false
+      },
+      {
+       "i": 3,
+       "text": "THREW",
+       "frame": 21,
+       "t0": 0.36,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sentence": 1,
+   "in": 40,
+   "out": 79,
+   "text": "A STONE",
+   "n_words": 2,
+   "emphasis": [
+    "STONE red"
+   ],
+   "lines": [
+    {
+     "text": "A STONE",
+     "scale": 1.0,
+     "est_width_px": 300,
+     "words": [
+      {
+       "i": 4,
+       "text": "A",
+       "frame": 40,
+       "t0": 0.69,
+       "red": false
+      },
+      {
+       "i": 5,
+       "text": "STONE",
+       "frame": 48,
+       "t0": 0.82,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sentence": 1,
+   "in": 79,
+   "out": 152,
+   "text": "AT A CROW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AT A CROW",
+     "scale": 1.0,
+     "est_width_px": 405,
+     "words": [
+      {
+       "i": 6,
+       "text": "AT",
+       "frame": 79,
+       "t0": 1.33,
+       "red": false
+      },
+      {
+       "i": 7,
+       "text": "A",
+       "frame": 87,
+       "t0": 1.46,
+       "red": false
+      },
+      {
+       "i": 8,
+       "text": "CROW",
+       "frame": 94,
+       "t0": 1.58,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "sentence": 2,
+   "in": 152,
+   "out": 223,
+   "text": "IT MISSED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT MISSED",
+     "scale": 1.0,
+     "est_width_px": 341,
+     "words": [
+      {
+       "i": 9,
+       "text": "IT",
+       "frame": 152,
+       "t0": 2.545,
+       "red": false
+      },
+      {
+       "i": 10,
+       "text": "MISSED",
+       "frame": 159,
+       "t0": 2.673,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "sentence": 2,
+   "in": 223,
+   "out": 263,
+   "text": "BUT THE CROW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT THE CROW",
+     "scale": 1.0,
+     "est_width_px": 532,
+     "words": [
+      {
+       "i": 11,
+       "text": "BUT",
+       "frame": 223,
+       "t0": 3.732,
+       "red": false
+      },
+      {
+       "i": 12,
+       "text": "THE",
+       "frame": 230,
+       "t0": 3.845,
+       "red": false
+      },
+      {
+       "i": 13,
+       "text": "CROW",
+       "frame": 237,
+       "t0": 3.972,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "sentence": 2,
+   "in": 263,
+   "out": 380,
+   "text": "NEVER FORGOT",
+   "n_words": 2,
+   "emphasis": [
+    "FORGOT red"
+   ],
+   "lines": [
+    {
+     "text": "NEVER FORGOT",
+     "scale": 1.0,
+     "est_width_px": 523,
+     "words": [
+      {
+       "i": 14,
+       "text": "NEVER",
+       "frame": 263,
+       "t0": 4.402,
+       "red": false
+      },
+      {
+       "i": 15,
+       "text": "FORGOT",
+       "frame": 293,
+       "t0": 4.892,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "sentence": 3,
+   "in": 380,
+   "out": 433,
+   "text": "FROM THAT DAY ON",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FROM THAT DAY ON",
+     "scale": 1.0,
+     "est_width_px": 688,
+     "words": [
+      {
+       "i": 16,
+       "text": "FROM",
+       "frame": 380,
+       "t0": 6.354,
+       "red": false
+      },
+      {
+       "i": 17,
+       "text": "THAT",
+       "frame": 389,
+       "t0": 6.499,
+       "red": false
+      },
+      {
+       "i": 18,
+       "text": "DAY",
+       "frame": 404,
+       "t0": 6.756,
+       "red": false
+      },
+      {
+       "i": 19,
+       "text": "ON",
+       "frame": 420,
+       "t0": 7.019,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "sentence": 3,
+   "in": 433,
+   "out": 497,
+   "text": "IT STOPPED LOOKING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT STOPPED LOOKING",
+     "scale": 1.0,
+     "est_width_px": 725,
+     "words": [
+      {
+       "i": 20,
+       "text": "IT",
+       "frame": 433,
+       "t0": 7.229,
+       "red": false
+      },
+      {
+       "i": 21,
+       "text": "STOPPED",
+       "frame": 454,
+       "t0": 7.589,
+       "red": false
+      },
+      {
+       "i": 22,
+       "text": "LOOKING",
+       "frame": 474,
+       "t0": 7.919,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "sentence": 3,
+   "in": 497,
+   "out": 579,
+   "text": "FOR FOOD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR FOOD",
+     "scale": 1.0,
+     "est_width_px": 360,
+     "words": [
+      {
+       "i": 23,
+       "text": "FOR",
+       "frame": 497,
+       "t0": 8.299,
+       "red": false
+      },
+      {
+       "i": 24,
+       "text": "FOOD",
+       "frame": 513,
+       "t0": 8.569,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "sentence": 4,
+   "in": 579,
+   "out": 594,
+   "text": "IT DID",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT DID",
+     "scale": 1.0,
+     "est_width_px": 216,
+     "words": [
+      {
+       "i": 25,
+       "text": "IT",
+       "frame": 579,
+       "t0": 9.658,
+       "red": false
+      },
+      {
+       "i": 26,
+       "text": "DID",
+       "frame": 587,
+       "t0": 9.805,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "sentence": 4,
+   "in": 594,
+   "out": 703,
+   "text": "ONLY ONE THING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ONLY ONE THING",
+     "scale": 1.0,
+     "est_width_px": 579,
+     "words": [
+      {
+       "i": 27,
+       "text": "ONLY",
+       "frame": 594,
+       "t0": 9.918,
+       "red": false
+      },
+      {
+       "i": 28,
+       "text": "ONE",
+       "frame": 618,
+       "t0": 10.308,
+       "red": false
+      },
+      {
+       "i": 29,
+       "text": "THING",
+       "frame": 644,
+       "t0": 10.748,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "sentence": 5,
+   "in": 703,
+   "out": 737,
+   "text": "IT WATCHED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT WATCHED",
+     "scale": 1.0,
+     "est_width_px": 430,
+     "words": [
+      {
+       "i": 30,
+       "text": "IT",
+       "frame": 703,
+       "t0": 11.725,
+       "red": false
+      },
+      {
+       "i": 31,
+       "text": "WATCHED",
+       "frame": 711,
+       "t0": 11.867,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "sentence": 5,
+   "in": 737,
+   "out": 812,
+   "text": "THE BOY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE BOY",
+     "scale": 1.0,
+     "est_width_px": 301,
+     "words": [
+      {
+       "i": 32,
+       "text": "THE",
+       "frame": 737,
+       "t0": 12.295,
+       "red": false
+      },
+      {
+       "i": 33,
+       "text": "BOY",
+       "frame": 748,
+       "t0": 12.485,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "sentence": 6,
+   "in": 812,
+   "out": 844,
+   "text": "EVERY TIME",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY TIME",
+     "scale": 1.0,
+     "est_width_px": 404,
+     "words": [
+      {
+       "i": 34,
+       "text": "EVERY",
+       "frame": 812,
+       "t0": 13.549,
+       "red": false
+      },
+      {
+       "i": 35,
+       "text": "TIME",
+       "frame": 831,
+       "t0": 13.87,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "sentence": 6,
+   "in": 844,
+   "out": 901,
+   "text": "HE STEPPED OUTSIDE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE STEPPED OUTSIDE",
+     "scale": 1.0,
+     "est_width_px": 732,
+     "words": [
+      {
+       "i": 36,
+       "text": "HE",
+       "frame": 844,
+       "t0": 14.085,
+       "red": false
+      },
+      {
+       "i": 37,
+       "text": "STEPPED",
+       "frame": 853,
+       "t0": 14.235,
+       "red": false
+      },
+      {
+       "i": 38,
+       "text": "OUTSIDE",
+       "frame": 868,
+       "t0": 14.475,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "sentence": 6,
+   "in": 901,
+   "out": 965,
+   "text": "THE CROW DOVE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE CROW DOVE",
+     "scale": 1.0,
+     "est_width_px": 585,
+     "words": [
+      {
+       "i": 39,
+       "text": "THE",
+       "frame": 901,
+       "t0": 15.035,
+       "red": false
+      },
+      {
+       "i": 40,
+       "text": "CROW",
+       "frame": 930,
+       "t0": 15.515,
+       "red": false
+      },
+      {
+       "i": 41,
+       "text": "DOVE",
+       "frame": 943,
+       "t0": 15.725,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "sentence": 6,
+   "in": 965,
+   "out": 1012,
+   "text": "FROM THE SKY",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FROM THE SKY",
+     "scale": 1.0,
+     "est_width_px": 505,
+     "words": [
+      {
+       "i": 42,
+       "text": "FROM",
+       "frame": 965,
+       "t0": 16.095,
+       "red": false
+      },
+      {
+       "i": 43,
+       "text": "THE",
+       "frame": 983,
+       "t0": 16.405,
+       "red": false
+      },
+      {
+       "i": 44,
+       "text": "SKY",
+       "frame": 990,
+       "t0": 16.515,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "sentence": 6,
+   "in": 1012,
+   "out": 1108,
+   "text": "AND ATTACKED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND ATTACKED",
+     "scale": 1.0,
+     "est_width_px": 528,
+     "words": [
+      {
+       "i": 45,
+       "text": "AND",
+       "frame": 1012,
+       "t0": 16.885,
+       "red": false
+      },
+      {
+       "i": 46,
+       "text": "ATTACKED",
+       "frame": 1025,
+       "t0": 17.095,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "sentence": 7,
+   "in": 1108,
+   "out": 1133,
+   "text": "WHEN THE BOY",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHEN THE BOY",
+     "scale": 1.0,
+     "est_width_px": 536,
+     "words": [
+      {
+       "i": 47,
+       "text": "WHEN",
+       "frame": 1108,
+       "t0": 18.481,
+       "red": false
+      },
+      {
+       "i": 48,
+       "text": "THE",
+       "frame": 1113,
+       "t0": 18.561,
+       "red": false
+      },
+      {
+       "i": 49,
+       "text": "BOY",
+       "frame": 1120,
+       "t0": 18.681,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "sentence": 7,
+   "in": 1133,
+   "out": 1222,
+   "text": "HID INSIDE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HID INSIDE",
+     "scale": 1.0,
+     "est_width_px": 374,
+     "words": [
+      {
+       "i": 50,
+       "text": "HID",
+       "frame": 1133,
+       "t0": 18.901,
+       "red": false
+      },
+      {
+       "i": 51,
+       "text": "INSIDE",
+       "frame": 1145,
+       "t0": 19.101,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "sentence": 7,
+   "in": 1222,
+   "out": 1266,
+   "text": "THE CROW SAT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE CROW SAT",
+     "scale": 1.0,
+     "est_width_px": 523,
+     "words": [
+      {
+       "i": 52,
+       "text": "THE",
+       "frame": 1222,
+       "t0": 20.391,
+       "red": false
+      },
+      {
+       "i": 53,
+       "text": "CROW",
+       "frame": 1231,
+       "t0": 20.527,
+       "red": false
+      },
+      {
+       "i": 54,
+       "text": "SAT",
+       "frame": 1249,
+       "t0": 20.841,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "sentence": 7,
+   "in": 1266,
+   "out": 1345,
+   "text": "ON THE FENCE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ON THE FENCE",
+     "scale": 1.0,
+     "est_width_px": 503,
+     "words": [
+      {
+       "i": 55,
+       "text": "ON",
+       "frame": 1266,
+       "t0": 21.121,
+       "red": false
+      },
+      {
+       "i": 56,
+       "text": "THE",
+       "frame": 1274,
+       "t0": 21.251,
+       "red": false
+      },
+      {
+       "i": 57,
+       "text": "FENCE",
+       "frame": 1282,
+       "t0": 21.391,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "sentence": 7,
+   "in": 1345,
+   "out": 1426,
+   "text": "AND WAITED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND WAITED",
+     "scale": 1.0,
+     "est_width_px": 447,
+     "words": [
+      {
+       "i": 58,
+       "text": "AND",
+       "frame": 1345,
+       "t0": 22.429,
+       "red": false
+      },
+      {
+       "i": 59,
+       "text": "WAITED",
+       "frame": 1352,
+       "t0": 22.549,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "sentence": 8,
+   "in": 1426,
+   "out": 1475,
+   "text": "DAYS PASSED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DAYS PASSED",
+     "scale": 1.0,
+     "est_width_px": 467,
+     "words": [
+      {
+       "i": 60,
+       "text": "DAYS",
+       "frame": 1426,
+       "t0": 23.786,
+       "red": false
+      },
+      {
+       "i": 61,
+       "text": "PASSED",
+       "frame": 1452,
+       "t0": 24.216,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "sentence": 8,
+   "in": 1475,
+   "out": 1538,
+   "text": "LIKE THAT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LIKE THAT",
+     "scale": 1.0,
+     "est_width_px": 350,
+     "words": [
+      {
+       "i": 62,
+       "text": "LIKE",
+       "frame": 1475,
+       "t0": 24.596,
+       "red": false
+      },
+      {
+       "i": 63,
+       "text": "THAT",
+       "frame": 1490,
+       "t0": 24.847,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "sentence": 8,
+   "in": 1538,
+   "out": 1610,
+   "text": "THEN WEEKS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEN WEEKS",
+     "scale": 1.0,
+     "est_width_px": 447,
+     "words": [
+      {
+       "i": 64,
+       "text": "THEN",
+       "frame": 1538,
+       "t0": 25.643,
+       "red": false
+      },
+      {
+       "i": 65,
+       "text": "WEEKS",
+       "frame": 1546,
+       "t0": 25.783,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "sentence": 8,
+   "in": 1610,
+   "out": 1705,
+   "text": "THEN WINTER CAME",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEN WINTER CAME",
+     "scale": 1.0,
+     "est_width_px": 690,
+     "words": [
+      {
+       "i": 66,
+       "text": "THEN",
+       "frame": 1610,
+       "t0": 26.85,
+       "red": false
+      },
+      {
+       "i": 67,
+       "text": "WINTER",
+       "frame": 1618,
+       "t0": 26.99,
+       "red": false
+      },
+      {
+       "i": 68,
+       "text": "CAME",
+       "frame": 1644,
+       "t0": 27.422,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "sentence": 9,
+   "in": 1705,
+   "out": 1740,
+   "text": "THE OTHER BIRDS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE OTHER BIRDS",
+     "scale": 1.0,
+     "est_width_px": 613,
+     "words": [
+      {
+       "i": 69,
+       "text": "THE",
+       "frame": 1705,
+       "t0": 28.433,
+       "red": false
+      },
+      {
+       "i": 70,
+       "text": "OTHER",
+       "frame": 1712,
+       "t0": 28.546,
+       "red": false
+      },
+      {
+       "i": 71,
+       "text": "BIRDS",
+       "frame": 1723,
+       "t0": 28.736,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "sentence": 9,
+   "in": 1740,
+   "out": 1769,
+   "text": "WERE BUSY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WERE BUSY",
+     "scale": 1.0,
+     "est_width_px": 406,
+     "words": [
+      {
+       "i": 72,
+       "text": "WERE",
+       "frame": 1740,
+       "t0": 29.016,
+       "red": false
+      },
+      {
+       "i": 73,
+       "text": "BUSY",
+       "frame": 1752,
+       "t0": 29.216,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "sentence": 9,
+   "in": 1769,
+   "out": 1826,
+   "text": "GATHERING SEEDS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GATHERING SEEDS",
+     "scale": 1.0,
+     "est_width_px": 623,
+     "words": [
+      {
+       "i": 74,
+       "text": "GATHERING",
+       "frame": 1769,
+       "t0": 29.496,
+       "red": false
+      },
+      {
+       "i": 75,
+       "text": "SEEDS",
+       "frame": 1793,
+       "t0": 29.906,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "sentence": 9,
+   "in": 1826,
+   "out": 1904,
+   "text": "FINDING SHELTER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FINDING SHELTER",
+     "scale": 1.0,
+     "est_width_px": 592,
+     "words": [
+      {
+       "i": 76,
+       "text": "FINDING",
+       "frame": 1826,
+       "t0": 30.45,
+       "red": false
+      },
+      {
+       "i": 77,
+       "text": "SHELTER",
+       "frame": 1854,
+       "t0": 30.916,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "sentence": 9,
+   "in": 1904,
+   "out": 1991,
+   "text": "GETTING READY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GETTING READY",
+     "scale": 1.0,
+     "est_width_px": 537,
+     "words": [
+      {
+       "i": 78,
+       "text": "GETTING",
+       "frame": 1904,
+       "t0": 31.747,
+       "red": false
+      },
+      {
+       "i": 79,
+       "text": "READY",
+       "frame": 1916,
+       "t0": 31.944,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "sentence": 10,
+   "in": 1991,
+   "out": 2025,
+   "text": "BUT THE CROW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT THE CROW",
+     "scale": 1.0,
+     "est_width_px": 532,
+     "words": [
+      {
+       "i": 80,
+       "text": "BUT",
+       "frame": 1991,
+       "t0": 33.196,
+       "red": false
+      },
+      {
+       "i": 81,
+       "text": "THE",
+       "frame": 1997,
+       "t0": 33.307,
+       "red": false
+      },
+      {
+       "i": 82,
+       "text": "CROW",
+       "frame": 2005,
+       "t0": 33.436,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "sentence": 10,
+   "in": 2025,
+   "out": 2069,
+   "text": "WAS STILL",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WAS STILL",
+     "scale": 1.0,
+     "est_width_px": 362,
+     "words": [
+      {
+       "i": 83,
+       "text": "WAS",
+       "frame": 2025,
+       "t0": 33.766,
+       "red": false
+      },
+      {
+       "i": 84,
+       "text": "STILL",
+       "frame": 2048,
+       "t0": 34.156,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "sentence": 10,
+   "in": 2069,
+   "out": 2137,
+   "text": "ON THE FENCE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ON THE FENCE",
+     "scale": 1.0,
+     "est_width_px": 503,
+     "words": [
+      {
+       "i": 85,
+       "text": "ON",
+       "frame": 2069,
+       "t0": 34.496,
+       "red": false
+      },
+      {
+       "i": 86,
+       "text": "THE",
+       "frame": 2080,
+       "t0": 34.676,
+       "red": false
+      },
+      {
+       "i": 87,
+       "text": "FENCE",
+       "frame": 2088,
+       "t0": 34.816,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "sentence": 10,
+   "in": 2137,
+   "out": 2212,
+   "text": "STILL WATCHING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STILL WATCHING",
+     "scale": 1.0,
+     "est_width_px": 566,
+     "words": [
+      {
+       "i": 88,
+       "text": "STILL",
+       "frame": 2137,
+       "t0": 35.626,
+       "red": false
+      },
+      {
+       "i": 89,
+       "text": "WATCHING",
+       "frame": 2159,
+       "t0": 36.006,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "sentence": 10,
+   "in": 2212,
+   "out": 2261,
+   "text": "STILL WAITING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STILL WAITING",
+     "scale": 1.0,
+     "est_width_px": 497,
+     "words": [
+      {
+       "i": 90,
+       "text": "STILL",
+       "frame": 2212,
+       "t0": 36.89,
+       "red": false
+      },
+      {
+       "i": 91,
+       "text": "WAITING",
+       "frame": 2235,
+       "t0": 37.264,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "sentence": 10,
+   "in": 2261,
+   "out": 2356,
+   "text": "FOR ITS REVENGE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR ITS REVENGE",
+     "scale": 1.0,
+     "est_width_px": 600,
+     "words": [
+      {
+       "i": 92,
+       "text": "FOR",
+       "frame": 2261,
+       "t0": 37.704,
+       "red": false
+      },
+      {
+       "i": 93,
+       "text": "ITS",
+       "frame": 2282,
+       "t0": 38.044,
+       "red": false
+      },
+      {
+       "i": 94,
+       "text": "REVENGE",
+       "frame": 2290,
+       "t0": 38.184,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "sentence": 11,
+   "in": 2402,
+   "out": 2440,
+   "text": "EVERY DAY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY DAY",
+     "scale": 1.0,
+     "est_width_px": 383,
+     "words": [
+      {
+       "i": 95,
+       "text": "EVERY",
+       "frame": 2402,
+       "t0": 40.044,
+       "red": false
+      },
+      {
+       "i": 96,
+       "text": "DAY",
+       "frame": 2421,
+       "t0": 40.374,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "sentence": 11,
+   "in": 2440,
+   "out": 2531,
+   "text": "IT GOT THINNER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT GOT THINNER",
+     "scale": 1.0,
+     "est_width_px": 547,
+     "words": [
+      {
+       "i": 97,
+       "text": "IT",
+       "frame": 2440,
+       "t0": 40.684,
+       "red": false
+      },
+      {
+       "i": 98,
+       "text": "GOT",
+       "frame": 2461,
+       "t0": 41.04,
+       "red": false
+      },
+      {
+       "i": 99,
+       "text": "THINNER",
+       "frame": 2471,
+       "t0": 41.204,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "sentence": 12,
+   "in": 2531,
+   "out": 2564,
+   "text": "EVERY NIGHT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY NIGHT",
+     "scale": 1.0,
+     "est_width_px": 450,
+     "words": [
+      {
+       "i": 100,
+       "text": "EVERY",
+       "frame": 2531,
+       "t0": 42.194,
+       "red": false
+      },
+      {
+       "i": 101,
+       "text": "NIGHT",
+       "frame": 2546,
+       "t0": 42.444,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "sentence": 12,
+   "in": 2564,
+   "out": 2630,
+   "text": "IT SHOOK HARDER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT SHOOK HARDER",
+     "scale": 1.0,
+     "est_width_px": 632,
+     "words": [
+      {
+       "i": 102,
+       "text": "IT",
+       "frame": 2564,
+       "t0": 42.754,
+       "red": false
+      },
+      {
+       "i": 103,
+       "text": "SHOOK",
+       "frame": 2586,
+       "t0": 43.114,
+       "red": false
+      },
+      {
+       "i": 104,
+       "text": "HARDER",
+       "frame": 2601,
+       "t0": 43.366,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "sentence": 12,
+   "in": 2630,
+   "out": 2700,
+   "text": "IN THE COLD",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IN THE COLD",
+     "scale": 1.0,
+     "est_width_px": 441,
+     "words": [
+      {
+       "i": 105,
+       "text": "IN",
+       "frame": 2630,
+       "t0": 43.844,
+       "red": false
+      },
+      {
+       "i": 106,
+       "text": "THE",
+       "frame": 2637,
+       "t0": 43.974,
+       "red": false
+      },
+      {
+       "i": 107,
+       "text": "COLD",
+       "frame": 2645,
+       "t0": 44.093,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "sentence": 12,
+   "in": 2700,
+   "out": 2740,
+   "text": "BUT ITS EYES",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT ITS EYES",
+     "scale": 1.0,
+     "est_width_px": 454,
+     "words": [
+      {
+       "i": 108,
+       "text": "BUT",
+       "frame": 2700,
+       "t0": 45.009,
+       "red": false
+      },
+      {
+       "i": 109,
+       "text": "ITS",
+       "frame": 2704,
+       "t0": 45.089,
+       "red": false
+      },
+      {
+       "i": 110,
+       "text": "EYES",
+       "frame": 2713,
+       "t0": 45.229,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "sentence": 12,
+   "in": 2740,
+   "out": 2792,
+   "text": "NEVER LEFT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NEVER LEFT",
+     "scale": 1.0,
+     "est_width_px": 409,
+     "words": [
+      {
+       "i": 111,
+       "text": "NEVER",
+       "frame": 2740,
+       "t0": 45.679,
+       "red": false
+      },
+      {
+       "i": 112,
+       "text": "LEFT",
+       "frame": 2772,
+       "t0": 46.219,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "sentence": 12,
+   "in": 2792,
+   "out": 2860,
+   "text": "THAT DOOR",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT DOOR",
+     "scale": 1.0,
+     "est_width_px": 403,
+     "words": [
+      {
+       "i": 113,
+       "text": "THAT",
+       "frame": 2792,
+       "t0": 46.551,
+       "red": false
+      },
+      {
+       "i": 114,
+       "text": "DOOR",
+       "frame": 2808,
+       "t0": 46.818,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "sentence": 13,
+   "in": 2860,
+   "out": 2984,
+   "text": "UNTIL ONE / FROZEN MORNING",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "UNTIL ONE",
+     "scale": 1.0,
+     "est_width_px": 368,
+     "words": [
+      {
+       "i": 115,
+       "text": "UNTIL",
+       "frame": 2860,
+       "t0": 47.684,
+       "red": false
+      },
+      {
+       "i": 116,
+       "text": "ONE",
+       "frame": 2874,
+       "t0": 47.924,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "FROZEN MORNING",
+     "scale": 1.0,
+     "est_width_px": 616,
+     "words": [
+      {
+       "i": 117,
+       "text": "FROZEN",
+       "frame": 2898,
+       "t0": 48.324,
+       "red": false
+      },
+      {
+       "i": 118,
+       "text": "MORNING",
+       "frame": 2927,
+       "t0": 48.794,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "sentence": 13,
+   "in": 2984,
+   "out": 3025,
+   "text": "IT FELL OFF",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT FELL OFF",
+     "scale": 1.0,
+     "est_width_px": 404,
+     "words": [
+      {
+       "i": 119,
+       "text": "IT",
+       "frame": 2984,
+       "t0": 49.756,
+       "red": false
+      },
+      {
+       "i": 120,
+       "text": "FELL",
+       "frame": 2990,
+       "t0": 49.847,
+       "red": false
+      },
+      {
+       "i": 121,
+       "text": "OFF",
+       "frame": 3008,
+       "t0": 50.156,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "sentence": 13,
+   "in": 3025,
+   "out": 3089,
+   "text": "THE FENCE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FENCE",
+     "scale": 1.0,
+     "est_width_px": 376,
+     "words": [
+      {
+       "i": 122,
+       "text": "THE",
+       "frame": 3025,
+       "t0": 50.436,
+       "red": false
+      },
+      {
+       "i": 123,
+       "text": "FENCE",
+       "frame": 3031,
+       "t0": 50.536,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "sentence": 13,
+   "in": 3089,
+   "out": 3106,
+   "text": "AND IT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND IT",
+     "scale": 1.0,
+     "est_width_px": 241,
+     "words": [
+      {
+       "i": 124,
+       "text": "AND",
+       "frame": 3089,
+       "t0": 51.504,
+       "red": false
+      },
+      {
+       "i": 125,
+       "text": "IT",
+       "frame": 3096,
+       "t0": 51.614,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "sentence": 13,
+   "in": 3106,
+   "out": 3199,
+   "text": "DIDN'T GET UP",
+   "n_words": 3,
+   "emphasis": [
+    "DIDN'T GET UP enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "DIDN'T GET UP",
+     "scale": 1.5,
+     "est_width_px": 749,
+     "words": [
+      {
+       "i": 126,
+       "text": "DIDN'T",
+       "frame": 3106,
+       "t0": 51.79,
+       "red": false
+      },
+      {
+       "i": 127,
+       "text": "GET",
+       "frame": 3124,
+       "t0": 52.084,
+       "red": false
+      },
+      {
+       "i": 128,
+       "text": "UP",
+       "frame": 3131,
+       "t0": 52.204,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "sentence": 14,
+   "in": 3199,
+   "out": 3229,
+   "text": "THE STONE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE STONE",
+     "scale": 1.0,
+     "est_width_px": 380,
+     "words": [
+      {
+       "i": 129,
+       "text": "THE",
+       "frame": 3199,
+       "t0": 53.34,
+       "red": false
+      },
+      {
+       "i": 130,
+       "text": "STONE",
+       "frame": 3205,
+       "t0": 53.44,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "sentence": 14,
+   "in": 3229,
+   "out": 3320,
+   "text": "NEVER TOUCHED IT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NEVER TOUCHED IT",
+     "scale": 1.0,
+     "est_width_px": 660,
+     "words": [
+      {
+       "i": 131,
+       "text": "NEVER",
+       "frame": 3229,
+       "t0": 53.84,
+       "red": false
+      },
+      {
+       "i": 132,
+       "text": "TOUCHED",
+       "frame": 3255,
+       "t0": 54.264,
+       "red": false
+      },
+      {
+       "i": 133,
+       "text": "IT",
+       "frame": 3277,
+       "t0": 54.63,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "sentence": 15,
+   "in": 3320,
+   "out": 3427,
+   "text": "THE GRUDGE DID",
+   "n_words": 3,
+   "emphasis": [
+    "GRUDGE red"
+   ],
+   "lines": [
+    {
+     "text": "THE GRUDGE DID",
+     "scale": 1.0,
+     "est_width_px": 585,
+     "words": [
+      {
+       "i": 134,
+       "text": "THE",
+       "frame": 3320,
+       "t0": 55.356,
+       "red": false
+      },
+      {
+       "i": 135,
+       "text": "GRUDGE",
+       "frame": 3331,
+       "t0": 55.534,
+       "red": true
+      },
+      {
+       "i": 136,
+       "text": "DID",
+       "frame": 3358,
+       "t0": 55.99,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "sentence": 16,
+   "in": 3427,
+   "out": 3502,
+   "text": "PSYCHOLOGISTS / CALL THIS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "PSYCHOLOGISTS",
+     "scale": 1.0,
+     "est_width_px": 544,
+     "words": [
+      {
+       "i": 137,
+       "text": "PSYCHOLOGISTS",
+       "frame": 3427,
+       "t0": 57.127,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "CALL THIS",
+     "scale": 1.0,
+     "est_width_px": 347,
+     "words": [
+      {
+       "i": 138,
+       "text": "CALL",
+       "frame": 3467,
+       "t0": 57.807,
+       "red": false
+      },
+      {
+       "i": 139,
+       "text": "THIS",
+       "frame": 3487,
+       "t0": 58.127,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "sentence": 16,
+   "in": 3502,
+   "out": 3587,
+   "text": "RUMINATION",
+   "n_words": 1,
+   "emphasis": [
+    "RUMINATION red",
+    "RUMINATION enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "RUMINATION",
+     "scale": 1.5,
+     "est_width_px": 640,
+     "words": [
+      {
+       "i": 140,
+       "text": "RUMINATION",
+       "frame": 3502,
+       "t0": 58.387,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "sentence": 16,
+   "in": 3587,
+   "out": 3676,
+   "text": "REPLAYING / THE SAME HURT",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "REPLAYING",
+     "scale": 1.0,
+     "est_width_px": 376,
+     "words": [
+      {
+       "i": 141,
+       "text": "REPLAYING",
+       "frame": 3587,
+       "t0": 59.803,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "THE SAME HURT",
+     "scale": 1.0,
+     "est_width_px": 553,
+     "words": [
+      {
+       "i": 142,
+       "text": "THE",
+       "frame": 3621,
+       "t0": 60.366,
+       "red": false
+      },
+      {
+       "i": 143,
+       "text": "SAME",
+       "frame": 3630,
+       "t0": 60.516,
+       "red": false
+      },
+      {
+       "i": 144,
+       "text": "HURT",
+       "frame": 3655,
+       "t0": 60.926,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "sentence": 16,
+   "in": 3676,
+   "out": 3784,
+   "text": "AGAIN AND AGAIN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AGAIN AND AGAIN",
+     "scale": 1.0,
+     "est_width_px": 628,
+     "words": [
+      {
+       "i": 145,
+       "text": "AGAIN",
+       "frame": 3676,
+       "t0": 61.276,
+       "red": false
+      },
+      {
+       "i": 146,
+       "text": "AND",
+       "frame": 3710,
+       "t0": 61.856,
+       "red": false
+      },
+      {
+       "i": 147,
+       "text": "AGAIN",
+       "frame": 3727,
+       "t0": 62.136,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "sentence": 17,
+   "in": 3784,
+   "out": 3870,
+   "text": "THE WOUND IS OLD",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE WOUND IS OLD",
+     "scale": 1.0,
+     "est_width_px": 681,
+     "words": [
+      {
+       "i": 148,
+       "text": "THE",
+       "frame": 3784,
+       "t0": 63.076,
+       "red": false
+      },
+      {
+       "i": 149,
+       "text": "WOUND",
+       "frame": 3790,
+       "t0": 63.176,
+       "red": false
+      },
+      {
+       "i": 150,
+       "text": "IS",
+       "frame": 3813,
+       "t0": 63.566,
+       "red": false
+      },
+      {
+       "i": 151,
+       "text": "OLD",
+       "frame": 3823,
+       "t0": 63.726,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "sentence": 17,
+   "in": 3870,
+   "out": 3909,
+   "text": "BUT THE PAIN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT THE PAIN",
+     "scale": 1.0,
+     "est_width_px": 480,
+     "words": [
+      {
+       "i": 152,
+       "text": "BUT",
+       "frame": 3870,
+       "t0": 64.513,
+       "red": false
+      },
+      {
+       "i": 153,
+       "text": "THE",
+       "frame": 3876,
+       "t0": 64.616,
+       "red": false
+      },
+      {
+       "i": 154,
+       "text": "PAIN",
+       "frame": 3885,
+       "t0": 64.759,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "sentence": 17,
+   "in": 3909,
+   "out": 3971,
+   "text": "FEELS BRAND NEW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FEELS BRAND NEW",
+     "scale": 1.0,
+     "est_width_px": 655,
+     "words": [
+      {
+       "i": 155,
+       "text": "FEELS",
+       "frame": 3909,
+       "t0": 65.163,
+       "red": false
+      },
+      {
+       "i": 156,
+       "text": "BRAND",
+       "frame": 3924,
+       "t0": 65.423,
+       "red": false
+      },
+      {
+       "i": 157,
+       "text": "NEW",
+       "frame": 3950,
+       "t0": 65.843,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "sentence": 17,
+   "in": 3971,
+   "out": 4052,
+   "text": "EVERY DAY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY DAY",
+     "scale": 1.0,
+     "est_width_px": 383,
+     "words": [
+      {
+       "i": 158,
+       "text": "EVERY",
+       "frame": 3971,
+       "t0": 66.193,
+       "red": false
+      },
+      {
+       "i": 159,
+       "text": "DAY",
+       "frame": 3999,
+       "t0": 66.663,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "sentence": 18,
+   "in": 4052,
+   "out": 4108,
+   "text": "HOLDING A GRUDGE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HOLDING A GRUDGE",
+     "scale": 1.0,
+     "est_width_px": 687,
+     "words": [
+      {
+       "i": 160,
+       "text": "HOLDING",
+       "frame": 4052,
+       "t0": 67.552,
+       "red": false
+      },
+      {
+       "i": 161,
+       "text": "A",
+       "frame": 4068,
+       "t0": 67.812,
+       "red": false
+      },
+      {
+       "i": 162,
+       "text": "GRUDGE",
+       "frame": 4080,
+       "t0": 68.012,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "sentence": 18,
+   "in": 4108,
+   "out": 4148,
+   "text": "DOESN'T PUNISH",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DOESN'T PUNISH",
+     "scale": 1.0,
+     "est_width_px": 565,
+     "words": [
+      {
+       "i": 163,
+       "text": "DOESN'T",
+       "frame": 4108,
+       "t0": 68.483,
+       "red": false
+      },
+      {
+       "i": 164,
+       "text": "PUNISH",
+       "frame": 4131,
+       "t0": 68.872,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "sentence": 18,
+   "in": 4148,
+   "out": 4170,
+   "text": "THE ONE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE ONE",
+     "scale": 1.0,
+     "est_width_px": 304,
+     "words": [
+      {
+       "i": 165,
+       "text": "THE",
+       "frame": 4148,
+       "t0": 69.152,
+       "red": false
+      },
+      {
+       "i": 166,
+       "text": "ONE",
+       "frame": 4160,
+       "t0": 69.352,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "sentence": 18,
+   "in": 4170,
+   "out": 4235,
+   "text": "WHO HURT YOU",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHO HURT YOU",
+     "scale": 1.0,
+     "est_width_px": 550,
+     "words": [
+      {
+       "i": 167,
+       "text": "WHO",
+       "frame": 4170,
+       "t0": 69.512,
+       "red": false
+      },
+      {
+       "i": 168,
+       "text": "HURT",
+       "frame": 4179,
+       "t0": 69.672,
+       "red": false
+      },
+      {
+       "i": 169,
+       "text": "YOU",
+       "frame": 4195,
+       "t0": 69.941,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "sentence": 19,
+   "in": 4235,
+   "out": 4331,
+   "text": "THEY'RE INSIDE WARM",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEY'RE INSIDE WARM",
+     "scale": 1.0,
+     "est_width_px": 768,
+     "words": [
+      {
+       "i": 170,
+       "text": "THEY'RE",
+       "frame": 4235,
+       "t0": 70.606,
+       "red": false
+      },
+      {
+       "i": 171,
+       "text": "INSIDE",
+       "frame": 4247,
+       "t0": 70.806,
+       "red": false
+      },
+      {
+       "i": 172,
+       "text": "WARM",
+       "frame": 4294,
+       "t0": 71.586,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "sentence": 19,
+   "in": 4331,
+   "out": 4417,
+   "text": "LIVING THEIR LIFE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LIVING THEIR LIFE",
+     "scale": 1.0,
+     "est_width_px": 609,
+     "words": [
+      {
+       "i": 173,
+       "text": "LIVING",
+       "frame": 4331,
+       "t0": 72.202,
+       "red": false
+      },
+      {
+       "i": 174,
+       "text": "THEIR",
+       "frame": 4350,
+       "t0": 72.512,
+       "red": false
+      },
+      {
+       "i": 175,
+       "text": "LIFE",
+       "frame": 4358,
+       "t0": 72.642,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "sentence": 20,
+   "in": 4417,
+   "out": 4458,
+   "text": "THE ONE FREEZING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE ONE FREEZING",
+     "scale": 1.0,
+     "est_width_px": 651,
+     "words": [
+      {
+       "i": 176,
+       "text": "THE",
+       "frame": 4417,
+       "t0": 73.641,
+       "red": false
+      },
+      {
+       "i": 177,
+       "text": "ONE",
+       "frame": 4422,
+       "t0": 73.721,
+       "red": false
+      },
+      {
+       "i": 178,
+       "text": "FREEZING",
+       "frame": 4435,
+       "t0": 73.931,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "sentence": 20,
+   "in": 4458,
+   "out": 4546,
+   "text": "ON THE FENCE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ON THE FENCE",
+     "scale": 1.0,
+     "est_width_px": 503,
+     "words": [
+      {
+       "i": 179,
+       "text": "ON",
+       "frame": 4458,
+       "t0": 74.321,
+       "red": false
+      },
+      {
+       "i": 180,
+       "text": "THE",
+       "frame": 4471,
+       "t0": 74.541,
+       "red": false
+      },
+      {
+       "i": 181,
+       "text": "FENCE",
+       "frame": 4479,
+       "t0": 74.661,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "sentence": 20,
+   "in": 4546,
+   "out": 4611,
+   "text": "IS YOU",
+   "n_words": 2,
+   "emphasis": [
+    "YOU red",
+    "IS YOU enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "IS YOU",
+     "scale": 1.5,
+     "est_width_px": 347,
+     "words": [
+      {
+       "i": 182,
+       "text": "IS",
+       "frame": 4546,
+       "t0": 75.779,
+       "red": false
+      },
+      {
+       "i": 183,
+       "text": "YOU",
+       "frame": 4554,
+       "t0": 75.919,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "sentence": 21,
+   "in": 4611,
+   "out": 4635,
+   "text": "SEND THIS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "SEND THIS",
+     "scale": 1.0,
+     "est_width_px": 360,
+     "words": [
+      {
+       "i": 184,
+       "text": "SEND",
+       "frame": 4611,
+       "t0": 76.87,
+       "red": false
+      },
+      {
+       "i": 185,
+       "text": "THIS",
+       "frame": 4624,
+       "t0": 77.09,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "sentence": 21,
+   "in": 4635,
+   "out": 4672,
+   "text": "TO THE FRIEND",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TO THE FRIEND",
+     "scale": 1.0,
+     "est_width_px": 522,
+     "words": [
+      {
+       "i": 186,
+       "text": "TO",
+       "frame": 4635,
+       "t0": 77.27,
+       "red": false
+      },
+      {
+       "i": 187,
+       "text": "THE",
+       "frame": 4647,
+       "t0": 77.47,
+       "red": false
+      },
+      {
+       "i": 188,
+       "text": "FRIEND",
+       "frame": 4656,
+       "t0": 77.61,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "sentence": 21,
+   "in": 4672,
+   "out": 4731,
+   "text": "WHO STILL CAN'T",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHO STILL CAN'T",
+     "scale": 1.0,
+     "est_width_px": 597,
+     "words": [
+      {
+       "i": 189,
+       "text": "WHO",
+       "frame": 4672,
+       "t0": 77.88,
+       "red": false
+      },
+      {
+       "i": 190,
+       "text": "STILL",
+       "frame": 4684,
+       "t0": 78.09,
+       "red": false
+      },
+      {
+       "i": 191,
+       "text": "CAN'T",
+       "frame": 4710,
+       "t0": 78.52,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "sentence": 21,
+   "in": 4731,
+   "out": 4804,
+   "text": "LET IT GO",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LET IT GO",
+     "scale": 1.0,
+     "est_width_px": 336,
+     "words": [
+      {
+       "i": 192,
+       "text": "LET",
+       "frame": 4731,
+       "t0": 78.87,
+       "red": false
+      },
+      {
+       "i": 193,
+       "text": "IT",
+       "frame": 4741,
+       "t0": 79.03,
+       "red": false
+      },
+      {
+       "i": 194,
+       "text": "GO",
+       "frame": 4749,
+       "t0": 79.158,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "sentence": 22,
+   "in": 4804,
+   "out": 4854,
+   "text": "FOLLOW UNLEARN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOLLOW UNLEARN",
+     "scale": 1.0,
+     "est_width_px": 632,
+     "words": [
+      {
+       "i": 195,
+       "text": "FOLLOW",
+       "frame": 4804,
+       "t0": 80.091,
+       "red": false
+      },
+      {
+       "i": 196,
+       "text": "UNLEARN",
+       "frame": 4822,
+       "t0": 80.391,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "sentence": 22,
+   "in": 4854,
+   "out": 4909,
+   "text": "FOR MORE STORIES",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR MORE STORIES",
+     "scale": 1.0,
+     "est_width_px": 662,
+     "words": [
+      {
+       "i": 197,
+       "text": "FOR",
+       "frame": 4854,
+       "t0": 80.911,
+       "red": false
+      },
+      {
+       "i": 198,
+       "text": "MORE",
+       "frame": 4872,
+       "t0": 81.211,
+       "red": false
+      },
+      {
+       "i": 199,
+       "text": "STORIES",
+       "frame": 4887,
+       "t0": 81.461,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "sentence": 22,
+   "in": 4909,
+   "out": 4979,
+   "text": "LIKE THIS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LIKE THIS",
+     "scale": 1.0,
+     "est_width_px": 326,
+     "words": [
+      {
+       "i": 200,
+       "text": "LIKE",
+       "frame": 4909,
+       "t0": 81.841,
+       "red": false
+      },
+      {
+       "i": 201,
+       "text": "THIS",
+       "frame": 4927,
+       "t0": 82.126,
+       "red": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+"61": "passed: the z of 'Days' runs into it; clean clip only from +0.06 ('to pass'), start set at +0.05; up to 2 frames uncertain",
+"75": "seeds,: runs out of 'gathering'; clean clip at +0.04 ('Seats'), never a clean 'seeds'; about 1-2 frames uncertain",
+"193": "it (let it go): reduced to a glottal stop; between 'Let go' (+0.04) and 'to go' (+0.06); the caption word is short",
+"133": "it. (touched it): the clip opens on 'it' only at +0.14 after the 'ched' release; 8 frames after the aligner",
+"183": "you. (is you): chunk relabelled after the first test (the pause is before 'is'); aligner time confirmed by the front-cut test",
+"18": "day: accepted at the aligner time as the homophone 'Stay' (the t of 'that' heard): may be 1-2 frames early",
+"34": "Every: a 0.18 s voiced-sounding breath before it (13.37-13.47); set on the onset after the dip (13.55); check in the rough reel"
+}

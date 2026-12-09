@@ -9,3 +9,4 @@ video/*/build/out/
 video/*/build/parts/
 __pycache__/
 *.pyc
+video/*/work/*.wav

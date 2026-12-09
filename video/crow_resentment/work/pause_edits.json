@@ -24,10 +24,10 @@
   },
   {
    "raw_t": 8.835,
-   "kind": "sentence",
+   "kind": "sentence + Memer P2 (+0.25 s): the worm leaves the toe",
    "between": "food. | It",
    "was": 0.44,
-   "now": 0.44
+   "now": 0.69
   },
   {
    "raw_t": 10.75,
@@ -45,31 +45,31 @@
   },
   {
    "raw_t": 17.32,
-   "kind": "sentence",
+   "kind": "sentence + Memer P4 (+0.15 s): door slam settles",
    "between": "attacked. | When",
    "was": 0.63,
-   "now": 0.48
+   "now": 0.78
   },
   {
    "raw_t": 19.195,
-   "kind": "clause",
+   "kind": "clause + Memer P5 (+0.30 s): eye, recoil, curtain",
    "between": "inside, | the",
    "was": 0.37,
-   "now": 0.37
+   "now": 0.67
   },
   {
    "raw_t": 21.035,
-   "kind": "clause, held",
-   "between": "and | waited.",
+   "kind": "clause, held (front-cut test: the pause is before 'and')",
+   "between": "fence | and",
    "was": 0.565,
    "now": 0.565
   },
   {
    "raw_t": 22.21,
-   "kind": "section, time passes",
+   "kind": "section, time passes; kept as recorded (Memer G7b uses it)",
    "between": "waited. | Days",
    "was": 0.745,
-   "now": 0.52
+   "now": 0.745
   },
   {
    "raw_t": 24.3,
@@ -101,10 +101,10 @@
   },
   {
    "raw_t": 31.495,
-   "kind": "sentence, the turn",
+   "kind": "sentence, the turn + Memer P7 (+0.25 s): flock clears",
    "between": "ready. | But",
    "was": 0.63,
-   "now": 0.5
+   "now": 0.88
   },
   {
    "raw_t": 34.2,
@@ -122,10 +122,10 @@
   },
   {
    "raw_t": 37.76,
-   "kind": "sentence",
+   "kind": "LEAD BEAT ~1.2 s: the tonal turn (exception to the 0.9 s ceiling)",
    "between": "revenge. | Every",
    "was": 0.66,
-   "now": 0.5
+   "now": 1.2
   },
   {
    "raw_t": 40.07,
@@ -219,6 +219,20 @@
    "now": 0.455
   },
   {
+   "raw_t": 70.42,
+   "kind": "list clause",
+   "between": "inside, | warm,",
+   "was": 0.185,
+   "now": 0.185
+  },
+  {
+   "raw_t": 71.06,
+   "kind": "list clause",
+   "between": "warm, | living",
+   "was": 0.165,
+   "now": 0.165
+  },
+  {
    "raw_t": 72.085,
    "kind": "sentence",
    "between": "life. | The",
@@ -227,8 +241,8 @@
   },
   {
    "raw_t": 74.235,
-   "kind": "held, before the last word",
-   "between": "is | you.",
+   "kind": "held, before the last words (front-cut test: the pause is before 'is')",
+   "between": "fence | is",
    "was": 0.56,
    "now": 0.56
   },
@@ -241,84 +255,96 @@
   },
   {
    "raw_t": 78.84,
-   "kind": "sentence, before the call to action",
+   "kind": "sentence, before the call to action + Memer P9 (+0.15 s)",
    "between": "go. | Follow",
    "was": 0.51,
-   "now": 0.51
+   "now": 0.66
   }
  ],
  "joins": [
   {
    "kind": "insert",
-   "raw_s": 5.8,
+   "raw_s": 5.94,
    "len_s": 0.19,
-   "tight_s": 5.745
+   "tight_s": 5.885
   },
   {
-   "kind": "cut",
-   "raw_s": 17.56,
+   "kind": "insert",
+   "raw_s": 9.21,
+   "len_s": 0.25,
+   "tight_s": 9.345
+  },
+  {
+   "kind": "insert",
+   "raw_s": 17.87,
    "len_s": 0.15,
-   "tight_s": 17.695
+   "tight_s": 18.255
   },
   {
-   "kind": "cut",
-   "raw_s": 22.47,
-   "len_s": 0.225,
-   "tight_s": 22.455
+   "kind": "insert",
+   "raw_s": 19.522,
+   "len_s": 0.3,
+   "tight_s": 20.057
   },
   {
-   "kind": "cut",
-   "raw_s": 31.745,
-   "len_s": 0.13,
-   "tight_s": 31.505
+   "kind": "insert",
+   "raw_s": 32.06,
+   "len_s": 0.25,
+   "tight_s": 32.895
   },
   {
-   "kind": "cut",
-   "raw_s": 38.01,
-   "len_s": 0.16,
-   "tight_s": 37.64
+   "kind": "insert",
+   "raw_s": 38.35,
+   "len_s": 0.54,
+   "tight_s": 39.435
   },
   {
    "kind": "cut",
    "raw_s": 45.805,
    "len_s": 0.11,
-   "tight_s": 45.275
+   "tight_s": 47.43
   },
   {
    "kind": "cut",
    "raw_s": 48.005,
    "len_s": 0.235,
-   "tight_s": 47.365
+   "tight_s": 49.52
   },
   {
    "kind": "cut",
    "raw_s": 49.995,
    "len_s": 0.19,
-   "tight_s": 49.12
+   "tight_s": 51.275
   },
   {
    "kind": "insert",
-   "raw_s": 51.75,
+   "raw_s": 52.025,
    "len_s": 0.17,
-   "tight_s": 50.685
+   "tight_s": 53.115
   },
   {
    "kind": "cut",
    "raw_s": 61.57,
    "len_s": 0.13,
-   "tight_s": 60.675
+   "tight_s": 62.83
   },
   {
    "kind": "cut",
    "raw_s": 66.165,
    "len_s": 0.145,
-   "tight_s": 65.14
+   "tight_s": 67.295
   },
   {
    "kind": "cut",
    "raw_s": 75.615,
    "len_s": 0.38,
-   "tight_s": 74.445
+   "tight_s": 76.6
+  },
+  {
+   "kind": "insert",
+   "raw_s": 79.275,
+   "len_s": 0.15,
+   "tight_s": 79.88
   }
  ]
 }

@@ -1,0 +1,216 @@
+45 silent runs >=60 ms
+UNASSIGNED run 5.533-6.149 (616 ms) nearest word 16 From t0 6.340
+UNASSIGNED run 12.901-13.295 (394 ms) nearest word 34 Every t0 13.500
+UNASSIGNED run 19.730-19.814 (84 ms) nearest word 52 the t0 20.320
+UNASSIGNED run 21.876-22.429 (553 ms) nearest word 59 waited. t0 22.560
+UNASSIGNED run 23.083-23.786 (703 ms) nearest word 60 Days t0 24.060
+UNASSIGNED run 27.765-28.196 (431 ms) nearest word 69 The t0 28.320
+UNASSIGNED run 33.932-34.006 (74 ms) nearest word 84 still t0 34.140
+UNASSIGNED run 36.601-36.724 (123 ms) nearest word 90 still t0 37.140
+UNASSIGNED run 61.364-61.424 (60 ms) nearest word 145 again t0 61.240
+UNASSIGNED run 66.292-66.374 (82 ms) nearest word 158 every t0 66.190
+UNASSIGNED run 70.194-70.606 (412 ms) nearest word 171 inside, t0 70.780
+UNASSIGNED run 71.428-71.586 (158 ms) nearest word 172 warm, t0 71.430
+UNASSIGNED run 75.226-75.779 (553 ms) nearest word 183 you. t0 75.900
+UNASSIGNED run 76.341-76.870 (529 ms) nearest word 185 this t0 77.100
+  1 s1    0.000   0.160 A                            
+  2 s1    0.160   0.380 boy                          
+  3 s1    0.380   0.680 threw                        
+  4 s1    0.680   0.860 a                            
+  5 s1    0.860   1.240 stone                        
+  6 s1    1.240   1.460 at                           
+  7 s1    1.460   1.740 a                            
+  8 s1    1.740   2.046 crow.                        
+  9 s2    2.513   2.660 It            pause 467 ms   
+ 10 s2    2.660   3.228 missed,                      
+ 11 s2    3.732   3.840 but           pause 504 ms   short
+ 12 s2    3.840   3.960 the                          short
+ 13 s2    3.960   4.360 crow                         
+ 14 s2    4.360   4.920 never                        
+ 15 s2    4.920   5.420 forgot.                      
+ 16 s3    6.340   6.480 From                         
+ 17 s3    6.480   6.720 that                         
+ 18 s3    6.720   6.940 day                          
+ 19 s3    6.940   7.240 on,                          
+ 20 s3    7.380   7.600 it                           
+ 21 s3    7.600   7.940 stopped                      
+ 22 s3    7.940   8.260 looking                      
+ 23 s3    8.260   8.580 for                          
+ 24 s3    8.580   8.880 food.                        
+ 25 s4    9.540   9.003 It                           short
+ 26 s4    9.658   9.940 did           pause 655 ms   
+ 27 s4    9.940  10.300 only                         
+ 28 s4   10.300  10.720 one                          
+ 29 s4   10.720  11.179 thing.                       
+ 30 s5   11.725  11.840 It            pause 546 ms   short
+ 31 s5   11.840  12.240 watched                      
+ 32 s5   12.240  12.500 the                          
+ 33 s5   12.500  12.800 boy.                         
+ 34 s6   13.500  13.820 Every                        
+ 35 s6   13.820  14.080 time                         
+ 36 s6   14.080  14.240 he                           
+ 37 s6   14.240  14.460 stepped                      
+ 38 s6   14.460  15.040 outside,                     
+ 39 s6   15.440  15.500 the                          short
+ 40 s6   15.500  15.740 crow                         
+ 41 s6   15.740  16.100 dove                         
+ 42 s6   16.100  16.380 from                         
+ 43 s6   16.380  16.540 the                          
+ 44 s6   16.540  16.880 sky                          
+ 45 s6   16.880  17.100 and                          
+ 46 s6   17.100  17.540 attacked.                    
+ 47 s7   18.320  17.714 When                         short
+ 48 s7   18.481  18.700 the           pause 767 ms   
+ 49 s7   18.700  18.900 boy                          
+ 50 s7   18.900  19.100 hid                          
+ 51 s7   19.100  19.941 inside,                      
+ 52 s7   20.391  20.500 the           pause 450 ms   short
+ 53 s7   20.500  20.800 crow                         
+ 54 s7   20.800  21.100 sat                          
+ 55 s7   21.100  21.260 on                           
+ 56 s7   21.260  21.400 the                          
+ 57 s7   21.400  21.700 fence                        
+ 58 s7   21.980  22.560 and                          MODELS DISAGREE 560 ms
+ 59 s7   22.560  22.880 waited.                      
+ 60 s8   24.060  24.120 Days                         short
+ 61 s8   24.120  24.500 passed                       
+ 62 s8   24.500  24.800 like                         
+ 63 s8   24.800  25.155 that,                        
+ 64 s8   25.643  25.800 then          pause 488 ms   
+ 65 s8   25.800  26.359 weeks,                       
+ 66 s8   26.850  27.000 then          pause 491 ms   
+ 67 s8   27.000  27.300 winter                       
+ 68 s8   27.300  27.640 came.                        
+ 69 s9   28.320  28.520 The                          
+ 70 s9   28.520  28.740 other                        
+ 71 s9   28.740  29.020 birds                        
+ 72 s9   29.020  29.210 were                         
+ 73 s9   29.210  29.510 busy                         
+ 74 s9   29.510  29.950 gathering                    
+ 75 s9   29.950  30.370 seeds,                       
+ 76 s9   30.760  30.970 finding                      
+ 77 s9   30.970  31.584 shelter,                     
+ 78 s9   31.714  31.920 getting       pause 130 ms   
+ 79 s9   31.920  32.342 ready.                       
+ 80 s10  33.196  33.300 But           pause 854 ms   short
+ 81 s10  33.300  33.470 the                          
+ 82 s10  33.470  33.760 crow                         
+ 83 s10  33.760  34.140 was                          
+ 84 s10  34.140  34.500 still                        
+ 85 s10  34.500  34.680 on                           
+ 86 s10  34.680  34.840 the                          
+ 87 s10  34.840  35.291 fence,                       
+ 88 s10  35.626  36.000 still         pause 335 ms   
+ 89 s10  36.000  36.440 watching,                    
+ 90 s10  37.140  37.260 still                        short
+ 91 s10  37.260  37.700 waiting                      
+ 92 s10  37.700  38.040 for                          
+ 93 s10  38.040  38.200 its                          
+ 94 s10  38.200  38.850 revenge.                     
+ 95 s11  40.044  40.360 Every         pause 1194 ms  
+ 96 s11  40.360  40.680 day                          
+ 97 s11  40.680  41.000 it                           
+ 98 s11  41.000  41.190 got                          
+ 99 s11  41.190  41.735 thinner.                     
+100 s12  42.194  42.420 Every         pause 459 ms   
+101 s12  42.420  42.760 night                        
+102 s12  42.760  43.120 it                           
+103 s12  43.120  43.340 shook                        
+104 s12  43.340  43.750 harder                       
+105 s12  43.750  43.980 in                           
+106 s12  43.980  44.080 the                          short
+107 s12  44.080  44.460 cold,                        
+108 s12  44.860  44.545 but                          short
+109 s12  45.009  45.240 its           pause 464 ms   
+110 s12  45.240  45.620 eyes                         
+111 s12  45.620  46.160 never                        
+112 s12  46.160  46.460 left                         
+113 s12  46.460  46.720 that                         
+114 s12  46.720  47.191 door.                        
+115 s13  47.684  47.940 Until         pause 493 ms   
+116 s13  47.940  48.320 one                          
+117 s13  48.320  48.760 frozen                       
+118 s13  48.760  49.312 morning,                     
+119 s13  49.756  49.860 it            pause 444 ms   short
+120 s13  49.860  50.160 fell                         
+121 s13  50.160  50.380 off                          
+122 s13  50.380  50.560 the                          
+123 s13  50.560  50.860 fence,                       
+124 s13  51.350  51.039 and                          MODELS DISAGREE 100 ms short
+125 s13  51.504  51.740 it            pause 465 ms   
+126 s13  51.740  52.060 didn't        closure 78 ms  
+127 s13  52.060  52.200 get                          
+128 s13  52.200  52.490 up.                          
+129 s14  53.210  52.511 The                          short
+130 s14  53.340  53.830 stone         pause 829 ms   
+131 s14  53.830  54.190 never                        
+132 s14  54.190  54.480 touched                      
+133 s14  54.480  54.778 it.                          
+134 s15  55.356  55.480 The           pause 578 ms   short
+135 s15  55.480  55.840 grudge                       
+136 s15  55.840  56.269 did.                         
+137 s16  57.127  57.620 Psychologists pause 858 ms   
+138 s16  57.620  58.120 call                         MODELS DISAGREE 280 ms
+139 s16  58.120  58.390 this                         
+140 s16  58.390  59.335 rumination,                  
+141 s16  59.616  60.280 replaying     pause 281 ms   
+142 s16  60.280  60.520 the                          
+143 s16  60.520  60.880 same                         
+144 s16  60.880  61.240 hurt                         
+145 s16  61.240  61.860 again                        
+146 s16  61.860  62.140 and                          
+147 s16  62.140  62.520 again.                       
+148 s17  62.800  62.603 The                          MODELS DISAGREE 560 ms short
+149 s17  63.076  63.480 wound         pause 473 ms   
+150 s17  63.480  63.700 is                           
+151 s17  63.700  64.060 old,                         
+152 s17  64.230  64.114 but                          MODELS DISAGREE 340 ms short
+153 s17  64.513  64.730 the           pause 399 ms   
+154 s17  64.730  65.070 pain                         
+155 s17  65.070  65.410 feels                        
+156 s17  65.410  65.850 brand                        
+157 s17  65.850  66.190 new                          
+158 s17  66.190  66.650 every                        
+159 s17  66.650  67.044 day.                         
+160 s18  67.552  67.820 Holding       pause 508 ms   
+161 s18  67.820  68.020 a                            
+162 s18  68.020  68.390 grudge                       
+163 s18  68.390  68.820 doesn't                      
+164 s18  68.820  69.160 punish                       
+165 s18  69.160  69.360 the                          
+166 s18  69.360  69.500 one                          
+167 s18  69.500  69.660 who                          
+168 s18  69.660  69.910 hurt                         
+169 s18  69.910  70.210 you.                         
+170 s19  70.420  70.780 They're                      MODELS DISAGREE 320 ms
+171 s19  70.780  71.270 inside,                      
+172 s19  71.430  72.071 warm,                        MODELS DISAGREE 300 ms
+173 s19  72.202  72.410 living        pause 131 ms   
+174 s19  72.410  72.660 their                        
+175 s19  72.660  72.950 life.                        
+176 s20  73.300  73.079 The                          MODELS DISAGREE 640 ms short
+177 s20  73.641  73.920 one           pause 562 ms   
+178 s20  73.920  74.320 freezing                     
+179 s20  74.320  74.530 on                           
+180 s20  74.530  74.670 the                          
+181 s20  74.670  74.990 fence                        
+182 s20  74.990  75.900 is                           
+183 s20  75.900  76.250 you.                         
+184 s21  76.610  77.100 Send                         MODELS DISAGREE 700 ms
+185 s21  77.100  77.270 this                         
+186 s21  77.270  77.460 to                           
+187 s21  77.460  77.610 the                          
+188 s21  77.610  77.860 friend                       
+189 s21  77.860  78.080 who                          
+190 s21  78.080  78.460 still                        
+191 s21  78.460  78.880 can't                        
+192 s21  78.880  78.990 let                          short
+193 s21  78.990  79.120 it                           short
+194 s21  79.120  79.467 go.           closure 65 ms  
+195 s22  80.091  80.390 Follow        pause 624 ms   
+196 s22  80.390  80.950 Unlearn                      
+197 s22  80.950  81.200 for                          MODELS DISAGREE 100 ms
+198 s22  81.200  81.430 more                         
+199 s22  81.430  81.780 stories                      
+200 s22  81.780  82.050 like                         
+201 s22  82.050  82.489 this.                        

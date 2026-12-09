@@ -1,0 +1,71 @@
+{
+ "sections": [
+  [
+   "Hook: the stone, the grudge begins",
+   1,
+   2
+  ],
+  [
+   "The obsession: watching, attacking, waiting",
+   3,
+   7
+  ],
+  [
+   "Weeks into winter",
+   8,
+   10
+  ],
+  [
+   "The crow wastes away",
+   11,
+   12
+  ],
+  [
+   "The fall",
+   13,
+   13
+  ],
+  [
+   "The reveal: the grudge did it",
+   14,
+   15
+  ],
+  [
+   "The lesson: rumination, and it is you",
+   16,
+   20
+  ],
+  [
+   "Share line",
+   21,
+   21
+  ],
+  [
+   "Call to action (end card)",
+   22,
+   22
+  ]
+ ],
+ "voice": [
+  "- Voice **v1 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched; decoded once to work/voice_48k.wav (48 kHz mono).",
+  "- Raw recording: 81.946 s, -14.7 LUFS (as two-channel), true peak -0.6 dBTP, gated floor -84 to -97 dB, no noise reduction needed.",
+  "- Chain (work/clean_chain.txt): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +7 dB, limiter -3 dB -> clean.wav; pause edits (work/tighten.py) -> tight.wav; second gentle compressor 2.5:1 from -26 dB, +9.8 dB, limiter -3.2 dB (loudness range, lesson 28); two-channel; two-pass loudnorm -14 / -1.5, second pass **linear** (work/loud.py). No speed change.",
+  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -2.1 dBTP, loudness range 3.2 LU** (target under 3; the 1.2 s beat and the quiet lesson section keep it just over).",
+  "- Every join below is a 10 ms crossfade inside a silent run (room tone under -76 dB on clean.wav). Inserts repeat 60 ms of the room tone at the quietest point of that same pause (under -87 dB), except J4 (see its row). No word, syllable or breath was cut."
+ ],
+ "method": [
+  "- Text: the approved script, 201 words, 22 sentences (work/script.txt). Two small.en transcripts of narration.wav (with and without a prompt) match the script word for word (one has 'psychologist').",
+  "- Only small.en is on this machine (genius_habits used four models). Chunks: every named pause in tighten.py, matched to the silent run (-45 dB, 1 ms) nearest the recognisers' boundary (work/chunks_auto.py). Two chunk names were wrong on the first pass ('and | waited', 'is | you'): front-cut clips showed the pauses are 'fence | and waited' and 'fence | is you'; relabelled and re-aligned.",
+  "- Words inside a chunk: forced alignment of the script text with small.en (work/fa.py). Chunk-first words: the end of the silent run, then checked for breaths (5 chunk starts were on an in-breath and were moved to the onset after the dip: From, Every, The (other birds), still (waiting), replaying) and for clicks (It, getting: lesson 30 scan).",
+  "- Front-cut test (lesson 29) on all 200 words after the first: 59 failed at the aligner time; stepped +0.02 s until the clip opens on the word, start = that cut - 10 ms (work/frontstep.py, mkmanual.py): 45 words moved 10 to 130 ms later. Re-tested: all pass at +0.01 s except the three marked uncertain.",
+  "- Word ends: the first point after the start where the level stays under -50 dB for 80 ms (work/fix_ends.py); else the next word's start.",
+  "- Frame = floor((t0 - 0.008) x 60): never late, at most 1 frame early from the bias."
+ ],
+ "listen": [
+  "I cannot hear. Please listen once on the phone speaker and once on earbuds for:",
+  "- The 14 joins in the table above, most of all: **J1** (5.885 s, after 'never forgot.', the picture beat), **J4** (20.057 s, after 'hid inside,': the pause sits after a breath, made from 40 ms of quieter tone, so the breath now sits 0.3 s before 'the crow sat'), **J6** (39.435 s, the 1.2 s beat after 'revenge.'), **J10** (53.115 s, after 'didn't get up.'), and the cuts J7-J9 (47.4-51.3 s, 'door. / Until', 'morning, / it', 'fence, / and') where the held pauses were shortened.",
+  "- Whether the longer pauses (after 'food.', 'attacked.', 'ready.', 'revenge.', 'go.') sound natural or like dead air.",
+  "- Clicks or level steps at any join; the room tone inside the pauses was raised about 10 dB by the second compressor (now about -70 dB).",
+  "- Pumping or squashed sound from the two compressor stages, and harsh s sounds (light de-ess only)."
+ ]
+}

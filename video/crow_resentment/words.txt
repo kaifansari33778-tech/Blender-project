@@ -1,0 +1,203 @@
+Crow Resentment narration.wav (v1 (locked 2026-12-09: tightened + 3 picture beats + lead's 1.2 s beat + Memer pauses P2 P4 P5 P7 P9))  |  201 words  |  82.983 s  |  4979 frames at 60 fps
+no.  sent  frame   start    end     word            caption        how timed
+  1  s1       0    0.002   0.120  A               A              set by hand on the spectrogram
+  2  s1       6    0.120   0.360  boy             BOY            forced alignment (small.en, chunked)
+  3  s1      21    0.360   0.690  threw           THREW          forced alignment (small.en, chunked)
+  4  s1      40    0.690   0.820  a               A              set by hand on the spectrogram
+  5  s1      48    0.820   1.330  stone           STONE          forced alignment (small.en, chunked)
+  6  s1      79    1.330   1.460  at              AT             set by hand on the spectrogram
+  7  s1      87    1.460   1.580  a               A              forced alignment (small.en, chunked)
+  8  s1      94    1.580   2.070  crow.           CROW           forced alignment (small.en, chunked)
+  9  s2     152    2.545   2.673  It              IT             set by hand on the spectrogram
+ 10  s2     159    2.673   3.260  missed,         MISSED         forced alignment (small.en, chunked)
+ 11  s2     223    3.732   3.845  but             BUT            acoustic onset (end of the silent run)
+ 12  s2     230    3.845   3.972  the             THE            aligner, then moved to the acoustic onset after a dip (+13 ms)
+ 13  s2     237    3.972   4.402  crow            CROW           aligner, then moved to the acoustic onset after a dip (+20 ms)
+ 14  s2     263    4.402   4.892  never           NEVER          set by hand on the spectrogram
+ 15  s2     293    4.892   5.560  forgot.         FORGOT         forced alignment (small.en, chunked)
+ 16  s3     380    6.354   6.499  From            FROM           set by hand on the spectrogram
+ 17  s3     389    6.499   6.756  that            THAT           set by hand on the spectrogram
+ 18  s3     404    6.756   7.019  day             DAY            aligner, then moved to the acoustic onset after a dip (+67 ms) CHECK IN ROUGH REEL
+ 19  s3     420    7.019   7.229  on,             ON             set by hand on the spectrogram
+ 20  s3     433    7.229   7.589  it              IT             forced alignment (small.en, chunked)
+ 21  s3     454    7.589   7.919  stopped         STOPPED        forced alignment (small.en, chunked)
+ 22  s3     474    7.919   8.299  looking         LOOKING        set by hand on the spectrogram
+ 23  s3     497    8.299   8.569  for             FOR            set by hand on the spectrogram
+ 24  s3     513    8.569   9.030  food.           FOOD           forced alignment (small.en, chunked)
+ 25  s4     579    9.658   9.805  It              IT             acoustic onset (end of the silent run)
+ 26  s4     587    9.805   9.918  did             DID            aligner, then moved to the acoustic onset after a dip (+47 ms)
+ 27  s4     594    9.918  10.308  only            ONLY           forced alignment (small.en, chunked)
+ 28  s4     618   10.308  10.748  one             ONE            set by hand on the spectrogram
+ 29  s4     644   10.748  11.210  thing.          THING          set by hand on the spectrogram
+ 30  s5     703   11.725  11.867  It              IT             acoustic onset (end of the silent run)
+ 31  s5     711   11.867  12.295  watched         WATCHED        aligner, then moved to the acoustic onset after a dip (+22 ms)
+ 32  s5     737   12.295  12.485  the             THE            set by hand on the spectrogram
+ 33  s5     748   12.485  12.940  boy.            BOY            forced alignment (small.en, chunked)
+ 34  s6     812   13.549  13.870  Every           EVERY          set by hand on the spectrogram CHECK IN ROUGH REEL
+ 35  s6     831   13.870  14.085  time            TIME           aligner, then moved to the acoustic onset after a dip (+75 ms)
+ 36  s6     844   14.085  14.235  he              HE             set by hand on the spectrogram
+ 37  s6     853   14.235  14.475  stepped         STEPPED        forced alignment (small.en, chunked)
+ 38  s6     868   14.475  15.035  outside,        OUTSIDE        forced alignment (small.en, chunked)
+ 39  s6     901   15.035  15.515  the             THE            forced alignment (small.en, chunked)
+ 40  s6     930   15.515  15.725  crow            CROW           forced alignment (small.en, chunked)
+ 41  s6     943   15.725  16.095  dove            DOVE           set by hand on the spectrogram
+ 42  s6     965   16.095  16.405  from            FROM           forced alignment (small.en, chunked)
+ 43  s6     983   16.405  16.515  the             THE            set by hand on the spectrogram
+ 44  s6     990   16.515  16.885  sky             SKY            forced alignment (small.en, chunked)
+ 45  s6    1012   16.885  17.095  and             AND            set by hand on the spectrogram
+ 46  s6    1025   17.095  17.740  attacked.       ATTACKED       forced alignment (small.en, chunked)
+ 47  s7    1108   18.481  18.561  When            WHEN           acoustic onset (end of the silent run)
+ 48  s7    1113   18.561  18.681  the             THE            forced alignment (small.en, chunked)
+ 49  s7    1120   18.681  18.901  boy             BOY            forced alignment (small.en, chunked)
+ 50  s7    1133   18.901  19.101  hid             HID            forced alignment (small.en, chunked)
+ 51  s7    1145   19.101  19.990  inside,         INSIDE         forced alignment (small.en, chunked)
+ 52  s7    1222   20.391  20.527  the             THE            acoustic onset (end of the silent run)
+ 53  s7    1231   20.527  20.841  crow            CROW           aligner, then moved to the acoustic onset after a dip (+56 ms)
+ 54  s7    1249   20.841  21.121  sat             SAT            set by hand on the spectrogram
+ 55  s7    1266   21.121  21.251  on              ON             set by hand on the spectrogram
+ 56  s7    1274   21.251  21.391  the             THE            forced alignment (small.en, chunked)
+ 57  s7    1282   21.391  21.900  fence           FENCE          forced alignment (small.en, chunked)
+ 58  s7    1345   22.429  22.549  and             AND            acoustic onset (end of the silent run)
+ 59  s7    1352   22.549  23.110  waited.         WAITED         forced alignment (small.en, chunked)
+ 60  s8    1426   23.786  24.216  Days            DAYS           acoustic onset (end of the silent run)
+ 61  s8    1452   24.216  24.596  passed          PASSED         set by hand on the spectrogram CHECK IN ROUGH REEL
+ 62  s8    1475   24.596  24.847  like            LIKE           set by hand on the spectrogram
+ 63  s8    1490   24.847  25.190  that,           THAT           aligner, then moved to the acoustic onset after a dip (+41 ms)
+ 64  s8    1538   25.643  25.783  then            THEN           acoustic onset (end of the silent run)
+ 65  s8    1546   25.783  26.390  weeks,          WEEKS          forced alignment (small.en, chunked)
+ 66  s8    1610   26.850  26.990  then            THEN           acoustic onset (end of the silent run)
+ 67  s8    1618   26.990  27.422  winter          WINTER         forced alignment (small.en, chunked)
+ 68  s8    1644   27.422  27.810  came.           CAME           set by hand on the spectrogram
+ 69  s9    1705   28.433  28.546  The             THE            set by hand on the spectrogram
+ 70  s9    1712   28.546  28.736  other           OTHER          set by hand on the spectrogram
+ 71  s9    1723   28.736  29.016  birds           BIRDS          forced alignment (small.en, chunked)
+ 72  s9    1740   29.016  29.216  were            WERE           forced alignment (small.en, chunked)
+ 73  s9    1752   29.216  29.496  busy            BUSY           forced alignment (small.en, chunked)
+ 74  s9    1769   29.496  29.906  gathering       GATHERING      forced alignment (small.en, chunked)
+ 75  s9    1793   29.906  30.450  seeds,          SEEDS          set by hand on the spectrogram CHECK IN ROUGH REEL
+ 76  s9    1826   30.450  30.916  finding         FINDING        aligner, then moved to the acoustic onset after a dip (-6 ms)
+ 77  s9    1854   30.916  31.610  shelter,        SHELTER        forced alignment (small.en, chunked)
+ 78  s9    1904   31.747  31.944  getting         GETTING        set by hand on the spectrogram
+ 79  s9    1916   31.944  32.370  ready.          READY          set by hand on the spectrogram
+ 80  s10   1991   33.196  33.307  But             BUT            acoustic onset (end of the silent run)
+ 81  s10   1997   33.307  33.436  the             THE            aligner, then moved to the acoustic onset after a dip (+11 ms)
+ 82  s10   2005   33.436  33.766  crow            CROW           forced alignment (small.en, chunked)
+ 83  s10   2025   33.766  34.156  was             WAS            set by hand on the spectrogram
+ 84  s10   2048   34.156  34.496  still           STILL          forced alignment (small.en, chunked)
+ 85  s10   2069   34.496  34.676  on              ON             forced alignment (small.en, chunked)
+ 86  s10   2080   34.676  34.816  the             THE            forced alignment (small.en, chunked)
+ 87  s10   2088   34.816  35.320  fence,          FENCE          forced alignment (small.en, chunked)
+ 88  s10   2137   35.626  36.006  still           STILL          acoustic onset (end of the silent run)
+ 89  s10   2159   36.006  36.630  watching,       WATCHING       forced alignment (small.en, chunked)
+ 90  s10   2212   36.890  37.264  still           STILL          set by hand on the spectrogram
+ 91  s10   2235   37.264  37.704  waiting         WAITING        forced alignment (small.en, chunked)
+ 92  s10   2261   37.704  38.044  for             FOR            forced alignment (small.en, chunked)
+ 93  s10   2282   38.044  38.184  its             ITS            forced alignment (small.en, chunked)
+ 94  s10   2290   38.184  38.880  revenge.        REVENGE        forced alignment (small.en, chunked)
+ 95  s11   2402   40.044  40.374  Every           EVERY          acoustic onset (end of the silent run)
+ 96  s11   2421   40.374  40.684  day             DAY            set by hand on the spectrogram
+ 97  s11   2440   40.684  41.040  it              IT             forced alignment (small.en, chunked)
+ 98  s11   2461   41.040  41.204  got             GOT            aligner, then moved to the acoustic onset after a dip (+36 ms)
+ 99  s11   2471   41.204  41.760  thinner.        THINNER        forced alignment (small.en, chunked)
+100  s12   2531   42.194  42.444  Every           EVERY          acoustic onset (end of the silent run)
+101  s12   2546   42.444  42.754  night           NIGHT          set by hand on the spectrogram
+102  s12   2564   42.754  43.114  it              IT             forced alignment (small.en, chunked)
+103  s12   2586   43.114  43.366  shook           SHOOK          forced alignment (small.en, chunked)
+104  s12   2601   43.366  43.844  harder          HARDER         aligner, then moved to the acoustic onset after a dip (+12 ms)
+105  s12   2630   43.844  43.974  in              IN             set by hand on the spectrogram
+106  s12   2637   43.974  44.093  the             THE            forced alignment (small.en, chunked)
+107  s12   2645   44.093  44.570  cold,           COLD           aligner, then moved to the acoustic onset after a dip (+19 ms)
+108  s12   2700   45.009  45.089  but             BUT            acoustic onset (end of the silent run)
+109  s12   2704   45.089  45.229  its             ITS            forced alignment (small.en, chunked)
+110  s12   2713   45.229  45.679  eyes            EYES           forced alignment (small.en, chunked)
+111  s12   2740   45.679  46.219  never           NEVER          set by hand on the spectrogram
+112  s12   2772   46.219  46.551  left            LEFT           set by hand on the spectrogram
+113  s12   2792   46.551  46.818  that            THAT           aligner, then moved to the acoustic onset after a dip (+82 ms)
+114  s12   2808   46.818  47.220  door.           DOOR           aligner, then moved to the acoustic onset after a dip (+69 ms)
+115  s13   2860   47.684  47.924  Until           UNTIL          acoustic onset (end of the silent run)
+116  s13   2874   47.924  48.324  one             ONE            forced alignment (small.en, chunked)
+117  s13   2898   48.324  48.794  frozen          FROZEN         forced alignment (small.en, chunked)
+118  s13   2927   48.794  49.340  morning,        MORNING        set by hand on the spectrogram
+119  s13   2984   49.756  49.847  it              IT             acoustic onset (end of the silent run)
+120  s13   2990   49.847  50.156  fell            FELL           aligner, then moved to the acoustic onset after a dip (-9 ms)
+121  s13   3008   50.156  50.436  off             OFF            forced alignment (small.en, chunked)
+122  s13   3025   50.436  50.536  the             THE            aligner, then moved to the acoustic onset after a dip (+40 ms)
+123  s13   3031   50.536  51.070  fence,          FENCE          forced alignment (small.en, chunked)
+124  s13   3089   51.504  51.614  and             AND            acoustic onset (end of the silent run)
+125  s13   3096   51.614  51.790  it              IT             set by hand on the spectrogram
+126  s13   3106   51.790  52.084  didn't          DIDN'T         aligner, then moved to the acoustic onset after a dip (+86 ms)
+127  s13   3124   52.084  52.204  get             GET            forced alignment (small.en, chunked)
+128  s13   3131   52.204  52.540  up.             UP             forced alignment (small.en, chunked)
+129  s14   3199   53.340  53.440  The             THE            acoustic onset (end of the silent run)
+130  s14   3205   53.440  53.840  stone           STONE          forced alignment (small.en, chunked)
+131  s14   3229   53.840  54.264  never           NEVER          forced alignment (small.en, chunked)
+132  s14   3255   54.264  54.630  touched         TOUCHED        aligner, then moved to the acoustic onset after a dip (+64 ms)
+133  s14   3277   54.630  54.800  it.             IT             set by hand on the spectrogram CHECK IN ROUGH REEL
+134  s15   3320   55.356  55.534  The             THE            acoustic onset (end of the silent run)
+135  s15   3331   55.534  55.990  grudge          GRUDGE         aligner, then moved to the acoustic onset after a dip (+78 ms)
+136  s15   3358   55.990  56.310  did.            DID            aligner, then moved to the acoustic onset after a dip (+74 ms)
+137  s16   3427   57.127  57.807  Psychologists   PSYCHOLOGISTS  acoustic onset (end of the silent run)
+138  s16   3467   57.807  58.127  call            CALL           forced alignment (small.en, chunked)
+139  s16   3487   58.127  58.387  this            THIS           forced alignment (small.en, chunked)
+140  s16   3502   58.387  59.380  rumination,     RUMINATION     forced alignment (small.en, chunked)
+141  s16   3587   59.803  60.366  replaying       REPLAYING      set by hand on the spectrogram
+142  s16   3621   60.366  60.516  the             THE            set by hand on the spectrogram
+143  s16   3630   60.516  60.926  same            SAME           forced alignment (small.en, chunked)
+144  s16   3655   60.926  61.276  hurt            HURT           set by hand on the spectrogram
+145  s16   3676   61.276  61.856  again           AGAIN          forced alignment (small.en, chunked)
+146  s16   3710   61.856  62.136  and             AND            forced alignment (small.en, chunked)
+147  s16   3727   62.136  62.650  again.          AGAIN          forced alignment (small.en, chunked)
+148  s17   3784   63.076  63.176  The             THE            acoustic onset (end of the silent run)
+149  s17   3790   63.176  63.566  wound           WOUND          forced alignment (small.en, chunked)
+150  s17   3813   63.566  63.726  is              IS             set by hand on the spectrogram
+151  s17   3823   63.726  64.140  old,            OLD            set by hand on the spectrogram
+152  s17   3870   64.513  64.616  but             BUT            acoustic onset (end of the silent run)
+153  s17   3876   64.616  64.759  the             THE            aligner, then moved to the acoustic onset after a dip (+23 ms)
+154  s17   3885   64.759  65.163  pain            PAIN           aligner, then moved to the acoustic onset after a dip (+46 ms)
+155  s17   3909   65.163  65.423  feels           FEELS          set by hand on the spectrogram
+156  s17   3924   65.423  65.843  brand           BRAND          set by hand on the spectrogram
+157  s17   3950   65.843  66.193  new             NEW            set by hand on the spectrogram
+158  s17   3971   66.193  66.663  every           EVERY          forced alignment (small.en, chunked)
+159  s17   3999   66.663  67.080  day.            DAY            set by hand on the spectrogram
+160  s18   4052   67.552  67.812  Holding         HOLDING        acoustic onset (end of the silent run)
+161  s18   4068   67.812  68.012  a               A              forced alignment (small.en, chunked)
+162  s18   4080   68.012  68.483  grudge          GRUDGE         forced alignment (small.en, chunked)
+163  s18   4108   68.483  68.872  doesn't         DOESN'T        aligner, then moved to the acoustic onset after a dip (+71 ms)
+164  s18   4131   68.872  69.152  punish          PUNISH         forced alignment (small.en, chunked)
+165  s18   4148   69.152  69.352  the             THE            forced alignment (small.en, chunked)
+166  s18   4160   69.352  69.512  one             ONE            forced alignment (small.en, chunked)
+167  s18   4170   69.512  69.672  who             WHO            forced alignment (small.en, chunked)
+168  s18   4179   69.672  69.941  hurt            HURT           forced alignment (small.en, chunked)
+169  s18   4195   69.941  70.230  you.            YOU            aligner, then moved to the acoustic onset after a dip (+49 ms)
+170  s19   4235   70.606  70.806  They're         THEY'RE        acoustic onset (end of the silent run)
+171  s19   4247   70.806  71.460  inside,         INSIDE         forced alignment (small.en, chunked)
+172  s19   4294   71.586  72.120  warm,           WARM           acoustic onset (end of the silent run)
+173  s19   4331   72.202  72.512  living          LIVING         acoustic onset (end of the silent run)
+174  s19   4350   72.512  72.642  their           THEIR          set by hand on the spectrogram
+175  s19   4358   72.642  73.110  life.           LIFE           forced alignment (small.en, chunked)
+176  s20   4417   73.641  73.721  The             THE            acoustic onset (end of the silent run)
+177  s20   4422   73.721  73.931  one             ONE            forced alignment (small.en, chunked)
+178  s20   4435   73.931  74.321  freezing        FREEZING       set by hand on the spectrogram
+179  s20   4458   74.321  74.541  on              ON             forced alignment (small.en, chunked)
+180  s20   4471   74.541  74.661  the             THE            forced alignment (small.en, chunked)
+181  s20   4479   74.661  75.260  fence           FENCE          forced alignment (small.en, chunked)
+182  s20   4546   75.779  75.919  is              IS             acoustic onset (end of the silent run)
+183  s20   4554   75.919  76.390  you.            YOU            forced alignment (small.en, chunked) CHECK IN ROUGH REEL
+184  s21   4611   76.870  77.090  Send            SEND           acoustic onset (end of the silent run)
+185  s21   4624   77.090  77.270  this            THIS           forced alignment (small.en, chunked)
+186  s21   4635   77.270  77.470  to              TO             forced alignment (small.en, chunked)
+187  s21   4647   77.470  77.610  the             THE            forced alignment (small.en, chunked)
+188  s21   4656   77.610  77.880  friend          FRIEND         forced alignment (small.en, chunked)
+189  s21   4672   77.880  78.090  who             WHO            set by hand on the spectrogram
+190  s21   4684   78.090  78.520  still           STILL          forced alignment (small.en, chunked)
+191  s21   4710   78.520  78.870  can't           CAN'T          set by hand on the spectrogram
+192  s21   4731   78.870  79.030  let             LET            forced alignment (small.en, chunked)
+193  s21   4741   79.030  79.158  it              IT             set by hand on the spectrogram CHECK IN ROUGH REEL
+194  s21   4749   79.158  79.500  go.             GO             aligner, then moved to the acoustic onset after a dip (+28 ms)
+195  s22   4804   80.091  80.391  Follow          FOLLOW         acoustic onset (end of the silent run)
+196  s22   4822   80.391  80.911  Unlearn         UNLEARN        forced alignment (small.en, chunked)
+197  s22   4854   80.911  81.211  for             FOR            forced alignment (small.en, chunked)
+198  s22   4872   81.211  81.461  more            MORE           forced alignment (small.en, chunked)
+199  s22   4887   81.461  81.841  stories         STORIES        set by hand on the spectrogram
+200  s22   4909   81.841  82.126  like            LIKE           set by hand on the spectrogram
+201  s22   4927   82.126  82.520  this.           THIS           aligner, then moved to the acoustic onset after a dip (+55 ms)
