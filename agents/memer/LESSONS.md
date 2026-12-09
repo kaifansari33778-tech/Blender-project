@@ -42,3 +42,9 @@ Add what worked and what failed after every job. Newest at the bottom.
 - The user suggested a tally; crab_pulls already uses scratched tally marks as its running format, so the repeat rule moved it to a 5-bulb fairy-light counter whose last return becomes a "charging" battery. Lesson: check the gag log before accepting a suggested running format, and offer the suggestion as the alternative.
 - Payoff built from a silent co-star (the cat) mirroring each habit with a true cat behaviour; risk: background mirrors must be drawn big (25%+ width) or the payoff fails.
 - Fact flags matter for listicles: the messy-desk study (Vohs 2013) failed a 2019 replication; the night-owl study also says under 7 h sleep hurts, so never draw "no sleep = smart".
+
+## 2026-12-09: crow_resentment meme plan (video/crow_resentment/meme_plan.md)
+- First fable with a sincere moral: 12 gags, 11 of them before the turn (38.4 s); everything from "thinner" to "is you" is quiet; one light payoff at the CTA.
+- Running gag built from the hero's own true body language (a bird's one-eye head tilt, "the lock-on") instead of a counter; its last return turns sincere ("eyes never left that door"), and the payoff is a person copying the pose. Lesson: for animal heroes, look for a true species behaviour first.
+- Fact trap: the viral "crows hold grudges for 17 years" is unpublished data that actually says the scolding FADED by 2023. Check the primary source behind every viral animal fact before it reaches a label.
+- Plants that pay off sincerely (the stone, the window, the fence composition) are not gags; list them apart so the Director draws them but nobody plays them for laughs.

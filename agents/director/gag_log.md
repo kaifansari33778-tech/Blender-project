@@ -70,3 +70,14 @@ Read before planning a new video's gags; do not repeat a running joke or a speci
 | Genius Habits (PLANNED, lead) | 2026-12-09 | "talk to yourself" | side-eye | cat on the bed | the cat's long side-eye at the hero lecturing his own hand |
 | Genius Habits (PLANNED, Director additions) | 2026-12-09 | "And number one" | expectation flip | the bulb that does not light | bulb 5 stays dark; the cat tilts its head at it |
 | Genius Habits (PLANNED, Director additions) | 2026-12-09 | "you enjoy being alone" | contradiction | party squeeze | the line over him packed among laughing friends |
+| Crow Resentment (PLANNED, Memer meme_plan.md) | 2026-12-09 | "crow" / "missed" (frame 0) | calm vs wrong | no-flinch + first lock-on | stone whips past, not one feather moves; head follows the stone, then snaps one eye onto the boy |
+| Crow Resentment (PLANNED) | 2026-12-09 | "never forgot" | literal + mock-solemn | membrane shutter | push into the eye, the boy's face reflected; third eyelid sweeps like a camera shutter |
+| Crow Resentment (PLANNED) | 2026-12-09 | "stopped looking for food" | calm vs wrong | worm on toes | a fat worm crawls over the crow's toes, stops, leaves; the head never dips |
+| Crow Resentment (PLANNED) | 2026-12-09 | "It watched the boy" (b) | machine-like | security-camera head track | the head follows the boy in hard 2 f steps and stops when he stops |
+| Crow Resentment (PLANNED) | 2026-12-09 | "dove" / "attacked" | slapstick | umbrella, red cap | dive from behind; umbrella inside out, red cap flies; door slams, cap spins on the step |
+| Crow Resentment (PLANNED) | 2026-12-09 | "hid inside" | reveal | jump-scare window peek | the boy peeks through the curtain; the crow's one eye fills the gap at the glass; curtain snaps shut |
+| Crow Resentment (PLANNED) | 2026-12-09 | "sat on the fence" ... "revenge", "friend" | running gag + payoff | THE LOCK-ON (one-eye head-snap) | snaps at the door handle (a milk bottle), a leaf (false alarm), the window (a seed feeder); sincere slow version at "eyes never left that door"; payoff: a café friend does the same snap at the door bell |
+| Crow Resentment (PLANNED) | 2026-12-09 | "Days" / "weeks" / "winter" | time-lapse wait | locked camera | light swings, a snail crosses its tail, leaves bury it, snow falls; the crow never moves |
+| Crow Resentment (PLANNED) | 2026-12-09 | "busy" / "getting ready" | double-take + group leaving | jay, roost flock | a jay with an acorn follows its stare, double-takes, leaves; the crow flock streams off to the winter roost |
+| Crow Resentment (PLANNED) | 2026-12-09 | "still" x3 (b) | rule of three | snow cap | three identical shots, the snow cap on its head grows |
+| Crow Resentment (PLANNED) | 2026-12-09 | "revenge" | words vs reality + mock-epic | seed feeder | heroic low-angle lock-on; reverse: the smiling boy hangs a bird feeder; the other birds eat, the crow glares on |
