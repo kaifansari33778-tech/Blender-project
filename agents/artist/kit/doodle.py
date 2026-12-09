@@ -12,7 +12,7 @@ INK = 0xFF392D34                 # dark purple-brown, measured from the referenc
 ARM_JOIN = True                   # paint the sleeve into the body where the arm leaves it (False: keep the arm's own contour; close-ups)
 HAIR_SHINE = 70                  # the light streak on hair (0 = none; the close-up look paints it instead)
 OUT, INN, FACE = 8.5, 5.0, 5.0   # outer contour, inner line, face line: about 5% / 3% / 2.5% of the head width (68-70)
-FONTS = r"C:\Windows\Fonts"
+FONTS = r"C:\Windows\Fonts" if os.name == "nt" else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "fonts")  # Linux: project fonts/ holds stand-ins under the Windows file names
 
 # ------------------------------------------------------------ small helpers
 def C(h, a=255):
