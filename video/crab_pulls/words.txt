@@ -1,0 +1,192 @@
+Crab Pulls narration.wav  |  190 words  |  67.317 s  |  4039 frames at 60 fps
+no.  sent  frame   start    end     word            caption        how timed
+  1  s1       0    0.012   0.140  A               A              acoustic onset
+  2  s1       7    0.140   0.570  fisherman       FISHERMAN      aligner median of 4
+  3  s1      33    0.570   0.890  catches         CATCHES        set by hand on the spectrogram CHECK IN ROUGH REEL
+  4  s1      52    0.890   1.450  crabs           CRABS          set by hand on the spectrogram
+  5  s1      86    1.450   1.790  and             AND            aligner median of 4
+  6  s1     106    1.790   2.130  throws          THROWS         aligner median of 4
+  7  s1     127    2.130   2.330  them            THEM           set by hand on the spectrogram
+  8  s1     139    2.330   2.420  in              IN             set by hand on the spectrogram
+  9  s1     144    2.420   2.570  a               A              aligner median of 4
+ 10  s1     153    2.570   2.970  bucket,         BUCKET         aligner, then moved to the acoustic onset after a dip (+20 ms)
+ 11  s1     188    3.154   3.374  no              NO             acoustic onset
+ 12  s1     201    3.374   3.720  lid,            LID            set by hand on the spectrogram
+ 13  s1     232    3.877   4.117  nothing         NOTHING        acoustic onset
+ 14  s1     246    4.117   4.350  on              ON             aligner median of 4
+ 15  s1     260    4.350   4.680  top.            TOP            aligner, then moved to the acoustic onset after a dip (+33 ms)
+ 16  s2     302    5.047   5.159  A               A              set by hand on the spectrogram
+ 17  s2     309    5.159   5.339  man             MAN            aligner median of 4
+ 18  s2     319    5.339   5.669  walking         WALKING        aligner median of 4
+ 19  s2     339    5.669   6.160  past            PAST           set by hand on the spectrogram
+ 20  s2     369    6.160   6.740  asks,           ASKS           set by hand on the spectrogram
+ 21  s2     415    6.939   7.199  aren't          AREN'T         acoustic onset
+ 22  s2     431    7.199   7.249  you             YOU            set by hand on the spectrogram
+ 23  s2     434    7.249   7.549  scared          SCARED         aligner median of 4
+ 24  s2     452    7.549   7.829  they'll         THEY'LL        aligner median of 4
+ 25  s2     469    7.829   8.039  climb           CLIMB          aligner median of 4
+ 26  s2     481    8.039   8.400  out?            OUT?           set by hand on the spectrogram
+ 27  s3     522    8.722   8.832  The             THE            acoustic onset
+ 28  s3     529    8.832   9.262  fisherman       FISHERMAN      aligner median of 4
+ 29  s3     555    9.262   9.920  smiles,         SMILES         set by hand on the spectrogram CHECK IN ROUGH REEL
+ 30  s3     610   10.190  10.390  just            JUST           acoustic onset
+ 31  s3     622   10.390  10.910  watch.          WATCH          aligner median of 4
+ 32  s4     698   11.654  11.931  One             ONE            acoustic onset
+ 33  s4     715   11.931  12.234  crab            CRAB           aligner, then moved to the acoustic onset after a dip (+67 ms)
+ 34  s4     733   12.234  12.693  starts          STARTS         aligner median of 4
+ 35  s4     761   12.693  13.250  climbing,       CLIMBING       aligner, then moved to the acoustic onset after a dip (+89 ms)
+ 36  s4     801   13.367  13.757  claw            CLAW           acoustic onset CHECK IN ROUGH REEL
+ 37  s4     824   13.757  14.229  over            OVER           aligner median of 4
+ 38  s4     853   14.229  14.700  claw,           CLAW           aligner, then moved to the acoustic onset after a dip (+62 ms)
+ 39  s4     894   14.909  15.219  almost          ALMOST         acoustic onset
+ 40  s4     912   15.219  15.408  at              AT             set by hand on the spectrogram
+ 41  s4     924   15.408  15.529  the             THE            aligner, then moved to the acoustic onset after a dip (-11 ms)
+ 42  s4     931   15.529  15.910  top.            TOP            aligner, then moved to the acoustic onset after a dip (-20 ms)
+ 43  s5     981   16.359  16.603  Then            THEN           set by hand on the spectrogram
+ 44  s5     995   16.603  17.220  another         ANOTHER        aligner median of 4
+ 45  s5    1032   17.220  17.493  crab            CRAB           aligner, then moved to the acoustic onset after a dip (+87 ms)
+ 46  s5    1049   17.493  17.883  grabs           GRABS          aligner median of 4
+ 47  s5    1072   17.883  18.073  his             HIS            aligner median of 4
+ 48  s5    1083   18.073  18.550  leg             LEG            aligner median of 4
+ 49  s5    1121   18.706  18.931  and             AND            acoustic onset
+ 50  s5    1135   18.931  19.146  pulls           PULLS          aligner, then moved to the acoustic onset after a dip (+85 ms)
+ 51  s5    1148   19.146  19.366  him             HIM            set by hand on the spectrogram
+ 52  s5    1161   19.366  19.652  back            BACK           aligner median of 4
+ 53  s5    1178   19.652  20.020  down.           DOWN           aligner, then moved to the acoustic onset after a dip (+86 ms)
+ 54  s6    1216   20.288  20.368  He              HE             acoustic onset
+ 55  s6    1221   20.368  20.608  tries           TRIES          aligner median of 4
+ 56  s6    1236   20.608  21.100  again,          AGAIN          set by hand on the spectrogram
+ 57  s6    1276   21.278  21.538  higher          HIGHER         acoustic onset
+ 58  s6    1291   21.538  21.838  this            THIS           aligner median of 4
+ 59  s6    1309   21.838  22.150  time.           TIME           aligner, then moved to the acoustic onset after a dip (+70 ms)
+ 60  s7    1344   22.409  22.824  Three           THREE          acoustic onset
+ 61  s7    1368   22.824  23.253  crabs           CRABS          aligner, then moved to the acoustic onset after a dip (+65 ms)
+ 62  s7    1394   23.253  23.449  grab            GRAB           aligner, then moved to the acoustic onset after a dip (+94 ms)
+ 63  s7    1406   23.449  23.710  him,            HIM            aligner median of 4
+ 64  s7    1437   23.960  24.260  down            DOWN           acoustic onset
+ 65  s7    1455   24.260  24.430  he              HE             set by hand on the spectrogram
+ 66  s7    1465   24.430  24.940  goes.           GOES           aligner median of 4
+ 67  s8    1536   25.621  25.941  None            NONE           acoustic onset
+ 68  s8    1555   25.941  26.041  of              OF             set by hand on the spectrogram
+ 69  s8    1561   26.041  26.201  them            THEM           aligner median of 4
+ 70  s8    1571   26.201  26.381  can             CAN            aligner median of 4
+ 71  s8    1582   26.381  26.561  get             GET            aligner median of 4
+ 72  s8    1593   26.561  26.860  out             OUT            set by hand on the spectrogram
+ 73  s8    1632   27.210  27.361  and             AND            set by hand on the spectrogram
+ 74  s8    1641   27.361  27.621  none            NONE           aligner median of 4
+ 75  s8    1656   27.621  27.776  of              OF             set by hand on the spectrogram
+ 76  s8    1666   27.776  27.951  them            THEM           aligner, then moved to the acoustic onset after a dip (+25 ms)
+ 77  s8    1676   27.951  28.131  will            WILL           aligner median of 4
+ 78  s8    1687   28.131  28.301  let             LET            aligner median of 4
+ 79  s8    1697   28.301  28.631  one             ONE            aligner median of 4
+ 80  s8    1717   28.631  29.160  leave.          LEAVE          set by hand on the spectrogram
+ 81  s9    1768   29.491  29.781  That's          THAT'S         acoustic onset
+ 82  s9    1786   29.781  29.941  why             WHY            aligner median of 4
+ 83  s9    1795   29.941  30.091  I               I              aligner median of 4
+ 84  s9    1804   30.091  30.291  don't           DON'T          aligner median of 4
+ 85  s9    1816   30.291  30.411  need            NEED           aligner median of 4
+ 86  s9    1824   30.411  30.521  a               A              aligner median of 4
+ 87  s9    1830   30.521  30.950  lid,            LID            aligner median of 4
+ 88  s9    1865   31.100  31.220  the             THE            acoustic onset
+ 89  s9    1872   31.220  31.620  fisherman       FISHERMAN      aligner median of 4
+ 90  s9    1896   31.620  32.030  says.           SAYS           set by hand on the spectrogram CHECK IN ROUGH REEL
+ 91  s10   1936   32.290  32.427  They            THEY           acoustic onset
+ 92  s10   1945   32.427  32.625  keep            KEEP           aligner, then moved to the acoustic onset after a dip (+37 ms)
+ 93  s10   1957   32.625  32.860  each            EACH           set by hand on the spectrogram
+ 94  s10   1971   32.860  33.000  other           OTHER          set by hand on the spectrogram
+ 95  s10   1979   33.000  33.390  in.             IN             aligner median of 4 CHECK IN ROUGH REEL
+ 96  s11   2030   33.843  34.173  People          PEOPLE         acoustic onset
+ 97  s11   2049   34.173  34.393  do              DO             set by hand on the spectrogram
+ 98  s11   2063   34.393  34.543  the             THE            aligner median of 4
+ 99  s11   2072   34.543  34.833  same            SAME           aligner median of 4
+100  s11   2089   34.833  35.300  thing.          THING          set by hand on the spectrogram
+101  s12   2133   35.574  35.664  You             YOU            acoustic onset
+102  s12   2139   35.664  35.960  start           START          aligner median of 4
+103  s12   2157   35.960  36.174  going           GOING          aligner, then moved to the acoustic onset after a dip (+66 ms)
+104  s12   2169   36.174  36.274  to              TO             set by hand on the spectrogram
+105  s12   2175   36.274  36.374  the             THE            aligner median of 4
+106  s12   2181   36.374  36.770  gym.            GYM            aligner median of 4
+107  s13   2219   36.998  37.178  Who             WHO            acoustic onset
+108  s13   2230   37.178  37.258  are             ARE            set by hand on the spectrogram
+109  s13   2235   37.258  37.381  you             YOU            set by hand on the spectrogram
+110  s13   2242   37.381  37.638  trying          TRYING         aligner, then moved to the acoustic onset after a dip (-7 ms)
+111  s13   2257   37.638  37.798  to              TO             set by hand on the spectrogram
+112  s13   2267   37.798  38.450  impress?        IMPRESS?       aligner median of 4
+113  s14   2324   38.757  38.857  You             YOU            acoustic onset
+114  s14   2330   38.857  39.107  start           START          aligner median of 4
+115  s14   2345   39.107  39.247  a               A              set by hand on the spectrogram
+116  s14   2354   39.247  39.800  business.       BUSINESS       aligner median of 4
+117  s15   2400   40.023  40.173  That            THAT           acoustic onset
+118  s15   2409   40.173  40.543  never           NEVER          aligner median of 4
+119  s15   2432   40.543  41.110  works.          WORKS          set by hand on the spectrogram
+120  s16   2484   41.424  41.514  You             YOU            acoustic onset
+121  s16   2490   41.514  41.764  start           START          aligner median of 4
+122  s16   2505   41.764  42.194  reading,        READING        aligner median of 4
+123  s16   2531   42.194  43.080  saving,         SAVING         aligner median of 4
+124  s16   2590   43.191  43.820  changing.       CHANGING       acoustic onset
+125  s17   2644   44.080  44.190  You             YOU            acoustic onset
+126  s17   2650   44.190  44.378  think           THINK          aligner median of 4
+127  s17   2662   44.378  44.617  you're          YOU'RE         aligner, then moved to the acoustic onset after a dip (+8 ms)
+128  s17   2676   44.617  44.830  better          BETTER         aligner, then moved to the acoustic onset after a dip (+17 ms)
+129  s17   2689   44.830  44.970  than            THAN           set by hand on the spectrogram
+130  s17   2697   44.970  45.160  us              US             aligner median of 4
+131  s17   2709   45.160  45.520  now?            NOW?           aligner median of 4
+132  s18   2769   46.170  46.400  That's          THAT'S         acoustic onset
+133  s18   2783   46.400  46.590  not             NOT            aligner median of 4
+134  s18   2794   46.590  47.050  hate.           HATE           set by hand on the spectrogram
+135  s19   2837   47.304  47.570  That's          THAT'S         acoustic onset
+136  s19   2853   47.570  47.767  the             THE            aligner, then moved to the acoustic onset after a dip (+6 ms)
+137  s19   2865   47.767  48.170  bucket.         BUCKET         aligner, then moved to the acoustic onset after a dip (+103 ms)
+138  s20   2942   49.053  49.182  When            WHEN           set by hand on the spectrogram
+139  s20   2950   49.182  49.411  you             YOU            aligner median of 4
+140  s20   2964   49.411  49.943  climb,          CLIMB          aligner, then moved to the acoustic onset after a dip (+59 ms)
+141  s20   3002   50.054  50.224  you             YOU            acoustic onset
+142  s20   3012   50.224  50.584  remind          REMIND         aligner median of 4
+143  s20   3034   50.584  50.824  them            THEM           aligner median of 4
+144  s20   3048   50.824  51.130  they            THEY           aligner median of 4
+145  s20   3067   51.130  51.311  could           COULD          aligner, then moved to the acoustic onset after a dip (+46 ms)
+146  s20   3078   51.311  51.624  climb           CLIMB          aligner, then moved to the acoustic onset after a dip (+37 ms)
+147  s20   3096   51.624  52.093  too.            TOO            set by hand on the spectrogram
+148  s21   3139   52.328  52.458  And             AND            acoustic onset
+149  s21   3147   52.458  52.678  that            THAT           aligner median of 4
+150  s21   3160   52.678  53.008  hurts           HURTS          aligner median of 4
+151  s21   3180   53.008  53.308  more            MORE           set by hand on the spectrogram
+152  s21   3198   53.308  53.518  than            THAN           set by hand on the spectrogram
+153  s21   3210   53.518  53.818  watching        WATCHING       aligner median of 4
+154  s21   3228   53.818  54.028  you             YOU            set by hand on the spectrogram
+155  s21   3241   54.028  54.453  fall.           FALL           set by hand on the spectrogram
+156  s22   3288   54.809  55.062  So              SO             acoustic onset
+157  s22   3303   55.062  55.408  keep            KEEP           aligner, then moved to the acoustic onset after a dip (+73 ms)
+158  s22   3324   55.408  55.963  climbing,       CLIMBING       aligner, then moved to the acoustic onset after a dip (+89 ms)
+159  s22   3368   56.149  56.337  not             NOT            set by hand on the spectrogram
+160  s22   3379   56.337  56.470  to              TO             aligner, then moved to the acoustic onset after a dip (+37 ms)
+161  s22   3387   56.470  56.610  leave           LEAVE          aligner median of 4
+162  s22   3396   56.610  56.780  them            THEM           aligner median of 4
+163  s22   3406   56.780  57.373  behind,         BEHIND         aligner median of 4
+164  s22   3452   57.553  57.633  but             BUT            acoustic onset
+165  s22   3457   57.633  57.803  to              TO             aligner, then moved to the acoustic onset after a dip (-10 ms)
+166  s22   3467   57.803  58.033  show            SHOW           aligner median of 4
+167  s22   3481   58.033  58.307  them            THEM           aligner median of 4
+168  s22   3497   58.307  58.481  the             THE            aligner, then moved to the acoustic onset after a dip (+64 ms)
+169  s22   3508   58.481  58.783  top             TOP            aligner, then moved to the acoustic onset after a dip (+28 ms)
+170  s22   3526   58.783  59.113  is              IS             aligner median of 4
+171  s22   3546   59.113  59.623  real.           REAL           set by hand on the spectrogram
+172  s23   3599   60.001  60.089  And             AND            set by hand on the spectrogram
+173  s23   3604   60.089  60.199  if              IF             aligner median of 4
+174  s23   3611   60.199  60.552  someone         SOMEONE        aligner median of 4
+175  s23   3632   60.552  60.759  pulls           PULLS          set by hand on the spectrogram
+176  s23   3645   60.759  60.939  your            YOUR           aligner median of 4
+177  s23   3655   60.939  61.383  leg,            LEG            aligner median of 4
+178  s23   3694   61.590  61.830  don't           DON'T          acoustic onset
+179  s23   3709   61.830  61.970  pull            PULL           aligner median of 4
+180  s23   3717   61.970  62.433  back,           BACK           aligner median of 4
+181  s23   3759   62.663  62.949  just            JUST           acoustic onset
+182  s23   3776   62.949  63.223  keep            KEEP           aligner, then moved to the acoustic onset after a dip (+106 ms)
+183  s23   3792   63.223  63.703  going.          GOING          aligner, then moved to the acoustic onset after a dip (+40 ms)
+184  s24   3846   64.117  64.507  Follow          FOLLOW         acoustic onset CHECK IN ROUGH REEL
+185  s24   3869   64.507  65.137  Unlearn         UNLEARN        set by hand on the spectrogram
+186  s24   3907   65.137  65.447  for             FOR            aligner median of 4
+187  s24   3926   65.447  65.717  more            MORE           aligner median of 4
+188  s24   3942   65.717  66.147  stories         STORIES        set by hand on the spectrogram
+189  s24   3968   66.147  66.406  like            LIKE           set by hand on the spectrogram
+190  s24   3983   66.406  66.843  this.           THIS           aligner, then moved to the acoustic onset after a dip (+9 ms)

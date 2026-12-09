@@ -1,0 +1,2305 @@
+{
+ "fps": 60,
+ "total_frames": 4039,
+ "audio": "narration.wav",
+ "frame_rule": "frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows",
+ "style": {
+  "case": "capitals",
+  "cap_height_px": 42,
+  "fill": "white",
+  "red": "#f0262c (kit red)",
+  "outline_px": 6,
+  "centre_x": 540,
+  "line1_top_y": 1321,
+  "line_pitch_px": 68,
+  "pop_frames_scale": [
+   0.8,
+   1.1,
+   1.03,
+   1.0
+  ],
+  "enlarged_scale": 1.5,
+  "font": "ARLRDBD.TTF (kit CAPTION_FONT)",
+  "width_note": "est_width_px measured with the kit caption font at 42 px capital height, word gap = space x 0.9 + 12 px (Emu War); limit 800"
+ },
+ "phrases": [
+  {
+   "n": 1,
+   "sentence": 1,
+   "in": 0,
+   "out": 86,
+   "text": "A FISHERMAN / CATCHES CRABS",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A FISHERMAN",
+     "scale": 1.0,
+     "est_width_px": 419,
+     "words": [
+      {
+       "i": 1,
+       "text": "A",
+       "frame": 0,
+       "t0": 0.012,
+       "red": false
+      },
+      {
+       "i": 2,
+       "text": "FISHERMAN",
+       "frame": 7,
+       "t0": 0.14,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "CATCHES CRABS",
+     "scale": 1.0,
+     "est_width_px": 518,
+     "words": [
+      {
+       "i": 3,
+       "text": "CATCHES",
+       "frame": 33,
+       "t0": 0.57,
+       "red": false
+      },
+      {
+       "i": 4,
+       "text": "CRABS",
+       "frame": 52,
+       "t0": 0.89,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sentence": 1,
+   "in": 86,
+   "out": 188,
+   "text": "AND THROWS THEM / IN A BUCKET",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THROWS THEM",
+     "scale": 1.0,
+     "est_width_px": 605,
+     "words": [
+      {
+       "i": 5,
+       "text": "AND",
+       "frame": 86,
+       "t0": 1.45,
+       "red": false
+      },
+      {
+       "i": 6,
+       "text": "THROWS",
+       "frame": 106,
+       "t0": 1.79,
+       "red": false
+      },
+      {
+       "i": 7,
+       "text": "THEM",
+       "frame": 127,
+       "t0": 2.13,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "IN A BUCKET",
+     "scale": 1.0,
+     "est_width_px": 403,
+     "words": [
+      {
+       "i": 8,
+       "text": "IN",
+       "frame": 139,
+       "t0": 2.33,
+       "red": false
+      },
+      {
+       "i": 9,
+       "text": "A",
+       "frame": 144,
+       "t0": 2.42,
+       "red": false
+      },
+      {
+       "i": 10,
+       "text": "BUCKET",
+       "frame": 153,
+       "t0": 2.57,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sentence": 1,
+   "in": 188,
+   "out": 302,
+   "text": "NO LID / NOTHING ON TOP",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NO LID",
+     "scale": 1.0,
+     "est_width_px": 217,
+     "words": [
+      {
+       "i": 11,
+       "text": "NO",
+       "frame": 188,
+       "t0": 3.154,
+       "red": false
+      },
+      {
+       "i": 12,
+       "text": "LID",
+       "frame": 201,
+       "t0": 3.374,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "NOTHING ON TOP",
+     "scale": 1.0,
+     "est_width_px": 539,
+     "words": [
+      {
+       "i": 13,
+       "text": "NOTHING",
+       "frame": 232,
+       "t0": 3.877,
+       "red": false
+      },
+      {
+       "i": 14,
+       "text": "ON",
+       "frame": 246,
+       "t0": 4.117,
+       "red": false
+      },
+      {
+       "i": 15,
+       "text": "TOP",
+       "frame": 260,
+       "t0": 4.35,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "sentence": 2,
+   "in": 302,
+   "out": 415,
+   "text": "A MAN WALKING / PAST ASKS",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A MAN WALKING",
+     "scale": 1.0,
+     "est_width_px": 507,
+     "words": [
+      {
+       "i": 16,
+       "text": "A",
+       "frame": 302,
+       "t0": 5.047,
+       "red": false
+      },
+      {
+       "i": 17,
+       "text": "MAN",
+       "frame": 309,
+       "t0": 5.159,
+       "red": false
+      },
+      {
+       "i": 18,
+       "text": "WALKING",
+       "frame": 319,
+       "t0": 5.339,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "PAST ASKS",
+     "scale": 1.0,
+     "est_width_px": 347,
+     "words": [
+      {
+       "i": 19,
+       "text": "PAST",
+       "frame": 339,
+       "t0": 5.669,
+       "red": false
+      },
+      {
+       "i": 20,
+       "text": "ASKS",
+       "frame": 369,
+       "t0": 6.16,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "sentence": 2,
+   "in": 415,
+   "out": 522,
+   "text": "AREN'T YOU SCARED / THEY'LL CLIMB OUT?",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AREN'T YOU SCARED",
+     "scale": 1.0,
+     "est_width_px": 638,
+     "words": [
+      {
+       "i": 21,
+       "text": "AREN'T",
+       "frame": 415,
+       "t0": 6.939,
+       "red": false
+      },
+      {
+       "i": 22,
+       "text": "YOU",
+       "frame": 431,
+       "t0": 7.199,
+       "red": false
+      },
+      {
+       "i": 23,
+       "text": "SCARED",
+       "frame": 434,
+       "t0": 7.249,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "THEY'LL CLIMB OUT?",
+     "scale": 1.0,
+     "est_width_px": 633,
+     "words": [
+      {
+       "i": 24,
+       "text": "THEY'LL",
+       "frame": 452,
+       "t0": 7.549,
+       "red": false
+      },
+      {
+       "i": 25,
+       "text": "CLIMB",
+       "frame": 469,
+       "t0": 7.829,
+       "red": false
+      },
+      {
+       "i": 26,
+       "text": "OUT?",
+       "frame": 481,
+       "t0": 8.039,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "sentence": 3,
+   "in": 522,
+   "out": 698,
+   "text": "THE FISHERMAN SMILES / JUST WATCH",
+   "n_words": 5,
+   "emphasis": [
+    "JUST WATCH enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "THE FISHERMAN SMILES",
+     "scale": 1.0,
+     "est_width_px": 732,
+     "words": [
+      {
+       "i": 27,
+       "text": "THE",
+       "frame": 522,
+       "t0": 8.722,
+       "red": false
+      },
+      {
+       "i": 28,
+       "text": "FISHERMAN",
+       "frame": 529,
+       "t0": 8.832,
+       "red": false
+      },
+      {
+       "i": 29,
+       "text": "SMILES",
+       "frame": 555,
+       "t0": 9.262,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "JUST WATCH",
+     "scale": 1.5,
+     "est_width_px": 594,
+     "words": [
+      {
+       "i": 30,
+       "text": "JUST",
+       "frame": 610,
+       "t0": 10.19,
+       "red": false
+      },
+      {
+       "i": 31,
+       "text": "WATCH",
+       "frame": 622,
+       "t0": 10.39,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "sentence": 4,
+   "in": 698,
+   "out": 801,
+   "text": "ONE CRAB / STARTS CLIMBING",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ONE CRAB",
+     "scale": 1.0,
+     "est_width_px": 326,
+     "words": [
+      {
+       "i": 32,
+       "text": "ONE",
+       "frame": 698,
+       "t0": 11.654,
+       "red": false
+      },
+      {
+       "i": 33,
+       "text": "CRAB",
+       "frame": 715,
+       "t0": 11.931,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "STARTS CLIMBING",
+     "scale": 1.0,
+     "est_width_px": 552,
+     "words": [
+      {
+       "i": 34,
+       "text": "STARTS",
+       "frame": 733,
+       "t0": 12.234,
+       "red": false
+      },
+      {
+       "i": 35,
+       "text": "CLIMBING",
+       "frame": 761,
+       "t0": 12.693,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "sentence": 4,
+   "in": 801,
+   "out": 981,
+   "text": "CLAW OVER CLAW / ALMOST AT THE TOP",
+   "n_words": 7,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "CLAW OVER CLAW",
+     "scale": 1.0,
+     "est_width_px": 562,
+     "words": [
+      {
+       "i": 36,
+       "text": "CLAW",
+       "frame": 801,
+       "t0": 13.367,
+       "red": false
+      },
+      {
+       "i": 37,
+       "text": "OVER",
+       "frame": 824,
+       "t0": 13.757,
+       "red": false
+      },
+      {
+       "i": 38,
+       "text": "CLAW",
+       "frame": 853,
+       "t0": 14.229,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "ALMOST AT THE TOP",
+     "scale": 1.0,
+     "est_width_px": 638,
+     "words": [
+      {
+       "i": 39,
+       "text": "ALMOST",
+       "frame": 894,
+       "t0": 14.909,
+       "red": false
+      },
+      {
+       "i": 40,
+       "text": "AT",
+       "frame": 912,
+       "t0": 15.219,
+       "red": false
+      },
+      {
+       "i": 41,
+       "text": "THE",
+       "frame": 924,
+       "t0": 15.408,
+       "red": false
+      },
+      {
+       "i": 42,
+       "text": "TOP",
+       "frame": 931,
+       "t0": 15.529,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "sentence": 5,
+   "in": 981,
+   "out": 1121,
+   "text": "THEN ANOTHER CRAB / GRABS HIS LEG",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEN ANOTHER CRAB",
+     "scale": 1.0,
+     "est_width_px": 671,
+     "words": [
+      {
+       "i": 43,
+       "text": "THEN",
+       "frame": 981,
+       "t0": 16.359,
+       "red": false
+      },
+      {
+       "i": 44,
+       "text": "ANOTHER",
+       "frame": 995,
+       "t0": 16.603,
+       "red": false
+      },
+      {
+       "i": 45,
+       "text": "CRAB",
+       "frame": 1032,
+       "t0": 17.22,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "GRABS HIS LEG",
+     "scale": 1.0,
+     "est_width_px": 481,
+     "words": [
+      {
+       "i": 46,
+       "text": "GRABS",
+       "frame": 1049,
+       "t0": 17.493,
+       "red": false
+      },
+      {
+       "i": 47,
+       "text": "HIS",
+       "frame": 1072,
+       "t0": 17.883,
+       "red": false
+      },
+      {
+       "i": 48,
+       "text": "LEG",
+       "frame": 1083,
+       "t0": 18.073,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "sentence": 5,
+   "in": 1121,
+   "out": 1216,
+   "text": "AND PULLS HIM / BACK DOWN",
+   "n_words": 5,
+   "emphasis": [
+    "DOWN red"
+   ],
+   "lines": [
+    {
+     "text": "AND PULLS HIM",
+     "scale": 1.0,
+     "est_width_px": 480,
+     "words": [
+      {
+       "i": 49,
+       "text": "AND",
+       "frame": 1121,
+       "t0": 18.706,
+       "red": false
+      },
+      {
+       "i": 50,
+       "text": "PULLS",
+       "frame": 1135,
+       "t0": 18.931,
+       "red": false
+      },
+      {
+       "i": 51,
+       "text": "HIM",
+       "frame": 1148,
+       "t0": 19.146,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "BACK DOWN",
+     "scale": 1.0,
+     "est_width_px": 384,
+     "words": [
+      {
+       "i": 52,
+       "text": "BACK",
+       "frame": 1161,
+       "t0": 19.366,
+       "red": false
+      },
+      {
+       "i": 53,
+       "text": "DOWN",
+       "frame": 1178,
+       "t0": 19.652,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "sentence": 6,
+   "in": 1216,
+   "out": 1344,
+   "text": "HE TRIES AGAIN / HIGHER THIS TIME",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE TRIES AGAIN",
+     "scale": 1.0,
+     "est_width_px": 499,
+     "words": [
+      {
+       "i": 54,
+       "text": "HE",
+       "frame": 1216,
+       "t0": 20.288,
+       "red": false
+      },
+      {
+       "i": 55,
+       "text": "TRIES",
+       "frame": 1221,
+       "t0": 20.368,
+       "red": false
+      },
+      {
+       "i": 56,
+       "text": "AGAIN",
+       "frame": 1236,
+       "t0": 20.608,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "HIGHER THIS TIME",
+     "scale": 1.0,
+     "est_width_px": 561,
+     "words": [
+      {
+       "i": 57,
+       "text": "HIGHER",
+       "frame": 1276,
+       "t0": 21.278,
+       "red": false
+      },
+      {
+       "i": 58,
+       "text": "THIS",
+       "frame": 1291,
+       "t0": 21.538,
+       "red": false
+      },
+      {
+       "i": 59,
+       "text": "TIME",
+       "frame": 1309,
+       "t0": 21.838,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "sentence": 7,
+   "in": 1344,
+   "out": 1437,
+   "text": "THREE CRABS / GRAB HIM",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THREE CRABS",
+     "scale": 1.0,
+     "est_width_px": 434,
+     "words": [
+      {
+       "i": 60,
+       "text": "THREE",
+       "frame": 1344,
+       "t0": 22.409,
+       "red": false
+      },
+      {
+       "i": 61,
+       "text": "CRABS",
+       "frame": 1368,
+       "t0": 22.824,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "GRAB HIM",
+     "scale": 1.0,
+     "est_width_px": 311,
+     "words": [
+      {
+       "i": 62,
+       "text": "GRAB",
+       "frame": 1394,
+       "t0": 23.253,
+       "red": false
+      },
+      {
+       "i": 63,
+       "text": "HIM",
+       "frame": 1406,
+       "t0": 23.449,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "sentence": 7,
+   "in": 1437,
+   "out": 1536,
+   "text": "DOWN HE GOES",
+   "n_words": 3,
+   "emphasis": [
+    "DOWN HE GOES enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "DOWN HE GOES",
+     "scale": 1.5,
+     "est_width_px": 729,
+     "words": [
+      {
+       "i": 64,
+       "text": "DOWN",
+       "frame": 1437,
+       "t0": 23.96,
+       "red": false
+      },
+      {
+       "i": 65,
+       "text": "HE",
+       "frame": 1455,
+       "t0": 24.26,
+       "red": false
+      },
+      {
+       "i": 66,
+       "text": "GOES",
+       "frame": 1465,
+       "t0": 24.43,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "sentence": 8,
+   "in": 1536,
+   "out": 1632,
+   "text": "NONE OF THEM / CAN GET OUT",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NONE OF THEM",
+     "scale": 1.0,
+     "est_width_px": 471,
+     "words": [
+      {
+       "i": 67,
+       "text": "NONE",
+       "frame": 1536,
+       "t0": 25.621,
+       "red": false
+      },
+      {
+       "i": 68,
+       "text": "OF",
+       "frame": 1555,
+       "t0": 25.941,
+       "red": false
+      },
+      {
+       "i": 69,
+       "text": "THEM",
+       "frame": 1561,
+       "t0": 26.041,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "CAN GET OUT",
+     "scale": 1.0,
+     "est_width_px": 428,
+     "words": [
+      {
+       "i": 70,
+       "text": "CAN",
+       "frame": 1571,
+       "t0": 26.201,
+       "red": false
+      },
+      {
+       "i": 71,
+       "text": "GET",
+       "frame": 1582,
+       "t0": 26.381,
+       "red": false
+      },
+      {
+       "i": 72,
+       "text": "OUT",
+       "frame": 1593,
+       "t0": 26.561,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "sentence": 8,
+   "in": 1632,
+   "out": 1676,
+   "text": "AND NONE OF THEM",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND NONE OF THEM",
+     "scale": 1.0,
+     "est_width_px": 622,
+     "words": [
+      {
+       "i": 73,
+       "text": "AND",
+       "frame": 1632,
+       "t0": 27.21,
+       "red": false
+      },
+      {
+       "i": 74,
+       "text": "NONE",
+       "frame": 1641,
+       "t0": 27.361,
+       "red": false
+      },
+      {
+       "i": 75,
+       "text": "OF",
+       "frame": 1656,
+       "t0": 27.621,
+       "red": false
+      },
+      {
+       "i": 76,
+       "text": "THEM",
+       "frame": 1666,
+       "t0": 27.776,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "sentence": 8,
+   "in": 1676,
+   "out": 1768,
+   "text": "WILL LET ONE LEAVE",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WILL LET ONE LEAVE",
+     "scale": 1.0,
+     "est_width_px": 647,
+     "words": [
+      {
+       "i": 77,
+       "text": "WILL",
+       "frame": 1676,
+       "t0": 27.951,
+       "red": false
+      },
+      {
+       "i": 78,
+       "text": "LET",
+       "frame": 1687,
+       "t0": 28.131,
+       "red": false
+      },
+      {
+       "i": 79,
+       "text": "ONE",
+       "frame": 1697,
+       "t0": 28.301,
+       "red": false
+      },
+      {
+       "i": 80,
+       "text": "LEAVE",
+       "frame": 1717,
+       "t0": 28.631,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "sentence": 9,
+   "in": 1768,
+   "out": 1865,
+   "text": "THAT'S WHY I DON'T / NEED A LID",
+   "n_words": 7,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT'S WHY I DON'T",
+     "scale": 1.0,
+     "est_width_px": 622,
+     "words": [
+      {
+       "i": 81,
+       "text": "THAT'S",
+       "frame": 1768,
+       "t0": 29.491,
+       "red": false
+      },
+      {
+       "i": 82,
+       "text": "WHY",
+       "frame": 1786,
+       "t0": 29.781,
+       "red": false
+      },
+      {
+       "i": 83,
+       "text": "I",
+       "frame": 1795,
+       "t0": 29.941,
+       "red": false
+      },
+      {
+       "i": 84,
+       "text": "DON'T",
+       "frame": 1804,
+       "t0": 30.091,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "NEED A LID",
+     "scale": 1.0,
+     "est_width_px": 355,
+     "words": [
+      {
+       "i": 85,
+       "text": "NEED",
+       "frame": 1816,
+       "t0": 30.291,
+       "red": false
+      },
+      {
+       "i": 86,
+       "text": "A",
+       "frame": 1824,
+       "t0": 30.411,
+       "red": false
+      },
+      {
+       "i": 87,
+       "text": "LID",
+       "frame": 1830,
+       "t0": 30.521,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "sentence": 9,
+   "in": 1865,
+   "out": 1936,
+   "text": "THE FISHERMAN SAYS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FISHERMAN SAYS",
+     "scale": 1.0,
+     "est_width_px": 672,
+     "words": [
+      {
+       "i": 88,
+       "text": "THE",
+       "frame": 1865,
+       "t0": 31.1,
+       "red": false
+      },
+      {
+       "i": 89,
+       "text": "FISHERMAN",
+       "frame": 1872,
+       "t0": 31.22,
+       "red": false
+      },
+      {
+       "i": 90,
+       "text": "SAYS",
+       "frame": 1896,
+       "t0": 31.62,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "sentence": 10,
+   "in": 1936,
+   "out": 2030,
+   "text": "THEY KEEP / EACH OTHER IN",
+   "n_words": 5,
+   "emphasis": [
+    "EACH OTHER IN enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "THEY KEEP",
+     "scale": 1.0,
+     "est_width_px": 344,
+     "words": [
+      {
+       "i": 91,
+       "text": "THEY",
+       "frame": 1936,
+       "t0": 32.29,
+       "red": false
+      },
+      {
+       "i": 92,
+       "text": "KEEP",
+       "frame": 1945,
+       "t0": 32.427,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "EACH OTHER IN",
+     "scale": 1.5,
+     "est_width_px": 726,
+     "words": [
+      {
+       "i": 93,
+       "text": "EACH",
+       "frame": 1957,
+       "t0": 32.625,
+       "red": false
+      },
+      {
+       "i": 94,
+       "text": "OTHER",
+       "frame": 1971,
+       "t0": 32.86,
+       "red": false
+      },
+      {
+       "i": 95,
+       "text": "IN",
+       "frame": 1979,
+       "t0": 33.0,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "sentence": 11,
+   "in": 2030,
+   "out": 2133,
+   "text": "PEOPLE DO / THE SAME THING",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "PEOPLE DO",
+     "scale": 1.0,
+     "est_width_px": 353,
+     "words": [
+      {
+       "i": 96,
+       "text": "PEOPLE",
+       "frame": 2030,
+       "t0": 33.843,
+       "red": false
+      },
+      {
+       "i": 97,
+       "text": "DO",
+       "frame": 2049,
+       "t0": 34.173,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "THE SAME THING",
+     "scale": 1.0,
+     "est_width_px": 525,
+     "words": [
+      {
+       "i": 98,
+       "text": "THE",
+       "frame": 2063,
+       "t0": 34.393,
+       "red": false
+      },
+      {
+       "i": 99,
+       "text": "SAME",
+       "frame": 2072,
+       "t0": 34.543,
+       "red": false
+      },
+      {
+       "i": 100,
+       "text": "THING",
+       "frame": 2089,
+       "t0": 34.833,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "sentence": 12,
+   "in": 2133,
+   "out": 2219,
+   "text": "YOU START GOING / TO THE GYM",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU START GOING",
+     "scale": 1.0,
+     "est_width_px": 571,
+     "words": [
+      {
+       "i": 101,
+       "text": "YOU",
+       "frame": 2133,
+       "t0": 35.574,
+       "red": false
+      },
+      {
+       "i": 102,
+       "text": "START",
+       "frame": 2139,
+       "t0": 35.664,
+       "red": false
+      },
+      {
+       "i": 103,
+       "text": "GOING",
+       "frame": 2157,
+       "t0": 35.96,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "TO THE GYM",
+     "scale": 1.0,
+     "est_width_px": 385,
+     "words": [
+      {
+       "i": 104,
+       "text": "TO",
+       "frame": 2169,
+       "t0": 36.174,
+       "red": false
+      },
+      {
+       "i": 105,
+       "text": "THE",
+       "frame": 2175,
+       "t0": 36.274,
+       "red": false
+      },
+      {
+       "i": 106,
+       "text": "GYM",
+       "frame": 2181,
+       "t0": 36.374,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "sentence": 13,
+   "in": 2219,
+   "out": 2324,
+   "text": "WHO ARE YOU / TRYING TO IMPRESS?",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHO ARE YOU",
+     "scale": 1.0,
+     "est_width_px": 444,
+     "words": [
+      {
+       "i": 107,
+       "text": "WHO",
+       "frame": 2219,
+       "t0": 36.998,
+       "red": false
+      },
+      {
+       "i": 108,
+       "text": "ARE",
+       "frame": 2230,
+       "t0": 37.178,
+       "red": false
+      },
+      {
+       "i": 109,
+       "text": "YOU",
+       "frame": 2235,
+       "t0": 37.258,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "TRYING TO IMPRESS?",
+     "scale": 1.0,
+     "est_width_px": 650,
+     "words": [
+      {
+       "i": 110,
+       "text": "TRYING",
+       "frame": 2242,
+       "t0": 37.381,
+       "red": false
+      },
+      {
+       "i": 111,
+       "text": "TO",
+       "frame": 2257,
+       "t0": 37.638,
+       "red": false
+      },
+      {
+       "i": 112,
+       "text": "IMPRESS?",
+       "frame": 2267,
+       "t0": 37.798,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "sentence": 14,
+   "in": 2324,
+   "out": 2400,
+   "text": "YOU START / A BUSINESS",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU START",
+     "scale": 1.0,
+     "est_width_px": 350,
+     "words": [
+      {
+       "i": 113,
+       "text": "YOU",
+       "frame": 2324,
+       "t0": 38.757,
+       "red": false
+      },
+      {
+       "i": 114,
+       "text": "START",
+       "frame": 2330,
+       "t0": 38.857,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "A BUSINESS",
+     "scale": 1.0,
+     "est_width_px": 373,
+     "words": [
+      {
+       "i": 115,
+       "text": "A",
+       "frame": 2345,
+       "t0": 39.107,
+       "red": false
+      },
+      {
+       "i": 116,
+       "text": "BUSINESS",
+       "frame": 2354,
+       "t0": 39.247,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "sentence": 15,
+   "in": 2400,
+   "out": 2484,
+   "text": "THAT NEVER WORKS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT NEVER WORKS",
+     "scale": 1.0,
+     "est_width_px": 633,
+     "words": [
+      {
+       "i": 117,
+       "text": "THAT",
+       "frame": 2400,
+       "t0": 40.023,
+       "red": false
+      },
+      {
+       "i": 118,
+       "text": "NEVER",
+       "frame": 2409,
+       "t0": 40.173,
+       "red": false
+      },
+      {
+       "i": 119,
+       "text": "WORKS",
+       "frame": 2432,
+       "t0": 40.543,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "sentence": 16,
+   "in": 2484,
+   "out": 2644,
+   "text": "YOU START READING / SAVING CHANGING",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU START READING",
+     "scale": 1.0,
+     "est_width_px": 643,
+     "words": [
+      {
+       "i": 120,
+       "text": "YOU",
+       "frame": 2484,
+       "t0": 41.424,
+       "red": false
+      },
+      {
+       "i": 121,
+       "text": "START",
+       "frame": 2490,
+       "t0": 41.514,
+       "red": false
+      },
+      {
+       "i": 122,
+       "text": "READING",
+       "frame": 2505,
+       "t0": 41.764,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "SAVING CHANGING",
+     "scale": 1.0,
+     "est_width_px": 579,
+     "words": [
+      {
+       "i": 123,
+       "text": "SAVING",
+       "frame": 2531,
+       "t0": 42.194,
+       "red": false
+      },
+      {
+       "i": 124,
+       "text": "CHANGING",
+       "frame": 2590,
+       "t0": 43.191,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "sentence": 17,
+   "in": 2644,
+   "out": 2769,
+   "text": "YOU THINK YOU'RE / BETTER THAN US NOW?",
+   "n_words": 7,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU THINK YOU'RE",
+     "scale": 1.0,
+     "est_width_px": 582,
+     "words": [
+      {
+       "i": 125,
+       "text": "YOU",
+       "frame": 2644,
+       "t0": 44.08,
+       "red": false
+      },
+      {
+       "i": 126,
+       "text": "THINK",
+       "frame": 2650,
+       "t0": 44.19,
+       "red": false
+      },
+      {
+       "i": 127,
+       "text": "YOU'RE",
+       "frame": 2662,
+       "t0": 44.378,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "BETTER THAN US NOW?",
+     "scale": 1.0,
+     "est_width_px": 732,
+     "words": [
+      {
+       "i": 128,
+       "text": "BETTER",
+       "frame": 2676,
+       "t0": 44.617,
+       "red": false
+      },
+      {
+       "i": 129,
+       "text": "THAN",
+       "frame": 2689,
+       "t0": 44.83,
+       "red": false
+      },
+      {
+       "i": 130,
+       "text": "US",
+       "frame": 2697,
+       "t0": 44.97,
+       "red": false
+      },
+      {
+       "i": 131,
+       "text": "NOW?",
+       "frame": 2709,
+       "t0": 45.16,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "sentence": 18,
+   "in": 2769,
+   "out": 2837,
+   "text": "THAT'S NOT HATE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT'S NOT HATE",
+     "scale": 1.0,
+     "est_width_px": 549,
+     "words": [
+      {
+       "i": 132,
+       "text": "THAT'S",
+       "frame": 2769,
+       "t0": 46.17,
+       "red": false
+      },
+      {
+       "i": 133,
+       "text": "NOT",
+       "frame": 2783,
+       "t0": 46.4,
+       "red": false
+      },
+      {
+       "i": 134,
+       "text": "HATE",
+       "frame": 2794,
+       "t0": 46.59,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "sentence": 19,
+   "in": 2837,
+   "out": 2942,
+   "text": "THAT'S THE BUCKET",
+   "n_words": 3,
+   "emphasis": [
+    "BUCKET red"
+   ],
+   "lines": [
+    {
+     "text": "THAT'S THE BUCKET",
+     "scale": 1.0,
+     "est_width_px": 626,
+     "words": [
+      {
+       "i": 135,
+       "text": "THAT'S",
+       "frame": 2837,
+       "t0": 47.304,
+       "red": false
+      },
+      {
+       "i": 136,
+       "text": "THE",
+       "frame": 2853,
+       "t0": 47.57,
+       "red": false
+      },
+      {
+       "i": 137,
+       "text": "BUCKET",
+       "frame": 2865,
+       "t0": 47.767,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "sentence": 20,
+   "in": 2942,
+   "out": 3048,
+   "text": "WHEN YOU CLIMB / YOU REMIND THEM",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHEN YOU CLIMB",
+     "scale": 1.0,
+     "est_width_px": 542,
+     "words": [
+      {
+       "i": 138,
+       "text": "WHEN",
+       "frame": 2942,
+       "t0": 49.053,
+       "red": false
+      },
+      {
+       "i": 139,
+       "text": "YOU",
+       "frame": 2950,
+       "t0": 49.182,
+       "red": false
+      },
+      {
+       "i": 140,
+       "text": "CLIMB",
+       "frame": 2964,
+       "t0": 49.411,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "YOU REMIND THEM",
+     "scale": 1.0,
+     "est_width_px": 576,
+     "words": [
+      {
+       "i": 141,
+       "text": "YOU",
+       "frame": 3002,
+       "t0": 50.054,
+       "red": false
+      },
+      {
+       "i": 142,
+       "text": "REMIND",
+       "frame": 3012,
+       "t0": 50.224,
+       "red": false
+      },
+      {
+       "i": 143,
+       "text": "THEM",
+       "frame": 3034,
+       "t0": 50.584,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "sentence": 20,
+   "in": 3048,
+   "out": 3139,
+   "text": "THEY COULD / CLIMB TOO",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEY COULD",
+     "scale": 1.0,
+     "est_width_px": 394,
+     "words": [
+      {
+       "i": 144,
+       "text": "THEY",
+       "frame": 3048,
+       "t0": 50.824,
+       "red": false
+      },
+      {
+       "i": 145,
+       "text": "COULD",
+       "frame": 3067,
+       "t0": 51.13,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "CLIMB TOO",
+     "scale": 1.0,
+     "est_width_px": 343,
+     "words": [
+      {
+       "i": 146,
+       "text": "CLIMB",
+       "frame": 3078,
+       "t0": 51.311,
+       "red": false
+      },
+      {
+       "i": 147,
+       "text": "TOO",
+       "frame": 3096,
+       "t0": 51.624,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "sentence": 21,
+   "in": 3139,
+   "out": 3198,
+   "text": "AND THAT / HURTS MORE",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THAT",
+     "scale": 1.0,
+     "est_width_px": 317,
+     "words": [
+      {
+       "i": 148,
+       "text": "AND",
+       "frame": 3139,
+       "t0": 52.328,
+       "red": false
+      },
+      {
+       "i": 149,
+       "text": "THAT",
+       "frame": 3147,
+       "t0": 52.458,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "HURTS MORE",
+     "scale": 1.0,
+     "est_width_px": 407,
+     "words": [
+      {
+       "i": 150,
+       "text": "HURTS",
+       "frame": 3160,
+       "t0": 52.678,
+       "red": false
+      },
+      {
+       "i": 151,
+       "text": "MORE",
+       "frame": 3180,
+       "t0": 53.008,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "sentence": 21,
+   "in": 3198,
+   "out": 3288,
+   "text": "THAN WATCHING / YOU FALL",
+   "n_words": 4,
+   "emphasis": [
+    "FALL red"
+   ],
+   "lines": [
+    {
+     "text": "THAN WATCHING",
+     "scale": 1.0,
+     "est_width_px": 519,
+     "words": [
+      {
+       "i": 152,
+       "text": "THAN",
+       "frame": 3198,
+       "t0": 53.308,
+       "red": false
+      },
+      {
+       "i": 153,
+       "text": "WATCHING",
+       "frame": 3210,
+       "t0": 53.518,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "YOU FALL",
+     "scale": 1.0,
+     "est_width_px": 302,
+     "words": [
+      {
+       "i": 154,
+       "text": "YOU",
+       "frame": 3228,
+       "t0": 53.818,
+       "red": false
+      },
+      {
+       "i": 155,
+       "text": "FALL",
+       "frame": 3241,
+       "t0": 54.028,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "sentence": 22,
+   "in": 3288,
+   "out": 3368,
+   "text": "SO KEEP CLIMBING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "SO KEEP CLIMBING",
+     "scale": 1.0,
+     "est_width_px": 586,
+     "words": [
+      {
+       "i": 156,
+       "text": "SO",
+       "frame": 3288,
+       "t0": 54.809,
+       "red": false
+      },
+      {
+       "i": 157,
+       "text": "KEEP",
+       "frame": 3303,
+       "t0": 55.062,
+       "red": false
+      },
+      {
+       "i": 158,
+       "text": "CLIMBING",
+       "frame": 3324,
+       "t0": 55.408,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "sentence": 22,
+   "in": 3368,
+   "out": 3452,
+   "text": "NOT TO LEAVE / THEM BEHIND",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NOT TO LEAVE",
+     "scale": 1.0,
+     "est_width_px": 454,
+     "words": [
+      {
+       "i": 159,
+       "text": "NOT",
+       "frame": 3368,
+       "t0": 56.149,
+       "red": false
+      },
+      {
+       "i": 160,
+       "text": "TO",
+       "frame": 3379,
+       "t0": 56.337,
+       "red": false
+      },
+      {
+       "i": 161,
+       "text": "LEAVE",
+       "frame": 3387,
+       "t0": 56.47,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "THEM BEHIND",
+     "scale": 1.0,
+     "est_width_px": 424,
+     "words": [
+      {
+       "i": 162,
+       "text": "THEM",
+       "frame": 3396,
+       "t0": 56.61,
+       "red": false
+      },
+      {
+       "i": 163,
+       "text": "BEHIND",
+       "frame": 3406,
+       "t0": 56.78,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "sentence": 22,
+   "in": 3452,
+   "out": 3497,
+   "text": "BUT TO SHOW THEM",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT TO SHOW THEM",
+     "scale": 1.0,
+     "est_width_px": 628,
+     "words": [
+      {
+       "i": 164,
+       "text": "BUT",
+       "frame": 3452,
+       "t0": 57.553,
+       "red": false
+      },
+      {
+       "i": 165,
+       "text": "TO",
+       "frame": 3457,
+       "t0": 57.633,
+       "red": false
+      },
+      {
+       "i": 166,
+       "text": "SHOW",
+       "frame": 3467,
+       "t0": 57.803,
+       "red": false
+      },
+      {
+       "i": 167,
+       "text": "THEM",
+       "frame": 3481,
+       "t0": 58.033,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "sentence": 22,
+   "in": 3497,
+   "out": 3599,
+   "text": "THE TOP IS REAL",
+   "n_words": 4,
+   "emphasis": [
+    "THE TOP IS REAL enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "THE TOP IS REAL",
+     "scale": 1.5,
+     "est_width_px": 790,
+     "words": [
+      {
+       "i": 168,
+       "text": "THE",
+       "frame": 3497,
+       "t0": 58.307,
+       "red": false
+      },
+      {
+       "i": 169,
+       "text": "TOP",
+       "frame": 3508,
+       "t0": 58.481,
+       "red": false
+      },
+      {
+       "i": 170,
+       "text": "IS",
+       "frame": 3526,
+       "t0": 58.783,
+       "red": false
+      },
+      {
+       "i": 171,
+       "text": "REAL",
+       "frame": 3546,
+       "t0": 59.113,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "sentence": 23,
+   "in": 3599,
+   "out": 3694,
+   "text": "AND IF SOMEONE / PULLS YOUR LEG",
+   "n_words": 6,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND IF SOMEONE",
+     "scale": 1.0,
+     "est_width_px": 531,
+     "words": [
+      {
+       "i": 172,
+       "text": "AND",
+       "frame": 3599,
+       "t0": 60.001,
+       "red": false
+      },
+      {
+       "i": 173,
+       "text": "IF",
+       "frame": 3604,
+       "t0": 60.089,
+       "red": false
+      },
+      {
+       "i": 174,
+       "text": "SOMEONE",
+       "frame": 3611,
+       "t0": 60.199,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "PULLS YOUR LEG",
+     "scale": 1.0,
+     "est_width_px": 528,
+     "words": [
+      {
+       "i": 175,
+       "text": "PULLS",
+       "frame": 3632,
+       "t0": 60.552,
+       "red": false
+      },
+      {
+       "i": 176,
+       "text": "YOUR",
+       "frame": 3645,
+       "t0": 60.759,
+       "red": false
+      },
+      {
+       "i": 177,
+       "text": "LEG",
+       "frame": 3655,
+       "t0": 60.939,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "sentence": 23,
+   "in": 3694,
+   "out": 3759,
+   "text": "DON'T PULL BACK",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DON'T PULL BACK",
+     "scale": 1.0,
+     "est_width_px": 554,
+     "words": [
+      {
+       "i": 178,
+       "text": "DON'T",
+       "frame": 3694,
+       "t0": 61.59,
+       "red": false
+      },
+      {
+       "i": 179,
+       "text": "PULL",
+       "frame": 3709,
+       "t0": 61.83,
+       "red": false
+      },
+      {
+       "i": 180,
+       "text": "BACK",
+       "frame": 3717,
+       "t0": 61.97,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "sentence": 23,
+   "in": 3759,
+   "out": 3846,
+   "text": "JUST KEEP GOING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "JUST KEEP GOING",
+     "scale": 1.0,
+     "est_width_px": 561,
+     "words": [
+      {
+       "i": 181,
+       "text": "JUST",
+       "frame": 3759,
+       "t0": 62.663,
+       "red": false
+      },
+      {
+       "i": 182,
+       "text": "KEEP",
+       "frame": 3776,
+       "t0": 62.949,
+       "red": false
+      },
+      {
+       "i": 183,
+       "text": "GOING",
+       "frame": 3792,
+       "t0": 63.223,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "sentence": 24,
+   "in": 3846,
+   "out": 3968,
+   "text": "FOLLOW UNLEARN / FOR MORE STORIES",
+   "n_words": 5,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOLLOW UNLEARN",
+     "scale": 1.0,
+     "est_width_px": 563,
+     "words": [
+      {
+       "i": 184,
+       "text": "FOLLOW",
+       "frame": 3846,
+       "t0": 64.117,
+       "red": false
+      },
+      {
+       "i": 185,
+       "text": "UNLEARN",
+       "frame": 3869,
+       "t0": 64.507,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "FOR MORE STORIES",
+     "scale": 1.0,
+     "est_width_px": 604,
+     "words": [
+      {
+       "i": 186,
+       "text": "FOR",
+       "frame": 3907,
+       "t0": 65.137,
+       "red": false
+      },
+      {
+       "i": 187,
+       "text": "MORE",
+       "frame": 3926,
+       "t0": 65.447,
+       "red": false
+      },
+      {
+       "i": 188,
+       "text": "STORIES",
+       "frame": 3942,
+       "t0": 65.717,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "sentence": 24,
+   "in": 3968,
+   "out": 4039,
+   "text": "LIKE THIS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LIKE THIS",
+     "scale": 1.0,
+     "est_width_px": 302,
+     "words": [
+      {
+       "i": 189,
+       "text": "LIKE",
+       "frame": 3968,
+       "t0": 66.147,
+       "red": false
+      },
+      {
+       "i": 190,
+       "text": "THIS",
+       "frame": 3983,
+       "t0": 66.406,
+       "red": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
