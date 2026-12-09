@@ -1,0 +1,1 @@
+ffmpeg -i voice_48k.wav -af "highpass=f=80:poles=2,highpass=f=80:poles=2,deesser=i=0.3:m=0.5:f=0.5,acompressor=threshold=-22dB:ratio=2:attack=10:release=150:knee=4:makeup=1,volume=7dB,alimiter=limit=-3dB:attack=5:release=50:level=false:latency=true" -c:a pcm_s24le clean.wav  (no noise reduction: recording floor -84 to -97 dB)

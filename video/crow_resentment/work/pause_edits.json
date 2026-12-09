@@ -1,0 +1,324 @@
+{
+ "head_trim_s": 0.05491666666666667,
+ "pauses": [
+  {
+   "raw_t": 2.06,
+   "kind": "sentence",
+   "between": "crow. | It",
+   "was": 0.545,
+   "now": 0.545
+  },
+  {
+   "raw_t": 3.265,
+   "kind": "clause, held (the turn)",
+   "between": "missed, | but",
+   "was": 0.53,
+   "now": 0.53
+  },
+  {
+   "raw_t": 5.555,
+   "kind": "BEAT for the picture (a breath 6.05-6.15 follows, kept)",
+   "between": "forgot. | From",
+   "was": 0.49,
+   "now": 0.68
+  },
+  {
+   "raw_t": 8.835,
+   "kind": "sentence",
+   "between": "food. | It",
+   "was": 0.44,
+   "now": 0.44
+  },
+  {
+   "raw_t": 10.75,
+   "kind": "sentence, before the reveal",
+   "between": "thing. | It",
+   "was": 0.605,
+   "now": 0.605
+  },
+  {
+   "raw_t": 12.485,
+   "kind": "sentence",
+   "between": "boy. | Every",
+   "was": 0.45,
+   "now": 0.45
+  },
+  {
+   "raw_t": 17.32,
+   "kind": "sentence",
+   "between": "attacked. | When",
+   "was": 0.63,
+   "now": 0.48
+  },
+  {
+   "raw_t": 19.195,
+   "kind": "clause",
+   "between": "inside, | the",
+   "was": 0.37,
+   "now": 0.37
+  },
+  {
+   "raw_t": 21.035,
+   "kind": "clause, held",
+   "between": "and | waited.",
+   "was": 0.565,
+   "now": 0.565
+  },
+  {
+   "raw_t": 22.21,
+   "kind": "section, time passes",
+   "between": "waited. | Days",
+   "was": 0.745,
+   "now": 0.52
+  },
+  {
+   "raw_t": 24.3,
+   "kind": "list clause",
+   "between": "that, | then",
+   "was": 0.53,
+   "now": 0.53
+  },
+  {
+   "raw_t": 25.515,
+   "kind": "list clause",
+   "between": "weeks, | then",
+   "was": 0.51,
+   "now": 0.51
+  },
+  {
+   "raw_t": 26.89,
+   "kind": "sentence",
+   "between": "came. | The",
+   "was": 0.495,
+   "now": 0.495
+  },
+  {
+   "raw_t": 30.72,
+   "kind": "list clause",
+   "between": "shelter, | getting",
+   "was": 0.21,
+   "now": 0.21
+  },
+  {
+   "raw_t": 31.495,
+   "kind": "sentence, the turn",
+   "between": "ready. | But",
+   "was": 0.63,
+   "now": 0.5
+  },
+  {
+   "raw_t": 34.2,
+   "kind": "clause",
+   "between": "fence, | still",
+   "was": 0.355,
+   "now": 0.355
+  },
+  {
+   "raw_t": 35.455,
+   "kind": "clause",
+   "between": "watching, | still",
+   "was": 0.365,
+   "now": 0.365
+  },
+  {
+   "raw_t": 37.76,
+   "kind": "sentence",
+   "between": "revenge. | Every",
+   "was": 0.66,
+   "now": 0.5
+  },
+  {
+   "raw_t": 40.07,
+   "kind": "sentence",
+   "between": "thinner. | Every",
+   "was": 0.5,
+   "now": 0.5
+  },
+  {
+   "raw_t": 42.895,
+   "kind": "clause, the turn",
+   "between": "cold, | but",
+   "was": 0.49,
+   "now": 0.49
+  },
+  {
+   "raw_t": 45.545,
+   "kind": "section, into the end",
+   "between": "door. | Until",
+   "was": 0.63,
+   "now": 0.52
+  },
+  {
+   "raw_t": 47.755,
+   "kind": "clause, held",
+   "between": "morning, | it",
+   "was": 0.735,
+   "now": 0.5
+  },
+  {
+   "raw_t": 49.755,
+   "kind": "clause, held",
+   "between": "fence, | and",
+   "was": 0.67,
+   "now": 0.48
+  },
+  {
+   "raw_t": 51.41,
+   "kind": "BEAT for the picture (the fall)",
+   "between": "up. | The",
+   "was": 0.68,
+   "now": 0.85
+  },
+  {
+   "raw_t": 53.505,
+   "kind": "sentence, before the punch",
+   "between": "it. | The",
+   "was": 0.605,
+   "now": 0.605
+  },
+  {
+   "raw_t": 54.985,
+   "kind": "BEAT for the picture (the grudge), into the lesson; recorded gap already 0.885 s, kept",
+   "between": "did. | Psychologists",
+   "was": 0.885,
+   "now": 0.885
+  },
+  {
+   "raw_t": 58.045,
+   "kind": "clause",
+   "between": "rumination, | replaying",
+   "was": 0.355,
+   "now": 0.355
+  },
+  {
+   "raw_t": 61.32,
+   "kind": "sentence",
+   "between": "again. | The",
+   "was": 0.63,
+   "now": 0.5
+  },
+  {
+   "raw_t": 62.975,
+   "kind": "clause",
+   "between": "old, | but",
+   "was": 0.41,
+   "now": 0.41
+  },
+  {
+   "raw_t": 65.89,
+   "kind": "section",
+   "between": "day. | Holding",
+   "was": 0.695,
+   "now": 0.55
+  },
+  {
+   "raw_t": 69.175,
+   "kind": "sentence",
+   "between": "you. | They're",
+   "was": 0.455,
+   "now": 0.455
+  },
+  {
+   "raw_t": 72.085,
+   "kind": "sentence",
+   "between": "life. | The",
+   "was": 0.58,
+   "now": 0.58
+  },
+  {
+   "raw_t": 74.235,
+   "kind": "held, before the last word",
+   "between": "is | you.",
+   "was": 0.56,
+   "now": 0.56
+  },
+  {
+   "raw_t": 75.34,
+   "kind": "section, into the share line",
+   "between": "you. | Send",
+   "was": 0.93,
+   "now": 0.55
+  },
+  {
+   "raw_t": 78.84,
+   "kind": "sentence, before the call to action",
+   "between": "go. | Follow",
+   "was": 0.51,
+   "now": 0.51
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 5.8,
+   "len_s": 0.19,
+   "tight_s": 5.745
+  },
+  {
+   "kind": "cut",
+   "raw_s": 17.56,
+   "len_s": 0.15,
+   "tight_s": 17.695
+  },
+  {
+   "kind": "cut",
+   "raw_s": 22.47,
+   "len_s": 0.225,
+   "tight_s": 22.455
+  },
+  {
+   "kind": "cut",
+   "raw_s": 31.745,
+   "len_s": 0.13,
+   "tight_s": 31.505
+  },
+  {
+   "kind": "cut",
+   "raw_s": 38.01,
+   "len_s": 0.16,
+   "tight_s": 37.64
+  },
+  {
+   "kind": "cut",
+   "raw_s": 45.805,
+   "len_s": 0.11,
+   "tight_s": 45.275
+  },
+  {
+   "kind": "cut",
+   "raw_s": 48.005,
+   "len_s": 0.235,
+   "tight_s": 47.365
+  },
+  {
+   "kind": "cut",
+   "raw_s": 49.995,
+   "len_s": 0.19,
+   "tight_s": 49.12
+  },
+  {
+   "kind": "insert",
+   "raw_s": 51.75,
+   "len_s": 0.17,
+   "tight_s": 50.685
+  },
+  {
+   "kind": "cut",
+   "raw_s": 61.57,
+   "len_s": 0.13,
+   "tight_s": 60.675
+  },
+  {
+   "kind": "cut",
+   "raw_s": 66.165,
+   "len_s": 0.145,
+   "tight_s": 65.14
+  },
+  {
+   "kind": "cut",
+   "raw_s": 75.615,
+   "len_s": 0.38,
+   "tight_s": 74.445
+  }
+ ]
+}
