@@ -467,7 +467,9 @@ def _s7_states():
 def shot7(c, f, st):
     S = _s7_states()
     d = cur_drawing(st, "hero", None)
-    if d is None: d = "wallet_clam" if f >= 616 else ("price_read" if f >= 591 else "bottle_tip_profile")
+    if d is None: d = "wallet_clam" if f >= 618 else ("price_read" if f >= 591 else "bottle_tip_profile")
+    if f >= 618: d = "wallet_clam"            # the clam lands on the vowel of "closed" (617) + 1 (critic MOT-02; the beats key 625)
+    elif d == "wallet_clam": d = "price_read"
     key = {"price_read": "read", "wallet_clam": "clam"}.get(d, "tip")
     ev = float(((st.get("light") or {}).get("warm")) if (st.get("light") or {}).get("warm") is not None else ease((f - 669) / 30.0))
     with cam(c, st):
@@ -514,7 +516,7 @@ def pre_lean(final, ang, pivot):
 
 # ====================================================================== SHOT 8: high over the partition, the sniff circle
 S8_L = (-.1, -.55, .8); S8_RD = (0, -1, 0)
-def _s8_build(part="all"):
+def _s8_build(part="all", blink=False):
     far, front = Plane(), Plane(); B.office_high_set(far, front, S8_L, seed=8, desk_y=1130)
     hero, c1, c2, c3 = Plane(), Plane(), Plane(), Plane(); hero.ink_k = 1.1
     Cm = CC(); hx, hy, r = 540, 880, 205     # pushed in (lead gate): chest-up, the desk cuts him at mid-chest
@@ -524,7 +526,7 @@ def _s8_build(part="all"):
         c3.a[466:] = 0; c3.rgb[466:] = 0
     if part in ("all", "hero"):
         def nb(p): pass
-        Cm.hero(hero, hx, hy, r, 8, 14, H_(eyes="open", mouth="flat", brows="skeptic", look=(0, 0)), S8_L, S8_RD, ink=14, bottom=4.0, w=1.12,
+        Cm.hero(hero, hx, hy, r, 8, 14, H_(eyes="closed" if blink else "open", mouth="flat", brows="skeptic", look=(0, 0)), S8_L, S8_RD, ink=14, bottom=4.0, w=1.12,
                 arms=[dict(sh="far", hand=(hx - 150, hy + 400), bend=-.2, hr=r * .28), dict(sh="near", hand=(hx + 160, hy + 400), bend=.2, hr=r * .28)])
         face_fill(hero, hx, hy, r)
     if part in ("all", "c12"):
@@ -541,8 +543,10 @@ def _s8_build(part="all"):
     return layers, Lp, occl, dict(far=far, front=front, hero=hero, c1=c1, c2=c2, c3=c3)
 
 def _s8_states():
+    hx_ = 540
     jobs = [(dict(), {"full": "full", "c3": ("c3", (0, 0, W, 690)), "c1": ("c1", None), "c2": ("c2", None)}),
-            (dict(part="hero"), {"base": "full"})]       # the plate with the hero and the desk, no colleagues
+            (dict(part="hero"), {"base": "full"}),        # the plate with the hero and the desk, no colleagues
+            (dict(part="hero", blink=True), {"blink": ("hero", (hx_ - 230, 640, hx_ + 230, 1060))})]   # the eyes shut (planned 3-frame blink)
     return bake_shot("s8", _s8_build, jobs, median=60, fixed=(.03, 1.2), deps=(colleague, lean_plane, nb_on, face_fill, lit), v=1, who=("hero", "notebook"))
 
 def shot8(c, f, st):
@@ -551,6 +555,7 @@ def shot8(c, f, st):
     lean_in = ease_out(lf / 8.0)
     with cam(c, st):
         B.put(c, S["base"])
+        if act(st, "hero").get("blink") or (act(st, "hero").get("eyes") == "closed"): B.put(c, S["blink"])
         c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, 478))
         B.put(c, S["c3"], dy=200 * (1 - rise)); c.restore()
         bob = 4 * math.sin(lf / 9.0)
@@ -674,6 +679,7 @@ def shimmer(c, f, cx, cy, k):
 def shot10(c, f, st):
     S = _s10_states()
     d = cur_drawing(st, "hero", None) or ("sniff_right_frown" if f >= 943 else ("sniff_left" if f >= 900 else "between_doors_34"))
+    if 900 <= f < 943 and d == "between_doors_34": d = "sniff_left"       # "choose": vowel 899, land at S+1 (critic MOT-03)
     key = {"sniff_left": "left", "sniff_right_frown": "right"}.get(d, "between")
     sh = chan(st, "hero", "shimmer", None); sh = float(sh) if sh is not None else ease((f - 954) / 20)
     with cam(c, st):
@@ -758,10 +764,10 @@ def _s11_states():
 
 def shot11(c, f, st):
     S = _s11_states()
-    d = cur_drawing(st, "hero", None) or ("tug_stretched" if f >= 1031 else "grabbed_both")
-    k = "1" if d == "tug_stretched" else "0"
-    feet = chan(st, "hero", "feet", None); feet = float(feet) if feet is not None else (-30 * ease((f - 1039) / 12) if k == "1" else 0.0)
-    b = blend_of(st, "hero") or 1.0
+    k = "1" if f >= 1032 else "0"        # "chose": vowel about 1031, the tug lands at S+1 (critic MOT-03; the beats key 1039)
+    feet = chan(st, "hero", "feet", None); feet = float(feet) if feet is not None else 0.0
+    if f < 1045: feet = -30 * ease((f - 1032) / 12) if k == "1" else 0.0     # the beats' feet start at 1039: start them with the tug
+    b = min(1.0, (f - 1031) / 3.0) if k == "1" else 1.0
     with cam(c, st):
         B.put(c, S["plate"])
         c.save(); pop_about(c, b if k == "1" else 1.0, 540, 1240)
@@ -833,7 +839,7 @@ def _s12_states():
 def shot12(c, f, st):
     S = _s12_states(); lf = st.get("lf", f - 1128)
     d = cur_drawing(st, "complainers", None) or ("unison_turn" if f >= 1196 else "slumped_inward")
-    land = -90 * (1 - ease_out(lf / 6.0)) if lf < 6 else 10 * math.sin(min(1, (lf - 6) / 10) * math.pi) * (1 - min(1, (lf - 6) / 10))
+    land = 0.0          # still on the cut (critic MOT-06): no landing drop; the beats' blinks are not drawn (a startled face does not blink)
     with cam(c, st):
         B.put(c, S["p1" if d == "unison_turn" else "p0"])
         B.put(c, S["hero"], dy=land)
@@ -929,10 +935,10 @@ def _s14_build(sun=0.0, faces="flat", tug=0, part="all"):
     if part in ("all", "hero"):
         hx, hy, r = 540, 1030, 150
         def nb(p):
-            q = Cm.nb_quad(540, 1215, 250, 0, (0, .2), spread=True)
+            q = Cm.nb_quad(540, 1165, 240, 0, (0, .2), spread=True)
             Cm.notebook(p, q, S14_L, S14_RD, state="spritz", view="spread", ink=7)
         Cm.hero(hero, hx, hy, r, 0, -30, H_(eyes="open", mouth="smile" if sun > .5 else "flat", brows="up", look=(0, -.4)), S14_L, S14_RD, ink=13,
-                bottom=3.6, w=1.15, prop=nb, arms=[dict(sh="left", hand=(395, 1250), bend=-.1, hr=r * .28), dict(sh="right", hand=(690, 1250), bend=.1, hr=r * .28)])
+                bottom=3.6, w=1.15, prop=nb, arms=[dict(sh="left", hand=(400, 1195), bend=-.1, hr=r * .28), dict(sh="right", hand=(685, 1195), bend=.1, hr=r * .28)])
         if sun > 0: hero.add(Mask(np.clip(hero.a, 0, 1), 0, 0), "#ffc070", alpha=.12 * sun)
         face_fill(hero, hx, hy, r)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
@@ -965,15 +971,12 @@ def shot14(c, f, st):
     S = _s14_states()
     sun = (st.get("light") or {}).get("sun")
     sun = float(sun) if sun is not None else (ease((f - 1392) / 12) if f < 1430 else 1 - ease((f - 1430) / 10))
-    d = cur_drawing(st, "complainers", None) or ("blind_tug" if f >= 1422 else ("squint_up" if f >= 1395 else "table_from_high"))
-    a = act(st, "complainers"); b = a.get("blend")
-    if d == "table_from_high": g, s_ = "g_flat", None
-    elif d == "squint_up":
-        bb = float(b) if (b is not None and a.get("drawing_b") == "squint_up") else 1.0
-        g, s_ = ("g_flat" if bb < .5 else "g_squint"), "s_squint"
-    else:
-        k = 1 if (b is not None and a.get("drawing_b") == "blind_tug" and float(b) < 1) else 2
-        g, s_ = "g_tug2", "s_tug%d" % k
+    # a frame ladder, not the live drawing: the beats' squint_up blend eases back toward 0 over 1407-1424 (the next pair's ramp),
+    # which switched the sunbeam state off for 8 frames (critic MOT-01). Once a drawing is on, it stays on until the next swap.
+    f_sq = swap_frame(st, "complainers", "squint_up", 1401); f_tug = swap_frame(st, "complainers", "blind_tug", 1426)
+    if f < f_sq: g, s_ = "g_flat", None
+    elif f < f_tug: g, s_ = "g_squint", "s_squint"
+    else: g, s_ = "g_tug2", ("s_tug1" if f < f_tug + 2 else "s_tug2")
     bar = chan(st, "complainers", "bar", None); bar = float(bar) if bar is not None else ease((f - 1426) / 6)
     with cam(c, st):
         B.put(c, S[g])
@@ -1100,8 +1103,20 @@ def _s15_states():
     return bake_shot("s15", _s15_build, jobs, median=50, fixed=CAFE_GRADE, front={"hero": ["front"]}, deps=(_s15_set, trio, phone, lit, person, face_fill), v=1,
                      who=("hero", "notebook", "complainer"))
 
+def s15_pan(f):
+    """the pan, redrawn (critic MOT-04): one accelerating move (t^8) so the hero stays out of frame until about 1519, a fast
+    arrival on the vowel of 'four' (1522) and a small damped settle. Returns (pan_x, motion blur px)."""
+    F0, F1 = 1455, 1523
+    def px(g):
+        if g <= F0: return 0.0
+        if g < F1: return -1512 * ((g - F0) / (F1 - F0)) ** 8
+        u = g - F1; return -1512 - 22 * math.exp(-u / 3.0) * math.sin(u * .9)
+    return px(f), min(60.0, .35 * min(abs(px(f) - px(f - 1)), abs(px(f + 1) - px(f))))
+
 def shot15(c, f, st):
     S = _s15_states()
+    pxv, blv = s15_pan(f)
+    st = dict(st); st["camera"] = dict((st.get("camera") or {}), pan_x=pxv, blur=blv)
     a = act(st, "hero"); b = a.get("blend")
     sb = float(b) if (b is not None and a.get("drawing_b") == "slump_copy_sigh") else (1.0 if f >= 1555 else 0.0)
     pf = chan(st, "hero", "puff", None); pf = float(pf) if pf is not None else ease((f - 1554) / 20)
@@ -1129,8 +1144,9 @@ def _s30_build(pose="out", part="all"):
     elif pose == "eyes": yaw, look, spec = -62, (.6, 0), H_(eyes="open", mouth="flat", brows="calm", look=(.6, 0))
     else:               yaw, look, spec = 38, (.3, .05), H_(eyes="open", mouth="smile", brows="calm", look=(.3, .05))
     if part in ("all", "hero"):
-        Cm.hero(hero, hx, hy, r, yaw, 2, spec, S30_L, S30_RD, ink=13, bottom=4.6, w=1.15,
-                arms=[dict(sh="right", hand=(1000, 1420), bend=.35, hr=r * .3)])
+        Cm.hero(hero, hx, hy, r, yaw, 2, spec, S30_L, S30_RD, ink=13, bottom=4.6, w=1.15, look="builder",     # after 18: builder look, sleeves rolled
+                arms=[dict(sh="right", hand=(995, 1190), bend=.35, hr=r * .3, roll=.55),
+                      dict(sh="near", hand=(hx - 150, 1170), bend=-.5, hr=r * .3, roll=.5, front=True)])     # a hand on the strap: the rolled sleeve reads
         face_fill(hero, hx, hy, r, k=.24)
         hero.add(Mask(np.clip(hero.a, 0, 1), 0, 0), "#ffb060", alpha=.08)
     occl = np.clip(hero.a, 0, 1)
