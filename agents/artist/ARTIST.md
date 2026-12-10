@@ -1625,3 +1625,7 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **(Fish C) A near-edge partner drawn with her head turned away (yaw ~120-130) is a blurred white egg.** Turn her to ~70-100 so the cheek, ear and eye line show; or draw the shoulder only (head=False).
 - **(Fish C) A reach that ends beside where the hand already was is invisible.** Put the target (the pencil) 150+ px from the clutching hand before drawing the eased steps.
 - **(Fish C) A "plain" notebook from the owner's model (view='back') still ghosted MY 5-YEAR PLAN through:** for the newcomer's own book I paint a plain kraft cover with the elastic, so the title stays the only readable text.
+- **(lead note, B gate) A torso whose width rises to full in the first third and then stays flat reads as a mustard pillar,** with square-ended sleeves as epaulettes. Give the torso a measured silhouette in head radii (neck .5, rounded shoulders 1.1-1.28, chest, waist ~.92, soft hem), make the sleeve ONE shape with a round shoulder cap seated a little below the shoulder line, and bunch the hood at the neck.
+- **Mask crops `x0 = xs.min() - 3` go negative at the frame edge** and slice to an empty mask (the crash surfaces far away, in D.dome). Clamp every crop start at 0.
+- **A full-width ink line (the counter rail's bottom edge) stacked on a multiplied shadow band scans as a black row.** Start the shadow below the ink and put a pale grout or highlight line under it.
+- **Garment details (buttons) must stop at the hem** (`bottom`), or they float below a chest-up torso.

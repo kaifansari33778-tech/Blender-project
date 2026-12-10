@@ -794,6 +794,10 @@ def _s28_build(hands=0.0, blink_h=False, blink_p=False):
     L = (-.25, -.35, .9); rd = (0, -1, 0)
     open_spread(book, SPREAD28, L, rd, C.spread_img("newest", 900, 620, k=.35), thick=14)
     fan_pages(book, L, rd)
+    # the lamp falls off across the pages toward the near right corner, and the three hands throw soft shadows on the newest page
+    pg = rast(poly(SPREAD28)).full()
+    book.multiply(ellipse(1000, 1180, 420, 330), (.74, .62, .54), alpha=.75, blur=90, clip=pg)
+    book.multiply(ellipse(820, 960, 160, 90, 20), (.8, .7, .64), alpha=.4 * hands, blur=40, clip=pg)
     # three ball hands with pencils come in to the newest (right) page: the planner's (denim) from the top right, the tinkerer's (rust,
     # rolled) from the right edge, his (mustard, rolled) from the bottom; lerped by `hands` (eased, no overshoot)
     for (sh, h0, h1, col, shd, roll) in (((860, 420), (900, 560), (720, 760), FC.PAL["planner_denim"], "#2a3a5a", .62),

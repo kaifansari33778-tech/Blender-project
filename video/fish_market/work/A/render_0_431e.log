@@ -28,3 +28,7 @@ Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf"
 16:28:06 part 287-431: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
 16:29:10 part 185-287: 102/102 frames, 1046.8 ms/frame (shot 1014.9, grade 0.0, caption 2.1, pipe+encode wait 29.6), eta 0 s
 16:29:17 part 185-287: done, 102 frames in 113.7 s (1115.2 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p00185_00287.mp4
+16:29:46 part 287-431: 144/144 frames, 690.1 ms/frame (shot 678.9, grade 0.0, caption 2.2, pipe+encode wait 8.5), eta 0 s
+16:29:48 part 287-431: done, 144 frames in 101.5 s (704.6 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p00287_00431.mp4
+16:29:48 run: all parts finished in 189 s -> /home/user/Blender-project/video/fish_market/build/out/parts
+16:29:48 run: PASS: every part rendered

@@ -514,25 +514,25 @@ def pre_lean(final, ang, pivot):
 # ====================================================================== SHOT 8: high over the partition, the sniff circle
 S8_L = (-.1, -.55, .8); S8_RD = (0, -1, 0)
 def _s8_build(part="all"):
-    far, front = Plane(), Plane(); B.office_high_set(far, front, S8_L, seed=8)
+    far, front = Plane(), Plane(); B.office_high_set(far, front, S8_L, seed=8, desk_y=1130)
     hero, c1, c2, c3 = Plane(), Plane(), Plane(), Plane(); hero.ink_k = 1.1
-    Cm = CC(); hx, hy, r = 540, 690, 150
+    Cm = CC(); hx, hy, r = 540, 880, 205     # pushed in (lead gate): chest-up, the desk cuts him at mid-chest
     bliss = H_(eyes="closed", mouth="smile", brows="up", look=(0, -.3))
     if part in ("all", "c3"):
-        colleague(c3, 3, 545, 395, 105, 0, -18, bliss, S8_L, S8_RD, bottom=5.0)
+        colleague(c3, 3, 545, 380, 120, 0, -18, bliss, S8_L, S8_RD, bottom=5.0)
         c3.a[466:] = 0; c3.rgb[466:] = 0
     if part in ("all", "hero"):
         def nb(p): pass
-        Cm.hero(hero, hx, hy, r, 8, 14, H_(eyes="open", mouth="flat", brows="skeptic", look=(0, 0)), S8_L, S8_RD, ink=13, bottom=8.0, w=1.08,
-                arms=[dict(sh="far", hand=(hx - 170, hy + 560), bend=-.2, hr=r * .28), dict(sh="near", hand=(hx + 175, hy + 560), bend=.2, hr=r * .28)])
+        Cm.hero(hero, hx, hy, r, 8, 14, H_(eyes="open", mouth="flat", brows="skeptic", look=(0, 0)), S8_L, S8_RD, ink=14, bottom=4.0, w=1.12,
+                arms=[dict(sh="far", hand=(hx - 150, hy + 400), bend=-.2, hr=r * .28), dict(sh="near", hand=(hx + 160, hy + 400), bend=.2, hr=r * .28)])
         face_fill(hero, hx, hy, r)
     if part in ("all", "c12"):
-        for (pl_, which, fin, ang, piv, yaw) in ((c1, 1, (225, 590), 28, (225, 590), 35), (c2, 2, (855, 590), -28, (855, 590), -35)):
+        for (pl_, which, fin, ang, piv, yaw) in ((c1, 1, (215, 700), 22, (215, 700), 40), (c2, 2, (865, 700), -22, (865, 700), -40)):
             t = Plane(); x, y = fin
-            colleague(t, which, x, y, 118, yaw, -22, bliss, S8_L, S8_RD, bottom=11.0)
+            colleague(t, which, x, y, 165, yaw, -18, bliss, S8_L, S8_RD, bottom=9.0)
             B.CC().over(pl_, lean_plane(t, ang, *piv))
     if part in ("all", "desk", "hero"):
-        nb_on(front, 330, 1160, 260, -10, S8_L, S8_RD, "spritz", persp=(0, .25))
+        nb_on(front, 370, 1180, 200, -8, S8_L, S8_RD, "spritz", persp=(0, .35))
     occl = np.clip(hero.a + c1.a + c2.a, 0, 1)
     Lp = lit(S8_L, glows=[(540, 120, 620, (.9, .98, 1), .45), (540, 240, 260, (1, 1, .97), .35)], haze=[(200, 700, "#e8f4f4", .1)],
              motes=dict(box=(100, 200, 980, 900), n=30, seed=8, col="#f0faff"), vig_col=(.08, .1, .12))
@@ -568,20 +568,22 @@ S9_POSES = {"close_34R": (34, 0, dict(eyes="open", mouth="flat", brows="calm", l
 def _s9_build(pose="close_34R", part="all"):
     far, soft = Plane(), Plane(); B.office_close_set(far, None or Plane(), S9_L, seed=9)
     hero = Plane(); hero.ink_k = 1.15
-    Cm = CC(); hx, hy, r = 545, 650, 210
-    bliss = H_(eyes="closed", mouth="smile", brows="up", look=(0, -.3))
+    Cm = CC(); hx, hy, r = 545, 960, 245      # chest-up (lead gate)
+    bliss = H_(eyes="closed", mouth="o", brows="up", look=(0, -.3))      # sniffing: eyes shut, nose up, a little "o"
     if part in ("all", "soft"):
-        for (which, x, ang, yaw) in ((1, 60, 22, 40), (2, 1020, -22, -40)):
-            t = Plane(); colleague(t, which, x, 560, 190, yaw, -20, bliss, S9_L, S9_RD, bottom=8.0)
+        for (which, x, ang, yaw) in ((1, 175, 16, 52), (2, 905, -16, -52)):
+            t = Plane(); colleague(t, which, x, 560, 150, yaw, -18, bliss, S9_L, S9_RD, bottom=8.0)
+            for sx in (-1, 1):      # sniff lines off the nose, toward him
+                nx = x + (60 if yaw > 0 else -60); t.stroke([(nx + 30 * sx * 0 + (40 if yaw > 0 else -40), 560 + 18 * sx), (nx + (90 if yaw > 0 else -90), 560 + 34 * sx)], 4, 1.5, "#6a7a80", alpha=.7, taper=(.1, .8))
             B.CC().over(soft, lean_plane(t, ang, x, 560))
     if part in ("all", "hero"):
         yaw, pitch, sp = S9_POSES[pose]
-        Cm.hero(hero, hx, hy, r, yaw, pitch, H_(**sp), S9_L, S9_RD, ink=14, bottom=7.0, w=1.35)
+        Cm.hero(hero, hx, hy, r, yaw, pitch, H_(**sp), S9_L, S9_RD, ink=15, bottom=4.6, w=1.25)
         face_fill(hero, hx, hy, r, k=.22)
     occl = np.clip(hero.a, 0, 1)
     Lp = lit(S9_L, glows=[(560, 300, 600, (.92, .98, 1), .5), (560, 260, 220, (1, 1, .96), .4), (950, 1150, 300, (1, .82, .55), .25)],
              haze=[(150, 700, "#eef8f8", .1)], vig_col=(.08, .1, .12))
-    layers = [(far, dict(blur=7.0)), (soft, dict(blur=6.0)), (hero, {})]
+    layers = [(far, dict(blur=4.0)), (soft, dict(blur=1.5)), (hero, {})]
     return layers, Lp, occl, dict(far=far, soft=soft, hero=hero)
 
 def _s9_states():
@@ -613,20 +615,20 @@ S10_L = (-.1, -.45, .85); S10_RD = (0, -1, 0)
 def _s10_build(pose="between", part="all"):
     far, front = Plane(), Plane(); B.street_doors_set(far, front, S10_L, seed=10)
     hero = Plane(); hero.ink_k = 1.1
-    Cm = CC(); hx, hy, r = 540, 690, 165
-    def nb(p): nb_on(p, hx - 140, hy + 470, 280, -12, S10_L, S10_RD, "spritz", persp=(.1, .05))
+    Cm = CC(); hx, hy, r = 540, 950, 228      # chest-up (lead gate)
+    def nb(p): nb_on(p, hx - 190, hy + 720, 330, -12, S10_L, S10_RD, "spritz", persp=(.1, .05))
     if part in ("all", "hero"):
         if pose == "between":
-            Cm.hero(hero, hx, hy, r, 8, 2, H_(eyes="open", mouth="flat", brows="calm"), S10_L, S10_RD, ink=13, bottom=8.0, w=1.25, prop=nb,
-                    arms=[dict(sh="far", hand=(hx - 120, hy + 560), bend=-.2, hr=r * .28), dict(sh="near", hand=(hx + 190, hy + 590), bend=.15, hr=r * .28)])
+            Cm.hero(hero, hx, hy, r, 8, 2, H_(eyes="open", mouth="flat", brows="calm"), S10_L, S10_RD, ink=14, bottom=5.0, w=1.2, prop=nb,
+                    arms=[dict(sh="far", hand=(hx - 165, hy + 800), bend=-.2, hr=r * .28), dict(sh="near", hand=(hx + 250, hy + 830), bend=.15, hr=r * .28)])
         elif pose == "left":
-            Cm.hero(hero, hx, hy, r, -30, 8, H_(eyes="closed", mouth="o", brows="up"), S10_L, S10_RD, ink=13, bottom=8.0, w=1.25, prop=nb,
-                    arms=[dict(sh="left", hand=(hx - 120, hy + 60), bend=-.55, hr=r * .28, before_head=False),
-                          dict(sh="right", hand=(hx + 190, hy + 590), bend=.15, hr=r * .28)])
+            Cm.hero(hero, hx, hy, r, -30, 8, H_(eyes="closed", mouth="o", brows="up"), S10_L, S10_RD, ink=14, bottom=5.0, w=1.2, prop=nb,
+                    arms=[dict(sh="left", hand=(hx - 165, hy + 85), bend=-.55, hr=r * .28, before_head=False),
+                          dict(sh="right", hand=(hx + 250, hy + 830), bend=.15, hr=r * .28)])
         else:
-            Cm.hero(hero, hx, hy, r, 30, 8, H_(eyes="squint", mouth="frown", brows="angry"), S10_L, S10_RD, ink=13, bottom=8.0, w=1.25, prop=nb,
-                    arms=[dict(sh="right", hand=(hx + 120, hy + 60), bend=.55, hr=r * .28, before_head=False),
-                          dict(sh="left", hand=(hx - 120, hy + 560), bend=-.2, hr=r * .28)])
+            Cm.hero(hero, hx, hy, r, 30, 8, H_(eyes="squint", mouth="frown", brows="angry"), S10_L, S10_RD, ink=14, bottom=5.0, w=1.2, prop=nb,
+                    arms=[dict(sh="right", hand=(hx + 165, hy + 85), bend=.55, hr=r * .28, before_head=False),
+                          dict(sh="left", hand=(hx - 165, hy + 800), bend=-.2, hr=r * .28)])
         face_fill(hero, hx, hy, r)
     occl = np.clip(hero.a, 0, 1)
     Lp = lit(S10_L, glows=[(560, 820, 560, (1, .78, .55), .55), (560, 820, 200, (1, .93, .8), .45), (60, 760, 260, (.6, .95, 1), .35), (1030, 760, 260, (1, .75, .82), .35)],
@@ -672,8 +674,8 @@ def shot10(c, f, st):
     sh = chan(st, "hero", "shimmer", None); sh = float(sh) if sh is not None else ease((f - 954) / 20)
     with cam(c, st):
         B.put(c, S["plate"]); B.put(c, S[key], dy=breath(f, 110, 2.0))
-        if key == "left": fly(c, f, 420, 740, 80)
-        if key == "right": shimmer(c, f, 660, 760, sh)
+        if key == "left": fly(c, f, 380, 1030, 90)
+        if key == "right": shimmer(c, f, 705, 1040, sh)
 DRIFT["10"] = (0.0, -0.3)
 SHOTS[10] = shot10
 
@@ -794,10 +796,10 @@ def _s12_build(turn=False, part="all"):
                  roller=dict(x=520, y=690, r=124, yaw=55 if turn else -50, pitch=4, spec=stare if turn else dict(flat_, look=(-.5, 0)), kw=dict(bottom=3.9)))
     if part in ("all", "trio"): trio(P, poses, S12_L, S12_RD)
     if part in ("all", "hero"):
-        hx, hy, r = 760, 700, 172
-        def nb(p): nb_on(p, hx - 40, hy + 520, 280, 4, S12_L, S12_RD, "spritz", persp=(0, .35))
-        Cm.hero(hero, hx, hy, r, -24, -4, H_(eyes="wide", mouth="o", brows="up", look=(-.25, 0)), S12_L, S12_RD, ink=13, bottom=8.0, w=1.2, shrug=.65, prop=nb,
-                arms=[dict(sh="left", hand=(hx - 190, hy + 590), bend=-.15, hr=r * .28), dict(sh="right", hand=(hx + 150, hy + 600), bend=.15, hr=r * .28)])
+        hx, hy, r = 770, 860, 215      # chest-up (lead gate); the notebook held low, below the caption band
+        def nb(p): nb_on(p, hx - 40, hy + 790, 250, 4, S12_L, S12_RD, "spritz", persp=(0, .3))
+        Cm.hero(hero, hx, hy, r, -24, -4, H_(eyes="wide", mouth="o", brows="up", look=(-.25, 0)), S12_L, S12_RD, ink=14, bottom=5.0, w=1.15, shrug=.65, prop=nb,
+                arms=[dict(sh="left", hand=(hx - 200, hy + 860), bend=-.15, hr=r * .28), dict(sh="right", hand=(hx + 130, hy + 870), bend=.15, hr=r * .28)])
         face_fill(hero, hx, hy, r, col="#fff0dc", k=.2)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
     Lp = cafe_Lp(S12_L, occl, win=(330, 380))
@@ -1081,13 +1083,13 @@ S30_L = (.45, -.35, .82); S30_RD = (-.7, -.6, 0)
 def _s30_build(pose="out", part="all"):
     far, front = Plane(), Plane(); info = B.street_ws_set(far, front, S30_L, seed=30)
     hero = Plane(); hero.ink_k = 1.1; Cm = CC()
-    hx, hy, r = 740, 760, 178
+    hx, hy, r = 690, 1000, 236      # chest-up (lead gate)
     if pose == "out":   yaw, look, spec = -62, (-.9, 0), H_(eyes="open", mouth="flat", brows="calm", look=(-.9, 0))
     elif pose == "eyes": yaw, look, spec = -62, (.6, 0), H_(eyes="open", mouth="flat", brows="calm", look=(.6, 0))
     else:               yaw, look, spec = 38, (.3, .05), H_(eyes="open", mouth="smile", brows="calm", look=(.3, .05))
     if part in ("all", "hero"):
-        Cm.hero(hero, hx, hy, r, yaw, 2, spec, S30_L, S30_RD, ink=13, bottom=6.5, w=1.2,
-                arms=[dict(sh="right", hand=(1010, 1090), bend=.35, hr=r * .3)])
+        Cm.hero(hero, hx, hy, r, yaw, 2, spec, S30_L, S30_RD, ink=13, bottom=4.6, w=1.15,
+                arms=[dict(sh="right", hand=(1000, 1420), bend=.35, hr=r * .3)])
         face_fill(hero, hx, hy, r, k=.24)
         hero.add(Mask(np.clip(hero.a, 0, 1), 0, 0), "#ffb060", alpha=.08)
     occl = np.clip(hero.a, 0, 1)

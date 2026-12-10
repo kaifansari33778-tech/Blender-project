@@ -735,7 +735,7 @@ def partition(pl, x0, y0, x1, y1, L, col="#8aa4a6", frame="#c8d0d0", ink=6, seed
     form(pl, tr, frame, light=L, shade=mix(frame, "#3a4a58", .4), core=.1, spec=(.3, 30), ink=ink * .8, R=8)
     return m
 
-def office_high_set(far, front, L, seed=8):
+def office_high_set(far, front, L, seed=8, desk_y=1000):
     """shot 8: high over the partition. far: the open office (windows, far desks and partitions, a plant), the far partition
     behind him at y 430-620 (colleague 3 rises over it). front: his desk seen from above (keyboard, mug, the notebook spot)."""
     P_ = PAL(); wall = P_["office_wall"]; desk = P_["office_desk"]
@@ -754,22 +754,33 @@ def office_high_set(far, front, L, seed=8):
     far.flat(box_(-40, 680, W + 40, H + 40), mix(wall, "#3a5058", .35))
     mottle(far, (-40, 680, W + 40, H), (.8, .84, .86), k=.18, cells=(8, 8), seed=seed + 3)
     # his desk from above, in front of him
-    dk = poly([(-40, 1020), (W + 40, 1000), (W + 40, H + 40), (-40, H + 40)])
-    m = front.grad(dk, [(0, mix(desk, "#ffffff", .3)), (1, mix(desk, "#6a6050", .35))], (0, 1000), (0, H)); cm = m.full(); front.ink(dk, 8)
-    mottle(front, (-40, 1000, W + 40, H), (.88, .84, .8), k=.18, cells=(7, 5), seed=seed + 4, clip=cm)
-    front.add(box_(-40, 1000, W + 40, 1040), "#ffffff", alpha=.4, blur=8, clip=cm)
-    kb = poly([(560, 1290), (980, 1270), (1000, 1400), (580, 1430)])
+    oy = desk_y - 1000
+    dk = poly([(-40, 1020 + oy), (W + 40, 1000 + oy), (W + 40, H + 40), (-40, H + 40)])
+    m = front.grad(dk, [(0, mix(desk, "#ffffff", .3)), (1, mix(desk, "#6a6050", .35))], (0, 1000 + oy), (0, H)); cm = m.full(); front.ink(dk, 8)
+    mottle(front, (-40, 1000 + oy, W + 40, H), (.88, .84, .8), k=.18, cells=(7, 5), seed=seed + 4, clip=cm)
+    rng_ = np.random.default_rng(seed + 40)
+    for _ in range(16):      # laminate grain: long faint streaks across the desk (flat gate)
+        y = rng_.uniform(1000 + oy, H); front.stroke([(-40, y), (W + 40, y + rng_.uniform(-20, 20))], rng_.uniform(2, 5), None, mix(desk, "#4a4030", .5), alpha=rng_.uniform(.08, .18), clip=cm, taper=(0, 0))
+    front.multiply(box_(-40, 1000 + oy, W + 40, H + 40), (.78, .76, .74), alpha=1.0, clip=cm * np.clip((np.arange(H)[:, None] - (1300 + oy)) / 600.0, 0, 1) * np.ones((1, W)))
+    front.add(box_(-40, 1000 + oy, W + 40, 1040 + oy), "#ffffff", alpha=.4, blur=8, clip=cm)
+    kb = poly([(560, 1290 + oy), (980, 1270 + oy), (1000, 1400 + oy), (580, 1430 + oy)])
     form(front, kb, "#e8ecee", light=L, shade="#8a969e", core=-.3, ink=6, R=14, flat=.6)
     km = rast(kb).full()
     for r_ in range(4):
         for k in range(10):
-            x = 600 + k * 38 + r_ * 4; y = 1295 + r_ * 30 - k * 2
+            x = 600 + k * 38 + r_ * 4; y = 1295 + oy + r_ * 30 - k * 2
             front.flat(box_(x, y, x + 30, y + 22), "#fbfcfc", clip=km); front.ink(box_(x, y, x + 30, y + 22), 2, "#7a868e", clip=km)
-    mug(front, 140, 1250, 130, col="#e2e8e8", L=L, ink=6)
+    mug(front, 140, 1180 + oy * .35, 120, col="#e2e8e8", L=L, ink=6)
     for k in range(3):
-        y = 1500 + k * 26
+        y = 1500 + oy * .6 + k * 26
         front.flat(poly([(80 + k * 6, y), (420, y - 10), (424, y + 14), (84 + k * 6, y + 24)]), "#f6f6f2"); front.ink(poly([(80 + k * 6, y), (420, y - 10), (424, y + 14), (84 + k * 6, y + 24)]), 2.5)
-    return dict(desk=1000)
+    if oy:     # the lower desk: a pen, sticky notes, a phone face down
+        for (x, y, col, a) in ((760, 1760, "#f8e070", -8), (840, 1790, "#a8e0f0", 6)):
+            q = rot_pts([(x - 50, y - 50), (x + 50, y - 50), (x + 50, y + 50), (x - 50, y + 50)], a, x, y)
+            front.flat(poly(q), col); front.ink(poly(q), 3)
+        pen = poly(rot_pts([(500, 1700), (760, 1700), (780, 1712), (760, 1724), (500, 1724)], -14, 640, 1712)); form(front, pen, "#2a5aa0", light=L, ink=4, R=8)
+        ph = box_(140, 1660, 300, 1880); form(front, ph, "#2a2c34", light=L, ink=5, R=20, flat=.5)
+    return dict(desk=1000 + oy)
 
 def office_close_set(far, front, L, seed=9):
     """shot 9: close at eye level, the reverse: the bright windows behind his curls (soft, out of focus), partition tops, a desk lamp
