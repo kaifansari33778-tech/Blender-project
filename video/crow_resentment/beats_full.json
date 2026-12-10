@@ -1,0 +1,10919 @@
+{
+ "meta": {
+  "fps": 60,
+  "on": 1,
+  "shotlist": "shotlist_full.json",
+  "shotlist_version": "full-v1 (built on the Memer's meme_plan.md + lead decisions: all 12 gags, G11 feeder kept, 1.2 s beat after 'revenge.', cut on 'fell' to the body, standard UNLEARN card)",
+  "frames": [
+   0,
+   4978
+  ],
+  "end_card": 4804,
+  "made_by": "Choreographer, work/choreo/make_beats_full.py, 2026-12-10",
+  "rules": "every change keyed drawing -> drawing_b with blend 0 -> 1 (blend >= .5 = drawing B on screen); swaps 2 f with .5 on the landing frame and a blend settle 1.04-1.06 -> 1 over 6 f; eased moves in_out 8-20 f where the notes say 'eased' (lerp by blend); the lock-on = 2 f swap + crest 0 -> 1.08 -> 1 (4 f + 6 f) + dead still; jokes S+1 on the stressed vowel, other beats S-1; quiet zone 2402-4611 no overshoot / wind-up / gag; linear camera drift >= 0.5 px a frame on every shot; breath 2-3 px / 120-150 f; blinks 3 f; no size keys, no shake, hard cuts; end = the standard end card (no beats)"
+ },
+ "shots": {
+  "1": {
+   "camera": [
+    {
+     "f": 0,
+     "scale": 1.0,
+     "cx": 500,
+     "cy": 640
+    },
+    {
+     "f": 78,
+     "ease": "linear",
+     "scale": 1.062763,
+     "cx": 500,
+     "cy": 640
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "throw_windup_34L",
+       "drawing_b": "throw_windup_34L",
+       "blend": 0.0
+      },
+      {
+       "f": 56,
+       "dy": 0.0,
+       "rot_add": 0.0
+      },
+      {
+       "f": 62,
+       "dy": 5.0,
+       "rot_add": -2.0,
+       "ease": "out_cubic",
+       "why": "wind-up: the cocked arm sinks back 5 px / 2 deg (6 f)"
+      },
+      {
+       "f": 63,
+       "dy": 5.0,
+       "rot_add": -2.0,
+       "ease": "linear"
+      },
+      {
+       "f": 63,
+       "drawing": "throw_windup_34L",
+       "drawing_b": "throw_follow",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 64,
+       "dy": 0.0,
+       "rot_add": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 65,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'STONE': the throw"
+      },
+      {
+       "f": 71,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "crow": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "post_calm_34",
+       "drawing_b": "post_calm_34",
+       "blend": 0.0
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "in_hand",
+       "drawing_b": "in_hand",
+       "blend": 0.0,
+       "fly": 0.0
+      },
+      {
+       "f": 63,
+       "drawing": "in_hand",
+       "drawing_b": "flying_smear",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 64,
+       "fly": 0.0
+      },
+      {
+       "f": 65,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 69,
+       "fly": 1.0,
+       "ease": "linear",
+       "why": "smear crosses and leaves frame in 5 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 110.0,
+     "f0": 0,
+     "f1": 55,
+     "why": "breath (smooth px), 1 half-cycles of 55.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 0,
+     "f1": 79,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 0,
+     "f1": 79,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 0,
+   "f1": 79
+  },
+  "2": {
+   "camera": [
+    {
+     "f": 79,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 600
+    },
+    {
+     "f": 158,
+     "ease": "linear",
+     "scale": 1.062362,
+     "cx": 560,
+     "cy": 600
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 79,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 79,
+       "drawing": "post_close_34L",
+       "drawing_b": "post_close_34L",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 125,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 79,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 79,
+       "drawing": "off_left",
+       "drawing_b": "off_left",
+       "blend": 0.0,
+       "fly": 0.0
+      },
+      {
+       "f": 101,
+       "drawing": "off_left",
+       "drawing_b": "smear_past",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 102,
+       "fly": 0.0
+      },
+      {
+       "f": 103,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 107,
+       "fly": 1.0,
+       "ease": "linear",
+       "why": "crosses past the crown in 5 f, mid-crossing on L"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 79,
+     "f1": 79,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 98.0,
+     "f0": 110,
+     "f1": 159,
+     "why": "breath (smooth px), 1 half-cycles of 49.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 79,
+     "f1": 159,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 79,
+     "f1": 159,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 79,
+   "f1": 159
+  },
+  "3": {
+   "camera": [
+    {
+     "f": 159,
+     "scale": 1.11208,
+     "cx": 480,
+     "cy": 760
+    },
+    {
+     "f": 292,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 480,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 159,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 159,
+       "drawing": "ots_high_neutral",
+       "drawing_b": "ots_high_neutral",
+       "blend": 0.0
+      },
+      {
+       "f": 177,
+       "drawing": "ots_high_neutral",
+       "drawing_b": "look_down_stone",
+       "blend": 0.0
+      },
+      {
+       "f": 178,
+       "drawing": "ots_high_neutral",
+       "drawing_b": "look_down_stone",
+       "blend": 0.5,
+       "ease": "step",
+       "why": "the head turns down to the stone: 3 drawings on twos"
+      },
+      {
+       "f": 180,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 225,
+       "drawing": "look_down_stone",
+       "drawing_b": "lockon_ots_high",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 226,
+       "crest": 0.0
+      },
+      {
+       "f": 227,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'BUT': LOCK-ON L0"
+      },
+      {
+       "f": 230,
+       "crest": 1.08,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 233,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 236,
+       "crest": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 200,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "boy": {
+     "on": 1,
+     "on_from": 159,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 159,
+       "drawing": "far_arm_up",
+       "drawing_b": "far_arm_up",
+       "blend": 0.0
+      },
+      {
+       "f": 230,
+       "drawing": "far_arm_up",
+       "drawing_b": "far_smile_drain",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 240,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "reaction: the smile drains (eased 10 f, after the crest is up)"
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 159,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 159,
+       "drawing": "landing",
+       "drawing_b": "landing",
+       "blend": 0.0,
+       "roll": 0.0
+      },
+      {
+       "f": 159,
+       "roll": 0.0
+      },
+      {
+       "f": 173,
+       "roll": 1.0,
+       "ease": "out_cubic",
+       "why": "the stone's last roll to rest (continues the landing on the cut)"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_marzluff",
+     "type": "source_tag",
+     "text": "Marzluff et al., 2010",
+     "f_in": 252,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 293
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 118.0,
+     "f0": 159,
+     "f1": 218,
+     "why": "breath (smooth px), 1 half-cycles of 59.0 f"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 134.0,
+     "f0": 159,
+     "f1": 293,
+     "why": "breath (smooth px), 2 half-cycles of 67.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 159,
+     "f1": 293,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 159,
+     "f1": 293,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 159,
+   "f1": 293
+  },
+  "4": {
+   "camera": [
+    {
+     "f": 293,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 760
+    },
+    {
+     "f": 294,
+     "scale": 1.005681,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 295,
+     "scale": 1.01104,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 296,
+     "scale": 1.016087,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 297,
+     "scale": 1.020835,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 298,
+     "scale": 1.025293,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 299,
+     "scale": 1.029474,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 300,
+     "scale": 1.033388,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 301,
+     "scale": 1.037047,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 302,
+     "scale": 1.040461,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 303,
+     "scale": 1.043642,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 304,
+     "scale": 1.046601,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 305,
+     "scale": 1.049348,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 306,
+     "scale": 1.051896,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 307,
+     "scale": 1.054254,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 308,
+     "scale": 1.056435,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 309,
+     "scale": 1.05845,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 310,
+     "scale": 1.060308,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 311,
+     "scale": 1.062022,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 312,
+     "scale": 1.063603,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 313,
+     "scale": 1.065062,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 314,
+     "scale": 1.066409,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 315,
+     "scale": 1.067657,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 316,
+     "scale": 1.068816,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 317,
+     "scale": 1.069897,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 318,
+     "scale": 1.070911,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 319,
+     "scale": 1.071869,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 320,
+     "scale": 1.072784,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 321,
+     "scale": 1.073664,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 322,
+     "scale": 1.074523,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 323,
+     "scale": 1.075371,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 324,
+     "scale": 1.076216,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 325,
+     "scale": 1.077062,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 326,
+     "scale": 1.077908,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 327,
+     "scale": 1.078753,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 328,
+     "scale": 1.079599,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 329,
+     "scale": 1.080445,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 330,
+     "scale": 1.081291,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 331,
+     "scale": 1.082136,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 332,
+     "scale": 1.082982,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 333,
+     "scale": 1.083828,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 334,
+     "scale": 1.084673,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 335,
+     "scale": 1.085519,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 336,
+     "scale": 1.086365,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 337,
+     "scale": 1.08721,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 338,
+     "scale": 1.088056,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 339,
+     "scale": 1.088902,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 340,
+     "scale": 1.089747,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 341,
+     "scale": 1.090593,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 342,
+     "scale": 1.091439,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 343,
+     "scale": 1.092284,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 344,
+     "scale": 1.09313,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 345,
+     "scale": 1.093976,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 346,
+     "scale": 1.094822,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 347,
+     "scale": 1.095667,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 348,
+     "scale": 1.096513,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 349,
+     "scale": 1.097359,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 350,
+     "scale": 1.098204,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 351,
+     "scale": 1.09905,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 352,
+     "scale": 1.099896,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 353,
+     "scale": 1.100741,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 354,
+     "scale": 1.101587,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 355,
+     "scale": 1.102433,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 356,
+     "scale": 1.103278,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 357,
+     "scale": 1.104124,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 358,
+     "scale": 1.10497,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 359,
+     "scale": 1.105816,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 360,
+     "scale": 1.106661,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 361,
+     "scale": 1.107507,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 362,
+     "scale": 1.108353,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 363,
+     "scale": 1.109198,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 364,
+     "scale": 1.110044,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 365,
+     "scale": 1.11089,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 366,
+     "scale": 1.111735,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 367,
+     "scale": 1.112581,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 368,
+     "scale": 1.113427,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 369,
+     "scale": 1.114272,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 370,
+     "scale": 1.115118,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 371,
+     "scale": 1.115964,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 372,
+     "scale": 1.116809,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 373,
+     "scale": 1.117655,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 374,
+     "scale": 1.118501,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 375,
+     "scale": 1.119347,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 376,
+     "scale": 1.120192,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 377,
+     "scale": 1.121038,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 378,
+     "scale": 1.121884,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    },
+    {
+     "f": 379,
+     "scale": 1.122729,
+     "cx": 520,
+     "cy": 760,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 293,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 293,
+       "drawing": "eye_ecu_profile_glare",
+       "drawing_b": "eye_ecu_profile_glare",
+       "blend": 0.0
+      },
+      {
+       "f": 306,
+       "drawing": "eye_ecu_profile_glare",
+       "drawing_b": "membrane_sweep",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 310,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "membrane across, 4 f"
+      },
+      {
+       "f": 314,
+       "blend": 0.0,
+       "ease": "in_out_cubic",
+       "why": "and back, 4 f"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_marzluff",
+     "type": "source_tag",
+     "text": "Marzluff et al., 2010",
+     "f_in": 293,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 380
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "glint",
+     "kind": "sine",
+     "amp": 0.15,
+     "period": 90,
+     "f0": 293,
+     "f1": 380,
+     "why": "catchlight shimmer 0-15 % (the only loop)"
+    }
+   ],
+   "f0": 293,
+   "f1": 380
+  },
+  "5": {
+   "camera": [
+    {
+     "f": 380,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 453,
+     "ease": "linear",
+     "scale": 1.060407,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 380,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 380,
+       "drawing": "stakeout_perched",
+       "drawing_b": "stakeout_perched",
+       "blend": 0.0
+      },
+      {
+       "f": 418,
+       "drawing": "stakeout_perched",
+       "drawing_b": "stakeout_hunch",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 420,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'ON': into the hunch"
+      },
+      {
+       "f": 426,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "follow": {
+      "head.blend": {
+       "from": "blend",
+       "lag": 3
+      }
+     }
+    },
+    "door": {
+     "on": 1,
+     "on_from": 380,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 380,
+       "drawing": "shut",
+       "drawing_b": "shut",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 66.0,
+     "f0": 380,
+     "f1": 413,
+     "why": "breath (smooth px), 1 half-cycles of 33.0 f"
+    },
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 50.0,
+     "f0": 429,
+     "f1": 454,
+     "why": "breath (smooth px), 1 half-cycles of 25.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 380,
+     "f1": 454,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 380,
+     "f1": 454,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 380,
+   "f1": 454
+  },
+  "6": {
+   "camera": [
+    {
+     "f": 454,
+     "scale": 1.104912,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 578,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 454,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 454,
+       "drawing": "feet_low_glare",
+       "drawing_b": "feet_low_glare",
+       "blend": 0.0
+      }
+     ]
+    },
+    "worm": {
+     "on": 1,
+     "on_from": 454,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 454,
+       "drawing": "worm_crawl",
+       "drawing_b": "worm_crawl",
+       "blend": 0.0,
+       "crawl": 0.0
+      },
+      {
+       "f": 454,
+       "crawl": 0.0
+      },
+      {
+       "f": 522,
+       "crawl": 1.0,
+       "ease": "linear",
+       "why": "crawls along the toes from the cut"
+      },
+      {
+       "f": 522,
+       "drawing": "worm_crawl",
+       "drawing_b": "worm_lookup",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 524,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'FOOD': stops, looks up"
+      },
+      {
+       "f": 530,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 550,
+       "drawing": "worm_lookup",
+       "drawing_b": "worm_leave",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 551,
+       "exit": 0.0
+      },
+      {
+       "f": 552,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 565,
+       "exit": 1.0,
+       "ease": "in_cubic",
+       "why": "gives up, crawls off the far side (14 f)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 125.0,
+     "f0": 454,
+     "f1": 579,
+     "why": "breath (smooth px), 2 half-cycles of 62.5 f"
+    },
+    {
+     "target": "actor:crow",
+     "channel": "feathers",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 454,
+     "f1": 579,
+     "why": "wind in the belly feathers 0-1"
+    },
+    {
+     "target": "actor:worm",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 454,
+     "f1": 522,
+     "why": "crawl cycle: 3 drawings on twos"
+    },
+    {
+     "target": "actor:worm",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 551,
+     "f1": 565,
+     "why": "crawl cycle"
+    }
+   ],
+   "f0": 454,
+   "f1": 579
+  },
+  "7": {
+   "camera": [
+    {
+     "f": 579,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 702,
+     "ease": "linear",
+     "scale": 1.102581,
+     "cx": 590,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 579,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 579,
+       "drawing": "ots_lockon_left",
+       "drawing_b": "ots_lockon_left",
+       "blend": 0.0,
+       "track": 0.0
+      },
+      {
+       "f": 630,
+       "drawing": "ots_lockon_left",
+       "drawing_b": "lockon_step_track",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 630,
+       "track": 0.0
+      },
+      {
+       "f": 632,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'ONE': L1 tracking starts"
+      },
+      {
+       "f": 632,
+       "track": 1.0,
+       "ease": "linear",
+       "why": "2 f snap, dead stop"
+      },
+      {
+       "f": 638,
+       "track": 1.0
+      },
+      {
+       "f": 640,
+       "track": 2.0,
+       "ease": "linear"
+      },
+      {
+       "f": 646,
+       "track": 2.0
+      },
+      {
+       "f": 648,
+       "track": 3.0,
+       "ease": "linear"
+      },
+      {
+       "f": 654,
+       "drawing": "lockon_step_track",
+       "drawing_b": "lockon_hold",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 656,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'THING': the head stops dead with the boy"
+      }
+     ]
+    },
+    "boy": {
+     "on": 1,
+     "on_from": 579,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 579,
+       "drawing": "dribble_34R",
+       "drawing_b": "dribble_34R",
+       "blend": 0.0,
+       "travel": 0.0
+      },
+      {
+       "f": 579,
+       "travel": 0.0
+      },
+      {
+       "f": 654,
+       "drawing": "dribble_34R",
+       "drawing_b": "stop_ball",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 655,
+       "travel": 1.0,
+       "ease": "linear",
+       "why": "dribbles across"
+      },
+      {
+       "f": 656,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'THING': stops"
+      },
+      {
+       "f": 662,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 579,
+     "f1": 654,
+     "why": "dribble on twos"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 76.0,
+     "f0": 665,
+     "f1": 703,
+     "why": "breath (smooth px), 1 half-cycles of 38.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 579,
+     "f1": 703,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 579,
+     "f1": 703,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 579,
+   "f1": 703
+  },
+  "8": {
+   "camera": [
+    {
+     "f": 703,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 811,
+     "ease": "linear",
+     "scale": 1.090071,
+     "cx": 560,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 703,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 703,
+       "drawing": "lawn_rear34R_ball",
+       "drawing_b": "lawn_rear34R_ball",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 749,
+       "pupil": 0.0
+      },
+      {
+       "f": 751,
+       "drawing": "lawn_rear34R_ball",
+       "drawing_b": "look_up_uneasy",
+       "blend": 0.0
+      },
+      {
+       "f": 752,
+       "pupil": 1.0,
+       "ease": "out_cubic",
+       "why": "eyes lead the head by 3 f"
+      },
+      {
+       "f": 752,
+       "drawing": "lawn_rear34R_ball",
+       "drawing_b": "look_up_uneasy",
+       "blend": 0.5,
+       "ease": "step",
+       "why": "'BOY': the slow turn, 3 drawings on twos"
+      },
+      {
+       "f": 754,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 786,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "crow_edge": {
+     "on": 1,
+     "on_from": 703,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 703,
+       "drawing": "beak_corner",
+       "drawing_b": "beak_corner",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 90.0,
+     "f0": 703,
+     "f1": 748,
+     "why": "breath (smooth px), 1 half-cycles of 45.0 f"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 100.0,
+     "f0": 762,
+     "f1": 812,
+     "why": "breath (smooth px), 1 half-cycles of 50.0 f"
+    },
+    {
+     "target": "actor:crow_edge",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 109.0,
+     "f0": 703,
+     "f1": 812,
+     "why": "breath (smooth px), 2 half-cycles of 54.5 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 703,
+     "f1": 812,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 703,
+     "f1": 812,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 703,
+   "f1": 812
+  },
+  "9": {
+   "camera": [
+    {
+     "f": 812,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 820
+    },
+    {
+     "f": 900,
+     "ease": "linear",
+     "scale": 1.075652,
+     "cx": 560,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 812,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 812,
+       "drawing": "umbrella_tiptoe_34R",
+       "drawing_b": "umbrella_tiptoe_34R",
+       "blend": 0.0,
+       "travel": 0.0
+      },
+      {
+       "f": 812,
+       "travel": 0.0
+      },
+      {
+       "f": 850,
+       "travel": 1.0,
+       "ease": "linear",
+       "why": "tiptoes 2 steps"
+      },
+      {
+       "f": 852,
+       "drawing": "umbrella_tiptoe_34R",
+       "drawing_b": "umbrella_peer_R",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 862,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'STEPPED': the eye dart right, umbrella with it"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 832,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "door": {
+     "on": 1,
+     "on_from": 812,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 812,
+       "drawing": "open",
+       "drawing_b": "open",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 812,
+     "f1": 850,
+     "why": "tiptoe: 2 drawings, a step every 15 f"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 15,
+     "f0": 812,
+     "f1": 850,
+     "why": "step bob 2 px"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 74.0,
+     "f0": 864,
+     "f1": 901,
+     "why": "breath (smooth px), 1 half-cycles of 37.0 f"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 812,
+     "f1": 901,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 812,
+     "f1": 901,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 812,
+   "f1": 901
+  },
+  "10": {
+   "camera": [
+    {
+     "f": 901,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 1024,
+     "ease": "linear",
+     "scale": 1.101825,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 901,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 901,
+       "drawing": "dive_tucked_small",
+       "drawing_b": "dive_tucked_small",
+       "blend": 0.0,
+       "dive": 0.0
+      },
+      {
+       "f": 944,
+       "dive": 0.06,
+       "ease": "linear",
+       "why": "glides at the top until 'dove'"
+      },
+      {
+       "f": 944,
+       "drawing": "dive_tucked_small",
+       "drawing_b": "dive_cycle",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 944,
+       "dive": 0.06,
+       "ease": "linear",
+       "why": "the drop, t squared (gravity), bottom on 1001"
+      },
+      {
+       "f": 945,
+       "dive": 0.0603,
+       "ease": "linear"
+      },
+      {
+       "f": 946,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'DOVE'"
+      },
+      {
+       "f": 946,
+       "dive": 0.0612,
+       "ease": "linear"
+      },
+      {
+       "f": 947,
+       "dive": 0.0626,
+       "ease": "linear"
+      },
+      {
+       "f": 948,
+       "dive": 0.0646,
+       "ease": "linear"
+      },
+      {
+       "f": 949,
+       "dive": 0.0672,
+       "ease": "linear"
+      },
+      {
+       "f": 950,
+       "dive": 0.0704,
+       "ease": "linear"
+      },
+      {
+       "f": 951,
+       "dive": 0.0742,
+       "ease": "linear"
+      },
+      {
+       "f": 952,
+       "dive": 0.0785,
+       "ease": "linear"
+      },
+      {
+       "f": 953,
+       "dive": 0.0834,
+       "ease": "linear"
+      },
+      {
+       "f": 954,
+       "dive": 0.0889,
+       "ease": "linear"
+      },
+      {
+       "f": 955,
+       "dive": 0.095,
+       "ease": "linear"
+      },
+      {
+       "f": 956,
+       "dive": 0.1017,
+       "ease": "linear"
+      },
+      {
+       "f": 957,
+       "dive": 0.1089,
+       "ease": "linear"
+      },
+      {
+       "f": 958,
+       "dive": 0.1167,
+       "ease": "linear"
+      },
+      {
+       "f": 959,
+       "dive": 0.1251,
+       "ease": "linear"
+      },
+      {
+       "f": 960,
+       "dive": 0.1341,
+       "ease": "linear"
+      },
+      {
+       "f": 961,
+       "dive": 0.1436,
+       "ease": "linear"
+      },
+      {
+       "f": 962,
+       "dive": 0.1537,
+       "ease": "linear"
+      },
+      {
+       "f": 963,
+       "dive": 0.1644,
+       "ease": "linear"
+      },
+      {
+       "f": 964,
+       "dive": 0.1757,
+       "ease": "linear"
+      },
+      {
+       "f": 965,
+       "dive": 0.1876,
+       "ease": "linear"
+      },
+      {
+       "f": 966,
+       "dive": 0.2,
+       "ease": "linear"
+      },
+      {
+       "f": 967,
+       "dive": 0.2131,
+       "ease": "linear"
+      },
+      {
+       "f": 968,
+       "dive": 0.2266,
+       "ease": "linear"
+      },
+      {
+       "f": 969,
+       "dive": 0.2408,
+       "ease": "linear"
+      },
+      {
+       "f": 970,
+       "dive": 0.2556,
+       "ease": "linear"
+      },
+      {
+       "f": 971,
+       "dive": 0.2709,
+       "ease": "linear"
+      },
+      {
+       "f": 972,
+       "dive": 0.2868,
+       "ease": "linear"
+      },
+      {
+       "f": 973,
+       "dive": 0.3033,
+       "ease": "linear"
+      },
+      {
+       "f": 974,
+       "dive": 0.3204,
+       "ease": "linear"
+      },
+      {
+       "f": 975,
+       "dive": 0.338,
+       "ease": "linear"
+      },
+      {
+       "f": 976,
+       "dive": 0.3563,
+       "ease": "linear"
+      },
+      {
+       "f": 977,
+       "dive": 0.3751,
+       "ease": "linear"
+      },
+      {
+       "f": 978,
+       "dive": 0.3945,
+       "ease": "linear"
+      },
+      {
+       "f": 979,
+       "dive": 0.4144,
+       "ease": "linear"
+      },
+      {
+       "f": 980,
+       "dive": 0.435,
+       "ease": "linear"
+      },
+      {
+       "f": 981,
+       "dive": 0.4561,
+       "ease": "linear"
+      },
+      {
+       "f": 982,
+       "dive": 0.4778,
+       "ease": "linear"
+      },
+      {
+       "f": 983,
+       "dive": 0.5001,
+       "ease": "linear"
+      },
+      {
+       "f": 984,
+       "dive": 0.5229,
+       "ease": "linear"
+      },
+      {
+       "f": 985,
+       "dive": 0.5463,
+       "ease": "linear"
+      },
+      {
+       "f": 986,
+       "dive": 0.5704,
+       "ease": "linear"
+      },
+      {
+       "f": 987,
+       "dive": 0.595,
+       "ease": "linear"
+      },
+      {
+       "f": 988,
+       "dive": 0.6201,
+       "ease": "linear"
+      },
+      {
+       "f": 989,
+       "dive": 0.6459,
+       "ease": "linear"
+      },
+      {
+       "f": 990,
+       "dive": 0.6722,
+       "ease": "linear"
+      },
+      {
+       "f": 991,
+       "dive": 0.6991,
+       "ease": "linear"
+      },
+      {
+       "f": 992,
+       "dive": 0.7266,
+       "ease": "linear"
+      },
+      {
+       "f": 993,
+       "dive": 0.7547,
+       "ease": "linear"
+      },
+      {
+       "f": 994,
+       "dive": 0.7833,
+       "ease": "linear"
+      },
+      {
+       "f": 995,
+       "dive": 0.8125,
+       "ease": "linear"
+      },
+      {
+       "f": 996,
+       "dive": 0.8423,
+       "ease": "linear"
+      },
+      {
+       "f": 997,
+       "dive": 0.8727,
+       "ease": "linear"
+      },
+      {
+       "f": 998,
+       "dive": 0.9037,
+       "ease": "linear"
+      },
+      {
+       "f": 999,
+       "dive": 0.9352,
+       "ease": "linear"
+      },
+      {
+       "f": 1000,
+       "dive": 0.9673,
+       "ease": "linear"
+      },
+      {
+       "f": 1001,
+       "dive": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1001,
+       "drawing": "dive_cycle",
+       "drawing_b": "dive_flare_scold",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1003,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'SKY': flare + scold"
+      },
+      {
+       "f": 1007,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "mouth": [
+      [
+       901,
+       null
+      ],
+      [
+       1002,
+       "open"
+      ],
+      [
+       1008,
+       "wide"
+      ],
+      [
+       1014,
+       "open"
+      ],
+      [
+       1020,
+       "wide"
+      ]
+     ]
+    },
+    "umbrella": {
+     "on": 1,
+     "on_from": 901,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 901,
+       "drawing": "rim_from_below",
+       "drawing_b": "rim_from_below",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 945,
+     "f1": 1001,
+     "why": "dive cycle on twos"
+    },
+    {
+     "target": "actor:umbrella",
+     "channel": "rot_add",
+     "kind": "sine",
+     "amp": 0.6,
+     "period": 50,
+     "f0": 901,
+     "f1": 1025,
+     "why": "the dome trembles 0.6 deg"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 901,
+     "f1": 1025,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 901,
+     "f1": 1025,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 901,
+   "f1": 1025
+  },
+  "11": {
+   "camera": [
+    {
+     "f": 1025,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 1107,
+     "ease": "linear",
+     "scale": 1.069347,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 1025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1025,
+       "drawing": "shock_O_inside_out",
+       "drawing_b": "shock_O_inside_out",
+       "blend": 0.0
+      },
+      {
+       "f": 1059,
+       "drawing": "shock_O_inside_out",
+       "drawing_b": "gone_in",
+       "blend": 0.0
+      },
+      {
+       "f": 1060,
+       "drawing": "shock_O_inside_out",
+       "drawing_b": "gone_in",
+       "blend": 0.5,
+       "ease": "step",
+       "why": "bolts inside: 2 sprint drawings on twos"
+      },
+      {
+       "f": 1062,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "cap": {
+     "on": 1,
+     "on_from": 1025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1025,
+       "drawing": "flying",
+       "drawing_b": "flying",
+       "blend": 0.0,
+       "arc": 0.0,
+       "spin": 0.0
+      },
+      {
+       "f": 1025,
+       "arc": 0.0
+      },
+      {
+       "f": 1045,
+       "arc": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eased 20 f arc to the step"
+      },
+      {
+       "f": 1045,
+       "drawing": "flying",
+       "drawing_b": "spin_on_step",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1046,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1046,
+       "spin": 0.0
+      },
+      {
+       "f": 1047,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1047,
+       "dy": -5.04,
+       "ease": "linear"
+      },
+      {
+       "f": 1048,
+       "dy": -8.96,
+       "ease": "linear"
+      },
+      {
+       "f": 1049,
+       "dy": -11.76,
+       "ease": "linear"
+      },
+      {
+       "f": 1050,
+       "dy": -13.44,
+       "ease": "linear"
+      },
+      {
+       "f": 1051,
+       "dy": -14.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1052,
+       "dy": -13.44,
+       "ease": "linear"
+      },
+      {
+       "f": 1053,
+       "dy": -11.76,
+       "ease": "linear"
+      },
+      {
+       "f": 1054,
+       "dy": -8.96,
+       "ease": "linear"
+      },
+      {
+       "f": 1055,
+       "dy": -5.04,
+       "ease": "linear"
+      },
+      {
+       "f": 1056,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1056,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1057,
+       "dy": -3.429,
+       "ease": "linear"
+      },
+      {
+       "f": 1058,
+       "dy": -5.714,
+       "ease": "linear"
+      },
+      {
+       "f": 1059,
+       "dy": -6.857,
+       "ease": "linear"
+      },
+      {
+       "f": 1060,
+       "dy": -6.857,
+       "ease": "linear"
+      },
+      {
+       "f": 1061,
+       "dy": -5.714,
+       "ease": "linear"
+      },
+      {
+       "f": 1062,
+       "dy": -3.429,
+       "ease": "linear"
+      },
+      {
+       "f": 1063,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1063,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1064,
+       "dy": -1.92,
+       "ease": "linear"
+      },
+      {
+       "f": 1065,
+       "dy": -2.88,
+       "ease": "linear"
+      },
+      {
+       "f": 1066,
+       "dy": -2.88,
+       "ease": "linear"
+      },
+      {
+       "f": 1067,
+       "dy": -1.92,
+       "ease": "linear"
+      },
+      {
+       "f": 1068,
+       "dy": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1080,
+       "spin": 1.0,
+       "ease": "out_cubic",
+       "why": "spins to rest"
+      }
+     ]
+    },
+    "crow": {
+     "on": 1,
+     "on_from": 1025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1025,
+       "drawing": "tail_exit",
+       "drawing_b": "tail_exit",
+       "blend": 0.0,
+       "exit": 0.0
+      },
+      {
+       "f": 1025,
+       "exit": 0.0
+      },
+      {
+       "f": 1045,
+       "exit": 1.0,
+       "ease": "in_cubic",
+       "why": "rises out of frame"
+      }
+     ]
+    },
+    "door": {
+     "on": 1,
+     "on_from": 1025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1025,
+       "drawing": "open",
+       "drawing_b": "open",
+       "blend": 0.0
+      },
+      {
+       "f": 1069,
+       "drawing": "open",
+       "drawing_b": "slammed",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1071,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "SLAM (2 f)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "dx",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 6,
+     "f0": 1025,
+     "f1": 1059,
+     "why": "panic tremble 2 px, dying (under 0.5 s)",
+     "decay": 1.5
+    },
+    {
+     "target": "actor:door",
+     "channel": "rot_add",
+     "kind": "sine",
+     "amp": 0.8,
+     "period": 8,
+     "f0": 1072,
+     "f1": 1096,
+     "why": "the slammed door shudders, 0.8 deg dying over 24 f",
+     "decay": 4.0
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1025,
+     "f1": 1108,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 1025,
+     "f1": 1108,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 1025,
+   "f1": 1108
+  },
+  "12": {
+   "camera": [
+    {
+     "f": 1108,
+     "scale": 1.0,
+     "cx": 620,
+     "cy": 700
+    },
+    {
+     "f": 1221,
+     "ease": "linear",
+     "scale": 1.092908,
+     "cx": 620,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 1108,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1108,
+       "drawing": "wall_breath_rear34",
+       "drawing_b": "wall_breath_rear34",
+       "blend": 0.0
+      },
+      {
+       "f": 1151,
+       "drawing": "wall_breath_rear34",
+       "drawing_b": "peek_gap",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1163,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the slow peek"
+      },
+      {
+       "f": 1184,
+       "drawing": "peek_gap",
+       "drawing_b": "recoil_flat",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1186,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "RECOIL"
+      },
+      {
+       "f": 1192,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1126,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "eye": {
+     "on": 1,
+     "on_from": 1108,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1108,
+       "drawing": "curtain_closed",
+       "drawing_b": "curtain_closed",
+       "blend": 0.0
+      },
+      {
+       "f": 1164,
+       "drawing": "curtain_closed",
+       "drawing_b": "eye_in_gap",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1166,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'in-SIDE': RIGHT THERE"
+      },
+      {
+       "f": 1185,
+       "drawing": "eye_in_gap",
+       "drawing_b": "curtain_shut",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1187,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "the curtain snaps shut"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 50,
+     "f0": 1108,
+     "f1": 1133,
+     "why": "catching his breath: 3 px on 50 f"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 24,
+     "f0": 1194,
+     "f1": 1218,
+     "why": "after the recoil: quick shallow panting"
+    }
+   ],
+   "f0": 1108,
+   "f1": 1222
+  },
+  "13": {
+   "camera": [
+    {
+     "f": 1222,
+     "scale": 1.100953,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 1344,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1222,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1222,
+       "drawing": "stakeout_landing",
+       "drawing_b": "stakeout_landing",
+       "blend": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 1227,
+       "dy": 6.0,
+       "ease": "out_cubic",
+       "why": "the landing dips 6 px"
+      },
+      {
+       "f": 1238,
+       "dy": 0.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1259,
+       "drawing": "stakeout_landing",
+       "drawing_b": "stakeout_hunch",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1261,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'SAT': folds into the hunch"
+      },
+      {
+       "f": 1267,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1289,
+       "drawing": "stakeout_hunch",
+       "drawing_b": "stakeout_lockon",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1290,
+       "crest": 0.0
+      },
+      {
+       "f": 1291,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'FENCE': LOCK-ON L2"
+      },
+      {
+       "f": 1294,
+       "crest": 1.08,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 1297,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1300,
+       "crest": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "door": {
+     "on": 1,
+     "on_from": 1222,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1222,
+       "drawing": "shut",
+       "drawing_b": "shut",
+       "blend": 0.0
+      },
+      {
+       "f": 1287,
+       "drawing": "shut",
+       "drawing_b": "handle_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1289,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "the handle turns (the trigger, 2 f before the snap)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 1268,
+     "f1": 1268,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1222,
+     "f1": 1345,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 1222,
+     "f1": 1345,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 1222,
+   "f1": 1345
+  },
+  "14": {
+   "camera": [
+    {
+     "f": 1345,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 820
+    },
+    {
+     "f": 1425,
+     "ease": "linear",
+     "scale": 1.068527,
+     "cx": 600,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1345,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1345,
+       "drawing": "lockon_head_edge",
+       "drawing_b": "lockon_head_edge",
+       "blend": 0.0,
+       "crest": 1.0
+      }
+     ]
+    },
+    "door": {
+     "on": 1,
+     "on_from": 1345,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1345,
+       "drawing": "shut",
+       "drawing_b": "shut",
+       "blend": 0.0
+      },
+      {
+       "f": 1360,
+       "drawing": "shut",
+       "drawing_b": "crack_bottle",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1362,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'WAIT-ed': the door opens a crack"
+      },
+      {
+       "f": 1395,
+       "drawing": "crack_bottle",
+       "drawing_b": "shut",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1397,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "and shuts"
+      }
+     ]
+    },
+    "hand": {
+     "on": 1,
+     "on_from": 1345,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1345,
+       "drawing": "none",
+       "drawing_b": "none",
+       "blend": 0.0,
+       "reach": 0.0,
+       "bottle": 0.0
+      },
+      {
+       "f": 1364,
+       "drawing": "none",
+       "drawing_b": "bottle_set",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1365,
+       "reach": 0.0
+      },
+      {
+       "f": 1366,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1376,
+       "reach": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the hand sets the bottle down (eased)"
+      },
+      {
+       "f": 1378,
+       "bottle": 1.0,
+       "ease": "step",
+       "why": "the bottle stays on the step"
+      },
+      {
+       "f": 1378,
+       "reach": 1.0
+      },
+      {
+       "f": 1390,
+       "reach": 0.0,
+       "ease": "in_out_cubic",
+       "why": "the empty hand withdraws"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1345,
+     "f1": 1426,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 1345,
+     "f1": 1426,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 1345,
+   "f1": 1426
+  },
+  "15": {
+   "camera": [
+    {
+     "f": 1426,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 1537,
+     "ease": "linear",
+     "scale": 1.093913,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1426,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1426,
+       "drawing": "stakeout_hunch_frozen",
+       "drawing_b": "stakeout_hunch_frozen",
+       "blend": 0.0
+      }
+     ]
+    },
+    "snail": {
+     "on": 1,
+     "on_from": 1426,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1426,
+       "drawing": "snail_on_post",
+       "drawing_b": "snail_on_post",
+       "blend": 0.0,
+       "climb": 0.0
+      },
+      {
+       "f": 1428,
+       "climb": 0.029,
+       "ease": "step"
+      },
+      {
+       "f": 1430,
+       "climb": 0.058,
+       "ease": "step"
+      },
+      {
+       "f": 1432,
+       "climb": 0.087,
+       "ease": "step"
+      },
+      {
+       "f": 1434,
+       "climb": 0.1159,
+       "ease": "step"
+      },
+      {
+       "f": 1436,
+       "climb": 0.1449,
+       "ease": "step"
+      },
+      {
+       "f": 1438,
+       "climb": 0.1739,
+       "ease": "step"
+      },
+      {
+       "f": 1440,
+       "climb": 0.2029,
+       "ease": "step"
+      },
+      {
+       "f": 1442,
+       "climb": 0.2319,
+       "ease": "step"
+      },
+      {
+       "f": 1444,
+       "climb": 0.2609,
+       "ease": "step"
+      },
+      {
+       "f": 1446,
+       "climb": 0.2899,
+       "ease": "step"
+      },
+      {
+       "f": 1448,
+       "climb": 0.3188,
+       "ease": "step"
+      },
+      {
+       "f": 1450,
+       "climb": 0.3478,
+       "ease": "step"
+      },
+      {
+       "f": 1452,
+       "climb": 0.3768,
+       "ease": "step"
+      },
+      {
+       "f": 1454,
+       "climb": 0.4058,
+       "ease": "step"
+      },
+      {
+       "f": 1456,
+       "climb": 0.4348,
+       "ease": "step"
+      },
+      {
+       "f": 1458,
+       "climb": 0.4638,
+       "ease": "step"
+      },
+      {
+       "f": 1460,
+       "climb": 0.4928,
+       "ease": "step"
+      },
+      {
+       "f": 1462,
+       "climb": 0.5217,
+       "ease": "step"
+      },
+      {
+       "f": 1464,
+       "climb": 0.5507,
+       "ease": "step"
+      },
+      {
+       "f": 1466,
+       "climb": 0.5797,
+       "ease": "step"
+      },
+      {
+       "f": 1468,
+       "climb": 0.6087,
+       "ease": "step"
+      },
+      {
+       "f": 1470,
+       "climb": 0.6377,
+       "ease": "step"
+      },
+      {
+       "f": 1472,
+       "climb": 0.6667,
+       "ease": "step"
+      },
+      {
+       "f": 1474,
+       "climb": 0.6957,
+       "ease": "step"
+      },
+      {
+       "f": 1476,
+       "climb": 0.7246,
+       "ease": "step"
+      },
+      {
+       "f": 1478,
+       "climb": 0.7536,
+       "ease": "step"
+      },
+      {
+       "f": 1480,
+       "climb": 0.7826,
+       "ease": "step"
+      },
+      {
+       "f": 1482,
+       "climb": 0.8116,
+       "ease": "step"
+      },
+      {
+       "f": 1484,
+       "climb": 0.8406,
+       "ease": "step"
+      },
+      {
+       "f": 1486,
+       "climb": 0.8696,
+       "ease": "step"
+      },
+      {
+       "f": 1488,
+       "climb": 0.8986,
+       "ease": "step"
+      },
+      {
+       "f": 1490,
+       "climb": 0.9275,
+       "ease": "step"
+      },
+      {
+       "f": 1492,
+       "climb": 0.9565,
+       "ease": "step"
+      },
+      {
+       "f": 1494,
+       "climb": 0.9855,
+       "ease": "step"
+      },
+      {
+       "f": 1495,
+       "drawing": "snail_on_post",
+       "drawing_b": "snail_on_tail",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1496,
+       "cross": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1497,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1498,
+       "cross": 0.0667,
+       "ease": "step"
+      },
+      {
+       "f": 1500,
+       "cross": 0.1333,
+       "ease": "step"
+      },
+      {
+       "f": 1502,
+       "cross": 0.2,
+       "ease": "step"
+      },
+      {
+       "f": 1504,
+       "cross": 0.2667,
+       "ease": "step"
+      },
+      {
+       "f": 1506,
+       "cross": 0.3333,
+       "ease": "step"
+      },
+      {
+       "f": 1508,
+       "cross": 0.4,
+       "ease": "step"
+      },
+      {
+       "f": 1510,
+       "cross": 0.4667,
+       "ease": "step"
+      },
+      {
+       "f": 1512,
+       "cross": 0.5333,
+       "ease": "step"
+      },
+      {
+       "f": 1514,
+       "cross": 0.6,
+       "ease": "step"
+      },
+      {
+       "f": 1516,
+       "cross": 0.6667,
+       "ease": "step"
+      },
+      {
+       "f": 1518,
+       "cross": 0.7333,
+       "ease": "step"
+      },
+      {
+       "f": 1520,
+       "cross": 0.8,
+       "ease": "step"
+      },
+      {
+       "f": 1522,
+       "cross": 0.8667,
+       "ease": "step"
+      },
+      {
+       "f": 1524,
+       "cross": 0.9333,
+       "ease": "step"
+      },
+      {
+       "f": 1526,
+       "cross": 1.0,
+       "ease": "step"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 1426,
+     "days": 0.0
+    },
+    {
+     "f": 1460,
+     "days": 0.0
+    },
+    {
+     "f": 1520,
+     "ease": "in_out_cubic",
+     "days": 3.0,
+     "why": "day, night, day ... 3 cycles in 60 f (light only)"
+    }
+   ],
+   "f0": 1426,
+   "f1": 1538
+  },
+  "16": {
+   "camera": [
+    {
+     "f": 1538,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 700
+    },
+    {
+     "f": 1609,
+     "ease": "linear",
+     "scale": 1.058551,
+     "cx": 640,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1538,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1538,
+       "drawing": "profile_leaves_frozen",
+       "drawing_b": "profile_leaves_frozen",
+       "blend": 0.0
+      },
+      {
+       "f": 1552,
+       "drawing": "profile_leaves_frozen",
+       "drawing_b": "profile_lockon_leaves",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1553,
+       "crest": 0.0
+      },
+      {
+       "f": 1554,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'WEEKS': LOCK-ON L3 (a leaf taps the door)"
+      },
+      {
+       "f": 1557,
+       "crest": 1.08,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 1560,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1563,
+       "crest": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1585,
+       "drawing": "profile_lockon_leaves",
+       "drawing_b": "profile_leaves_frozen",
+       "blend": 0.0,
+       "crest": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 1599,
+       "blend": 1.0,
+       "crest": 0.0,
+       "ease": "in_out_cubic",
+       "why": "slow reset, 14 f"
+      }
+     ]
+    },
+    "leaf": {
+     "on": 1,
+     "on_from": 1538,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1538,
+       "drawing": "on_crown",
+       "drawing_b": "on_crown",
+       "blend": 0.0,
+       "slide": 0.0
+      },
+      {
+       "f": 1554,
+       "drawing": "on_crown",
+       "drawing_b": "slide_off",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1555,
+       "slide": 0.0
+      },
+      {
+       "f": 1556,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1567,
+       "slide": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the crown leaf slides off, 12 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:door_leaf",
+     "channel": "tap",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 12,
+     "f0": 1549,
+     "f1": 1555,
+     "why": "the tapping leaf at the door: 0 -> 1 -> 0 hits on L-1"
+    },
+    {
+     "target": "bg:leaves_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1538,
+     "f1": 1610,
+     "why": "leaves near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:leaves_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 110,
+     "f0": 1538,
+     "f1": 1610,
+     "why": "leaves far"
+    }
+   ],
+   "f0": 1538,
+   "f1": 1610
+  },
+  "17": {
+   "camera": [
+    {
+     "f": 1610,
+     "scale": 1.081148,
+     "cx": 480,
+     "cy": 860
+    },
+    {
+     "f": 1704,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 480,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1610,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1610,
+       "drawing": "high_34_hunch",
+       "drawing_b": "high_34_hunch",
+       "blend": 0.0
+      },
+      {
+       "f": 1652,
+       "drawing": "high_34_hunch",
+       "drawing_b": "snowcap_small",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1666,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the snow cap stands"
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 1610,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1610,
+       "drawing": "in_grass",
+       "drawing_b": "in_grass",
+       "blend": 0.0
+      },
+      {
+       "f": 1630,
+       "drawing": "in_grass",
+       "drawing_b": "under_snow",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1650,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'CAME': the snow covers the stone (20 f)"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 1610,
+     "snow": 0.0
+    },
+    {
+     "f": 1650,
+     "ease": "in_out_cubic",
+     "snow": 1.0,
+     "why": "the yard whitens over 40 f from the cut"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 190.0,
+     "f0": 1610,
+     "f1": 1705,
+     "why": "breath (smooth px), 1 half-cycles of 95.0 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 1610,
+     "f1": 1705,
+     "why": "snowfall near: phase 0-1 every 50 f"
+    },
+    {
+     "target": "bg:snow_mid",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1610,
+     "f1": 1705,
+     "why": "snowfall mid: phase 0-1 every 90 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1610,
+     "f1": 1705,
+     "why": "snowfall far: phase 0-1 every 150 f"
+    }
+   ],
+   "f0": 1610,
+   "f1": 1705
+  },
+  "18": {
+   "camera": [
+    {
+     "f": 1705,
+     "scale": 1.0,
+     "cx": 500,
+     "cy": 640
+    },
+    {
+     "f": 1825,
+     "ease": "linear",
+     "scale": 1.096558,
+     "cx": 500,
+     "cy": 640
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1705,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1705,
+       "drawing": "rail_34R_puffed_cap",
+       "drawing_b": "rail_34R_puffed_cap",
+       "blend": 0.0
+      }
+     ]
+    },
+    "jay": {
+     "on": 1,
+     "on_from": 1705,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1705,
+       "drawing": "jay_incoming",
+       "drawing_b": "jay_incoming",
+       "blend": 0.0,
+       "fly": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 1744,
+       "fly": 0.0
+      },
+      {
+       "f": 1757,
+       "fly": 1.0,
+       "ease": "out_cubic",
+       "why": "flies in from the right edge, 13 f"
+      },
+      {
+       "f": 1757,
+       "drawing": "jay_incoming",
+       "drawing_b": "jay_land_acorn",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1758,
+       "dy": 0.0
+      },
+      {
+       "f": 1759,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'BUS-y': lands"
+      },
+      {
+       "f": 1761,
+       "dy": 5.0,
+       "ease": "out_cubic",
+       "why": "landing dip 5 px"
+      },
+      {
+       "f": 1765,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1768,
+       "dy": 0.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1781,
+       "pupil": 0.0
+      },
+      {
+       "f": 1784,
+       "pupil": -1.0,
+       "ease": "out_cubic",
+       "why": "eyes lead to the door"
+      },
+      {
+       "f": 1784,
+       "head.blend": 0.0
+      },
+      {
+       "f": 1791,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the head follows to the door (10 f)"
+      },
+      {
+       "f": 1811,
+       "pupil": -1.0,
+       "head.blend": 1.0
+      },
+      {
+       "f": 1811,
+       "drawing": "jay_land_acorn",
+       "drawing_b": "jay_doubletake_hold",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1812,
+       "pupil": 0.0,
+       "head.blend": 0.0,
+       "ease": "linear",
+       "why": "eyes and head go with the new drawing"
+      },
+      {
+       "f": 1813,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'SEEDS': snaps square onto the crow"
+      },
+      {
+       "f": 1819,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 121.0,
+     "f0": 1705,
+     "f1": 1826,
+     "why": "breath (smooth px), 2 half-cycles of 60.5 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1705,
+     "f1": 1826,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 1705,
+     "f1": 1826,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 1705,
+   "f1": 1826
+  },
+  "19": {
+   "camera": [
+    {
+     "f": 1826,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 1903,
+     "ease": "linear",
+     "scale": 1.065904,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "sparrows": {
+     "on": 1,
+     "on_from": 1826,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1826,
+       "drawing": "box_busy",
+       "drawing_b": "box_busy",
+       "blend": 0.0,
+       "push": 0.0
+      },
+      {
+       "f": 1862,
+       "push": 0.0
+      },
+      {
+       "f": 1870,
+       "push": 1.0,
+       "ease": "in_out_cubic",
+       "why": "feather push 8 f"
+      },
+      {
+       "f": 1871,
+       "drawing": "box_busy",
+       "drawing_b": "stuff_pop",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1873,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'SHEL-ter': pop-out"
+      },
+      {
+       "f": 1877,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "crow": {
+     "on": 1,
+     "on_from": 1826,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1826,
+       "drawing": "tiny_far_post",
+       "drawing_b": "tiny_far_post",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:sparrows",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 20,
+     "f0": 1826,
+     "f1": 1860,
+     "why": "busy bob 1.5 px"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1826,
+     "f1": 1904,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 1826,
+     "f1": 1904,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 1826,
+   "f1": 1904
+  },
+  "20": {
+   "camera": [
+    {
+     "f": 1904,
+     "scale": 1.071194,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 1990,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1904,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1904,
+       "drawing": "from_below_level",
+       "drawing_b": "from_below_level",
+       "blend": 0.0
+      }
+     ]
+    },
+    "flock": {
+     "on": 1,
+     "on_from": 1904,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1904,
+       "drawing": "line_streaming",
+       "drawing_b": "line_streaming",
+       "blend": 0.0,
+       "travel": 0.0
+      },
+      {
+       "f": 1904,
+       "travel": 0.0
+      },
+      {
+       "f": 1918,
+       "drawing": "line_streaming",
+       "drawing_b": "caller_beak_open",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1920,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'READ-y': the caller"
+      },
+      {
+       "f": 1985,
+       "travel": 1.0,
+       "ease": "linear",
+       "why": "streams across, clear by 1985"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 174.0,
+     "f0": 1904,
+     "f1": 1991,
+     "why": "breath (smooth px), 1 half-cycles of 87.0 f"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 1904,
+     "f1": 1991,
+     "why": "wing beats on twos"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1904,
+     "f1": 1991,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 1904,
+     "f1": 1991,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 1904,
+   "f1": 1991
+  },
+  "21": {
+   "camera": [
+    {
+     "f": 1991,
+     "scale": 1.0,
+     "cx": 420,
+     "cy": 820
+    },
+    {
+     "f": 2047,
+     "ease": "linear",
+     "scale": 1.047394,
+     "cx": 420,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 1991,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 1991,
+       "drawing": "tiny_high_hunch",
+       "drawing_b": "tiny_high_hunch",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1991,
+     "f1": 2048,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 1991,
+     "f1": 2048,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 1991,
+   "f1": 2048
+  },
+  "22": {
+   "camera": [
+    {
+     "f": 2048,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 2136,
+     "ease": "linear",
+     "scale": 1.07285,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2048,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2048,
+       "drawing": "rule3_cap15",
+       "drawing_b": "rule3_cap15",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 178.0,
+     "f0": 2048,
+     "f1": 2137,
+     "why": "breath (smooth px), 1 half-cycles of 89.0 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 2048,
+     "f1": 2137,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 2048,
+     "f1": 2137,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 2048,
+   "f1": 2137
+  },
+  "23": {
+   "camera": [
+    {
+     "f": 2137,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 2211,
+     "ease": "linear",
+     "scale": 1.06126,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2137,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2137,
+       "drawing": "rule3_cap40",
+       "drawing_b": "rule3_cap40",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 150.0,
+     "f0": 2137,
+     "f1": 2212,
+     "why": "breath (smooth px), 1 half-cycles of 75.0 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 2137,
+     "f1": 2212,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 2137,
+     "f1": 2212,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 2137,
+   "f1": 2212
+  },
+  "24": {
+   "camera": [
+    {
+     "f": 2212,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 2213,
+     "scale": 1.000828,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2214,
+     "scale": 1.001656,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2215,
+     "scale": 1.002484,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2216,
+     "scale": 1.003311,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2217,
+     "scale": 1.004139,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2218,
+     "scale": 1.004967,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2219,
+     "scale": 1.005795,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2220,
+     "scale": 1.006623,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2221,
+     "scale": 1.007451,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2222,
+     "scale": 1.008278,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2223,
+     "scale": 1.009106,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2224,
+     "scale": 1.009934,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2225,
+     "scale": 1.010762,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2226,
+     "scale": 1.01159,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2227,
+     "scale": 1.012418,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2228,
+     "scale": 1.013245,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2229,
+     "scale": 1.014073,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2230,
+     "scale": 1.014901,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2231,
+     "scale": 1.015729,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2232,
+     "scale": 1.016557,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2233,
+     "scale": 1.017385,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2234,
+     "scale": 1.018213,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2235,
+     "scale": 1.01904,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2236,
+     "scale": 1.019868,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2237,
+     "scale": 1.020696,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2238,
+     "scale": 1.021524,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2239,
+     "scale": 1.030231,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2240,
+     "scale": 1.038063,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2241,
+     "scale": 1.045072,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2242,
+     "scale": 1.05131,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2243,
+     "scale": 1.056827,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2244,
+     "scale": 1.061676,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2245,
+     "scale": 1.065908,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2246,
+     "scale": 1.069573,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2247,
+     "scale": 1.072724,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2248,
+     "scale": 1.075413,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2249,
+     "scale": 1.077689,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2250,
+     "scale": 1.079606,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2251,
+     "scale": 1.081214,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2252,
+     "scale": 1.082565,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2253,
+     "scale": 1.08371,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2254,
+     "scale": 1.084701,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2255,
+     "scale": 1.085589,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2256,
+     "scale": 1.086425,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2257,
+     "scale": 1.087253,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2258,
+     "scale": 1.088081,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2259,
+     "scale": 1.088909,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2260,
+     "scale": 1.089736,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2261,
+     "scale": 1.090564,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2262,
+     "scale": 1.091392,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2263,
+     "scale": 1.09222,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2264,
+     "scale": 1.093048,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2265,
+     "scale": 1.093876,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2266,
+     "scale": 1.094703,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2267,
+     "scale": 1.095531,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2268,
+     "scale": 1.096359,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2269,
+     "scale": 1.097187,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2270,
+     "scale": 1.098015,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2271,
+     "scale": 1.098843,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2272,
+     "scale": 1.099671,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2273,
+     "scale": 1.100498,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2274,
+     "scale": 1.101326,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2275,
+     "scale": 1.102154,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2276,
+     "scale": 1.102982,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2277,
+     "scale": 1.10381,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2278,
+     "scale": 1.104638,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2279,
+     "scale": 1.105465,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2280,
+     "scale": 1.106293,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2281,
+     "scale": 1.107121,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2282,
+     "scale": 1.107949,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2283,
+     "scale": 1.108777,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2284,
+     "scale": 1.109605,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2285,
+     "scale": 1.110432,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2286,
+     "scale": 1.11126,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2287,
+     "scale": 1.112088,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2288,
+     "scale": 1.112916,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2289,
+     "scale": 1.113744,
+     "cx": 540,
+     "cy": 700,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2212,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2212,
+       "drawing": "rule3_cap70_tilt",
+       "drawing_b": "rule3_cap70_tilt",
+       "blend": 0.0,
+       "cap.rot": 0.0,
+       "cap.slide": 0.0
+      },
+      {
+       "f": 2218,
+       "cap.rot": 0.0
+      },
+      {
+       "f": 2220,
+       "cap.rot": 3.0,
+       "ease": "linear",
+       "why": "the cap totters: a 2 f rock every 12 f"
+      },
+      {
+       "f": 2230,
+       "cap.rot": 3.0
+      },
+      {
+       "f": 2232,
+       "cap.rot": -3.0,
+       "ease": "linear"
+      },
+      {
+       "f": 2235,
+       "cap.rot": -3.0
+      },
+      {
+       "f": 2237,
+       "cap.rot": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 2237,
+       "drawing": "rule3_cap70_tilt",
+       "drawing_b": "rule3_lockon_epic",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2238,
+       "crest": 0.0
+      },
+      {
+       "f": 2239,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'WAIT-ing': LOCK-ON L4 (the window opens)"
+      },
+      {
+       "f": 2240,
+       "cap.slide": 0.0
+      },
+      {
+       "f": 2242,
+       "crest": 1.08,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 2245,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2248,
+       "crest": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2250,
+       "cap.slide": 1.0,
+       "ease": "in_cubic",
+       "why": "the cap slides off"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2212,
+     "backlight": 0.0
+    },
+    {
+     "f": 2240,
+     "backlight": 0.0
+    },
+    {
+     "f": 2256,
+     "ease": "in_out_cubic",
+     "backlight": 1.0,
+     "why": "the hard backlight blazes up, 16 f"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 2212,
+     "f1": 2212,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 2212,
+     "f1": 2290,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 2212,
+     "f1": 2290,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 2212,
+   "f1": 2290
+  },
+  "25": {
+   "camera": [
+    {
+     "f": 2290,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 2401,
+     "ease": "linear",
+     "scale": 1.091851,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2290,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2290,
+       "drawing": "ots_lockon_head_door",
+       "drawing_b": "ots_lockon_head_door",
+       "blend": 0.0,
+       "crest": 1.0
+      }
+     ]
+    },
+    "boy": {
+     "on": 1,
+     "on_from": 2290,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2290,
+       "drawing": "hang_feeder_smile",
+       "drawing_b": "hang_feeder_smile",
+       "blend": 0.0
+      },
+      {
+       "f": 2320,
+       "drawing": "hang_feeder_smile",
+       "drawing_b": "window_shut_gone",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2322,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "shuts the window and goes"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2304,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "birds": {
+     "on": 1,
+     "on_from": 2290,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2290,
+       "drawing": "none",
+       "drawing_b": "none",
+       "blend": 0.0,
+       "fly": 0.0
+      },
+      {
+       "f": 2332,
+       "drawing": "none",
+       "drawing_b": "feeder_eating",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2333,
+       "fly": 0.0
+      },
+      {
+       "f": 2334,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 2345,
+       "fly": 1.0,
+       "ease": "out_cubic",
+       "why": "fly in, 12 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:birds",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 4,
+     "f0": 2345,
+     "f1": 2360,
+     "why": "pecking on twos, stops at 2360"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 2290,
+     "f1": 2402,
+     "why": "snowfall near: phase 0-1 every 60 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 140,
+     "f0": 2290,
+     "f1": 2402,
+     "why": "snowfall far: phase 0-1 every 140 f"
+    }
+   ],
+   "f0": 2290,
+   "f1": 2402
+  },
+  "26": {
+   "camera": [
+    {
+     "f": 2402,
+     "scale": 1.0,
+     "cx": 460,
+     "cy": 700
+    },
+    {
+     "f": 2530,
+     "ease": "linear",
+     "scale": 1.105241,
+     "cx": 460,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2402,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2402,
+       "drawing": "profile_thin",
+       "drawing_b": "profile_thin",
+       "blend": 0.0
+      },
+      {
+       "f": 2469,
+       "drawing": "profile_thin",
+       "drawing_b": "profile_thin_gust",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2483,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'THIN-ner': a cold gust parts the breast feathers"
+      },
+      {
+       "f": 2493,
+       "drawing": "profile_thin_gust",
+       "drawing_b": "profile_thin",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2513,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "and they settle back (20 f)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2442,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 130.0,
+     "f0": 2402,
+     "f1": 2467,
+     "why": "breath (smooth px), 1 half-cycles of 65.0 f"
+    },
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 150,
+     "f0": 2515,
+     "f1": 2515,
+     "why": "(too short for a breath)"
+    }
+   ],
+   "f0": 2402,
+   "f1": 2531
+  },
+  "27": {
+   "camera": [
+    {
+     "f": 2531,
+     "scale": 1.0,
+     "cx": 420,
+     "cy": 860
+    },
+    {
+     "f": 2585,
+     "ease": "linear",
+     "scale": 1.046053,
+     "cx": 420,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2531,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2531,
+       "drawing": "tiny_night_rear",
+       "drawing_b": "tiny_night_rear",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 2531,
+     "f1": 2586,
+     "why": "snowfall near: phase 0-1 every 70 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2531,
+     "f1": 2586,
+     "why": "snowfall far: phase 0-1 every 150 f"
+    },
+    {
+     "target": "light",
+     "channel": "window",
+     "kind": "sine",
+     "amp": 0.04,
+     "period": 37,
+     "f0": 2531,
+     "f1": 2586,
+     "why": "the warm window flickers 4 %"
+    }
+   ],
+   "f0": 2531,
+   "f1": 2586
+  },
+  "28": {
+   "camera": [
+    {
+     "f": 2586,
+     "scale": 1.095563,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 2699,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2586,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2586,
+       "drawing": "shiver_low_34R",
+       "drawing_b": "shiver_low_34R",
+       "blend": 0.0
+      },
+      {
+       "f": 2638,
+       "drawing": "shiver_low_34R",
+       "drawing_b": "shiver_tight",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2650,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'COLD': pulls itself tighter"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2612,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "shiv",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 8,
+     "f0": 2586,
+     "f1": 2638,
+     "why": "shiver: 4 f each side (2 px)"
+    },
+    {
+     "target": "actor:crow",
+     "channel": "shiv",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 4,
+     "f0": 2638,
+     "f1": 2700,
+     "why": "faster: 2 f each side, on twos"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 2586,
+     "f1": 2700,
+     "why": "snowfall near: phase 0-1 every 70 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2586,
+     "f1": 2700,
+     "why": "snowfall far: phase 0-1 every 150 f"
+    }
+   ],
+   "f0": 2586,
+   "f1": 2700
+  },
+  "29": {
+   "camera": [
+    {
+     "f": 2700,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 760
+    },
+    {
+     "f": 2771,
+     "ease": "linear",
+     "scale": 1.060044,
+     "cx": 520,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2700,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2700,
+       "drawing": "eye_ecu_frost",
+       "drawing_b": "eye_ecu_frost",
+       "blend": 0.0
+      },
+      {
+       "f": 2725,
+       "drawing": "eye_ecu_frost",
+       "drawing_b": "eye_ecu_lockon_frost",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2745,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'NEV-er': L5, eased in over 20 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "tremble",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 4,
+     "f0": 2735,
+     "f1": 2772,
+     "why": "1 px tremble on twos: +1 px if < .5 else -1 px"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 2700,
+     "f1": 2772,
+     "why": "snowfall near: phase 0-1 every 70 f"
+    }
+   ],
+   "f0": 2700,
+   "f1": 2772
+  },
+  "30": {
+   "camera": [
+    {
+     "f": 2772,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 720
+    },
+    {
+     "f": 2859,
+     "ease": "linear",
+     "scale": 1.072557,
+     "cx": 520,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2772,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2772,
+       "drawing": "stakeout_lockon_frost",
+       "drawing_b": "stakeout_lockon_frost",
+       "blend": 0.0,
+       "crest": 1.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:crow",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 176.0,
+     "f0": 2772,
+     "f1": 2860,
+     "why": "breath (smooth px), 1 half-cycles of 88.0 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 2772,
+     "f1": 2860,
+     "why": "snowfall near: phase 0-1 every 50 f"
+    },
+    {
+     "target": "bg:snow_mid",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 2772,
+     "f1": 2860,
+     "why": "snowfall mid: phase 0-1 every 90 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2772,
+     "f1": 2860,
+     "why": "snowfall far: phase 0-1 every 150 f"
+    }
+   ],
+   "f0": 2772,
+   "f1": 2860
+  },
+  "31": {
+   "camera": [
+    {
+     "f": 2860,
+     "scale": 1.0,
+     "cx": 420,
+     "cy": 800
+    },
+    {
+     "f": 2989,
+     "ease": "linear",
+     "scale": 1.108657,
+     "cx": 420,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2860,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2860,
+       "drawing": "tiny_high_frozen",
+       "drawing_b": "tiny_high_frozen",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2860,
+     "sun": 0.0
+    },
+    {
+     "f": 2911,
+     "sun": 0.0
+    },
+    {
+     "f": 2941,
+     "ease": "in_out_cubic",
+     "sun": 1.0,
+     "why": "the first weak sunlight creeps over the fence and the crow, 30 f"
+    }
+   ],
+   "loops": [
+    {
+     "target": "light",
+     "channel": "glitter",
+     "kind": "sine",
+     "amp": 0.1,
+     "period": 47,
+     "f0": 2860,
+     "f1": 2990,
+     "why": "hoarfrost glitter"
+    }
+   ],
+   "f0": 2860,
+   "f1": 2990
+  },
+  "32": {
+   "camera": [
+    {
+     "f": 2990,
+     "scale": 1.083878,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 3088,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 2990,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 2990,
+       "drawing": "dead_topdown",
+       "drawing_b": "dead_topdown",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:snow_sparse",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 160,
+     "f0": 2990,
+     "f1": 3089,
+     "why": "snowfall sparse: phase 0-1 every 160 f"
+    }
+   ],
+   "f0": 2990,
+   "f1": 3089
+  },
+  "33": {
+   "camera": [
+    {
+     "f": 3089,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "f": 3198,
+     "ease": "linear",
+     "scale": 1.094982,
+     "cx": 540,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 3089,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3089,
+       "drawing": "dead_ground_34",
+       "drawing_b": "dead_ground_34",
+       "blend": 0.0,
+       "flake": 0.0
+      },
+      {
+       "f": 3089,
+       "flake": 0.0
+      },
+      {
+       "f": 3109,
+       "flake": 1.0,
+       "ease": "out_cubic",
+       "why": "one snowflake drifts down and settles on the folded wing"
+      }
+     ]
+    }
+   },
+   "f0": 3089,
+   "f1": 3199
+  },
+  "34": {
+   "camera": [
+    {
+     "f": 3199,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 820
+    },
+    {
+     "f": 3319,
+     "ease": "linear",
+     "scale": 1.10279,
+     "cx": 600,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "crow": {
+     "on": 1,
+     "on_from": 3199,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3199,
+       "drawing": "dead_head_wing_top",
+       "drawing_b": "dead_head_wing_top",
+       "blend": 0.0
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 3199,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3199,
+       "drawing": "under_mound",
+       "drawing_b": "under_mound",
+       "blend": 0.0,
+       "grains": 0.0
+      },
+      {
+       "f": 3230,
+       "drawing": "under_mound",
+       "drawing_b": "revealed_clean",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3230,
+       "grains": 0.0
+      },
+      {
+       "f": 3250,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the wind brushes the snow off (20 f)"
+      },
+      {
+       "f": 3270,
+       "grains": 1.0,
+       "ease": "out_cubic",
+       "why": "snow grains drift away"
+      }
+     ]
+    }
+   },
+   "f0": 3199,
+   "f1": 3320
+  },
+  "35": {
+   "camera": [
+    {
+     "f": 3320,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "f": 3426,
+     "ease": "linear",
+     "scale": 1.092368,
+     "cx": 540,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "post": {
+     "on": 1,
+     "on_from": 3320,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3320,
+       "drawing": "grooves_empty",
+       "drawing_b": "grooves_empty",
+       "blend": 0.0
+      }
+     ]
+    },
+    "crow": {
+     "on": 1,
+     "on_from": 3320,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3320,
+       "drawing": "dead_eye_corner",
+       "drawing_b": "dead_eye_corner",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "light",
+     "channel": "glitter",
+     "kind": "sine",
+     "amp": 0.1,
+     "period": 53,
+     "f0": 3320,
+     "f1": 3427,
+     "why": "frost sparkle"
+    }
+   ],
+   "f0": 3320,
+   "f1": 3427
+  },
+  "36": {
+   "camera": [
+    {
+     "f": 3427,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 3586,
+     "ease": "linear",
+     "scale": 1.134465,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3427,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3427,
+       "drawing": "table_hunch_34R",
+       "drawing_b": "table_hunch_34R",
+       "blend": 0.0
+      },
+      {
+       "f": 3510,
+       "drawing": "table_hunch_34R",
+       "drawing_b": "turn_stone",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3526,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'rumi-NA-tion': he rolls the stone over"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3487,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 3427,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3427,
+       "drawing": "on_table",
+       "drawing_b": "on_table",
+       "blend": 0.0,
+       "roll": 0.0
+      },
+      {
+       "f": 3512,
+       "roll": 0.0
+      },
+      {
+       "f": 3526,
+       "roll": 1.0,
+       "ease": "in_out_cubic",
+       "why": "turned with the hand"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_nolen",
+     "type": "source_tag",
+     "text": "Nolen-Hoeksema et al., 2008",
+     "f_in": 3467,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 3587
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 162.0,
+     "f0": 3427,
+     "f1": 3508,
+     "why": "breath (smooth px), 1 half-cycles of 81.0 f"
+    },
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 114.0,
+     "f0": 3530,
+     "f1": 3587,
+     "why": "breath (smooth px), 1 half-cycles of 57.0 f"
+    }
+   ],
+   "f0": 3427,
+   "f1": 3587
+  },
+  "37": {
+   "camera": [
+    {
+     "f": 3587,
+     "scale": 1.0,
+     "cx": 420,
+     "cy": 700
+    },
+    {
+     "f": 3675,
+     "ease": "linear",
+     "scale": 1.071743,
+     "cx": 420,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3587,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3587,
+       "drawing": "ots_rear34R_window",
+       "drawing_b": "ots_rear34R_window",
+       "blend": 0.0
+      }
+     ]
+    },
+    "replay": {
+     "on": 1,
+     "on_from": 3587,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3587,
+       "drawing": "throw_follow_grey",
+       "drawing_b": "throw_follow_grey",
+       "blend": 0.0
+      },
+      {
+       "f": 3634,
+       "drawing": "throw_follow_grey",
+       "drawing_b": "throw_cycle",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3642,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'SAME': the replay snaps back and throws again"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_nolen",
+     "type": "source_tag",
+     "text": "Nolen-Hoeksema et al., 2008",
+     "f_in": 3587,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 3676
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 178.0,
+     "f0": 3587,
+     "f1": 3676,
+     "why": "breath (smooth px), 1 half-cycles of 89.0 f"
+    },
+    {
+     "target": "actor:replay",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 3642,
+     "f1": 3676,
+     "why": "2 drawings on threes"
+    }
+   ],
+   "f0": 3587,
+   "f1": 3676
+  },
+  "38": {
+   "camera": [
+    {
+     "f": 3676,
+     "scale": 1.088541,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 3783,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3676,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3676,
+       "drawing": "close_34L_tracking",
+       "drawing_b": "close_34L_tracking",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3764,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_nolen",
+     "type": "source_tag",
+     "text": "Nolen-Hoeksema et al., 2008",
+     "f_in": 3676,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 3784
+    }
+   ],
+   "loops": [
+    {
+     "target": "light",
+     "channel": "band",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 36,
+     "f0": 3676,
+     "f1": 3784,
+     "why": "the grey light band crosses every 36 f; a crossing starts on 3728",
+     "phase": 3.490658503988659
+    },
+    {
+     "target": "actor:holder",
+     "channel": "pupil",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 36,
+     "f0": 3676,
+     "f1": 3784,
+     "why": "his eyes follow the band 3 f behind",
+     "phase": 2.9670597283903604
+    },
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 108.0,
+     "f0": 3676,
+     "f1": 3784,
+     "why": "breath (smooth px), 2 half-cycles of 54.0 f"
+    }
+   ],
+   "f0": 3676,
+   "f1": 3784
+  },
+  "39": {
+   "camera": [
+    {
+     "f": 3784,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 800
+    },
+    {
+     "f": 3869,
+     "ease": "linear",
+     "scale": 1.072719,
+     "cx": 520,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3784,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3784,
+       "drawing": "soft_behind_34",
+       "drawing_b": "soft_behind_34",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3834,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "stone": {
+     "on": 1,
+     "on_from": 3784,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3784,
+       "drawing": "dusty_sill",
+       "drawing_b": "dusty_sill",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_witvliet",
+     "type": "source_tag",
+     "text": "Witvliet et al., 2001",
+     "f_in": 3799,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 3870
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 172.0,
+     "f0": 3784,
+     "f1": 3870,
+     "why": "breath (smooth px), 1 half-cycles of 86.0 f"
+    },
+    {
+     "target": "actor:stone",
+     "channel": "wind",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 3784,
+     "f1": 3870,
+     "why": "cobweb sway 1 px"
+    }
+   ],
+   "f0": 3784,
+   "f1": 3870
+  },
+  "40": {
+   "camera": [
+    {
+     "f": 3870,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3970,
+     "ease": "linear",
+     "scale": 1.082784,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3870,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3870,
+       "drawing": "eyes_ecu_34L",
+       "drawing_b": "eyes_ecu_34L",
+       "blend": 0.0
+      },
+      {
+       "f": 3932,
+       "drawing": "eyes_ecu_34L",
+       "drawing_b": "eyes_flinch_flare",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3940,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the flinch (reaction to the flare)"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 3870,
+     "flare": 0.0
+    },
+    {
+     "f": 3928,
+     "flare": 0.0
+    },
+    {
+     "f": 3938,
+     "ease": "in_out_cubic",
+     "flare": 1.0,
+     "why": "the replay in his eyes flares warm and bright (10 f)"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_witvliet",
+     "type": "source_tag",
+     "text": "Witvliet et al., 2001",
+     "f_in": 3870,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 3971
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 202.0,
+     "f0": 3870,
+     "f1": 3971,
+     "why": "breath (smooth px), 1 half-cycles of 101.0 f"
+    }
+   ],
+   "f0": 3870,
+   "f1": 3971
+  },
+  "41": {
+   "camera": [
+    {
+     "f": 3971,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 4051,
+     "ease": "linear",
+     "scale": 1.067685,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 3971,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 3971,
+       "drawing": "table_hunch_through_glass",
+       "drawing_b": "table_hunch_through_glass",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 3971,
+     "days": 0.0
+    },
+    {
+     "f": 4004,
+     "days": 0.0
+    },
+    {
+     "f": 4044,
+     "ease": "in_out_cubic",
+     "days": 2.0,
+     "why": "day, night, day: 2 cycles in 40 f"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_witvliet",
+     "type": "source_tag",
+     "text": "Witvliet et al., 2001",
+     "f_in": 3971,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 4052
+    }
+   ],
+   "f0": 3971,
+   "f1": 4052
+  },
+  "42": {
+   "camera": [
+    {
+     "f": 4052,
+     "scale": 1.0,
+     "cx": 500,
+     "cy": 900
+    },
+    {
+     "f": 4130,
+     "ease": "linear",
+     "scale": 1.067844,
+     "cx": 500,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 4052,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4052,
+       "drawing": "hand_over_stone",
+       "drawing_b": "hand_over_stone",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4092,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 158.0,
+     "f0": 4052,
+     "f1": 4131,
+     "why": "breath (smooth px), 1 half-cycles of 79.0 f"
+    }
+   ],
+   "f0": 4052,
+   "f1": 4131
+  },
+  "43": {
+   "camera": [
+    {
+     "f": 4131,
+     "scale": 1.085231,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 4234,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 4131,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4131,
+       "drawing": "asleep_34_pillow",
+       "drawing_b": "asleep_34_pillow",
+       "blend": 0.0
+      },
+      {
+       "f": 4175,
+       "drawing": "asleep_34_pillow",
+       "drawing_b": "sleep_turn",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4187,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'HURT': turns over in his sleep"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 84.0,
+     "f0": 4131,
+     "f1": 4173,
+     "why": "breath (smooth px), 1 half-cycles of 42.0 f"
+    },
+    {
+     "target": "actor:boy",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 88.0,
+     "f0": 4191,
+     "f1": 4235,
+     "why": "breath (smooth px), 1 half-cycles of 44.0 f"
+    }
+   ],
+   "f0": 4131,
+   "f1": 4235
+  },
+  "44": {
+   "camera": [
+    {
+     "f": 4235,
+     "scale": 1.0,
+     "cx": 700,
+     "cy": 720
+    },
+    {
+     "f": 4330,
+     "ease": "linear",
+     "scale": 1.077128,
+     "cx": 700,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "family": {
+     "on": 1,
+     "on_from": 4235,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4235,
+       "drawing": "table_window",
+       "drawing_b": "table_window",
+       "blend": 0.0
+      },
+      {
+       "f": 4284,
+       "drawing": "table_window",
+       "drawing_b": "laugh_lean",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4296,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'WARM': they laugh"
+      }
+     ],
+     "mouth": [
+      [
+       4235,
+       null
+      ],
+      [
+       4290,
+       "laugh_open"
+      ],
+      [
+       4298,
+       "laugh_mid"
+      ],
+      [
+       4306,
+       "laugh_open"
+      ],
+      [
+       4314,
+       "laugh_mid"
+      ],
+      [
+       4322,
+       "laugh_open"
+      ],
+      [
+       4330,
+       "laugh_mid"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:family",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 94.0,
+     "f0": 4235,
+     "f1": 4282,
+     "why": "breath (smooth px), 1 half-cycles of 47.0 f"
+    },
+    {
+     "target": "actor:family",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 16,
+     "f0": 4296,
+     "f1": 4331,
+     "why": "laugh bob 1.5 px"
+    },
+    {
+     "target": "light",
+     "channel": "window",
+     "kind": "sine",
+     "amp": 0.03,
+     "period": 41,
+     "f0": 4235,
+     "f1": 4331,
+     "why": "window flicker"
+    }
+   ],
+   "f0": 4235,
+   "f1": 4331
+  },
+  "45": {
+   "camera": [
+    {
+     "f": 4331,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 4416,
+     "ease": "linear",
+     "scale": 1.070336,
+     "cx": 530,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "boy": {
+     "on": 1,
+     "on_from": 4331,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4331,
+       "drawing": "table_cocoa_laugh",
+       "drawing_b": "table_cocoa_laugh",
+       "blend": 0.0
+      }
+     ],
+     "mouth": [
+      [
+       4331,
+       "laugh_open"
+      ],
+      [
+       4339,
+       "laugh_mid"
+      ],
+      [
+       4347,
+       "laugh_open"
+      ],
+      [
+       4355,
+       "laugh_mid"
+      ],
+      [
+       4363,
+       "laugh_open"
+      ],
+      [
+       4371,
+       "laugh_mid"
+      ],
+      [
+       4379,
+       "laugh_open"
+      ],
+      [
+       4387,
+       "laugh_mid"
+      ],
+      [
+       4395,
+       "laugh_open"
+      ],
+      [
+       4403,
+       "laugh_mid"
+      ],
+      [
+       4411,
+       "laugh_open"
+      ]
+     ]
+    },
+    "family": {
+     "on": 1,
+     "on_from": 4331,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4331,
+       "drawing": "laugh_behind",
+       "drawing_b": "laugh_behind",
+       "blend": 0.0
+      }
+     ],
+     "mouth": [
+      [
+       4335,
+       "laugh_open"
+      ],
+      [
+       4343,
+       "laugh_mid"
+      ],
+      [
+       4351,
+       "laugh_open"
+      ],
+      [
+       4359,
+       "laugh_mid"
+      ],
+      [
+       4367,
+       "laugh_open"
+      ],
+      [
+       4375,
+       "laugh_mid"
+      ],
+      [
+       4383,
+       "laugh_open"
+      ],
+      [
+       4391,
+       "laugh_mid"
+      ],
+      [
+       4399,
+       "laugh_open"
+      ],
+      [
+       4407,
+       "laugh_mid"
+      ],
+      [
+       4415,
+       "laugh_open"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:boy",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 16,
+     "f0": 4331,
+     "f1": 4417,
+     "why": "laugh bob on twos-ish 1.5 px"
+    },
+    {
+     "target": "actor:family",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 18,
+     "f0": 4331,
+     "f1": 4417,
+     "why": "laugh bob 1 px",
+     "phase": 1.3
+    }
+   ],
+   "f0": 4331,
+   "f1": 4417
+  },
+  "46": {
+   "camera": [
+    {
+     "f": 4417,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 4545,
+     "ease": "linear",
+     "scale": 1.105918,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 4417,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4417,
+       "drawing": "fence_crow_hunch",
+       "drawing_b": "fence_crow_hunch",
+       "blend": 0.0,
+       "fog": 0.0
+      },
+      {
+       "f": 4433,
+       "fog": 0.0
+      },
+      {
+       "f": 4445,
+       "fog": 1.0,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 4466,
+       "snowfall": 0.0
+      },
+      {
+       "f": 4473,
+       "fog": 0.0,
+       "ease": "in_cubic"
+      },
+      {
+       "f": 4476,
+       "fog": 0.0
+      },
+      {
+       "f": 4486,
+       "snowfall": 1.0,
+       "ease": "in_out_cubic",
+       "why": "snow settles on his shoulders (20 f)"
+      },
+      {
+       "f": 4488,
+       "fog": 1.0,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 4516,
+       "fog": 0.0,
+       "ease": "in_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4463,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 129.0,
+     "f0": 4417,
+     "f1": 4546,
+     "why": "breath (smooth px), 2 half-cycles of 64.5 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 4417,
+     "f1": 4546,
+     "why": "snowfall near: phase 0-1 every 50 f"
+    },
+    {
+     "target": "bg:snow_mid",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4417,
+     "f1": 4546,
+     "why": "snowfall mid: phase 0-1 every 90 f"
+    },
+    {
+     "target": "bg:snow_far",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4417,
+     "f1": 4546,
+     "why": "snowfall far: phase 0-1 every 150 f"
+    }
+   ],
+   "f0": 4417,
+   "f1": 4546
+  },
+  "47": {
+   "camera": [
+    {
+     "f": 4546,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 4610,
+     "ease": "linear",
+     "scale": 1.052959,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 4546,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4546,
+       "drawing": "fence_close_frost",
+       "drawing_b": "fence_close_frost",
+       "blend": 0.0,
+       "fog": 0.0
+      },
+      {
+       "f": 4562,
+       "fog": 0.0
+      },
+      {
+       "f": 4574,
+       "fog": 1.0,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 4602,
+       "fog": 0.0,
+       "ease": "in_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 130.0,
+     "f0": 4546,
+     "f1": 4611,
+     "why": "breath (smooth px), 1 half-cycles of 65.0 f"
+    },
+    {
+     "target": "bg:snow_near",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 4546,
+     "f1": 4611,
+     "why": "snowfall near: phase 0-1 every 70 f"
+    }
+   ],
+   "f0": 4546,
+   "f1": 4611
+  },
+  "48": {
+   "camera": [
+    {
+     "f": 4611,
+     "scale": 1.0,
+     "cx": 640,
+     "cy": 700
+    },
+    {
+     "f": 4683,
+     "ease": "linear",
+     "scale": 1.058972,
+     "cx": 640,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 4611,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4611,
+       "drawing": "cafe_34L_relaxed",
+       "drawing_b": "cafe_34L_relaxed",
+       "blend": 0.0
+      },
+      {
+       "f": 4663,
+       "drawing": "cafe_34L_relaxed",
+       "drawing_b": "human_lockon",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4664,
+       "crest": 0.0
+      },
+      {
+       "f": 4665,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'FRIEND': the PAYOFF lock-on (the crow's recipe exactly)"
+      },
+      {
+       "f": 4668,
+       "crest": 1.08,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 4671,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 4674,
+       "crest": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "mouth": [
+      [
+       4611,
+       "laugh_mid"
+      ],
+      [
+       4619,
+       "laugh_open"
+      ],
+      [
+       4627,
+       "laugh_mid"
+      ],
+      [
+       4663,
+       null
+      ]
+     ]
+    },
+    "friends": {
+     "on": 1,
+     "on_from": 4611,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4611,
+       "drawing": "laugh_overlap",
+       "drawing_b": "laugh_overlap",
+       "blend": 0.0
+      }
+     ],
+     "mouth": [
+      [
+       4611,
+       "laugh_open"
+      ],
+      [
+       4619,
+       "laugh_mid"
+      ],
+      [
+       4627,
+       "laugh_open"
+      ],
+      [
+       4635,
+       "laugh_mid"
+      ],
+      [
+       4643,
+       "laugh_open"
+      ],
+      [
+       4651,
+       "laugh_mid"
+      ],
+      [
+       4659,
+       "laugh_open"
+      ],
+      [
+       4667,
+       "laugh_mid"
+      ],
+      [
+       4675,
+       "laugh_open"
+      ],
+      [
+       4683,
+       "laugh_mid"
+      ]
+     ]
+    },
+    "bell": {
+     "on": 1,
+     "on_from": 4611,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4611,
+       "drawing": "still",
+       "drawing_b": "still",
+       "blend": 0.0
+      },
+      {
+       "f": 4643,
+       "drawing": "still",
+       "drawing_b": "swing",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4645,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "the door opens a crack, the bell swings"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 90.0,
+     "f0": 4611,
+     "f1": 4656,
+     "why": "breath (smooth px), 1 half-cycles of 45.0 f"
+    },
+    {
+     "target": "actor:friends",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 16,
+     "f0": 4611,
+     "f1": 4684,
+     "why": "laugh bob"
+    },
+    {
+     "target": "actor:bell",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 4644,
+     "f1": 4680,
+     "why": "swing on twos, then hangs"
+    }
+   ],
+   "f0": 4611,
+   "f1": 4684
+  },
+  "49": {
+   "camera": [
+    {
+     "f": 4684,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 4803,
+     "ease": "linear",
+     "scale": 1.098471,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "holder": {
+     "on": 1,
+     "on_from": 4684,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4684,
+       "drawing": "human_lockon_close",
+       "drawing_b": "human_lockon_close",
+       "blend": 0.0,
+       "crest": 1.0
+      },
+      {
+       "f": 4737,
+       "drawing": "human_lockon_close",
+       "drawing_b": "lockon_narrow",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4743,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the eye narrows a little more (reaction)"
+      }
+     ]
+    },
+    "friends": {
+     "on": 1,
+     "on_from": 4684,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "crest",
+      "pupil",
+      "lids",
+      "track",
+      "roll",
+      "fly",
+      "arc",
+      "spin",
+      "crawl",
+      "exit",
+      "reach",
+      "bottle",
+      "slide",
+      "push",
+      "travel",
+      "dive",
+      "climb",
+      "cross",
+      "flake",
+      "grains",
+      "fog",
+      "snowfall",
+      "cyc",
+      "shiv",
+      "wind",
+      "glint",
+      "feathers",
+      "swing",
+      "tremble",
+      "bob",
+      "cap.rot",
+      "cap.slide",
+      "head.blend",
+      "membrane",
+      "gust",
+      "smear"
+     ],
+     "keys": [
+      {
+       "f": 4684,
+       "drawing": "soft_laugh",
+       "drawing_b": "soft_laugh",
+       "blend": 0.0
+      },
+      {
+       "f": 4733,
+       "drawing": "soft_laugh",
+       "drawing_b": "nudge",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4735,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'LET': the nudge"
+      },
+      {
+       "f": 4741,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "mouth": [
+      [
+       4684,
+       "laugh_open"
+      ],
+      [
+       4692,
+       "laugh_mid"
+      ],
+      [
+       4700,
+       "laugh_open"
+      ],
+      [
+       4708,
+       "laugh_mid"
+      ],
+      [
+       4716,
+       "laugh_open"
+      ],
+      [
+       4724,
+       "laugh_mid"
+      ],
+      [
+       4732,
+       "laugh_open"
+      ],
+      [
+       4740,
+       "laugh_mid"
+      ],
+      [
+       4748,
+       "laugh_open"
+      ],
+      [
+       4756,
+       "laugh_mid"
+      ],
+      [
+       4764,
+       "laugh_open"
+      ],
+      [
+       4772,
+       "laugh_mid"
+      ],
+      [
+       4780,
+       "laugh_open"
+      ],
+      [
+       4788,
+       "laugh_mid"
+      ],
+      [
+       4796,
+       "laugh_open"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:holder",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 114.0,
+     "f0": 4747,
+     "f1": 4804,
+     "why": "breath (smooth px), 1 half-cycles of 57.0 f"
+    },
+    {
+     "target": "actor:friends",
+     "channel": "bob",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 18,
+     "f0": 4684,
+     "f1": 4804,
+     "why": "laugh bob, soft"
+    }
+   ],
+   "f0": 4684,
+   "f1": 4804
+  }
+ }
+}

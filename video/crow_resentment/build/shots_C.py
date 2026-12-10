@@ -1,12 +1,530 @@
-"""shots_C.py - Artist C: crow_resentment shots 31-49 (the frozen morning, the death, the stone, the lesson, the warm house, the holder on the fence, the cafe payoff); the end card stays the renderer default.
+"""shots_C.py - Artist C: crow_resentment shots 31-42 (the frozen morning, the body in the snow, the stone, the empty post; the holder's
+kitchen at night 36-42). Shots 43-49 are in shots_C2.py; the end card stays the renderer default (scenelib.end_card).
 
-STUB by the Director (2026-12-09): every shot of batch C is a placeholder card (placeholder.py) so the timeline, stills, sheets and parts run.
-Replace each entry of SHOTS with the real draw function: draw_fn(c, f, st) (see CONTRACT.md "The meeting point"). Read both
-st["actors"][id]["drawing"] and "drawing_b"/"blend" from the beats file (genius_habits lesson: shot code that reads only "drawing" drops the gags).
-Import the shared cast read-only: import crow_cast as CC (owner Artist A)."""
-import os, sys
+Every drawing of a shot is a full finished picture (cast_C light pass + ONE fixed grade per shot, measured on the shot's reference
+drawing) kept in build/cache_C/. Per frame a shot only places kept pictures inside cutil_C.cam (scenelib.camera + floor + drift) and
+draws live dust / snow; source tags are screen-fixed, outside the camera. Swaps read the beats' drawing / drawing_b + blend
+(cutil_C.swapped) and fall back to the shot list's beat frames.
+The crow, the boy, the stone and PAL come from crow_cast.py (Artist A, read only)."""
+import sys, os, math
+import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
-import placeholder
+import cast_C as C
+import cutil_C as U
+from cast_C import K, D, Plane, form, ellipse, spline, poly, rast, mix, INK, Mask
+import shots_C2 as S2
 
-SHOTS = placeholder.shots_for("C")
+W, H = 1080, 1920
+_MEMO = {}
+def _memo(k, fn):
+    if k not in _MEMO: _MEMO[k] = fn()
+    return _MEMO[k]
+
+
+# ============================================================================================== the holder's kitchen at night (36-42)
+KIT = dict(wall="#a98a5e", wall_sh="#3e2a1a", stripe="#c4a676", tile="#d8d0bc", tile_sh="#6a6050", cab="#5e4632", cab_sh="#24160c",
+           table="#8a6a48", table_sh="#3a2614", night0="#0e1630", night1="#22325e", lamp="#ffc878")
+K_RIM = "#ffc888"
+
+def pool(pl, x, y, r, far=.32, col=(.55, .4, .3)):
+    """the lamp's pool: everything on this plane darkens toward a warm dark away from (x, y) (night: only the lamp lights the room)"""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt((xx - x) ** 2 + (yy - y) ** 2) / r
+    k = far + (1 - far) * np.exp(-d * d)
+    m = k[..., None] * 1.0 + (1 - k[..., None]) * np.array(col, np.float32) * far
+    pl.rgb *= np.minimum(1.0, k[..., None] + (1 - k[..., None]) * np.array(col, np.float32) * .25)
+
+def night_window(p, x0, y0, x1, y1, L, seed=0, reflect=True, frame_w=26):
+    """the kitchen window at night: deep blue glass, the far roofs and one far lit window, the lamp's reflection, frost in the corners"""
+    win = poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]); wm = rast(win).full()
+    p.grad(win, [(0, KIT["night0"]), (.7, KIT["night1"]), (1, "#3a4a78")], (0, y0), (0, y1))
+    r = np.random.default_rng(seed); x = x0 - 40
+    while x < x1:
+        w = r.uniform(90, 170); top = y0 + r.uniform(.45, .7) * (y1 - y0)
+        p.flat(poly([(x, y1), (x, top), (x + w * .5, top - 40), (x + w, top), (x + w, y1)]), mix("#0a1022", "#141c38", r.uniform(0, 1)), clip=wm)
+        p.flat(poly([(x - 2, top + 2), (x + w * .5, top - 38), (x + w + 2, top + 2), (x + w * .5, top - 30)]), "#9aaccc", alpha=.8, clip=wm)   # snow on the roof
+        if r.random() < .5:
+            wx, wy = x + w * .3, top + 30
+            p.flat(poly([(wx, wy), (wx + 18, wy), (wx + 18, wy + 26), (wx, wy + 26)]), "#ffb860", clip=wm)
+        x += w + r.uniform(10, 30)
+    for _ in range(50):
+        p.flat(ellipse(r.uniform(x0, x1), r.uniform(y0, y0 + (y1 - y0) * .5), 1.6, 1.6), "#dde6ff", alpha=r.uniform(.3, .8), clip=wm)    # stars
+    if reflect:   # the lamp reflected in the glass (warm blob) and a faint cold sheen
+        p.add(ellipse(x0 + (x1 - x0) * .62, y0 + (y1 - y0) * .16, 46, 30), "#ffc070", alpha=.55, blur=14, clip=wm)
+        p.add(poly([(x0 + 30, y1), (x0 + 120, y0), (x0 + 180, y0), (x0 + 90, y1)]), "#8aa0d0", alpha=.08, blur=10, clip=wm)
+    for (cx, cy) in ((x0, y1), (x1, y1), (x0, y0), (x1, y0)):          # frost creeping in from the corners
+        p.add(ellipse(cx, cy, 90, 70), "#cfe0ff", alpha=.25, blur=30, clip=wm)
+    fc = "#3a2a20"
+    p.stroke([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], frame_w * .7, frame_w * .7, fc, taper=(0, 0))
+    for (a, b) in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1))):
+        p.stroke([a, b], frame_w, frame_w, fc, taper=(0, 0))
+    return wm
+
+def kitchen_wall(p, L, seed=36, x0=-60, y0=-60, x1=1140, y1=1980, tiles_y=None):
+    """the kitchen's back wall: ochre stripe paper above, a band of cream tiles below (tiles_y = top of the tiles)"""
+    C.wall_paper(p, x0, y0, x1, y1, KIT["wall"], KIT["wall_sh"], KIT["stripe"], L, step=80, dots=False, seed=seed)
+    if tiles_y is not None:
+        tl = poly([(x0, tiles_y), (x1, tiles_y), (x1, y1), (x0, y1)]); tm = form(p, tl, KIT["tile"], light=L, shade=KIT["tile_sh"], core=-.6, grad=.5, ink=6, R=300).full()
+        for yy in np.arange(tiles_y + 50, y1, 50):
+            p.stroke([(x0, yy), (x1, yy)], 3, 3, KIT["tile_sh"], alpha=.55, clip=tm, taper=(0, 0))
+            off = 50 if int((yy - tiles_y) / 50) % 2 else 0
+            for xx in np.arange(x0 + off, x1, 100):
+                p.stroke([(xx, yy - 50), (xx, yy)], 3, 3, KIT["tile_sh"], alpha=.55, clip=tm, taper=(0, 0))
+
+def hanging_lamp(p, x, y, L, s=1.0, cord_top=-60):
+    """an enamel pendant lamp: cord, a wide shade (dark green outside, cream inside), the bright bulb under it"""
+    p.stroke([(x, cord_top), (x, y - 40 * s)], 5 * s, 5 * s, "#1a1210", taper=(0, 0))
+    shade = spline([(x - 30 * s, y - 44 * s), (x + 30 * s, y - 44 * s), (x + 110 * s, y + 30 * s), (x - 110 * s, y + 30 * s)], t=.4)
+    form(p, shade, "#3e5a46", light=(0, -.6, .7), shade="#14221a", core=.1, grad=.7, ink=8 * s, R=40 * s)
+    p.flat(ellipse(x, y + 30 * s, 110 * s, 18 * s), "#fff0c8")
+    p.flat(ellipse(x, y + 34 * s, 40 * s, 22 * s), "#fffaf0")
+
+def table_top(p, L, y0, y1=1990, x0=-60, x1=1140, seed=0, cloth=False):
+    """the worn pine kitchen table top seen from above: planks and grain, knots, a scuffed edge"""
+    top = poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    m = form(p, top, KIT["table"], light=L, shade=KIT["table_sh"], core=-.6, grad=.7, ink=10, R=500).full()
+    r = np.random.default_rng(seed)
+    for xx in np.arange(x0 + 150, x1, 220):            # plank seams running toward the far edge
+        p.stroke([(xx, y0), (xx + (xx - 540) * .25, y1)], 5, 7, "#2a1a0c", alpha=.7, clip=m, taper=(0, 0))
+    for _ in range(40):
+        xx = r.uniform(x0, x1); yy = r.uniform(y0, y1)
+        p.stroke([(xx, yy), (xx + r.uniform(-20, 20), yy + r.uniform(60, 180))], 2.5, 2.5, mix(KIT["table"], "#1a0c04", .5), alpha=.4, clip=m, taper=(.3, .3))
+    for _ in range(4):
+        kx, ky = r.uniform(x0 + 100, x1 - 100), r.uniform(y0 + 60, y1 - 60)
+        p.flat(ellipse(kx, ky, 14, 26), mix(KIT["table"], "#1a0c04", .45), clip=m); p.ink(ellipse(kx, ky, 22, 38), 2, "#3a2414", alpha=.5)
+    p.stroke([(x0, y0 + 4), (x1, y0 + 4)], 8, 8, mix(KIT["table"], "#ffe0b0", .35), alpha=.7, taper=(0, 0))
+    return m
+
+def stone(p, x, y, s, L, rd, rimc=K_RIM, dust=0.0, view="side", rot=0.0):
+    return S2.pebble(p, x, y, s, L, rd, rimc, dust=dust, view=view, rot=rot)
+
+def kmug(p, x, y, s, L, rd, rimc=K_RIM, cold=True):
+    """the cold mug of tea: an old cream mug with a chip, the tea gone dark with a skin and a dried ring"""
+    m = C.mug(p, x, y, s, L, rd, rimc, col="#d8ccb4")
+    p.flat(ellipse(x, y - s, s * .36, s * .065), "#5a3418")
+    p.ink(ellipse(x, y - s + s * .02, s * .3, s * .05), 2, "#3a1e0c", alpha=.6)
+    p.stroke([(x - s * .38, y - s * .78), (x + s * .36, y - s * .8)], s * .03, s * .03, "#8a5a30", alpha=.45)          # the tea line on the inside wall
+    p.flat(poly([(x + s * .1, y - s * 1.0), (x + s * .2, y - s * .99), (x + s * .15, y - s * .92)]), "#8a7a6a")                # a chip on the rim
+    return m
+
+
+# ============================================================================================== SHOT 36
+# high three-quarter from the lamp: the holder alone at the table at night, hunched over the stone; on 'rumination' he rolls it over
+S36_TURN = 3511
+S36_L, S36_RD = (.1, -.15, .98), (.05, -1, 0)
+S36_HEAD = (600, 600, 222)
+
+def _s36_place():
+    bg = Plane(KIT["wall_sh"]); L = S36_L
+    kitchen_wall(bg, L, seed=36, tiles_y=None)
+    night_window(bg, -40, 180, 200, 860, L, seed=36)
+    # a dark cabinet and a shelf with jars at the right, soft behind
+    form(bg, poly([(860, 160), (1140, 160), (1140, 900), (860, 900)]), KIT["cab"], light=L, shade=KIT["cab_sh"], core=-.3, ink=8, R=60)
+    bg.ink(poly([(890, 200), (1100, 200), (1100, 860), (890, 860)]), 5, "#1a0e08", alpha=.6)
+    form(bg, ellipse(1060, 520, 12, 18), "#c8a050", light=L, shade="#6a4a18", ink=4, R=6)
+    return bg
+
+def _s36_build(state="still0", blink=False):
+    L, rd, rimc = S36_L, S36_RD, K_RIM
+    bg = _memo("s36bg", _s36_place)
+    fig = Plane(); hx, hy, r = S36_HEAD
+    sp = dict(eyes="closed" if blink else "open", lid=.42, brows="sad", mouth="flat", mouth_w=.7, look=(-.2, .85), mouth_lat=-30, tilt=-6)
+    C.holder_fig(fig, hx, hy, r, 24, 16, sp, L, rd, rimc, ink=13, bottom=7, hunch=.75, collar_up=True)
+    tab = Plane(); table_top(tab, L, 1010, seed=36)
+    # things on the table: the cold mug, a folded newspaper, keys, a salt cellar (the lower frame)
+    kmug(tab, 880, 1130, 150, L, rd)
+    form(tab, poly([(80, 1500), (480, 1440), (540, 1780), (130, 1860)]), "#e4dcc8", light=L, shade="#9a9080", core=.1, ink=8, R=30)
+    for k in range(7): tab.stroke([(130 + k * 8, 1540 + k * 38), (480 + k * 6, 1484 + k * 38)], 4, 4, "#8a8070", alpha=.6, taper=(0, 0))
+    tab.flat(poly([(140, 1520), (300, 1494), (310, 1560), (150, 1586)]), "#9a9284")
+    form(tab, ellipse(780, 1620, 46, 46), "#c8c0b0", light=L, shade="#6a645a", core=.1, spec=(.5, 10), ink=6, R=20)        # salt cellar
+    form(tab, ellipse(780, 1600, 34, 14), "#e8e2d8", light=L, shade="#a8a090", ink=4, R=6)
+    tab.stroke([(640, 1760), (700, 1720), (760, 1735)], 8, 8, "#b8a060", taper=(0, 0)); form(tab, ellipse(630, 1770, 26, 20), "#c8b070", light=L, shade="#6a5a20", spec=(.6, 8), ink=5, R=8)   # keys
+    tab.multiply(ellipse(hx, 1030, 420, 90), (.55, .45, .45), alpha=.6, blur=40)          # his shadow on the table's far edge
+    # the stone and the two ball hands either side of it (hunched shoulders, forearms on the table)
+    sx, sy = 560, 1140
+    hands = {"still0": ((330, 1200), (790, 1215)), "still1": ((330, 1200), (790, 1215)), "turn": ((540, 1110), (790, 1215))}[state]
+    rot = {"still0": -8, "still1": 168, "turn": 60}[state]
+    if state != "turn":
+        stone(tab, sx, sy, 190, L, rd, rot=rot)
+    else:
+        stone(tab, sx + 10, sy + 6, 180, L, rd, rot=rot)
+    for (bx, by), sg in zip(hands, (-1, 1)):
+        sh = (hx + sg * r * 1.05, hy + r * 1.45)
+        C.arm(tab, sh, (bx, by), C.COAT, L, rd, rimc, r * .3, ink=12, bend=.12 * sg)
+        tab.multiply(ellipse(bx + 10, by + r * .26, r * .3, r * .09), (.45, .35, .35), alpha=.6, blur=8)
+        C.ball_hand(tab, bx, by, r * .3, L, rd, rimc, ink=12)
+    if state == "turn":     # the stone sinks into the ball: the band edge peeking under the hand
+        tab.flat(ellipse(560, 1172, 70, 14), "#cfc6b6", alpha=.9)
+    pool(bg, 600, 420, 760); pool(tab, 600, 1000, 900, far=.45)
+    D.silhouette_rim(fig, (0, -1), rimc, width=12, k=.8)
+    occl = np.clip(fig.a, 0, 1)
+    Lp = dict(sun=(610, 300), glow=[(610, 300, 620, (1, .76, .48), .55, 1.2), (520, 990, 260, (1, .8, .55), .18, 1.6)],
+              haze=[(0, 700, "#ffb070", .05)], bloom=(.78, .35, (1, .8, .58)), vig=.24, vig_col=(.1, .06, .04))
+    return [(bg, dict(blur=3.0)), (fig, {}), (tab, {})], Lp, occl
+
+def _s36_states():
+    g = {k: dict(state=k) for k in ("still0", "turn", "still1")}
+    g.update({k + "_b": dict(state=k, blink=True) for k in ("still0", "still1")})
+    return U.step_states("s36", _s36_build, g, deps=(_s36_build, _s36_place, kitchen_wall, night_window, table_top, kmug, pool), v=2, median=33.0, ref="still0")
+
+def shot36(c, f, st):
+    S = _s36_states()
+    t = U.swapped(st, "holder", ("turn_stone",), S36_TURN, f)
+    k = "still0" if not t else ("turn" if f < S36_TURN + 34 or (st.get("beats") and U.blend_of(st, "holder", "turn_stone") not in (None, 1.0)) else "still1")
+    if k != "turn" and U.blink(st, "holder", f, (3448, 3560)): k += "_b"
+    with U.cam(c, st, drift=(0, 10)):
+        C.put(c, S[k])
+    U.motes(c, f, (300, 200, 900, 900), n=26, seed=36)
+    U.source_tag(c, st, f, "tag_nolen")
+
+
+# ============================================================================================== SHOT 37
+# over his right shoulder to the black window: in the glass, a cold grey replay of a stone being thrown at him, again
+S37_SNAP = 3631
+S37_L, S37_RD = (-.35, -.2, .9), (.6, -.8, 0)
+
+def replay_figure(p, x, y, s, phase):
+    """the faceless grey thrower (the composition of shot 1, cold and grey): ball head, bean body, the throwing arm.
+    phase 'follow' (arm through, leaning in) | 'windup' (arm back over the shoulder, leaning back)"""
+    Lg = (-.3, -.5, .8); g0, g1 = "#b8c4d6", "#5a6680"
+    lean = 14 if phase == "follow" else -10
+    hx, hy, r = x + lean * s * .02, y, 46 * s
+    form(p, spline([(hx - r * .6, hy + r * .8), (hx + r * .6, hy + r * .8), (hx + r * 1.1, hy + r * 3.4), (hx - r * 1.1, hy + r * 3.4)], t=.8), g0,
+         light=Lg, shade=g1, core=.1, ink=4, R=40)
+    for sg in (-1, 1):
+        p.stroke([(hx + sg * r * .4, hy + r * 3.3), (hx + sg * r * .5, hy + r * 4.6)], r * .42, r * .36, g1, taper=(0, 0))
+    if phase == "follow":
+        arm = [(hx + r * .8, hy + r * 1.2), (hx + r * 1.3, hy + r * 1.9), (hx + r * 1.0, hy + r * 2.7)]
+        other = [(hx - r * .8, hy + r * 1.3), (hx - r * 1.4, hy + r * .9)]
+    else:
+        arm = [(hx + r * .8, hy + r * 1.1), (hx + r * 1.3, hy + r * .2), (hx + r * .8, hy - r * .8)]
+        other = [(hx - r * .8, hy + r * 1.3), (hx - r * 1.6, hy + r * 1.6)]
+    p.stroke(arm, r * .38, r * .34, g0, taper=(0, 0)); p.stroke(other, r * .36, r * .32, g0, taper=(0, 0))
+    form(p, ellipse(*arm[-1], r * .3, r * .3), "#d8e0ec", light=Lg, shade=g1, ink=3, R=10)
+    form(p, ellipse(*other[-1], r * .28, r * .28), "#d8e0ec", light=Lg, shade=g1, ink=3, R=10)
+    form(p, ellipse(hx, hy, r, r), "#dfe6f0", light=Lg, shade="#7a869e", core=.1, ink=4, R=r * .6)         # faceless head
+    if phase == "follow":     # the stone streaking toward the lens
+        p.stroke([(hx + r * 1.0, hy + r * 2.5), (x + 180 * s, y + 120 * s)], 4, 26 * s, "#e8eef8", alpha=.7, taper=(.95, 0), blur=2)
+        form(p, ellipse(x + 190 * s, y + 126 * s, 30 * s, 20 * s), "#c8d0dc", light=Lg, shade="#6a7488", ink=3, R=8)
+    else:
+        form(p, ellipse(*arm[-1], r * .22, r * .15), "#c8d0dc", light=Lg, shade="#6a7488", ink=3, R=6)
+
+def _s37_place():
+    bg = Plane(KIT["wall_sh"]); L = S37_L
+    kitchen_wall(bg, L, seed=37)
+    night_window(bg, 40, 170, 760, 1080, L, seed=37, reflect=True)
+    form(bg, poly([(0, 1080), (820, 1080), (840, 1130), (-20, 1130)]), "#6a5038", light=L, shade="#2a1a0e", core=.1, ink=8, R=10)     # sill
+    return bg
+
+def _s37_build(phase="follow"):
+    L, rd, rimc = S37_L, S37_RD, K_RIM
+    bg = _memo("s37bg", _s37_place)
+    glass = Plane()
+    # his own faint reflection in the glass (front three-quarter, the lamp behind him), and the replay inside it
+    refl = Plane()
+    C.holder_fig(refl, 470, 690, 170, 20, 0, dict(eyes="open", lid=.4, brows="sad", mouth="flat", look=(.3, 0), mouth_lat=-30), L, rd, rimc, ink=8, bottom=5, hunch=.6)
+    rep = Plane(); replay_figure(rep, 360, 560, 1.6, phase)
+    win_m = rast(poly([(40, 170), (760, 170), (760, 1080), (40, 1080)])).full()
+    near = Plane()
+    # his right shoulder and the back of his head at the near right: beanie, ear sticking out past the ball, the cheek line, collar up
+    hx, hy, r = 900, 800, 250
+    C.holder_fig(near, hx, hy, r, -104, 4, dict(eyes="open", lid=.35, brows="sad", mouth="flat", look=(-.6, 0)), (.3, -.3, .9), (-.6, -.8, 0), rimc,
+                 ink=14, bottom=6, hunch=.7, collar_up=True)
+    D.silhouette_rim(near, (-.6, -.8), rimc, width=14, k=.9)
+    pool(bg, 820, 300, 820)
+    layers = [(bg, dict(blur=1.0))]
+    rp = Plane(); rp.rgb = refl.rgb * .28 * win_m[..., None]; rp.a = refl.a * .28 * win_m
+    gp = Plane(); gp.rgb = rep.rgb * win_m[..., None] * .85; gp.a = rep.a * win_m * .85
+    occl = np.clip(near.a, 0, 1)
+    Lp = dict(sun=(980, 300), glow=[(980, 280, 520, (1, .76, .48), .45, 1.3), (380, 640, 380, (.7, .8, 1.0), .35, 1.4)],
+              haze=[(0, 900, "#ffb070", .04)], bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
+    return layers + [(rp, dict(blur=2.0)), (gp, dict(blur=1.2)), (near, dict(blur=2.4))], Lp, occl
+
+def _s37_states():
+    return U.step_states("s37", _s37_build, {k: dict(phase=k) for k in ("follow", "windup")}, deps=(_s37_build, _s37_place, replay_figure, night_window, pool),
+                         v=2, median=32.0, ref="follow")
+
+def shot37(c, f, st):
+    S = _s37_states()
+    if U.swapped(st, "replay", ("throw_cycle",), S37_SNAP, f):
+        k = "windup" if ((f - S37_SNAP) % 24) < 9 else "follow"
+    else:
+        k = "follow"
+    with U.cam(c, st, drift=(-8, 0)):
+        C.put(c, S[k])
+    U.source_tag(c, st, f, "tag_nolen")
+
+
+# ============================================================================================== SHOT 38
+# low close on his face by the glass: a cold grey band of light crosses his eyes each time the replay throws; his eyes follow the arc
+S38_PASSES = (3684, 3706, 3728)     # band crossings (the third on the beat at 3728)
+S38_N = 8
+S38_L, S38_RD = (.25, -.25, .93), (.35, -.95, 0)
+
+def _s38_place():
+    bg = Plane(KIT["wall_sh"]); L = S38_L
+    kitchen_wall(bg, L, seed=38)
+    hanging_lamp(bg, 760, 230, L, s=1.2, cord_top=-60)
+    night_window(bg, -60, 300, 300, 1200, L, seed=38)
+    return bg
+
+def _s38_build(k=-1, blink=False):
+    """k = -1: no band; 0..S38_N-1: the cold band at step k of its sweep (right to left), the eyes following it"""
+    L, rd, rimc = S38_L, S38_RD, K_RIM
+    bg = _memo("s38bg", _s38_place)
+    fig = Plane(); hx, hy, r = 560, 700, 262
+    t = (k + .5) / S38_N if k >= 0 else .15
+    look = (.6 - 1.5 * t, -.25 + .3 * math.sin(t * math.pi))
+    sp = dict(eyes="closed" if blink else "open", lid=.3, brows="sad", mouth="flat", mouth_w=.6, look=look, mouth_lat=-30, tilt=-8)
+    C.holder_fig(fig, hx, hy, r, -26, -8, sp, L, rd, rimc, ink=14, bottom=6.5, hunch=.5, collar_up=True)
+    D.silhouette_rim(fig, (.35, -.95), rimc, width=14, k=.85)
+    if k >= 0:      # the cold light band across the face (screen-space), only on the figure
+        bx = 1050 - 1100 * t
+        band = Plane(); band.flat(poly([(bx - 150, 0), (bx + 60, 0), (bx - 40, 1920), (bx - 250, 1920)]), "#ffffff", alpha=1.0, blur=36)
+        b = band.a[..., None]
+        fig.rgb = fig.rgb * (1 - b) + fig.rgb * np.array([.72, .82, 1.0], np.float32) * b + b * fig.a[..., None] * np.array([.02, .05, .12], np.float32)
+    fig.rgb = fig.rgb * np.array([1.0, .95, .86], np.float32)          # the warm lamp on the rest of him
+    Lp = dict(sun=(760, 300), glow=[(760, 290, 520, (1, .76, .48), .5, 1.3)] + ([(1050 - 1100 * t, 700, 300, (.7, .8, 1.0), .25, 1.5)] if k >= 0 else []),
+              haze=[(0, 800, "#ffb070", .05)], bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
+    pool(bg, 760, 300, 700)
+    return [(bg, dict(blur=6.0)), (fig, {})], Lp, fig.a.copy()
+
+def _s38_states():
+    g = {"none": dict(k=-1), "none_b": dict(k=-1, blink=True)}; g.update({"b%d" % k: dict(k=k) for k in range(S38_N)})
+    return U.step_states("s38", _s38_build, g, deps=(_s38_build, _s38_place, hanging_lamp, pool), v=2, median=33.0, ref="none")
+
+def shot38(c, f, st):
+    S = _s38_states(); key = "none"
+    band = (st.get("light") or {}).get("band")
+    if band is not None and st.get("beats"):
+        if .02 < band < .98: key = "b%d" % min(S38_N - 1, int(band * S38_N))
+    else:
+        for p0 in S38_PASSES:
+            if p0 <= f < p0 + 2 * S38_N:
+                key = "b%d" % ((f - p0) // 2)
+    if key == "none" and U.blink(st, "holder", f, (3764,)): key = "none_b"
+    with U.cam(c, st, drift=(0, -8)):
+        C.put(c, S[key])
+    U.source_tag(c, st, f, "tag_nolen")
+
+
+# ============================================================================================== SHOT 39
+# close on the sill: the stone grey with dust, a cobweb from it to the cold mug, a dead leaf; his face soft behind under the lamp
+S39_L, S39_RD = (.1, -.4, .9), (0, -1, 0)
+
+def _s39_build(blink=False):
+    L, rd, rimc = S39_L, S39_RD, K_RIM
+    bg = Plane(KIT["wall_sh"]); kitchen_wall(bg, L, seed=39)
+    night_window(bg, -60, 100, 1140, 760, L, seed=39, reflect=False)
+    hanging_lamp(bg, 640, 170, L, s=.9, cord_top=-60)
+    soft = Plane()
+    C.holder_fig(soft, 640, 470, 150, 12, 4, dict(eyes="closed" if blink else "open", lid=.4, brows="sad", mouth="flat", look=(-.2, .5), mouth_lat=-30),
+                 L, rd, rimc, ink=9, bottom=5, hunch=.7)
+    D.silhouette_rim(soft, (0, -1), rimc, width=10, k=.8)
+    sill = Plane()
+    form(sill, poly([(-60, 760), (1140, 760), (1140, 990), (-60, 990)]), "#a88a62", light=L, shade="#4a3620", core=-.5, grad=.6, ink=10, R=80)
+    for k in range(6): sill.stroke([(-60, 790 + k * 34), (1140, 786 + k * 36)], 2.5, 2.5, "#5a4028", alpha=.45, taper=(0, 0))
+    sill.stroke([(-60, 800), (1140, 800)], 4, 4, "#a89878", alpha=.6, taper=(0, 0))
+    form(sill, poly([(-60, 990), (1140, 990), (1140, 1050), (-60, 1050)]), "#8a6a48", light=L, shade="#5a4a36", core=.1, ink=10, R=20)
+    # wall under the sill with a radiator (the lower frame)
+    rad = Plane(); kitchen_wall(rad, L, seed=40, y0=1050)
+    form(rad, poly([(120, 1190), (960, 1190), (960, 1780), (120, 1780)]), "#a8a092", light=L, shade="#4a443a", core=-.4, grad=.6, ink=10, R=40)
+    for x in range(150, 960, 58):
+        form(rad, poly([(x, 1210), (x + 40, 1210), (x + 40, 1760), (x, 1760)]), "#b8b0a2", light=L, shade="#58524a", core=.1, ink=5, R=16)
+    form(rad, poly([(880, 1780), (920, 1780), (920, 1990), (880, 1990)]), "#8a8478", light=L, shade="#3a362e", core=.1, ink=6, R=10)      # the pipe
+    form(rad, ellipse(900, 1800, 36, 22), "#c8a050", light=L, shade="#5a4010", spec=(.5, 8), ink=5, R=10)                                # the valve
+    rad.multiply(ellipse(540, 1050, 700, 60), (.6, .5, .45), alpha=.7, blur=30)
+    # the dusty stone, the old mug with its tea ring, the dead leaf, the cobweb
+    stone(sill, 440, 860, 260, L, rd, dust=1.0, rot=-6)
+    kmug(sill, 780, 900, 190, L, rd)
+    sill.flat(ellipse(640, 930, 66, 14), "#8a6a4a", alpha=.25); sill.ink(ellipse(640, 930, 62, 12), 3, "#7a5634", alpha=.5)      # an old tea ring
+    form(sill, spline([(220, 940), (260, 900), (320, 905), (300, 950), (250, 960)], t=.7), "#8a5a2a", light=L, shade="#3a2410", core=.1, ink=5, R=12)
+    sill.stroke([(230, 942), (310, 912)], 2, 2, "#3a2410", alpha=.8)
+    web = Plane()
+    for k in range(7):
+        y0 = 830 + k * 9; sag = 18 + k * 4
+        web.stroke([(540, y0), (650, y0 + sag), (700, 830 + k * 6)], 2.4, 2.4, "#f4f4ff", alpha=.85, taper=(0, 0))
+    for t in (.15, .35, .55, .75):
+        x = 520 + 180 * t; web.stroke([(x, 826 + 30 * t), (x + 6, 900)], 1.3, 1.3, "#f0f0ff", alpha=.55, taper=(0, 0))
+    for _ in range(5):
+        web.flat(ellipse(530 + np.random.default_rng(_).uniform(0, 160), 850 + np.random.default_rng(_ + 9).uniform(0, 50), 3, 3), "#ffffff", alpha=.9)
+    pool(bg, 640, 300, 700); pool(rad, 540, 700, 800, far=.4)
+    occl = np.clip(sill.a + soft.a, 0, 1)
+    Lp = dict(sun=(640, 300), glow=[(640, 300, 520, (1, .76, .48), .55, 1.3), (440, 840, 200, (1, .82, .58), .15, 1.6)],
+              haze=[(0, 760, "#ffb070", .05)], bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
+    return [(bg, dict(blur=6.0)), (soft, dict(blur=5.0)), (rad, dict(blur=1.0)), (sill, {}), (web, {})], Lp, occl
+
+def _s39_states():
+    return U.step_states("s39", _s39_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s39_build, kitchen_wall, night_window, hanging_lamp, kmug, pool),
+                         v=2, median=33.0, ref="a")
+
+def shot39(c, f, st):
+    S = _s39_states()
+    k = "b" if U.blink(st, "holder", f, (3830,)) else "a"
+    with U.cam(c, st, drift=(-6, 0)):
+        C.put(c, S[k])
+    U.motes(c, f, (300, 300, 900, 1000), n=30, seed=39, col=(1, .92, .8, .6))
+    U.source_tag(c, st, f, "tag_witvliet")
+
+
+# ============================================================================================== SHOT 40
+# extreme close on his eyes from just below: the replay reflected in both; on 'brand' it flares warm and he flinches
+S40_FLARE = 3925
+S40_L, S40_RD = (.2, -.2, .95), (.3, -.95, 0)
+
+def _s40_build(flare=0):
+    L, rd, rimc = S40_L, S40_RD, K_RIM
+    bg = Plane(KIT["wall_sh"]); kitchen_wall(bg, L, seed=40)
+    fig = Plane(); hx, hy, r = 540, 800, 610
+    if flare:
+        sp = dict(eyes="open", lid=.42, brows="sad", mouth="frown", look=(-.15, -.1), mouth_lat=-30, tilt=-14, marks=("forehead",))
+    else:
+        sp = dict(eyes="open", lid=.24, brows="sad", mouth="flat", look=(-.15, -.1), mouth_lat=-30, tilt=-6)
+    C.holder_fig(fig, hx, hy, r, -18, -10, sp, L, rd, rimc, ink=20, bottom=3.5, hunch=.4, collar_up=True)
+    D.silhouette_rim(fig, (.3, -.95), rimc, width=20, k=.85)
+    # the replay reflected small in both eyes (a tiny grey thrower, or a warm flash on the flare)
+    for sg in (-1, 1):
+        x, y, z = K.on_ball(hx, hy, r, sg * 26, -2, -18, -10)
+        if z < .2: continue
+        ref = Plane(); replay_figure(ref, x - 22, y - 44, .45, "follow")
+        if flare:
+            fig.add(ellipse(x + 8, y - 10, 46, 54), "#ffd890", alpha=.95, blur=10)
+            fig.add(ellipse(x + 8, y - 10, 16, 18), "#ffffff", alpha=1.0)
+        else:
+            fig.rgb = fig.rgb * (1 - ref.a[..., None] * .8) + ref.rgb * .8
+    Lp = dict(sun=(900, 160), glow=[(900, 160, 520, (1, .76, .48), .45, 1.3)] + ([(560, 700, 520, (1, .8, .55), .3, 1.4)] if flare else []),
+              bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
+    pool(bg, 900, 160, 700)
+    return [(bg, dict(blur=8.0)), (fig, {})], Lp, fig.a.copy()
+
+def _s40_states():
+    return U.step_states("s40", _s40_build, {"still": dict(flare=0), "flare": dict(flare=1)}, deps=(_s40_build, replay_figure, pool), v=2, median=36.0, ref="still")
+
+def shot40(c, f, st):
+    S = _s40_states()
+    b = U.blend_of(st, "holder", "eyes_flinch_flare")
+    fl = (st.get("light") or {}).get("flare")
+    if b is None: t = 1.0 if f >= S40_FLARE else 0.0
+    else: t = max(min(1.0, b), min(1.0, fl or 0.0))       # the flare and the flinch ease in together (lerped, no switch)
+    with U.cam(c, st, drift=(0, 6)):
+        C.put(c, S["still"])
+        if t > .01: C.put(c, S["flare"], alpha=t)
+    U.source_tag(c, st, f, "tag_witvliet")
+
+
+# ============================================================================================== SHOT 41
+# from outside his window, the time-lapse: day and night swing across the brick while he sits in the same hunch (the rhyme of 15)
+S41_T0 = 4000
+S41_L = (.1, -.3, .95)
+
+def _s41_build(tod="night"):
+    L, rd, rimc = S41_L, (0, -1, 0), K_RIM
+    day = tod == "day"
+    wall = Plane("#5a3424")
+    brick0, brick1 = ("#9a6a54", "#5a3428") if day else ("#4a3a54", "#241a30")
+    form(wall, poly([(-60, -60), (1140, -60), (1140, 1980), (-60, 1980)]), brick0, light=L, shade=brick1, core=-.7, grad=.5, ink=0, R=600)
+    rr = np.random.default_rng(41)
+    for row, y in enumerate(range(-40, 1980, 64)):
+        wall.stroke([(-60, y), (1140, y)], 6, 6, mix(brick1, "#000000", .3), alpha=.7, taper=(0, 0))
+        for x in range(-60 + (row % 2) * 70, 1140, 140):
+            wall.stroke([(x, y), (x, y + 64)], 6, 6, mix(brick1, "#000000", .3), alpha=.7, taper=(0, 0))
+            wall.flat(poly([(x + 6, y + 6), (x + 134, y + 6), (x + 134, y + 58), (x + 6, y + 58)]), mix(brick0, "#ffffff" if day else "#000000", rr.uniform(0, .12)), alpha=.5)
+    # the gutter at the top, a snowy ledge under the window
+    form(wall, poly([(-60, 200), (1140, 200), (1140, 250), (-60, 250)]), "#3a3a42" if not day else "#6a6a72", light=L, shade="#1a1a20", core=.1, ink=8, R=10)
+    room = Plane(KIT["wall_sh"]); kitchen_wall(room, (.1, -.2, .95), seed=41)
+    hanging_lamp(room, 560, 420, (.1, -.2, .95), s=.8, cord_top=300)
+    fig = Plane()
+    C.holder_fig(fig, 560, 700, 150, -22, 12, dict(eyes="open", lid=.45, brows="sad", mouth="flat", look=(.1, .8), mouth_lat=-30), (.1, -.2, .95), (0, -1, 0), rimc,
+                 ink=10, bottom=4, hunch=.8)
+    table_top(fig, (.1, -.2, .95), 960, y1=1100, x0=200, x1=920, seed=41)
+    stone(fig, 540, 1010, 90, (.1, -.2, .95), (0, -1, 0))
+    for sg in (-1, 1):
+        C.ball_hand(fig, 560 + sg * 150, 1030, 42, (.1, -.2, .95), (0, -1, 0), rimc, ink=8)
+    win = poly([(230, 420), (850, 420), (850, 1100), (230, 1100)]); wm = rast(win).full()
+    inside = Plane(); inside.rgb = (room.rgb * (1 - fig.a[..., None]) + fig.rgb) * wm[..., None]; inside.a = wm.copy()
+    if day:
+        inside.rgb *= .55
+        inside.add(poly([(230, 420), (850, 420), (850, 1100), (230, 1100)]), "#c8d4e4", alpha=.35, clip=wm)     # grey sky reflected in the glass
+    frame = Plane()
+    for (a, b) in (((230, 420), (850, 420)), ((230, 1100), (850, 1100)), ((230, 420), (230, 1100)), ((850, 420), (850, 1100)), ((540, 420), (540, 1100))):
+        frame.stroke([a, b], 26, 26, "#e8e0d0" if day else "#6a6070", taper=(0, 0))
+    form(frame, poly([(190, 1100), (890, 1100), (910, 1160), (170, 1160)]), "#c8c0b0" if day else "#5a5468", light=L, shade="#2a2630", core=.1, ink=8, R=10)
+    form(frame, spline([(180, 1104), (900, 1104), (880, 1070), (600, 1060), (300, 1066)], t=.6), "#f0f4ff" if day else "#aab8d8", light=L, shade="#7a88a8", core=.1, ink=6, R=12)  # snow on the ledge
+    # a drainpipe and a bare climbing stem (the lower frame), a snowy bush at the foot
+    form(frame, poly([(960, 250), (1000, 250), (1000, 1990), (960, 1990)]), "#4a4a52" if not day else "#7a7a82", light=L, shade="#1a1a22", core=.1, ink=8, R=10)
+    for k in range(3):
+        frame.stroke([(100 + 40 * k, 1990), (120 + 60 * k, 1600), (90 + 70 * k, 1350)], 7, 3, "#2a1a14", taper=(0, .7))
+    form(frame, spline([(-60, 1990), (-40, 1700), (200, 1620), (500, 1700), (640, 1990)], t=.8), "#e8eef8" if day else "#7a88b0", light=L, shade="#5a6888", core=.1, ink=8, R=120)
+    glow_ = [(560, 760, 520, (1, .76, .48), .55 if not day else .15, 1.3)]
+    Lp = dict(sun=(560, 760), glow=glow_, haze=[], bloom=(.8, .3, (1, .8, .58)), vig=.2, vig_col=(.08, .06, .05))
+    return [(wall, dict(blur=.6)), (inside, {}), (frame, {})], Lp, None
+
+def _s41_states():
+    return U.step_states("s41", _s41_build, {"night": dict(tod="night"), "day": dict(tod="day")}, deps=(_s41_build, kitchen_wall, table_top, hanging_lamp),
+                         v=1, median=40.0, ref="night")
+
+def shot41(c, f, st):
+    S = _s41_states()
+    if f < S41_T0: mix_ = 1.0
+    else:   # day (1) -> night (0) -> day ... two cycles in 40 f, then it settles on night
+        t = (f - S41_T0) / 40.0
+        mix_ = .5 + .5 * math.cos(2 * math.pi * 2 * t) if t < 1 else (.5 + .5 * math.cos(math.pi * min(1, (t - 1) * 2)))
+    with U.cam(c, st, drift=(4, 0), min_scale=1.01):
+        C.put(c, S["night"])
+        if mix_ > .01: C.put(c, S["day"], alpha=mix_)
+    U.source_tag(c, st, f, "tag_witvliet")
+
+
+# ============================================================================================== SHOT 42
+# table-level insert: his ball hand pressed down over the stone (only the pale band shows), his face beyond, soft, staring at it
+S42_L, S42_RD = (.15, -.35, .92), (0, -1, 0)
+
+def _s42_build(blink=False):
+    L, rd, rimc = S42_L, S42_RD, K_RIM
+    bg = Plane(KIT["wall_sh"]); kitchen_wall(bg, L, seed=42)
+    hanging_lamp(bg, 610, 150, L, s=.8, cord_top=-60)
+    night_window(bg, -60, 260, 230, 900, L, seed=42)
+    soft = Plane()
+    C.holder_fig(soft, 610, 600, 160, 10, 14, dict(eyes="closed" if blink else "open", lid=.35, brows="angry", mouth="flat", look=(-.2, .9), mouth_lat=-30), L, rd, rimc,
+                 ink=9, bottom=5, hunch=.9)
+    D.silhouette_rim(soft, (0, -1), rimc, width=10, k=.8)
+    near = Plane()
+    # the table top at lens height: the near edge low, the surface running away to the far edge at y ~900
+    form(near, poly([(-60, 880), (1140, 880), (1140, 1990), (-60, 1990)]), KIT["table"], light=L, shade=KIT["table_sh"], core=-.6, grad=.7, ink=10, R=500)
+    for k in range(9):
+        y = 900 + k * k * 14 + k * 10
+        near.stroke([(-60, y), (1140, y + 4)], 3 + k * .6, 3 + k * .6, mix(KIT["table"], "#1a0c04", .5), alpha=.4, taper=(0, 0))
+    kmug(near, 880, 980, 130, L, rd)
+    # the stone under the hand: just its pale band edge out from under the ball
+    stone(near, 520, 1110, 300, L, rd, rot=-4)
+    near.multiply(ellipse(500, 1130, 300, 60), (.4, .3, .3), alpha=.7, blur=20)
+    # the coat cuff and forearm coming from the right edge, then the big ball hand pressing down
+    C.arm(near, (1160, 1480), (560, 1010), C.COAT, L, rd, rimc, 210, ink=14, bend=-.08)
+    C.ball_hand(near, 500, 1000, 200, L, rd, rimc, ink=14, knuckles=0)
+    near.multiply(ellipse(500, 1090, 210, 40), (.55, .45, .45), alpha=.5, blur=12, clip=rast(ellipse(500, 1000, 200, 192)).full())
+    near.add(ellipse(470, 860, 110, 40), "#ffe0b0", alpha=.25, blur=20)
+    # crumbs and a spoon on the near table (lower frame)
+    form(near, poly([(140, 1640), (620, 1580), (626, 1600), (146, 1662)]), "#c8c4c0", light=L, shade="#6a6460", spec=(.6, 10), ink=6, R=8)
+    form(near, ellipse(120, 1660, 60, 34, -8), "#d8d4d0", light=L, shade="#6a6460", spec=(.6, 10), ink=6, R=12)
+    occl = np.clip(near.a * 0 + soft.a, 0, 1)
+    Lp = dict(sun=(610, 280), glow=[(610, 280, 520, (1, .76, .48), .5, 1.3)], haze=[(0, 900, "#ffb070", .05)], bloom=(.8, .35, (1, .8, .58)), vig=.22,
+              vig_col=(.08, .06, .05))
+    return [(bg, dict(blur=7.0)), (soft, dict(blur=4.5)), (near, {})], Lp, occl
+
+def _s42_states():
+    return U.step_states("s42", _s42_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s42_build, kitchen_wall, hanging_lamp, kmug), v=1, median=38.0, ref="a")
+
+def shot42(c, f, st):
+    S = _s42_states()
+    k = "b" if U.blink(st, "holder", f, (4100,)) else "a"
+    with U.cam(c, st, drift=(0, 8)):
+        C.put(c, S[k])
+    U.motes(c, f, (300, 200, 900, 800), n=22, seed=42)
+
+
+# ============================================================================================== the shot table
+import placeholder
+SHOTS = {k: v for k, v in placeholder.shots_for("C").items()}
+SHOTS.update({36: shot36, 37: shot37, 38: shot38, 39: shot39, 40: shot40, 41: shot41, 42: shot42})
+SHOTS.update(S2.SHOTS_C2)

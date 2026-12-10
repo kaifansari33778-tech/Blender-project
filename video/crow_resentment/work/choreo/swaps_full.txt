@@ -1,0 +1,33 @@
+1: 64 boy->throw_follow, 64 stone->flying_smear
+2: 102 stone->smear_past
+3: 178 crow->look_down_stone (blend .5: the middle drawing, or B), 180 crow->look_down_stone, 226 crow->lockon_ots_high, 235 boy->far_smile_drain (eased, mid)
+4: 308 crow->membrane_sweep
+5: 419 crow->stakeout_hunch
+6: 523 worm->worm_lookup, 551 worm->worm_leave
+7: 631 crow->lockon_step_track, 655 boy->stop_ball, 655 crow->lockon_hold
+8: 752 boy->look_up_uneasy (blend .5: the middle drawing, or B), 754 boy->look_up_uneasy
+9: 857 boy->umbrella_peer_R (eased, mid)
+10: 945 crow->dive_cycle, 1002 crow->dive_flare_scold
+11: 1046 cap->spin_on_step, 1060 boy->gone_in (blend .5: the middle drawing, or B), 1062 boy->gone_in, 1070 door->slammed
+12: 1157 boy->peek_gap (eased, mid), 1165 eye->eye_in_gap, 1185 boy->recoil_flat, 1186 eye->curtain_shut
+13: 1260 crow->stakeout_hunch, 1288 door->handle_down, 1290 crow->stakeout_lockon
+14: 1361 door->crack_bottle, 1365 hand->bottle_set, 1396 door->shut
+15: 1496 snail->snail_on_tail
+16: 1553 crow->profile_lockon_leaves, 1555 leaf->slide_off, 1592 crow->profile_leaves_frozen (reset, mid)
+17: 1640 stone->under_snow (dissolve, mid), 1659 crow->snowcap_small (dissolve, mid)
+18: 1758 jay->jay_land_acorn, 1812 jay->jay_doubletake_hold
+19: 1872 sparrows->stuff_pop
+20: 1919 flock->caller_beak_open
+24: 2238 crow->rule3_lockon_epic
+25: 2321 boy->window_shut_gone, 2333 birds->feeder_eating
+26: 2476 crow->profile_thin_gust (eased, mid), 2503 crow->profile_thin (eased, mid)
+28: 2644 crow->shiver_tight (eased, mid)
+29: 2735 crow->eye_ecu_lockon_frost (sincere, mid)
+34: 3240 stone->revealed_clean (dissolve, mid)
+36: 3518 holder->turn_stone (eased, mid)
+37: 3638 replay->throw_cycle (eased, mid)
+40: 3936 holder->eyes_flinch_flare (eased, mid)
+43: 4181 boy->sleep_turn (eased, mid)
+44: 4290 family->laugh_lean (eased, mid)
+48: 4644 bell->swing, 4664 holder->human_lockon
+49: 4734 friends->nudge, 4740 holder->lockon_narrow (react, mid)

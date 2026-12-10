@@ -1,0 +1,2082 @@
+{
+ "shots": 49,
+ "missing_shots": [],
+ "beats": 58,
+ "gags": [
+  [
+   64,
+   "1",
+   "G1"
+  ],
+  [
+   104,
+   "2",
+   "G1"
+  ],
+  [
+   226,
+   "3",
+   "G1/L0"
+  ],
+  [
+   308,
+   "4",
+   "G2"
+  ],
+  [
+   523,
+   "6",
+   "G3"
+  ],
+  [
+   631,
+   "7",
+   "G4b"
+  ],
+  [
+   655,
+   "7",
+   "G4b"
+  ],
+  [
+   754,
+   "8",
+   "G4b"
+  ],
+  [
+   945,
+   "10",
+   "G5"
+  ],
+  [
+   1002,
+   "10",
+   "G5"
+  ],
+  [
+   1165,
+   "12",
+   "G6"
+  ],
+  [
+   1290,
+   "13",
+   "G7b/L2"
+  ],
+  [
+   1361,
+   "14",
+   "G7b"
+  ],
+  [
+   1496,
+   "15",
+   "G8"
+  ],
+  [
+   1553,
+   "16",
+   "G8/L3"
+  ],
+  [
+   1758,
+   "18",
+   "G9"
+  ],
+  [
+   1812,
+   "18",
+   "G9"
+  ],
+  [
+   1872,
+   "19",
+   "G9"
+  ],
+  [
+   1919,
+   "20",
+   "G9"
+  ],
+  [
+   2238,
+   "24",
+   "G11/L4"
+  ],
+  [
+   4664,
+   "48",
+   "G12"
+  ],
+  [
+   4734,
+   "49",
+   "G12"
+  ]
+ ],
+ "gag_in_quiet_zone": [],
+ "changes": 57,
+ "moves": 35,
+ "drawings": 138,
+ "drawings_added": [
+  [
+   "35",
+   "crow",
+   "dead_eye_corner"
+  ]
+ ],
+ "landing_problems": [],
+ "frames_evaluated": 4979,
+ "evaluation_errors": [],
+ "blend_steps_over_0_6": [],
+ "px_steps_over_8": [],
+ "edge_moves": [
+  [
+   "1",
+   "boy",
+   "throw_follow",
+   63,
+   "starts lf 63, 16 f before the cut"
+  ],
+  [
+   "1",
+   "stone",
+   "flying_smear",
+   63,
+   "starts lf 63, 16 f before the cut"
+  ],
+  [
+   "4",
+   "crow",
+   "membrane_sweep",
+   306,
+   "starts lf 13, 74 f before the cut"
+  ],
+  [
+   "10",
+   "crow",
+   "dive_flare_scold",
+   1001,
+   "starts lf 100, 24 f before the cut"
+  ],
+  [
+   "16",
+   "crow",
+   "profile_lockon_leaves",
+   1552,
+   "starts lf 14, 58 f before the cut"
+  ],
+  [
+   "18",
+   "jay",
+   "jay_doubletake_hold",
+   1811,
+   "starts lf 106, 15 f before the cut"
+  ],
+  [
+   "20",
+   "flock",
+   "caller_beak_open",
+   1918,
+   "starts lf 14, 73 f before the cut"
+  ],
+  [
+   "48",
+   "holder",
+   "human_lockon",
+   4663,
+   "starts lf 52, 21 f before the cut"
+  ],
+  [
+   "1",
+   "stone",
+   "fly",
+   64,
+   "starts lf 64, 15 f before the cut"
+  ],
+  [
+   "3",
+   "stone",
+   "roll",
+   159,
+   "starts lf 0, 134 f before the cut"
+  ],
+  [
+   "6",
+   "worm",
+   "crawl",
+   454,
+   "starts lf 0, 125 f before the cut"
+  ],
+  [
+   "7",
+   "boy",
+   "travel",
+   579,
+   "starts lf 0, 124 f before the cut"
+  ],
+  [
+   "9",
+   "boy",
+   "travel",
+   812,
+   "starts lf 0, 89 f before the cut"
+  ],
+  [
+   "11",
+   "cap",
+   "arc",
+   1025,
+   "starts lf 0, 83 f before the cut"
+  ],
+  [
+   "11",
+   "crow",
+   "exit",
+   1025,
+   "starts lf 0, 83 f before the cut"
+  ],
+  [
+   "20",
+   "flock",
+   "travel",
+   1904,
+   "starts lf 0, 87 f before the cut"
+  ],
+  [
+   "33",
+   "crow",
+   "flake",
+   3089,
+   "starts lf 0, 110 f before the cut"
+  ],
+  [
+   "48",
+   "holder",
+   "crest",
+   4664,
+   "starts lf 53, 20 f before the cut"
+  ]
+ ],
+ "overshoot_in_quiet": [],
+ "fast_in_quiet": [],
+ "size_keys_on_actors": [],
+ "shake_shots": [],
+ "blinks_badly_placed": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "tags": {
+  "tag_marzluff": [
+   [
+    "3",
+    252,
+    293
+   ],
+   [
+    "4",
+    293,
+    380
+   ]
+  ],
+  "tag_nolen": [
+   [
+    "36",
+    3467,
+    3587
+   ],
+   [
+    "37",
+    3587,
+    3676
+   ],
+   [
+    "38",
+    3676,
+    3784
+   ]
+  ],
+  "tag_witvliet": [
+   [
+    "39",
+    3799,
+    3870
+   ],
+   [
+    "40",
+    3870,
+    3971
+   ],
+   [
+    "41",
+    3971,
+    4052
+   ]
+  ]
+ },
+ "timeline_warnings": [],
+ "shot_stats": {
+  "1": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0628,
+    "about": [
+     500,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "2": {
+   "frames": 80,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0624,
+    "about": [
+     560,
+     600
+    ],
+    "direction": "push",
+    "pct_per_s": 4.74
+   }
+  },
+  "3": {
+   "frames": 134,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.1121,
+    "z1": 1.0,
+    "about": [
+     480,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.06
+   }
+  },
+  "4": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 2.3,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.877,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0727,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "5": {
+   "frames": 74,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0604,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "6": {
+   "frames": 125,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.1049,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "7": {
+   "frames": 124,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.521,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1026,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "8": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0901,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "9": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0757,
+    "about": [
+     560,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "10": {
+   "frames": 124,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1018,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "11": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0693,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "12": {
+   "frames": 114,
+   "still_pct": 0.0,
+   "camera_only_pct": 35.1,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0929,
+    "about": [
+     620,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.93
+   }
+  },
+  "13": {
+   "frames": 123,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.101,
+    "z1": 1.0,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.96
+   }
+  },
+  "14": {
+   "frames": 81,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0685,
+    "about": [
+     600,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "15": {
+   "frames": 112,
+   "still_pct": 0.0,
+   "camera_only_pct": 27.7,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0939,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "16": {
+   "frames": 72,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.524,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0586,
+    "about": [
+     600,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.95
+   }
+  },
+  "17": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0811,
+    "z1": 1.0,
+    "about": [
+     480,
+     860
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.18
+   }
+  },
+  "18": {
+   "frames": 121,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0966,
+    "about": [
+     500,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "19": {
+   "frames": 78,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0659,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "20": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0712,
+    "z1": 1.0,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.97
+   }
+  },
+  "21": {
+   "frames": 57,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0474,
+    "about": [
+     420,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "22": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0729,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "23": {
+   "frames": 75,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0613,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "24": {
+   "frames": 78,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.519,
+   "drift_mean_px": 0.928,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0637,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "25": {
+   "frames": 112,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0919,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "26": {
+   "frames": 129,
+   "still_pct": 0.0,
+   "camera_only_pct": 21.7,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1052,
+    "about": [
+     460,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.93
+   }
+  },
+  "27": {
+   "frames": 55,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0461,
+    "about": [
+     420,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.12
+   }
+  },
+  "28": {
+   "frames": 114,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0956,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "29": {
+   "frames": 72,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "30": {
+   "frames": 88,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0726,
+    "about": [
+     520,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "31": {
+   "frames": 130,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1087,
+    "about": [
+     420,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.05
+   }
+  },
+  "32": {
+   "frames": 99,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0839,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.14
+   }
+  },
+  "33": {
+   "frames": 110,
+   "still_pct": 0.0,
+   "camera_only_pct": 81.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.095,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "34": {
+   "frames": 121,
+   "still_pct": 0.0,
+   "camera_only_pct": 67.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1028,
+    "about": [
+     600,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "35": {
+   "frames": 107,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0924,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "36": {
+   "frames": 160,
+   "still_pct": 0.0,
+   "camera_only_pct": 3.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1345,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "37": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.1,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0717,
+    "about": [
+     420,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.89
+   }
+  },
+  "38": {
+   "frames": 108,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0885,
+    "z1": 1.0,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.96
+   }
+  },
+  "39": {
+   "frames": 86,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0727,
+    "about": [
+     520,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.13
+   }
+  },
+  "40": {
+   "frames": 101,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0828,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "41": {
+   "frames": 81,
+   "still_pct": 0.0,
+   "camera_only_pct": 49.4,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0677,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "42": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0678,
+    "about": [
+     500,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.22
+   }
+  },
+  "43": {
+   "frames": 104,
+   "still_pct": 0.0,
+   "camera_only_pct": 4.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0852,
+    "z1": 1.0,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.96
+   }
+  },
+  "44": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0771,
+    "about": [
+     700,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 4.87
+   }
+  },
+  "45": {
+   "frames": 86,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0703,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "46": {
+   "frames": 129,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1059,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "47": {
+   "frames": 65,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.053,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "48": {
+   "frames": 73,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.059,
+    "about": [
+     640,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.91
+   }
+  },
+  "49": {
+   "frames": 120,
+   "still_pct": 0.0,
+   "camera_only_pct": 3.3,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0985,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "stone",
+   "S": 63,
+   "rule": "gag",
+   "planned": 64,
+   "shown": 64,
+   "window": [
+    63,
+    66
+   ],
+   "gag": "G1",
+   "actor": "boy",
+   "what": "THE THROW: wind-up drawing -> follow-through (wind-up 6 f before; settle 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "crow.",
+   "S": 103,
+   "rule": "gag",
+   "planned": 104,
+   "shown": 104,
+   "window": [
+    103,
+    106
+   ],
+   "gag": "G1",
+   "actor": "stone",
+   "what": "the stone whips past the crown (mid-crossing); the crow does NOT move",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 180,
+   "shown": 180,
+   "window": [
+    179,
+    181
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "head turns down to the stone (cut + 15 .. + 21; 'missed' is inside the first 15 f)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "but",
+   "S": 225,
+   "rule": "gag",
+   "planned": 226,
+   "shown": 226,
+   "window": [
+    225,
+    228
+   ],
+   "gag": "G1/L0",
+   "actor": "crow",
+   "what": "LOCK-ON L0 onto the boy",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "but",
+   "S": 225,
+   "rule": "react",
+   "planned": 230,
+   "shown": 230,
+   "window": [
+    227,
+    230
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "far away, his smile drains (starts as the crest is up)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "never",
+   "S": 263,
+   "rule": "beat",
+   "planned": 262,
+   "shown": 262,
+   "window": [
+    260,
+    264
+   ],
+   "gag": null,
+   "actor": "tag_marzluff",
+   "what": "source tag slides in from the left (10 f)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "forgot.",
+   "S": 306,
+   "rule": "gag",
+   "planned": 308,
+   "shown": 308,
+   "window": [
+    306,
+    309
+   ],
+   "gag": "G2",
+   "actor": "crow",
+   "what": "the membrane shutter (B from the middle of the 4 f sweep)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "on,",
+   "S": 420,
+   "rule": "beat",
+   "planned": 419,
+   "shown": 419,
+   "window": [
+    417,
+    421
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "the crow shuffles into the stake-out hunch; the head trails 3 f (head.blend)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "food.",
+   "S": 522,
+   "rule": "gag",
+   "planned": 523,
+   "shown": 523,
+   "window": [
+    522,
+    525
+   ],
+   "gag": "G3",
+   "actor": "worm",
+   "what": "the worm stops on the toe and looks up at the crow",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 551,
+   "shown": 551,
+   "window": [
+    550,
+    552
+   ],
+   "gag": null,
+   "actor": "worm",
+   "what": "the worm gives up and crawls off (28 f after the look-up)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "one",
+   "S": 630,
+   "rule": "gag",
+   "planned": 631,
+   "shown": 631,
+   "window": [
+    630,
+    633
+   ],
+   "gag": "G4b",
+   "actor": "crow",
+   "what": "LOCK-ON L1: tracking in hard 2 f steps every 8 f",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "thing.",
+   "S": 654,
+   "rule": "gag",
+   "planned": 655,
+   "shown": 655,
+   "window": [
+    654,
+    657
+   ],
+   "gag": "G4b",
+   "actor": "boy",
+   "what": "the boy stops; the head stops dead on the same frame",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "boy.",
+   "S": 753,
+   "rule": "gag",
+   "planned": 754,
+   "shown": 754,
+   "window": [
+    753,
+    756
+   ],
+   "gag": "G4b",
+   "actor": "boy",
+   "what": "the boy turns and looks straight up at the crow (eyes lead by 3 f)",
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "stepped",
+   "S": 863,
+   "rule": "beat",
+   "planned": 862,
+   "shown": 862,
+   "window": [
+    860,
+    864
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "eyes dart right, the umbrella twitches with them (eased 10 f)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "dove",
+   "S": 944,
+   "rule": "gag",
+   "planned": 945,
+   "shown": 945,
+   "window": [
+    944,
+    947
+   ],
+   "gag": "G5",
+   "actor": "crow",
+   "what": "the DIVE starts (3-drawing cycle on twos, drop t squared)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "sky",
+   "S": 1001,
+   "rule": "gag",
+   "planned": 1002,
+   "shown": 1002,
+   "window": [
+    1001,
+    1004
+   ],
+   "gag": "G5",
+   "actor": "crow",
+   "what": "wings flare wide at the bottom, beak open: the scold",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1062,
+   "shown": 1062,
+   "window": [
+    1061,
+    1063
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "he bolts inside (2 sprint drawings)",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1070,
+   "shown": 1070,
+   "window": [
+    1069,
+    1071
+   ],
+   "gag": null,
+   "actor": "door",
+   "what": "the door SLAMS",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "inside,",
+   "S": 1164,
+   "rule": "free",
+   "planned": 1163,
+   "shown": 1163,
+   "window": [
+    1162,
+    1164
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "he hooks the curtain aside and leans his eye to the gap",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "inside,",
+   "S": 1164,
+   "rule": "gag",
+   "planned": 1165,
+   "shown": 1165,
+   "window": [
+    1164,
+    1167
+   ],
+   "gag": "G6",
+   "actor": "eye",
+   "what": "the crow's lock-on eye is RIGHT THERE in the gap",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1185,
+   "shown": 1185,
+   "window": [
+    1184,
+    1186
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "RECOIL flat against the wall (20 f after the reveal)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "sat",
+   "S": 1261,
+   "rule": "beat",
+   "planned": 1260,
+   "shown": 1260,
+   "window": [
+    1258,
+    1262
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "folds its wings and settles into the stake-out hunch",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "fence",
+   "S": 1289,
+   "rule": "beat",
+   "planned": 1288,
+   "shown": 1288,
+   "window": [
+    1286,
+    1290
+   ],
+   "gag": null,
+   "actor": "door",
+   "what": "the door handle turns (the trigger)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "fence",
+   "S": 1289,
+   "rule": "gag",
+   "planned": 1290,
+   "shown": 1290,
+   "window": [
+    1289,
+    1292
+   ],
+   "gag": "G7b/L2",
+   "actor": "crow",
+   "what": "LOCK-ON L2 snap, crest up, body sleeks",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "waited.",
+   "S": 1360,
+   "rule": "gag",
+   "planned": 1361,
+   "shown": 1361,
+   "window": [
+    1360,
+    1363
+   ],
+   "gag": "G7b",
+   "actor": "door",
+   "what": "the door opens a crack...",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1376,
+   "shown": 1376,
+   "window": [
+    1375,
+    1377
+   ],
+   "gag": null,
+   "actor": "hand",
+   "what": "...a ball hand sets down an empty milk bottle",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1396,
+   "shown": 1396,
+   "window": [
+    1395,
+    1397
+   ],
+   "gag": null,
+   "actor": "door",
+   "what": "the hand withdraws, the door shuts",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "passed",
+   "S": 1461,
+   "rule": "beat",
+   "planned": 1460,
+   "shown": 1460,
+   "window": [
+    1458,
+    1462
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the light starts to cycle (days 0 -> 3 over 60 f)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "that,",
+   "S": 1495,
+   "rule": "gag",
+   "planned": 1496,
+   "shown": 1496,
+   "window": [
+    1495,
+    1498
+   ],
+   "gag": "G8",
+   "actor": "snail",
+   "what": "the snail reaches the tail and crosses it (on twos, 30 f)",
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "weeks,",
+   "S": 1550,
+   "rule": "gag",
+   "planned": 1553,
+   "shown": 1553,
+   "window": [
+    1550,
+    1553
+   ],
+   "gag": "G8/L3",
+   "actor": "crow",
+   "what": "LOCK-ON L3: a dry leaf taps the door; the head snaps",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "came.",
+   "S": 1651,
+   "rule": "beat",
+   "planned": 1650,
+   "shown": 1650,
+   "window": [
+    1648,
+    1652
+   ],
+   "gag": null,
+   "actor": "stone",
+   "what": "the stone disappears under the snow (dissolve 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "busy",
+   "S": 1757,
+   "rule": "gag",
+   "planned": 1758,
+   "shown": 1758,
+   "window": [
+    1757,
+    1760
+   ],
+   "gag": "G9",
+   "actor": "jay",
+   "what": "the jay lands with the acorn",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "seeds,",
+   "S": 1811,
+   "rule": "gag",
+   "planned": 1812,
+   "shown": 1812,
+   "window": [
+    1811,
+    1814
+   ],
+   "gag": "G9",
+   "actor": "jay",
+   "what": "DOUBLE-TAKE: from the door square back onto the crow, acorn in beak",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "shelter,",
+   "S": 1871,
+   "rule": "gag",
+   "planned": 1872,
+   "shown": 1872,
+   "window": [
+    1871,
+    1874
+   ],
+   "gag": "G9",
+   "actor": "sparrows",
+   "what": "a sparrow pushes the feather in and the third sparrow's head pops out",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "ready.",
+   "S": 1918,
+   "rule": "gag",
+   "planned": 1919,
+   "shown": 1919,
+   "window": [
+    1918,
+    1921
+   ],
+   "gag": "G9",
+   "actor": "flock",
+   "what": "the low crow calls down at ours; ours does not move",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "waiting",
+   "S": 2237,
+   "rule": "gag",
+   "planned": 2238,
+   "shown": 2238,
+   "window": [
+    2237,
+    2240
+   ],
+   "gag": "G11/L4",
+   "actor": "crow",
+   "what": "LOCK-ON L4, mock-epic: snap, crest full, the cap slides off, the backlight blazes",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2321,
+   "shown": 2321,
+   "window": [
+    2320,
+    2322
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "the boy shuts the window and goes (+30 after 'revenge' starts; the feeder is the undercut on the cut)",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2345,
+   "shown": 2345,
+   "window": [
+    2344,
+    2346
+   ],
+   "gag": null,
+   "actor": "birds",
+   "what": "the jay and three sparrows land on the feeder and peck",
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "thinner.",
+   "S": 2484,
+   "rule": "beat",
+   "planned": 2483,
+   "shown": 2483,
+   "window": [
+    2481,
+    2485
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "a cold gust parts the breast feathers, eased 14 f (not a joke)",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "cold,",
+   "S": 2651,
+   "rule": "beat",
+   "planned": 2650,
+   "shown": 2650,
+   "window": [
+    2648,
+    2652
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "it pulls itself tighter (a smaller, rounder drawing); the shiver gets faster",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "never",
+   "S": 2746,
+   "rule": "beat",
+   "planned": 2745,
+   "shown": 2745,
+   "window": [
+    2743,
+    2747
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "L5 SINCERE: the head eases into the lock-on over 20 f and trembles",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "frozen",
+   "S": 2912,
+   "rule": "beat",
+   "planned": 2911,
+   "shown": 2911,
+   "window": [
+    2909,
+    2913
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the first weak sunlight starts to creep onto the fence and the crow (30 f)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "didn't",
+   "S": 3110,
+   "rule": "beat",
+   "planned": 3109,
+   "shown": 3109,
+   "window": [
+    3107,
+    3111
+   ],
+   "gag": null,
+   "actor": "crow",
+   "what": "a snowflake settles on the folded wing",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "never",
+   "S": 3230,
+   "rule": "free",
+   "planned": 3250,
+   "shown": 3250,
+   "window": [
+    3249,
+    3251
+   ],
+   "gag": null,
+   "actor": "stone",
+   "what": "a breath of wind brushes the snow off the stone (starts on 'never', clean by 'touched')",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "call",
+   "S": 3478,
+   "rule": "beat",
+   "planned": 3477,
+   "shown": 3477,
+   "window": [
+    3475,
+    3479
+   ],
+   "gag": null,
+   "actor": "tag_nolen",
+   "what": "source tag slides in",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "rumination,",
+   "S": 3527,
+   "rule": "beat",
+   "planned": 3526,
+   "shown": 3526,
+   "window": [
+    3524,
+    3528
+   ],
+   "gag": null,
+   "actor": "holder",
+   "what": "he rolls the stone over with one ball hand (16 f)",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "same",
+   "S": 3643,
+   "rule": "beat",
+   "planned": 3642,
+   "shown": 3642,
+   "window": [
+    3640,
+    3644
+   ],
+   "gag": null,
+   "actor": "replay",
+   "what": "the replay snaps back to the wind-up and throws again (cycle)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "wound",
+   "S": 3792,
+   "rule": "free",
+   "planned": 3809,
+   "shown": 3809,
+   "window": [
+    3808,
+    3810
+   ],
+   "gag": null,
+   "actor": "tag_witvliet",
+   "what": "source tag slides in (starts cut + 15: 'wound' is in the first 15 f)",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "brand",
+   "S": 3939,
+   "rule": "beat",
+   "planned": 3938,
+   "shown": 3938,
+   "window": [
+    3936,
+    3940
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the replay in his eyes flares warm and bright",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "brand",
+   "S": 3939,
+   "rule": "react",
+   "planned": 3932,
+   "shown": 3932,
+   "window": [
+    3929,
+    3932
+   ],
+   "gag": null,
+   "actor": "holder",
+   "what": "he flinches (brows knit, eyes squeeze), starting 4 f into the flare",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "day.",
+   "S": 4005,
+   "rule": "beat",
+   "planned": 4004,
+   "shown": 4004,
+   "window": [
+    4002,
+    4006
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the light swings day, night, day (2 cycles in 40 f)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "hurt",
+   "S": 4188,
+   "rule": "beat",
+   "planned": 4187,
+   "shown": 4187,
+   "window": [
+    4185,
+    4189
+   ],
+   "gag": null,
+   "actor": "boy",
+   "what": "he turns over in his sleep, smiling, pulling the quilt up",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "warm,",
+   "S": 4297,
+   "rule": "beat",
+   "planned": 4296,
+   "shown": 4296,
+   "window": [
+    4294,
+    4298
+   ],
+   "gag": null,
+   "actor": "family",
+   "what": "the family laughs (lean-back laugh drawing)",
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "fence",
+   "S": 4487,
+   "rule": "beat",
+   "planned": 4486,
+   "shown": 4486,
+   "window": [
+    4484,
+    4488
+   ],
+   "gag": null,
+   "actor": "holder",
+   "what": "his breath fogs and snow settles on his shoulders; he does not move",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "to",
+   "S": 4645,
+   "rule": "beat",
+   "planned": 4644,
+   "shown": 4644,
+   "window": [
+    4642,
+    4646
+   ],
+   "gag": null,
+   "actor": "bell",
+   "what": "the door opens a crack and the bell swings (3 drawings on twos)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "friend",
+   "S": 4663,
+   "rule": "gag",
+   "planned": 4664,
+   "shown": 4664,
+   "window": [
+    4663,
+    4666
+   ],
+   "gag": "G12",
+   "actor": "holder",
+   "what": "PAYOFF: his head snaps to the crow's lock-on; shoulders rise over 4 f",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "let",
+   "S": 4733,
+   "rule": "gag",
+   "planned": 4734,
+   "shown": 4734,
+   "window": [
+    4733,
+    4736
+   ],
+   "gag": "G12",
+   "actor": "friends",
+   "what": "a friend nudges his arm, laughing",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "let",
+   "S": 4733,
+   "rule": "react",
+   "planned": 4737,
+   "shown": 4737,
+   "window": [
+    4735,
+    4738
+   ],
+   "gag": null,
+   "actor": "holder",
+   "what": "he does not move; only the narrowed eye narrows a little more (starts 3 f after the nudge)",
+   "ok": true
+  }
+ ]
+}
