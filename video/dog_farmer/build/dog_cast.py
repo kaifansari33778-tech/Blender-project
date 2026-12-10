@@ -22,6 +22,10 @@ CHANGES (newest last; every edit to this file changes its hash, so B and C re-ba
                        meat_strip, chop, steak, bone (raw knuckle), bread, plate (his supper), stack, tiffin, steam_puffs. rain_layer,
                        splashes, mesh_screen. LAYOUTS: Farmyard (YCam, CAMS for every YARD_CAMS name, YARD_SUN per YARD_TOD, LAMP,
                        DOOR, STEP, RUN, GATE, KENNEL; render(cam, tod, lamp, gate, door, skip, wet) -> img, occl, pts, L), RainRoad.
+  A 2026-12-10 v1.1    requests B1-C5 answered (requests_to_A.md): farmer() also returns head (hx, hy, r), eyes, chest, hands [(x, y, hr)];
+                       dog() returns head (x, y, px), eyes; NEW hand() (lone ball hand, sleeve from the edge, bandage); Farmyard.render
+                       returns run (the run's own plane, pre-light-pass) and ground_depth; run sides can be skipped by name; EVENING_LOCK
+                       re-aimed (lamp ~ (570, 400), step ~ (560, 860)); bone() redrawn as a sawn raw knuckle; ears a little wider.
 
 API TO BUILD (A; names fixed by the shot list, shotlist_full.json + artist_requests.md):
   farmer(p, hx, hy, r, yaw, pitch, spec, L, rd, scarf='torn', arms=[...], **hooks) -> anchors
@@ -1477,6 +1481,7 @@ def farmer(p, hx, hy, r, yaw, pitch, spec, L, rd, scarf="torn", arms=(), ink=13,
             if ar.get("hold"): ar["hold"](p, tuple(ar["hand"]))
         if ar.get("napkin") and scarf == "napkin":
             napkin(p, info["path"], L, rd, r, ink=ink, rim=rim, at=ar.get("napkin_at", .5))
+        info = dict(info); info["hr"] = ar.get("hr", r * .3)
         arm_out.append(info)
     if legs: farmer_legs(p, hx, hy, r, yaw, L, rd, legs, ink, rim, ground)
     for ar in arms:
@@ -1505,7 +1510,25 @@ def farmer(p, hx, hy, r, yaw, pitch, spec, L, rd, scarf="torn", arms=(), ink=13,
                 p.flat(ellipse(x_, y_, r * .025, r * .035), "#e8f4ff", alpha=.7)
     for ar in arms:
         if ar.get("front", True) and not ar.get("before_head", True): do_arm(ar)
+    hx2 = hx + head_dx + s * r * hunch * .35; hy2 = hy + head_dy + r * hunch * .1
+    out.update(head=(hx2, hy2, r), eyes=[out.get("eye_l"), out.get("eye_r")] if head else [], chest=(hx, hy + r * 1.9),
+               hands=[(float(a_["hand"][0]), float(a_["hand"][1]), float(a_["hr"])) for a_ in arm_out if "hand" in a_])
     return out
+
+
+def hand(p, x, y, r, L, rd=(1, -.3), scarf=None, sleeve_from=None, ink=12, rim=RIM, bend=.15, roll=.5, sleeve_col=None, patch=None, hold=None, band_ang=-20):
+    """a lone ball hand of the farmer at (x, y), radius r, its rolled indigo sleeve coming in from sleeve_from (a point off the frame edge;
+    None = no sleeve), scarf=None | 'bandage' (the red-check wrap round it). hold(p, hand) draws a prop after the ball."""
+    if sleeve_from is not None:
+        sleeve(p, sleeve_from, (x, y), L, rd, r, ink=ink, w=r * 1.0, bend=bend, rim=rim, col=sleeve_col or FARM["shirt"], shade=FARM["shirt_sh"],
+               hold=None if scarf == "bandage" else hold, roll=roll, patch=patch)
+    else:
+        ball(p, x, y, r, L, rd, ink=ink, rim=rim)
+        if hold and scarf != "bandage": hold(p, (x, y))
+    if scarf == "bandage":
+        bandage(p, (x, y), r, L, rd, ink=ink, rim=rim, ang=band_ang)
+        if hold: hold(p, (x, y))
+    return dict(hand=(x, y, r))
 
 
 # ====================================================================== THE MOTHER and THE SON (A builds, C poses)
@@ -2335,7 +2358,10 @@ def dog(p, x, y, s, yaw=0.0, pitch=0.0, L=(-.4, -.5, .75), rd=(1, -.3), body="fe
     d.paint(q, cam, L=L, rd=rd, ink=ink, rim=rim, in_mouth=in_mouth)
     over(p, q)
     out = dict(d.anch)
-    out.update(chest=cam.pt(d.chest[0]), paws=getattr(d, "paws", {}), collar=getattr(d, "collar_pt", None), mask=q.a, px=s, cam=cam, dog=d)
+    hp = d.head_px
+    out.update(chest=cam.pt(d.chest[0]), paws=getattr(d, "paws", {}), collar=getattr(d, "collar_pt", None), mask=q.a, px=s, cam=cam, dog=d,
+               eyes=[e_ for e_ in (d.anch.get("eye_l"), d.anch.get("eye_r")) if e_ is not None])
+    out["head"] = (d.anch["head"][0], d.anch["head"][1], hp)
     return out
 
 
@@ -2725,7 +2751,10 @@ class Farmyard:
     before the light pass, occl (H, W) everything that is not sky, pts {name: (x, y)} screen points (lamp, door, step, gate, gate_top,
     kennel_door, run_c, window, sun), L (a light dict for light_pass: the lamp core glow, sky glow, haze), lamp_xy, sun_xy, cam).
     Light states: YARD_TOD. Options: lamp=None (the tod's own) or 0..1; gate 0..1 open; door 0..1 open (warm light spill); skip names
-    ('run', 'kennel', 'house', 'wall', 'mesh'). Rain: the ground goes wet (lamp reflections); add rain_layer(f) yourself (it moves)."""
+    ('run', 'kennel', 'house', 'wall', or a run side 'south' | 'west' | 'east' | 'north_w' | 'north_e' | 'gate'). Rain: the ground goes
+    wet (lamp reflections); add rain_layer(f) yourself (it moves). Also returned: run = (rgb premultiplied, alpha) of the run alone (posts,
+    mesh, gate, kennel) BEFORE the light pass, to lay over a figure that stands inside / behind it; ground_depth (H, W) metres to the
+    ground (inf elsewhere); lamp_xy (the projected lamp: the source point for its glow; L['core'] already holds it)."""
     CAMS = {
         # name: (eye, target, f)  -- the run is between the house (north) and the sunset (south-west)
         "KEN_IN_LOW":    ((-.3, .42, .45), (.26, -.05, 5.4), 1325.0),       # inside the run, low by the kennel, through the gate to the step and lamp
@@ -2736,7 +2765,7 @@ class Farmyard:
         "STEP_HIGH":     ((1.2, 3.2, 3.6), (1.2, .1, 5.6), 900.0),           # high, down onto the step
         "COLLAR_CLOSE":  ((.6, .8, 3.4), (.2, .6, 1.6), 1500.0),             # close on the dog at the gate
         "STEP_PARCEL":   ((2.4, 1.1, 3.2), (1.1, .5, 5.7), 1000.0),          # the step with something on it, the door behind
-        "EVENING_LOCK":  ((3.47, .53, 1.84), (1.13, .38, 6.26), 1220.0),           # the evening lock: kneeling farmer right, dog left, the step and lamp beyond
+        "EVENING_LOCK":  ((3.02, .45, 1.52), (.95, -.32, 6.01), 913.0),           # the evening lock: kneeling farmer right, dog left, the step and lamp beyond
         "FLOOR_BOWL":    ((2.77, .28, 1.55), (1.82, -.7, 6.36), 720.0),            # floor level at the bowl, the step and lamp beyond
         "YARD_SET":      ((3.6, 1.6, .6), (.2, .7, 5.0), 800.0),             # wide: the set laid out between the run and the step
         "OTS_DOG_GATE":  ((.3, .5, 1.6), (.4, 1.0, 5.8), 950.0),             # over the dog's shoulder inside the gate, toward the step
@@ -2898,16 +2927,16 @@ class Farmyard:
         occl = gd.astype(np.float32)
         self.ground = dict(Px=Px, Pz=Pz, gd=gd)
         # ---- planes back to front
-        far, house, mid, near = Plane(), Plane(), Plane(), Plane()
+        far, house, mid, runp = Plane(), Plane(), Plane(), Plane()
         far.ink_k = .5; house.ink_k = .75; mid.ink_k = .9
         self._far(far, cam)
         if "house" not in skip: self._house(house, cam, door)
         if "wall" not in skip: self._ywall(mid, cam)
         self._litter(mid, cam)
-        if "run" not in skip: self._run(mid, cam, gate, skip)
+        if "run" not in skip: self._run(runp, cam, gate, skip)
         hazec = tuple(np.clip(low * .9 + .08, 0, 1))
-        img = D.compose([(far, dict(blur=1.8, haze=.42, haze_col=hazec)), (house, dict(blur=.6, haze=.12, haze_col=hazec)), (mid, {})], base=img)
-        for pl_ in (far, house, mid): occl = np.maximum(occl, pl_.a)
+        img = D.compose([(far, dict(blur=1.8, haze=.42, haze_col=hazec)), (house, dict(blur=.6, haze=.12, haze_col=hazec)), (mid, {}), (runp, {})], base=img)
+        for pl_ in (far, house, mid, runp): occl = np.maximum(occl, pl_.a)
         # points
         def P_(q_): return cam.pt(q_) if cam.depth(q_) > 0 else (-9999, -9999)
         pts = dict(lamp=P_(LAMP), door=P_(((DOOR[0] + DOOR[1]) / 2, 1.0, HOUSE_Z)), step=P_(((STEP[0] + STEP[1]) / 2, STEP[3], (STEP[4] + STEP[5]) / 2)),
@@ -2923,7 +2952,8 @@ class Farmyard:
         if not S["night"] and -400 < sun_xy[0] < W + 400 and -600 < sun_xy[1] < H:
             L["glow"].append((sun_xy[0], sun_xy[1], 700, tuple(D.C(S["glow"])), .3))
         if 0 < hz_y < H: L["haze"].append((hz_y - 160, hz_y + 120, tuple(D.C(S["sky"][1])), .22))
-        return dict(img=np.clip(img, 0, 1.5), occl=occl, pts=pts, L=L, lamp_xy=lamp_xy, sun_xy=sun_xy, cam=cam, horizon=hz_y)
+        return dict(img=np.clip(img, 0, 1.5), occl=occl, pts=pts, L=L, lamp_xy=lamp_xy, sun_xy=sun_xy, cam=cam, horizon=hz_y,
+                    run=(runp.rgb, runp.a), ground_depth=np.where(gd, dist, np.inf).astype(np.float32))
 
     # ---------------------------------------------------------------- parts
     def _far(self, pl, cam):
