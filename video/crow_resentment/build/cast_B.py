@@ -238,7 +238,14 @@ def bake(builder, jobs, front=None, median=34.0, warm=.5):
     out = {}; prm = None; front = front or {}
     for kw, ex in jobs:
         layers, Lp, occl, planes = builder(**kw)
-        if "keep" not in Lp and "crow" in planes: Lp["keep"] = [(planes["crow"], .75)]
+        if "keep" not in Lp and "crow" in planes:      # only where the crow is SEEN: never through snow or props painted over it
+            cp = planes["crow"]; vis = cp.a.copy(); after = False
+            for (pl_, _) in layers:
+                if pl_ is cp: after = True; continue
+                if after: vis = vis * (1 - np.clip(pl_.a, 0, 1))
+            class _K: pass
+            kk = _K(); kk.a = vis; kk.straight = cp.straight
+            Lp["keep"] = [(kk, .75)]
         img, prm2 = finish(layers, Lp, prm, median=median, occl=occl, warm=warm)
         if prm is None: prm = prm2
         for name, spec in ex.items():

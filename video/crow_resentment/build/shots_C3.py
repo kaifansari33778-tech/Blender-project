@@ -217,6 +217,16 @@ def snow_dress(p, cm, seed, sun_x=540, horizon=900, bottom=H, k=.3, drifts=9, sh
         p.multiply(ellipse(dx, dy + ry * .3, rx * .85, ry * .55, rot=rot), shade, alpha=.35, blur=ry * .3, clip=cm)
         p.add(ellipse(dx, dy - ry * .45, rx * .8, ry * .35, rot=rot), warm, alpha=.35, blur=ry * .3, clip=cm)
 
+def contact_of(p, a, dx=0.0, dy=8.0, k=1.0, cm=None):
+    """the contact shadow of a body lying in snow taken from its own alpha: a tight dark core hugging the underside (a few px down-frame,
+    away from the low sun) and a soft cold pool round it, so it sits IN the snow, never hovering"""
+    M = np.float32([[1, 0, dx], [0, 1, dy]])
+    a2 = cv2.warpAffine(np.clip(a, 0, 1).astype(np.float32), M, (W, H))
+    core = cv2.GaussianBlur(cv2.dilate(a2, np.ones((11, 11), np.uint8)), (0, 0), 3)
+    pool = cv2.GaussianBlur(cv2.dilate(a2, np.ones((25, 25), np.uint8)), (0, 0), 18)
+    p.multiply(Mask(pool * .5 * k, 0, 0), "#6a84aa", clip=cm)
+    p.multiply(Mask(core * .85 * k, 0, 0), "#34486a", clip=cm)
+
 def contact(p, x, y, rx, ry, rot=0.0, k=1.0, cm=None):
     """the cold-blue contact shadow under something lying in the snow: a wide soft pool and a tight dark core"""
     p.multiply(ellipse(x, y, rx * 1.25, ry * 1.4, rot=rot), "#6a84aa", alpha=.55 * k, blur=ry * .7, clip=cm)
@@ -411,10 +421,11 @@ def _s32_build():
     body, info = dead_crow(92, 0, 89.9, (380, 640), rot=-15, flip=True, head=(0, 0, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.8)
     # the shallow dent it made, lit on its lower wall (the sun is beyond the fence, up-frame), and the cold-blue contact shadow down-frame
     mid = ((380 + 720) / 2, (640 + 1020) / 2)
-    bg.multiply(ellipse(mid[0] + 10, mid[1] + 6, 340, 140, rot=48), SNOW_SH, alpha=.35, blur=40, clip=cm)
-    bg.add(ellipse(mid[0] + 40, mid[1] + 60, 300, 80, rot=48), SNOW_WARM, alpha=.35, blur=26, clip=cm)
-    contact(bg, mid[0] + 14, mid[1] + 26, 250, 64, rot=48, k=1.0, cm=cm)
+    contact_of(bg, body.a, dx=3, dy=12, k=1.0, cm=cm)
     over(bg, body)
+    lipm = np.clip(cv2.GaussianBlur(cv2.dilate(body.a, np.ones((9, 9), np.uint8)), (0, 0), 3) - body.a, 0, 1)      # the snow lip pressed up round it
+    lipm *= (np.roll(body.a, 14, axis=0) < .5)                                                                         # only on its up-frame (sun) side
+    bg.add(Mask(lipm * .8, 0, 0), "#fff4e4")
     km = body.a.copy()
     pw = Plane()        # a little powder snow on its upper side
     r = np.random.default_rng(320)
@@ -423,7 +434,7 @@ def _s32_build():
         pw.flat(ellipse(x, y, r.uniform(1.5, 3.5), r.uniform(1.5, 3.5)), "#f0f4ff", alpha=r.uniform(.4, .9))
     pw.a = pw.a * body.a; pw.rgb = pw.rgb * body.a[..., None]
     over(bg, pw)
-    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .86, .7), .3, 1.6)], haze=[(0, 500, "#f6dcc4", .12)], bloom=(.86, .2, (1, .94, .86)),
+    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .86, .7), .3, 1.6)], haze=[(0, 500, "#f6dcc4", .12)], bloom=(.92, .06, (1, .94, .86)),
               vig=.2, vig_col=(.1, .11, .16), sat=.95)
     return [(bg, {})], Lp, None, km
 
@@ -508,10 +519,12 @@ S34_STONE = (680, 930)
 def _s34_build(revealed=False):
     bg = Plane(); cm = snow_top(bg, seed=34, ripples=15, k=.3, dents=prints_trail(980, 1100, 900, 1900, 4, size=(40, 24), seed=34))
     body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 0, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.6)
-    contact(bg, 560, 600, 520, 80, rot=-14, k=.9, cm=cm)
+    contact_of(bg, body.a, dx=3, dy=12, k=1.0, cm=cm)
     over(bg, body)
+    lipm = np.clip(cv2.GaussianBlur(cv2.dilate(body.a, np.ones((9, 9), np.uint8)), (0, 0), 3) - body.a, 0, 1) * (np.roll(body.a, 14, axis=0) < .5)
+    bg.add(Mask(lipm * .8, 0, 0), "#fff4e4")
     sx, sy = S34_STONE
-    contact(bg, sx + 14, sy + 40, 150, 54, k=1.0, cm=cm)
+    contact(bg, sx + 6, sy + 22, 135, 50, k=1.0, cm=cm)
     bg.add(ellipse(sx - 10, sy - 90, 150, 30), SNOW_WARM, alpha=.4, blur=14, clip=cm)        # the dawn catching the snow lip up-frame of it
     st_ = Plane()
     CC.stone(st_, sx, sy, 120, (-.2, -.6, .78), (0, -1), ink=7, rot=-18, view="top", rim=CC.RIM_GOLD)
@@ -535,7 +548,7 @@ def _s34_build(revealed=False):
         CC.stone(st_, sx, sy, 120, (-.2, -.6, .78), (0, -1), ink=7, rot=-18, view="top", rim=CC.RIM_GOLD)
     over(bg, st_)
     Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .9, .78), .3, 1.6), (sx, sy, 300, (1, .9, .7), .12 if revealed else .0, 1.8)],
-              haze=[], bloom=(.86, .25, (1, .94, .84)), vig=.2, vig_col=(.1, .11, .16), sat=.92)
+              haze=[], bloom=(.92, .06, (1, .94, .84)), vig=.2, vig_col=(.1, .11, .16), sat=.92)
     return [(bg, {})], Lp, None, info_km(body)
 
 def _s34_states():
@@ -649,7 +662,7 @@ def warm_wall(p, L, seed=0):
 # ============================================================================================== SHOT 43
 S43_L, S43_RD = (.35, -.45, .82), (.7, -.7)
 
-def _s43_build(turn=False):
+def _s43_build(turn=False, mid=False):
     L, rd = S43_L, S43_RD
     bg = Plane(); warm_wall(bg, L, seed=43)
     frosted_window(bg, 170, 170, 910, 520, L)
@@ -661,11 +674,12 @@ def _s43_build(turn=False):
     form(bed, spline([(130, 560), (950, 560), (980, 900), (100, 900)], t=.4), "#f4ece0", light=L, shade="#9a8a78", core=-.2, grad=.6, ink=9, R=60)  # pillow
     bed.multiply(ellipse(540, 760, 300, 90), (.7, .62, .58), alpha=.5, blur=30)
     head = Plane()
-    yaw = -28 if turn else 26
+    yaw = 0 if mid else (-28 if turn else 26)
     CC.boy_head(head, 540, 700, 175, yaw, -18, CC.BSPEC(eyes="closed", mouth="smile", brows="calm"), L, rd, ink=11, cap=False)
-    Mr = cv2.getRotationMatrix2D((540, 700), 12 if turn else -14, 1.0)
+    Mr = cv2.getRotationMatrix2D((540, 700), 0 if mid else (12 if turn else -14), 1.0)
     head = warp_plane(head, Mr)
     over(bed, head)
+    hring = np.clip(head.a - cv2.erode(head.a, np.ones((9, 9), np.uint8)), 0, 1)        # his whole outline, so the white face never melts into the pillow
     quilt = Plane(); qtop = 830 if turn else 900
     qs = spline([(-60, qtop + 40), (200, qtop), (480, qtop + 30), (760, qtop - 10), (1140, qtop + 30), (1140, 2000), (-60, 2000)], t=.5)
     qm = form(quilt, qs, WARM["quilt"][0], light=L, shade=WARM["quilt_sh"], core=-.3, grad=.6, ink=11, R=200).full()
@@ -684,12 +698,14 @@ def _s43_build(turn=False):
         C.ball_hand(quilt, 430, qtop + 30, 58, L, rd, H_RIM, ink=9)
     bed.rgb = bed.rgb * (1 - quilt.a[..., None]) + quilt.rgb; bed.a = np.maximum(bed.a, quilt.a)
     D.silhouette_rim(bed, rd, H_RIM, width=8, k=.6)
+    hring = cv2.GaussianBlur(hring, (0, 0), .8) * (1 - quilt.a)
+    bed.rgb = bed.rgb * (1 - hring[..., None] * .9) + np.array(INK, np.float32) * hring[..., None] * .9
     Lp = dict(sun=(1000, 1300), glow=[(1000, 1300, 700, (1, .72, .4), .5, 1.4), (540, 340, 380, (.6, .7, 1.0), .12, 1.6)],
               haze=[(900, 1920, "#ffb070", .06)], bloom=(.8, .35, (1, .8, .58)), vig=.24, vig_col=(.08, .05, .04))
     return [(bg, dict(blur=2.0)), (bed, {})], Lp, bed.a.copy()
 
 def _s43_states():
-    return U.step_states("s43", _s43_build, {"asleep": dict(), "turn": dict(turn=True)}, deps=(_s43_build, frosted_window, warm_wall), v=1,
+    return U.step_states("s43", _s43_build, {"asleep": dict(), "mid": dict(mid=True), "turn": dict(turn=True)}, deps=(_s43_build, frosted_window, warm_wall), v=2,
                          median=40.0, ref="asleep", extra=CC_SRC)
 
 def shot43(c, f, st):
@@ -698,9 +714,8 @@ def shot43(c, f, st):
     b = a.get("blend") if a.get("drawing_b") == "sleep_turn" else (1.0 if a.get("drawing") == "sleep_turn" else None)
     if b is None: b = U.prog(f, 4175, 12)
     dy = float(a.get("dy") or 0.0)
-    with U.cam(c, st):
-        C.put(c, S["asleep"], dy=dy)
-        if b > .01: C.put(c, S["turn"], alpha=min(1.0, b), dy=dy)
+    with U.cam(c, st):      # a real in-between (head facing up), each drawing whole: no dissolve, so never two faces at once
+        C.put(c, S["asleep" if b < .3 else ("mid" if b < .7 else "turn")], dy=dy)
 
 
 # ============================================================================================== the window family (44, 46)
@@ -1075,4 +1090,4 @@ def shot47(c, f, st):
 
 SHOTS = {31: shot31, 32: shot32, 33: shot33, 34: shot34, 35: shot35, 43: shot43, 44: shot44, 45: shot45, 46: shot46, 47: shot47}
 
-SNOW_DEPS = (ridges, lee, _noise, _amask, snow_mottle, snow_top, prints_trail, snow_dress, contact, snow_mask_of)
+SNOW_DEPS = (contact_of, ridges, lee, _noise, _amask, snow_mottle, snow_top, prints_trail, snow_dress, contact, snow_mask_of)

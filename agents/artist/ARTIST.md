@@ -1560,3 +1560,29 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **A figure seen through a window must be cut to the glass** (multiply its plane's rgb and alpha by the opening's mask). Otherwise its body runs down past the sill onto the wall.
 - **A held prop at the sill line disappears behind the sill.** Lift the hand about half a head above it.
 - **An empty snow lawn in the lower half reads as dead space.** A fence running back from the hero's post, with snow-topped pickets that shrink toward the left, fills it. It adds the far depth, its lines lead to the crow, and it leaves the bottom-left corner as background.
+- (Crow B, Critic B-1) The colour mix-back (`keep`) used the crow's whole alpha, so the crow's feet were pasted back OVER the snow drift painted in front of it, and the drift became a see-through grey dome. Mix back only where the crow is seen: crow.a x (1 - every layer drawn after it). cast_B.bake now does this.
+- (Crow B, Critic B-2) A time-lapse day/night cycle on a 2 s beat is a strobe: three near-black dips in 0.6 s is a photosensitivity fault. Keep the night at 65 % or more of the day brightness (mean grey >= 80), and let the warm window carry "night".
+- (Crow B, Critic B-3) A rule of three needs a step you can see at 270x480: snow caps of 38 / 66 / 100 px read; 15 / 40 / 70 px did not (22 and 23 looked like the same frame).
+- (Crow B, Critic B-4) A prop knocked off at a pose swap must start from where the head IS in the new drawing (the lock-on head sits 200 px higher). Starting from the old crown put the snow on the chest.
+
+## crow_resentment critic v1, Artist A fixes (shots 1, 2, 3, 10, 11; 2026-12-10)
+- **A-1, the bobble came off the hat in a swap.** `bobble_dx/dy` of half a head radius made the bobble "fly" 40 px off the crown. A held drawing is not a motion blur: keep the bobble within about 5 px of its seat.
+- **A-2, the stone was invisible.**
+  - A layer is kept as a sprite cut to the frame. A prop drawn at x 0 with its smear off the left edge lost its smear and half the stone.
+  - Draw moving props INSIDE the frame and move them with dx.
+  - A thrown stone needs about 100 px of stone, a dark streak (it reads against a bright sky) and speed lines. Check it at 270x480.
+- **A-3, Crow `head_pitch` + is beak DOWN.**
+  - From a camera behind the bird (view_yaw -150), a pitched-down head hides the beak behind the skull.
+  - Turn the head toward profile as well (head_yaw -90 with pitch 52) so the beak shows pointing down at the thing.
+- **A-5, a dive seen as a speck carries nothing.** On the stressed word, the hero must be at least 25 % of the frame width, with its target in shot. Here that is the underside of the boy's umbrella and his cap along the bottom, kept clear of the caption band.
+  - An upward view of a house front read as "unclear geometry": use the sky alone.
+- **A-6, an attack needs contact on screen.**
+  - The crow's toes hook the cap's bobble and carry the cap 10 frames before letting go, away from the boy's head.
+  - The cap layer drawn with `bobble_cap(on_head=False)` has NO bobble: add `G.bobble` yourself.
+  - A bird that perches beside its victim before the door slams reads as "nothing happened": land it after the slam.
+- **A-7: a prop's resting place must be checked against the caption band (y 1290-1440)** at its resting scale, not only at its centre.
+- (crow_resentment, critic B-2 follow-up) Fit an anti-strobe night lift in LINEAR luminance, not sRGB grey: the flash tool counts
+  swings of >= 0.10 linear. A sRGB night at mean grey 90 against a day at 122 still swung 0.13 linear and counted 3 flashes; the night
+  had to come up to about grey 104 (gamma-lifted plates, the crow lifted only by g**.5 so he keeps his blue-black). The sky blocks still
+  swing (sun glow vs night sky), so a fast day/night cycle is at the block limit by nature: say so, or ask the Director for a slower cycle.
+- Check the caption-band clearance on the FEET, not the body: shot 21's feet touched y 1285 when the body looked clear. Leave a 25 px+ margin.

@@ -301,7 +301,7 @@ def breath_k(f, period=130, amp=.006):
 # ---------------------------------------------------------------------- SHOTS 22-24: the rule of three on the rail (+ 24 the mock-epic lock-on)
 R3 = dict(fx=585, fy=1130, ppu=132, yaw=32, pitch=-10, rail_y=1112)
 R3_CAP = {"rule3_cap15": 15, "rule3_cap40": 40, "rule3_cap70_tilt": 70}
-R3_DRIFT = {15: 0, 40: 40, 70: 150}
+R3_DRIFT = {38: 0, 66: 40, 100: 150}
 
 def _r3_build(cap=15, tilt=0.0, lockon=False, burst=0.0, cap_off=0.0, standin=False, nocrow=False):
     """the crow centred on the snowy rail, slightly low, three-quarter front-left, puffed, glaring just past the lens (the door is
@@ -368,7 +368,7 @@ def _r3_states(cap):
         jobs += [(dict(cap=cap, tilt=-6), {"cap_l": ("cap", None)}),
                  (dict(cap=cap, lockon=True, burst=0.0), {"lock0": ("crow", None)}),
                  (dict(cap=cap, lockon=True, burst=1.0), {"epic": "full"})]
-    return bake_shot("r3_%d" % cap, _r3_build, jobs, R3_MED, deps=(_r3_states, eye_light), v=2)
+    return bake_shot("r3_%d" % cap, _r3_build, jobs, R3_MED, deps=(_r3_states, eye_light), v=3)
 
 DRIFT.update({"22": (.0, -.5), "23": (.0, -.5)})
 def _r3_shot(c, f, st, cap):
@@ -383,15 +383,15 @@ def _r3_shot(c, f, st, cap):
         B.put(c, S["front"])
         flake_layers(c, f, col=(.9, .94, 1.0), seed=22)
 
-def shot22(c, f, st): _r3_shot(c, f, st, 15)
-def shot23(c, f, st): _r3_shot(c, f, st, 40)
+def shot22(c, f, st): _r3_shot(c, f, st, 38)
+def shot23(c, f, st): _r3_shot(c, f, st, 66)
 
 DRIFT.update({"24": (.0, -.5)})
 def shot24(c, f, st):
     """the tall cap totters (the beats' cap.rot rocks, else a 2 f rock every 12 f) and the breath stops (2232); the snap on 'waiting'
     is a new drawing (2 f, a small pop); the cap slides off by cap.slide (in_cubic) and falls out to screen left; the hard white
     backlight comes up by the light channel 'backlight' (0 -> 1, 2240-2256)."""
-    S = _r3_states(70); lf = f - st["f0"]
+    S = _r3_states(100); lf = f - st["f0"]
     f_snap = swap_frame(st, "crow", "rule3_lockon_epic", beat_frame(st, 0, 2238))
     on = swapped(st, "crow", f, f_snap)
     fx, fy = R3["fx"], R3["fy"]
@@ -422,12 +422,13 @@ def shot24(c, f, st):
             sl = chan(st, "crow", "cap.slide", None)
             g = ease_in(min(1.0, max(0.0, (f - f_snap - 2) / 10.0))) if sl is None else float(sl)
             t = f - f_snap
-            if t < 28:       # the knocked cap breaks: a few clumps and powder falling off the crown to screen left (never a wedge)
+            li, (lx0, ly0) = S["lock0"]; hx_, hy_ = lx0 + li.width() * .42, ly0 + 40      # the snapped head's crown
+            if t < 24:       # the knocked cap breaks: clumps and powder thrown up and off to screen left, clear of the body
                 rng = np.random.default_rng(24)
                 for k in range(16):
-                    vx = rng.uniform(-9, -2); vy = rng.uniform(-7, 0); r = rng.uniform(5, 16) * (1 if k < 6 else .5)
-                    x = capx + rng.uniform(-30, 30) + vx * t * (.4 + .6 * g); y = capy + rng.uniform(-10, 10) + vy * t + .9 * t * t
-                    a = max(0.0, 1 - t / 28.0) * .95
+                    vx = rng.uniform(-16, -9); vy = rng.uniform(-9, -3); r = rng.uniform(5, 16) * (1 if k < 6 else .5)
+                    x = hx_ + rng.uniform(-20, 20) + vx * t; y = hy_ + rng.uniform(-10, 10) + vy * t + .9 * t * t
+                    a = max(0.0, 1 - t / 24.0) * .95
                     c.drawCircle(x, y, r, skia.Paint(Color4f=skia.Color4f(.96, .97, 1, a), AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.5 if k < 6 else 3)))
         flake_layers(c, f, col=(.92, .95, 1.0), seed=24, wind=.25 if on else .15)
 
@@ -891,8 +892,8 @@ def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, 
            handle_down=handle, ink=3, rim=None)
     if night_k > 0:       # 15's night: the dusk picture under a blue night, the window warm, the door dark
         nk = night_k
-        far.rgb[:] = far.rgb * (1 - nk + nk * np.array((.46, .5, .76), np.float32))
-        door_p.rgb[:] = door_p.rgb * (1 - nk + nk * np.array((.48, .5, .74), np.float32))
+        far.rgb[:] = far.rgb * (1 - nk + nk * np.array((.7, .74, .94), np.float32))      # a soft night: never a dark flash (critic B-2)
+        door_p.rgb[:] = door_p.rgb * (1 - nk + nk * np.array((.72, .74, .92), np.float32))
         far.add(ellipse(win[0], win[1], 120, 90), "#ffb060", alpha=.9 * nk, blur=10)
         far.add(ellipse(win[0], win[1], 70, 55), "#fff0c0", alpha=.8 * nk, blur=6)
         far.add(ellipse(win[0], win[1] + 160, 260, 120), "#ffb060", alpha=.35 * nk, blur=50)
@@ -906,7 +907,7 @@ def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, 
         kw = dict(S13_CROW[drawing])
         cr, an = yard_crow(bird, cam, S13_L, S13_RD, rim, ink=11, rim_k=1.15, rim_px=9, **kw)
         if night_k > 0:
-            bird.rgb[:] = bird.rgb * (1 - .2 * night_k)
+            bird.rgb[:] = bird.rgb * (1 - .1 * night_k)
     sn = Plane(); sn.ink_k = 1.0
     if snail is not None:     # a snail sprite (drawn level, turned when placed)
         Cm.snail(sn, 540, 1800, 36, S13_L, rd=S13_RD, ink=5, rim=rim, facing=1, stretch=snail, eyes=1.0)
@@ -986,7 +987,34 @@ def _s15_states():
         jobs.append((dict(part="none", **kw), {"plate_" + nm: "full"}))
         jobs.append((dict(part="none", snail=0.0, **kw), {"snail0_" + nm: ("snail", None)}))
         jobs.append((dict(part="none", snail=1.0, **kw), {"snail1_" + nm: ("snail", None)}))
-    return bake_shot("s15", _s13_build, jobs, S13_MED, deps=(_s15_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=3)
+    return bake_shot("s15", _s13_build, jobs, S13_MED, deps=(_s15_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=4)
+
+S15_LIFT = {"night": 104.0, "dusk": 108.0}   # critic B-2: target mean grey of the night/dusk plates, so the cycle never strobes
+_S15_LIT = {}
+def _lift_item(item, g):
+    """gamma-lift a premultiplied sprite's colour (alpha kept)"""
+    img, xy = item
+    arr = img.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType).astype(np.float32) / 255.0
+    a = arr[..., 3:4]; col = np.where(a > 1e-4, arr[..., :3] / np.maximum(a, 1e-4), 0)
+    col = np.clip(col, 0, 1) ** g
+    out = (np.dstack([col * a, a]) * 255 + .5).clip(0, 255).astype(np.uint8)
+    return skia.Image.fromarray(out, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType), xy
+
+def _s15_lit():
+    """the four time-of-day states with the dusk and night lifted to a soft, never-black level (critic B-2): the gamma is fitted
+    on the plate to the S15_LIFT mean grey; the crow gets a gentler lift (g**.5) so he stays blue-black with his sheen."""
+    if _S15_LIT: return _S15_LIT
+    S = dict(_s15_states())
+    for nm, target in S15_LIFT.items():
+        base = S["plate_" + nm][0].toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)[..., :3].astype(np.float32) / 255.0
+        lo, hi = .2, 1.0
+        for _ in range(24):
+            g = (lo + hi) / 2
+            if (base ** g).mean() * 255 < target: hi = g
+            else: lo = g
+        for k in ("plate_", "door_", "snail0_", "snail1_"): S[k + nm] = _lift_item(S[k + nm], g)
+        S["crow_" + nm] = _lift_item(S["crow_" + nm], g ** .5)
+    _S15_LIT.update(S); return _S15_LIT
 
 def _day_mix(days):
     """frac(days): 0 noon, .25 dusk, .5 midnight, .75 dawn -> [(state, weight)]"""
@@ -998,7 +1026,7 @@ S15_POST = [(265, 1900), (275, 1460)]     # the snail's climb up the post face (
 S15_TAIL = [(200, 1320), (40, 1400)]      # then across the hanging tail toward the frame edge
 DRIFT.update({"15": (.45, -.2)})
 def shot15(c, f, st):
-    S = _s15_states()
+    S = _s15_lit()
     L_ = st.get("light") or {}
     days = float(L_.get("days", 0.0) or 0.0)
     mix_ = _day_mix(days)
@@ -1175,11 +1203,11 @@ def shot17(c, f, st):
         c.restore()
         flake_layers(c, f, col=(.93, .95, 1.0), k=.4 + .8 * snow, seed=17)
 
-S21 = dict(eye=(-1.0, 2.4, 0.0), tgt=(1.4, 1.2, 14.0), f=1000, cx=300, cy=710)
+S21 = dict(eye=(-1.0, 2.4, 0.0), tgt=(1.4, 1.2, 14.0), f=1000, cx=300, cy=510)
 def s21_cam(): return ycam(S21["eye"], S21["tgt"], S21["f"], S21["cx"], S21["cy"])
 def _s21_states():
     jobs = [(dict(season="winter", stone="under_snow", cam_=s21_cam(), tod="overcast", branches=True, heading=-100.0, hyaw=20.0), {"full": "full"})]
-    return bake_shot("s21", _s17_build, jobs, 76.0, deps=(_s21_states, yard_far, yard_dress, yard_crow, yard_Lp, s21_cam), v=2)
+    return bake_shot("s21", _s17_build, jobs, 76.0, deps=(_s21_states, yard_far, yard_dress, yard_crow, yard_Lp, s21_cam), v=4)
 
 DRIFT.update({"21": (-.45, -.3)})
 def shot21(c, f, st):

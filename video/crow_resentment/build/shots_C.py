@@ -323,57 +323,64 @@ def shot38(c, f, st):
 S39_L, S39_RD = (.1, -.4, .9), (0, -1, 0)
 
 def _s39_build(blink=False):
+    """at sill height: the dusty stone big in front on the sill, the cold mug, the cobweb between; HE leads the frame behind it, chest-up
+    and big against the black window, looking down at the stone. No radiator: under the sill is the dark front edge and shadow."""
     L, rd, rimc = S39_L, S39_RD, K_RIM
     bg = Plane(KIT["wall_sh"]); kitchen_wall(bg, L, seed=39)
-    night_window(bg, -60, 100, 1140, 760, L, seed=39, reflect=False)
-    hanging_lamp(bg, 640, 170, L, s=.9, cord_top=-60)
-    soft = Plane()
-    C.holder_fig(soft, 640, 470, 150, 12, 4, dict(eyes="closed" if blink else "open", lid=.4, brows="sad", mouth="flat", look=(-.2, .5), mouth_lat=-30),
-                 L, rd, rimc, ink=9, bottom=5, hunch=.7)
-    D.silhouette_rim(soft, (0, -1), rimc, width=10, k=.8)
+    night_window(bg, -60, 60, 1140, 1100, L, seed=39, reflect=False)
+    hanging_lamp(bg, 820, 150, L, s=.9, cord_top=-60)
+    fig = Plane()
+    C.holder_fig(fig, 600, 560, 235, 12, 10, dict(eyes="closed" if blink else "open", lid=.45, brows="sad", mouth="flat", look=(-.25, .7),
+                 mouth_lat=-30), L, rd, rimc, ink=13, bottom=5, hunch=.7)
+    face_form(fig, 600, 560, 235, lit=(.55, -.83))
+    D.silhouette_rim(fig, (.5, -.85), rimc, width=14, k=.85)
+    fig.multiply(ellipse(600, 1060, 700, 120), (.45, .36, .32), alpha=.6, blur=50)        # the sill's shadow up his coat front
     sill = Plane()
-    form(sill, poly([(-60, 760), (1140, 760), (1140, 990), (-60, 990)]), "#a88a62", light=L, shade="#4a3620", core=-.5, grad=.6, ink=10, R=80)
-    for k in range(6): sill.stroke([(-60, 790 + k * 34), (1140, 786 + k * 36)], 2.5, 2.5, "#5a4028", alpha=.45, taper=(0, 0))
-    sill.stroke([(-60, 800), (1140, 800)], 4, 4, "#a89878", alpha=.6, taper=(0, 0))
-    form(sill, poly([(-60, 990), (1140, 990), (1140, 1050), (-60, 1050)]), "#8a6a48", light=L, shade="#5a4a36", core=.1, ink=10, R=20)
-    # wall under the sill with a radiator (the lower frame)
-    rad = Plane(); kitchen_wall(rad, L, seed=40, y0=1050)
-    form(rad, poly([(120, 1190), (960, 1190), (960, 1780), (120, 1780)]), "#a8a092", light=L, shade="#4a443a", core=-.4, grad=.6, ink=10, R=40)
-    for x in range(150, 960, 58):
-        form(rad, poly([(x, 1210), (x + 40, 1210), (x + 40, 1760), (x, 1760)]), "#b8b0a2", light=L, shade="#58524a", core=.1, ink=5, R=16)
-    form(rad, poly([(880, 1780), (920, 1780), (920, 1990), (880, 1990)]), "#8a8478", light=L, shade="#3a362e", core=.1, ink=6, R=10)      # the pipe
-    form(rad, ellipse(900, 1800, 36, 22), "#c8a050", light=L, shade="#5a4010", spec=(.5, 8), ink=5, R=10)                                # the valve
-    rad.multiply(ellipse(540, 1050, 700, 60), (.6, .5, .45), alpha=.7, blur=30)
-    # the dusty stone, the old mug with its tea ring, the dead leaf, the cobweb
-    stone(sill, 440, 860, 260, L, rd, dust=1.0, rot=-6)
-    kmug(sill, 780, 900, 190, L, rd)
-    sill.flat(ellipse(640, 930, 66, 14), "#8a6a4a", alpha=.25); sill.ink(ellipse(640, 930, 62, 12), 3, "#7a5634", alpha=.5)      # an old tea ring
-    form(sill, spline([(220, 940), (260, 900), (320, 905), (300, 950), (250, 960)], t=.7), "#8a5a2a", light=L, shade="#3a2410", core=.1, ink=5, R=12)
-    sill.stroke([(230, 942), (310, 912)], 2, 2, "#3a2410", alpha=.8)
+    form(sill, poly([(-60, 1040), (1140, 1040), (1140, 1250), (-60, 1250)]), "#a88a62", light=L, shade="#4a3620", core=-.5, grad=.6, ink=10, R=80)
+    for k in range(6): sill.stroke([(-60, 1066 + k * 32), (1140, 1062 + k * 34)], 2.5, 2.5, "#5a4028", alpha=.45, taper=(0, 0))
+    sill.stroke([(-60, 1052), (1140, 1052)], 4, 4, "#a89878", alpha=.6, taper=(0, 0))
+    form(sill, poly([(-60, 1250), (1140, 1250), (1140, 1320), (-60, 1320)]), "#8a6a48", light=L, shade="#5a4a36", core=.1, ink=10, R=20)
+    under = Plane(); kitchen_wall(under, L, seed=40, y0=1320)
+    under.multiply(poly([(-60, 1320), (1140, 1320), (1140, 1990), (-60, 1990)]), (.42, .34, .3), alpha=.75)
+    under.multiply(ellipse(540, 1330, 800, 120), (.4, .3, .26), alpha=.8, blur=40)            # the sill's own shadow on the wall
+    import shots_C3 as S3
+    for (x0, x1) in ((-40, 530), (550, 1120)):        # the cupboard doors under the sill: a sunk panel each, a brass knob, the lamp falling off
+        form(under, poly([(x0, 1330), (x1, 1330), (x1, 1990), (x0, 1990)]), "#7a5436", light=L, shade="#2a160c", core=-.5, grad=.7, ink=9, R=60)
+        form(under, poly([(x0 + 60, 1400), (x1 - 60, 1400), (x1 - 60, 1940), (x0 + 60, 1940)]), "#6a4630", light=(-L[0], -L[1], L[2]), shade="#2a160c",
+             core=-.3, grad=.6, ink=6, R=30)
+        kx = x1 - 40 if x0 < 0 else x0 + 40
+        form(under, ellipse(kx, 1520, 16, 16), "#c8a050", light=L, shade="#5a4010", spec=(.5, 8), ink=4, R=8)
+    under.multiply(poly([(-60, 1320), (1140, 1320), (1140, 1990), (-60, 1990)]), (.6, .5, .45), alpha=.5)
+    under.multiply(ellipse(540, 1340, 800, 110), (.35, .28, .24), alpha=.8, blur=36)
+    # the dusty stone big in front, the old mug, an old tea ring, the dead leaf, the cobweb strung between stone and mug
+    stone(sill, 340, 1090, 360, L, rd, dust=1.0, rot=-6)
+    sill.multiply(ellipse(360, 1200, 230, 34), (.45, .35, .3), alpha=.7, blur=14)
+    kmug(sill, 900, 1110, 170, L, rd)
+    sill.flat(ellipse(660, 1170, 66, 14), "#8a6a4a", alpha=.25); sill.ink(ellipse(660, 1170, 62, 12), 3, "#7a5634", alpha=.5)
+    form(sill, spline([(600, 1215), (640, 1180), (700, 1185), (680, 1225), (630, 1232)], t=.7), "#8a5a2a", light=L, shade="#3a2410", core=.1, ink=5, R=12)
     web = Plane()
-    for k in range(7):
-        y0 = 830 + k * 9; sag = 18 + k * 4
-        web.stroke([(540, y0), (650, y0 + sag), (700, 830 + k * 6)], 2.4, 2.4, "#f4f4ff", alpha=.85, taper=(0, 0))
-    for t in (.15, .35, .55, .75):
-        x = 520 + 180 * t; web.stroke([(x, 826 + 30 * t), (x + 6, 900)], 1.3, 1.3, "#f0f0ff", alpha=.55, taper=(0, 0))
-    for _ in range(5):
-        web.flat(ellipse(530 + np.random.default_rng(_).uniform(0, 160), 850 + np.random.default_rng(_ + 9).uniform(0, 50), 3, 3), "#ffffff", alpha=.9)
-    pool(bg, 640, 300, 700); pool(rad, 540, 700, 800, far=.4)
-    occl = np.clip(sill.a + soft.a, 0, 1)
-    Lp = dict(sun=(640, 300), glow=[(640, 300, 520, (1, .76, .48), .55, 1.3), (440, 840, 200, (1, .82, .58), .15, 1.6)],
-              haze=[(0, 760, "#ffb070", .05)], bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
-    return [(bg, dict(blur=6.0)), (soft, dict(blur=5.0)), (rad, dict(blur=1.0)), (sill, {}), (web, {})], Lp, occl
+    for k in range(6):      # strung from the stone's top to the mug's rim, low over the sill
+        y0 = 1000 + k * 8; sag = 16 + k * 4
+        web.stroke([(500, y0), (660, y0 + sag), (820, 1030 + k * 6)], 2.2, 2.2, "#f4f4ff", alpha=.75, taper=(0, 0))
+    for t in (.2, .45, .7):
+        x = 500 + 320 * t; web.stroke([(x, 1000 + 30 * t), (x + 4, 1150)], 1.3, 1.3, "#f0f0ff", alpha=.5, taper=(0, 0))
+    pool(bg, 820, 260, 800); pool(under, 540, 900, 700, far=.5)
+    occl = np.clip(sill.a + fig.a, 0, 1)
+    bg.rgb *= np.array([.8, .9, 1.0], np.float32)            # the night glass and wall cooler, so the window reads black-blue, not lavender
+    Lp = dict(sun=(820, 260), glow=[(820, 260, 440, (1, .76, .48), .35, 1.3), (340, 1060, 260, (1, .82, .58), .15, 1.6)],
+              haze=[], bloom=(.85, .18, (1, .8, .58)), vig=.28, vig_col=(.06, .05, .05))
+    return [(bg, dict(blur=6.0)), (fig, {}), (under, {}), (sill, {}), (web, {})], Lp, occl
 
 def _s39_states():
-    return U.step_states("s39", _s39_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s39_build, kitchen_wall, night_window, hanging_lamp, kmug, pool),
-                         v=2, median=33.0, ref="a")
+    return U.step_states("s39", _s39_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s39_build, kitchen_wall, night_window, hanging_lamp, kmug, pool, face_form),
+                         v=3, median=33.0, ref="a")
 
 def shot39(c, f, st):
     S = _s39_states()
     k = "b" if U.blink(st, "holder", f, (3830,)) else "a"
     with U.cam(c, st, drift=(-6, 0)):
         C.put(c, S[k])
-    U.motes(c, f, (300, 300, 900, 1000), n=30, seed=39, col=(1, .92, .8, .6))
+    U.motes(c, f, (200, 700, 900, 1250), n=30, seed=39, col=(1, .92, .8, .6))
     U.source_tag(c, st, f, "tag_witvliet")
 
 
@@ -428,19 +435,34 @@ def _s40_build(flare=0):
     for sg in (-1, 1):
         x, y, z = K.on_ball(hx, hy, r, sg * 26, -2, -18, -10)
         if z < .2: continue
-        ref = Plane(); replay_figure(ref, x - 22, y - 44, .45, "follow")
         if flare:
             fig.add(ellipse(x + 8, y - 10, 46, 54), "#ffd890", alpha=.95, blur=10)
             fig.add(ellipse(x + 8, y - 10, 16, 18), "#ffffff", alpha=1.0)
-        else:
-            fig.rgb = fig.rgb * (1 - ref.a[..., None] * .8) + ref.rgb * .8
+        else:       # the replay small INSIDE the iris (clipped to it below the lid line, like shot 4): a reflection, not a man on the eye
+            rgb_ = fig.rgb / np.clip(fig.a, 1e-4, None)[..., None]
+            yy_, xx_ = np.mgrid[0:H, 0:W]
+            dark = ((rgb_.max(axis=2) < .42) & (np.hypot(xx_ - x, yy_ - y) < 140) & (fig.a > .9)).astype(np.uint8)
+            n_, lab_, st_, _ = cv2.connectedComponentsWithStats(dark, 8)
+            if n_ > 1:
+                i_ = 1 + st_[1:, cv2.CC_STAT_AREA].argmax(); iris = (lab_ == i_).astype(np.uint8)
+                cs_, _ = cv2.findContours(iris, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                iris = np.zeros_like(iris); cv2.drawContours(iris, cs_, -1, 1, -1)
+                ys_, xs_ = np.nonzero(iris); top_, bot_ = ys_.min(), ys_.max()
+                iris[:int(top_ + (bot_ - top_) * .3)] = 0                       # below the lid line only
+                iris = cv2.GaussianBlur(cv2.erode(iris, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1.5)
+                ys_, xs_ = np.nonzero(iris > .5)
+                cx_, cy_ = float(xs_.mean()), float(ys_.mean()); hgt = float(ys_.max() - ys_.min())
+                sc = hgt * .8 / (4.4 * 46)
+                ref = Plane(); replay_figure(ref, cx_ - 6, cy_ - hgt * .22, sc, "follow")
+                ra = ref.a * iris
+                fig.rgb = fig.rgb * (1 - ra[..., None] * .8) + ref.rgb * iris[..., None] * .8
     Lp = dict(sun=(900, 160), glow=[(900, 160, 520, (1, .76, .48), .45, 1.3)] + ([(560, 700, 520, (1, .8, .55), .3, 1.4)] if flare else []),
               bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
     pool(bg, 900, 160, 700)
     return [(bg, dict(blur=8.0)), (fig, {})], Lp, fig.a.copy()
 
 def _s40_states():
-    return U.step_states("s40", _s40_build, {"still": dict(flare=0), "flare": dict(flare=1)}, deps=(_s40_build, replay_figure, pool, face_form), v=3, median=36.0, ref="still")
+    return U.step_states("s40", _s40_build, {"still": dict(flare=0), "flare": dict(flare=1)}, deps=(_s40_build, replay_figure, pool, face_form), v=4, median=36.0, ref="still")
 
 def shot40(c, f, st):
     S = _s40_states()
@@ -548,6 +570,7 @@ def _s42_build(blink=False):
     stone(near, 590, 1290, 220, L, rd, rot=-4)
     near.multiply(ellipse(590, 1330, 250, 46), (.4, .3, .3), alpha=.7, blur=18)
     # his far hand resting, his near arm from his own shoulder down onto the stone
+    C.arm(near, (hx - 175, hy + 280), (236, 1160), C.COAT, L, rd, rimc, 80, ink=12, w=100, bend=-.12)       # his far arm, shoulder to hand
     C.ball_hand(near, 230, 1170, 80, L, rd, rimc, ink=12)
     C.arm(near, (hx + 185, hy + 270), (660, 1200), C.COAT, L, rd, rimc, 120, ink=13, w=118, bend=.1)
     C.ball_hand(near, 660, 1200, 120, L, rd, rimc, ink=13, knuckles=0)
@@ -562,7 +585,7 @@ def _s42_build(blink=False):
     return [(bg, dict(blur=6.0)), (fig, {}), (near, {})], Lp, occl
 
 def _s42_states():
-    return U.step_states("s42", _s42_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s42_build, kitchen_wall, hanging_lamp, kmug, pool), v=2, median=33.0, ref="a")
+    return U.step_states("s42", _s42_build, {"a": dict(), "b": dict(blink=True)}, deps=(_s42_build, kitchen_wall, hanging_lamp, kmug, pool), v=3, median=33.0, ref="a")
 
 def shot42(c, f, st):
     S = _s42_states()

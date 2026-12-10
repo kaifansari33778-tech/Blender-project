@@ -300,7 +300,7 @@ def s1_boy(stt):
                     dict(sh="left", hand=(hx - r * 1.9, hy + r * 1.9), bend=.15, hr=r * .3, before_head=False)])
     else:   # follow-through: the arm forward and down across him, the body twisted, the bobble flying
         G.boy(p, hx - r * .15, hy + r * .12, r, -52, 4, BSPEC(mouth="grit", brows="angry", look=(-.6, .1)), FILL_L, rd, ink=13, rim=RIM,
-              bobble_dx=r * .55, bobble_dy=-r * .3,
+              bobble_dx=r * .03, bobble_dy=0.0,      # critic A-1: the bobble stays seated on the crown (it floated 40 px off)
               arms=[dict(sh="left", hand=(hx + r * .9, hy + r * 3.2), bend=.25, hr=r * .3, front=False),
                     dict(sh="right", hand=(hx - r * 1.75, hy + r * 2.6), bend=.3, hr=r * .3, before_head=False)])
     return [p]
@@ -346,9 +346,17 @@ def s2_crow(stt):
     crow_at(p, x, y, ppu, 42, 2, FILL_L, rd_to((x, y - 700), sun), anchor=(0, 0, 0), pose="perch", head_yaw=12,
             eyes="closed" if stt == "blink" else "open", ink=11, seed=2)
     return [p]
+S2_STONE = (300, 245)            # where the stone is drawn in its layer (inside the frame: a sprite is cut to the frame when kept)
 def s2_stone(stt):
+    """critic A-2: the stone readable at phone size, ~80 px across, with a 170 px smear, passing just over the crown (not the beak)"""
     p = Plane()
-    G.stone_smear(p, -260, 430, 0, 420, 64, FILL_L)
+    sx, sy = S2_STONE
+    tail = [(sx - 190, sy + 10), (sx - 95, sy + 4), (sx - 10, sy)]
+    p.stroke(tail, 8, 70, "#3a302e", alpha=.6, taper=(.9, 0), blur=3)          # a dark streak: it reads against the bright sky
+    p.stroke(tail, 4, 40, "#e8e0d4", alpha=.55, taper=(.9, 0), blur=2)          # its pale core
+    for k, dy in enumerate((-22, 0, 22)):                                        # speed lines
+        p.stroke([(sx - 240 + k * 20, sy + dy), (sx - 70, sy + dy * .8)], 4, 4, "#fff4e0", alpha=.5, taper=(.5, .5))
+    G.stone(p, sx, sy, 50, FILL_L, (.2, -1), ink=10, rot=-4, ry=34)
     return [p]
 S2 = Shot(2, s2_bg, dict(crow=s2_crow, stone=s2_stone), s2_L, dict(crow="open"), median=36, restore=dict(crow=1.3), keep=dict(crow=.75))
 
@@ -358,7 +366,8 @@ def shot2(c, f, st):
     items = [("crow", "blink" if blink else "open", dict(dy=dy))]
     if on_screen(st, "stone", "off_left") == "smear_past":
         fl = ch(st, "stone", "fly", 0.0)
-        items.append(("stone", 0, dict(dx=-40 + 1400 * fl, dy=0)))
+        x = 120 + 1180 * fl                      # visible on 103-106 at 356, 592, 828, 1064; off at 107
+        items.append(("stone", 0, dict(dx=x - S2_STONE[0], dy=-30 * fl)))
     frame(c, st, S2, items)
     with SL.camera(c, st):
         leaf_fall(c, f, 5, 21, (-40, -60, 1120, 1500), size=(6, 10), alpha=.7, blur=3)
@@ -380,7 +389,7 @@ def s3_bg():
 def s3_L():
     pts, sun = yard_info(S3_CAM())
     return gold_L(sun, 1.0, haze=(700, 1300), motes=dict(box=(300, 200, 1040, 1100), n=34, seed=3, col="#ffe0b0", k=.45))
-S3_HEAD = {"neutral": dict(head_yaw=-62, head_pitch=4), "mid": dict(head_yaw=-70, head_pitch=-20), "down": dict(head_yaw=-76, head_pitch=-40)}
+S3_HEAD = {"neutral": dict(head_yaw=-62, head_pitch=4), "mid": dict(head_yaw=-76, head_pitch=26), "down": dict(head_yaw=-90, head_pitch=52)}   # + = beak DOWN (critic A-3)
 def s3_crow(stt):
     kind, crest = stt
     p = Plane()
@@ -763,34 +772,49 @@ def shot9(c, f, st):
 
 # ====================================================================== SHOT 10 (901-1024): worm's-eye from the step past the umbrella rim: the crow drops out of the sky
 S10_CAM = lambda: YARD.cam_at((1.1, .95, 11.2), (1.15, 8.5, 16.0), f=650)
-S10_C = (540, 640, 42)           # the crow's centre at full size (x, y), px per crow unit
+S10_C = (540, 640, 84)           # the crow's centre at full size (x, y), px per crow unit (critic A-5: x2)
 S10_SUN = (640, 60)
 def s10_bg():
-    cam = S10_CAM()
-    img = yard_img("s10", cam, "autumn", blur=1.2, tod="overcast")
-    p = Plane()
-    # the low cloud deck in the depthlight look: soft forms lit from the bright patch behind (top), a warm rim, haze between
-    # a fresh overcast sky over the yard's own (its clouds are outlined): bright behind the roof ridge at the top, grey-blue lower
+    """critic A-5: no house front (it read as upside-down geometry). Low behind the boy, looking up past his umbrella: the whole sky,
+    the underside of the navy canopy across the bottom (its rim clear of the caption band), the back of his red cap under it.
+    The target is in shot, so the falling crow has somewhere to go."""
     yy = np.mgrid[0:H, 0:W][0].astype(np.float32)
-    sky = np.zeros((H, W, 3), np.float32)
-    t = np.clip(yy / 870.0, 0, 1)[..., None]
-    sky[:] = np.array(D.C("#c9ccd6"), np.float32) * (1 - t) + np.array(D.C("#8e9cb0"), np.float32) * t
-    for k, (cx, cy, w, h) in enumerate([(200, 150, 640, 170), (860, 260, 580, 160), (460, 420, 720, 140), (980, 70, 440, 120), (60, 330, 400, 110), (700, 640, 760, 150), (120, 720, 520, 120)]):
+    t = np.clip(yy / 1500.0, 0, 1)[..., None]
+    img = np.array(D.C("#d2d4dc"), np.float32) * (1 - t) + np.array(D.C("#8492a8"), np.float32) * t
+    p = Plane()
+    for k, (cx, cy, w, h) in enumerate([(200, 150, 640, 170), (860, 260, 580, 160), (460, 420, 720, 140), (980, 70, 440, 120), (60, 330, 400, 110),
+                                        (700, 640, 760, 150), (120, 720, 520, 120), (900, 900, 640, 140), (300, 1050, 700, 150), (820, 1250, 600, 130)]):
         G.cloud2(p, cx, cy, w, h, S10_SUN, base="#8890a2", lit="#c8ccd6", shade="#646c80", rim="#f4dcbc", seed=20 + k, n=18, soft=12.0, rim_k=0.0)
     p.rgb = cv2.GaussianBlur(p.rgb, (0, 0), 5); p.a = cv2.GaussianBlur(p.a, (0, 0), 5)
-    sky = D.compose([(p, {})], base=sky)
-    skym = np.clip((868 - yy) / 20.0, 0, 1)[..., None]
-    img = img * (1 - skym) + sky * skym
-    p = Plane()
     img = D.compose([(p, {})], base=img)
-    # the umbrella's rim: a thin navy arc across the very bottom with the rib tips
+    # a bare oak bough into the top right corner (scale, and the yard's own tree)
+    b = Plane()
+    for (a_, c_, w0, w1) in [((1180, 40), (820, 260), 46, 18), ((960, 170), (900, 20), 18, 6), ((880, 230), (700, 300), 14, 5), ((1180, 300), (1000, 380), 26, 8)]:
+        b.stroke([a_, ((a_[0] + c_[0]) / 2, (a_[1] + c_[1]) / 2 + 12), c_], w0, w1, "#3a2c2a", taper=(0, .4))
+    b.rgb = cv2.GaussianBlur(b.rgb, (0, 0), 2.5); b.a = cv2.GaussianBlur(b.a, (0, 0), 2.5)
+    img = D.compose([(b, {})], base=img)
+    # the umbrella underside: a round canopy (its rim arcs up over the middle, never above y 1460), alternating panels lit through
+    # from the sky, deep scallops between the white rib tips, the ribs running down to the hub below the frame
     q = Plane()
-    shp = spline([(-60, 1960), (-60, 1800), (300, 1748), (780, 1752), (1140, 1820), (1140, 1960)], t=.5)
-    m = form(q, shp, NAVY, light=FILL_L, shade=NAVY_SH, core=.12, grad=.8, rim="#e8eef4", rim_dir=(0, -1), rim_px=8, ink=12, R=120)
-    for k in range(7):
-        x = 30 + k * 170
-        q.flat(ellipse(x, 1752 + 40 * abs(math.sin(k * .6)) * 0, 10, 8), "#c8c0b0")
-        q.stroke([(x, 1960), (x + 10, 1760)], 5, 3, NAVY_SH, alpha=.7, clip=m.full(), taper=(0, .3))
+    hub = (600, 2300)
+    n = 9
+    tips = []
+    for k in range(n):
+        u = k / (n - 1)
+        tips.append((-140 + u * 1360, 1475 + 330 * (2 * u - 1) ** 2))
+    for i in range(n - 1):
+        (x0, y0), (x1, y1) = tips[i], tips[i + 1]
+        mid = ((x0 + x1) / 2, (y0 + y1) / 2 + 48)
+        pts = [(x0, y0)] + [(x0 + (x1 - x0) * t_, y0 + (y1 - y0) * t_ + 48 * math.sin(math.pi * t_)) for t_ in np.linspace(.1, .9, 7)] + [(x1, y1), hub]
+        col = "#3e5290" if i % 2 == 0 else "#2c3c70"
+        form(q, poly(pts), col, light=(0, .6, .8), shade=NAVY_SH, core=.1, grad=.9, rim="#c8d0e4", rim_dir=(0, -1), rim_px=7, ink=10, R=220)
+    for (x, y) in tips:
+        q.stroke([(x, y), hub], 8, 14, NAVY_SH, alpha=.9, taper=(0, 0))
+        q.flat(ellipse(x, y + 2, 12, 11), "#e0dcd4"); q.ink(ellipse(x, y + 2, 12, 11), 3, INK_W)
+    q.multiply(poly([(-100, 1800), (1180, 1800), (1180, 1960), (-100, 1960)]), (.6, .6, .74), alpha=.6, blur=100)
+    # his head from behind and below, the red cap, under the canopy (the shaft beside it)
+    q.stroke([(600, 1960), (612, 1560)], 16, 14, INK_W, taper=(0, 0)); q.stroke([(600, 1960), (612, 1560)], 10, 9, "#b8b8c4", taper=(0, 0))
+    G.boy_head(q, 430, 1830, 165, 172, -18, BSPEC(), (-.2, .5, .8), (0, -1), ink=13, rim="#e8eef4")
     return D.compose([(q, {})], base=img)
 def s10_L():
     return dict(glow=[(S10_SUN[0], S10_SUN[1], 1000, (1, .86, .66), .26, 1.8), (540, 1300, 700, (1, .75, .5), .08, 2.0)],
@@ -819,7 +843,7 @@ def shot10(c, f, st):
         stt = "tuck"
     u = math.sqrt(max(0.0, min(1.0, (dv - .06) / .94)))       # the beats key dive as t^2 (gravity): back to time, then an ease
     e = 1 - (1 - u) ** 2
-    sc = .4 + .6 * e                                          # ~12 % of the frame width at 945 -> ~50 % at 1002
+    sc = .55 + .4 * e                                         # critic A-5: ~300 px (28 %) on 'dove' -> the flare ~1000 px by 1002
     y = lerp(300, S10_C[1], e)
     frame(c, st, S10, [("crow", stt, dict(scale=sc, about=(S10_C[0], S10_C[1]), dy=y - S10_C[1], dx=40 * (1 - e)))])
 
@@ -887,10 +911,25 @@ def s11_boy(stt):
 def s11_cap(stt):
     p = Plane()
     hx, hy, r = S11_BOY
-    G.bobble_cap(p, S11_CAP[0], S11_CAP[1] + r * .7, r * .9, -20, 30, FILL_L, (.2, -1), ink=11, rim="#e8eef4", on_head=False)
+    bx, by = G.bobble_cap(p, S11_CAP[0], S11_CAP[1] + r * .7, r * .9, -20, 30, FILL_L, (.2, -1), ink=11, rim="#e8eef4", on_head=False)
+    G.bobble(p, bx, by, r * .9 * .3, FILL_L, (.2, -1), ink=11, rim="#e8eef4")     # the bobble the crow's toes hook (critic A-6)
     return [p]
+S11_SWOOP_PPU = 70
+S11_FEET = (178 * 70 / 80, 125 * 70 / 80)       # the gripping toes from the flare crow's anchor at view (-80, -20) (measured)
+_BOB = {}
+def s11_bobble():
+    """the cap's bobble centre on screen (the cap layer as drawn, before any move)"""
+    if "b" not in _BOB:
+        hx, hy, r = S11_BOY
+        _BOB["b"] = G.bobble_cap(Plane(), S11_CAP[0], S11_CAP[1] + r * .7, r * .9, -20, 30, FILL_L, (.2, -1), ink=11, rim="#e8eef4", on_head=False)
+    return _BOB["b"]
 def s11_crow(stt):
     p = Plane()
+    if stt in ("swoop_a", "swoop_b"):
+        # critic A-6: the attack itself. Side-on, scolding, wings beating, toes forward to the cap's bobble. Drawn at (540, 600) anchor.
+        crow_at(p, 540, 600, S11_SWOOP_PPU, -80, -20, (-.2, -.6, .7), (.2, -1), anchor=(0, 0, 0), ink=9, rim="#e8eef4", pose="flare",
+                crest=1.0, brow="glare", beak=.75, wing=0.0 if stt == "swoop_a" else .8, seed=11)
+        return [p]
     if stt == "exit":
         crow_at(p, 120, 160, 95, 180, -45, (-.2, -.6, .7), (.2, -1), anchor=(0, .3, -1.0), ink=9, rim="#e8eef4", pose="fly", seed=11)
     elif stt == "land":
@@ -912,12 +951,23 @@ def shot11(c, f, st):
     else:
         items.append(("boy", "shock", dict(dx=ch(st, "boy", "dx", 0.0))))
     if on_screen(st, "door", "open") == "slammed": items.insert(0, ("door", 0))
-    # the crow: out the top on its exit, then (from 1047) it drops onto the porch post in the foreground and locks on to the door
-    ex = ch(st, "crow", "exit", 1.0)
-    lf = f - 1047
-    if ex < 1.0 and lf < 0:
-        items.append(("crow", "exit", dict(dx=-260 * ex, dy=-420 * ex)))
-    elif lf >= 0:
+    # critic A-6/A-7: the crow swoops in from the top left (1025-1028), its toes hook the bobble and carry the cap up and away over the
+    # flipped umbrella (1029-1038, never touching the boy), lets go (1039) and leaves top right (by 1046). It drops onto the porch post
+    # only after the door slams (1072). The cap falls to the step and settles below the caption band (y > 1450).
+    bx, by = s11_bobble()
+    A0, G0, R0, E0 = np.array((-260.0, 120.0)), np.array((bx, by)), np.array((930.0, 300.0)), np.array((1420.0, -260.0))
+    feet = None
+    if 1025 <= f < 1029:
+        u = ease((f - 1024) / 4.0); feet = A0 + (G0 - A0) * u
+    elif 1029 <= f < 1039:
+        u = ease((f - 1029) / 9.0); feet = G0 + (R0 - G0) * u + np.array((0, -60 * math.sin(math.pi * u)))
+    elif 1039 <= f < 1046:
+        u = (f - 1039) / 6.0; feet = R0 + (E0 - R0) * (u ** 1.4)
+    if feet is not None:
+        dx = feet[0] - S11_FEET[0] - 540; dy = feet[1] - S11_FEET[1] - 600
+        items.append(("crow", "swoop_a" if (f // 2) % 2 == 0 else "swoop_b", dict(dx=dx, dy=dy, rot=-8)))
+    lf = f - 1072
+    if lf >= 0:
         if lf < 8:
             e = ease(lf / 8.0); items.append(("crow", "land", dict(dx=-380 * (1 - e), dy=-140 * (1 - e) - 40 * math.sin(e * math.pi))))
         else:
@@ -925,15 +975,24 @@ def shot11(c, f, st):
             cr = 1.0 if k > 10 else (1.08 if k > 4 else ease(k / 4.0) * 1.08)
             cr = min((0.0, .35, .7, 1.0, 1.08), key=lambda v: abs(v - cr))
             items.append(("crow", cr, dict(dy=settle(k, 8, 6))))
-    # the cap: along its arc up toward the lens and down onto the step, then the bounces and the spin
-    cd = on_screen(st, "cap", "flying")
-    a = ch(st, "cap", "arc", 0.0)
-    P0, P1, P2 = np.array(S11_CAP, float), np.array((850.0, 300.0)), np.array((520.0, 1500.0))
-    if cd == "spin_on_step":
-        pos = P2; scl = .75; rot = 720 * (1 - ch(st, "cap", "spin", 1.0)) + 25; dyc = ch(st, "cap", "dy", 0.0)
+    # the cap: on his head until the toes hook it, carried, dropped, then the beats' bounces and spin on the step
+    P2 = np.array((470.0, 1660.0))
+    cap_kw = None
+    if f < 1029:
+        cap_kw = dict(dx=0.0, dy=0.0)
+    elif f < 1039:
+        d = feet - G0; cap_kw = dict(dx=d[0], dy=d[1], rot=-14 * ease((f - 1029) / 9.0), about=(bx, by))
+    elif f < 1046:
+        u = (f - 1039) / 7.0
+        start = R0 - G0; end = P2 - np.array(S11_CAP)
+        d = start + (end - start) * (u ** 1.6) + np.array((0, -90 * math.sin(math.pi * u)))
+        cap_kw = dict(dx=d[0], dy=d[1], rot=-14 - 300 * u, scale=1.0 - .25 * u, about=S11_CAP)
     else:
-        pos = (1 - a) ** 2 * P0 + 2 * (1 - a) * a * P1 + a * a * P2; scl = 1.0 + .5 * math.sin(math.pi * a) - .25 * a; rot = -320 * a; dyc = 0.0
-    items.insert(0 if cd == "spin_on_step" else len(items), ("cap", 0, dict(dx=pos[0] - S11_CAP[0], dy=pos[1] - S11_CAP[1] + dyc, scale=scl, rot=rot, about=S11_CAP)))
+        end = P2 - np.array(S11_CAP)
+        rot = 720 * (1 - ch(st, "cap", "spin", 1.0)) + 25
+        cap_kw = dict(dx=end[0], dy=end[1] + ch(st, "cap", "dy", 0.0), scale=.75, rot=rot, about=S11_CAP)
+    ci = next((i for i, it in enumerate(items) if it[0] == "crow"), len(items))      # under the crow's toes, over the boy
+    items.insert(ci, ("cap", 0, cap_kw))
     frame(c, st, S11, items)
 
 def settle(lf_since, amp, n=8):
