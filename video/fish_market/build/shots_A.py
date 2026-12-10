@@ -74,9 +74,9 @@ def arr_cache(name, fn, *extra):
 class Shot:
     """bg(): raw float rgb full frame. layers: name -> fn(state) -> list of Planes. L: light-pass dict (or fn). ref: {layer: state} the
     reference picture the ONE grade is measured on (clamped). keep: {layer: k} mixes the painted colours back in inside the layer's mask."""
-    def __init__(self, n, bg, layers, L, ref, median=40.0, occl="ref", chroma=.92, restore=None, keep=None, fixed=None):
+    def __init__(self, n, bg, layers, L, ref, median=40.0, occl="ref", chroma=.92, restore=None, keep=None, fixed=None, toe=None):
         self.n, self.bgfn, self.layers, self.L, self.ref, self.median, self.occlfn, self.chroma = n, bg, layers, L, ref, median, occl, chroma
-        self.restore = restore or {}; self.keep = keep or {}; self.fixed = fixed
+        self.restore = restore or {}; self.keep = keep or {}; self.fixed = fixed; self.toe = toe
         self._bg = None; self._prm = None; self._occl = None
         self.src = G._deep_src(bg) + "".join(G._deep_src(f) for f in layers.values()) + repr(L if not callable(L) else G._deep_src(L))[:4000]
     def raw_bg(self):
@@ -106,8 +106,8 @@ class Shot:
             self._prm = KP.json("prm%s" % self.n, mk, self.src, repr(self.ref), self.median)
         return self._prm
     def bg(self):
-        def mk(): return G.finish(self.raw_bg(), self.L_of(), self.prm(), self.occl(), self.chroma)
-        return KP.kept("s%s_bg" % self.n, mk, self.src, self.prm())
+        def mk(): return toe_curve(G.finish(self.raw_bg(), self.L_of(), self.prm(), self.occl(), self.chroma), self.toe)
+        return KP.kept("s%s_bg" % self.n, mk, self.src, self.prm(), repr(self.toe))
     def layer(self, nm, stt):
         def mk():
             pls = self.layers[nm](stt)
@@ -121,9 +121,24 @@ class Shot:
                 if isinstance(k, tuple): k, kmask = k; km = np.clip(kmask(stt), 0, 1) * a
                 fin = G.keep_mix(fin, img, km, keep=k, prm=self.prm())
             if nm in self.restore: fin = G.restore(fin, a, self.restore[nm])
+            fin = toe_curve(fin, self.toe)
             return G.sprite_of(fin, np.clip(a * 1.01, 0, 1))
         return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
-                       repr(self.restore.get(nm)), repr(self.keep.get(nm) if not isinstance(self.keep.get(nm), tuple) else self.keep[nm][0]))
+                       repr(self.restore.get(nm)), repr(self.keep.get(nm) if not isinstance(self.keep.get(nm), tuple) else self.keep[nm][0]), repr(self.toe))
+
+def toe_curve(img, toe):
+    """part of the shot's ONE baked grade: a smooth toe on luminance below `knee` (f(1) = 1, f'(1) = 1, so no kink), pulling the ink and
+    the deepest shadows down to deep, NEUTRAL darks (rgb scaled together, then the darkest pulled toward grey). toe = (knee, q0)."""
+    if not toe: return img
+    knee, q0 = toe[:2]; fl = toe[2] if len(toe) > 2 else .036
+    l = np.clip(D.lum(img), 1e-5, 1)
+    t = np.clip(l / knee, 1e-5, 1)
+    y = np.where(l < knee, knee * np.power(t, 1 + q0 * (1 - t) ** 2), l)
+    y = np.maximum(y, np.minimum(l, fl))            # a floor: deep, never pure black (luma ~9 at .036)
+    out = img * (y / l)[..., None]
+    n = np.clip(1 - y / (knee * .6), 0, 1)[..., None] * .92          # neutralise the very darkest (warm ink went brown)
+    out = out * (1 - n) + y[..., None] * n
+    return np.clip(out, 0, 1).astype(np.float32)
 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0, blur=0.0):
     """G.put with an optional gaussian blur (the focus rack)"""
@@ -502,7 +517,7 @@ def s2_L():
                 haze=[(300, 900, (.3, .38, .6), .1)], bloom=(.75, .38, (1, .78, .5)), vig=.22, vig_col=(.04, .05, .12), sat=1.0)
 
 S1 = Shot(1, s1_bg, dict(monger=s1_monger, crowd=s1_crowd, hero=s12_hero(False), front=s12_front(False)), s1_L,
-          dict(hero=0, monger="lift", front=0), median=56, keep=dict(hero=.75), restore=dict(front=1.15))
+          dict(hero=0, monger="lift", front=0), median=56, keep=dict(hero=.75), restore=dict(front=1.15), toe=(.26, 3.0))
 
 def s2_monger(stt):
     p = Plane()
@@ -528,7 +543,7 @@ def s2_bulb(stt):
     return [p]
 
 S2 = Shot(2, s2_bg, dict(monger=s2_monger, hero=s12_hero(True), front=s12_front(True), bulb=s2_bulb), s2_L,
-          dict(hero=0, monger="pull", front=0), median=36, keep=dict(hero=.7))
+          dict(hero=0, monger="pull", front=0), median=36, keep=dict(hero=.7), toe=(.36, 5.0))
 
 _GLINTS = None
 def glitter(c, f, k=1.0, night=False):
@@ -583,7 +598,7 @@ MON3 = (1015, 690, 120)          # the fishmonger, cut by the right edge, smilin
 NB3 = dict(x=566, y=1012, w=330, ang=-6.0)
 SUN3 = (330, 250)
 L3 = (-.3, -.32, .9); RD3 = (-.45, -1.0)
-DROP0 = (606, 1176); DROP1 = (566, 1006); DROP_PEAK = 820
+DROP0 = (640, 1150); DROP1 = (566, 1006); DROP_PEAK = 820
 
 def s3_bg():
     p = market_back(False)
@@ -595,12 +610,12 @@ def s3_bg():
     return cv2.GaussianBlur(img, (0, 0), 9)
 
 def s3_hero(stt):
-    """stt = (pupil 0|1, look-down blend 0..1 quantised, notebook state)"""
-    pu, b, nbs = stt
+    """stt = (pupil 0|1, look-down blend 0..1 quantised, notebook state, blink)"""
+    pu, b, nbs = stt[:3]; bl = len(stt) > 3 and stt[3]
     p = Plane()
     hx, hy, r = HERO3
     look = (lerp(.15, .05, b), .7 if (pu or b > 0) else -.05)
-    spec = HSPEC(eyes="open", lid=lerp(.02, .42, b), brows="raised" if b < .5 else "calm", mouth="flat", mouth_w=.55, look=look)
+    spec = HSPEC(eyes="closed" if bl else "open", lid=lerp(.02, .42, b), brows="raised" if b < .5 else "calm", mouth="flat", mouth_w=.55, look=look)
     def prop(pp):
         G.notebook(pp, G.nb_quad(NB3["x"], NB3["y"], NB3["w"], NB3["ang"], persp=(-.04, .02)), L3, RD3, nbs, thick=(10, 12))
     G.hero(p, hx, hy + lerp(0, 8, b), r, 35 - 6 * b, lerp(4, 26, b), spec, L3, RD3, ink=12, bottom=4.7, shrug=.35 - .15 * b,
@@ -630,11 +645,12 @@ def s3_front(stt):
     p = Plane(); q = Plane()
     L, rd = L3, RD3
     ice(p, (-10, 1120, W + 10, 1775), L, seed=33, s0=12, s1=46, n=1500, base="#d4e8ee", lit="#ffffff", sh="#86b6c6", ink=3)
-    fish(p, 300, 1470, 470, -3, L, rd, ink=8, kind="snapper", sheen=.9)
-    fish(p, 800, 1500, 430, 4, L, rd, ink=8, sheen=.9)
-    fish(p, 470, 1680, 600, 2, L, rd, ink=9, kind="snapper", eye_k=1.2, sheen=1.0)
-    for (x, y, r, a) in ((560, 1395, 40, 190), (1010, 1640, 48, 160), (90, 1610, 44, 210)): lemon(p, x, y, r, a, L, rd)
-    parsley(p, 470, 1300, 44, L, 5); parsley(p, 990, 1380, 50, L, 6); parsley(p, 140, 1740, 56, L, 7)
+    # every row clear of the caption band (picture y 1258-1440 under the push-in): the rows sit below it
+    fish(p, 300, 1540, 440, -3, L, rd, ink=8, kind="snapper", sheen=.9)
+    fish(p, 800, 1560, 410, 4, L, rd, ink=8, sheen=.9)
+    fish(p, 470, 1700, 560, 2, L, rd, ink=9, kind="snapper", eye_k=1.2, sheen=1.0)
+    for (x, y, r, a) in ((560, 1480, 36, 190), (1010, 1650, 44, 160), (90, 1640, 40, 210)): lemon(p, x, y, r, a, L, rd)
+    parsley(p, 460, 1222, 34, L, 5); parsley(p, 990, 1478, 44, L, 6); parsley(p, 140, 1745, 50, L, 7)
     ice(p, (-10, 1735, W + 10, 1780), L, seed=12, s0=14, s1=26, n=120, base="#d4e8ee", lit="#ffffff", sh="#86b6c6", ink=2)
     counter_front(q, 1762, L, seed=3)
     return [p, q]
@@ -644,16 +660,16 @@ def s3_slap(stt):
     p = Plane()
     L, rd = L3, RD3
     if stt == "held":
-        fish(p, 790, 1150, 400, -12, L, rd, ink=7, flip=True, tail=-.3)
-        hand = (900, 1110)
+        fish(p, 800, 1135, 350, -12, L, rd, ink=7, flip=True, tail=-.3)
+        hand = (895, 1098)
     else:
         tl = {0: -1.0, 1: -.35, 2: -.75, "rest": .1}[stt]
-        fish(p, 805, 1214, 400, 0, L, rd, ink=7, flip=True, tail=tl)
-        hand = (880, 1180)
+        fish(p, 815, 1172, 345, 0, L, rd, ink=7, flip=True, tail=tl)      # bottom ~1244: clear of the band under the push-in
+        hand = (885, 1142)
         if stt != "rest":
             for k in range(5):   # slap ticks off the body
                 ang = math.radians(195 + k * 32)
-                p.stroke([(880 + 80 * math.cos(ang), 1196 + 36 * math.sin(ang)), (880 + 112 * math.cos(ang), 1196 + 52 * math.sin(ang))], 4, 2, "#ffffff", alpha=.9)
+                p.stroke([(885 + 80 * math.cos(ang), 1156 + 36 * math.sin(ang)), (885 + 112 * math.cos(ang), 1156 + 52 * math.sin(ang))], 4, 2, "#ffffff", alpha=.9)
     G.sleeve(p, G._anchors(MON3[0], MON3[1], MON3[2], -42)["near"], hand, L, rd, 34, ink=10, bend=-.12, col=G.OUTFIT["fishmonger"]["top"], shade=G._sh(G.OUTFIT["fishmonger"]["top"]), roll=.5)
     return [p]
 
@@ -707,7 +723,7 @@ def shot3(c, f, st):
         sl = int(min(2, cyc * 3)) if f < 221 else "rest"
     else: sl = "held"
     dy = ch(st, "hero", "dy", breath(f, 2.5, 102))
-    hstt = (1 if pu >= .5 else 0, q(min(1.0, hb), 4), nbs)
+    hstt = (1 if pu >= .5 else 0, q(min(1.0, hb), 4), nbs, blink(st, "hero") or (not beats and 225 <= f < 228))
     items = [("hero", hstt, dict(dy=dy)), ("mtorso", 0), ("front", 0), ("slap", sl)]
     frame(c, st, S3, items)
     with SL.camera(c, st):
@@ -795,6 +811,17 @@ def s4_bg():
             x = 525 + xo * (0.55 + (y - 760) / 1600)
             p.flat(ellipse(x, y, 16 * s_ * 1.6, 10 * s_ * 1.6), ("#e8c890", "#2a3a5a")[j % 2], alpha=.7, clip=rm)
     G.mottle(p, rm, (60, 760, 980, H), "#5a1e14", n=16, r=(40, 120), a=.22, seed=4)
+    # a deep navy field across the runner under the caption band (picture y ~1215-1470), cream-bordered: the red STINK reads on it
+    nav = poly([(0, 1215), (W, 1209), (W, 1472), (0, 1478)])
+    p.flat(nav, "#4a6896", alpha=.95, clip=rm)          # a mid dusty blue: above the grade's toe, so it stays a cool field, not a black stripe
+    for yy in (1215, 1472):
+        p.stroke([(0, yy), (W, yy - 6)], 12, 12, "#e8c890", alpha=.9, clip=rm, taper=(0, 0))
+    for k in range(60):
+        yy = 1222 + k * 4.2
+        p.stroke([(0, yy), (W, yy - 6)], 1.4, 1.4, ("#5a78a8", "#3a5682")[k % 2], alpha=.5, clip=rm, taper=(0, 0))
+    for xo in (-150, 0, 150):
+        x = 525 + xo * 1.25
+        p.flat(poly([(x, 1290), (x + 44, 1342), (x, 1394), (x - 44, 1342)]), "#36507e", alpha=.8, clip=rm)
     p.multiply(poly([(0, 1300), (W, 1300), (W, H), (0, H)]), (.6, .5, .5), alpha=.55, blur=200)
     p.multiply(fl, (.7, .62, .62), alpha=.35, blur=40, clip=None)
     img = to_img([p], np.zeros((H, W, 3), np.float32))
@@ -973,7 +1000,7 @@ def s4_L():
 
 S4 = Shot(4, s4_bg, dict(mum=s4_mum, lamp=s4_lamp, hero=s4_hero, dog=s4_dog, rail=s4_rail), s4_L,
           dict(mum=("phone", False), lamp=0, hero=("enter", False), dog=("rug", 0.0)), median=44,
-          keep=dict(hero=.75, dog=.8, mum=.6))
+          keep=dict(hero=.75, dog=.8, mum=.6), toe=(.36, 4.0))
 
 def shot4(c, f, st):
     beats = bool(st.get("actors"))
@@ -990,8 +1017,9 @@ def shot4(c, f, st):
         b = ch(st, aid, "blend", 1.0); return 1.0 + max(0.0, b - 1.0) * .6
     items = [("lamp", 0), ("mum", ("pinch" if md == "nosepinch_phone" else "phone", blink(st, "mum") or (not beats and 309 <= f < 312))),
              # hero and dog drawn 1.25x about the floor line (the hero leads: >= 35 % of the width); the dog keeps its nose at his pocket
-             ("hero", (pose, blink(st, "hero") or (not beats and 317 <= f < 320)), dict(dy=dy, scale=1.25 * pop("hero"), about=(420, 1290))),
-             ("dog", (dpose, tl), dict(scale=1.25 * pop("dog"), about=(740, 1290))), ("rail", 0)]
+             # lifted 66 px so the feet, paws and the dog stay above the band under the 1.124 push (picture y <= 1238)
+             ("hero", (pose, blink(st, "hero") or (not beats and 317 <= f < 320)), dict(dy=dy - 66, scale=1.25 * pop("hero"), about=(420, 1290))),
+             ("dog", (dpose, tl), dict(dy=-66, scale=1.25 * pop("dog"), about=(740, 1290))), ("rail", 0)]
     frame(c, st, S4, items)
     tag(c, st, "tag_proverb", "Based on an old proverb")
 
@@ -1045,12 +1073,13 @@ def s24_bench(stt):
         x, y = r_.uniform(600, 1000), r_.uniform(1620, 1880)
         p.stroke([(x, y), (x + 20, y - 10), (x + 30, y + 6)], 5, 2, "#e8c08a", alpha=.85, taper=(.2, .4))
     # the little wheeled robot (the tinkerer's), right
-    form(p, poly([(820, 1330), (1010, 1320), (1020, 1470), (812, 1480)]), "#6a9aa8", light=L, shade="#2a4a58", core=.12, grad=.7, ink=8, R=20, spec=(.3, 10))
-    form(p, ellipse(915, 1290, 56, 46), "#e8e2d4", light=L, shade="#9a9488", core=.12, ink=8, R=30)
-    for ex in (895, 937): p.flat(ellipse(ex, 1290, 9, 11), "#2a2a30")
+    RY = 240   # the robot sits BELOW the caption band (its head top ~1484 > 1440 at every camera scale)
+    form(p, poly([(820, 1330 + RY), (1010, 1320 + RY), (1020, 1470 + RY), (812, 1480 + RY)]), "#6a9aa8", light=L, shade="#2a4a58", core=.12, grad=.7, ink=8, R=20, spec=(.3, 10))
+    form(p, ellipse(915, 1290 + RY, 56, 46), "#e8e2d4", light=L, shade="#9a9488", core=.12, ink=8, R=30)
+    for ex in (895, 937): p.flat(ellipse(ex, 1290 + RY, 9, 11), "#2a2a30")
     for wx in (840, 990):
-        form(p, ellipse(wx, 1482, 40, 40), "#2a2a30", light=L, shade="#0a0a10", core=.1, ink=7, R=20)
-        p.flat(ellipse(wx, 1482, 14, 14), "#a8a8b0")
+        form(p, ellipse(wx, 1482 + RY, 40, 40), "#2a2a30", light=L, shade="#0a0a10", core=.1, ink=7, R=20)
+        p.flat(ellipse(wx, 1482 + RY, 14, 14), "#a8a8b0")
     return [p]
 
 def s24_tink(stt):
@@ -1084,7 +1113,7 @@ def s24_hero(stt):
     hx, hy, r = HERO24
     rd = rd_to(HERO24[:2], LAMP24)
     if pose == "up":
-        q_ = G.nb_quad(NB24["x"], NB24["y"], NB24["w"], NB24["ang"], persp=(-.03, .02)); hands = ((342, 930), (742, 950))
+        q_ = G.nb_quad(NB24["x"], NB24["y"], NB24["w"], NB24["ang"], persp=(-.03, .02)); hands = ((292, 985), (800, 995))
         spec = HSPEC(eyes="closed" if bl else "open", lid=.12, brows="up", mouth="smile", mouth_w=.45, look=(-.7, .1))
         yaw, pitch, shrug = -30, 4, .1
     elif pose == "sniff":
@@ -1092,12 +1121,13 @@ def s24_hero(stt):
         spec = HSPEC(eyes="closed", brows="up", mouth="flat", mouth_w=.3)
         yaw, pitch, shrug = -24, -10, .1
     else:
-        q_ = G.nb_quad(NB24["x"] + 10, NB24["y"] + 30, NB24["w"], NB24["ang"] - 4, persp=(-.03, .02)); hands = ((352, 960), (760, 970))
+        q_ = G.nb_quad(NB24["x"] + 10, NB24["y"] + 30, NB24["w"], NB24["ang"] - 4, persp=(-.03, .02)); hands = ((300, 1010), (808, 1015))
         spec = HSPEC(eyes="closed" if bl else "happy", brows="up", mouth="smile", mouth_w=.7, marks=("blush",))
         yaw, pitch, shrug = -26, 6, .8
-    arms = [dict(sh="near", hand=hands[0], bend=-.25, hr=48), dict(sh="far", hand=hands[1], bend=.2, hr=48)]
-    def prop(pp): pass
-    out = G.hero(p, hx, hy, r, yaw, pitch, spec, L24, rd, ink=12, bottom=4.0, look="builder", arms=arms, shrug=shrug)
+    # the elbows bow OUT past the cover's sides so both white forearms (rolled sleeves) show beside it, never over the title
+    arms = [dict(sh="near", hand=hands[0], bend=-.75, hr=48), dict(sh="far", hand=hands[1], bend=.15, hr=48)]
+    # CONT-01: the builder look from 18 on has BOTH sleeves rolled: roll high so the white forearms show before the book
+    out = G.hero(p, hx, hy, r, yaw, pitch, spec, L24, rd, ink=12, bottom=4.0, look="builder", arms=arms, shrug=shrug, sleeves="rolled", roll_at=.34)
     # the book over the arms, the ball hands back on its edges (never over the title)
     G.notebook(p, q_, L24, rd, "sketched", thick=(8, 12), gloss=.15)
     G.ball(p, hands[0][0], hands[0][1], 48, L24, rd); G.ball(p, hands[1][0], hands[1][1], 48, L24, rd)
@@ -1114,7 +1144,7 @@ def s24_L():
                 motes=dict(box=(200, 150, 900, 700), n=36, seed=24, col="#ffe8c0", k=.4))
 
 S24 = Shot(24, s24_bg, dict(tink=s24_tink, hero=s24_hero, bench=s24_bench), s24_L,
-           dict(tink="sniff", hero=("up", False), bench=0), median=44, keep=dict(hero=.75, tink=.7))
+           dict(tink="sniff", hero=("up", False), bench=0), median=44, keep=dict(hero=.75, tink=.7), toe=(.5, 6.0, .024))
 
 def shot24(c, f, st):
     beats = bool(st.get("actors"))

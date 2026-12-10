@@ -21,9 +21,13 @@ CHANGES (newest last; every edit to this file changes its hash, so B and C re-ba
                 - curly_hair() / form_m mask crop clamped at the frame edge (hero at hx < ~120 crashed in D.dome): draw at the edge directly.
                 - notebook(view='back'): a plain kraft back (the ghost MY 5-YEAR PLAN is gone).
                 - OUTFIT['newcomer'] hair = 'bob' (the brief's short dark bob). Cardigan / shirt buttons stop at the hem.
+  A ~16:50 UTC  CONT-01 (critic v1): hero(..., sleeves='rolled'|'down'|None, roll_at=.5). From shot 18 to the end call
+                hero(look='builder', sleeves='rolled') so BOTH forearms show white with the rolled cuff. roll_at .35-.55 (lower =
+                more forearm). For shot 21 before the gag, pass sleeves=None and give each arm its own roll (.5 or None). RE-BAKE.
 
 API (all painters draw into a depthlight Plane p; L = light direction TO the key (x right, y down, z toward the viewer); rd = 2D screen
 direction toward the BACK light = the rim side; r = head radius in px; yaw + turns the figure to screen RIGHT; pitch + tips the face DOWN):
+  hero(..., look='builder', sleeves='rolled', roll_at=.45)   both sleeves rolled (CONT-01: every builder shot from 18 on).
   HSPEC(**face)   eyes open|wide|closed|happy|squint|half, lid 0..1, brows calm|angry|sad|up|raised|smug|skeptic, mouth smile|flat|frown|
                   open|o|grit|laugh|talk|smirk, look (x, y), marks ('blush','sweat','cheekline','forehead'). Round 'wide' eyes = shock only
                   (the shot-19 double-take).
@@ -1484,17 +1488,21 @@ def _anchors(hx, hy, r, yaw, shrug=0.0):
 
 def hero(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, bottom=6.5, arms=(), look="plain", w=1.0, lean=0.0, head=True,
          shrug=0.0, hunch=0.0, earbuds=True, strap=True, pocket=True, swing=0.0, head_dx=0.0, head_dy=0.0, face=None, before_torso=None,
-         prop=None):
+         prop=None, sleeves=None, roll_at=.5):
     """THE HERO chest-up (or to `bottom` head radii) at yaw/pitch (yaw + turns him to screen RIGHT, pitch + tips the face down).
     look 'plain' (mustard hoodie, earbuds, strap) | 'builder' (+ goggles up, pencil behind the ear, sleeves rolled: pass roll=.55 on arms
-    or leave it to the look). arms: list of dict(sh='near'|'far'|'left'|'right'|(x, y), hand=(x, y), bend, hr, hold=fn(p, hand),
+    or leave it to the look; sleeves='rolled' forces BOTH sleeves rolled at roll_at (0.35-0.55: lower = more white forearm), 'down' forces
+    them down). arms: list of dict(sh='near'|'far'|'left'|'right'|(x, y), hand=(x, y), bend, hr, hold=fn(p, hand),
     hand_under=fn, front=True, before_head=True, roll). shrug 0..1 lifts the shoulders. face(p): drawn over the face (a hand at the nose).
     Returns anchors (near/far/left/right shoulders, bm torso mask, crown, nose, chin, mouth, ears)."""
     a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
     anchors = _anchors(hx, hy, r, yaw, shrug)
     def do_arm(ar):
         shp = ar.get("sh", "near"); shp = anchors[shp] if isinstance(shp, str) else shp
-        roll = ar.get("roll", .55 if look == "builder" else None)
+        # sleeves: 'rolled' (both rolled at roll_at, the builder look from shot 18 on) | 'down' (never rolled) | None (builder: .55)
+        if sleeves == "down": roll = None
+        elif sleeves == "rolled": roll = ar.get("roll") or roll_at
+        else: roll = ar.get("roll", .55 if look == "builder" else None)
         sleeve(p, shp, ar["hand"], L, rd, ar.get("hr", r * .3), ink=ink, w=ar.get("w"), bend=ar.get("bend", .18), rim=rim,
                hold=ar.get("hold"), hand_under=ar.get("hand_under"), dark=ar.get("dark", 0.0), roll=roll)
     if before_torso: before_torso(p)
