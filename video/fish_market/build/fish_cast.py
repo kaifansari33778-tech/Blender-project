@@ -6,25 +6,48 @@ the light pass, clouds, the source-tag plate and restore(). Added by the Directo
 gamma .45-2.6) and keep_mix() (the crow lesson: mix a character's PAINTED colours back in inside its mask after the warm grade, so black
 uniforms, the dog, the mustard hoodie and the kraft notebook never go brown).
 
-STATUS: Director stub (2026-12-10). CAST_READY = False until Artist A delivers. Only PAL, the camera names of the shared workshop and
-the helpers exist. A adds below, under these names (announce every change in the change log):
-  hero(p, hx, hy, r, yaw, pitch, spec, L, rd, ink, bottom, arms=[...], look='plain'|'builder', notebook=None|state, scarf=False)
-      the hero: ball head, short dark CURLY hair (a quarter head tall, messy at the front), MUSTARD hoodie (PAL hoodie), white tee at the
-      neck, wired earbuds round the neck, backpack strap on one shoulder; look='builder' adds rolled sleeves, safety goggles pushed up on
-      the forehead and a pencil behind the ear (from shot 18 on; never back). HSPEC(**face) like the boy's BSPEC in crow_cast.
-  notebook(p, x, y, w, ang, L, rd, state, open=False, view='cover'|'side'|'top'|'spread')   the kraft A5 notebook with a black elastic band,
-      cover hand-lettered MY 5-YEAR PLAN (the ONLY readable prop text in the video). NOTEBOOK_STATES (in order, never back):
-      clean, drop (one fat fish-water drop dead centre), spritz (+ a paper blotter strip in the elastic), ring (+ a brown mug ring),
-      sketched (+ the planner's diagram inside, pages ruffled), full (pages in several hands; R5 spread shows every stain in order).
-  fishmonger(...), assistant(..., which=1|2), complainer(..., which='roller'|'sigher'|'scroller'), builder(..., which='tinkerer'|'planner'|'maker'),
-  newcomer(...)   (the young woman of the last shot), source_tag(c, text, p)  (already here)
-  Workshop()      the builders' workshop as ONE 3D layout with named cameras (WS_BENCH_LOW, WS_BENCH_HIGH, WS_BOARD_LOW, WS_DOOR, WS_TOP)
-                  used by B (16-19 are C's; B's 30 looks OUT of its door) and C (16-29, 31): bench, pegboard, whiteboard (lines only), lamp,
-                  window, cardboard prototype, the small wheeled robot, sawdust and solder smoke in the light shafts. Palette = PAL['ws_*'].
-Change log:
-  2026-12-10  Director stub: PAL, workshop camera names, generic helpers, grade_clamp, keep_mix, source_tag, restore.
+STATUS: CAST_READY = True (Artist A, 2026-12-10): the hero, the notebook, both trios, the assistants, the fishmonger, the newcomer and mum
+are usable and their API is frozen (only additions from now on). WORKSHOP_READY marks the workshop layout (below).
+
+API (all painters draw into a depthlight Plane p; L = light direction TO the key (x right, y down, z toward the viewer); rd = 2D screen
+direction toward the BACK light = the rim side; r = head radius in px; yaw + turns the figure to screen RIGHT; pitch + tips the face DOWN):
+  HSPEC(**face)   eyes open|wide|closed|happy|squint|half, lid 0..1, brows calm|angry|sad|up|raised|smug|skeptic, mouth smile|flat|frown|
+                  open|o|grit|laugh|talk|smirk, look (x, y), marks ('blush','sweat','cheekline','forehead'). Round 'wide' eyes = shock only
+                  (the shot-19 double-take).
+  hero(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, bottom=6.5, arms=[dict(sh='near'|'far'|'left'|'right'|(x, y), hand=(x, y), bend=.18,
+       hr=r*.3, hold=fn(p, hand), hand_under=fn(p, hand), front=True, before_head=True, roll=None)], look='plain'|'builder',
+       shrug=0..1, hunch=0..1, w=1, lean=0, earbuds=True, strap=True, pocket=True, face=fn(p) (over the face), prop=fn(p) (after the torso,
+       BEFORE the front arms: the notebook clutched at the chest), before_torso=fn(p), head=True, head_dx, head_dy) -> anchors dict
+       (near/far/left/right shoulders, bm torso mask, crown, nose, chin, mouth, ear_r, ear_l).
+       Plain: mustard hoodie, white tee at the neck, cream drawstrings, wired white earbuds round the neck, charcoal backpack strap on his
+       right shoulder, short dark CURLY hair (curls all round: rear views show curls, ear and nape, never a blank egg).
+       Builder: + safety goggles pushed up on the forehead, a pencil behind his right ear, sleeves rolled (arms roll .55 by default).
+       Chest-up: keep hy + r*bottom below the frame edge (never a floating hem).
+  hero_head(...)  the head alone (same args, look, face).
+  NOTEBOOK: notebook(p, quad, L, rd, state, view='cover'|'spread'|'back', ink=8, thick=None, gloss=0) -> full-frame alpha (keep_mix it).
+       quad = 4 screen corners TL, TR, BR, BL (any perspective); nb_quad(x, y, w, ang, persp=(kx, ky), spread=False) builds one
+       (persp kx>0: right edge farther, ky>0: top edge farther). Landscape kraft cover (height = .8 width), MY 5-YEAR PLAN hand-lettered
+       in two lines (title cap ~ .15 of the cover width: a 420 px cover gives a 63 px cap), black elastic near the right edge.
+       NOTEBOOK_STATES (cumulative, never back): clean | drop (fish-water blot dead centre) | spritz (+ pink speckle top-left, white blotter
+       strip under the elastic) | ring (+ brown mug ring lower-left) | sketched (+ thicker page block, a loose sheet sticking out; spread:
+       the planner's diagram on the right page) | full (+ coloured tabs; spread: every page in several hands, stains ghosting through).
+       notebook_edge(p, a, b, thick, L, rd, state) the closed book edge-on (pinned under an arm). notebook_cover_tex(state) the raw texture.
+  person(p, who, hx, hy, r, yaw, pitch, spec, L, rd, ...same hooks as hero..., scarf=None|colour, hat=True, outfit={overrides})
+       who in OUTFIT: fishmonger (white peaked cap, teal rubber apron, rolled sleeves, beard), assistant1 (black uniform, pink scarf knot,
+       dark bun), assistant2 (black uniform, pink knot, honey bob), roller (grey cardigan, plum scarf up to the chin, brown bob), sigher (slate
+       beanie, oversized grey jumper, beard), scroller (olive jacket, hood down), tinkerer (rust boiler shirt, rolled sleeves, goggles up,
+       ponytail), planner (denim shirt, marker behind the ear, beard), maker (orange beanie, canvas apron, pencil behind the ear), newcomer
+       (teal cardigan, glasses, long dark hair), mum (rose cardigan, reading glasses, grey-brown bun), shopper1, shopper2.
+       Wrappers: fishmonger(...), assistant(..., which=1|2), complainer(..., which='roller'|'sigher'|'scroller'),
+       builder(..., which='tinkerer'|'planner'|'maker'), newcomer(...), mum(...).
+  pinch_hand(p, nose, r, L, rd, side=+1|-1)   the nose-pinch ball hand (pass as face=lambda p: pinch_hand(p, ...) or after the figure,
+       using the returned anchors['nose']); also draw that arm's sleeve from the shoulder (arms=[dict(hand=nose...)] with hold=None).
+  pencil_2d(p, a, b, w, L, rd), marker_2d(...), glasses(...), goggles(...), curly_hair(...), scarf_roll(...), sleeve(...), torso(...)
+  Workshop()   the builders' workshop as ONE 3D layout: Workshop().render(cam, tod) and Workshop().cam(name) for WORKSHOP_CAMS
+       (see its docstring; WORKSHOP_READY).
 No grain anywhere."""
-CAST_READY = False
+CAST_READY = True
+WORKSHOP_READY = False
 import sys, math, os
 import numpy as np, cv2, skia
 
@@ -1745,25 +1768,27 @@ OUTFIT = {
     "maker": dict(top="#8a8e94", kind="apron", apron=PAL["maker_apron"], hat="beanie", hat_col=PAL["maker_beanie"], hair="short",
                   hair_col="#3a2a20", pencil=True, roll=None, w=1.04),
     "newcomer": dict(top=PAL["newcomer_cardigan"], kind="cardigan", inner="#f0e6d4", hair="long", hair_col="#2a1c1a", glasses=PAL["newcomer_glasses"], w=.95),
-    "mum": dict(top="#b86a6a", kind="cardigan", inner="#efe4d4", hair="bun", hair_col="#7a6a62", glasses="#5a3a2a", glasses_low=1.0, w=1.05),
+    "mum": dict(top="#b86a6a", kind="cardigan", inner="#efe4d4", hair="bun", hair_col="#7a6a62", glasses="#5a3a2a", glasses_low=.45, w=1.05),
     "shopper1": dict(top="#4a6a9a", kind="jacket", inner="#e8e0d0", hair="short", hair_col="#2a2020", w=1.0),
     "shopper2": dict(top="#c86a4a", kind="jumper", hair="bob", hair_col="#3a2418", w=.95),
 }
 
 def paper_cap(pl, hx, hy, r, yaw, pitch, L, rd, rim=RIM, ink=12, col=PAL["fishmonger_cap"]):
-    """the fishmonger's white paper cap: a boat-shaped fold sitting on the crown (crest along the head's front-back line)"""
-    g = sphere_grid(hx, hy, r, yaw, pitch, 1.08)
-    crown = region_mask(g, lambda lo, la: D.smoothstep(40, 44, la + 4 * np.cos(np.radians(lo) * 2)))
-    form_m(pl, crown, col, light=L, shade="#a8b0b8", core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=max(4, r * .05), ink=ink, R=r * .25)
-    pts = [on_ball(hx, hy, r * 1.08, lo, 46, yaw, pitch) for lo in range(-180, 181, 12)]
-    tops = [on_ball(hx, hy, r * 1.3, lo, 72 - 14 * abs(math.cos(math.radians(lo))), yaw, pitch) for lo in (90, -90)]
-    ridge = [on_ball(hx, hy, r * 1.08, 0, 46, yaw, pitch), tops[0], on_ball(hx, hy, r * 1.08, 180, 46, yaw, pitch), tops[1]]
-    shp = spline([q[:2] for q in ridge], t=.35)
-    form(pl, shp, col, light=L, shade="#a8b0b8", core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .8, R=r * .1)
-    band = [on_ball(hx, hy, r * 1.09, lo, 44, yaw, pitch) for lo in range(-80, 81, 10)]
-    vis = [q[:2] for q in band if q[2] > .05]
-    if len(vis) > 2: pl.stroke(vis, max(3, r * .05), max(3, r * .05), "#2f7f86", alpha=.85, taper=(0, 0))
-    sh = region_mask(sphere_grid(hx, hy, r, yaw, pitch, 1.0), lambda lo, la: D.smoothstep(32, 40, la) * (np.abs(lo) < 80))
+    """the fishmonger's white paper cap: a soft white crown sitting high on the head, a folded edge band and one centre crease"""
+    g = sphere_grid(hx, hy, r, yaw, pitch, 1.12, pad=8)
+    crown = region_mask(g, lambda lo, la: D.smoothstep(36, 40, la + 3 * np.cos(np.radians(lo))))
+    form_m(pl, crown, col, light=L, shade="#a8b0bc", core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=max(4, r * .05), ink=ink, R=r * .35)
+    cm = crown.full()
+    g2 = sphere_grid(hx, hy, r, yaw, pitch, 1.14, pad=8)
+    band = region_mask(g2, lambda lo, la: D.smoothstep(35, 37, la + 3 * np.cos(np.radians(lo))) * (1 - D.smoothstep(45, 47, la + 3 * np.cos(np.radians(lo)))))
+    form_m(pl, band, "#e8eef2", light=L, shade="#9aa4b0", core=.12, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=r * .06)
+    pts = [on_ball(hx, hy, r * 1.12, 0, la, yaw, pitch) for la in (48, 64, 80, 92)]
+    vis = [q[:2] for q in pts if q[2] > -.1]
+    if len(vis) > 1: pl.stroke(vis, max(2, r * .025), 1.5, "#8a94a0", alpha=.8, clip=cm, taper=(.2, .4))
+    pts = [on_ball(hx, hy, r * 1.145, lo, 41, yaw, pitch) for lo in range(-80, 81, 10)]
+    vis = [q[:2] for q in pts if q[2] > .05]
+    if len(vis) > 2: pl.stroke(vis, max(3, r * .035), max(3, r * .035), PAL["fishmonger_apron"], alpha=.9, taper=(0, 0))
+    sh = region_mask(sphere_grid(hx, hy, r, yaw, pitch, 1.0), lambda lo, la: D.smoothstep(28, 36, la) * (np.abs(lo) < 80))
     pl.multiply(sh, (.66, .6, .66), alpha=.6, blur=2)
 
 def garment(p, bm, kind, o, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, shrug=0.0):
@@ -1918,7 +1943,8 @@ def person(p, who, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, bottom=6
         elif style: hair_front(p, hx, hy, r, yaw, pitch, "crop", hc, L, rd, rim, ink, seed=len(who))
         if o.get("beard"): short_beard(p, hx, hy, r, yaw, pitch, o["beard"], L, rim=rim, rim_dir=rd, ink=ink * .7, top=-44, moustache=True)
         if hatk == "beanie": beanie(p, hx, hy, r, yaw, pitch, o["hat_col"], L, rim=rim, rim_dir=rd, ink=ink * .9, cuff_lo=24, cuff_hi=42)
-        if hatk == "paper": paper_cap(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .9)
+        if hatk == "paper":   # a white peaked cap (a peakless paper cap read as a skullcap: never that)
+            flat_cap(p, hx, hy, r, yaw, pitch, PAL["fishmonger_cap"], L, rim=rim, rim_dir=rd, ink=ink * .9)
         if o.get("goggles"): goggles(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .8)
         if tool_front: tool()
         draw_face(p, hx, hy, r, yaw, pitch, spec, ink)
@@ -1950,3 +1976,392 @@ def pinch_hand(p, nose, r, L, rd, ink=12, side=1, rim=RIM):
     p.stroke([(x - side * hr * .6, y - hr * .2), (x - side * hr * .2, y + hr * .3)], ink * .45, 1, INK_W, alpha=.8, taper=(0, .6))
     for k in (-1, 1):
         p.stroke([(x - side * hr * 1.25, y + k * hr * .35), (x - side * hr * 1.55, y + k * hr * .55)], ink * .4, ink * .3, INK_W, alpha=.8)
+
+
+# ====================================================================== THE WORKSHOP (one 3D layout, ray-cast per pixel; B and C render it read-only)
+# world: metres. x across (the pegboard wall x=0, the whiteboard wall x=WX), y up, z along the bench (the door wall z=0 at the near end,
+# the window wall z=WZ at the far end). NOTE (crow lesson): Cam maps world +x to screen LEFT when looking +z - so from the near end
+# (WS_BENCH_LOW) the pegboard is on screen RIGHT and the whiteboard on screen LEFT.
+WX, WY, WZ = 6.0, 3.2, 5.6
+WS_WIN = (1.6, 4.4, 1.05, 2.55)            # the dusk window on the far wall z=WZ: x0, x1, y0, y1
+WS_DOOR_R = (4.3, 5.25, 0.0, 2.15)         # the street door on the near wall z=0: x0, x1, y0, y1
+WS_BOARD = (1.3, 3.9, 1.0, 2.25)           # the whiteboard on the x=WX wall: z0, z1, y0, y1
+WS_PEG = (1.2, 4.6, 1.05, 2.3)             # the pegboard on the x=0 wall: z0, z1, y0, y1
+WS_BENCH = (2.1, 3.7, 1.1, 4.3, .92)       # the island bench: x0, x1, z0, z1, top y
+WS_LAMPS = ((2.9, 2.25, 2.0), (2.9, 2.25, 3.5))
+WS_HERO = (2.9, 0.0, .55)                  # where the hero stands/sits at the near end of the bench (feet)
+WS_SEATS = dict(tinkerer=(1.75, 0.0, 2.3), planner=(4.05, 0.0, 2.0), maker=(4.0, 0.0, 3.4), newcomer=(2.35, 0.0, .55))
+WS_TOD = {
+    # amb: ambient; win: window light (colour, strength); lamp: pendant lamps strength; sun: direction of travel (through the window) or None
+    "afternoon": dict(amb=(.58, .5, .46), win=((1.0, .82, .56), 1.25), lamp=.35, sun=(.18, -.42, -1.0), sky=("#ffd8a0", "#9ab8d0"), out_amb=(1.0, .9, .8)),
+    "later":     dict(amb=(.5, .42, .4), win=((1.0, .72, .44), 1.15), lamp=.6, sun=(.3, -.3, -1.0), sky=("#ffb878", "#8aa0c0"), out_amb=(.9, .76, .66)),
+    "lamp":      dict(amb=(.4, .33, .34), win=((.9, .62, .5), .6), lamp=1.5, sun=None, sky=("#f09a70", "#6a6a9a"), out_amb=(.66, .55, .58)),
+    "dusk":      dict(amb=(.36, .3, .36), win=((1.0, .56, .42), .75), lamp=1.3, sun=None, sky=("#f08a5a", "#4a4a84"), out_amb=(.6, .46, .52)),
+}
+
+class WSCam(Cam):
+    """a workshop camera; .name, and .light(world dir) as Cam"""
+    def __init__(self, name, eye, target, f, up=(0, 1, 0), cx=540.0, cy=960.0, roll=0.0):
+        Cam.__init__(self, eye, target, up=up, f=f, cx=cx, cy=cy, roll=roll); self.name = name
+
+WS_CAM_DEFS = {
+    # bench level at the near end, looking down the bench toward the dusk window (16, 18, 31): the hero big at the near end
+    "WS_BENCH_LOW": dict(eye=(2.75, 1.08, -.05), target=(2.95, 1.05, 4.6), f=980),
+    # high over the bench from the hero's side, looking down at the open notebook / the work (17, 21, 28)
+    "WS_BENCH_HIGH": dict(eye=(2.55, 2.55, 1.0), target=(2.9, .92, 2.35), f=1150, hide=("lampshade", "cord", "bulb")),
+    # low at the whiteboard: from beside the bench, looking up at the board on the x=WX wall (22)
+    "WS_BOARD_LOW": dict(eye=(3.55, .85, .9), target=(WX, 1.75, 2.75), f=900),
+    # straight down over the bench (23, 26); up vector = toward the window, so the window end is at the TOP of the frame
+    "WS_TOP": dict(eye=(2.9, 3.05, 2.6), target=(2.9, .9, 2.6001), f=760, up=(0, 0, 1), hide=("lampshade", "cord", "bulb")),
+    # from inside, looking at the open street door on the near wall (B's shot 30 looks OUT through it)
+    "WS_DOOR": dict(eye=(3.3, 1.45, 2.7), target=(4.8, 1.15, 0.0), f=1000),
+}
+
+def _hash(i):
+    i = np.asarray(i, np.int64)
+    return (((i * 73856093) ^ (i * 19349663 >> 3)) % 1000).astype(np.float32) / 1000.0
+
+class Workshop:
+    """THE builders' workshop. Workshop().cam(name) -> WSCam for WORKSHOP_CAMS (WS_BENCH_LOW, WS_BENCH_HIGH, WS_BOARD_LOW, WS_TOP, WS_DOOR);
+    Workshop().cam_at(eye, target, f) for your own. render(cam, tod='afternoon'|'later'|'lamp'|'dusk', extra=[], door_open=1.0,
+    board='lines'|'circled', clean=False, scale=1) -> dict(img float RGB (ink applied), id, depth, P, N, outside (mask: the window and the
+    open door, where a street painter can replace the picture), objs). Lamp positions WS_LAMPS (light-pass glows: cam.pt(WS_LAMPS[i])).
+    Figures are painted by the shot (WS_HERO / WS_SEATS are where people belong; project with cam.pt and size with cam.rad).
+    board='circled' adds the big circle round the hero's box (22 on). clean=True: the bench tidied for the 'others gone home' shot.
+    hide=(id prefixes) leaves objects out (WS_TOP and WS_BENCH_HIGH hide the lamps by default: hide=() shows them).
+    Palette: PAL['ws_*'] (brown brick, warm wood, kraft pegboard, cream board, the amber lamp, the dusk window)."""
+    def __init__(self, clean=False):
+        self.obj = []
+        add = self.box
+        x0, x1, z0, z1, ty = WS_BENCH
+        add((x0, ty - .07, z0), (x1, ty, z1), PAL["ws_wood"], "benchtop", tex="wood")
+        for (xa, za) in ((x0 + .06, z0 + .06), (x1 - .14, z0 + .06), (x0 + .06, z1 - .14), (x1 - .14, z1 - .14)):
+            add((xa, 0, za), (xa + .08, ty - .07, za + .08), "#7a5234", "benchleg")
+        add((x0 + .1, .25, z0 + .1), (x1 - .1, .29, z1 - .1), "#8a6040", "benchshelf", tex="wood")
+        for k, (bx, bz) in enumerate(((x0 + .2, z0 + .4), (x0 + .7, z0 + .3), (x1 - .5, z1 - .6))):
+            add((bx, .29, bz), (bx + .35, .52, bz + .3), "#b08a58", "shelfbox%d" % k, tex="kraft")
+        # on the bench: the cardboard prototype, the small wheeled robot, a toolbox, a mug, a lamp-lit clutter of parts
+        if not clean:
+            add((2.35, ty, 2.55), (2.85, ty + .26, 2.95), "#c49a62", "proto", tex="kraft")
+            add((2.45, ty + .26, 2.62), (2.75, ty + .38, 2.85), "#b8905a", "proto2", tex="kraft")
+            add((3.05, ty + .05, 3.15), (3.35, ty + .2, 3.45), "#5a8aa8", "robot")
+            for (wx, wz) in ((3.03, 3.2), (3.37, 3.2), (3.03, 3.4), (3.37, 3.4)):
+                self.ell((wx, ty + .05, wz), (.025, .05, .05), "#2a2a30", "wheel")
+            self.ell((3.2, ty + .26, 3.3), (.06, .06, .06), "#d8d0c0", "robothead")
+            add((3.25, ty, 1.75), (3.6, ty + .18, 2.0), "#b84a3a", "toolbox")
+            add((2.2, ty, 3.6), (2.4, ty + .03, 3.9), "#d8c8a0", "papers")
+        self.ell((3.45, ty + .06, 2.9), (.05, .06, .05), "#e8e2d4", "mug")
+        # pendant lamps (shade ellipsoids + cords)
+        for i, (lx, ly, lz) in enumerate(WS_LAMPS):
+            self.ell((lx, ly + .06, lz), (.2, .12, .2), "#3a4a46", "lampshade%d" % i)
+            add((lx - .008, ly + .16, lz - .008), (lx + .008, WY, lz + .008), "#1a1a1a", "cord%d" % i)
+            self.ell((lx, ly - .02, lz), (.07, .05, .07), "#fff0c8", "bulb%d" % i)
+        # the whiteboard on the x=WX wall (frame + board)
+        z0b, z1b, y0b, y1b = WS_BOARD
+        add((WX - .05, y0b - .04, z0b - .04), (WX, y1b + .04, z1b + .04), "#9a9aa0", "boardframe")
+        add((WX - .06, y0b, z0b), (WX - .05, y1b, z1b), PAL["ws_board"], "board")
+        add((WX - .16, y0b - .08, z0b), (WX - .05, y0b - .04, z1b), "#9a9aa0", "boardtray")
+        # the pegboard on the x=0 wall
+        z0p, z1p, y0p, y1p = WS_PEG
+        add((0, y0p, z0p), (.03, y1p, z1p), PAL["ws_peg"], "peg", tex="peg")
+        rng = np.random.default_rng(4)
+        for k in range(14):   # tools hanging: thin boxes in tool colours
+            tz = z0p + .2 + k * (z1p - z0p - .4) / 13; tl = rng.uniform(.18, .4); ty0 = rng.uniform(y0p + .25, y1p - .45)
+            col = ("#c83a2a", "#3a3a40", "#d8a020", "#5a7a9a", "#8a5a3a")[k % 5]
+            add((.03, ty0, tz - .025), (.07, ty0 + tl, tz + .025), col, "tool%d" % k)
+        # shelves with boxes and jars on the far wall either side of the window
+        for (sx0, sx1) in ((.15, 1.45), (4.55, 5.85)):
+            for sy in (1.0, 1.55, 2.1):
+                add((sx0, sy, WZ - .38), (sx1, sy + .04, WZ), "#8a6040", "shelf", tex="wood")
+                x = sx0 + .05
+                while x < sx1 - .2:
+                    wd = rng.uniform(.12, .3); hh = rng.uniform(.12, .38)
+                    col = ("#b08a58", "#c8a06a", "#5a7a6a", "#a85a4a", "#d8c8a8", "#4a5a7a")[int(rng.integers(0, 6))]
+                    add((x, sy + .04, WZ - .33), (x + wd, sy + .04 + hh, WZ - .05), col, "shelfitem", tex="kraft" if col in ("#b08a58", "#c8a06a") else None)
+                    x += wd + rng.uniform(.02, .08)
+        # window frame + sill + mullions
+        x0w, x1w, y0w, y1w = WS_WIN
+        for a_, b_ in (((x0w - .08, y0w - .08, WZ - .06), (x1w + .08, y0w, WZ)), ((x0w - .08, y1w, WZ - .06), (x1w + .08, y1w + .08, WZ)),
+                       ((x0w - .08, y0w, WZ - .06), (x0w, y1w, WZ)), ((x1w, y0w, WZ - .06), (x1w + .08, y1w, WZ))):
+            add(a_, b_, "#5a3e2a", "winframe")
+        for k in (1, 2):
+            xm = x0w + (x1w - x0w) * k / 3; add((xm - .03, y0w, WZ - .04), (xm + .03, y1w, WZ), "#5a3e2a", "winframe")
+        add((x0w, (y0w + y1w) / 2 - .025, WZ - .04), (x1w, (y0w + y1w) / 2 + .025, WZ), "#5a3e2a", "winframe")
+        add((x0w - .15, y0w - .1, WZ - .25), (x1w + .15, y0w - .04, WZ), "#8a6040", "sill", tex="wood")
+        self.ell((x0w + .4, y0w + .02, WZ - .14), (.1, .12, .1), "#5a8a4a", "plant")
+        # the door (open inward on the near wall), its frame
+        dx0, dx1, dy0, dy1 = WS_DOOR_R
+        for a_, b_ in (((dx0 - .07, 0, 0), (dx0, dy1 + .07, .05)), ((dx1, 0, 0), (dx1 + .07, dy1 + .07, .05)), ((dx0 - .07, dy1, 0), (dx1 + .07, dy1 + .07, .05))):
+            add(a_, b_, "#5a3e2a", "doorframe")
+        # stools
+        for (sx, sz) in ((1.75, 2.3), (4.05, 2.0), (4.0, 3.4)):      # the near-end seats are painted by the shot (the hero's, the newcomer's)
+            self.ell((sx, .62, sz), (.2, .04, .2), "#6a4a34", "stool")
+            add((sx - .02, 0, sz - .02), (sx + .02, .6, sz + .02), "#3a3a40", "stoolleg")
+        self.clean = clean
+
+    def box(self, a, b, col, oid, tex=None):
+        self.obj.append(dict(kind="box", a=np.array(a, np.float32), b=np.array(b, np.float32), col=D.C(col), id=oid, tex=tex))
+    def ell(self, c, r, col, oid, tex=None):
+        self.obj.append(dict(kind="ell", c=np.array(c, np.float32), r=np.array(r, np.float32), col=D.C(col), id=oid, tex=tex))
+
+    def cam(self, name, **kw):
+        d = dict(WS_CAM_DEFS[name]); d.update(kw)
+        c = WSCam(name, d["eye"], d["target"], d["f"], up=d.get("up", (0, 1, 0)), cx=d.get("cx", 540.0), cy=d.get("cy", 960.0), roll=d.get("roll", 0.0))
+        c.hide = tuple(d.get("hide", ())); return c
+    def cam_at(self, eye, target, f=1000, **kw):
+        return WSCam("custom", eye, target, f, **kw)
+
+    rays = staticmethod(lambda cam, scale=1: _ws_rays(cam, scale))
+
+    def _rect(self, o, cam, sh, scale):
+        if o["kind"] == "box":
+            A, B = o["a"], o["b"]; cs = [(x, y, z) for x in (A[0], B[0]) for y in (A[1], B[1]) for z in (A[2], B[2])]
+        else:
+            c, r = o["c"], o["r"]; cs = [(c[0] + sx * r[0], c[1] + sy * r[1], c[2] + sz * r[2]) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        pts = []
+        for q in cs:
+            if cam.depth(q) < .05: return (0, 0, sh[1], sh[0])
+            pts.append(cam.pt(q))
+        xs = [p[0] / scale for p in pts]; ys = [p[1] / scale for p in pts]
+        x0, x1 = int(max(0, min(xs) - 3)), int(min(sh[1], max(xs) + 4)); y0, y1 = int(max(0, min(ys) - 3)), int(min(sh[0], max(ys) + 4))
+        if x0 >= x1 or y0 >= y1: return None
+        return (x0, y0, x1, y1)
+
+    def trace(self, O, d, extra=(), cam=None, scale=1):
+        sh = d.shape[:2]
+        tbest = np.full(sh, np.inf, np.float32); idb = np.full(sh, -1, np.int32); Nb = np.zeros(sh + (3,), np.float32)
+        objs = self.obj + list(extra)
+        for i, o in enumerate(objs):
+            R_ = self._rect(o, cam, sh, scale) if cam is not None else (0, 0, sh[1], sh[0])
+            if R_ is None: continue
+            x0, y0, x1, y1 = R_
+            dd = d[y0:y1, x0:x1]; tb = tbest[y0:y1, x0:x1]
+            if o["kind"] == "box":
+                inv = 1.0 / np.where(np.abs(dd) < 1e-7, 1e-7, dd)
+                t1 = (o["a"] - O) * inv; t2 = (o["b"] - O) * inv
+                tmin = np.minimum(t1, t2); tmax = np.maximum(t1, t2)
+                tn = tmin.max(axis=2); tf = tmax.min(axis=2)
+                hit = (tf >= np.maximum(tn, 1e-4)) & (tn > 1e-4) & (tn < tb)
+                if not hit.any(): continue
+                ax = tmin.argmax(axis=2)
+                n = np.zeros(hit.shape + (3,), np.float32)
+                for k in range(3): n[..., k] = np.where(hit & (ax == k), -np.sign(dd[..., k]), 0)
+                tt = tn
+            else:
+                c, r = o["c"], o["r"]
+                Oc = (O - c) / r; dc = dd / r
+                A = (dc * dc).sum(2); B = 2 * (Oc[None, None, :] * dc).sum(2); Cc = (Oc * Oc).sum() - 1
+                disc = B * B - 4 * A * Cc; ok = disc > 0
+                tt = np.where(ok, (-B - np.sqrt(np.maximum(disc, 0))) / (2 * A), np.inf)
+                hit = ok & (tt > 1e-4) & (tt < tb)
+                if not hit.any(): continue
+                Pp = O + dd * np.where(hit, tt, 0)[..., None]
+                n = (Pp - c) / (r * r); n /= np.linalg.norm(n, axis=2, keepdims=True) + 1e-9
+            tbest[y0:y1, x0:x1] = np.where(hit, tt, tb)
+            idb[y0:y1, x0:x1] = np.where(hit, i, idb[y0:y1, x0:x1])
+            Nb[y0:y1, x0:x1] = np.where(hit[..., None], n, Nb[y0:y1, x0:x1])
+        return tbest, idb, Nb, objs
+
+    def render(self, cam, tod="afternoon", extra=(), scale=1, board="lines", door_open=1.0, lamp=None, sun_k=1.0, hide=None):
+        T = WS_TOD[tod]; self._board = board
+        hide = tuple(getattr(cam, "hide", ())) if hide is None else tuple(hide)
+        saved = self.obj
+        if hide: self.obj = [o for o in self.obj if not str(o["id"]).startswith(hide)]
+        try: return self._render(cam, T, extra, scale, board, door_open, lamp, sun_k)
+        finally: self.obj = saved
+
+    def _render(self, cam, T, extra, scale, board, door_open, lamp, sun_k):
+        d = _ws_rays(cam, scale); O = np.array(cam.e, np.float32); sh = d.shape[:2]
+        inv = 1.0 / np.where(np.abs(d) < 1e-7, 1e-7, d)
+        t1 = (np.array([0, 0, 0], np.float32) - O) * inv; t2 = (np.array([WX, WY, WZ], np.float32) - O) * inv
+        tmax = np.maximum(t1, t2); tf = tmax.min(axis=2); ax = tmax.argmin(axis=2)
+        wall_t = tf; P_w = O + d * tf[..., None]
+        # ids: 100 floor, 101 ceiling, 102 peg wall x=0, 103 board wall x=WX, 104 door wall z=0, 105 window wall z=WZ
+        wid = np.where(ax == 1, np.where(d[..., 1] < 0, 100, 101), np.where(ax == 0, np.where(d[..., 0] < 0, 102, 103), np.where(d[..., 2] < 0, 104, 105))).astype(np.int32)
+        wall_N = np.zeros(sh + (3,), np.float32)
+        for idv, n in ((100, (0, 1, 0)), (101, (0, -1, 0)), (102, (1, 0, 0)), (103, (-1, 0, 0)), (104, (0, 0, 1)), (105, (0, 0, -1))):
+            wall_N[wid == idv] = n
+        x0, x1, y0, y1 = WS_WIN
+        hole = (wid == 105) & (P_w[..., 0] > x0) & (P_w[..., 0] < x1) & (P_w[..., 1] > y0) & (P_w[..., 1] < y1)
+        dx0, dx1, dy0, dy1 = WS_DOOR_R
+        dhole = (wid == 104) & (P_w[..., 0] > dx0) & (P_w[..., 0] < dx1 - (dx1 - dx0) * (1 - door_open)) & (P_w[..., 1] < dy1)
+        holes = hole | dhole
+        outside_rgb = self._outside(O, d, T)
+        tb, ib, Nb, objs = self.trace(O, d, extra, cam=cam, scale=scale)
+        base_t = np.where(holes, np.inf, wall_t)
+        use_obj = tb < base_t
+        t_all = np.where(use_obj, tb, np.where(holes, 60.0, wall_t))
+        P = O + d * np.minimum(t_all, 1e5)[..., None]
+        N = np.where(use_obj[..., None], Nb, wall_N)
+        ids = np.where(use_obj, ib, np.where(holes, 1200, wid))
+        alb = np.where((~use_obj & ~holes)[..., None], self._wall_albedo(P, wid, board, door_open), 0).astype(np.float32)
+        for i, o in enumerate(objs):
+            sel = use_obj & (ib == i)
+            if sel.any(): alb[sel] = self._obj_albedo(o, P[sel], N[sel])
+        lit = self._light(P, N, T, lamp, sun_k)
+        rgb = alb * lit
+        # the lamp bulbs and shades glow (unlit by the room light)
+        for i, o in enumerate(objs):
+            if str(o["id"]).startswith("bulb"):
+                sel = use_obj & (ib == i)
+                k = (T["lamp"] if lamp is None else lamp)
+                rgb[sel] = np.array([1.0, .9, .66], np.float32) * min(1.0, .45 + .4 * k)
+        gl = holes & ~use_obj
+        rgb = np.where(gl[..., None], outside_rgb, rgb)
+        rgb = np.where((hole & ~use_obj)[..., None], rgb * .9 + np.array(D.C(T["sky"][1]), np.float32) * .06, rgb)
+        idm = ids.astype(np.float32); e = np.zeros(sh, np.float32)
+        for dy_, dx_ in ((0, 1), (1, 0)):
+            a2 = np.roll(np.roll(idm, -dy_, 0), -dx_, 1); n2 = np.roll(np.roll(N, -dy_, 0), -dx_, 1)
+            crease = (N * n2).sum(2) < .7
+            jump = np.abs(np.roll(np.roll(t_all, -dy_, 0), -dx_, 1) - t_all) > .08 * np.minimum(t_all, 50)
+            e = np.maximum(e, ((idm != a2) | crease | jump).astype(np.float32))
+        e[-1, :] = 0; e[:, -1] = 0
+        if scale > 1:
+            rgb = cv2.resize(rgb, (W, H), interpolation=cv2.INTER_LINEAR); e = cv2.resize(e, (W, H), interpolation=cv2.INTER_LINEAR)
+            t_all = cv2.resize(t_all, (W, H), interpolation=cv2.INTER_NEAREST); ids = cv2.resize(ids.astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST).astype(np.int32)
+            P = cv2.resize(P, (W, H), interpolation=cv2.INTER_NEAREST); N = cv2.resize(N, (W, H), interpolation=cv2.INTER_NEAREST)
+            gl = cv2.resize(gl.astype(np.float32), (W, H)) > .5
+        wpx = np.clip(4.2 / np.maximum(np.minimum(t_all, 30), .5) ** .5, 1.2, 3.6)
+        ed = cv2.GaussianBlur(cv2.dilate(e, np.ones((2, 2), np.uint8)), (0, 0), .7) * np.clip(wpx / 2.4, .5, 1.2)
+        ink = np.clip(ed, 0, 1)[..., None]
+        ink_col = rgb * .28 + np.array([.06, .04, .06], np.float32)
+        rgb = rgb * (1 - ink * .85) + ink_col * ink * .85
+        return dict(img=np.clip(rgb, 0, 1).astype(np.float32), id=ids, depth=t_all, P=P, N=N, objs=objs, outside=gl.astype(np.float32))
+
+    def _wall_albedo(self, P, wid, board, door_open):
+        x, y, z = P[..., 0], P[..., 1], P[..., 2]
+        out = np.zeros(P.shape, np.float32)
+        # floor: warm concrete with soft blotches, board seams of an old plank floor near the walls, sawdust specks
+        blot = .9 + .06 * np.sin(x * 2.1 + z * 1.3) + .04 * np.sin(x * 5.3 - z * 4.1)
+        bi = np.floor(z / .18).astype(np.int64); off = _hash(bi) * 1.4
+        bj = np.floor((x + off) / 1.3).astype(np.int64)
+        v = .84 + .16 * _hash(bi * 31 + bj * 7)
+        floor = np.array(D.C("#9a7250"), np.float32) * (v * blot)[..., None]
+        seam = (np.abs(z / .18 - np.round(z / .18)) < .05) | (np.abs((x + off) / 1.3 - np.round((x + off) / 1.3)) < .006)
+        floor = np.where(seam[..., None], floor * .6, floor)
+        dust = (_hash(np.floor(x * 60).astype(np.int64) * 7919 + np.floor(z * 60).astype(np.int64)) > .985)
+        floor = np.where(dust[..., None], np.array(D.C("#e8c898"), np.float32), floor)
+        # walls: warm brown brick
+        def brick(u, yy, base):
+            row = np.floor(yy / .085).astype(np.int64); o_ = (row % 2) * .12
+            ci = np.floor((u + o_) / .24).astype(np.int64)
+            vv = .8 + .2 * _hash(row * 131 + ci * 17)
+            b = np.array(D.C(base), np.float32) * vv[..., None]
+            mort = (np.abs(yy / .085 - np.round(yy / .085)) < .1) | (np.abs((u + o_) / .24 - np.round((u + o_) / .24)) < .04)
+            return np.where(mort[..., None], np.array(D.C("#c8a888"), np.float32) * .9, b)
+        wall_peg = brick(z, y, PAL["ws_wall"]); wall_board = brick(z, y, "#9a6a48"); wall_nz = brick(x, y, PAL["ws_wall"])
+        ceil = np.array(D.C("#5a4638"), np.float32) * (.9 + .1 * (np.abs(x % 1.2 - .6) > .05))[..., None]
+        out = np.where((wid == 100)[..., None], floor, out)
+        out = np.where((wid == 101)[..., None], ceil, out)
+        out = np.where((wid == 102)[..., None], wall_peg, out)
+        out = np.where((wid == 103)[..., None], wall_board, out)
+        out = np.where(((wid == 104) | (wid == 105))[..., None], wall_nz, out)
+        # the board's content: lines only (boxes, arrows, wavy 'words'), the big circle from shot 22 on
+        z0b, z1b, y0b, y1b = WS_BOARD
+        onb = (wid == 103) & (z > z0b) & (z < z1b) & (y > y0b) & (y < y1b)
+        return out
+
+    def _obj_albedo(self, o, P, N):
+        col = np.array(o["col"], np.float32); n = P.shape[0]
+        out = np.broadcast_to(col, (n, 3)).copy()
+        tex = o.get("tex"); oid = o["id"]
+        if tex == "wood":
+            bz = np.floor(P[:, 0] / .2).astype(np.int64)
+            g = .93 + .07 * np.sin(P[:, 0] * 160 + 2.0 * np.sin(P[:, 2] * 2.3 + bz * 1.7)) + .03 * np.sin(P[:, 0] * 31 + bz)
+            g = g * (.88 + .12 * _hash(bz * 13 + 5))
+            seam = (np.abs(P[:, 0] / .2 - np.round(P[:, 0] / .2)) < .03) & (N[:, 1] > .5)
+            out *= np.where(seam, .62, g)[:, None]
+            if oid == "benchtop":   # old marks on the top: rings, scorch dots, pencil lines
+                ring = np.abs(np.hypot(P[:, 0] - 3.3, P[:, 2] - 1.5) - .06) < .006
+                scorch = _hash(np.floor(P[:, 0] * 40).astype(np.int64) * 977 + np.floor(P[:, 2] * 40).astype(np.int64)) > .992
+                out = np.where((ring | scorch)[:, None], out * .55, out)
+        elif tex == "kraft":
+            g = .9 + .1 * np.sin(P[:, 0] * 90 + P[:, 1] * 70 + P[:, 2] * 50)
+            out *= g[:, None]
+            tape = (np.abs(P[:, 1] - (o["b"][1] + o["a"][1]) / 2) < .015) if o["kind"] == "box" else np.zeros(n, bool)
+            out = np.where(tape[:, None], np.array(D.C("#d8c8a0"), np.float32), out)
+        elif tex == "peg":
+            hz = (np.abs((P[:, 2] * 25) % 1 - .5) < .14) & (np.abs((P[:, 1] * 25) % 1 - .5) < .14)
+            out = np.where(hz[:, None], out * .45, out * (.95 + .05 * np.sin(P[:, 2] * 7)[:, None]))
+        if oid == "board":
+            z, y = P[:, 2], P[:, 1]
+            z0b, z1b, y0b, y1b = WS_BOARD
+            u = (z - z0b) / (z1b - z0b); v = (y - y0b) / (y1b - y0b)
+            ink = np.zeros(n, bool)
+            for (bu, bv, bw, bh) in ((.08, .62, .22, .22), (.42, .62, .2, .22), (.72, .62, .2, .22), (.42, .16, .22, .22)):
+                inb = (u > bu) & (u < bu + bw) & (v > bv) & (v < bv + bh)
+                edge = inb & ((u < bu + .008) | (u > bu + bw - .008) | (v < bv + .015) | (v > bv + bh - .015))
+                ink |= edge
+                wav = inb & (np.abs(v - (bv + bh * .5) - .02 * np.sin(u * 160)) < .01) & (u > bu + .03) & (u < bu + bw - .03)
+                ink |= wav
+            for (a_, b_) in (((.19, .62), (.5, .38)), ((.52, .62), (.53, .38)), ((.82, .62), (.58, .38))):
+                t = np.clip(((u - a_[0]) * (b_[0] - a_[0]) + (v - a_[1]) * (b_[1] - a_[1])) / ((b_[0] - a_[0]) ** 2 + (b_[1] - a_[1]) ** 2), 0, 1)
+                dd = np.hypot(u - (a_[0] + t * (b_[0] - a_[0])), (v - (a_[1] + t * (b_[1] - a_[1]))) * .55)
+                ink |= dd < .006
+            out = np.where(ink[:, None], np.array(D.C("#2a3a7a"), np.float32), out * (.94 + .06 * (1 - v)[:, None]))
+            if getattr(self, "_board", "lines") == "circled":
+                dd = np.abs(np.hypot((u - .53) / .2, (v - .27) / .2) - 1)
+                out = np.where((dd < .035)[:, None], np.array(D.C("#c83a2a"), np.float32), out)
+        return out
+
+    def _outside(self, O, d, T):
+        """the street seen through the window / door: sky gradient + the facade across (warm windows); B paints the real street for 30"""
+        sky0, sky1 = np.array(D.C(T["sky"][0]), np.float32), np.array(D.C(T["sky"][1]), np.float32)
+        t = np.clip(d[..., 1] * 1.6 + .25, 0, 1)[..., None]
+        sky = sky0 * (1 - t) + sky1 * t
+        amb = np.array(T["out_amb"], np.float32)
+        out = sky.copy()
+        for zf, sign in ((WZ + 7.0, 1), (-7.0, -1)):
+            tz = (zf - O[2]) / np.where(np.abs(d[..., 2]) < 1e-6, 1e-6, d[..., 2])
+            Pz = O + d * tz[..., None]
+            fac = (tz > 0) & (Pz[..., 1] < 7.0)
+            x, y = Pz[..., 0], Pz[..., 1]
+            row = np.floor(y / .09).astype(np.int64); col_i = np.floor((x + (row % 2) * .12) / .25).astype(np.int64)
+            base = np.array(D.C("#7a6a7a" if sign > 0 else "#6a7a8a"), np.float32) * (.86 + .14 * _hash(row * 131 + col_i * 17))[..., None]
+            wx = (x % 2.6); wy = (y % 3.0)
+            win = (wx > .5) & (wx < 1.9) & (wy > 1.0) & (wy < 2.4)
+            glow = np.array(D.C("#ffc070"), np.float32) * (.75 + .25 * _hash(np.floor(x / 2.6).astype(np.int64) * 7 + np.floor(y / 3).astype(np.int64)))[..., None]
+            f = np.where(win[..., None], glow, base * amb)
+            gnd = (y < 0)
+            f = np.where(gnd[..., None], np.array(D.C("#4a4650"), np.float32) * amb, f)
+            out = np.where(fac[..., None], f, out)
+        return out
+
+    def _light(self, P, N, T, lamp, sun_k):
+        amb = np.array(T["amb"], np.float32)
+        lit = amb * (.8 + .2 * np.clip(P[..., 1:2] / WY, 0, 1)) * (.9 + .1 * N[..., 1:2])
+        def point(pos, col, k, rad=1.6):
+            v = np.array(pos, np.float32) - P; dist = np.linalg.norm(v, axis=2, keepdims=True) + 1e-6
+            ndl = np.clip(((N * v).sum(2, keepdims=True) / dist) * .8 + .2, 0, 1)
+            return np.array(col, np.float32) * k * ndl / (1 + (dist / rad) ** 2)
+        wc, wk = T["win"]
+        x0, x1, y0, y1 = WS_WIN
+        for px in (x0 + .4, (x0 + x1) / 2, x1 - .4):
+            lit = lit + point((px, (y0 + y1) / 2, WZ - .2), wc, wk * .5, rad=2.4)
+        lk = T["lamp"] if lamp is None else lamp
+        if lk:
+            for (lx, ly, lz) in WS_LAMPS:
+                # the shade throws the light DOWN: a cone toward the bench
+                v = np.array((lx, ly, lz), np.float32) - P
+                cone = np.clip((v[..., 1] / (np.linalg.norm(v, axis=2) + 1e-6) - .35) / .4, 0, 1)[..., None]
+                lit = lit + point((lx, ly - .05, lz), (1.0, .7, .4), lk * .9, rad=1.3) * (.25 + .75 * cone)
+        if T["sun"] is not None and sun_k:
+            s = np.array(T["sun"], np.float32); s /= np.linalg.norm(s)
+            tw = (WZ - P[..., 2]) / -s[2]
+            Q = P - s * tw[..., None]
+            inw = (tw > 0) & (Q[..., 0] > x0) & (Q[..., 0] < x1) & (Q[..., 1] > y0) & (Q[..., 1] < y1)
+            mull = np.zeros_like(inw)
+            for k in (1, 2): mull |= np.abs(Q[..., 0] - (x0 + (x1 - x0) * k / 3)) < .035
+            mull |= np.abs(Q[..., 1] - (y0 + y1) / 2) < .03
+            ndl = np.clip(-(N * s).sum(2), 0, 1)
+            patch = cv2.GaussianBlur((inw & ~mull).astype(np.float32) * ndl, (0, 0), 2)
+            lit = lit + np.array(wc, np.float32) * patch[..., None] * 1.1 * sun_k
+        return lit
+
+def _ws_rays(cam, scale=1):
+    h, w = H // scale, W // scale
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    xx = (xx + .5) * scale; yy = (yy + .5) * scale
+    d = (cam.fwd[None, None, :] * cam.f + cam.r[None, None, :] * (xx - cam.cx)[..., None] - cam.u[None, None, :] * (yy - cam.cy)[..., None]).astype(np.float32)
+    d /= np.linalg.norm(d, axis=2, keepdims=True)
+    return d

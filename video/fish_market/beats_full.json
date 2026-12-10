@@ -1,0 +1,10497 @@
+{
+ "meta": {
+  "fps": 60,
+  "on": 1,
+  "shotlist": "shotlist_full.json",
+  "shotlist_version": "full-v1 (built on the Memer's meme_plan.md + lead decisions: hero male, newcomer woman in the close, 1.2 s beat after 'sticks.', MY 5-YEAR PLAN the only prop text, G6b drops first, G8 one continuous pan, cheerful market, quiet zone from 'So before', one Mas & Moretti tag over 30.0-34.3 s, standard UNLEARN card from 3189; G10 payoff moved to 'It just sticks.')",
+  "frames": [
+   0,
+   3347
+  ],
+  "end_card": 3189,
+  "made_by": "Choreographer, work/choreo/make_beats_full.py, 2026-12-10",
+  "rules": "every change keyed drawing -> drawing_b with blend 0 -> 1 (blend >= .5 = drawing B on screen); swaps 2 f with .5 on the landing frame and a blend settle 1.04-1.06 -> 1 over 4-6 f; eased moves in_out 8-14 f where the notes say 'eased' (lerp by blend); jokes S+1 on the stressed vowel, other beats S-1; the payoff (24) on 'sticks' S+1, settled to the calm smile by 2381; quiet 2441-3188: eased only, no overshoot, no gag; linear camera drift >= 0.5 px a frame on every shot; breath 2-3 px / 120-150 f; blinks 3 f; no size keys, no shake, hard cuts; end = the standard card (no beats)"
+ },
+ "shots": {
+  "1": {
+   "camera": [
+    {
+     "f": 0,
+     "scale": 1.148003,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.0
+    },
+    {
+     "f": 1,
+     "scale": 1.144524,
+     "cx": 560,
+     "cy": 900,
+     "rack": 4.4e-05,
+     "ease": "linear"
+    },
+    {
+     "f": 2,
+     "scale": 1.141161,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.000351,
+     "ease": "linear"
+    },
+    {
+     "f": 3,
+     "scale": 1.137911,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.001185,
+     "ease": "linear"
+    },
+    {
+     "f": 4,
+     "scale": 1.134772,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.002809,
+     "ease": "linear"
+    },
+    {
+     "f": 5,
+     "scale": 1.131741,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.005487,
+     "ease": "linear"
+    },
+    {
+     "f": 6,
+     "scale": 1.128816,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.009481,
+     "ease": "linear"
+    },
+    {
+     "f": 7,
+     "scale": 1.125992,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.015056,
+     "ease": "linear"
+    },
+    {
+     "f": 8,
+     "scale": 1.12327,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.022475,
+     "ease": "linear"
+    },
+    {
+     "f": 9,
+     "scale": 1.120644,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.032,
+     "ease": "linear"
+    },
+    {
+     "f": 10,
+     "scale": 1.118113,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.043896,
+     "ease": "linear"
+    },
+    {
+     "f": 11,
+     "scale": 1.115675,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.058425,
+     "ease": "linear"
+    },
+    {
+     "f": 12,
+     "scale": 1.113326,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.075852,
+     "ease": "linear"
+    },
+    {
+     "f": 13,
+     "scale": 1.111064,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.096439,
+     "ease": "linear"
+    },
+    {
+     "f": 14,
+     "scale": 1.108886,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.12045,
+     "ease": "linear"
+    },
+    {
+     "f": 15,
+     "scale": 1.10679,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.148148,
+     "ease": "linear"
+    },
+    {
+     "f": 16,
+     "scale": 1.104773,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.179797,
+     "ease": "linear"
+    },
+    {
+     "f": 17,
+     "scale": 1.102832,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.21566,
+     "ease": "linear"
+    },
+    {
+     "f": 18,
+     "scale": 1.100965,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.256,
+     "ease": "linear"
+    },
+    {
+     "f": 19,
+     "scale": 1.099169,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.301081,
+     "ease": "linear"
+    },
+    {
+     "f": 20,
+     "scale": 1.097442,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.351166,
+     "ease": "linear"
+    },
+    {
+     "f": 21,
+     "scale": 1.09578,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.406519,
+     "ease": "linear"
+    },
+    {
+     "f": 22,
+     "scale": 1.094182,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.467402,
+     "ease": "linear"
+    },
+    {
+     "f": 23,
+     "scale": 1.092644,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.532598,
+     "ease": "linear"
+    },
+    {
+     "f": 24,
+     "scale": 1.091164,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.593481,
+     "ease": "linear"
+    },
+    {
+     "f": 25,
+     "scale": 1.08974,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.648834,
+     "ease": "linear"
+    },
+    {
+     "f": 26,
+     "scale": 1.088368,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.698919,
+     "ease": "linear"
+    },
+    {
+     "f": 27,
+     "scale": 1.087046,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.744,
+     "ease": "linear"
+    },
+    {
+     "f": 28,
+     "scale": 1.085772,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.78434,
+     "ease": "linear"
+    },
+    {
+     "f": 29,
+     "scale": 1.084542,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.820203,
+     "ease": "linear"
+    },
+    {
+     "f": 30,
+     "scale": 1.083355,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.851852,
+     "ease": "linear"
+    },
+    {
+     "f": 31,
+     "scale": 1.082207,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.87955,
+     "ease": "linear"
+    },
+    {
+     "f": 32,
+     "scale": 1.081096,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.903561,
+     "ease": "linear"
+    },
+    {
+     "f": 33,
+     "scale": 1.080019,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.924148,
+     "ease": "linear"
+    },
+    {
+     "f": 34,
+     "scale": 1.078973,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.941575,
+     "ease": "linear"
+    },
+    {
+     "f": 35,
+     "scale": 1.077957,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.956104,
+     "ease": "linear"
+    },
+    {
+     "f": 36,
+     "scale": 1.076967,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.968,
+     "ease": "linear"
+    },
+    {
+     "f": 37,
+     "scale": 1.076001,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.977525,
+     "ease": "linear"
+    },
+    {
+     "f": 38,
+     "scale": 1.075056,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.984944,
+     "ease": "linear"
+    },
+    {
+     "f": 39,
+     "scale": 1.074129,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.990519,
+     "ease": "linear"
+    },
+    {
+     "f": 40,
+     "scale": 1.073218,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.994513,
+     "ease": "linear"
+    },
+    {
+     "f": 41,
+     "scale": 1.07232,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.997191,
+     "ease": "linear"
+    },
+    {
+     "f": 42,
+     "scale": 1.071433,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.998815,
+     "ease": "linear"
+    },
+    {
+     "f": 43,
+     "scale": 1.070554,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.999649,
+     "ease": "linear"
+    },
+    {
+     "f": 44,
+     "scale": 1.06968,
+     "cx": 560,
+     "cy": 900,
+     "rack": 0.999956,
+     "ease": "linear"
+    },
+    {
+     "f": 45,
+     "scale": 1.068808,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 46,
+     "scale": 1.067937,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 47,
+     "scale": 1.067066,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 48,
+     "scale": 1.066195,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 49,
+     "scale": 1.065324,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 50,
+     "scale": 1.064453,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 51,
+     "scale": 1.063582,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 52,
+     "scale": 1.062711,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 53,
+     "scale": 1.06184,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 54,
+     "scale": 1.060969,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 55,
+     "scale": 1.060098,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 56,
+     "scale": 1.059227,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 57,
+     "scale": 1.058356,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 58,
+     "scale": 1.057485,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 59,
+     "scale": 1.056614,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 60,
+     "scale": 1.055743,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 61,
+     "scale": 1.054872,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 62,
+     "scale": 1.054001,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 63,
+     "scale": 1.05313,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 64,
+     "scale": 1.052259,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 65,
+     "scale": 1.051388,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 66,
+     "scale": 1.050518,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 67,
+     "scale": 1.049647,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 68,
+     "scale": 1.048776,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 69,
+     "scale": 1.047905,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 70,
+     "scale": 1.047034,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 71,
+     "scale": 1.046163,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 72,
+     "scale": 1.045292,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 73,
+     "scale": 1.044421,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 74,
+     "scale": 1.04355,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 75,
+     "scale": 1.042679,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 76,
+     "scale": 1.041808,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 77,
+     "scale": 1.040937,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 78,
+     "scale": 1.040066,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 79,
+     "scale": 1.039195,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 80,
+     "scale": 1.038324,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 81,
+     "scale": 1.037453,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 82,
+     "scale": 1.036582,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 83,
+     "scale": 1.035711,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 84,
+     "scale": 1.03484,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 85,
+     "scale": 1.033969,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 86,
+     "scale": 1.033098,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 87,
+     "scale": 1.032227,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 88,
+     "scale": 1.031356,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 89,
+     "scale": 1.030485,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 90,
+     "scale": 1.029614,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 91,
+     "scale": 1.028743,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 92,
+     "scale": 1.027872,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 93,
+     "scale": 1.027001,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 94,
+     "scale": 1.02613,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 95,
+     "scale": 1.025259,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 96,
+     "scale": 1.024388,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 97,
+     "scale": 1.023517,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 98,
+     "scale": 1.022646,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 99,
+     "scale": 1.021775,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 100,
+     "scale": 1.020904,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 101,
+     "scale": 1.020033,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 102,
+     "scale": 1.019162,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 103,
+     "scale": 1.018291,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 104,
+     "scale": 1.01742,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 105,
+     "scale": 1.016549,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 106,
+     "scale": 1.015678,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 107,
+     "scale": 1.014807,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 108,
+     "scale": 1.013936,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 109,
+     "scale": 1.013065,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 110,
+     "scale": 1.012194,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 111,
+     "scale": 1.011323,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 112,
+     "scale": 1.010452,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 113,
+     "scale": 1.009581,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 114,
+     "scale": 1.00871,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 115,
+     "scale": 1.007839,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 116,
+     "scale": 1.006968,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 117,
+     "scale": 1.006097,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 118,
+     "scale": 1.005226,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 119,
+     "scale": 1.004355,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 120,
+     "scale": 1.003484,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 121,
+     "scale": 1.002613,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 122,
+     "scale": 1.001742,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 123,
+     "scale": 1.000871,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 124,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 900,
+     "rack": 1.0,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "statue_34L_low",
+       "drawing_b": "statue_34L_low",
+       "blend": 0.0
+      }
+     ]
+    },
+    "fishmonger": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "lift_smile",
+       "drawing_b": "lift_smile",
+       "blend": 0.0
+      },
+      {
+       "f": 89,
+       "drawing": "lift_smile",
+       "drawing_b": "slap",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 91,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'MOR-ning': the slap"
+      },
+      {
+       "f": 97,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "crowd": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "shoppers_pass",
+       "drawing_b": "shoppers_pass",
+       "blend": 0.0,
+       "pass": 0.0
+      },
+      {
+       "f": 89,
+       "drawing": "shoppers_pass",
+       "drawing_b": "squeeze",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 90,
+       "pass": 0.0
+      },
+      {
+       "f": 91,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 120,
+       "pass": 1.0,
+       "ease": "linear",
+       "why": "the shopper squeezes past, 30 f"
+      }
+     ]
+    },
+    "fish": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "near_profile_eye",
+       "drawing_b": "near_profile_eye",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:fishmonger",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 168.0,
+     "f0": 0,
+     "f1": 84,
+     "why": "breath (smooth px), 1 half-cycles of 84.0 f"
+    },
+    {
+     "target": "actor:fishmonger",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 54.0,
+     "f0": 98,
+     "f1": 125,
+     "why": "breath (smooth px), 1 half-cycles of 27.0 f"
+    },
+    {
+     "target": "light",
+     "channel": "glitter",
+     "kind": "sine",
+     "amp": 0.1,
+     "period": 47,
+     "f0": 0,
+     "f1": 125,
+     "why": "ice glitter +-0.1"
+    }
+   ],
+   "f0": 0,
+   "f1": 125
+  },
+  "2": {
+   "camera": [
+    {
+     "f": 125,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 900
+    },
+    {
+     "f": 184,
+     "ease": "linear",
+     "scale": 1.051388,
+     "cx": 560,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 125,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 125,
+       "drawing": "statue_34L_low",
+       "drawing_b": "statue_34L_low",
+       "blend": 0.0
+      }
+     ]
+    },
+    "fishmonger": {
+     "on": 1,
+     "on_from": 125,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 125,
+       "drawing": "shutter_pull",
+       "drawing_b": "shutter_pull",
+       "blend": 0.0
+      },
+      {
+       "f": 144,
+       "drawing": "shutter_pull",
+       "drawing_b": "shutter_stare_blink",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 146,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "he stops and turns to the hero"
+      },
+      {
+       "f": 150,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 157,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "bulb": {
+     "on": 1,
+     "on_from": 125,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 125,
+       "drawing": "swing",
+       "drawing_b": "swing",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:fishmonger",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 18.0,
+     "f0": 125,
+     "f1": 143,
+     "why": "shutter pull bob 2 px (ends on a zero)"
+    },
+    {
+     "target": "actor:bulb",
+     "channel": "rot_add",
+     "kind": "sine",
+     "amp": 6.0,
+     "period": 90,
+     "f0": 125,
+     "f1": 185,
+     "why": "the bulb swings 6 deg, 90 f",
+     "phase": 1.5707963267948966
+    }
+   ],
+   "f0": 125,
+   "f1": 185
+  },
+  "3": {
+   "camera": [
+    {
+     "f": 185,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "f": 286,
+     "ease": "linear",
+     "scale": 1.088011,
+     "cx": 540,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 185,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 185,
+       "drawing": "handsup_34R",
+       "drawing_b": "handsup_34R",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 256,
+       "pupil": 0.0
+      },
+      {
+       "f": 259,
+       "drawing": "handsup_34R",
+       "drawing_b": "handsup_lookdown",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 262,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes lead 3 f"
+      },
+      {
+       "f": 271,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the slow look down at the drop"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 225,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "fish": {
+     "on": 1,
+     "on_from": 185,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 185,
+       "drawing": "held_by_monger",
+       "drawing_b": "held_by_monger",
+       "blend": 0.0,
+       "drop": 0.0
+      },
+      {
+       "f": 208,
+       "drawing": "held_by_monger",
+       "drawing_b": "slap_flick",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 210,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 219,
+       "drop": 0.0
+      },
+      {
+       "f": 237,
+       "drop": 1.0,
+       "ease": "linear",
+       "why": "the drop arcs up and lands, 18 f (uniform t on the parabola)"
+      }
+     ]
+    },
+    "notebook": {
+     "on": 1,
+     "on_from": 185,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 185,
+       "drawing": "clean_under_arm",
+       "drawing_b": "clean_under_arm",
+       "blend": 0.0,
+       "splash": 0.0
+      },
+      {
+       "f": 236,
+       "drawing": "clean_under_arm",
+       "drawing_b": "drop",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 237,
+       "splash": 0.0
+      },
+      {
+       "f": 238,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "'THING': the drop lands"
+      },
+      {
+       "f": 249,
+       "splash": 1.0,
+       "ease": "out_cubic",
+       "why": "splash ring"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_proverb",
+     "type": "source_tag",
+     "text": "Based on an old proverb",
+     "f_in": 200,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 287
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 102.0,
+     "f0": 185,
+     "f1": 287,
+     "why": "breath (smooth px), 2 half-cycles of 51.0 f"
+    },
+    {
+     "target": "actor:fish",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 6,
+     "f0": 209,
+     "f1": 221,
+     "why": "3 flick drawings on twos, twice, then still"
+    }
+   ],
+   "f0": 185,
+   "f1": 287
+  },
+  "4": {
+   "camera": [
+    {
+     "f": 287,
+     "scale": 1.123956,
+     "cx": 540,
+     "cy": 860
+    },
+    {
+     "f": 430,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 287,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 287,
+       "drawing": "enter_34R_high",
+       "drawing_b": "enter_34R_high",
+       "blend": 0.0
+      },
+      {
+       "f": 356,
+       "drawing": "enter_34R_high",
+       "drawing_b": "sleeve_sniff",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 358,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'HOME': the sleeve sniff"
+      },
+      {
+       "f": 364,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 388,
+       "drawing": "sleeve_sniff",
+       "drawing_b": "shrug_blank",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 390,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "the blank shrug, in the pause"
+      },
+      {
+       "f": 396,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 317,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "dog": {
+     "on": 1,
+     "on_from": 287,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 287,
+       "drawing": "rug_lift_head",
+       "drawing_b": "rug_lift_head",
+       "blend": 0.0
+      },
+      {
+       "f": 341,
+       "drawing": "rug_lift_head",
+       "drawing_b": "jumpup_sniff",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 343,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'STINK': up on its hind legs"
+      },
+      {
+       "f": 349,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "mum": {
+     "on": 1,
+     "on_from": 287,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 287,
+       "drawing": "sofa_phone",
+       "drawing_b": "sofa_phone",
+       "blend": 0.0
+      },
+      {
+       "f": 341,
+       "drawing": "sofa_phone",
+       "drawing_b": "nosepinch_phone",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 343,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'STINK': the casual pinch"
+      },
+      {
+       "f": 349,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 309,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_proverb",
+     "type": "source_tag",
+     "text": "Based on an old proverb",
+     "f_in": 287,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 431
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 200.0,
+     "f0": 287,
+     "f1": 387,
+     "why": "breath (smooth px), 1 half-cycles of 100.0 f"
+    },
+    {
+     "target": "actor:mum",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 144.0,
+     "f0": 287,
+     "f1": 431,
+     "why": "breath (smooth px), 2 half-cycles of 72.0 f"
+    },
+    {
+     "target": "actor:dog",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 8,
+     "f0": 342,
+     "f1": 431,
+     "why": "tail wag: 4 drawings on twos"
+    },
+    {
+     "target": "actor:dog",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 102.0,
+     "f0": 287,
+     "f1": 338,
+     "why": "breath (smooth px), 1 half-cycles of 51.0 f"
+    }
+   ],
+   "f0": 287,
+   "f1": 431
+  },
+  "5": {
+   "camera": [
+    {
+     "f": 431,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 494,
+     "ease": "linear",
+     "scale": 1.053302,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 431,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 431,
+       "drawing": "walk_in_34L",
+       "drawing_b": "walk_in_34L",
+       "blend": 0.0
+      }
+     ]
+    },
+    "assistants": {
+     "on": 1,
+     "on_from": 431,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 431,
+       "drawing": "hidden",
+       "drawing_b": "hidden",
+       "blend": 0.0,
+       "slide": 0.0
+      },
+      {
+       "f": 458,
+       "drawing": "hidden",
+       "drawing_b": "peek",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 459,
+       "slide": 0.0
+      },
+      {
+       "f": 460,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 469,
+       "slide": 1.0,
+       "ease": "out_cubic",
+       "why": "the heads slide out, 10 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 431,
+     "f1": 495,
+     "why": "walk in place: 2 step drawings, 15 f a step"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 15,
+     "f0": 431,
+     "f1": 495,
+     "why": "step bob 2.5 px, lowest at each contact"
+    }
+   ],
+   "f0": 431,
+   "f1": 495
+  },
+  "6": {
+   "camera": [
+    {
+     "f": 495,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 820
+    },
+    {
+     "f": 570,
+     "ease": "linear",
+     "scale": 1.064476,
+     "cx": 520,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 495,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 495,
+       "drawing": "shield_notebook_34L_low",
+       "drawing_b": "shield_notebook_34L_low",
+       "blend": 0.0
+      }
+     ]
+    },
+    "assistants": {
+     "on": 1,
+     "on_from": 495,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 495,
+       "drawing": "aim_both",
+       "drawing_b": "aim_both",
+       "blend": 0.0,
+       "puff": 0.0
+      },
+      {
+       "f": 528,
+       "puff": 0.0
+      },
+      {
+       "f": 548,
+       "puff": 1.0,
+       "ease": "out_cubic",
+       "why": "the last puff of mist"
+      }
+     ]
+    },
+    "notebook": {
+     "on": 1,
+     "on_from": 495,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 495,
+       "drawing": "drop_in_arms",
+       "drawing_b": "drop_in_arms",
+       "blend": 0.0
+      },
+      {
+       "f": 524,
+       "drawing": "drop_in_arms",
+       "drawing_b": "spritz_strip",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 534,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'SHOP': the strip slides into the elastic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 152.0,
+     "f0": 495,
+     "f1": 571,
+     "why": "breath (smooth px), 1 half-cycles of 76.0 f"
+    },
+    {
+     "target": "bg:mist",
+     "channel": "drift",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 495,
+     "f1": 571,
+     "why": "mist puffs drift: phase 0-1 every 60 f"
+    }
+   ],
+   "f0": 495,
+   "f1": 571
+  },
+  "7": {
+   "camera": [
+    {
+     "f": 571,
+     "scale": 1.125217,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 719,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 571,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 571,
+       "drawing": "bottle_tip_profile",
+       "drawing_b": "bottle_tip_profile",
+       "blend": 0.0
+      },
+      {
+       "f": 595,
+       "drawing": "bottle_tip_profile",
+       "drawing_b": "price_read",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 597,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'WAL-let': the price"
+      },
+      {
+       "f": 601,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 618,
+       "dy": 0.0
+      },
+      {
+       "f": 624,
+       "dy": 3.0,
+       "ease": "out_cubic",
+       "why": "the clam sinks in first: dy +3.0 px over 6 f"
+      },
+      {
+       "f": 624,
+       "drawing": "price_read",
+       "drawing_b": "wallet_clam",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 626,
+       "dy": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 626,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'CLOSED': the clam"
+      },
+      {
+       "f": 632,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 649,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "assistants": {
+     "on": 1,
+     "on_from": 571,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 571,
+       "drawing": "far_soft",
+       "drawing_b": "far_soft",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 571,
+     "warm": 0.0
+    },
+    {
+     "f": 669,
+     "warm": 0.0
+    },
+    {
+     "f": 699,
+     "ease": "in_out_cubic",
+     "warm": 1.0,
+     "why": "the window light warms to evening gold, 30 f"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 571,
+     "f1": 571,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 174.0,
+     "f0": 633,
+     "f1": 720,
+     "why": "breath (smooth px), 1 half-cycles of 87.0 f"
+    },
+    {
+     "target": "actor:assistants",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 149.0,
+     "f0": 571,
+     "f1": 720,
+     "why": "breath (smooth px), 2 half-cycles of 74.5 f"
+    }
+   ],
+   "f0": 571,
+   "f1": 720
+  },
+  "8": {
+   "camera": [
+    {
+     "f": 720,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 778,
+     "ease": "linear",
+     "scale": 1.048015,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 720,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 720,
+       "drawing": "desk_upright_34",
+       "drawing_b": "desk_upright_34",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 736,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "colleagues": {
+     "on": 1,
+     "on_from": 720,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 720,
+       "drawing": "lean_in_two",
+       "drawing_b": "lean_in_two",
+       "blend": 0.0,
+       "rise": 0.0
+      },
+      {
+       "f": 745,
+       "drawing": "lean_in_two",
+       "drawing_b": "third_rises",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 746,
+       "rise": 0.0
+      },
+      {
+       "f": 747,
+       "blend": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 756,
+       "rise": 1.0,
+       "ease": "out_cubic",
+       "why": "the third head rises, 10 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 118.0,
+     "f0": 720,
+     "f1": 779,
+     "why": "breath (smooth px), 1 half-cycles of 59.0 f"
+    },
+    {
+     "target": "actor:colleagues",
+     "channel": "sniff",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 720,
+     "f1": 779,
+     "why": "the slow sniff: shoulders rise 0-1 (map to 3 px)"
+    }
+   ],
+   "f0": 720,
+   "f1": 779
+  },
+  "9": {
+   "camera": [
+    {
+     "f": 779,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 640
+    },
+    {
+     "f": 867,
+     "ease": "linear",
+     "scale": 1.070927,
+     "cx": 540,
+     "cy": 640
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 779,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 779,
+       "drawing": "close_34R",
+       "drawing_b": "close_34R",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 799,
+       "pupil": 0.0
+      },
+      {
+       "f": 801,
+       "drawing": "close_34R",
+       "drawing_b": "glance_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 802,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "dots lead 3 f"
+      },
+      {
+       "f": 803,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'WEAR-ing': the glance down"
+      },
+      {
+       "f": 807,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 826,
+       "pupil": 1.0
+      },
+      {
+       "f": 827,
+       "drawing": "glance_down",
+       "drawing_b": "smug_to_lens",
+       "blend": 0.0
+      },
+      {
+       "f": 828,
+       "pupil": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 828,
+       "blend": 0.5,
+       "ease": "step",
+       "why": "the turn to the lens on twos: three-quarter, quarter, front"
+      },
+      {
+       "f": 830,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "colleagues": {
+     "on": 1,
+     "on_from": 779,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 779,
+       "drawing": "soft_edges",
+       "drawing_b": "soft_edges",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 779,
+     "f1": 779,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:colleagues",
+     "channel": "sniff",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 779,
+     "f1": 868,
+     "why": "they keep sniffing"
+    }
+   ],
+   "f0": 779,
+   "f1": 868
+  },
+  "10": {
+   "camera": [
+    {
+     "f": 868,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 720
+    },
+    {
+     "f": 996,
+     "ease": "linear",
+     "scale": 1.106797,
+     "cx": 540,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 868,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 868,
+       "drawing": "between_doors_34",
+       "drawing_b": "between_doors_34",
+       "blend": 0.0,
+       "shimmer": 0.0
+      },
+      {
+       "f": 903,
+       "drawing": "between_doors_34",
+       "drawing_b": "sniff_left",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 905,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'CHOOSE': left sleeve"
+      },
+      {
+       "f": 909,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 953,
+       "drawing": "sniff_left",
+       "drawing_b": "sniff_right_frown",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 954,
+       "shimmer": 0.0
+      },
+      {
+       "f": 955,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'SMELL': right sleeve, frown"
+      },
+      {
+       "f": 959,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 974,
+       "shimmer": 1.0,
+       "ease": "out_cubic",
+       "why": "the pink shimmer rises, 20 f"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 886,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 129.0,
+     "f0": 868,
+     "f1": 997,
+     "why": "breath (smooth px), 2 half-cycles of 64.5 f"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 12,
+     "f0": 904,
+     "f1": 997,
+     "why": "the fly: 6 drawings on twos"
+    }
+   ],
+   "f0": 868,
+   "f1": 997
+  },
+  "11": {
+   "camera": [
+    {
+     "f": 997,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 1127,
+     "ease": "linear",
+     "scale": 1.111267,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 997,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 997,
+       "drawing": "grabbed_both",
+       "drawing_b": "grabbed_both",
+       "blend": 0.0,
+       "feet": 0.0
+      },
+      {
+       "f": 1038,
+       "drawing": "grabbed_both",
+       "drawing_b": "tug_stretched",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1039,
+       "feet": 0.0
+      },
+      {
+       "f": 1040,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "'CHOSE': the tug"
+      },
+      {
+       "f": 1046,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1051,
+       "feet": -30.0,
+       "ease": "out_cubic",
+       "why": "feet slide 30 px"
+      },
+      {
+       "f": 1056,
+       "feet": -30.0
+      },
+      {
+       "f": 1068,
+       "feet": -48.0,
+       "ease": "in_out_cubic",
+       "why": "a second small slide toward the left door"
+      },
+      {
+       "f": 1068,
+       "feet": -48.0
+      },
+      {
+       "f": 1080,
+       "feet": -30.0,
+       "ease": "in_out_cubic",
+       "why": "and back"
+      }
+     ]
+    },
+    "fishmonger": {
+     "on": 1,
+     "on_from": 997,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 997,
+       "drawing": "reach_from_door",
+       "drawing_b": "reach_from_door",
+       "blend": 0.0
+      },
+      {
+       "f": 1038,
+       "drawing": "reach_from_door",
+       "drawing_b": "tug_pull",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1040,
+       "blend": 1.04,
+       "ease": "linear"
+      },
+      {
+       "f": 1046,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "assistants": {
+     "on": 1,
+     "on_from": 997,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 997,
+       "drawing": "reach_from_door",
+       "drawing_b": "reach_from_door",
+       "blend": 0.0
+      },
+      {
+       "f": 1038,
+       "drawing": "reach_from_door",
+       "drawing_b": "tug_pull",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1040,
+       "blend": 1.04,
+       "ease": "linear"
+      },
+      {
+       "f": 1046,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 76.0,
+     "f0": 997,
+     "f1": 1035,
+     "why": "breath (smooth px), 1 half-cycles of 38.0 f"
+    },
+    {
+     "target": "actor:fishmonger",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 1047,
+     "f1": 1128,
+     "why": "the slow 2-drawing pull"
+    },
+    {
+     "target": "actor:assistants",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 1067,
+     "f1": 1128,
+     "why": "the slow 2-drawing pull, 20 f out of step"
+    }
+   ],
+   "f0": 997,
+   "f1": 1128
+  },
+  "12": {
+   "camera": [
+    {
+     "f": 1128,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 1265,
+     "ease": "linear",
+     "scale": 1.113366,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1128,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1128,
+       "drawing": "landing_slump_34R",
+       "drawing_b": "landing_slump_34R",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1176,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 1227,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "complainers": {
+     "on": 1,
+     "on_from": 1128,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1128,
+       "drawing": "slumped_inward",
+       "drawing_b": "slumped_inward",
+       "blend": 0.0
+      },
+      {
+       "f": 1196,
+       "drawing": "slumped_inward",
+       "drawing_b": "unison_turn",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1198,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'ROOM': the unison turn"
+      },
+      {
+       "f": 1202,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1158,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_hatfield",
+     "type": "source_tag",
+     "text": "Hatfield et al., 1993",
+     "f_in": 1143,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 1266
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 138.0,
+     "f0": 1128,
+     "f1": 1266,
+     "why": "breath (smooth px), 2 half-cycles of 69.0 f"
+    },
+    {
+     "target": "actor:complainers",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 130.0,
+     "f0": 1128,
+     "f1": 1193,
+     "why": "breath (smooth px), 1 half-cycles of 65.0 f"
+    },
+    {
+     "target": "bg:rain",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 1128,
+     "f1": 1266,
+     "why": "rain on the glass"
+    }
+   ],
+   "f0": 1128,
+   "f1": 1266
+  },
+  "13": {
+   "camera": [
+    {
+     "f": 1266,
+     "scale": 1.062088,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 1341,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "complainers": {
+     "on": 1,
+     "on_from": 1266,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1266,
+       "drawing": "moan_trio",
+       "drawing_b": "moan_trio",
+       "blend": 0.0,
+       "puff": 0.0
+      },
+      {
+       "f": 1290,
+       "drawing": "moan_trio",
+       "drawing_b": "phone_show",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1300,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'THREE': the phone turn"
+      },
+      {
+       "f": 1300,
+       "puff": 0.0
+      },
+      {
+       "f": 1320,
+       "puff": 1.0,
+       "ease": "out_cubic",
+       "why": "the sigher's breath puff"
+      }
+     ],
+     "mouth": [
+      [
+       1266,
+       "shut"
+      ],
+      [
+       1272,
+       "open"
+      ],
+      [
+       1278,
+       "mid"
+      ],
+      [
+       1284,
+       "open"
+      ],
+      [
+       1288,
+       "shut"
+      ],
+      [
+       1300,
+       "open"
+      ],
+      [
+       1306,
+       "mid"
+      ],
+      [
+       1310,
+       "shut"
+      ],
+      [
+       1316,
+       "open"
+      ],
+      [
+       1322,
+       "shut"
+      ],
+      [
+       1326,
+       "open"
+      ],
+      [
+       1332,
+       "mid"
+      ],
+      [
+       1338,
+       "shut"
+      ]
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1266,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1266,
+       "drawing": "edge_shoulder",
+       "drawing_b": "edge_shoulder",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_smr",
+     "type": "source_tag",
+     "text": "Schwartz-Mette & Rose, 2012",
+     "f_in": 1281,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 1342
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 152.0,
+     "f0": 1266,
+     "f1": 1342,
+     "why": "breath (smooth px), 1 half-cycles of 76.0 f"
+    },
+    {
+     "target": "bg:rain",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 1266,
+     "f1": 1342,
+     "why": "rain on the glass"
+    }
+   ],
+   "f0": 1266,
+   "f1": 1342
+  },
+  "14": {
+   "camera": [
+    {
+     "f": 1342,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 1454,
+     "ease": "linear",
+     "scale": 1.095861,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "complainers": {
+     "on": 1,
+     "on_from": 1342,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1342,
+       "drawing": "table_from_high",
+       "drawing_b": "table_from_high",
+       "blend": 0.0,
+       "bar": 0.0
+      },
+      {
+       "f": 1395,
+       "drawing": "table_from_high",
+       "drawing_b": "squint_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1407,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "they turn to the light (reaction, 12 f)"
+      },
+      {
+       "f": 1425,
+       "drawing": "squint_up",
+       "drawing_b": "blind_tug",
+       "blend": 0.0
+      },
+      {
+       "f": 1426,
+       "blend": 0.5,
+       "ease": "step",
+       "why": "the blind tug, 3 drawings on twos"
+      },
+      {
+       "f": 1426,
+       "bar": 0.0
+      },
+      {
+       "f": 1428,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 1432,
+       "bar": 1.0,
+       "ease": "in_cubic",
+       "why": "the blind bar drops"
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1342,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1342,
+       "drawing": "upright_lap_notebook",
+       "drawing_b": "upright_lap_notebook",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1368,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 1342,
+     "sun": 0.0
+    },
+    {
+     "f": 1392,
+     "sun": 0.0
+    },
+    {
+     "f": 1404,
+     "ease": "in_out_cubic",
+     "sun": 1.0,
+     "why": "the SUNBEAM, 12 f"
+    },
+    {
+     "f": 1430,
+     "sun": 1.0
+    },
+    {
+     "f": 1440,
+     "ease": "in_out_cubic",
+     "sun": 0.0,
+     "why": "grey again, 10 f"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_smr",
+     "type": "source_tag",
+     "text": "Schwartz-Mette & Rose, 2012",
+     "f_in": 1342,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 1455
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 113.0,
+     "f0": 1342,
+     "f1": 1455,
+     "why": "breath (smooth px), 2 half-cycles of 56.5 f"
+    },
+    {
+     "target": "actor:complainers",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 96.0,
+     "f0": 1342,
+     "f1": 1390,
+     "why": "breath (smooth px), 1 half-cycles of 48.0 f"
+    }
+   ],
+   "f0": 1342,
+   "f1": 1455
+  },
+  "15": {
+   "camera": [
+    {
+     "f": 1455,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -0.0,
+     "blur": 0.01841
+    },
+    {
+     "f": 1456,
+     "scale": 1.000846,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -0.01841,
+     "blur": 0.128873,
+     "ease": "linear"
+    },
+    {
+     "f": 1457,
+     "scale": 1.001692,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -0.147284,
+     "blur": 0.349799,
+     "ease": "linear"
+    },
+    {
+     "f": 1458,
+     "scale": 1.002538,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -0.497082,
+     "blur": 0.681187,
+     "ease": "linear"
+    },
+    {
+     "f": 1459,
+     "scale": 1.003384,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1.178269,
+     "blur": 1.123038,
+     "ease": "linear"
+    },
+    {
+     "f": 1460,
+     "scale": 1.00423,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -2.301307,
+     "blur": 1.675351,
+     "ease": "linear"
+    },
+    {
+     "f": 1461,
+     "scale": 1.005076,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -3.976658,
+     "blur": 2.338128,
+     "ease": "linear"
+    },
+    {
+     "f": 1462,
+     "scale": 1.005922,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -6.314786,
+     "blur": 3.111367,
+     "ease": "linear"
+    },
+    {
+     "f": 1463,
+     "scale": 1.006769,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -9.426153,
+     "blur": 3.995069,
+     "ease": "linear"
+    },
+    {
+     "f": 1464,
+     "scale": 1.007615,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -13.421221,
+     "blur": 4.989233,
+     "ease": "linear"
+    },
+    {
+     "f": 1465,
+     "scale": 1.008461,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -18.410455,
+     "blur": 6.09386,
+     "ease": "linear"
+    },
+    {
+     "f": 1466,
+     "scale": 1.009307,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -24.504315,
+     "blur": 7.30895,
+     "ease": "linear"
+    },
+    {
+     "f": 1467,
+     "scale": 1.010153,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -31.813265,
+     "blur": 8.634503,
+     "ease": "linear"
+    },
+    {
+     "f": 1468,
+     "scale": 1.010999,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -40.447769,
+     "blur": 10.070519,
+     "ease": "linear"
+    },
+    {
+     "f": 1469,
+     "scale": 1.011845,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -50.518287,
+     "blur": 11.616997,
+     "ease": "linear"
+    },
+    {
+     "f": 1470,
+     "scale": 1.012691,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -62.135284,
+     "blur": 13.273938,
+     "ease": "linear"
+    },
+    {
+     "f": 1471,
+     "scale": 1.013537,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -75.409222,
+     "blur": 15.041341,
+     "ease": "linear"
+    },
+    {
+     "f": 1472,
+     "scale": 1.014383,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -90.450563,
+     "blur": 16.919208,
+     "ease": "linear"
+    },
+    {
+     "f": 1473,
+     "scale": 1.015229,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -107.369771,
+     "blur": 18.907537,
+     "ease": "linear"
+    },
+    {
+     "f": 1474,
+     "scale": 1.016075,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -126.277307,
+     "blur": 21.006329,
+     "ease": "linear"
+    },
+    {
+     "f": 1475,
+     "scale": 1.016921,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -147.283636,
+     "blur": 23.215583,
+     "ease": "linear"
+    },
+    {
+     "f": 1476,
+     "scale": 1.017767,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -170.499219,
+     "blur": 25.5353,
+     "ease": "linear"
+    },
+    {
+     "f": 1477,
+     "scale": 1.018613,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -196.03452,
+     "blur": 27.96548,
+     "ease": "linear"
+    },
+    {
+     "f": 1478,
+     "scale": 1.019459,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -224.0,
+     "blur": 30.506123,
+     "ease": "linear"
+    },
+    {
+     "f": 1479,
+     "scale": 1.020306,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -254.506123,
+     "blur": 33.157229,
+     "ease": "linear"
+    },
+    {
+     "f": 1480,
+     "scale": 1.021152,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -287.663352,
+     "blur": 35.918797,
+     "ease": "linear"
+    },
+    {
+     "f": 1481,
+     "scale": 1.021998,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -323.582148,
+     "blur": 38.790828,
+     "ease": "linear"
+    },
+    {
+     "f": 1482,
+     "scale": 1.022844,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -362.372976,
+     "blur": 41.773321,
+     "ease": "linear"
+    },
+    {
+     "f": 1483,
+     "scale": 1.02369,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -404.146297,
+     "blur": 44.866278,
+     "ease": "linear"
+    },
+    {
+     "f": 1484,
+     "scale": 1.024536,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -449.012575,
+     "blur": 48.069697,
+     "ease": "linear"
+    },
+    {
+     "f": 1485,
+     "scale": 1.025382,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -497.082272,
+     "blur": 51.383579,
+     "ease": "linear"
+    },
+    {
+     "f": 1486,
+     "scale": 1.026228,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -548.46585,
+     "blur": 54.807923,
+     "ease": "linear"
+    },
+    {
+     "f": 1487,
+     "scale": 1.027074,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -603.273773,
+     "blur": 58.34273,
+     "ease": "linear"
+    },
+    {
+     "f": 1488,
+     "scale": 1.02792,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -661.616504,
+     "blur": 61.988,
+     "ease": "linear"
+    },
+    {
+     "f": 1489,
+     "scale": 1.028766,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -723.604504,
+     "blur": 64.790992,
+     "ease": "linear"
+    },
+    {
+     "f": 1490,
+     "scale": 1.029612,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -788.395496,
+     "blur": 61.988,
+     "ease": "linear"
+    },
+    {
+     "f": 1491,
+     "scale": 1.030458,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -850.383496,
+     "blur": 58.34273,
+     "ease": "linear"
+    },
+    {
+     "f": 1492,
+     "scale": 1.031304,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -908.726227,
+     "blur": 54.807923,
+     "ease": "linear"
+    },
+    {
+     "f": 1493,
+     "scale": 1.03215,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -963.53415,
+     "blur": 51.383579,
+     "ease": "linear"
+    },
+    {
+     "f": 1494,
+     "scale": 1.032996,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1014.917728,
+     "blur": 48.069697,
+     "ease": "linear"
+    },
+    {
+     "f": 1495,
+     "scale": 1.033843,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1062.987425,
+     "blur": 44.866278,
+     "ease": "linear"
+    },
+    {
+     "f": 1496,
+     "scale": 1.034689,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1107.853703,
+     "blur": 41.773321,
+     "ease": "linear"
+    },
+    {
+     "f": 1497,
+     "scale": 1.035535,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1149.627024,
+     "blur": 38.790828,
+     "ease": "linear"
+    },
+    {
+     "f": 1498,
+     "scale": 1.036381,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1188.417852,
+     "blur": 35.918797,
+     "ease": "linear"
+    },
+    {
+     "f": 1499,
+     "scale": 1.037227,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1224.336648,
+     "blur": 33.157229,
+     "ease": "linear"
+    },
+    {
+     "f": 1500,
+     "scale": 1.038073,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1257.493877,
+     "blur": 30.506123,
+     "ease": "linear"
+    },
+    {
+     "f": 1501,
+     "scale": 1.038919,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1288.0,
+     "blur": 27.96548,
+     "ease": "linear"
+    },
+    {
+     "f": 1502,
+     "scale": 1.039765,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1315.96548,
+     "blur": 25.5353,
+     "ease": "linear"
+    },
+    {
+     "f": 1503,
+     "scale": 1.040611,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1341.500781,
+     "blur": 23.215583,
+     "ease": "linear"
+    },
+    {
+     "f": 1504,
+     "scale": 1.041457,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1364.716364,
+     "blur": 21.006329,
+     "ease": "linear"
+    },
+    {
+     "f": 1505,
+     "scale": 1.042303,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1385.722693,
+     "blur": 18.907537,
+     "ease": "linear"
+    },
+    {
+     "f": 1506,
+     "scale": 1.043149,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1404.630229,
+     "blur": 16.919208,
+     "ease": "linear"
+    },
+    {
+     "f": 1507,
+     "scale": 1.043995,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1421.549437,
+     "blur": 15.041341,
+     "ease": "linear"
+    },
+    {
+     "f": 1508,
+     "scale": 1.044841,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1436.590778,
+     "blur": 13.273938,
+     "ease": "linear"
+    },
+    {
+     "f": 1509,
+     "scale": 1.045687,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1449.864716,
+     "blur": 11.616997,
+     "ease": "linear"
+    },
+    {
+     "f": 1510,
+     "scale": 1.046533,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1461.481713,
+     "blur": 10.070519,
+     "ease": "linear"
+    },
+    {
+     "f": 1511,
+     "scale": 1.04738,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1471.552231,
+     "blur": 8.634503,
+     "ease": "linear"
+    },
+    {
+     "f": 1512,
+     "scale": 1.048226,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1480.186735,
+     "blur": 7.30895,
+     "ease": "linear"
+    },
+    {
+     "f": 1513,
+     "scale": 1.049072,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1487.495685,
+     "blur": 6.09386,
+     "ease": "linear"
+    },
+    {
+     "f": 1514,
+     "scale": 1.049918,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1493.589545,
+     "blur": 4.989233,
+     "ease": "linear"
+    },
+    {
+     "f": 1515,
+     "scale": 1.050764,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1498.578779,
+     "blur": 3.995069,
+     "ease": "linear"
+    },
+    {
+     "f": 1516,
+     "scale": 1.05161,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1502.573847,
+     "blur": 3.111367,
+     "ease": "linear"
+    },
+    {
+     "f": 1517,
+     "scale": 1.052456,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1505.685214,
+     "blur": 2.338128,
+     "ease": "linear"
+    },
+    {
+     "f": 1518,
+     "scale": 1.053302,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1508.023342,
+     "blur": 1.675351,
+     "ease": "linear"
+    },
+    {
+     "f": 1519,
+     "scale": 1.054148,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1509.698693,
+     "blur": 1.123038,
+     "ease": "linear"
+    },
+    {
+     "f": 1520,
+     "scale": 1.054994,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1510.821731,
+     "blur": 0.681187,
+     "ease": "linear"
+    },
+    {
+     "f": 1521,
+     "scale": 1.05584,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1511.502918,
+     "blur": 0.349799,
+     "ease": "linear"
+    },
+    {
+     "f": 1522,
+     "scale": 1.056686,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1511.852716,
+     "blur": 0.128873,
+     "ease": "linear"
+    },
+    {
+     "f": 1523,
+     "scale": 1.057532,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1511.98159,
+     "blur": 0.01841,
+     "ease": "linear"
+    },
+    {
+     "f": 1524,
+     "scale": 1.058378,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1525,
+     "scale": 1.059224,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1526,
+     "scale": 1.060071,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1527,
+     "scale": 1.060917,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1528,
+     "scale": 1.061763,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1529,
+     "scale": 1.062609,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1530,
+     "scale": 1.063455,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1531,
+     "scale": 1.064301,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1532,
+     "scale": 1.065147,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1533,
+     "scale": 1.065993,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1534,
+     "scale": 1.066839,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1535,
+     "scale": 1.067685,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1536,
+     "scale": 1.068531,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1537,
+     "scale": 1.069377,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1538,
+     "scale": 1.070223,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1539,
+     "scale": 1.071069,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1540,
+     "scale": 1.071915,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1541,
+     "scale": 1.072761,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1542,
+     "scale": 1.073608,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1543,
+     "scale": 1.074454,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1544,
+     "scale": 1.0753,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1545,
+     "scale": 1.076146,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1546,
+     "scale": 1.076992,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1547,
+     "scale": 1.077838,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1548,
+     "scale": 1.078684,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1549,
+     "scale": 1.07953,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1550,
+     "scale": 1.080376,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1551,
+     "scale": 1.081222,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1552,
+     "scale": 1.082068,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1553,
+     "scale": 1.082914,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1554,
+     "scale": 1.08376,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1555,
+     "scale": 1.084606,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1556,
+     "scale": 1.085452,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1557,
+     "scale": 1.086298,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1558,
+     "scale": 1.087145,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1559,
+     "scale": 1.087991,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1560,
+     "scale": 1.088837,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1561,
+     "scale": 1.089683,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1562,
+     "scale": 1.090529,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1563,
+     "scale": 1.091375,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1564,
+     "scale": 1.092221,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1565,
+     "scale": 1.093067,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1566,
+     "scale": 1.093913,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1567,
+     "scale": 1.094759,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1568,
+     "scale": 1.095605,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1569,
+     "scale": 1.096451,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1570,
+     "scale": 1.097297,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1571,
+     "scale": 1.098143,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1572,
+     "scale": 1.098989,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1573,
+     "scale": 1.099835,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1574,
+     "scale": 1.100682,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1575,
+     "scale": 1.101528,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1576,
+     "scale": 1.102374,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1577,
+     "scale": 1.10322,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1578,
+     "scale": 1.104066,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1579,
+     "scale": 1.104912,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1580,
+     "scale": 1.105758,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1581,
+     "scale": 1.106604,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1582,
+     "scale": 1.10745,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1583,
+     "scale": 1.108296,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    },
+    {
+     "f": 1584,
+     "scale": 1.109142,
+     "cx": 540,
+     "cy": 760,
+     "pan_x": -1512.0,
+     "blur": 0.0,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "complainers": {
+     "on": 1,
+     "on_from": 1455,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1455,
+       "drawing": "slump_row",
+       "drawing_b": "slump_row",
+       "blend": 0.0,
+       "puff": 0.0
+      },
+      {
+       "f": 1554,
+       "puff": 0.0
+      },
+      {
+       "f": 1574,
+       "puff": 1.0,
+       "ease": "out_cubic",
+       "why": "the sigher's puff, same frames"
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1455,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1455,
+       "drawing": "slump_copy",
+       "drawing_b": "slump_copy",
+       "blend": 0.0,
+       "puff": 0.0
+      },
+      {
+       "f": 1553,
+       "drawing": "slump_copy",
+       "drawing_b": "slump_copy_sigh",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1554,
+       "puff": 0.0
+      },
+      {
+       "f": 1555,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "the sigh, in sync with the sigher"
+      },
+      {
+       "f": 1574,
+       "puff": 1.0,
+       "ease": "out_cubic",
+       "why": "sigh puff"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:complainers",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 130.0,
+     "f0": 1455,
+     "f1": 1585,
+     "why": "breath (smooth px), 2 half-cycles of 65.0 f"
+    }
+   ],
+   "f0": 1455,
+   "f1": 1585
+  },
+  "16": {
+   "camera": [
+    {
+     "f": 1585,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 1657,
+     "ease": "linear",
+     "scale": 1.059579,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1585,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1585,
+       "drawing": "stiff_clutch_34L_bench",
+       "drawing_b": "stiff_clutch_34L_bench",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1640,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "builders": {
+     "on": 1,
+     "on_from": 1585,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1585,
+       "drawing": "lean_in_bench",
+       "drawing_b": "lean_in_bench",
+       "blend": 0.0,
+       "smoke": 0.0
+      },
+      {
+       "f": 1615,
+       "drawing": "lean_in_bench",
+       "drawing_b": "work_beat",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1616,
+       "smoke": 0.0
+      },
+      {
+       "f": 1617,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'THREE': the spark"
+      },
+      {
+       "f": 1621,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1646,
+       "smoke": 1.0,
+       "ease": "out_cubic",
+       "why": "a curl of solder smoke"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 1585,
+     "spark": 0.0
+    },
+    {
+     "f": 1615,
+     "spark": 0.0
+    },
+    {
+     "f": 1616,
+     "ease": "linear",
+     "spark": 1.0,
+     "why": "the spark (4 f)"
+    },
+    {
+     "f": 1620,
+     "ease": "in_cubic",
+     "spark": 0.0
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 146.0,
+     "f0": 1585,
+     "f1": 1658,
+     "why": "breath (smooth px), 1 half-cycles of 73.0 f"
+    },
+    {
+     "target": "actor:builders",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 1585,
+     "f1": 1614,
+     "why": "slow work cycle (2 drawings)"
+    },
+    {
+     "target": "actor:builders",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 146.0,
+     "f0": 1585,
+     "f1": 1658,
+     "why": "breath (smooth px), 1 half-cycles of 73.0 f"
+    }
+   ],
+   "f0": 1585,
+   "f1": 1658
+  },
+  "17": {
+   "camera": [
+    {
+     "f": 1658,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 860
+    },
+    {
+     "f": 1733,
+     "ease": "linear",
+     "scale": 1.065012,
+     "cx": 540,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "planner": {
+     "on": 1,
+     "on_from": 1658,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1658,
+       "drawing": "sketching_high",
+       "drawing_b": "sketching_high",
+       "blend": 0.0,
+       "slide": 0.0
+      },
+      {
+       "f": 1683,
+       "slide": 0.0
+      },
+      {
+       "f": 1695,
+       "slide": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1658,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1658,
+       "drawing": "watching_down",
+       "drawing_b": "watching_down",
+       "blend": 0.0
+      },
+      {
+       "f": 1697,
+       "drawing": "watching_down",
+       "drawing_b": "brows_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1699,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "brows up"
+      },
+      {
+       "f": 1703,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1674,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "notebook": {
+     "on": 1,
+     "on_from": 1658,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1658,
+       "drawing": "open_sketching",
+       "drawing_b": "open_sketching",
+       "blend": 0.0,
+       "write": 0.3,
+       "slide": 0.0
+      },
+      {
+       "f": 1683,
+       "write": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1683,
+       "slide": 0.0
+      },
+      {
+       "f": 1695,
+       "slide": 1.0,
+       "ease": "in_out_cubic",
+       "why": "slid back to the hero (12 f)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:planner",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 152.0,
+     "f0": 1658,
+     "f1": 1734,
+     "why": "breath (smooth px), 1 half-cycles of 76.0 f"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 152.0,
+     "f0": 1658,
+     "f1": 1734,
+     "why": "breath (smooth px), 1 half-cycles of 76.0 f"
+    }
+   ],
+   "f0": 1658,
+   "f1": 1734
+  },
+  "18": {
+   "camera": [
+    {
+     "f": 1734,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 1792,
+     "ease": "linear",
+     "scale": 1.048371,
+     "cx": 560,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1734,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1734,
+       "drawing": "builder_gluing_34L",
+       "drawing_b": "builder_gluing_34L",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1762,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "builders": {
+     "on": 1,
+     "on_from": 1734,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1734,
+       "drawing": "lean_in_bench",
+       "drawing_b": "lean_in_bench",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 1734,
+     "f1": 1793,
+     "why": "glue dab: 2 drawings, 15 f each"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 118.0,
+     "f0": 1734,
+     "f1": 1793,
+     "why": "breath (smooth px), 1 half-cycles of 59.0 f"
+    },
+    {
+     "target": "actor:builders",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 118.0,
+     "f0": 1734,
+     "f1": 1793,
+     "why": "breath (smooth px), 1 half-cycles of 59.0 f"
+    }
+   ],
+   "f0": 1734,
+   "f1": 1793
+  },
+  "19": {
+   "camera": [
+    {
+     "f": 1793,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 640
+    },
+    {
+     "f": 1931,
+     "ease": "linear",
+     "scale": 1.111226,
+     "cx": 540,
+     "cy": 640
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1793,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1793,
+       "drawing": "close_34R_builder",
+       "drawing_b": "close_34R_builder",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 1808,
+       "pupil": 0.0
+      },
+      {
+       "f": 1810,
+       "drawing": "close_34R_builder",
+       "drawing_b": "eyes_down_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1811,
+       "pupil": -1.0,
+       "ease": "in_out_cubic",
+       "why": "dots lead 3 f"
+      },
+      {
+       "f": 1812,
+       "blend": 1.0,
+       "ease": "linear",
+       "why": "eyes down to the glue gun"
+      },
+      {
+       "f": 1821,
+       "pupil": -1.0
+      },
+      {
+       "f": 1827,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "your-SELF: up to the goggles on his brow"
+      },
+      {
+       "f": 1841,
+       "dy": 0.0
+      },
+      {
+       "f": 1847,
+       "dy": 4.0,
+       "ease": "out_cubic",
+       "why": "the double-take sinks first: dy +4.0 px over 6 f"
+      },
+      {
+       "f": 1847,
+       "drawing": "eyes_down_up",
+       "drawing_b": "doubletake_lens",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1847,
+       "pupil": 1.0
+      },
+      {
+       "f": 1848,
+       "pupil": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1849,
+       "dy": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1849,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'BUILD-ing': the DOUBLE-TAKE"
+      },
+      {
+       "f": 1855,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1874,
+       "drawing": "doubletake_lens",
+       "drawing_b": "shrug_smile_glue",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1876,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'TOO': shrug and smile"
+      },
+      {
+       "f": 1882,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1905,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_nanda",
+     "type": "source_tag",
+     "text": "Nanda & Sørensen, 2010",
+     "f_in": 1808,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 1932
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 1793,
+     "f1": 1793,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 98.0,
+     "f0": 1883,
+     "f1": 1932,
+     "why": "breath (smooth px), 1 half-cycles of 49.0 f"
+    }
+   ],
+   "f0": 1793,
+   "f1": 1932
+  },
+  "20": {
+   "camera": [
+    {
+     "f": 1932,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 620
+    },
+    {
+     "f": 2024,
+     "ease": "linear",
+     "scale": 1.073386,
+     "cx": 560,
+     "cy": 620
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1932,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1932,
+       "drawing": "explaining_34R",
+       "drawing_b": "explaining_34R",
+       "blend": 0.0
+      },
+      {
+       "f": 1988,
+       "drawing": "explaining_34R",
+       "drawing_b": "gesture_copy",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1990,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'TALK': the copied gesture"
+      },
+      {
+       "f": 1996,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1952,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       1932,
+       "open"
+      ],
+      [
+       1936,
+       "shut"
+      ],
+      [
+       1940,
+       "open"
+      ],
+      [
+       1946,
+       "mid"
+      ],
+      [
+       1952,
+       "open"
+      ],
+      [
+       1958,
+       "mid"
+      ],
+      [
+       1964,
+       "open"
+      ],
+      [
+       1970,
+       "mid"
+      ],
+      [
+       1976,
+       "shut"
+      ],
+      [
+       1980,
+       "open"
+      ],
+      [
+       1986,
+       "mid"
+      ],
+      [
+       1992,
+       "open"
+      ],
+      [
+       1998,
+       "shut"
+      ]
+     ]
+    },
+    "planner": {
+     "on": 1,
+     "on_from": 1932,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 1932,
+       "drawing": "at_board",
+       "drawing_b": "at_board",
+       "blend": 0.0
+      },
+      {
+       "f": 1988,
+       "drawing": "at_board",
+       "drawing_b": "gesture",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1990,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'TALK': the gesture"
+      },
+      {
+       "f": 1996,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "mouth": [
+      [
+       1936,
+       "shut"
+      ],
+      [
+       1940,
+       "mid"
+      ],
+      [
+       1946,
+       "open"
+      ],
+      [
+       1952,
+       "mid"
+      ],
+      [
+       1958,
+       "open"
+      ],
+      [
+       1964,
+       "mid"
+      ],
+      [
+       1970,
+       "open"
+      ],
+      [
+       1976,
+       "shut"
+      ],
+      [
+       1980,
+       "mid"
+      ],
+      [
+       1986,
+       "open"
+      ],
+      [
+       1992,
+       "mid"
+      ],
+      [
+       1998,
+       "shut"
+      ]
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "type": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "f_in": 1947,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 2025
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 93.0,
+     "f0": 1932,
+     "f1": 2025,
+     "why": "breath (smooth px), 2 half-cycles of 46.5 f"
+    },
+    {
+     "target": "actor:planner",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 186.0,
+     "f0": 1932,
+     "f1": 2025,
+     "why": "breath (smooth px), 1 half-cycles of 93.0 f"
+    }
+   ],
+   "f0": 1932,
+   "f1": 2025
+  },
+  "21": {
+   "camera": [
+    {
+     "f": 2025,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 2088,
+     "ease": "linear",
+     "scale": 1.053278,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2025,
+       "drawing": "sleeve_fold1",
+       "drawing_b": "sleeve_fold1",
+       "blend": 0.0
+      },
+      {
+       "f": 2045,
+       "drawing": "sleeve_fold1",
+       "drawing_b": "sleeve_fold2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2047,
+       "blend": 1.04,
+       "ease": "linear"
+      },
+      {
+       "f": 2051,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "tinkerer": {
+     "on": 1,
+     "on_from": 2025,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2025,
+       "drawing": "sleeve_fold1",
+       "drawing_b": "sleeve_fold1",
+       "blend": 0.0
+      },
+      {
+       "f": 2045,
+       "drawing": "sleeve_fold1",
+       "drawing_b": "sleeve_fold2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2047,
+       "blend": 1.04,
+       "ease": "linear"
+      },
+      {
+       "f": 2051,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2068,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "type": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "f_in": 2025,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 2089
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 128.0,
+     "f0": 2025,
+     "f1": 2089,
+     "why": "breath (smooth px), 1 half-cycles of 64.0 f"
+    },
+    {
+     "target": "actor:tinkerer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 128.0,
+     "f0": 2025,
+     "f1": 2089,
+     "why": "breath (smooth px), 1 half-cycles of 64.0 f"
+    }
+   ],
+   "f0": 2025,
+   "f1": 2089
+  },
+  "22": {
+   "camera": [
+    {
+     "f": 2089,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 0.0
+    },
+    {
+     "f": 2090,
+     "scale": 1.00079,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 0.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2091,
+     "scale": 1.001579,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 0.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2092,
+     "scale": 1.002369,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 0.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2093,
+     "scale": 1.003159,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 1.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2094,
+     "scale": 1.003949,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 1.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2095,
+     "scale": 1.004738,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 1.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2096,
+     "scale": 1.005528,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 2.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2097,
+     "scale": 1.006318,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 2.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2098,
+     "scale": 1.007107,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 2.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2099,
+     "scale": 1.007897,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 3.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2100,
+     "scale": 1.008687,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 3.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2101,
+     "scale": 1.009477,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 3.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2102,
+     "scale": 1.010266,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 4.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2103,
+     "scale": 1.011056,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 4.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2104,
+     "scale": 1.011846,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 4.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2105,
+     "scale": 1.012635,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 4.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2106,
+     "scale": 1.013425,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 5.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2107,
+     "scale": 1.014215,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 5.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2108,
+     "scale": 1.015005,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 5.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2109,
+     "scale": 1.015794,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 6.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2110,
+     "scale": 1.016584,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 6.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2111,
+     "scale": 1.017374,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 6.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2112,
+     "scale": 1.018163,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 7.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2113,
+     "scale": 1.018953,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 7.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2114,
+     "scale": 1.019743,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 7.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2115,
+     "scale": 1.020533,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 8.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2116,
+     "scale": 1.021322,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 8.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2117,
+     "scale": 1.022112,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 8.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2118,
+     "scale": 1.022902,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 8.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2119,
+     "scale": 1.023691,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 9.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2120,
+     "scale": 1.024481,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 9.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2121,
+     "scale": 1.025271,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 9.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2122,
+     "scale": 1.026061,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 10.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2123,
+     "scale": 1.02685,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 10.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2124,
+     "scale": 1.02764,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 10.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2125,
+     "scale": 1.02843,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 11.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2126,
+     "scale": 1.029219,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 11.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2127,
+     "scale": 1.030009,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 11.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2128,
+     "scale": 1.030799,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 12.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2129,
+     "scale": 1.031588,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 12.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2130,
+     "scale": 1.032378,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 12.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2131,
+     "scale": 1.033168,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 12.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2132,
+     "scale": 1.033958,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 13.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2133,
+     "scale": 1.034747,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 13.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2134,
+     "scale": 1.035537,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 13.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2135,
+     "scale": 1.036327,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 14.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2136,
+     "scale": 1.037116,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 14.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2137,
+     "scale": 1.037906,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 14.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2138,
+     "scale": 1.038696,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 15.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2139,
+     "scale": 1.039486,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 15.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2140,
+     "scale": 1.040275,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 15.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2141,
+     "scale": 1.041065,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 16.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2142,
+     "scale": 1.041855,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 16.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2143,
+     "scale": 1.042644,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 16.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2144,
+     "scale": 1.043434,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 16.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2145,
+     "scale": 1.044224,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 17.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2146,
+     "scale": 1.045014,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 17.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2147,
+     "scale": 1.045803,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 17.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2148,
+     "scale": 1.046593,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 18.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2149,
+     "scale": 1.047383,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 18.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2150,
+     "scale": 1.048172,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 18.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2151,
+     "scale": 1.048962,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 19.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2152,
+     "scale": 1.049752,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 19.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2153,
+     "scale": 1.050542,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 19.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2154,
+     "scale": 1.051331,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 20.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2155,
+     "scale": 1.052121,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 20.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2156,
+     "scale": 1.052911,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 20.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2157,
+     "scale": 1.0537,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 20.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2158,
+     "scale": 1.05449,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 21.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2159,
+     "scale": 1.05528,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 21.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2160,
+     "scale": 1.05607,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 21.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2161,
+     "scale": 1.056859,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 22.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2162,
+     "scale": 1.057649,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 22.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2163,
+     "scale": 1.058439,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 22.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2164,
+     "scale": 1.059228,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 23.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2165,
+     "scale": 1.060018,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 23.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2166,
+     "scale": 1.060808,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 23.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2167,
+     "scale": 1.061598,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 24.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2168,
+     "scale": 1.062387,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 24.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2169,
+     "scale": 1.063177,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 24.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2170,
+     "scale": 1.063967,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 24.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2171,
+     "scale": 1.064756,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 25.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2172,
+     "scale": 1.065546,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 25.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2173,
+     "scale": 1.066336,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 25.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2174,
+     "scale": 1.067126,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 26.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2175,
+     "scale": 1.067915,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 26.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2176,
+     "scale": 1.068705,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 26.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2177,
+     "scale": 1.069495,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 27.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2178,
+     "scale": 1.070284,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 27.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2179,
+     "scale": 1.071074,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 27.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2180,
+     "scale": 1.071864,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 28.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2181,
+     "scale": 1.072654,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 28.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2182,
+     "scale": 1.073443,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 28.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2183,
+     "scale": 1.074233,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 28.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2184,
+     "scale": 1.075023,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 29.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2185,
+     "scale": 1.075812,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 29.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2186,
+     "scale": 1.076602,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 29.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2187,
+     "scale": 1.077392,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 30.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2188,
+     "scale": 1.078182,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 30.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2189,
+     "scale": 1.078971,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 30.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2190,
+     "scale": 1.079761,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 31.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2191,
+     "scale": 1.080551,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 31.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2192,
+     "scale": 1.08134,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 31.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2193,
+     "scale": 1.08213,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 32.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2194,
+     "scale": 1.08292,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 32.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2195,
+     "scale": 1.08371,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 32.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2196,
+     "scale": 1.084499,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 32.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2197,
+     "scale": 1.085289,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 33.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2198,
+     "scale": 1.086079,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 33.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2199,
+     "scale": 1.086868,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 33.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2200,
+     "scale": 1.087658,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 34.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2201,
+     "scale": 1.088448,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 34.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2202,
+     "scale": 1.089237,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 34.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2203,
+     "scale": 1.090027,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 35.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2204,
+     "scale": 1.090817,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 35.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2205,
+     "scale": 1.091607,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 35.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2206,
+     "scale": 1.092396,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 36.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2207,
+     "scale": 1.093186,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 36.307692,
+     "ease": "linear"
+    },
+    {
+     "f": 2208,
+     "scale": 1.093976,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 36.615385,
+     "ease": "linear"
+    },
+    {
+     "f": 2209,
+     "scale": 1.094765,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 36.923077,
+     "ease": "linear"
+    },
+    {
+     "f": 2210,
+     "scale": 1.095555,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 37.230769,
+     "ease": "linear"
+    },
+    {
+     "f": 2211,
+     "scale": 1.096345,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 37.538462,
+     "ease": "linear"
+    },
+    {
+     "f": 2212,
+     "scale": 1.097135,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 37.846154,
+     "ease": "linear"
+    },
+    {
+     "f": 2213,
+     "scale": 1.097924,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 38.153846,
+     "ease": "linear"
+    },
+    {
+     "f": 2214,
+     "scale": 1.098714,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 38.461538,
+     "ease": "linear"
+    },
+    {
+     "f": 2215,
+     "scale": 1.099504,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 38.769231,
+     "ease": "linear"
+    },
+    {
+     "f": 2216,
+     "scale": 1.100293,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 39.076923,
+     "ease": "linear"
+    },
+    {
+     "f": 2217,
+     "scale": 1.101083,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 39.384615,
+     "ease": "linear"
+    },
+    {
+     "f": 2218,
+     "scale": 1.101873,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 39.692308,
+     "ease": "linear"
+    },
+    {
+     "f": 2219,
+     "scale": 1.102663,
+     "cx": 540,
+     "cy": 600,
+     "pan_y": 40.0,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2089,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2089,
+       "drawing": "look_up_board",
+       "drawing_b": "look_up_board",
+       "blend": 0.0,
+       "circle": 0.0
+      },
+      {
+       "f": 2108,
+       "drawing": "look_up_board",
+       "drawing_b": "marker_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2110,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'be-LIEVE': the marker goes up"
+      },
+      {
+       "f": 2116,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2152,
+       "circle": 0.0
+      },
+      {
+       "f": 2166,
+       "circle": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the circle draws on, 14 f"
+      },
+      {
+       "f": 2166,
+       "drawing": "marker_up",
+       "drawing_b": "eyes_widen",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2174,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "his eyes widen softly"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2149,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "type": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "f_in": 2089,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 2220
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 131.0,
+     "f0": 2089,
+     "f1": 2220,
+     "why": "breath (smooth px), 2 half-cycles of 65.5 f"
+    }
+   ],
+   "f0": 2089,
+   "f1": 2220
+  },
+  "23": {
+   "camera": [
+    {
+     "f": 2220,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.0
+    },
+    {
+     "f": 2221,
+     "scale": 1.000856,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.025,
+     "ease": "linear"
+    },
+    {
+     "f": 2222,
+     "scale": 1.001712,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.05,
+     "ease": "linear"
+    },
+    {
+     "f": 2223,
+     "scale": 1.002568,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.075,
+     "ease": "linear"
+    },
+    {
+     "f": 2224,
+     "scale": 1.003424,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.1,
+     "ease": "linear"
+    },
+    {
+     "f": 2225,
+     "scale": 1.00428,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.125,
+     "ease": "linear"
+    },
+    {
+     "f": 2226,
+     "scale": 1.005135,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.15,
+     "ease": "linear"
+    },
+    {
+     "f": 2227,
+     "scale": 1.005991,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.175,
+     "ease": "linear"
+    },
+    {
+     "f": 2228,
+     "scale": 1.006847,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.2,
+     "ease": "linear"
+    },
+    {
+     "f": 2229,
+     "scale": 1.007703,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.225,
+     "ease": "linear"
+    },
+    {
+     "f": 2230,
+     "scale": 1.008559,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.25,
+     "ease": "linear"
+    },
+    {
+     "f": 2231,
+     "scale": 1.009415,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.275,
+     "ease": "linear"
+    },
+    {
+     "f": 2232,
+     "scale": 1.010271,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.3,
+     "ease": "linear"
+    },
+    {
+     "f": 2233,
+     "scale": 1.011127,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.325,
+     "ease": "linear"
+    },
+    {
+     "f": 2234,
+     "scale": 1.011983,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.35,
+     "ease": "linear"
+    },
+    {
+     "f": 2235,
+     "scale": 1.012839,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.375,
+     "ease": "linear"
+    },
+    {
+     "f": 2236,
+     "scale": 1.013694,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.4,
+     "ease": "linear"
+    },
+    {
+     "f": 2237,
+     "scale": 1.01455,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.425,
+     "ease": "linear"
+    },
+    {
+     "f": 2238,
+     "scale": 1.015406,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.45,
+     "ease": "linear"
+    },
+    {
+     "f": 2239,
+     "scale": 1.016262,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.475,
+     "ease": "linear"
+    },
+    {
+     "f": 2240,
+     "scale": 1.017118,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.5,
+     "ease": "linear"
+    },
+    {
+     "f": 2241,
+     "scale": 1.017974,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.525,
+     "ease": "linear"
+    },
+    {
+     "f": 2242,
+     "scale": 1.01883,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.55,
+     "ease": "linear"
+    },
+    {
+     "f": 2243,
+     "scale": 1.019686,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.575,
+     "ease": "linear"
+    },
+    {
+     "f": 2244,
+     "scale": 1.020542,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.6,
+     "ease": "linear"
+    },
+    {
+     "f": 2245,
+     "scale": 1.021398,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.625,
+     "ease": "linear"
+    },
+    {
+     "f": 2246,
+     "scale": 1.022253,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.65,
+     "ease": "linear"
+    },
+    {
+     "f": 2247,
+     "scale": 1.023109,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.675,
+     "ease": "linear"
+    },
+    {
+     "f": 2248,
+     "scale": 1.023965,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.7,
+     "ease": "linear"
+    },
+    {
+     "f": 2249,
+     "scale": 1.024821,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.725,
+     "ease": "linear"
+    },
+    {
+     "f": 2250,
+     "scale": 1.025677,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.75,
+     "ease": "linear"
+    },
+    {
+     "f": 2251,
+     "scale": 1.026533,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.775,
+     "ease": "linear"
+    },
+    {
+     "f": 2252,
+     "scale": 1.027389,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.8,
+     "ease": "linear"
+    },
+    {
+     "f": 2253,
+     "scale": 1.028245,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.825,
+     "ease": "linear"
+    },
+    {
+     "f": 2254,
+     "scale": 1.029101,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.85,
+     "ease": "linear"
+    },
+    {
+     "f": 2255,
+     "scale": 1.029957,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.875,
+     "ease": "linear"
+    },
+    {
+     "f": 2256,
+     "scale": 1.030812,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.9,
+     "ease": "linear"
+    },
+    {
+     "f": 2257,
+     "scale": 1.031668,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.925,
+     "ease": "linear"
+    },
+    {
+     "f": 2258,
+     "scale": 1.032524,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.95,
+     "ease": "linear"
+    },
+    {
+     "f": 2259,
+     "scale": 1.03338,
+     "cx": 540,
+     "cy": 800,
+     "rot": 0.975,
+     "ease": "linear"
+    },
+    {
+     "f": 2260,
+     "scale": 1.034236,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.0,
+     "ease": "linear"
+    },
+    {
+     "f": 2261,
+     "scale": 1.035092,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.025,
+     "ease": "linear"
+    },
+    {
+     "f": 2262,
+     "scale": 1.035948,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.05,
+     "ease": "linear"
+    },
+    {
+     "f": 2263,
+     "scale": 1.036804,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.075,
+     "ease": "linear"
+    },
+    {
+     "f": 2264,
+     "scale": 1.03766,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.1,
+     "ease": "linear"
+    },
+    {
+     "f": 2265,
+     "scale": 1.038516,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.125,
+     "ease": "linear"
+    },
+    {
+     "f": 2266,
+     "scale": 1.039371,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.15,
+     "ease": "linear"
+    },
+    {
+     "f": 2267,
+     "scale": 1.040227,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.175,
+     "ease": "linear"
+    },
+    {
+     "f": 2268,
+     "scale": 1.041083,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.2,
+     "ease": "linear"
+    },
+    {
+     "f": 2269,
+     "scale": 1.041939,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.225,
+     "ease": "linear"
+    },
+    {
+     "f": 2270,
+     "scale": 1.042795,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.25,
+     "ease": "linear"
+    },
+    {
+     "f": 2271,
+     "scale": 1.043651,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.275,
+     "ease": "linear"
+    },
+    {
+     "f": 2272,
+     "scale": 1.044507,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.3,
+     "ease": "linear"
+    },
+    {
+     "f": 2273,
+     "scale": 1.045363,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.325,
+     "ease": "linear"
+    },
+    {
+     "f": 2274,
+     "scale": 1.046219,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.35,
+     "ease": "linear"
+    },
+    {
+     "f": 2275,
+     "scale": 1.047075,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.375,
+     "ease": "linear"
+    },
+    {
+     "f": 2276,
+     "scale": 1.04793,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.4,
+     "ease": "linear"
+    },
+    {
+     "f": 2277,
+     "scale": 1.048786,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.425,
+     "ease": "linear"
+    },
+    {
+     "f": 2278,
+     "scale": 1.049642,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.45,
+     "ease": "linear"
+    },
+    {
+     "f": 2279,
+     "scale": 1.050498,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.475,
+     "ease": "linear"
+    },
+    {
+     "f": 2280,
+     "scale": 1.051354,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.5,
+     "ease": "linear"
+    },
+    {
+     "f": 2281,
+     "scale": 1.05221,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.525,
+     "ease": "linear"
+    },
+    {
+     "f": 2282,
+     "scale": 1.053066,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.55,
+     "ease": "linear"
+    },
+    {
+     "f": 2283,
+     "scale": 1.053922,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.575,
+     "ease": "linear"
+    },
+    {
+     "f": 2284,
+     "scale": 1.054778,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.6,
+     "ease": "linear"
+    },
+    {
+     "f": 2285,
+     "scale": 1.055634,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.625,
+     "ease": "linear"
+    },
+    {
+     "f": 2286,
+     "scale": 1.056489,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.65,
+     "ease": "linear"
+    },
+    {
+     "f": 2287,
+     "scale": 1.057345,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.675,
+     "ease": "linear"
+    },
+    {
+     "f": 2288,
+     "scale": 1.058201,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.7,
+     "ease": "linear"
+    },
+    {
+     "f": 2289,
+     "scale": 1.059057,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.725,
+     "ease": "linear"
+    },
+    {
+     "f": 2290,
+     "scale": 1.059913,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.75,
+     "ease": "linear"
+    },
+    {
+     "f": 2291,
+     "scale": 1.060769,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.775,
+     "ease": "linear"
+    },
+    {
+     "f": 2292,
+     "scale": 1.061625,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.8,
+     "ease": "linear"
+    },
+    {
+     "f": 2293,
+     "scale": 1.062481,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.825,
+     "ease": "linear"
+    },
+    {
+     "f": 2294,
+     "scale": 1.063337,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.85,
+     "ease": "linear"
+    },
+    {
+     "f": 2295,
+     "scale": 1.064193,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.875,
+     "ease": "linear"
+    },
+    {
+     "f": 2296,
+     "scale": 1.065048,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.9,
+     "ease": "linear"
+    },
+    {
+     "f": 2297,
+     "scale": 1.065904,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.925,
+     "ease": "linear"
+    },
+    {
+     "f": 2298,
+     "scale": 1.06676,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.95,
+     "ease": "linear"
+    },
+    {
+     "f": 2299,
+     "scale": 1.067616,
+     "cx": 540,
+     "cy": 800,
+     "rot": 1.975,
+     "ease": "linear"
+    },
+    {
+     "f": 2300,
+     "scale": 1.068472,
+     "cx": 540,
+     "cy": 800,
+     "rot": 2.0,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2220,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2220,
+       "drawing": "top_working",
+       "drawing_b": "top_working",
+       "blend": 0.0
+      },
+      {
+       "f": 2260,
+       "drawing": "top_working",
+       "drawing_b": "chin_rub_copy",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2262,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'YOU': the copy"
+      },
+      {
+       "f": 2266,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "planner": {
+     "on": 1,
+     "on_from": 2220,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2220,
+       "drawing": "top_working",
+       "drawing_b": "top_working",
+       "blend": 0.0
+      },
+      {
+       "f": 2243,
+       "drawing": "top_working",
+       "drawing_b": "chin_rub",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2245,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "'FOR-ces': the chin rub"
+      },
+      {
+       "f": 2249,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "builders": {
+     "on": 1,
+     "on_from": 2220,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2220,
+       "drawing": "top_working",
+       "drawing_b": "top_working",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_chartrand",
+     "type": "source_tag",
+     "text": "Chartrand & Bargh, 1999",
+     "f_in": 2235,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 2301
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:builders",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 2220,
+     "f1": 2301,
+     "why": "slow work cycle"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 162.0,
+     "f0": 2220,
+     "f1": 2301,
+     "why": "breath (smooth px), 1 half-cycles of 81.0 f"
+    },
+    {
+     "target": "actor:planner",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 162.0,
+     "f0": 2220,
+     "f1": 2301,
+     "why": "breath (smooth px), 1 half-cycles of 81.0 f"
+    }
+   ],
+   "f0": 2220,
+   "f1": 2301
+  },
+  "24": {
+   "camera": [
+    {
+     "f": 2301,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 2440,
+     "ease": "linear",
+     "scale": 1.117603,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2301,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2301,
+       "drawing": "cover_up_34L",
+       "drawing_b": "cover_up_34L",
+       "blend": 0.0
+      },
+      {
+       "f": 2360,
+       "drawing": "cover_up_34L",
+       "drawing_b": "cover_sniff",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2362,
+       "blend": 1.04,
+       "ease": "linear",
+       "why": "his own sniff: nothing"
+      },
+      {
+       "f": 2366,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2375,
+       "drawing": "cover_sniff",
+       "drawing_b": "shrug_smile",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2377,
+       "blend": 1.05,
+       "ease": "linear",
+       "why": "the shrug-smile, settled by 2381"
+      },
+      {
+       "f": 2381,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2409,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "tinkerer": {
+     "on": 1,
+     "on_from": 2301,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2301,
+       "drawing": "lean_in_sniff",
+       "drawing_b": "lean_in_sniff",
+       "blend": 0.0
+      },
+      {
+       "f": 2339,
+       "dy": 0.0
+      },
+      {
+       "f": 2345,
+       "dy": -3.0,
+       "ease": "out_cubic",
+       "why": "the sniff in: chin up: dy -3.0 px over 6 f"
+      },
+      {
+       "f": 2345,
+       "drawing": "lean_in_sniff",
+       "drawing_b": "nosepinch",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2347,
+       "dy": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 2347,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'STICKS': THE PAYOFF pinch"
+      },
+      {
+       "f": 2353,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_chartrand",
+     "type": "source_tag",
+     "text": "Chartrand & Bargh, 1999",
+     "f_in": 2301,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 2441
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 50.0,
+     "f0": 2301,
+     "f1": 2326,
+     "why": "breath (smooth px), 1 half-cycles of 25.0 f"
+    },
+    {
+     "target": "actor:tinkerer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 50.0,
+     "f0": 2301,
+     "f1": 2326,
+     "why": "breath (smooth px), 1 half-cycles of 25.0 f"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 2381,
+     "f1": 2441,
+     "why": "breath (smooth px), 1 half-cycles of 60.0 f"
+    },
+    {
+     "target": "light",
+     "channel": "lamp",
+     "kind": "sine",
+     "amp": 0.03,
+     "period": 47,
+     "f0": 2381,
+     "f1": 2441,
+     "why": "the lamp's soft flicker, calm part only"
+    }
+   ],
+   "f0": 2301,
+   "f1": 2441
+  },
+  "25": {
+   "camera": [
+    {
+     "f": 2441,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 760
+    },
+    {
+     "f": 2520,
+     "ease": "linear",
+     "scale": 1.066574,
+     "cx": 600,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2441,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2441,
+       "drawing": "profile_bench_dusk",
+       "drawing_b": "profile_bench_dusk",
+       "blend": 0.0
+      },
+      {
+       "f": 2473,
+       "drawing": "profile_bench_dusk",
+       "drawing_b": "lay_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2485,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'PLAN': he lays the notebook down"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2459,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2441,
+     "dusk": 0.0
+    },
+    {
+     "f": 2520,
+     "ease": "linear",
+     "dusk": 0.02,
+     "why": "the window light deepens 2 % over the shot"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 160.0,
+     "f0": 2441,
+     "f1": 2521,
+     "why": "breath (smooth px), 1 half-cycles of 80.0 f"
+    }
+   ],
+   "f0": 2441,
+   "f1": 2521
+  },
+  "26": {
+   "camera": [
+    {
+     "f": 2521,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 2584,
+     "ease": "linear",
+     "scale": 1.053922,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2521,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2521,
+       "drawing": "top_face_down",
+       "drawing_b": "top_face_down",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2551,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "notebook": {
+     "on": 1,
+     "on_from": 2521,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2521,
+       "drawing": "cover_all_marks_top",
+       "drawing_b": "cover_all_marks_top",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2521,
+     "warm": 0.0
+    },
+    {
+     "f": 2584,
+     "ease": "linear",
+     "warm": 0.01,
+     "why": "the light rakes 1 % warmer"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 128.0,
+     "f0": 2521,
+     "f1": 2585,
+     "why": "breath (smooth px), 1 half-cycles of 64.0 f"
+    }
+   ],
+   "f0": 2521,
+   "f1": 2585
+  },
+  "27": {
+   "camera": [
+    {
+     "f": 2585,
+     "scale": 1.136217,
+     "cx": 700.0,
+     "cy": 700
+    },
+    {
+     "f": 2586,
+     "scale": 1.13541,
+     "cx": 700.374,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2587,
+     "scale": 1.134602,
+     "cx": 700.748,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2588,
+     "scale": 1.133788,
+     "cx": 701.121,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2589,
+     "scale": 1.132966,
+     "cx": 701.495,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2590,
+     "scale": 1.132133,
+     "cx": 701.869,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2591,
+     "scale": 1.131287,
+     "cx": 702.243,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2592,
+     "scale": 1.130426,
+     "cx": 702.617,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2593,
+     "scale": 1.129546,
+     "cx": 702.991,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2594,
+     "scale": 1.128645,
+     "cx": 703.364,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2595,
+     "scale": 1.127721,
+     "cx": 703.738,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2596,
+     "scale": 1.12677,
+     "cx": 704.112,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2597,
+     "scale": 1.125791,
+     "cx": 704.486,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2598,
+     "scale": 1.124779,
+     "cx": 704.86,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2599,
+     "scale": 1.123734,
+     "cx": 705.234,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2600,
+     "scale": 1.122652,
+     "cx": 705.607,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2601,
+     "scale": 1.12153,
+     "cx": 705.981,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2602,
+     "scale": 1.120366,
+     "cx": 706.355,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2603,
+     "scale": 1.119158,
+     "cx": 706.729,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2604,
+     "scale": 1.117902,
+     "cx": 707.103,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2605,
+     "scale": 1.116597,
+     "cx": 707.477,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2606,
+     "scale": 1.115239,
+     "cx": 707.85,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2607,
+     "scale": 1.113825,
+     "cx": 708.224,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2608,
+     "scale": 1.112354,
+     "cx": 708.598,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2609,
+     "scale": 1.110822,
+     "cx": 708.972,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2610,
+     "scale": 1.109228,
+     "cx": 709.346,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2611,
+     "scale": 1.107567,
+     "cx": 709.72,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2612,
+     "scale": 1.105838,
+     "cx": 710.093,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2613,
+     "scale": 1.104038,
+     "cx": 710.467,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2614,
+     "scale": 1.102165,
+     "cx": 710.841,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2615,
+     "scale": 1.100216,
+     "cx": 711.215,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2616,
+     "scale": 1.098187,
+     "cx": 711.589,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2617,
+     "scale": 1.096077,
+     "cx": 711.963,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2618,
+     "scale": 1.093883,
+     "cx": 712.336,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2619,
+     "scale": 1.091602,
+     "cx": 712.71,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2620,
+     "scale": 1.089232,
+     "cx": 713.084,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2621,
+     "scale": 1.08677,
+     "cx": 713.458,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2622,
+     "scale": 1.084213,
+     "cx": 713.832,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2623,
+     "scale": 1.081559,
+     "cx": 714.206,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2624,
+     "scale": 1.07883,
+     "cx": 714.579,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2625,
+     "scale": 1.076176,
+     "cx": 714.953,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2626,
+     "scale": 1.07362,
+     "cx": 715.327,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2627,
+     "scale": 1.071158,
+     "cx": 715.701,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2628,
+     "scale": 1.068787,
+     "cx": 716.075,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2629,
+     "scale": 1.066507,
+     "cx": 716.449,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2630,
+     "scale": 1.064312,
+     "cx": 716.822,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2631,
+     "scale": 1.062203,
+     "cx": 717.196,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2632,
+     "scale": 1.060174,
+     "cx": 717.57,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2633,
+     "scale": 1.058224,
+     "cx": 717.944,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2634,
+     "scale": 1.056351,
+     "cx": 718.318,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2635,
+     "scale": 1.054551,
+     "cx": 718.692,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2636,
+     "scale": 1.052823,
+     "cx": 719.065,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2637,
+     "scale": 1.051162,
+     "cx": 719.439,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2638,
+     "scale": 1.049567,
+     "cx": 719.813,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2639,
+     "scale": 1.048036,
+     "cx": 720.187,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2640,
+     "scale": 1.046564,
+     "cx": 720.561,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2641,
+     "scale": 1.045151,
+     "cx": 720.935,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2642,
+     "scale": 1.043793,
+     "cx": 721.308,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2643,
+     "scale": 1.042487,
+     "cx": 721.682,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2644,
+     "scale": 1.041232,
+     "cx": 722.056,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2645,
+     "scale": 1.040023,
+     "cx": 722.43,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2646,
+     "scale": 1.03886,
+     "cx": 722.804,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2647,
+     "scale": 1.037738,
+     "cx": 723.178,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2648,
+     "scale": 1.036656,
+     "cx": 723.551,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2649,
+     "scale": 1.03561,
+     "cx": 723.925,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2650,
+     "scale": 1.034599,
+     "cx": 724.299,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2651,
+     "scale": 1.033619,
+     "cx": 724.673,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2652,
+     "scale": 1.032669,
+     "cx": 725.047,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2653,
+     "scale": 1.031744,
+     "cx": 725.421,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2654,
+     "scale": 1.030843,
+     "cx": 725.794,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2655,
+     "scale": 1.029964,
+     "cx": 726.168,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2656,
+     "scale": 1.029102,
+     "cx": 726.542,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2657,
+     "scale": 1.028256,
+     "cx": 726.916,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2658,
+     "scale": 1.027424,
+     "cx": 727.29,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2659,
+     "scale": 1.026602,
+     "cx": 727.664,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2660,
+     "scale": 1.025788,
+     "cx": 728.037,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2661,
+     "scale": 1.024979,
+     "cx": 728.411,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2662,
+     "scale": 1.024173,
+     "cx": 728.785,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2663,
+     "scale": 1.023367,
+     "cx": 729.159,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2664,
+     "scale": 1.022561,
+     "cx": 729.533,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2665,
+     "scale": 1.021756,
+     "cx": 729.907,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2666,
+     "scale": 1.02095,
+     "cx": 730.28,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2667,
+     "scale": 1.020144,
+     "cx": 730.654,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2668,
+     "scale": 1.019338,
+     "cx": 731.028,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2669,
+     "scale": 1.018533,
+     "cx": 731.402,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2670,
+     "scale": 1.017727,
+     "cx": 731.776,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2671,
+     "scale": 1.016921,
+     "cx": 732.15,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2672,
+     "scale": 1.016115,
+     "cx": 732.523,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2673,
+     "scale": 1.01531,
+     "cx": 732.897,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2674,
+     "scale": 1.014504,
+     "cx": 733.271,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2675,
+     "scale": 1.013698,
+     "cx": 733.645,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2676,
+     "scale": 1.012892,
+     "cx": 734.019,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2677,
+     "scale": 1.012086,
+     "cx": 734.393,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2678,
+     "scale": 1.011281,
+     "cx": 734.766,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2679,
+     "scale": 1.010475,
+     "cx": 735.14,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2680,
+     "scale": 1.009669,
+     "cx": 735.514,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2681,
+     "scale": 1.008863,
+     "cx": 735.888,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2682,
+     "scale": 1.008058,
+     "cx": 736.262,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2683,
+     "scale": 1.007252,
+     "cx": 736.636,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2684,
+     "scale": 1.006446,
+     "cx": 737.009,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2685,
+     "scale": 1.00564,
+     "cx": 737.383,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2686,
+     "scale": 1.004835,
+     "cx": 737.757,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2687,
+     "scale": 1.004029,
+     "cx": 738.131,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2688,
+     "scale": 1.003223,
+     "cx": 738.505,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2689,
+     "scale": 1.002417,
+     "cx": 738.879,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2690,
+     "scale": 1.001612,
+     "cx": 739.252,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2691,
+     "scale": 1.000806,
+     "cx": 739.626,
+     "cy": 700,
+     "ease": "linear"
+    },
+    {
+     "f": 2692,
+     "scale": 1.0,
+     "cx": 740.0,
+     "cy": 700,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2585,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2585,
+       "drawing": "look_up_34R",
+       "drawing_b": "look_up_34R",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 2600,
+       "pupil": 0.0
+      },
+      {
+       "f": 2601,
+       "drawing": "look_up_34R",
+       "drawing_b": "turn_to_them",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2604,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes first"
+      },
+      {
+       "f": 2611,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'WHO'S': he turns his head to them"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2641,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "builders": {
+     "on": 1,
+     "on_from": 2585,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2585,
+       "drawing": "dusk_working",
+       "drawing_b": "dusk_working",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2635,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 216.0,
+     "f0": 2585,
+     "f1": 2693,
+     "why": "breath (smooth px), 1 half-cycles of 108.0 f"
+    },
+    {
+     "target": "actor:builders",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 108.0,
+     "f0": 2585,
+     "f1": 2693,
+     "why": "breath (smooth px), 2 half-cycles of 54.0 f"
+    },
+    {
+     "target": "actor:builders",
+     "channel": "cyc",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 2585,
+     "f1": 2693,
+     "why": "slow work cycle"
+    }
+   ],
+   "f0": 2585,
+   "f1": 2693
+  },
+  "28": {
+   "camera": [
+    {
+     "f": 2693,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 860
+    },
+    {
+     "f": 2792,
+     "ease": "linear",
+     "scale": 1.085816,
+     "cx": 540,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2693,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2693,
+       "drawing": "high_face_down",
+       "drawing_b": "high_face_down",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2713,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "planner": {
+     "on": 1,
+     "on_from": 2693,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2693,
+       "drawing": "high_face_down",
+       "drawing_b": "high_face_down",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2773,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "notebook": {
+     "on": 1,
+     "on_from": 2693,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2693,
+       "drawing": "spread_all_rooms",
+       "drawing_b": "spread_all_rooms",
+       "blend": 0.0,
+       "write": 0.0
+      },
+      {
+       "f": 2724,
+       "drawing": "spread_all_rooms",
+       "drawing_b": "spread_writing",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2736,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'WRI-ting': the three pencils come down to the page"
+      },
+      {
+       "f": 2736,
+       "write": 0.0
+      },
+      {
+       "f": 2772,
+       "write": 1.0,
+       "ease": "linear",
+       "why": "lines write on (steady)"
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2693,
+     "lamp": 0.0
+    },
+    {
+     "f": 2792,
+     "ease": "linear",
+     "lamp": 0.05,
+     "why": "the lamp warms the page edges"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 200.0,
+     "f0": 2693,
+     "f1": 2793,
+     "why": "breath (smooth px), 1 half-cycles of 100.0 f"
+    },
+    {
+     "target": "actor:planner",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 200.0,
+     "f0": 2693,
+     "f1": 2793,
+     "why": "breath (smooth px), 1 half-cycles of 100.0 f"
+    }
+   ],
+   "f0": 2693,
+   "f1": 2793
+  },
+  "29": {
+   "camera": [
+    {
+     "f": 2793,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 760
+    },
+    {
+     "f": 2922,
+     "ease": "linear",
+     "scale": 1.10871,
+     "cx": 600,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "tinkerer": {
+     "on": 1,
+     "on_from": 2793,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2793,
+       "drawing": "ots_guide",
+       "drawing_b": "ots_guide",
+       "blend": 0.0
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 2793,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2793,
+       "drawing": "solder_learn",
+       "drawing_b": "solder_learn",
+       "blend": 0.0
+      },
+      {
+       "f": 2847,
+       "drawing": "solder_learn",
+       "drawing_b": "gets_it_smile",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2859,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "his small smile as the glow lights his face"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2815,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 2893,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2793,
+     "glow": 0.0
+    },
+    {
+     "f": 2841,
+     "glow": 0.0
+    },
+    {
+     "f": 2853,
+     "ease": "in_out_cubic",
+     "glow": 1.0,
+     "why": "the solder glow brightens, 12 f"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 130.0,
+     "f0": 2793,
+     "f1": 2923,
+     "why": "breath (smooth px), 2 half-cycles of 65.0 f"
+    },
+    {
+     "target": "actor:tinkerer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 130.0,
+     "f0": 2793,
+     "f1": 2923,
+     "why": "breath (smooth px), 2 half-cycles of 65.0 f"
+    },
+    {
+     "target": "bg:smoke",
+     "channel": "rise",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 2793,
+     "f1": 2923,
+     "why": "solder smoke rises"
+    }
+   ],
+   "f0": 2793,
+   "f1": 2923
+  },
+  "30": {
+   "camera": [
+    {
+     "f": 2923,
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 700
+    },
+    {
+     "f": 3046,
+     "ease": "linear",
+     "scale": 1.101433,
+     "cx": 600,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2923,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 2923,
+       "drawing": "door_look_out",
+       "drawing_b": "door_look_out",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 2971,
+       "pupil": 0.0
+      },
+      {
+       "f": 2974,
+       "drawing": "door_look_out",
+       "drawing_b": "turn_back_in",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2975,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes first"
+      },
+      {
+       "f": 2986,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'COM-pany': he turns back in"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2945,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 3016,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 124.0,
+     "f0": 2923,
+     "f1": 3047,
+     "why": "breath (smooth px), 2 half-cycles of 62.0 f"
+    }
+   ],
+   "f0": 2923,
+   "f1": 3047
+  },
+  "31": {
+   "camera": [
+    {
+     "f": 3047,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 760
+    },
+    {
+     "f": 3188,
+     "ease": "linear",
+     "scale": 1.119242,
+     "cx": 520,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "newcomer": {
+     "on": 1,
+     "on_from": 3047,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 3047,
+       "drawing": "statue_clutch_34R_low",
+       "drawing_b": "statue_clutch_34R_low",
+       "blend": 0.0
+      },
+      {
+       "f": 3106,
+       "drawing": "statue_clutch_34R_low",
+       "drawing_b": "reach_pencil",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3118,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'TURN': she reaches for the pencil"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3142,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 3047,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "rot_add",
+      "blend",
+      "pupil",
+      "cyc",
+      "pass",
+      "flick",
+      "drop",
+      "splash",
+      "slide",
+      "puff",
+      "rise",
+      "feet",
+      "bar",
+      "shimmer",
+      "write",
+      "circle",
+      "spark",
+      "smoke",
+      "bob",
+      "sniff",
+      "swing",
+      "step"
+     ],
+     "keys": [
+      {
+       "f": 3047,
+       "drawing": "offer_pencil_lean",
+       "drawing_b": "offer_pencil_lean",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3075,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 3159,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:newcomer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 142.0,
+     "f0": 3047,
+     "f1": 3189,
+     "why": "breath (smooth px), 2 half-cycles of 71.0 f"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 142.0,
+     "f0": 3047,
+     "f1": 3189,
+     "why": "breath (smooth px), 2 half-cycles of 71.0 f"
+    }
+   ],
+   "f0": 3047,
+   "f1": 3189
+  }
+ }
+}

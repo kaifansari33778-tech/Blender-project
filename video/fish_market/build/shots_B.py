@@ -223,11 +223,11 @@ def need_cast(name, who=("hero",)):
     if not cast_ready() or any(not hasattr(Cm, w) for w in who):
         raise RuntimeError("shot %s needs Artist A's cast %s (fish_cast.CAST_READY is not True yet)" % (name, who))
 
-def bake_shot(name, builder, jobs, median, deps=(), v=1, warm=.25, front=None, who=("hero",)):
+def bake_shot(name, builder, jobs, median, deps=(), v=1, warm=.25, front=None, who=("hero",), fixed=None):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, box)})]; the FIRST job is the grade reference (a full picture)."""
     need_cast(name, who)
     def make():
-        return B.bake(builder, jobs, front=front, median=median, warm=warm)
+        return B.bake(builder, jobs, front=front, median=median, warm=warm, fixed=fixed)
     pv = "pv" if os.environ.get("B_PREVIEW") else ""
     return B.kept(name, make, deps=tuple(deps) + (builder, bake_shot), v=v, pv=pv)
 
@@ -280,17 +280,17 @@ def _s5_build(step=0, peek=1.0, part="all"):
     far, front = Plane(), Plane(); B.perfume_door_set(far, front, S5_L, seed=5)
     hero = Plane(); hero.ink_k = 1.1
     asl, asr = Plane(), Plane()
-    Cm = CC(); hx, hy, r = 520, 640 + (6 if step else -4), 150
+    Cm = CC(); hx, hy, r = 530, 640 + (6 if step else -4), 172
     if part in ("all", "hero"):
         def nb(p):
-            nb_on(p, hx - 30, hy + 400, 300, -6, S5_L, S5_RD, "drop", persp=(.05, .1))
+            nb_on(p, hx - 6, hy + 395, 380, -3, S5_L, S5_RD, "drop", persp=(.03, .05))
         Cm.hero(hero, hx, hy, r, 20, 4, H_(eyes="open", mouth="smile", brows="calm", lid=.18, look=(-.05, 0)), S5_L, S5_RD, ink=13,
-                bottom=9.0, arms=[dict(sh="far", hand=(hx - 175, hy + 440), bend=-.2), dict(sh="near", hand=(hx + 120, hy + 470), bend=.2)],
-                prop=nb, swing=(.6 if step else -.6), lean=(.02 if step else -.02))
+                bottom=8.0, arms=[dict(sh="far", hand=(hx - 178, hy + 545), bend=-.08, hr=r * .27), dict(sh="near", hand=(hx + 170, hy + 550), bend=.08, hr=r * .27)],
+                prop=nb, swing=(.6 if step else -.6), lean=(.02 if step else -.02), w=1.12)
         face_fill(hero, hx, hy, r)
     if part in ("all", "assist"):
-        for (p, x, yaw, which) in ((asl, 150, 40, 1), (asr, 935, -40, 2)):
-            person("assistant", p, x, 570, 90, yaw, 0, H_(eyes="wide", mouth="smile", brows="up", look=(.3 if which == 1 else -.3, 0)), S5_L, S5_RD, which=which, bottom=4.0)
+        for (p, x, yaw, which) in ((asl, 100, 40, 1), (asr, 982, -40, 2)):
+            person("assistant", p, x, 560, 92, yaw, 6, H_(eyes="wide", mouth="smile", brows="up", look=(.35 if which == 1 else -.35, 0)), S5_L, S5_RD, which=which, bottom=16.0)
     occl = np.clip(hero.a, 0, 1)
     Lp = lit(S5_L, glows=[(540, 520, 520, (1, .9, .74), .55), (540, 420, 200, (1, .97, .88), .5), (220, 640, 220, (1, .82, .72), .2), (860, 640, 220, (1, .82, .72), .2)],
              haze=[(300, 1000, "#ffe8dc", .08)], rays=dict(src=(540, 420), mask=np.clip(1 - occl, 0, 1) * (np.arange(H)[:, None] < 1150), k=.22, length=.5, tint=(1, .9, .78)),
@@ -302,7 +302,7 @@ def _s5_states():
     jobs = [(dict(step=0), {"full": "full", "hero0": ("hero", None), "asl": ("asl", None), "asr": ("asr", None), "front": ("front", None)}),
             (dict(step=1, part="hero"), {"hero1": ("hero", None)}),
             (dict(part="none"), {"plate": "full"})]
-    return bake_shot("s5", _s5_build, jobs, median=52, deps=(person, nb_on, face_fill, lit), v=1, who=("hero", "notebook", "assistant"))
+    return bake_shot("s5", _s5_build, jobs, median=76, fixed=(.03, 1.25), deps=(person, nb_on, face_fill, lit), v=1, who=("hero", "notebook", "assistant"))
 
 def shot5(c, f, st):
     S = _s5_states(); lf = st.get("lf", f - 431)
@@ -317,3 +317,133 @@ def shot5(c, f, st):
         motes(c, f, (300, 260, 780, 1080), n=12, seed=5, col=(1, .95, .85), src=(540, 420))
 DRIFT["5"] = (0.0, -0.3)
 SHOTS = {5: shot5}
+
+
+# ====================================================================== SHOT 6: low in the ambush, two bottles like pistols
+S6_L = (-.1, -.5, .85); S6_RD = (0, -1, 0)
+def _bottle_hold(x_off, y_off, h, col, ang=0.0, L=S6_L):
+    def f(p, hand):
+        B.bottle(p, hand[0] + x_off, hand[1] + y_off, h, col=col, L=L, kind=0, ink=5)
+    return f
+
+def _s6_build(nb_state="drop", part="all"):
+    far, front = Plane(), Plane(); B.perfume_aisle_set(far, front, S6_L, seed=6)
+    hero, a1, a2 = Plane(), Plane(), Plane(); hero.ink_k = 1.1
+    Cm = CC(); hx, hy, r = 610, 640, 165
+    if part in ("all", "hero"):
+        def nb(p):     # the notebook hugged low against his far side, cover to us, turned away from the spray
+            nb_on(p, 450, 960, 330, 8, S6_L, S6_RD, nb_state, persp=(.06, .04))
+        Cm.hero(hero, hx, hy, r, -38, 6, H_(eyes="squint", mouth="grit", brows="angry", look=(-.3, 0)), S6_L, S6_RD, ink=13, bottom=8.0,
+                shrug=.55, lean=-.03, w=1.1, prop=nb,
+                arms=[dict(sh="far", hand=(320, 900), bend=-.15, hr=r * .27), dict(sh="near", hand=(560, 1090), bend=.2, hr=r * .28)])
+        face_fill(hero, hx, hy, r)
+    if part in ("all", "assist"):
+        person("assistant", a1, 60, 470, 135, 55, -4, H_(eyes="wide", mouth="laugh", brows="up", look=(.4, .1)), S6_L, S6_RD, which=1, bottom=12.0,
+               arms=[dict(sh="near", hand=(300, 470), bend=-.1, hr=135 * .28, hold=_bottle_hold(-10, 70, 150, "#f3b6c2"))])
+        def fan(p, hand):
+            B.blotter_fan(p, hand[0], hand[1], 5, 170, -150, -95, L=S6_L)
+        person("assistant", a2, 1020, 440, 135, -55, -4, H_(eyes="wide", mouth="smile", brows="up", look=(-.4, .1)), S6_L, S6_RD, which=2, bottom=12.0,
+               arms=[dict(sh="far", hand=(980, 760), bend=.2, hr=135 * .28, hand_under=fan),
+                     dict(sh="near", hand=(790, 440), bend=.1, hr=135 * .28, hold=_bottle_hold(10, 70, 150, "#e8c4e8"))])
+    occl = np.clip(hero.a + a1.a + a2.a, 0, 1)
+    Lp = lit(S6_L, glows=[(540, 120, 420, (1, .92, .8), .5), (540, 700, 300, (1, .96, .9), .35)], haze=[(380, 900, "#ffeef0", .08)],
+             motes=dict(box=(200, 200, 900, 900), n=40, seed=6, col="#fff4f4"))
+    layers = [(far, dict(blur=2.0)), (hero, {}), (a1, {}), (a2, {}), (front, dict(blur=1.5))]
+    return layers, Lp, occl, dict(far=far, front=front, hero=hero, assist=a1, a2=a2)
+
+def _s6_states():
+    jobs = [(dict(nb_state="drop"), {"full": "full", "hero0": ("hero", None), "a1": ("assist", None), "a2": ("a2", None), "front": ("front", None)}),
+            (dict(nb_state="spritz", part="hero"), {"hero1": ("hero", None)}),
+            (dict(part="none"), {"plate": "full"})]
+    return bake_shot("s6", _s6_build, jobs, median=70, fixed=(.03, 1.25), deps=(person, nb_on, face_fill, lit, _bottle_hold), v=1, who=("hero", "notebook", "assistant"))
+
+def spray(c, f, f0, x0, y0, x1, y1, seed=0, n=10, col=(1, .96, .98), k=1.0):
+    """live mist from a nozzle toward a target: soft puffs travelling and growing, fading (never a white-out)"""
+    rng = np.random.default_rng(seed)
+    for i in range(n):
+        ph = rng.uniform(0, 1); sp = rng.uniform(.035, .06); s = rng.normal(0, .35)
+        t = ((f - f0) * sp + ph) % 1.0
+        x = x0 + (x1 - x0) * t + s * 90 * t; y = y0 + (y1 - y0) * t + s * 60 * t
+        rr = 14 + 70 * t; a = .32 * k * math.sin(math.pi * min(1, t * 1.1))
+        if a <= .01: continue
+        pt = skia.Paint(AntiAlias=True, Color=skia.Color4f(col[0], col[1], col[2], a)); pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, rr * .45))
+        c.drawCircle(x, y, rr, pt)
+
+def shot6(c, f, st):
+    S = _s6_states(); lf = st.get("lf", f - 495)
+    sw = swap_frame(st, "notebook", "spritz_strip", 522)
+    a_in = ease_out(lf / 10.0)
+    with cam(c, st):
+        B.put(c, S["plate"])
+        B.put(c, S["hero1" if f >= sw else "hero0"])
+        B.put(c, S["a1"], dx=-160 * (1 - a_in)); B.put(c, S["a2"], dx=170 * (1 - a_in))
+        k = 1.0 if lf < 50 else max(.25, 1 - (lf - 50) / 30)
+        spray(c, f, 495, 300, 540, 460, 900, seed=1, k=k); spray(c, f, 495, 790, 515, 500, 900, seed=2, k=k)
+        B.put(c, S["front"])
+DRIFT["6"] = (0.0, -0.35)
+SHOTS[6] = shot6
+
+
+# ====================================================================== SHOT 7: profile at the shelf by the window; the price, the clam
+S7_L = (.25, -.45, .8); S7_RD = (1, -.3, 0)
+def _s7_build(tod="day", pose="tip", part="all"):
+    far, front = Plane(), Plane(); B.perfume_window_set(far, front, S7_L, tod=tod, seed=7)
+    hero, a2 = Plane(), Plane(); hero.ink_k = 1.1
+    Cm = CC(); hx, hy, r = 470, 650, 160
+    if part in ("all", "assist"):
+        person("assistant", a2, 900, 700, 70, -30, 0, H_(eyes="happy", mouth="smile"), S7_L, S7_RD, which=2, bottom=10.0,
+               arms=[dict(sh="near", hand=(860, 820), bend=.1, hr=70 * .28, hand_under=lambda p, h: B.blotter_fan(p, h[0], h[1], 4, 90, -130, -80, L=S7_L))])
+    if part in ("all", "hero"):
+        if pose in ("tip", "read"):
+            spec = H_(eyes="open", lid=0.0, mouth="flat", brows="calm", look=(.25, -.5)) if pose == "tip" else \
+                   H_(eyes="squint", lid=0.0, mouth="o", brows="up", look=(.25, -.6))
+            def nb(p): nb_on(p, hx + 20, hy + 520, 260, 6, S7_L, S7_RD, "spritz", persp=(.3, .05))
+            def tipped(p, hand):
+                tmp = Plane(); B.bottle(tmp, hand[0], hand[1] + 70, 150, col="#f6d6a0", L=S7_L, kind=0, ink=5)
+                q = B.CC().roll_plane(tmp, 150, hand[0], hand[1] + 20) if hasattr(B.CC(), "roll_plane") else tmp
+                B.CC().over(p, q)
+                p.flat(ellipse(hand[0] + 6, hand[1] - 92, 22, 9), "#fbf6ea"); p.ink(ellipse(hand[0] + 6, hand[1] - 92, 22, 9), 3)   # the blank price tag underneath
+            Cm.hero(hero, hx, hy, r, 82, -14, spec, S7_L, S7_RD, ink=13, bottom=8.0, w=1.05, prop=nb,
+                    arms=[dict(sh="far", hand=(hx - 40, hy + 560), bend=-.2, hr=r * .27, front=True),
+                          dict(sh="near", hand=(hx + 190, hy - 40), bend=.35, hr=r * .27, hold=tipped, before_head=False)])
+        else:   # the clam: arms crossed over the notebook and the wallet, lips pressed, smug-safe
+            def nb(p):
+                nb_on(p, hx + 40, hy + 420, 300, 4, S7_L, S7_RD, "spritz", persp=(.3, .05))
+                p.flat(box_(hx - 30, hy + 470, hx + 120, hy + 560), "#3a2a24"); p.ink(box_(hx - 30, hy + 470, hx + 120, hy + 560), 5)   # the wallet
+            Cm.hero(hero, hx, hy, r, 82, 0, H_(eyes="half", mouth="flat", brows="smug", look=(.2, 0)), S7_L, S7_RD, ink=13, bottom=8.0, w=1.05, prop=nb, shrug=.2,
+                    arms=[dict(sh="far", hand=(hx + 150, hy + 360), bend=-.3, hr=r * .27), dict(sh="near", hand=(hx + 170, hy + 520), bend=.35, hr=r * .28)])
+        face_fill(hero, hx, hy, r)
+    occl = np.clip(hero.a, 0, 1)
+    wc = (1, .92, .78) if tod == "day" else (1, .72, .42)
+    Lp = lit(S7_L, glows=[(780, 380, 560, wc, .55), (780, 330, 200, (1, .97, .9), .45)], haze=[(250, 1000, "#ffeadc", .08)],
+             rays=dict(src=(800, 320), mask=np.clip(1 - occl, 0, 1) * (np.arange(H)[:, None] < 1150), k=.2, length=.5, tint=wc),
+             motes=dict(box=(500, 200, 1050, 1000), n=40, seed=7, col="#fff0dc"))
+    layers = [(far, dict(blur=1.8)), (a2, dict(blur=2.5)), (hero, {}), (front, dict(blur=.8))]
+    return layers, Lp, occl, dict(far=far, front=front, hero=hero, a2=a2)
+
+def _s7_states():
+    jobs = [(dict(tod="day", pose="tip"), {"full": "full", "tip": ("hero", None), "front": ("front", None)}),
+            (dict(tod="day", pose="read", part="hero"), {"read": ("hero", None)}),
+            (dict(tod="day", pose="clam", part="hero"), {"clam": ("hero", None)}),
+            (dict(tod="day", part="assist"), {"plate_day": "full"}),
+            (dict(tod="eve", part="assist"), {"plate_eve": "full"}),
+            (dict(tod="eve", pose="clam", part="hero"), {"clam_eve": ("hero", None)})]
+    return bake_shot("s7", _s7_build, jobs, median=70, fixed=(.03, 1.25), deps=(person, nb_on, face_fill, lit), v=1, who=("hero", "notebook", "assistant"))
+
+def shot7(c, f, st):
+    S = _s7_states()
+    d = cur_drawing(st, "hero", None)
+    if d is None: d = "wallet_clam" if f >= 616 else ("price_read" if f >= 591 else "bottle_tip_profile")
+    key = {"price_read": "read", "wallet_clam": "clam"}.get(d, "tip")
+    ev = ease((f - 663) / 30.0)
+    with cam(c, st):
+        B.put(c, S["plate_day"])
+        if ev > 0: B.put(c, S["plate_eve"], alpha=ev)
+        if key == "clam":
+            B.put(c, S["clam"]); 
+            if ev > 0: B.put(c, S["clam_eve"], alpha=ev)
+        else: B.put(c, S[key])
+        B.put(c, S["front"])
+        motes(c, f, (520, 200, 1060, 1000), n=14, seed=7, col=(1, .9, .75), src=(800, 320))
+DRIFT["7"] = (0.4, 0.0)
+SHOTS[7] = shot7

@@ -1,0 +1,1654 @@
+{
+ "shots": 31,
+ "missing_shots": [],
+ "beats": 54,
+ "gags": [
+  [
+   45,
+   "1",
+   "G1"
+  ],
+  [
+   209,
+   "3",
+   "G2"
+  ],
+  [
+   237,
+   "3",
+   "G2"
+  ],
+  [
+   342,
+   "4",
+   "G3"
+  ],
+  [
+   357,
+   "4",
+   "G3"
+  ],
+  [
+   469,
+   "5",
+   "G4"
+  ],
+  [
+   534,
+   "6",
+   "G4"
+  ],
+  [
+   625,
+   "7",
+   "G4"
+  ],
+  [
+   756,
+   "8",
+   "G5"
+  ],
+  [
+   802,
+   "9",
+   "G5"
+  ],
+  [
+   904,
+   "10",
+   "G6b"
+  ],
+  [
+   954,
+   "10",
+   "G6b"
+  ],
+  [
+   1039,
+   "11",
+   "G6b"
+  ],
+  [
+   1197,
+   "12",
+   "G12b"
+  ],
+  [
+   1404,
+   "14",
+   "G7b"
+  ],
+  [
+   1524,
+   "15",
+   "G8"
+  ],
+  [
+   1695,
+   "17",
+   "G9"
+  ],
+  [
+   1848,
+   "19",
+   "G9"
+  ],
+  [
+   1875,
+   "19",
+   "G9"
+  ],
+  [
+   1989,
+   "20",
+   "G11b"
+  ],
+  [
+   2261,
+   "23",
+   "G13b"
+  ],
+  [
+   2346,
+   "24",
+   "G10"
+  ]
+ ],
+ "gag_in_quiet_zone": [],
+ "changes": 49,
+ "moves": 30,
+ "drawings": 116,
+ "drawings_added": [],
+ "landing_problems": [],
+ "frames_evaluated": 3348,
+ "evaluation_errors": [],
+ "blend_steps_over_0_6": [],
+ "px_steps_over_8": [],
+ "edge_moves": [],
+ "overshoot_in_quiet": [],
+ "swaps_in_quiet": [],
+ "fast_in_quiet": [],
+ "blend_over_1_in_quiet": [],
+ "payoff_calm_breaks": [],
+ "blinks_on_shocked_faces": [],
+ "size_keys_on_actors": [],
+ "shake_shots": [],
+ "blinks_badly_placed": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "accents_under_60f": [
+  [
+   "4",
+   "hero",
+   357,
+   389
+  ],
+  [
+   "7",
+   "hero",
+   596,
+   625
+  ],
+  [
+   "9",
+   "hero",
+   802,
+   830
+  ],
+  [
+   "10",
+   "hero",
+   904,
+   954
+  ],
+  [
+   "14",
+   "complainers",
+   1407,
+   1428
+  ],
+  [
+   "19",
+   "hero",
+   1811,
+   1848
+  ],
+  [
+   "19",
+   "hero",
+   1848,
+   1875
+  ],
+  [
+   "24",
+   "hero",
+   2361,
+   2376
+  ]
+ ],
+ "tags": {
+  "tag_proverb": [
+   [
+    "3",
+    200,
+    287
+   ],
+   [
+    "4",
+    287,
+    431
+   ]
+  ],
+  "tag_hatfield": [
+   [
+    "12",
+    1143,
+    1266
+   ]
+  ],
+  "tag_smr": [
+   [
+    "13",
+    1281,
+    1342
+   ],
+   [
+    "14",
+    1342,
+    1455
+   ]
+  ],
+  "tag_nanda": [
+   [
+    "19",
+    1808,
+    1932
+   ]
+  ],
+  "tag_mas": [
+   [
+    "20",
+    1947,
+    2025
+   ],
+   [
+    "21",
+    2025,
+    2089
+   ],
+   [
+    "22",
+    2089,
+    2220
+   ]
+  ],
+  "tag_chartrand": [
+   [
+    "23",
+    2235,
+    2301
+   ],
+   [
+    "24",
+    2301,
+    2441
+   ]
+  ]
+ },
+ "timeline_warnings": [],
+ "shot_stats": {
+  "1": {
+   "frames": 125,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.519,
+   "drift_mean_px": 0.713,
+   "cam": {
+    "z0": 1.148,
+    "z1": 1.0,
+    "about": [
+     560,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "2": {
+   "frames": 60,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0514,
+    "about": [
+     560,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "3": {
+   "frames": 102,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.088,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "4": {
+   "frames": 144,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.124,
+    "z1": 1.0,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.2
+   }
+  },
+  "5": {
+   "frames": 64,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0533,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "6": {
+   "frames": 76,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0645,
+    "about": [
+     520,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "7": {
+   "frames": 149,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.1252,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "8": {
+   "frames": 59,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.048,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "9": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0709,
+    "about": [
+     540,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.84
+   }
+  },
+  "10": {
+   "frames": 129,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1068,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.01
+   }
+  },
+  "11": {
+   "frames": 131,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.5,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1113,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "12": {
+   "frames": 138,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1134,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "13": {
+   "frames": 76,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0621,
+    "z1": 1.0,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.97
+   }
+  },
+  "14": {
+   "frames": 113,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0959,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "15": {
+   "frames": 130,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 11.991,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1091,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "16": {
+   "frames": 73,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0596,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "17": {
+   "frames": 76,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.065,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "18": {
+   "frames": 59,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0484,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "19": {
+   "frames": 139,
+   "still_pct": 0.0,
+   "camera_only_pct": 36.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1112,
+    "about": [
+     540,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.84
+   }
+  },
+  "20": {
+   "frames": 93,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0734,
+    "about": [
+     560,
+     620
+    ],
+    "direction": "push",
+    "pct_per_s": 4.79
+   }
+  },
+  "21": {
+   "frames": 64,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0533,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "22": {
+   "frames": 131,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.684,
+   "drift_mean_px": 0.685,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1027,
+    "about": [
+     540,
+     600
+    ],
+    "direction": "push",
+    "pct_per_s": 4.74
+   }
+  },
+  "23": {
+   "frames": 81,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.519,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0685,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "24": {
+   "frames": 140,
+   "still_pct": 0.0,
+   "camera_only_pct": 20.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1176,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "25": {
+   "frames": 80,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0666,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "26": {
+   "frames": 64,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0539,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "27": {
+   "frames": 108,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.512,
+   "drift_mean_px": 0.822,
+   "cam": {
+    "z0": 1.1362,
+    "z1": 1.0,
+    "about": [
+     700,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.83
+   }
+  },
+  "28": {
+   "frames": 100,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0858,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "29": {
+   "frames": 130,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1087,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "30": {
+   "frames": 124,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1014,
+    "about": [
+     600,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.95
+   }
+  },
+  "31": {
+   "frames": 142,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.4,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1192,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "fish",
+   "S": 44,
+   "rule": "gag",
+   "planned": 45,
+   "shown": 45,
+   "window": [
+    44,
+    47
+   ],
+   "gag": "G1",
+   "actor": "camera",
+   "what": "the rack lands: the fish eye softens, the statue is sharp (end of the eased pull)",
+   "ok": true
+  },
+  {
+   "shot": "1",
+   "word": "morning",
+   "S": 91,
+   "rule": "beat",
+   "planned": 90,
+   "shown": 90,
+   "window": [
+    88,
+    92
+   ],
+   "gag": null,
+   "actor": "fishmonger",
+   "what": "the market bustles behind him: the fishmonger slaps a fish down, a shopper squeezes past",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 145,
+   "shown": 145,
+   "window": [
+    144,
+    146
+   ],
+   "gag": null,
+   "actor": "fishmonger",
+   "what": "the fishmonger stops pulling, turns his head to the hero (cut + 20, the Director's frame; 'night' is the cut)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "touch",
+   "S": 208,
+   "rule": "gag",
+   "planned": 209,
+   "shown": 209,
+   "window": [
+    208,
+    211
+   ],
+   "gag": "G2",
+   "actor": "fish",
+   "what": "the fishmonger's slap: the fish lands on the ice, tail flicks (3 drawings on twos)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "thing.",
+   "S": 236,
+   "rule": "gag",
+   "planned": 237,
+   "shown": 237,
+   "window": [
+    236,
+    239
+   ],
+   "gag": "G2",
+   "actor": "notebook",
+   "what": "R1: one fat drop lands dead centre on MY 5-YEAR PLAN",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 210,
+   "shown": 210,
+   "window": [
+    209,
+    211
+   ],
+   "gag": null,
+   "actor": "tag_proverb",
+   "what": "source tag 'Based on an old proverb' slides in from the left (10 f, out_cubic) from the Director's 200",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "stink",
+   "S": 341,
+   "rule": "gag",
+   "planned": 342,
+   "shown": 342,
+   "window": [
+    341,
+    344
+   ],
+   "gag": "G3",
+   "actor": "mum",
+   "what": "mum pinches her nose without looking up; the dog jumps up nose-to-pocket (same frame)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "home",
+   "S": 354,
+   "rule": "gag",
+   "planned": 357,
+   "shown": 357,
+   "window": [
+    354,
+    357
+   ],
+   "gag": "G3",
+   "actor": "hero",
+   "what": "the hero sniffs his own sleeve (S+3: 15 f after 'stink', the closest the two beats may be)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 389,
+   "shown": 389,
+   "window": [
+    388,
+    390
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the blank shrug, on the first frame of silence after 'you.' (388)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "same",
+   "S": 468,
+   "rule": "gag",
+   "planned": 469,
+   "shown": 469,
+   "window": [
+    468,
+    471
+   ],
+   "gag": "G4",
+   "actor": "assistants",
+   "what": "the two assistants' heads slide out from behind the pillars (10 f, out_cubic)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "shop.",
+   "S": 533,
+   "rule": "gag",
+   "planned": 534,
+   "shown": 534,
+   "window": [
+    533,
+    536
+   ],
+   "gag": "G4",
+   "actor": "notebook",
+   "what": "R2: a blotter strip slides into the notebook's elastic like a bookmark (10 f ease)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "wallet",
+   "S": 597,
+   "rule": "beat",
+   "planned": 596,
+   "shown": 596,
+   "window": [
+    594,
+    598
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "pupils shrink to dots, brows up as he reads the price",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "closed",
+   "S": 624,
+   "rule": "gag",
+   "planned": 625,
+   "shown": 625,
+   "window": [
+    624,
+    627
+   ],
+   "gag": "G4",
+   "actor": "hero",
+   "what": "the CLAM: arms crossed over notebook and wallet, chin down (6 f wind-up)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "day.",
+   "S": 670,
+   "rule": "beat",
+   "planned": 669,
+   "shown": 669,
+   "window": [
+    667,
+    671
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the window light starts to warm toward evening gold (30 f)",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "still",
+   "S": 755,
+   "rule": "gag",
+   "planned": 756,
+   "shown": 756,
+   "window": [
+    755,
+    758
+   ],
+   "gag": "G5",
+   "actor": "colleagues",
+   "what": "colleague 3's head rises over the far partition, eyes shut, nose up",
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "wearing.",
+   "S": 801,
+   "rule": "gag",
+   "planned": 802,
+   "shown": 802,
+   "window": [
+    801,
+    804
+   ],
+   "gag": "G5",
+   "actor": "hero",
+   "what": "eyes drop to his plain hoodie (dots lead 3 f)",
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 830,
+   "shown": 830,
+   "window": [
+    829,
+    831
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "THE LOOK TO CAMERA: three-quarter, quarter, front on twos, landing on the smug half-smile (in the silence after 'wearing.' ends 828)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "choose",
+   "S": 903,
+   "rule": "gag",
+   "planned": 904,
+   "shown": 904,
+   "window": [
+    903,
+    906
+   ],
+   "gag": "G6b",
+   "actor": "hero",
+   "what": "left sleeve to the nose; a fly circles it",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "smell.",
+   "S": 953,
+   "rule": "gag",
+   "planned": 954,
+   "shown": 954,
+   "window": [
+    953,
+    956
+   ],
+   "gag": "G6b",
+   "actor": "hero",
+   "what": "right sleeve to the nose; a faint pink shimmer rises; he frowns",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "chose",
+   "S": 1038,
+   "rule": "gag",
+   "planned": 1039,
+   "shown": 1039,
+   "window": [
+    1038,
+    1041
+   ],
+   "gag": "G6b",
+   "actor": "hero",
+   "what": "THE TUG: both pull, he stretches (three swaps on one frame), feet slide 30 px",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "you.",
+   "S": 1069,
+   "rule": "beat",
+   "planned": 1068,
+   "shown": 1068,
+   "window": [
+    1066,
+    1070
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "a second small slide of his feet toward the left door, then back",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "room",
+   "S": 1196,
+   "rule": "gag",
+   "planned": 1197,
+   "shown": 1197,
+   "window": [
+    1196,
+    1199
+   ],
+   "gag": "G12b",
+   "actor": "complainers",
+   "what": "the three complainers turn their heads to him in one movement (one swap)",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1153,
+   "shown": 1153,
+   "window": [
+    1152,
+    1154
+   ],
+   "gag": null,
+   "actor": "tag_hatfield",
+   "what": "source tag 'Hatfield et al., 1993' slides in from the left (10 f, out_cubic) from the Director's 1143",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "three",
+   "S": 1301,
+   "rule": "beat",
+   "planned": 1300,
+   "shown": 1300,
+   "window": [
+    1298,
+    1302
+   ],
+   "gag": null,
+   "actor": "complainers",
+   "what": "the doom-scroller turns his phone round to show the others; the sigher's breath puff",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1291,
+   "shown": 1291,
+   "window": [
+    1290,
+    1292
+   ],
+   "gag": null,
+   "actor": "tag_smr",
+   "what": "source tag 'Schwartz-Mette & Rose, 2012' slides in from the left (10 f, out_cubic) from the Director's 1281",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "day.",
+   "S": 1403,
+   "rule": "gag",
+   "planned": 1404,
+   "shown": 1404,
+   "window": [
+    1403,
+    1406
+   ],
+   "gag": "G7b",
+   "actor": "light",
+   "what": "the SUNBEAM: a warm gold shaft and bounce on the faces (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "day.",
+   "S": 1403,
+   "rule": "react",
+   "planned": 1395,
+   "shown": 1395,
+   "window": [
+    1393,
+    1396
+   ],
+   "gag": null,
+   "actor": "complainers",
+   "what": "all three start to turn up to it, 3 f after the beam starts",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1428,
+   "shown": 1428,
+   "window": [
+    1427,
+    1429
+   ],
+   "gag": null,
+   "actor": "complainers",
+   "what": "the eye-roller tugs the blind down (in the pause after 'day.'), the light goes grey (10 f)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "four.",
+   "S": 1523,
+   "rule": "gag",
+   "planned": 1524,
+   "shown": 1524,
+   "window": [
+    1523,
+    1526
+   ],
+   "gag": "G8",
+   "actor": "camera",
+   "what": "THE PAN SETTLES on the 4th slump: him (in_out_cubic from the cut)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1554,
+   "shown": 1554,
+   "window": [
+    1553,
+    1555
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "a tiny sigh-puff from him in sync with the sigher's (30 f after the reveal)",
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "three",
+   "S": 1617,
+   "rule": "beat",
+   "planned": 1616,
+   "shown": 1616,
+   "window": [
+    1614,
+    1618
+   ],
+   "gag": null,
+   "actor": "builders",
+   "what": "a small spark at the tinkerer's iron, a curl of solder smoke; the planner turns to the board",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "something.",
+   "S": 1694,
+   "rule": "gag",
+   "planned": 1695,
+   "shown": 1695,
+   "window": [
+    1694,
+    1697
+   ],
+   "gag": "G9",
+   "actor": "notebook",
+   "what": "R4: the planner slides the notebook back across to the hero (12 f)",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "something.",
+   "S": 1694,
+   "rule": "react",
+   "planned": 1698,
+   "shown": 1698,
+   "window": [
+    1696,
+    1699
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the hero's brows go up (3 f after the notebook arrives)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "yourself",
+   "S": 1828,
+   "rule": "beat",
+   "planned": 1827,
+   "shown": 1827,
+   "window": [
+    1825,
+    1829
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the eyes slide up to the goggles on his brow",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "building",
+   "S": 1847,
+   "rule": "gag",
+   "planned": 1848,
+   "shown": 1848,
+   "window": [
+    1847,
+    1850
+   ],
+   "gag": "G9",
+   "actor": "hero",
+   "what": "THE DOUBLE-TAKE to the lens: round eyes (2 f, 6 f wind-up, 1.06 settle)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "too.",
+   "S": 1874,
+   "rule": "gag",
+   "planned": 1875,
+   "shown": 1875,
+   "window": [
+    1874,
+    1877
+   ],
+   "gag": "G9",
+   "actor": "hero",
+   "what": "a shrug and a small smile, back to gluing",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1818,
+   "shown": 1818,
+   "window": [
+    1817,
+    1819
+   ],
+   "gag": null,
+   "actor": "tag_nanda",
+   "what": "source tag 'Nanda & S\u00f8rensen, 2010' slides in from the left (10 f, out_cubic) from the Director's 1808",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "talk,",
+   "S": 1988,
+   "rule": "gag",
+   "planned": 1989,
+   "shown": 1989,
+   "window": [
+    1988,
+    1991
+   ],
+   "gag": "G11b",
+   "actor": "hero",
+   "what": "the hero's hand lands in the planner's exact gesture on the same frame as the planner's",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1957,
+   "shown": 1957,
+   "window": [
+    1956,
+    1958
+   ],
+   "gag": null,
+   "actor": "tag_mas",
+   "what": "source tag 'Mas & Moretti, 2009' slides in from the left (10 f, out_cubic) from the Director's 1947",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "work,",
+   "S": 2047,
+   "rule": "beat",
+   "planned": 2046,
+   "shown": 2046,
+   "window": [
+    2044,
+    2048
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "both second folds land together (two swaps)",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "believe",
+   "S": 2110,
+   "rule": "beat",
+   "planned": 2109,
+   "shown": 2109,
+   "window": [
+    2107,
+    2111
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "he raises the marker to the board",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "possible.",
+   "S": 2153,
+   "rule": "free",
+   "planned": 2166,
+   "shown": 2166,
+   "window": [
+    2165,
+    2167
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the big circle draws on round his own box (write-on 14 f from 'POS-sible')",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "forces",
+   "S": 2245,
+   "rule": "beat",
+   "planned": 2244,
+   "shown": 2244,
+   "window": [
+    2242,
+    2246
+   ],
+   "gag": null,
+   "actor": "planner",
+   "what": "the planner rubs his chin with a ball hand",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "you.",
+   "S": 2260,
+   "rule": "gag",
+   "planned": 2261,
+   "shown": 2261,
+   "window": [
+    2260,
+    2263
+   ],
+   "gag": "G13b",
+   "actor": "hero",
+   "what": "the hero, not looking, rubs his chin the same way (17 f later)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2245,
+   "shown": 2245,
+   "window": [
+    2244,
+    2246
+   ],
+   "gag": null,
+   "actor": "tag_chartrand",
+   "what": "source tag 'Chartrand & Bargh, 1999' slides in from the left (10 f, out_cubic) from the Director's 2235",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "sticks.",
+   "S": 2345,
+   "rule": "gag",
+   "planned": 2346,
+   "shown": 2346,
+   "window": [
+    2345,
+    2348
+   ],
+   "gag": "G10",
+   "actor": "tinkerer",
+   "what": "THE PAYOFF: the tinkerer sniffs the cover once and pinches her nose (6 f wind-up; loops frozen 20 f before)",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2361,
+   "shown": 2361,
+   "window": [
+    2360,
+    2362
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the hero sniffs the cover himself: nothing (15 f after the pinch)",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2376,
+   "shown": 2376,
+   "window": [
+    2375,
+    2377
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "the shrug-smile, settled by 2381: 60 f of calm to the cut (the voice's 1.2 s beat)",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "plan",
+   "S": 2486,
+   "rule": "beat",
+   "planned": 2485,
+   "shown": 2485,
+   "window": [
+    2483,
+    2487
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "he lays the notebook down flat on the bench (quiet, eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "who's",
+   "S": 2605,
+   "rule": "free",
+   "planned": 2606,
+   "shown": 2606,
+   "window": [
+    2605,
+    2607
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "he turns his head to them (eased 10 f from cut + 16; mid of the turn on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "writing",
+   "S": 2737,
+   "rule": "beat",
+   "planned": 2736,
+   "shown": 2736,
+   "window": [
+    2734,
+    2738
+   ],
+   "gag": null,
+   "actor": "notebook",
+   "what": "R5 (sincere): the three pencils add lines to the newest page together",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "teach",
+   "S": 2854,
+   "rule": "beat",
+   "planned": 2853,
+   "shown": 2853,
+   "window": [
+    2851,
+    2855
+   ],
+   "gag": null,
+   "actor": "light",
+   "what": "the solder glow brightens and lights his face (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "company,",
+   "S": 2986,
+   "rule": "free",
+   "planned": 2986,
+   "shown": 2986,
+   "window": [
+    2985,
+    2987
+   ],
+   "gag": null,
+   "actor": "hero",
+   "what": "he turns his head back toward the warm workshop (eyes first), calm (eased 12 f, lands on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "turn",
+   "S": 3119,
+   "rule": "beat",
+   "planned": 3118,
+   "shown": 3118,
+   "window": [
+    3116,
+    3120
+   ],
+   "gag": null,
+   "actor": "newcomer",
+   "what": "one of her ball hands leaves the notebook and reaches toward the pencil (eased 12 f, no snap)",
+   "ok": true
+  }
+ ]
+}

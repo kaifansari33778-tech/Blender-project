@@ -235,10 +235,10 @@ def patch_of(img, box, feather=10):
 
 KEEP = {"hero": .78, "assist": .8, "kept": .8}   # plane tags whose painted colours survive the warm grade
 
-def bake(builder, jobs, front=None, median=34.0, warm=.5):
+def bake(builder, jobs, front=None, median=34.0, warm=.5, fixed=None):
     """render each job once and cut named sprites from it. jobs: [(kwargs, {name: 'full' | (plane tag, box or None)})].
     front: {tag: [tags kept in the plate that cover it]}. The grade is measured on the FIRST job and fixed for the rest."""
-    out = {}; prm = None; front = front or {}
+    out = {}; prm = fixed; front = front or {}
     for kw, ex in jobs:
         layers, Lp, occl, planes = builder(**kw)
         if "keep" not in Lp:      # painted colours mixed back where each kept character is SEEN (crow lesson): hoodie, uniforms, notebook
@@ -254,7 +254,7 @@ def bake(builder, jobs, front=None, median=34.0, warm=.5):
                 kl.append((kk, kk_))
             if kl: Lp["keep"] = kl
         img, prm2 = finish(layers, Lp, prm, median=median, occl=occl, warm=warm)
-        if prm is None: prm = prm2
+        if prm is None: prm = prm2; print("bake grade prm", tuple(round(float(v), 3) for v in prm))
         for name, spec in ex.items():
             if spec == "full": out[name] = rgba8(img); continue
             tag, box = spec

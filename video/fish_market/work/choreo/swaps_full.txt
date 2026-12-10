@@ -1,0 +1,29 @@
+1: 90 fishmonger->slap, 90 crowd->squeeze
+2: 145 fishmonger->shutter_stare_blink
+3: 209 fish->slap_flick, 237 notebook->drop, 265 hero->handsup_lookdown (eased 259-271, mid)
+4: 342 mum->nosepinch_phone, 342 dog->jumpup_sniff, 357 hero->sleeve_sniff, 389 hero->shrug_blank
+5: 459 assistants->peek
+6: 529 notebook->spritz_strip (eased 524-534, mid)
+7: 596 hero->price_read, 625 hero->wallet_clam
+8: 746 colleagues->third_rises
+9: 802 hero->glance_down, 828 hero->smug_to_lens (blend .5: the middle drawing), 830 hero->smug_to_lens (twos)
+10: 904 hero->sniff_left, 954 hero->sniff_right_frown
+11: 1039 hero->tug_stretched, 1039 fishmonger->tug_pull, 1039 assistants->tug_pull
+12: 1197 complainers->unison_turn
+13: 1295 complainers->phone_show (eased 1290-1300, mid)
+14: 1401 complainers->squint_up (eased 1395-1407, mid), 1426 complainers->blind_tug (blend .5: the middle drawing), 1428 complainers->blind_tug (twos)
+15: 1554 hero->slump_copy_sigh
+16: 1616 builders->work_beat
+17: 1698 hero->brows_up
+19: 1811 hero->eyes_down_up, 1848 hero->doubletake_lens, 1875 hero->shrug_smile_glue
+20: 1989 hero->gesture_copy, 1989 planner->gesture
+21: 2046 hero->sleeve_fold2, 2046 tinkerer->sleeve_fold2
+22: 2109 hero->marker_up, 2170 hero->eyes_widen (eased 2166-2174, mid)
+23: 2244 planner->chin_rub, 2261 hero->chin_rub_copy
+24: 2346 tinkerer->nosepinch, 2361 hero->cover_sniff, 2376 hero->shrug_smile
+25: 2479 hero->lay_down (eased 2473-2485, mid)
+27: 2606 hero->turn_to_them (eased 2601-2611, mid)
+28: 2730 notebook->spread_writing (eased 2724-2736, mid)
+29: 2853 hero->gets_it_smile (eased 2847-2859, mid)
+30: 2980 hero->turn_back_in (eased 2974-2986, mid)
+31: 3112 newcomer->reach_pencil (eased 3106-3118, mid)

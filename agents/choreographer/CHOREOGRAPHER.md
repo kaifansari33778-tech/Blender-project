@@ -322,3 +322,11 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **Landing checks on eased channels:** in_out_cubic is 0.9996 one frame before its key; test arrival with 1 - 1e-6, never 0.999 (that read every eased landing 1 f early).
 - **Reactions are checked on their START** (2-4 f after the act), not on their arrival.
 - One lock-on recipe for every return (2 f swap, crest 0 -> 1.08 in 4 f -> 1 by +10, dead still), so the human payoff copies the crow exactly. Reference strips are still not on disk (reference/shorts is empty); peak beats were checked from per-frame timeline dumps against 05-reference-motion-measured.md.
+
+## 26. Fish Market (2026-12-10): lessons
+- Generator: `video/fish_market/work/choreo/make_beats_full.py` + `check_full.py` (copied from crow_resentment; stress.py, bands.py, auto.py, syllables.json, lo60/hi60 from voice v2). New in the checker: camera-channel landings (`cam`: the rack in 1, the pan in 15), a payoff-calm check (the drawing and blend fixed for the lead's last 60 f), blinks tested against the drawing on screen (no blink on the statue, price-read or double-take), swaps and blend > 1 banned in the quiet zone, and a list of one actor's accents under 60 f apart.
+- **Word starts in words.json can be the tail of the previous word** ('shop' 521 is the end of 'perfume', 'something' 1677 the end of 'building'). Read the hiss band, not the word start: 'sticks' +25, 'yourself' +24 (your-SELF), 'something' +17, 'thing' +14.
+- **Two beats on vowels 13 f apart** ('stink' / 'home'): put the second on S + 3, the edge of the joke window, to keep 15 f between them. When a same-actor follow-up (the shrug) would fall under a second after the first, move it to the first silent frame after the line.
+- **pan_x is px of the whole picture** (scenelib), not 0-1: a 2.4x panorama is 0 -> -1512. A 1512 px track in 69 f peaks at 33 px a frame, 50x the reference's drift pans: key a `blur` hint with the pan speed.
+- **Mouth flap from the voice:** treat a 2 f dip under -30 dB as voiced (consonants), or every syllable resets the open/mid alternation and 'open' holds 16-24 f.
+- Reference strips are still not on disk (agents/choreographer/work and reference/shorts missing); peak beats were checked from per-frame timeline dumps against 05-reference-motion-measured.md.
