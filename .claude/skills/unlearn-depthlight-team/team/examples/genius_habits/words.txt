@@ -1,0 +1,189 @@
+Genius Habits narration.wav  |  187 words  |  73.050 s  |  4383 frames at 60 fps
+no.  sent  frame   start    end     word            caption        how timed
+  1  s1       0    0.012   0.390  Five            5              acoustic onset
+  2  s1      22    0.390   0.800  weird           WEIRD          aligner median of 4
+  3  s1      47    0.800   1.305  habits          HABITS         aligner median of 4
+  4  s1      77    1.305   1.600  that            THAT           aligner, then moved to the acoustic onset after a dip (-5 ms)
+  5  s1      95    1.600   1.840  might           MIGHT          set by hand on the spectrogram
+  6  s1     109    1.840   2.100  mean            MEAN           aligner median of 4
+  7  s1     125    2.100   2.490  you're          YOU'RE         aligner median of 4
+  8  s1     148    2.490   2.910  secretly        SECRETLY       aligner median of 4
+  9  s1     174    2.910   3.150  a               A              set by hand on the spectrogram
+ 10  s1     188    3.150   3.790  genius.         GENIUS         aligner median of 4
+ 11  s2     249    4.167   4.397  Number          NUMBER         acoustic onset
+ 12  s2     263    4.397   4.990  five,           5              aligner median of 4
+ 13  s2     314    5.243   5.405  you             YOU            acoustic onset
+ 14  s2     323    5.405   5.691  talk            TALK           aligner, then moved to the acoustic onset after a dip (+52 ms)
+ 15  s2     340    5.691   5.833  to              TO             aligner, then moved to the acoustic onset after a dip (+58 ms)
+ 16  s2     349    5.833   6.410  yourself.       YOURSELF       aligner median of 4
+ 17  s3     417    6.965   7.195  People          PEOPLE         acoustic onset
+ 18  s3     431    7.195   7.385  think           THINK          set by hand on the spectrogram
+ 19  s3     442    7.385   7.655  it's            IT'S           aligner median of 4
+ 20  s3     458    7.655   8.360  strange,        STRANGE        aligner median of 4
+ 21  s3     510    8.517   8.627  but             BUT            acoustic onset
+ 22  s3     517    8.627   8.967  studies         STUDIES        aligner median of 4
+ 23  s3     537    8.967   9.410  show            SHOW           aligner median of 4
+ 24  s3     564    9.410   9.777  talking         TALKING        aligner, then moved to the acoustic onset after a dip (+123 ms)
+ 25  s3     586    9.777   9.997  out             OUT            aligner median of 4
+ 26  s3     599    9.997  10.377  loud            LOUD           aligner median of 4
+ 27  s3     622   10.377  10.687  helps           HELPS          set by hand on the spectrogram
+ 28  s3     640   10.687  10.817  your            YOUR           set by hand on the spectrogram
+ 29  s3     648   10.817  11.027  brain           BRAIN          aligner median of 4
+ 30  s3     661   11.027  11.467  focus           FOCUS          aligner median of 4
+ 31  s3     687   11.467  11.827  and             AND            aligner median of 4
+ 32  s3     709   11.827  12.127  find            FIND           aligner median of 4
+ 33  s3     727   12.127  12.427  things          THINGS         aligner median of 4
+ 34  s3     745   12.427  13.000  faster.         FASTER         aligner median of 4
+ 35  s4     797   13.296  13.416  You're          YOU'RE         acoustic onset
+ 36  s4     804   13.416  13.587  not             NOT            aligner median of 4
+ 37  s4     814   13.587  14.100  crazy,          CRAZY          aligner, then moved to the acoustic onset after a dip (+61 ms)
+ 38  s4     855   14.274  14.484  you're          YOU'RE         acoustic onset
+ 39  s4     868   14.484  14.804  thinking        THINKING       aligner median of 4
+ 40  s4     887   14.804  15.104  in              IN             aligner median of 4
+ 41  s4     905   15.104  15.850  stereo.         STEREO         aligner median of 4
+ 42  s5     974   16.246  16.476  Number          NUMBER         acoustic onset
+ 43  s5     988   16.476  17.010  four,           4              set by hand on the spectrogram
+ 44  s5    1034   17.249  17.419  your            YOUR           acoustic onset
+ 45  s5    1044   17.419  17.769  room            ROOM           set by hand on the spectrogram
+ 46  s5    1065   17.769  18.059  is              IS             aligner median of 4
+ 47  s5    1083   18.059  18.249  a               A              set by hand on the spectrogram
+ 48  s5    1094   18.249  18.820  mess.           MESS           aligner median of 4
+ 49  s6    1161   19.368  19.678  Clothes         CLOTHES        acoustic onset
+ 50  s6    1180   19.678  19.808  on              ON             aligner median of 4
+ 51  s6    1188   19.808  19.917  the             THE            aligner median of 4
+ 52  s6    1194   19.917  20.527  chair,          CHAIR          aligner, then moved to the acoustic onset after a dip (-21 ms)
+ 53  s6    1235   20.601  21.031  papers          PAPERS         acoustic onset
+ 54  s6    1261   21.031  22.137  everywhere.     EVERYWHERE     aligner median of 4
+ 55  s7    1338   22.319  22.559  One             ONE            acoustic onset
+ 56  s7    1353   22.559  22.829  study           STUDY          set by hand on the spectrogram CHECK IN ROUGH REEL
+ 57  s7    1369   22.829  23.209  found           FOUND          set by hand on the spectrogram
+ 58  s7    1392   23.209  23.549  people          PEOPLE         set by hand on the spectrogram
+ 59  s7    1412   23.549  23.749  in              IN             aligner median of 4
+ 60  s7    1424   23.749  24.079  messy           MESSY          aligner median of 4
+ 61  s7    1444   24.079  24.565  rooms           ROOMS          set by hand on the spectrogram
+ 62  s7    1473   24.565  24.709  came            CAME           aligner, then moved to the acoustic onset after a dip (+96 ms)
+ 63  s7    1482   24.709  24.893  up              UP             aligner median of 4
+ 64  s7    1493   24.893  25.049  with            WITH           aligner, then moved to the acoustic onset after a dip (+4 ms)
+ 65  s7    1502   25.049  25.406  more            MORE           aligner median of 4
+ 66  s7    1523   25.406  25.839  creative        CREATIVE       aligner, then moved to the acoustic onset after a dip (+67 ms)
+ 67  s7    1549   25.839  26.477  ideas.          IDEAS          set by hand on the spectrogram
+ 68  s8    1606   26.781  27.191  Chaos           CHAOS          acoustic onset
+ 69  s8    1630   27.191  27.847  outside,        OUTSIDE        set by hand on the spectrogram
+ 70  s8    1681   28.040  28.550  ideas           IDEAS          acoustic onset
+ 71  s8    1712   28.550  29.347  inside.         INSIDE         set by hand on the spectrogram
+ 72  s9    1783   29.738  29.968  Number          NUMBER         acoustic onset
+ 73  s9    1797   29.968  30.467  three,          3              aligner median of 4
+ 74  s9    1840   30.688  30.788  you             YOU            acoustic onset
+ 75  s9    1846   30.788  31.088  stay            STAY           aligner median of 4
+ 76  s9    1864   31.088  31.248  up              UP             aligner median of 4
+ 77  s9    1874   31.248  31.737  late.           LATE           aligner, then moved to the acoustic onset after a dip (-20 ms)
+ 78  s10   1936   32.291  32.441  While           WHILE          acoustic onset
+ 79  s10   1945   32.441  32.851  everyone's      EVERYONE'S     set by hand on the spectrogram
+ 80  s10   1970   32.851  33.343  asleep,         ASLEEP         set by hand on the spectrogram CHECK IN ROUGH REEL
+ 81  s10   2000   33.343  33.741  your            YOUR           aligner, then moved to the acoustic onset after a dip (+62 ms)
+ 82  s10   2023   33.741  34.171  brain           BRAIN          set by hand on the spectrogram
+ 83  s10   2049   34.171  34.721  finally         FINALLY        set by hand on the spectrogram
+ 84  s10   2082   34.721  34.941  wakes           WAKES          set by hand on the spectrogram
+ 85  s10   2095   34.941  35.347  up.             UP             aligner median of 4 CHECK IN ROUGH REEL
+ 86  s11   2135   35.606  36.036  Research        RESEARCH       acoustic onset
+ 87  s11   2161   36.036  36.186  has             HAS            set by hand on the spectrogram CHECK IN ROUGH REEL
+ 88  s11   2170   36.186  36.436  linked          LINKED         aligner median of 4
+ 89  s11   2185   36.436  36.806  night           NIGHT          set by hand on the spectrogram
+ 90  s11   2207   36.806  37.116  owls            OWLS           set by hand on the spectrogram
+ 91  s11   2226   37.116  37.286  with            WITH           aligner median of 4
+ 92  s11   2236   37.286  37.686  higher          HIGHER         aligner median of 4
+ 93  s11   2260   37.686  38.116  scores          SCORES         set by hand on the spectrogram
+ 94  s11   2286   38.116  38.306  on              ON             set by hand on the spectrogram
+ 95  s11   2297   38.306  38.796  intelligence    INTELLIGENCE   aligner median of 4
+ 96  s11   2327   38.796  39.437  tests.          TESTS          set by hand on the spectrogram
+ 97  s12   2389   39.828  40.058  Number          NUMBER         acoustic onset
+ 98  s12   2403   40.058  40.527  two,            2              set by hand on the spectrogram
+ 99  s12   2444   40.742  40.872  you             YOU            acoustic onset
+100  s12   2451   40.872  41.687  overthink       OVERTHINK      aligner median of 4
+101  s12   2509   41.831  42.507  everything.     EVERYTHING     set by hand on the spectrogram
+102  s13   2581   43.036  43.266  One             ONE            acoustic onset
+103  s13   2595   43.266  43.646  text            TEXT           aligner median of 4
+104  s13   2618   43.646  43.926  and             AND            aligner median of 4
+105  s13   2635   43.926  44.166  you've          YOU'VE         aligner median of 4
+106  s13   2649   44.166  44.346  played          PLAYED         aligner median of 4
+107  s13   2660   44.346  44.597  out             OUT            set by hand on the spectrogram
+108  s13   2675   44.597  44.896  10              10             aligner, then moved to the acoustic onset after a dip (+41 ms)
+109  s13   2693   44.896  45.216  different       DIFFERENT      set by hand on the spectrogram
+110  s13   2712   45.216  45.703  endings.        ENDINGS        aligner median of 4
+111  s14   2760   46.015  46.165  It's            IT'S           acoustic onset
+112  s14   2769   46.165  46.993  exhausting,     EXHAUSTING     aligner median of 4
+113  s14   2829   47.169  47.249  but             BUT            acoustic onset
+114  s14   2834   47.249  47.349  it              IT             aligner median of 4
+115  s14   2840   47.349  47.539  means           MEANS          set by hand on the spectrogram
+116  s14   2851   47.539  47.769  your            YOUR           aligner median of 4
+117  s14   2865   47.769  48.179  mind            MIND           set by hand on the spectrogram
+118  s14   2890   48.179  48.599  sees            SEES           set by hand on the spectrogram
+119  s14   2915   48.599  48.759  what            WHAT           set by hand on the spectrogram
+120  s14   2925   48.759  49.109  others          OTHERS         aligner median of 4
+121  s14   2946   49.109  49.673  miss.           MISS           set by hand on the spectrogram
+122  s15   3005   50.095  50.235  And             AND            acoustic onset
+123  s15   3013   50.235  50.475  number          NUMBER         aligner median of 4
+124  s15   3028   50.475  50.913  one,            1              set by hand on the spectrogram
+125  s15   3070   51.183  51.323  you             YOU            acoustic onset
+126  s15   3078   51.323  51.803  enjoy           ENJOY          aligner median of 4
+127  s15   3107   51.803  52.113  being           BEING          set by hand on the spectrogram
+128  s15   3126   52.113  52.683  alone.          ALONE          aligner median of 4
+129  s16   3199   53.336  53.756  Parties         PARTIES        acoustic onset
+130  s16   3224   53.756  54.136  drain           DRAIN          set by hand on the spectrogram
+131  s16   3247   54.136  54.460  you,            YOU            set by hand on the spectrogram
+132  s16   3276   54.611  54.941  quiet           QUIET          acoustic onset
+133  s16   3295   54.941  55.291  time            TIME           set by hand on the spectrogram
+134  s16   3316   55.291  55.841  charges         CHARGES        set by hand on the spectrogram
+135  s16   3349   55.841  56.140  you.            YOU            set by hand on the spectrogram CHECK IN ROUGH REEL
+136  s17   3383   56.400  56.660  One             ONE            acoustic onset
+137  s17   3399   56.660  56.880  big             BIG            set by hand on the spectrogram
+138  s17   3412   56.880  57.290  study           STUDY          aligner median of 4
+139  s17   3436   57.290  57.560  found           FOUND          set by hand on the spectrogram
+140  s17   3453   57.560  57.770  that            THAT           aligner median of 4
+141  s17   3465   57.770  58.200  smarter         SMARTER        aligner median of 4
+142  s17   3491   58.200  58.500  people          PEOPLE         set by hand on the spectrogram
+143  s17   3509   58.500  58.750  were            WERE           aligner median of 4
+144  s17   3524   58.750  59.030  often           OFTEN          aligner median of 4
+145  s17   3541   59.030  59.520  happier         HAPPIER        set by hand on the spectrogram
+146  s17   3570   59.520  59.770  with            WITH           set by hand on the spectrogram
+147  s17   3585   59.770  60.184  fewer           FEWER          aligner median of 4
+148  s17   3610   60.184  60.450  people          PEOPLE         set by hand on the spectrogram
+149  s17   3626   60.450  60.980  around.         AROUND         aligner median of 4
+150  s18   3674   61.243  61.373  You're          YOU'RE         acoustic onset
+151  s18   3681   61.373  61.523  not             NOT            aligner median of 4
+152  s18   3690   61.523  62.380  antisocial,     ANTISOCIAL     set by hand on the spectrogram
+153  s18   3752   62.553  62.653  you             YOU            acoustic onset
+154  s18   3758   62.653  62.938  just            JUST           aligner median of 4
+155  s18   3775   62.938  63.164  think           THINK          aligner, then moved to the acoustic onset after a dip (+95 ms)
+156  s18   3789   63.164  63.393  better          BETTER         aligner, then moved to the acoustic onset after a dip (+61 ms)
+157  s18   3803   63.393  63.553  in              IN             set by hand on the spectrogram
+158  s18   3812   63.553  64.120  silence.        SILENCE        aligner median of 4
+159  s19   3870   64.513  64.880  So,             SO             acoustic onset
+160  s19   3903   65.062  65.162  how             HOW            acoustic onset
+161  s19   3909   65.162  65.362  many            MANY           aligner median of 4 CHECK IN ROUGH REEL
+162  s19   3921   65.362  65.492  did             DID            set by hand on the spectrogram
+163  s19   3929   65.492  65.632  you             YOU            aligner median of 4
+164  s19   3937   65.632  65.920  get?            GET?           aligner median of 4
+165  s20   3971   66.200  66.350  Tell            TELL           acoustic onset
+166  s20   3980   66.350  66.510  me              ME             set by hand on the spectrogram CHECK IN ROUGH REEL
+167  s20   3990   66.510  66.590  your            YOUR           set by hand on the spectrogram CHECK IN ROUGH REEL
+168  s20   3994   66.590  66.840  number          NUMBER         aligner median of 4
+169  s20   4009   66.840  67.004  in              IN             set by hand on the spectrogram
+170  s20   4019   67.004  67.080  the             THE            aligner, then moved to the acoustic onset after a dip (+54 ms)
+171  s20   4024   67.080  67.620  comments        COMMENTS       aligner median of 4
+172  s20   4068   67.816  67.986  and             AND            acoustic onset
+173  s20   4078   67.986  68.216  send            SEND           aligner median of 4
+174  s20   4092   68.216  68.386  this            THIS           aligner median of 4
+175  s20   4102   68.386  68.536  to              TO             aligner median of 4
+176  s20   4111   68.536  68.676  the             THE            aligner median of 4
+177  s20   4120   68.676  68.916  friend          FRIEND         aligner median of 4
+178  s20   4134   68.916  69.106  who             WHO            set by hand on the spectrogram
+179  s20   4145   69.106  69.306  does            DOES           set by hand on the spectrogram
+180  s20   4157   69.306  69.380  all             ALL            set by hand on the spectrogram
+181  s20   4177   69.636  70.230  five.           5              aligner median of 4
+182  s21   4233   70.559  70.889  Follow          FOLLOW         acoustic onset
+183  s21   4252   70.889  71.419  Unlearn         UNLEARN        aligner median of 4
+184  s21   4284   71.419  71.669  for             FOR            aligner median of 4
+185  s21   4299   71.669  71.879  more            MORE           aligner median of 4
+186  s21   4312   71.879  72.117  like            LIKE           set by hand on the spectrogram
+187  s21   4326   72.117  72.570  this.           THIS           aligner, then moved to the acoustic onset after a dip (+8 ms)

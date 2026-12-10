@@ -1,0 +1,8357 @@
+{
+ "meta": {
+  "fps": 60,
+  "on": 1,
+  "shotlist": "shotlist_full.json",
+  "shotlist_version": "full-v1 (built on the Memer's meme_plan.md + lead decisions: both clone gags, cat side-eye ~5.5 s, crab_pulls UNLEARN card)",
+  "frames": [
+   0,
+   4382
+  ],
+  "end_card": 4233,
+  "made_by": "Choreographer, work/choreo/make_beats_full.py, 2026-12-09",
+  "rules": "small changes = eased in-betweens of named states (drawing -> drawing_b, blend 0 -> 1, in_out_cubic 8-14 f; eye slides 4-12 f; paw strikes 6 f in_cubic; lights 3-6 f; wind-up = blend dips below 0; settle = snap on blend 3-8 %); big changes = the Director's cuts; all actors on ones; cycles 3-8 f a drawing; mouths on a 2-frame grid; gags land S+1 on the stressed vowel, other beats S-1; minor gags subtle and 24 f+ from main gags; no size pops, no shake, hard cuts only; end = the standard end card (no beats)"
+ },
+ "shots": {
+  "1": {
+   "camera": [
+    {
+     "f": -32,
+     "scale": 0.998914
+    },
+    {
+     "f": 0,
+     "cx": 520,
+     "cy": 720
+    },
+    {
+     "f": 140,
+     "ease": "in_out_cubic",
+     "scale": 1.041086
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "facedown_desk_34L",
+       "drawing_b": "facedown_desk_34L",
+       "blend": 0.0
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "pen_push_1",
+       "drawing_b": "pen_push_1",
+       "blend": 0.0
+      },
+      {
+       "f": 52,
+       "drawing": "pen_push_1",
+       "drawing_b": "pen_push_2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 62,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'HAB-its': nudge 1"
+      },
+      {
+       "f": 70,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 81,
+       "drawing": "pen_push_2",
+       "drawing_b": "pen_push_3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 89,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'THAT': nudge 2"
+      },
+      {
+       "f": 97,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "pen": {
+     "on": 1,
+     "on_from": 0,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 0,
+       "slide": 0.0,
+       "rot_add": 0.0,
+       "fall1": 0.0
+      },
+      {
+       "f": 60,
+       "slide": 0.0
+      },
+      {
+       "f": 70,
+       "slide": 1.0,
+       "ease": "out_cubic",
+       "why": "rolls 30 px to the lip with the paw"
+      },
+      {
+       "f": 88,
+       "rot_add": 0.0
+      },
+      {
+       "f": 95,
+       "rot_add": -35.0,
+       "ease": "in_cubic",
+       "why": "tips over the edge, 6 f"
+      },
+      {
+       "f": 95,
+       "fall1": 0.0,
+       "ease": "linear",
+       "why": "falls out of frame bottom-left, t squared, gone by 105"
+      },
+      {
+       "f": 96,
+       "fall1": 0.01,
+       "ease": "linear"
+      },
+      {
+       "f": 97,
+       "fall1": 0.04,
+       "ease": "linear"
+      },
+      {
+       "f": 98,
+       "fall1": 0.09,
+       "ease": "linear"
+      },
+      {
+       "f": 99,
+       "fall1": 0.16,
+       "ease": "linear"
+      },
+      {
+       "f": 100,
+       "fall1": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 101,
+       "fall1": 0.36,
+       "ease": "linear"
+      },
+      {
+       "f": 102,
+       "fall1": 0.49,
+       "ease": "linear"
+      },
+      {
+       "f": 103,
+       "fall1": 0.64,
+       "ease": "linear"
+      },
+      {
+       "f": 104,
+       "fall1": 0.81,
+       "ease": "linear"
+      },
+      {
+       "f": 105,
+       "fall1": 1.0,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 0,
+     "f1": 109,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "drool",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 0,
+     "f1": 109,
+     "why": "drool line stretch 0-1 (4 px), with the breath"
+    }
+   ],
+   "f0": 0,
+   "f1": 109
+  },
+  "2": {
+   "camera": [
+    {
+     "f": 86,
+     "scale": 0.999193
+    },
+    {
+     "f": 109,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 210,
+     "ease": "in_out_cubic",
+     "scale": 1.030807
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 109,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 109,
+       "drawing": "profile_squash_desk",
+       "drawing_b": "profile_squash_desk",
+       "blend": 0.0
+      },
+      {
+       "f": 154,
+       "dx": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 157,
+       "dy": 6.0,
+       "ease": "out_cubic",
+       "why": "the head dents 6 px under the paw"
+      },
+      {
+       "f": 163,
+       "dy": 0.0,
+       "ease": "in_out_cubic",
+       "why": "springs back 6 f"
+      }
+     ]
+    },
+    "cat_paw": {
+     "on": 1,
+     "on_from": 109,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 109,
+       "drawing": "on_head",
+       "drawing_b": "on_head",
+       "blend": 0.0,
+       "dy": -420.0,
+       "why": "the landing drawing, held above the frame"
+      },
+      {
+       "f": 142,
+       "dy": -420.0
+      },
+      {
+       "f": 154,
+       "dy": 0.0,
+       "ease": "out_cubic",
+       "why": "'SE-cretly': the paw comes down from the top edge, 12 f"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "drool",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 109,
+     "f1": 188,
+     "why": "drool stretch 0-1"
+    }
+   ],
+   "f0": 109,
+   "f1": 188
+  },
+  "3": {
+   "camera": [
+    {
+     "f": 170,
+     "scale": 1.041113
+    },
+    {
+     "f": 188,
+     "cx": 600,
+     "cy": 720
+    },
+    {
+     "f": 266,
+     "ease": "in_out_cubic",
+     "scale": 0.998887
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 188,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 188,
+       "drawing": "lift_paper_cheek",
+       "drawing_b": "lift_paper_cheek",
+       "blend": 0.0
+      },
+      {
+       "f": 188,
+       "lids": 0.0
+      },
+      {
+       "f": 218,
+       "lids": 0.0
+      },
+      {
+       "f": 223,
+       "lids": 1.0,
+       "ease": "in_out_cubic",
+       "why": "slow blink"
+      },
+      {
+       "f": 225,
+       "lids": 1.0
+      },
+      {
+       "f": 231,
+       "lids": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 188,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 188,
+       "drawing": "sit_desk_halflids",
+       "drawing_b": "sit_desk_halflids",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "paper.rot",
+     "kind": "sine",
+     "amp": 7.0,
+     "period": 22,
+     "f0": 188,
+     "f1": 249,
+     "why": "the hanging sheet swings (follow-through of the lift), dying out",
+     "decay": 1.6
+    },
+    {
+     "target": "actor:cat",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 188,
+     "f1": 249,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 188,
+   "f1": 249
+  },
+  "4": {
+   "camera": [
+    {
+     "f": 199,
+     "scale": 0.999168,
+     "cx": 560.831755
+    },
+    {
+     "f": 249,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 466,
+     "ease": "in_out_cubic",
+     "scale": 1.030832,
+     "cx": 529.168245
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 249,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 249,
+       "drawing": [
+        "pace_walk_a",
+        "pace_pass_1",
+        "pace_walk_b",
+        "pace_pass_2"
+       ],
+       "cycle_on": 8,
+       "dx": 0.0
+      },
+      {
+       "f": 416,
+       "dx": -120.0,
+       "ease": "linear",
+       "why": "crosses 120 px to the left over the shot"
+      }
+     ],
+     "mouth": [
+      [
+       249,
+       null
+      ],
+      [
+       251,
+       "o"
+      ],
+      [
+       257,
+       "talk"
+      ],
+      [
+       263,
+       null
+      ],
+      [
+       271,
+       "talk"
+      ],
+      [
+       289,
+       null
+      ],
+      [
+       315,
+       "o"
+      ],
+      [
+       323,
+       "open"
+      ],
+      [
+       337,
+       null
+      ],
+      [
+       341,
+       "o"
+      ],
+      [
+       351,
+       "talk"
+      ],
+      [
+       371,
+       null
+      ]
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 249,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 249,
+       "drawing": "loaf_bed_34",
+       "drawing_b": "loaf_bed_34",
+       "blend": 0.0
+      },
+      {
+       "f": 354,
+       "drawing": "loaf_bed_34",
+       "drawing_b": "loaf_sideeye",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 364,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'your-SELF': the long side-eye"
+      }
+     ]
+    },
+    "bulbs": {
+     "on": 1,
+     "on_from": 249,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 249,
+       "drawing": "lit_0",
+       "drawing_b": "lit_0",
+       "blend": 0.0
+      },
+      {
+       "f": 270,
+       "drawing": "lit_0",
+       "drawing_b": "lit_1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 274,
+       "blend": 1.08,
+       "ease": "in_out_cubic",
+       "why": "'FIVE': bulb 1 on"
+      },
+      {
+       "f": 282,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 16,
+     "f0": 249,
+     "f1": 417,
+     "why": "step bob: down on the contact drawings, up on the passing ones"
+    }
+   ],
+   "f0": 249,
+   "f1": 417
+  },
+  "5": {
+   "camera": [
+    {
+     "f": 389,
+     "scale": 0.998854
+    },
+    {
+     "f": 417,
+     "cx": 650,
+     "cy": 600
+    },
+    {
+     "f": 537,
+     "ease": "in_out_cubic",
+     "scale": 1.041146
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 417,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 417,
+       "drawing": "ots_rear34_talking",
+       "drawing_b": "ots_rear34_talking",
+       "blend": 0.0
+      }
+     ],
+     "mouth": [
+      [
+       417,
+       "o"
+      ],
+      [
+       425,
+       "talk"
+      ],
+      [
+       431,
+       null
+      ],
+      [
+       435,
+       "talk"
+      ],
+      [
+       441,
+       "open"
+      ],
+      [
+       447,
+       null
+      ],
+      [
+       457,
+       "open"
+      ],
+      [
+       463,
+       "talk"
+      ],
+      [
+       475,
+       null
+      ],
+      [
+       487,
+       "talk"
+      ],
+      [
+       495,
+       null
+      ]
+     ]
+    },
+    "neighbour": {
+     "on": 1,
+     "on_from": 417,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 417,
+       "drawing": [
+        "brushing_a",
+        "brushing_b"
+       ],
+       "cycle_on": 3,
+       "curtain": 0.0
+      },
+      {
+       "f": 466,
+       "drawing": "brushing_a",
+       "drawing_b": "frozen_stare",
+       "blend": 0.0,
+       "ease": "step",
+       "why": "'STRANGE': the scrub stops dead on brushing_a"
+      },
+      {
+       "f": 466,
+       "drawing": "brushing_a",
+       "drawing_b": "frozen_stare",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 476,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes slide to the hero (10 f) and hold"
+      },
+      {
+       "f": 486,
+       "drawing": "frozen_stare",
+       "drawing_b": "curtain_draw",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 486,
+       "curtain": 0.0
+      },
+      {
+       "f": 494,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "hand up to the curtain edge"
+      },
+      {
+       "f": 504,
+       "curtain": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the curtain slides across him, 18 f, hand leading"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 417,
+     "f1": 510,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 417,
+   "f1": 510
+  },
+  "6": {
+   "camera": [
+    {
+     "f": 477,
+     "scale": 0.998906
+    },
+    {
+     "f": 510,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 654,
+     "ease": "in_out_cubic",
+     "scale": 1.041094
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 510,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 510,
+       "drawing": "kneel_drawer_high34",
+       "drawing_b": "kneel_drawer_high34",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 600,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       510,
+       "o"
+      ],
+      [
+       514,
+       null
+      ],
+      [
+       524,
+       "o"
+      ],
+      [
+       530,
+       "talk"
+      ],
+      [
+       534,
+       "o"
+      ],
+      [
+       540,
+       "talk"
+      ],
+      [
+       546,
+       "o"
+      ],
+      [
+       552,
+       "talk"
+      ],
+      [
+       558,
+       null
+      ],
+      [
+       564,
+       "open"
+      ],
+      [
+       568,
+       "talk"
+      ],
+      [
+       576,
+       null
+      ],
+      [
+       580,
+       "talk"
+      ],
+      [
+       584,
+       "o"
+      ],
+      [
+       590,
+       "talk"
+      ],
+      [
+       596,
+       "o"
+      ],
+      [
+       598,
+       null
+      ],
+      [
+       602,
+       "o"
+      ],
+      [
+       608,
+       "talk"
+      ],
+      [
+       614,
+       "o"
+      ],
+      [
+       620,
+       "talk"
+      ]
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_lupyan",
+     "type": "source_tag",
+     "text": "Lupyan & Swingley, 2012",
+     "f_in": 537,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 622
+    },
+    {
+     "id": "bubble_key",
+     "type": "speech_bubble_icon",
+     "text": "",
+     "f_in": 558,
+     "in": {
+      "kind": "popin",
+      "frames": 10,
+      "ease": "out_cubic"
+     },
+     "icon": "key",
+     "f_out": 622
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 510,
+     "f1": 622,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:hero",
+     "channel": "hand.rot",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 40,
+     "f0": 526,
+     "f1": 526,
+     "why": "conducting hand rock, stops before the tag"
+    }
+   ],
+   "f0": 510,
+   "f1": 622
+  },
+  "7": {
+   "camera": [
+    {
+     "f": 596,
+     "scale": 0.999152
+    },
+    {
+     "f": 622,
+     "cx": 460,
+     "cy": 760
+    },
+    {
+     "f": 734,
+     "ease": "in_out_cubic",
+     "scale": 1.030848
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 622,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 622,
+       "drawing": "arm_in_heap",
+       "drawing_b": "arm_in_heap",
+       "blend": 0.0
+      },
+      {
+       "f": 667,
+       "drawing": "arm_in_heap",
+       "drawing_b": "arm_in_heap_squint",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 675,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'FO-cus': the squint, arm sinks 30 px"
+      },
+      {
+       "f": 683,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 622,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 622,
+       "drawing": [
+        "sill_chatter_a",
+        "sill_chatter_b"
+       ],
+       "cycle_on": 3
+      }
+     ]
+    },
+    "pigeon": {
+     "on": 3,
+     "on_from": 622,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 622,
+       "drawing": "ledge_profile",
+       "drawing_b": "ledge_profile",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_lupyan",
+     "type": "source_tag",
+     "text": "Lupyan & Swingley, 2012",
+     "f_in": 622,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 709
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 622,
+     "f1": 709,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:pigeon",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30,
+     "f0": 622,
+     "f1": 709,
+     "why": "head bob (held on threes)"
+    }
+   ],
+   "f0": 622,
+   "f1": 709
+  },
+  "8": {
+   "camera": [
+    {
+     "f": 683,
+     "scale": 0.998895
+    },
+    {
+     "f": 709,
+     "cx": 540,
+     "cy": 680
+    },
+    {
+     "f": 822,
+     "ease": "in_out_cubic",
+     "scale": 1.041105
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 709,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 709,
+       "drawing": "reach_heap_low",
+       "drawing_b": "reach_heap_low",
+       "blend": 0.0
+      },
+      {
+       "f": 709,
+       "keys.rot": 0.0
+      },
+      {
+       "f": 739,
+       "drawing": "reach_heap_low",
+       "drawing_b": "keys_up_smug",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 745,
+       "blend": -0.08,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 753,
+       "blend": 1.06,
+       "ease": "in_out_cubic",
+       "why": "'FAST-er': hand bursts up with the keys, face to smug"
+      },
+      {
+       "f": 761,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 775,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_lupyan",
+     "type": "source_tag",
+     "text": "Lupyan & Swingley, 2012",
+     "f_in": 709,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 797
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "keys.rot",
+     "kind": "sine",
+     "amp": 14.0,
+     "period": 18,
+     "f0": 753,
+     "f1": 797,
+     "why": "the key ring swings from the hand and settles (decaying)",
+     "decay": 2.2
+    }
+   ],
+   "f0": 709,
+   "f1": 797
+  },
+  "9": {
+   "camera": [
+    {
+     "f": 797,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 797,
+     "scale": 1.0
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 797,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 797,
+       "drawing": "easy_pocket_34",
+       "drawing_b": "easy_pocket_34",
+       "blend": 0.0
+      },
+      {
+       "f": 904,
+       "drawing": "easy_pocket_34",
+       "drawing_b": "point_mirror",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 910,
+       "blend": -0.06,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 920,
+       "blend": 1.06,
+       "ease": "in_out_cubic",
+       "why": "'STE-reo': points at B"
+      },
+      {
+       "f": 928,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 835,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "hero_b": {
+     "on": 1,
+     "on_from": 797,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 797,
+       "drawing": "mirror_idle",
+       "drawing_b": "mirror_idle",
+       "blend": 0.0,
+       "dx": -760.0
+      },
+      {
+       "f": 850,
+       "dx": -760.0
+      },
+      {
+       "f": 872,
+       "dx": 0.0,
+       "ease": "out_cubic",
+       "why": "'THINK-ing': B slides in from the left edge, 22 f"
+      },
+      {
+       "f": 904,
+       "drawing": "mirror_idle",
+       "drawing_b": "point_mirror",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 910,
+       "blend": -0.06,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 920,
+       "blend": 1.06,
+       "ease": "in_out_cubic",
+       "why": "points at A (same frame)"
+      },
+      {
+       "f": 928,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 797,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 797,
+       "drawing": "sit_bed_front34",
+       "drawing_b": "sit_bed_front34",
+       "blend": 0.0
+      },
+      {
+       "f": 797,
+       "head.drawing": "cat_head_front",
+       "head.drawing_b": "cat_head_front",
+       "head.blend": 0.0
+      },
+      {
+       "f": 924,
+       "head.drawing": "cat_head_front",
+       "head.drawing_b": "cat_head_left",
+       "head.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 934,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "tennis: head to B"
+      },
+      {
+       "f": 942,
+       "head.drawing": "cat_head_left",
+       "head.drawing_b": "cat_head_right",
+       "head.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 954,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "tennis: head to A"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 797,
+     "f1": 974,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:hero_b",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 882,
+     "f1": 974,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:cat",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 797,
+     "f1": 974,
+     "why": "breath (smooth px)",
+     "phase": 1.0
+    }
+   ],
+   "f0": 797,
+   "f1": 974
+  },
+  "10": {
+   "camera": [
+    {
+     "f": 956,
+     "scale": 0.999137
+    },
+    {
+     "f": 974,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 1051,
+     "ease": "in_out_cubic",
+     "scale": 1.030863
+    }
+   ],
+   "actors": {
+    "bulbs": {
+     "on": 1,
+     "on_from": 974,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 974,
+       "drawing": "lit_1_sock_on_2",
+       "drawing_b": "lit_1_sock_on_2",
+       "blend": 0.0
+      },
+      {
+       "f": 995,
+       "drawing": "lit_1_sock_on_2",
+       "drawing_b": "lit_2_sock",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 999,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'FOUR': bulb 2 glows through the sock"
+      },
+      {
+       "f": 1007,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:bulbs",
+     "channel": "sock.dx",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 60,
+     "f0": 974,
+     "f1": 1034,
+     "why": "the sock sways 2 px"
+    }
+   ],
+   "f0": 974,
+   "f1": 1034
+  },
+  "11": {
+   "camera": [
+    {
+     "f": 996,
+     "scale": 0.999156,
+     "rot": -0.056254
+    },
+    {
+     "f": 1034,
+     "cx": 540,
+     "cy": 820
+    },
+    {
+     "f": 1198,
+     "ease": "in_out_cubic",
+     "scale": 1.030844,
+     "rot": 2.056254
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1034,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1034,
+       "drawing": "starfish_top",
+       "drawing_b": "starfish_top",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1074,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 1034,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1034,
+       "drawing": "basket_hidden",
+       "drawing_b": "basket_hidden",
+       "blend": 0.0
+      },
+      {
+       "f": 1090,
+       "drawing": "basket_hidden",
+       "drawing_b": "basket_peek",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1100,
+       "blend": 1.03,
+       "ease": "out_cubic",
+       "why": "'MESS': pops up out of the laundry"
+      },
+      {
+       "f": 1108,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "follow": {
+      "ears.lift": {
+       "from": "blend",
+       "lag": 4,
+       "gain": 1.0
+      }
+     }
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1034,
+     "f1": 1161,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1034,
+   "f1": 1161
+  },
+  "12": {
+   "camera": [
+    {
+     "f": 1139,
+     "scale": 0.999579
+    },
+    {
+     "f": 1161,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 1161,
+     "pan_y": 0.0
+    },
+    {
+     "f": 1183,
+     "pan_y": 160.0,
+     "ease": "in_out_cubic"
+    },
+    {
+     "f": 1256,
+     "ease": "in_out_cubic",
+     "scale": 1.015421
+    }
+   ],
+   "actors": {
+    "cat": {
+     "on": 1,
+     "on_from": 1161,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1161,
+       "drawing": "summit_loaf_proud",
+       "drawing_b": "summit_loaf_proud",
+       "blend": 0.0
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1161,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1161,
+       "drawing": "small_lookup_rear34",
+       "drawing_b": "small_lookup_rear34",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 1161,
+     "rays": 0.0
+    },
+    {
+     "f": 1193,
+     "rays": 0.0
+    },
+    {
+     "f": 1205,
+     "rays": 1.08,
+     "ease": "out_cubic"
+    },
+    {
+     "f": 1213,
+     "rays": 1.0,
+     "ease": "in_out_cubic"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1161,
+     "f1": 1235,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1161,
+   "f1": 1235
+  },
+  "13": {
+   "camera": [
+    {
+     "f": 1204,
+     "scale": 0.999143
+    },
+    {
+     "f": 1235,
+     "cx": 500,
+     "cy": 700
+    },
+    {
+     "f": 1368,
+     "ease": "in_out_cubic",
+     "scale": 1.030857
+    }
+   ],
+   "actors": {
+    "cat": {
+     "on": 1,
+     "on_from": 1235,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1235,
+       "drawing": "desk_paw_ready",
+       "drawing_b": "desk_paw_ready",
+       "blend": 0.0
+      },
+      {
+       "f": 1235,
+       "fall1": 0.0,
+       "fall2": 0.0,
+       "fall3": 0.0
+      },
+      {
+       "f": 1250,
+       "drawing": "desk_paw_ready",
+       "drawing_b": "swipe_1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1256,
+       "blend": 1.0,
+       "ease": "in_cubic",
+       "why": "swipe 1"
+      },
+      {
+       "f": 1256,
+       "fall1": 0.0,
+       "ease": "linear",
+       "why": "one sheet falls (t squared, flutters on its own drawing)"
+      },
+      {
+       "f": 1257,
+       "fall1": 0.0031,
+       "ease": "linear"
+      },
+      {
+       "f": 1258,
+       "fall1": 0.0123,
+       "ease": "linear"
+      },
+      {
+       "f": 1259,
+       "fall1": 0.0278,
+       "ease": "linear"
+      },
+      {
+       "f": 1260,
+       "fall1": 0.0494,
+       "ease": "linear"
+      },
+      {
+       "f": 1261,
+       "fall1": 0.0772,
+       "ease": "linear"
+      },
+      {
+       "f": 1262,
+       "drawing": "swipe_1",
+       "drawing_b": "desk_paw_ready",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1262,
+       "fall1": 0.1111,
+       "ease": "linear"
+      },
+      {
+       "f": 1263,
+       "fall1": 0.1512,
+       "ease": "linear"
+      },
+      {
+       "f": 1264,
+       "fall1": 0.1975,
+       "ease": "linear"
+      },
+      {
+       "f": 1265,
+       "fall1": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 1266,
+       "fall1": 0.3086,
+       "ease": "linear"
+      },
+      {
+       "f": 1267,
+       "fall1": 0.3735,
+       "ease": "linear"
+      },
+      {
+       "f": 1268,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "paw back up"
+      },
+      {
+       "f": 1268,
+       "drawing": "desk_paw_ready",
+       "drawing_b": "swipe_2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1268,
+       "fall1": 0.4444,
+       "ease": "linear"
+      },
+      {
+       "f": 1269,
+       "fall1": 0.5216,
+       "ease": "linear"
+      },
+      {
+       "f": 1270,
+       "fall1": 0.6049,
+       "ease": "linear"
+      },
+      {
+       "f": 1271,
+       "fall1": 0.6944,
+       "ease": "linear"
+      },
+      {
+       "f": 1272,
+       "fall1": 0.7901,
+       "ease": "linear"
+      },
+      {
+       "f": 1273,
+       "fall1": 0.892,
+       "ease": "linear"
+      },
+      {
+       "f": 1274,
+       "blend": 1.0,
+       "ease": "in_cubic",
+       "why": "'EV-erywhere': swipe 2"
+      },
+      {
+       "f": 1274,
+       "fall1": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1274,
+       "fall2": 0.0,
+       "ease": "linear",
+       "why": "three sheets fall"
+      },
+      {
+       "f": 1275,
+       "fall2": 0.0031,
+       "ease": "linear"
+      },
+      {
+       "f": 1276,
+       "fall2": 0.0123,
+       "ease": "linear"
+      },
+      {
+       "f": 1277,
+       "fall2": 0.0278,
+       "ease": "linear"
+      },
+      {
+       "f": 1278,
+       "fall2": 0.0494,
+       "ease": "linear"
+      },
+      {
+       "f": 1279,
+       "fall2": 0.0772,
+       "ease": "linear"
+      },
+      {
+       "f": 1280,
+       "drawing": "swipe_2",
+       "drawing_b": "desk_paw_ready",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1280,
+       "fall2": 0.1111,
+       "ease": "linear"
+      },
+      {
+       "f": 1281,
+       "fall2": 0.1512,
+       "ease": "linear"
+      },
+      {
+       "f": 1282,
+       "fall2": 0.1975,
+       "ease": "linear"
+      },
+      {
+       "f": 1283,
+       "fall2": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 1284,
+       "fall2": 0.3086,
+       "ease": "linear"
+      },
+      {
+       "f": 1285,
+       "fall2": 0.3735,
+       "ease": "linear"
+      },
+      {
+       "f": 1286,
+       "fall2": 0.4444,
+       "ease": "linear"
+      },
+      {
+       "f": 1287,
+       "fall2": 0.5216,
+       "ease": "linear"
+      },
+      {
+       "f": 1288,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "paw back up"
+      },
+      {
+       "f": 1288,
+       "fall2": 0.6049,
+       "ease": "linear"
+      },
+      {
+       "f": 1289,
+       "fall2": 0.6944,
+       "ease": "linear"
+      },
+      {
+       "f": 1290,
+       "drawing": "desk_paw_ready",
+       "drawing_b": "swipe_3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1290,
+       "fall2": 0.7901,
+       "ease": "linear"
+      },
+      {
+       "f": 1291,
+       "fall2": 0.892,
+       "ease": "linear"
+      },
+      {
+       "f": 1292,
+       "fall2": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 1296,
+       "blend": 1.0,
+       "ease": "in_cubic",
+       "why": "'-WHERE': swipe 3, the whole stack"
+      },
+      {
+       "f": 1296,
+       "fall3": 0.0,
+       "ease": "linear",
+       "why": "the avalanche slides off and falls"
+      },
+      {
+       "f": 1297,
+       "fall3": 0.0021,
+       "ease": "linear"
+      },
+      {
+       "f": 1298,
+       "fall3": 0.0083,
+       "ease": "linear"
+      },
+      {
+       "f": 1299,
+       "fall3": 0.0186,
+       "ease": "linear"
+      },
+      {
+       "f": 1300,
+       "fall3": 0.0331,
+       "ease": "linear"
+      },
+      {
+       "f": 1301,
+       "fall3": 0.0517,
+       "ease": "linear"
+      },
+      {
+       "f": 1302,
+       "fall3": 0.0744,
+       "ease": "linear"
+      },
+      {
+       "f": 1303,
+       "fall3": 0.1012,
+       "ease": "linear"
+      },
+      {
+       "f": 1304,
+       "fall3": 0.1322,
+       "ease": "linear"
+      },
+      {
+       "f": 1305,
+       "fall3": 0.1674,
+       "ease": "linear"
+      },
+      {
+       "f": 1306,
+       "fall3": 0.2066,
+       "ease": "linear"
+      },
+      {
+       "f": 1307,
+       "fall3": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 1308,
+       "fall3": 0.2975,
+       "ease": "linear"
+      },
+      {
+       "f": 1309,
+       "fall3": 0.3492,
+       "ease": "linear"
+      },
+      {
+       "f": 1310,
+       "fall3": 0.405,
+       "ease": "linear"
+      },
+      {
+       "f": 1311,
+       "fall3": 0.4649,
+       "ease": "linear"
+      },
+      {
+       "f": 1312,
+       "fall3": 0.5289,
+       "ease": "linear"
+      },
+      {
+       "f": 1313,
+       "fall3": 0.5971,
+       "ease": "linear"
+      },
+      {
+       "f": 1314,
+       "fall3": 0.6694,
+       "ease": "linear"
+      },
+      {
+       "f": 1315,
+       "fall3": 0.7459,
+       "ease": "linear"
+      },
+      {
+       "f": 1316,
+       "fall3": 0.8264,
+       "ease": "linear"
+      },
+      {
+       "f": 1317,
+       "fall3": 0.9112,
+       "ease": "linear"
+      },
+      {
+       "f": 1318,
+       "fall3": 1.0,
+       "ease": "linear"
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 1235,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1235,
+       "drawing": "ots_rear34_desk",
+       "drawing_b": "ots_rear34_desk",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1235,
+     "f1": 1338,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1235,
+   "f1": 1338
+  },
+  "14": {
+   "camera": [
+    {
+     "f": 1298,
+     "scale": 0.999173
+    },
+    {
+     "f": 1338,
+     "cx": 500,
+     "cy": 800
+    },
+    {
+     "f": 1512,
+     "ease": "in_out_cubic",
+     "scale": 1.030827
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1338,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1338,
+       "drawing": "sketch_profile",
+       "drawing_b": "sketch_profile",
+       "blend": 0.0
+      },
+      {
+       "f": 1338,
+       "hand.drawing": [
+        "scribble_a",
+        "scribble_b"
+       ],
+       "cycle_on": 4
+      },
+      {
+       "f": 1435,
+       "hand.drawing": "scribble_a",
+       "ease": "step"
+      },
+      {
+       "f": 1435,
+       "drawing": "sketch_profile",
+       "drawing_b": "sketch_flick",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1443,
+       "blend": 1.0,
+       "ease": "out_cubic",
+       "why": "the elbow flicks the sock away (eyes stay down)"
+      },
+      {
+       "f": 1447,
+       "drawing": "sketch_flick",
+       "drawing_b": "sketch_profile",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1455,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "back to sketching"
+      },
+      {
+       "f": 1455,
+       "hand.drawing": [
+        "scribble_a",
+        "scribble_b"
+       ],
+       "cycle_on": 4,
+       "ease": "step"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1402,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "sock": {
+     "on": 1,
+     "on_from": 1338,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1338,
+       "drawing": "on_pile",
+       "drawing_b": "on_pile",
+       "blend": 0.0
+      },
+      {
+       "f": 1338,
+       "slide": 0.0,
+       "fly": 0.0
+      },
+      {
+       "f": 1419,
+       "slide": 0.0
+      },
+      {
+       "f": 1429,
+       "slide": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'MES-sy': the sock slides off the pile onto the pad"
+      },
+      {
+       "f": 1441,
+       "fly": 0.0,
+       "ease": "linear",
+       "why": "knocked off by the elbow: flies out right and down"
+      },
+      {
+       "f": 1442,
+       "fly": 0.0051,
+       "ease": "linear"
+      },
+      {
+       "f": 1443,
+       "fly": 0.0204,
+       "ease": "linear"
+      },
+      {
+       "f": 1444,
+       "fly": 0.0459,
+       "ease": "linear"
+      },
+      {
+       "f": 1445,
+       "fly": 0.0816,
+       "ease": "linear"
+      },
+      {
+       "f": 1446,
+       "fly": 0.1276,
+       "ease": "linear"
+      },
+      {
+       "f": 1447,
+       "fly": 0.1837,
+       "ease": "linear"
+      },
+      {
+       "f": 1448,
+       "fly": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 1449,
+       "fly": 0.3265,
+       "ease": "linear"
+      },
+      {
+       "f": 1450,
+       "fly": 0.4133,
+       "ease": "linear"
+      },
+      {
+       "f": 1451,
+       "fly": 0.5102,
+       "ease": "linear"
+      },
+      {
+       "f": 1452,
+       "fly": 0.6173,
+       "ease": "linear"
+      },
+      {
+       "f": 1453,
+       "fly": 0.7347,
+       "ease": "linear"
+      },
+      {
+       "f": 1454,
+       "fly": 0.8622,
+       "ease": "linear"
+      },
+      {
+       "f": 1455,
+       "fly": 1.0,
+       "ease": "linear"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_vohs",
+     "type": "source_tag",
+     "text": "Vohs et al., 2013",
+     "f_in": 1366,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 1473
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1338,
+     "f1": 1473,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1338,
+   "f1": 1473
+  },
+  "15": {
+   "camera": [
+    {
+     "f": 1433,
+     "scale": 1.030852
+    },
+    {
+     "f": 1473,
+     "cx": 560,
+     "cy": 800
+    },
+    {
+     "f": 1645,
+     "ease": "in_out_cubic",
+     "scale": 0.999148
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1473,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1473,
+       "drawing": "sketch_high_rear34",
+       "drawing_b": "sketch_high_rear34",
+       "blend": 0.0
+      },
+      {
+       "f": 1473,
+       "hand.drawing": [
+        "pencil_a",
+        "pencil_b"
+       ],
+       "cycle_on": 4
+      }
+     ]
+    },
+    "stack": {
+     "on": 1,
+     "on_from": 1473,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1473,
+       "drawing": "mid",
+       "drawing_b": "mid",
+       "blend": 0.0
+      },
+      {
+       "f": 1524,
+       "drawing": "mid",
+       "drawing_b": "tall",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1534,
+       "blend": 1.03,
+       "ease": "out_cubic",
+       "why": "'cre-A-tive': the stack grows by a sheaf"
+      },
+      {
+       "f": 1542,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_vohs",
+     "type": "source_tag",
+     "text": "Vohs et al., 2013",
+     "f_in": 1473,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 1606
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1473,
+     "f1": 1606,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1473,
+   "f1": 1606
+  },
+  "16": {
+   "camera": [
+    {
+     "f": 1606,
+     "cx": 700,
+     "cy": 740
+    },
+    {
+     "f": 1606,
+     "scale": 1.0
+    },
+    {
+     "f": 1682,
+     "scale": 1.012,
+     "ease": "linear"
+    },
+    {
+     "f": 1702,
+     "scale": 6.0,
+     "ease": "in_cubic"
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1606,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1606,
+       "drawing": "calm_34_ear",
+       "drawing_b": "calm_34_ear",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1640,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1606,
+     "f1": 1666,
+     "why": "breath, ends on a zero before the push"
+    },
+    {
+     "target": "bg:paper",
+     "channel": "slide",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 160,
+     "f0": 1606,
+     "f1": 1712,
+     "why": "a paper slides off a heap behind, 0-1 every 160 f"
+    }
+   ],
+   "light": [
+    {
+     "f": 1606,
+     "dark": 0.0
+    },
+    {
+     "f": 1696,
+     "dark": 0.0
+    },
+    {
+     "f": 1702,
+     "dark": 1.0,
+     "ease": "in_out_cubic"
+    }
+   ],
+   "f0": 1606,
+   "f1": 1712
+  },
+  "17": {
+   "camera": [
+    {
+     "f": 1712,
+     "cx": 700,
+     "cy": 400
+    },
+    {
+     "f": 1712,
+     "scale": 1.06
+    },
+    {
+     "f": 1745,
+     "scale": 1.003,
+     "ease": "out_cubic"
+    },
+    {
+     "f": 1782,
+     "scale": 1.0,
+     "ease": "linear"
+    }
+   ],
+   "actors": {
+    "hero_tiny": {
+     "on": 1,
+     "on_from": 1712,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1712,
+       "drawing": [
+        "write_tiny_a",
+        "write_tiny_b"
+       ],
+       "cycle_on": 6
+      }
+     ]
+    },
+    "cat_tiny": {
+     "on": 1,
+     "on_from": 1712,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1712,
+       "drawing": "loaf_side",
+       "drawing_b": "loaf_side",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:cat_tiny",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1712,
+     "f1": 1783,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 1712,
+   "f1": 1783
+  },
+  "18": {
+   "camera": [
+    {
+     "f": 1737,
+     "scale": 0.99915
+    },
+    {
+     "f": 1783,
+     "cx": 520,
+     "cy": 720
+    },
+    {
+     "f": 1981,
+     "ease": "in_out_cubic",
+     "scale": 1.03085
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 1783,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1783,
+       "drawing": "bed_awake_high",
+       "drawing_b": "bed_awake_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1833,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 1783,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1783,
+       "drawing": "bedfoot_rear34_pupils",
+       "drawing_b": "bedfoot_rear34_pupils",
+       "blend": 0.0
+      }
+     ]
+    },
+    "bulbs": {
+     "on": 1,
+     "on_from": 1783,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1783,
+       "drawing": "lit_2",
+       "drawing_b": "lit_2",
+       "blend": 0.0
+      },
+      {
+       "f": 1806,
+       "drawing": "lit_2",
+       "drawing_b": "lit_3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1810,
+       "blend": 1.08,
+       "ease": "in_out_cubic",
+       "why": "'THREE': bulb 3"
+      },
+      {
+       "f": 1818,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "time_card",
+     "type": "time_card",
+     "text": "1:07 AM",
+     "f_in": 1868,
+     "in": {
+      "kind": "fade",
+      "frames": 10,
+      "ease": "out_cubic"
+     },
+     "out": {
+      "kind": "fade",
+      "frames": 8,
+      "ease": "in_cubic"
+     },
+     "f_out": 1934,
+     "keys": [
+      {
+       "f": 1868,
+       "dy": -24.0
+      },
+      {
+       "f": 1878,
+       "dy": 0.0,
+       "ease": "out_cubic"
+      }
+     ]
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 1783,
+     "f1": 1936,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:cat",
+     "channel": "tail.rot",
+     "kind": "sine",
+     "amp": 4.0,
+     "period": 70,
+     "f0": 1783,
+     "f1": 1936,
+     "why": "tail tip sway"
+    }
+   ],
+   "f0": 1783,
+   "f1": 1936
+  },
+  "19": {
+   "camera": [
+    {
+     "f": 1892,
+     "scale": 0.998576
+    },
+    {
+     "f": 1936,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 2125,
+     "ease": "in_out_cubic",
+     "scale": 1.051424
+    }
+   ],
+   "actors": {
+    "block": {
+     "on": 1,
+     "on_from": 1936,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 1936,
+       "drawing": "four_lit",
+       "drawing_b": "four_lit",
+       "blend": 0.0
+      },
+      {
+       "f": 1936,
+       "win_a": 1.0,
+       "win_b": 1.0,
+       "win_c": 1.0,
+       "eyes_on": 0.0
+      },
+      {
+       "f": 1973,
+       "win_a": 1.0
+      },
+      {
+       "f": 1977,
+       "win_b": 1.0
+      },
+      {
+       "f": 1979,
+       "win_a": 0.0,
+       "ease": "in_out_cubic",
+       "why": "first window off"
+      },
+      {
+       "f": 1981,
+       "win_c": 1.0
+      },
+      {
+       "f": 1983,
+       "win_b": 0.0,
+       "ease": "in_out_cubic",
+       "why": "second window off"
+      },
+      {
+       "f": 1987,
+       "win_c": 0.0,
+       "ease": "in_out_cubic",
+       "why": "'a-SLEEP': last other window off"
+      },
+      {
+       "f": 2028,
+       "eyes_on": 0.0
+      },
+      {
+       "f": 2032,
+       "eyes_on": 1.0,
+       "ease": "out_cubic",
+       "why": "'BRAIN': two eyes glint open in his window"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "bg:sky",
+     "channel": "drift",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 600,
+     "f0": 1936,
+     "f1": 2082,
+     "why": "clouds across the moon, slow"
+    }
+   ],
+   "f0": 1936,
+   "f1": 2082
+  },
+  "20": {
+   "camera": [
+    {
+     "f": 2066,
+     "scale": 0.999122
+    },
+    {
+     "f": 2082,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 2150,
+     "ease": "in_out_cubic",
+     "scale": 1.030878
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2082,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2082,
+       "drawing": "bolt_upright_notebook",
+       "drawing_b": "bolt_upright_notebook",
+       "blend": 0.0
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 2082,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2082,
+       "drawing": [
+        "zoomie_leap_a",
+        "zoomie_leap_b",
+        "zoomie_leap_c"
+       ],
+       "cycle_on": 4,
+       "fly": 0.3
+      },
+      {
+       "f": 2116,
+       "fly": 1.0,
+       "ease": "linear",
+       "why": "crosses left to right on a flat arc and leaves the frame right"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "tuft.rot",
+     "kind": "sine",
+     "amp": 8.0,
+     "period": 10,
+     "f0": 2082,
+     "f1": 2122,
+     "why": "tuft wobble from the bolt (dying out)",
+     "decay": 3.0
+    }
+   ],
+   "f0": 2082,
+   "f1": 2135
+  },
+  "21": {
+   "camera": [
+    {
+     "f": 2108,
+     "scale": 0.999165
+    },
+    {
+     "f": 2135,
+     "cx": 520,
+     "cy": 760
+    },
+    {
+     "f": 2252,
+     "ease": "in_out_cubic",
+     "scale": 1.030835
+    }
+   ],
+   "actors": {
+    "owl": {
+     "on": 1,
+     "on_from": 2135,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2135,
+       "drawing": "landing_wings",
+       "drawing_b": "landing_wings",
+       "blend": 0.0
+      },
+      {
+       "f": 2135,
+       "dy": -30.0
+      },
+      {
+       "f": 2151,
+       "dy": -30.0
+      },
+      {
+       "f": 2178,
+       "drawing": "landing_wings",
+       "drawing_b": "perched_rear34",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2184,
+       "dy": 0.0,
+       "ease": "out_cubic",
+       "why": "settles onto the sill"
+      },
+      {
+       "f": 2190,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'NIGHT': wings fold"
+      },
+      {
+       "f": 2198,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "hero": {
+     "on": 1,
+     "on_from": 2135,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2135,
+       "drawing": "desk_lookup_34_glass",
+       "drawing_b": "desk_lookup_34_glass",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2208,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_kanazawa",
+     "type": "source_tag",
+     "text": "Kanazawa & Perina, 2009",
+     "f_in": 2153,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 2226
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 2135,
+     "f1": 2226,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:owl",
+     "channel": "feathers",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 12,
+     "f0": 2190,
+     "f1": 2226,
+     "why": "feathers ruffle and settle after the fold",
+     "decay": 2.5
+    }
+   ],
+   "f0": 2135,
+   "f1": 2226
+  },
+  "22": {
+   "camera": [
+    {
+     "f": 2226,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 2226,
+     "scale": 1.0
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2226,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2226,
+       "drawing": "profile_L_glass",
+       "drawing_b": "profile_L_glass",
+       "blend": 0.0
+      },
+      {
+       "f": 2259,
+       "drawing": "profile_L_glass",
+       "drawing_b": "nod",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2273,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'SCORES': slow nod down"
+      },
+      {
+       "f": 2273,
+       "drawing": "nod",
+       "drawing_b": "profile_L_glass",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2287,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "and up"
+      },
+      {
+       "f": 2293,
+       "drawing": "profile_L_glass",
+       "drawing_b": "page_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2299,
+       "blend": -0.06,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2309,
+       "blend": 1.05,
+       "ease": "in_out_cubic",
+       "why": "'in-TEL-ligence': page up to the glass"
+      },
+      {
+       "f": 2317,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2242,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "owl": {
+     "on": 1,
+     "on_from": 2226,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2226,
+       "drawing": "profile_R_sill",
+       "drawing_b": "profile_R_sill",
+       "blend": 0.0
+      },
+      {
+       "f": 2226,
+       "head.drawing": "owl_head_0",
+       "head.drawing_b": "owl_head_0",
+       "head.blend": 0.0
+      },
+      {
+       "f": 2261,
+       "drawing": "profile_R_sill",
+       "drawing_b": "owl_nod",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2275,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the owl's nod, 2 f behind"
+      },
+      {
+       "f": 2275,
+       "drawing": "owl_nod",
+       "drawing_b": "profile_R_sill",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2289,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "and up"
+      },
+      {
+       "f": 2330,
+       "head.drawing": "owl_head_0",
+       "head.drawing_b": "head_170",
+       "head.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2340,
+       "head.blend": 1.03,
+       "ease": "out_cubic",
+       "why": "'TESTS': the head swivels round to the page"
+      },
+      {
+       "f": 2348,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_kanazawa",
+     "type": "source_tag",
+     "text": "Kanazawa & Perina, 2009",
+     "f_in": 2226,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 2389
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 2226,
+     "f1": 2226,
+     "why": "breath, ends on a zero before the nod"
+    },
+    {
+     "target": "actor:owl",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 150,
+     "f0": 2226,
+     "f1": 2389,
+     "why": "breath (smooth px)",
+     "phase": 2.0
+    }
+   ],
+   "f0": 2226,
+   "f1": 2389
+  },
+  "23": {
+   "camera": [
+    {
+     "f": 2373,
+     "scale": 0.999185
+    },
+    {
+     "f": 2389,
+     "cx": 600,
+     "cy": 700
+    },
+    {
+     "f": 2459,
+     "ease": "in_out_cubic",
+     "scale": 1.030815
+    }
+   ],
+   "actors": {
+    "bulbs": {
+     "on": 1,
+     "on_from": 2389,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2389,
+       "drawing": "lit_3",
+       "drawing_b": "lit_3",
+       "blend": 0.0
+      },
+      {
+       "f": 2411,
+       "drawing": "lit_3",
+       "drawing_b": "lit_4_flicker",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2415,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'TWO': bulb 4 on"
+      },
+      {
+       "f": 2421,
+       "drawing": "lit_4_flicker",
+       "drawing_b": "lit_3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2425,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "off"
+      },
+      {
+       "f": 2427,
+       "drawing": "lit_3",
+       "drawing_b": "lit_4_flicker",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2431,
+       "blend": 1.08,
+       "ease": "in_out_cubic",
+       "why": "on, and stays"
+      },
+      {
+       "f": 2439,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 2389,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2389,
+       "drawing": "doorway_paw_up",
+       "drawing_b": "doorway_paw_up",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "f0": 2389,
+   "f1": 2444
+  },
+  "24": {
+   "camera": [
+    {
+     "f": 2403,
+     "scale": 0.998876
+    },
+    {
+     "f": 2444,
+     "cx": 600,
+     "cy": 760
+    },
+    {
+     "f": 2621,
+     "ease": "in_out_cubic",
+     "scale": 1.041124
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2444,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2444,
+       "drawing": "phone_hover_34",
+       "drawing_b": "phone_hover_34",
+       "blend": 0.0
+      },
+      {
+       "f": 2444,
+       "eyes.drawing": "eyes_phone",
+       "eyes.drawing_b": "eyes_phone",
+       "eyes.blend": 0.0
+      },
+      {
+       "f": 2505,
+       "eyes.drawing": "eyes_phone",
+       "eyes.drawing_b": "eyes_left",
+       "eyes.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2510,
+       "eyes.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'EV-erything': dart left"
+      },
+      {
+       "f": 2514,
+       "eyes.drawing": "eyes_left",
+       "eyes.drawing_b": "eyes_right",
+       "eyes.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2520,
+       "eyes.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "dart right"
+      },
+      {
+       "f": 2522,
+       "drawing": "phone_hover_34",
+       "drawing_b": "phone_hover_dart",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2532,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "the hovering hand pulls back"
+      },
+      {
+       "f": 2540,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2544,
+       "eyes.drawing": "eyes_right",
+       "eyes.drawing_b": "eyes_phone",
+       "eyes.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2550,
+       "eyes.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes back to the phone"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2475,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 2558,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 2444,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2444,
+       "drawing": "doorway_paw_up_small",
+       "drawing_b": "doorway_paw_up_small",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 2444,
+     "f1": 2581,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 2444,
+   "f1": 2581
+  },
+  "25": {
+   "camera": [
+    {
+     "f": 2561,
+     "scale": 0.998898
+    },
+    {
+     "f": 2581,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 2668,
+     "ease": "in_out_cubic",
+     "scale": 1.041102
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2581,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2581,
+       "drawing": "send_determined",
+       "drawing_b": "send_determined",
+       "blend": 0.0
+      },
+      {
+       "f": 2581,
+       "sweat": 0.0
+      },
+      {
+       "f": 2596,
+       "drawing": "send_determined",
+       "drawing_b": "regret",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2604,
+       "blend": 1.03,
+       "ease": "out_cubic",
+       "why": "'TEXT': press, then regret"
+      },
+      {
+       "f": 2610,
+       "sweat": 0.0
+      },
+      {
+       "f": 2612,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2622,
+       "sweat": 1.0,
+       "ease": "in_out_cubic",
+       "why": "one sweat drop eases on and slides 20 px"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 2581,
+     "f1": 2649,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 2581,
+   "f1": 2649
+  },
+  "26": {
+   "camera": [
+    {
+     "f": 2616,
+     "scale": 1.030835
+    },
+    {
+     "f": 2649,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 2792,
+     "ease": "in_out_cubic",
+     "scale": 0.999165
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2649,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2649,
+       "drawing": "phone_center_high",
+       "drawing_b": "phone_center_high",
+       "blend": 0.0
+      },
+      {
+       "f": 2649,
+       "head.drawing": "head_center",
+       "head.drawing_b": "head_center",
+       "head.blend": 0.0
+      },
+      {
+       "f": 2691,
+       "head.drawing": "head_center",
+       "head.drawing_b": "head_left",
+       "head.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2701,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "looks round at the clones"
+      },
+      {
+       "f": 2708,
+       "head.drawing": "head_left",
+       "head.drawing_b": "head_right",
+       "head.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2718,
+       "head.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "and to the skeleton (react 3 f)"
+      }
+     ]
+    },
+    "clones": {
+     "on": 1,
+     "on_from": 2649,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2649,
+       "drawing": "ring",
+       "drawing_b": "ring",
+       "blend": 0.0,
+       "c1": 0.0,
+       "c2": 0.0,
+       "c3": 0.0,
+       "c4": 0.0,
+       "c5": 0.0,
+       "c6": 0.0,
+       "c7": 0.0,
+       "c8": 0.0,
+       "c9": 0.0,
+       "c10": 0.0
+      },
+      {
+       "f": 2681,
+       "c1": 0.0
+      },
+      {
+       "f": 2684,
+       "c2": 0.0
+      },
+      {
+       "f": 2687,
+       "c1": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 1 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2687,
+       "c3": 0.0
+      },
+      {
+       "f": 2690,
+       "c2": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 2 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2690,
+       "c4": 0.0
+      },
+      {
+       "f": 2693,
+       "c3": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 3 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2693,
+       "c5": 0.0
+      },
+      {
+       "f": 2696,
+       "c4": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 4 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2696,
+       "c6": 0.0
+      },
+      {
+       "f": 2699,
+       "c5": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 5 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2699,
+       "c7": 0.0
+      },
+      {
+       "f": 2702,
+       "c6": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 6 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2702,
+       "c8": 0.0
+      },
+      {
+       "f": 2705,
+       "c7": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 7 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2705,
+       "c9": 0.0
+      },
+      {
+       "f": 2707,
+       "c10": 0.0
+      },
+      {
+       "f": 2708,
+       "c8": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 8 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2711,
+       "c9": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 9 appears (alpha + 14 px rise)"
+      },
+      {
+       "f": 2715,
+       "c10": 1.0,
+       "ease": "in_out_cubic",
+       "why": "clone 10, the SKELETON, appears last"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 2649,
+     "f1": 2760,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 2649,
+   "f1": 2760
+  },
+  "27": {
+   "camera": [
+    {
+     "f": 2740,
+     "scale": 1.030803
+    },
+    {
+     "f": 2760,
+     "cx": 560,
+     "cy": 820
+    },
+    {
+     "f": 2848,
+     "ease": "in_out_cubic",
+     "scale": 0.999197
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2760,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2760,
+       "drawing": "facedown_pillow_profile",
+       "drawing_b": "facedown_pillow_profile",
+       "blend": 0.0
+      }
+     ]
+    },
+    "phone": {
+     "on": 1,
+     "on_from": 2760,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2760,
+       "drawing": "facedown",
+       "drawing_b": "facedown",
+       "blend": 0.0
+      },
+      {
+       "f": 2760,
+       "buzz": 0.0
+      },
+      {
+       "f": 2785,
+       "buzz": 0.0
+      },
+      {
+       "f": 2787,
+       "buzz": 1.0,
+       "ease": "out_cubic",
+       "why": "'ex-HAUST-ing': buzz on"
+      },
+      {
+       "f": 2797,
+       "buzz": 1.0
+      },
+      {
+       "f": 2801,
+       "buzz": 0.0,
+       "ease": "in_cubic",
+       "why": "buzz off"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 2760,
+     "f1": 2829,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:phone",
+     "channel": "dx",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 4,
+     "f0": 2785,
+     "f1": 2801,
+     "why": "buzz jitter 2 px, 4 f period (a sine, not random)"
+    }
+   ],
+   "f0": 2760,
+   "f1": 2829
+  },
+  "28": {
+   "camera": [
+    {
+     "f": 2811,
+     "scale": 0.999443
+    },
+    {
+     "f": 2829,
+     "cx": 640,
+     "cy": 700
+    },
+    {
+     "f": 2907,
+     "ease": "in_out_cubic",
+     "scale": 1.020557
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2829,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2829,
+       "drawing": "window_profile_calm",
+       "drawing_b": "window_profile_calm",
+       "blend": 0.0
+      },
+      {
+       "f": 2829,
+       "lids": 0.0
+      },
+      {
+       "f": 2855,
+       "lids": 0.0
+      },
+      {
+       "f": 2861,
+       "lids": 1.0,
+       "ease": "in_out_cubic",
+       "why": "one slow blink"
+      },
+      {
+       "f": 2863,
+       "lids": 1.0
+      },
+      {
+       "f": 2869,
+       "lids": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 150,
+     "f0": 2829,
+     "f1": 2890,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 2829,
+   "f1": 2890
+  },
+  "29": {
+   "camera": [
+    {
+     "f": 2856,
+     "scale": 0.999175
+    },
+    {
+     "f": 2890,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 3038,
+     "ease": "in_out_cubic",
+     "scale": 1.030825
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 2890,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 2890,
+       "drawing": "soft_behind_glass",
+       "drawing_b": "soft_behind_glass",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "light": [
+    {
+     "f": 2890,
+     "glint": 0.0
+    },
+    {
+     "f": 2937,
+     "glint": 0.0
+    },
+    {
+     "f": 2949,
+     "glint": 1.0,
+     "ease": "in_out_cubic"
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150,
+     "f0": 2890,
+     "f1": 3005,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "bg:thread",
+     "channel": "sway",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 180,
+     "f0": 2890,
+     "f1": 3005,
+     "why": "the thread and drop sway 1-2 px"
+    }
+   ],
+   "f0": 2890,
+   "f1": 3005
+  },
+  "30": {
+   "camera": [
+    {
+     "f": 2986,
+     "scale": 0.999182
+    },
+    {
+     "f": 3005,
+     "cx": 700,
+     "cy": 400
+    },
+    {
+     "f": 3088,
+     "ease": "in_out_cubic",
+     "scale": 1.030818
+    }
+   ],
+   "actors": {
+    "cat": {
+     "on": 1,
+     "on_from": 3005,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3005,
+       "drawing": "rear34_lookup",
+       "drawing_b": "rear34_lookup",
+       "blend": 0.0
+      },
+      {
+       "f": 3025,
+       "drawing": "rear34_lookup",
+       "drawing_b": "tilt_confused",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3035,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'ONE': the head tilts the other way"
+      },
+      {
+       "f": 3043,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "bulbs": {
+     "on": 1,
+     "on_from": 3005,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3005,
+       "drawing": "lit_4",
+       "drawing_b": "lit_4",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:cat",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 3005,
+     "f1": 3070,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:cat",
+     "channel": "tail.rot",
+     "kind": "sine",
+     "amp": 6.0,
+     "period": 48,
+     "f0": 3005,
+     "f1": 3070,
+     "why": "tail flick"
+    }
+   ],
+   "f0": 3005,
+   "f1": 3070
+  },
+  "31": {
+   "camera": [
+    {
+     "f": 3032,
+     "scale": 0.998909
+    },
+    {
+     "f": 3070,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3236,
+     "ease": "in_out_cubic",
+     "scale": 1.041091
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3070,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3070,
+       "drawing": "party_cup_34",
+       "drawing_b": "party_cup_34",
+       "blend": 0.0
+      },
+      {
+       "f": 3132,
+       "drawing": "party_cup_34",
+       "drawing_b": "smile_strain",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3140,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "his smile strains (react 2 f)"
+      },
+      {
+       "f": 3148,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3100,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "friend1": {
+     "on": 1,
+     "on_from": 3070,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3070,
+       "drawing": "laugh_34",
+       "drawing_b": "laugh_34",
+       "blend": 0.0
+      },
+      {
+       "f": 3120,
+       "drawing": "laugh_34",
+       "drawing_b": "lean_laugh",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3126,
+       "blend": -0.06,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3138,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'a-LONE': leans in laughing"
+      },
+      {
+       "f": 3146,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "friend2": {
+     "on": 3,
+     "on_from": 3070,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3070,
+       "drawing": "chat_profile",
+       "drawing_b": "chat_profile",
+       "blend": 0.0
+      },
+      {
+       "f": 3070,
+       "mouth.drawing": [
+        "chat_mouth_a",
+        "chat_mouth_b"
+       ],
+       "cycle_on": 6
+      }
+     ]
+    },
+    "friend3": {
+     "on": 3,
+     "on_from": 3070,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3070,
+       "drawing": "chat_34",
+       "drawing_b": "chat_34",
+       "blend": 0.0
+      },
+      {
+       "f": 3079,
+       "mouth.drawing": [
+        "chat_mouth_a",
+        "chat_mouth_b"
+       ],
+       "cycle_on": 6
+      }
+     ]
+    },
+    "friend4": {
+     "on": 3,
+     "on_from": 3070,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3070,
+       "drawing": "shoulder_cut",
+       "drawing_b": "shoulder_cut",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 3070,
+     "f1": 3199,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:friend1",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 16,
+     "f0": 3070,
+     "f1": 3118,
+     "why": "laugh bob"
+    },
+    {
+     "target": "actor:friend1",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 16,
+     "f0": 3146,
+     "f1": 3199,
+     "why": "laugh bob"
+    }
+   ],
+   "f0": 3070,
+   "f1": 3199
+  },
+  "32": {
+   "camera": [
+    {
+     "f": 3176,
+     "scale": 0.998867
+    },
+    {
+     "f": 3199,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 3298,
+     "ease": "in_out_cubic",
+     "scale": 1.041133
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3199,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3199,
+       "drawing": "hood_open_close",
+       "drawing_b": "hood_open_close",
+       "blend": 0.0
+      },
+      {
+       "f": 3217,
+       "drawing": "hood_open_close",
+       "drawing_b": "hood_half",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3225,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "pull 1"
+      },
+      {
+       "f": 3225,
+       "drawing": "hood_half",
+       "drawing_b": "hood_shut",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3233,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'DRAIN': pull 2, shut"
+      },
+      {
+       "f": 3241,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 3199,
+     "f1": 3276,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 3199,
+   "f1": 3276
+  },
+  "33": {
+   "camera": [
+    {
+     "f": 3244,
+     "scale": 1.030845
+    },
+    {
+     "f": 3276,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3414,
+     "ease": "in_out_cubic",
+     "scale": 0.999155
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3276,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3276,
+       "drawing": "sofa_blanket_high34",
+       "drawing_b": "sofa_blanket_high34",
+       "blend": 0.0
+      },
+      {
+       "f": 3276,
+       "lids": 0.0
+      },
+      {
+       "f": 3360,
+       "lids": 0.0
+      },
+      {
+       "f": 3366,
+       "lids": 1.0,
+       "ease": "in_out_cubic",
+       "why": "his slow blink, 4 f behind the cat"
+      },
+      {
+       "f": 3368,
+       "lids": 1.0
+      },
+      {
+       "f": 3374,
+       "lids": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 3276,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3276,
+       "drawing": "cushion_curl",
+       "drawing_b": "cushion_curl",
+       "blend": 0.0
+      },
+      {
+       "f": 3276,
+       "lids": 0.0
+      },
+      {
+       "f": 3356,
+       "lids": 0.0
+      },
+      {
+       "f": 3362,
+       "lids": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'YOU': the cat's slow blink"
+      },
+      {
+       "f": 3364,
+       "lids": 1.0
+      },
+      {
+       "f": 3370,
+       "lids": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "bulbs": {
+     "on": 1,
+     "on_from": 3276,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3276,
+       "drawing": "lit_4_home",
+       "drawing_b": "lit_4_home",
+       "blend": 0.0
+      },
+      {
+       "f": 3318,
+       "drawing": "lit_4_home",
+       "drawing_b": "charge_5",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3354,
+       "blend": 1.06,
+       "ease": "linear",
+       "why": "'CHAR-ges': bulb 5 fills from dark to full, steadily"
+      },
+      {
+       "f": 3362,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 150,
+     "f0": 3276,
+     "f1": 3383,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:cat",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150,
+     "f0": 3276,
+     "f1": 3383,
+     "why": "breath (smooth px)",
+     "phase": 1.5
+    }
+   ],
+   "f0": 3276,
+   "f1": 3383
+  },
+  "34": {
+   "camera": [
+    {
+     "f": 3345,
+     "scale": 0.999143
+    },
+    {
+     "f": 3383,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 3546,
+     "ease": "in_out_cubic",
+     "scale": 1.030857
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3383,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3383,
+       "drawing": "party_high_cup",
+       "drawing_b": "party_high_cup",
+       "blend": 0.0
+      }
+     ]
+    },
+    "friend4": {
+     "on": 1,
+     "on_from": 3383,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3383,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      },
+      {
+       "f": 3383,
+       "dx": 0.0
+      },
+      {
+       "f": 3467,
+       "drawing": "high_chat",
+       "drawing_b": "wave_leave",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3477,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'SMART-er': waves and turns to go"
+      },
+      {
+       "f": 3485,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3485,
+       "drawing": [
+        "f4_walk_a",
+        "f4_walk_b"
+       ],
+       "cycle_on": 8,
+       "ease": "step"
+      },
+      {
+       "f": 3485,
+       "dx": 0.0
+      },
+      {
+       "f": 3508,
+       "dx": -110.0,
+       "ease": "linear",
+       "why": "walks toward the door"
+      }
+     ]
+    },
+    "friend1": {
+     "on": 3,
+     "on_from": 3383,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3383,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      }
+     ]
+    },
+    "friend2": {
+     "on": 3,
+     "on_from": 3383,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3383,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      }
+     ]
+    },
+    "friend3": {
+     "on": 3,
+     "on_from": 3383,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3383,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_li",
+     "type": "source_tag",
+     "text": "Li & Kanazawa, 2016",
+     "f_in": 3414,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 3509
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 120,
+     "f0": 3383,
+     "f1": 3509,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:friend1",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 30,
+     "f0": 3383,
+     "f1": 3509,
+     "why": "chat bob (on threes)",
+     "phase": 1
+    },
+    {
+     "target": "actor:friend2",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 36,
+     "f0": 3383,
+     "f1": 3509,
+     "why": "chat bob (on threes)",
+     "phase": 2
+    },
+    {
+     "target": "actor:friend3",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 42,
+     "f0": 3383,
+     "f1": 3509,
+     "why": "chat bob (on threes)",
+     "phase": 3
+    }
+   ],
+   "f0": 3383,
+   "f1": 3509
+  },
+  "35": {
+   "camera": [
+    {
+     "f": 3491,
+     "scale": 0.999165
+    },
+    {
+     "f": 3509,
+     "cx": 640,
+     "cy": 700
+    },
+    {
+     "f": 3587,
+     "ease": "in_out_cubic",
+     "scale": 1.030835
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3509,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3509,
+       "drawing": "smile_2_34L",
+       "drawing_b": "smile_2_34L",
+       "blend": 0.0
+      },
+      {
+       "f": 3546,
+       "drawing": "smile_2_34L",
+       "drawing_b": "smile_3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3554,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'HAP-pier': the smile steps up a size"
+      },
+      {
+       "f": 3562,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3522,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "friend2": {
+     "on": 1,
+     "on_from": 3509,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3509,
+       "drawing": [
+        "f2_exit_a",
+        "f2_exit_b"
+       ],
+       "cycle_on": 8,
+       "dx": 0.0
+      },
+      {
+       "f": 3545,
+       "dx": -900.0,
+       "ease": "in_cubic",
+       "why": "walks out past the lens to the left, clear as the smile starts"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_li",
+     "type": "source_tag",
+     "text": "Li & Kanazawa, 2016",
+     "f_in": 3509,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 3570
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 3509,
+     "f1": 3570,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:friend2",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 16,
+     "f0": 3509,
+     "f1": 3545,
+     "why": "step bob"
+    }
+   ],
+   "f0": 3509,
+   "f1": 3570
+  },
+  "36": {
+   "camera": [
+    {
+     "f": 3539,
+     "scale": 1.03084
+    },
+    {
+     "f": 3570,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 3704,
+     "ease": "in_out_cubic",
+     "scale": 0.99916
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3570,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3570,
+       "drawing": "high_smile_3",
+       "drawing_b": "high_smile_3",
+       "blend": 0.0
+      },
+      {
+       "f": 3624,
+       "drawing": "high_smile_3",
+       "drawing_b": "beam_cup_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3630,
+       "blend": -0.06,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3638,
+       "blend": 1.05,
+       "ease": "in_out_cubic",
+       "why": "'a-ROUND': alone, beaming, cup up"
+      },
+      {
+       "f": 3646,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "friend1": {
+     "on": 1,
+     "on_from": 3570,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3570,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      },
+      {
+       "f": 3570,
+       "dx": 0.0,
+       "alpha": 1.0
+      },
+      {
+       "f": 3586,
+       "drawing": "high_chat",
+       "drawing_b": "exit_door",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3596,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "turns to the door, waving"
+      },
+      {
+       "f": 3602,
+       "drawing": [
+        "door_walk_a",
+        "door_walk_b"
+       ],
+       "cycle_on": 8,
+       "ease": "step"
+      },
+      {
+       "f": 3602,
+       "dx": 0.0
+      },
+      {
+       "f": 3622,
+       "alpha": 1.0
+      },
+      {
+       "f": 3626,
+       "dx": -160.0,
+       "ease": "linear",
+       "why": "walks out of the door"
+      },
+      {
+       "f": 3626,
+       "alpha": 0.0,
+       "ease": "linear",
+       "why": "through the door (the door frame hides him)"
+      }
+     ]
+    },
+    "friend3": {
+     "on": 1,
+     "on_from": 3570,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3570,
+       "drawing": "high_chat",
+       "drawing_b": "high_chat",
+       "blend": 0.0
+      },
+      {
+       "f": 3570,
+       "dx": 0.0,
+       "alpha": 1.0
+      },
+      {
+       "f": 3590,
+       "drawing": "high_chat",
+       "drawing_b": "exit_door",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3600,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "turns to the door, waving"
+      },
+      {
+       "f": 3606,
+       "drawing": [
+        "door_walk_a",
+        "door_walk_b"
+       ],
+       "cycle_on": 8,
+       "ease": "step"
+      },
+      {
+       "f": 3606,
+       "dx": 0.0
+      },
+      {
+       "f": 3626,
+       "alpha": 1.0
+      },
+      {
+       "f": 3630,
+       "dx": -160.0,
+       "ease": "linear",
+       "why": "walks out of the door"
+      },
+      {
+       "f": 3630,
+       "alpha": 0.0,
+       "ease": "linear",
+       "why": "through the door (the door frame hides him)"
+      }
+     ]
+    }
+   },
+   "overlays": [
+    {
+     "id": "tag_li",
+     "type": "source_tag",
+     "text": "Li & Kanazawa, 2016",
+     "f_in": 3570,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 3674
+    }
+   ],
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 120,
+     "f0": 3570,
+     "f1": 3674,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 3570,
+   "f1": 3674
+  },
+  "37": {
+   "camera": [
+    {
+     "f": 3651,
+     "scale": 0.999172
+    },
+    {
+     "f": 3674,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 3774,
+     "ease": "in_out_cubic",
+     "scale": 1.030828
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3674,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3674,
+       "drawing": [
+        "desk_write_34R_window",
+        "desk_write_b"
+       ],
+       "cycle_on": 6
+      }
+     ]
+    },
+    "cat": {
+     "on": 1,
+     "on_from": 3674,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3674,
+       "drawing": "sill_asleep",
+       "drawing_b": "sill_asleep",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150,
+     "f0": 3674,
+     "f1": 3752,
+     "why": "breath (smooth px)"
+    },
+    {
+     "target": "actor:cat",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150,
+     "f0": 3674,
+     "f1": 3752,
+     "why": "breath (smooth px)",
+     "phase": 2.0
+    }
+   ],
+   "f0": 3674,
+   "f1": 3752
+  },
+  "38": {
+   "camera": [
+    {
+     "f": 3717,
+     "scale": 0.999446
+    },
+    {
+     "f": 3752,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 3904,
+     "ease": "in_out_cubic",
+     "scale": 1.020554
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3752,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3752,
+       "drawing": [
+        "write_profile_R",
+        "write_profile_R_b"
+       ],
+       "cycle_on": 4,
+       "drawing_b": "write_profile_R",
+       "blend": 0.0
+      },
+      {
+       "f": 3804,
+       "drawing": "write_profile_R",
+       "ease": "step"
+      },
+      {
+       "f": 3804,
+       "drawing": "write_profile_R",
+       "drawing_b": "smile_small",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3816,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'SI-lence': the pencil stops, a small smile"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3780,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150,
+     "f0": 3752,
+     "f1": 3870,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 3752,
+   "f1": 3870
+  },
+  "39": {
+   "camera": [
+    {
+     "f": 3840,
+     "scale": 0.999165
+    },
+    {
+     "f": 3870,
+     "cx": 600,
+     "cy": 600
+    },
+    {
+     "f": 4000,
+     "ease": "in_out_cubic",
+     "scale": 1.030835
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3870,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3870,
+       "drawing": "address_turn_34R",
+       "drawing_b": "address_turn_34R",
+       "blend": 0.0
+      },
+      {
+       "f": 3895,
+       "drawing": "address_turn_34R",
+       "drawing_b": "address_bulbs",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3901,
+       "blend": -0.05,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3911,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'MAN-y': hand up at the bulbs"
+      },
+      {
+       "f": 3919,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3944,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       3870,
+       null
+      ],
+      [
+       3876,
+       "o"
+      ],
+      [
+       3888,
+       null
+      ],
+      [
+       3910,
+       "open"
+      ],
+      [
+       3914,
+       "talk"
+      ],
+      [
+       3932,
+       "o"
+      ],
+      [
+       3938,
+       "talk"
+      ],
+      [
+       3950,
+       null
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 3870,
+     "f1": 3971,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 3870,
+   "f1": 3971
+  },
+  "40": {
+   "camera": [
+    {
+     "f": 3942,
+     "scale": 0.999153
+    },
+    {
+     "f": 3971,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 4096,
+     "ease": "in_out_cubic",
+     "scale": 1.030847
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 3971,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 3971,
+       "drawing": "lookup_high_34L",
+       "drawing_b": "lookup_high_34L",
+       "blend": 0.0
+      },
+      {
+       "f": 4016,
+       "drawing": "lookup_high_34L",
+       "drawing_b": "gesture_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4026,
+       "blend": 1.04,
+       "ease": "in_out_cubic",
+       "why": "'COM-ments': gestures down to the comments"
+      },
+      {
+       "f": 4034,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3996,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       3971,
+       null
+      ],
+      [
+       3973,
+       "talk"
+      ],
+      [
+       3977,
+       null
+      ],
+      [
+       3981,
+       "talk"
+      ],
+      [
+       3987,
+       "o"
+      ],
+      [
+       3993,
+       "talk"
+      ],
+      [
+       3999,
+       "o"
+      ],
+      [
+       4003,
+       "talk"
+      ],
+      [
+       4009,
+       null
+      ],
+      [
+       4013,
+       "talk"
+      ],
+      [
+       4025,
+       "o"
+      ],
+      [
+       4033,
+       null
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 120,
+     "f0": 3971,
+     "f1": 4068,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 3971,
+   "f1": 4068
+  },
+  "41": {
+   "camera": [
+    {
+     "f": 4042,
+     "scale": 0.99946
+    },
+    {
+     "f": 4068,
+     "cx": 600,
+     "cy": 700
+    },
+    {
+     "f": 4182,
+     "ease": "in_out_cubic",
+     "scale": 1.02054
+    }
+   ],
+   "actors": {
+    "hero": {
+     "on": 1,
+     "on_from": 4068,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 4068,
+       "drawing": "close_34R_lens",
+       "drawing_b": "close_34R_lens",
+       "blend": 0.0
+      },
+      {
+       "f": 4068,
+       "eyes.drawing": "eyes_lens",
+       "eyes.drawing_b": "eyes_lens",
+       "eyes.blend": 0.0
+      },
+      {
+       "f": 4110,
+       "eyes.drawing": "eyes_lens",
+       "eyes.drawing_b": "eyes_screen_left",
+       "eyes.blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4113,
+       "drawing": "close_34R_lens",
+       "drawing_b": "turn_left",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4116,
+       "eyes.blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "eyes lead"
+      },
+      {
+       "f": 4123,
+       "blend": 1.03,
+       "ease": "in_out_cubic",
+       "why": "'FRIEND': the head follows the eyes"
+      },
+      {
+       "f": 4131,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4086,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       4068,
+       null
+      ],
+      [
+       4070,
+       "open"
+      ],
+      [
+       4076,
+       null
+      ],
+      [
+       4086,
+       "talk"
+      ],
+      [
+       4092,
+       null
+      ],
+      [
+       4096,
+       "talk"
+      ],
+      [
+       4102,
+       null
+      ],
+      [
+       4108,
+       "o"
+      ],
+      [
+       4112,
+       "talk"
+      ],
+      [
+       4134,
+       "o"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:hero",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120,
+     "f0": 4068,
+     "f1": 4157,
+     "why": "breath (smooth px)"
+    }
+   ],
+   "f0": 4068,
+   "f1": 4157
+  },
+  "42": {
+   "camera": [
+    {
+     "f": 4157,
+     "cx": 480,
+     "cy": 700,
+     "scale": 1.0
+    },
+    {
+     "f": 4208,
+     "scale": 1.025,
+     "ease": "out_cubic"
+    }
+   ],
+   "actors": {
+    "cat": {
+     "on": 1,
+     "on_from": 4157,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 4157,
+       "drawing": [
+        "throne_chatter_34L",
+        "throne_chatter_open"
+       ],
+       "cycle_on": 3,
+       "lids": 0.0
+      },
+      {
+       "f": 4180,
+       "drawing": "throne_chatter_34L",
+       "drawing_b": "throne_chatter_34L",
+       "blend": 0.0,
+       "ease": "step",
+       "why": "the chatter stops, jaw shut"
+      },
+      {
+       "f": 4180,
+       "drawing": "throne_chatter_34L",
+       "drawing_b": "eyes_lens_blink",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4190,
+       "blend": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'FIVE': eyes slide to the lens"
+      },
+      {
+       "f": 4194,
+       "lids": 0.0
+      },
+      {
+       "f": 4200,
+       "lids": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the slow blink at us"
+      },
+      {
+       "f": 4202,
+       "lids": 1.0
+      },
+      {
+       "f": 4208,
+       "lids": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "owl": {
+     "on": 1,
+     "on_from": 4157,
+     "smooth": [
+      "x",
+      "y",
+      "dx",
+      "dy",
+      "alpha",
+      "scale",
+      "rot_add",
+      "blend",
+      "lids",
+      "curtain",
+      "slide",
+      "fly",
+      "fall1",
+      "fall2",
+      "fall3",
+      "charge",
+      "win_a",
+      "win_b",
+      "win_c",
+      "glint",
+      "eyes_on",
+      "buzz",
+      "sweat",
+      "rays",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8",
+      "c9",
+      "c10"
+     ],
+     "keys": [
+      {
+       "f": 4157,
+       "drawing": "sill_front34",
+       "drawing_b": "sill_front34",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4170,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "f0": 4157,
+   "f1": 4233
+  }
+ }
+}
