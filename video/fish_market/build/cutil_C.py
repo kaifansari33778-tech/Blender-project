@@ -68,10 +68,10 @@ def front_alpha(layers, blur_k=1.0):
         a = a + x * (1 - a)
     return np.clip(a, 0, 1)
 
-def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None, keep=.75):
+def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None, keep=.75, deep=False):
     """{key: kwargs}: one finished picture per key; ONE grade measured on the reference key (default the first) and fixed"""
     def make():
-        out = {}; keys = list(grid)
+        out = {}; keys = list(grid); bk = None
         if ref is not None: keys.remove(ref); keys = [ref] + keys
         prm = tuple(fixed) if fixed is not None else None      # fixed: a set grade (black, gamma) for very bright snow pictures, where the
         for k in keys:                                          # median fit would crush the black crow (the gamma clamp)
@@ -89,10 +89,16 @@ def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=N
                 true = D.soften(C.grade_fixed(np.clip(D.compose(ly), 0, 1), prm), .3, 1.0)
                 am = cv2.GaussianBlur(np.clip(km, 0, 1).astype(np.float32), (0, 0), 1.5)[..., None] * keep
                 img = img * (1 - am) + true * am
+            if deep:
+                # (fish critic GRADE-01) the black point per channel, measured once on the reference drawing: the darkest 2 % of each
+                # channel lands near 12/255, so the blacks are deep and neutral (not lifted brown); the same levels for every drawing
+                if bk is None:
+                    bk = np.clip(np.percentile(img.reshape(-1, 3)[::7], 2, axis=0) - .045, 0, .3).astype(np.float32)
+                img = np.clip((img - bk) / (1 - bk), 0, 1)
             out[k] = C.rgba8(img)
             if split: out[k + "__front"] = C.sprite_of(img, front_alpha(ly), pad=3)
         return out
-    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra), keep=keep)
+    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra), keep=keep, **(dict(deep=2) if deep else {}))
 
 def source_tag(c, st, f, oid):
     """screen-fixed tag: on from its entrance (at_frame, slid in 10 f) or from the cut (from_cut); drawn OUTSIDE the camera"""
