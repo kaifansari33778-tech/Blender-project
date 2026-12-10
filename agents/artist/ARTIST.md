@@ -1703,3 +1703,4 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - (dog B) **Check the paws against the band after scaling a lying dog up:** at s 205 the front paws fell at y 1370. Paws and props move with s; size from the band, not only from the requested head width.
 - (dog B) **Big white shapes fail the flat gate too:** the thought bubble needs a warm-to-cool gradient and a little paint texture inside.
 - (dog B) **Read A's signatures before writing calls** (`farmer` has no pose=, arms use sh=, faces go through HSPEC + brows=, `bowl(p, x, y, w, el, state, L, rd)`): a positional L into `el` failed only at bake time and the preview silently kept the old still. Check each still's timestamp.
+- (dog B) **deep=0 switches the black level OFF** (`if deep:`): shot 12's darks jumped to p0.5 28. For "as deep as possible" pass a tiny positive offset (.005).
