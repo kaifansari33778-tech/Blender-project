@@ -328,7 +328,7 @@ def s38_build(pose="open", blink=False):
     return layers, kp["L"], occl_of(sonp, fr), np.maximum(sonp.a, fr.a)
 
 def _s38():
-    return states("s38", s38_build, {"open": dict(), "bliss": dict(pose="bliss")}, (s38_build,), "open", keep=.5)
+    return states("s38", s38_build, {"open": dict(), "bliss": dict(pose="bliss")}, (s38_build,), "bliss", keep=.5, v=3)   # black point measured on bliss (open is the darker drawing)
 
 def shot38(c, f, st):
     S = _s38()
@@ -470,7 +470,10 @@ def s44_build(pose="hold"):
         pl.add(ellipse(hx - 80, hy + 40, 260, 260), "#ffc890", alpha=.15, blur=60)     # a soft warm fill on her face
     cm = Plane(); bx = (-20, 1240, 460, 1940); cf = rast(poly([(bx[0], bx[1]), (bx[2], bx[1]), (bx[2], bx[3]), (bx[0], bx[3])])).full()
     C.mottle(cm, cf, bx, "#3a5a66", n=22, r=(50, 140), a=.55, seed=44)                 # the cabinet front was one flat dark slab
-    cm.add(ellipse(120, 1500, 260, 420), "#6a8a96", alpha=.25, blur=90)
+    pn = poly([(40, 1330), (400, 1330), (400, 1900), (40, 1900)])                        # its door panel: a lit top edge falling to dark, an inset, a knob
+    cm.grad(pn, [(0, "#4a6e78"), (.5, "#2c4650"), (1, "#16242c")], (40, 1330), (400, 1900), alpha=.85)
+    cm.ink(pn, 5); cm.ink(poly([(80, 1380), (360, 1380), (360, 1850), (80, 1850)]), 3, alpha=.7)
+    cm.flat(ellipse(370, 1420, 14, 14), "#b8a888"); cm.ink(ellipse(370, 1420, 14, 14), 3)
     layers = [(bg, dict(blur=1.8)), (mp, {}), (cnt, {}), (cm, dict(blur=3)), (fr, {})]
     return layers, kp["L"], occl_of(mp, fr), mp.a
 
@@ -567,14 +570,24 @@ def s47_build(look="down"):
     kp = kitchen("KT_EYES", "overcast"); src = kp["src"]
     bg = kp["bg"]
     sonp = Plane()
-    hx, hy, r = 540, 860, 330         # was r 600: a face wider than the frame is one flat white field (16 % flat) and breaks 35-60 %
+    hx, hy, r = 540, 990, 260         # was r 600: a face wider than the frame is one flat white field (16 % flat) and breaks 35-60 %
     rd = C.rim_dir(hx, hy, src)
     sp = (HS(lid=.5, look=(-.1, .9), mouth="flat") if look == "down" else
           HS(lid=.25, look=(.85, -.55), mouth="flat", brows="angry", tilt=.25))
-    C.son(sonp, hx, hy, r, 18, 4, sp, LF, rd, rimc=RIM_CO, ink=22, bottom=3)
+    C.son(sonp, hx, hy, r, 18, 4, sp, LF, rd, rimc=RIM_CO, ink=16, bottom=5)
     soft_rim(sonp, (.5, -1), RIM_CO, 20, .7)
     sonp.add(ellipse(hx, hy + r * .7, r * .9, r * .5), "#bcd8f0", alpha=.25, blur=60)
-    layers = [(bg, dict(blur=6.0)), (sonp, {})]
+    hm = (sonp.a > .5).astype(np.float32); hm[:int(hy + r * .95)] = 0                    # the hoodie: soft folds, not one flat grey
+    for k_, (x0_, y0_, x1_, y1_) in enumerate([(300, 1380, 420, 1640), (760, 1360, 660, 1620), (480, 1700, 640, 1760), (240, 1760, 380, 1900), (820, 1720, 900, 1900)]):
+        sonp.stroke([(x0_, y0_), ((x0_ + x1_) / 2 + 20, (y0_ + y1_) / 2), (x1_, y1_)], 34, 10, "#3a4250", alpha=.35, clip=hm, blur=12)
+    sonp.multiply(ellipse(hx + 330, hy + 700, 300, 520), "#7a8498", alpha=.5, blur=90, clip=hm)
+    sonp.add(ellipse(hx - 260, hy + 560, 200, 360), "#c8d4e8", alpha=.22, blur=90, clip=hm)
+    wp = Plane(); wb = (-20, -20, 500, 1940)                             # the wall behind him: a plaster mottle, not one flat tan field
+    C.plaster(wp, (-20, -20, 488, 1940), seed=47, dark=.08)
+    fr_ = poly([(70, 170), (300, 170), (300, 440), (70, 440)]); in_ = poly([(96, 196), (274, 196), (274, 414), (96, 414)])
+    wp.flat(fr_, "#6a4a32"); wp.flat(in_, "#c8b49a"); wp.grad(in_, [(0, "#d8c8b0"), (1, "#8a9aa8")], (96, 196), (274, 414), alpha=.8)
+    wp.ink(fr_, 6); wp.ink(in_, 3)                                       # a small framed photo on the wall (no readable content), soft behind him
+    layers = [(bg, dict(blur=6.0)), (wp, dict(blur=5)), (sonp, {})]
     return layers, kp["L"], occl_of(sonp), sonp.a
 
 def _s47():

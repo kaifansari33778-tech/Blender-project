@@ -220,7 +220,10 @@ def s35_build(pose="up"):
     r = yard("CRATE_SIDE", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
     bg = bg_of(r); floor_detail(bg, 1150, 35, n=2200, k=1.3)
     for i, yy in enumerate(range(-60, 620, 85)):                            # moonlit sky: banded haze, lighter toward the hills, never one flat field
-        bg.add(poly([(-60, yy), (1140, yy), (1140, yy + 85), (-60, yy + 85)]), (.22 + i * .02, .26 + i * .025, .46 + i * .03), alpha=.25 + i * .04, blur=30)       # moonlit sky haze: the plate is flat black up there
+        bg.add(poly([(-60, yy), (1140, yy), (1140, yy + 85), (-60, yy + 85)]), (.22 + i * .02, .26 + i * .025, .46 + i * .03), alpha=.25 + i * .04, blur=30)
+    for j in range(7):                                                      # thin moonlit cloud strokes across the top
+        y_ = 60 + j * 70 + (j % 2) * 25; x_ = -100 + (j * 233) % 700
+        bg.stroke([(x_, y_), (x_ + 380, y_ - 14), (x_ + 760, y_ + 6)], 26, 10, "#6c78a8", alpha=.45, blur=10)       # moonlit sky haze: the plate is flat black up there
     dp = Plane(); cp = Plane(); hp = Plane()
     DC.dog(dp, 720, 640, 95, yaw=25, pitch=4, L=LF, rd=rdir(720, 640, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .5))
     run = run_of(r)
