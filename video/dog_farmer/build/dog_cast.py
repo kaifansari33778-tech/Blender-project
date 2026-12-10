@@ -2757,7 +2757,7 @@ class Farmyard:
     ground (inf elsewhere); lamp_xy (the projected lamp: the source point for its glow; L['core'] already holds it)."""
     CAMS = {
         # name: (eye, target, f)  -- the run is between the house (north) and the sunset (south-west)
-        "KEN_IN_LOW":    ((-.3, .42, .45), (.26, -.05, 5.4), 1325.0),       # inside the run, low by the kennel, through the gate to the step and lamp
+        "KEN_IN_LOW":    ((.3, .42, .43), (.31, -.06, 5.41), 1296.0),       # inside the run, low by the kennel, through the gate to the step and lamp
         "DOG_MESH":      ((.35, .55, 3.35), (-.3, .45, .6), 1300.0),         # outside the gate, close at dog-head height, into the run (sunset beyond)
         "SNAP_PROFILE":  ((2.6, .6, 2.9), (-1.0, .35, 2.6), 1100.0),         # side-on along the gate line, low: the kennel floor dark behind
         "GATE_TWO":      ((1.6, 1.25, 4.9), (-.2, .85, 1.2), 950.0),         # from the step side: farmer near, the run and dog beyond, the sunset sky
@@ -2887,7 +2887,7 @@ class Farmyard:
         n1 = _noise2(Px, Pz, 1, 1.1); n2 = _noise2(Px, Pz, 2, .3); n3 = _noise2(Px, Pz, 3, 3.5)
         earth = np.array(D.C("#8a7058"), np.float32); earth_dk = np.array(D.C("#5a4636"), np.float32)
         n4 = _noise2(Px * 1.0, Pz * 3.0, 4, .05); n5 = _noise2(Px * 3.0, Pz * 1.0, 5, .05)
-        gk = np.clip(.55 + .22 * n1 + .12 * n2 - .1 * n3 + .1 * n4, 0, 1)[..., None]
+        gk = np.clip(.58 + .14 * n1 + .12 * n2 - .04 * n3 + .1 * n4, 0, 1)[..., None]
         g = earth_dk * (1 - gk) + earth * gk
         grass = (Pz < YWALL_Z + .2) | (Px > 5.0) | (Px < -5.5)
         gr = np.array(D.C("#5a6a3e"), np.float32) * (.75 + .35 * n2[..., None])

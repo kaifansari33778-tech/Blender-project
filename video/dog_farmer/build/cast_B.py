@@ -151,17 +151,23 @@ def lit(glows=(), core=(), haze=(), rays=None, bloom=(.8, .3, (1, .86, .66)), vi
 def sprite(img, a, pad=3):
     return DC.sprite_of(img, np.clip(a, 0, 1), pad)
 
-def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1):
+def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, None | box, [tags in front])})]; the FIRST job is the grade reference.
     builder(**kw) -> (layers, Lp, occl, planes{tag: Plane}, keep[(tag, k)]). Returns {key: (skia image, (x0, y0))}, all kept."""
     deps = tuple(deps) + (builder,)
     src = hashlib.sha1("".join(DC._deep_src(d) for d in deps).encode()).hexdigest()[:12]
     meta = dict(prm=None)
     def run_all():
-        out = {}; prm = list(fixed) if fixed else None
+        out = {}; prm = list(fixed) if fixed else None; bk = None
         for kw, ex in jobs:
             layers, Lp, occl, planes, keep = builder(**kw)
             img, prm2 = finish(layers, Lp, prm, median=median, occl=occl, toe=toe, keep=[(planes[t], k) for t, k in keep if t in planes])
+            if deep:   # (fish GRADE-01) one per-channel black level for the whole shot, measured on the reference state
+                if bk is None:
+                    v_ = np.concatenate([img[:1290], img[1440:]]).reshape(-1, 3)[::5]
+                    bk = np.clip(np.percentile(v_, 2, axis=0) - (.05 if deep is True else float(deep)), 0, .3).astype(np.float32); print("bake %s black level %s" % (name, np.round(bk, 3)))
+                img = np.clip((img - bk) / (1 - bk), 0, 1)
+                fl_ = np.clip(1 - img / .1, 0, 1); img = img + .03 * fl_ * fl_      # a floor: deep, never pure black
             if prm is None: prm = prm2; print("bake %s prm %s" % (name, [round(float(x), 3) for x in prm]))
             for key, spec in ex.items():
                 if spec == "full": out[key] = (img, None, (0, 0)); continue
@@ -183,7 +189,7 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
         def fn(k=k):
             r = get_all()[k]
             return r if r[1] is not None else (r[0], None)
-        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median)
+        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median, deep)
     return res
 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):

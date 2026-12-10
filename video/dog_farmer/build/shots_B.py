@@ -149,7 +149,7 @@ def shot_states(sid):
     if ref:
         jobs.sort(key=lambda j: 0 if list(j[1])[0] == ref else 1)
     return B.bake("s%s%s" % (sid, "pv" if PREVIEW and not cast_ready() else ""), sp["build"], jobs, median=sp.get("median", 34.0),
-                  fixed=sp.get("fixed"), toe=sp.get("toe", (.16, 1.2, .03)), deps=tuple(sp.get("deps", ())) + (farmer, dog), v=sp.get("v", 1))
+                  fixed=sp.get("fixed"), toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", True), deps=tuple(sp.get("deps", ())) + (farmer, dog), v=sp.get("v", 1))
 
 def ladder_state(st, f, ladder, first):
     """ladder: [(actor, target drawing, default frame, state name)] in story order; the last whose swap frame <= f is on"""
@@ -316,6 +316,385 @@ def _s23_live(c, f, st):
 
 register(23, _s23_build, [("search", dict(face="search")), ("hope", dict(face="hope"))], pick=_s23_pick, live=_s23_live,
          median=28, fixed=(.04, 1.1), toe=(.24, 1.7, .03), drift=(-0.2, -0.2))
+
+
+# ============================================================================================================================
+# shared place helpers (A's RainRoad and Farmyard, read only)
+# ============================================================================================================================
+def img_plane(img):
+    p = Plane(); p.rgb[:] = np.clip(img, 0, 1)[..., :3]; p.a[:] = 1; return p
+
+def road(name=None, eye=None, target=None, f=None, cy=960.0):
+    R = DC.RainRoad()
+    cam_ = R.cam(name, cy=cy) if eye is None else R.cam_at(eye, target, f=f, cy=cy)
+    return R.render(cam_)
+
+def yard(name=None, tod="night_moon", eye=None, target=None, f=None, cy=960.0, **kw):
+    Y = DC.Farmyard()
+    cam_ = Y.cam(name, cy=cy) if eye is None else Y.cam_at(eye, target, f=f, cy=cy)
+    return Y.render(cam_, tod, **kw)
+
+def merge_L(base, **extra):
+    """the place's own light dict + mine"""
+    L = dict(core=list(base.get("core", [])), glow=list(base.get("glow", [])), haze=list(base.get("haze", [])))
+    for k, v in extra.items():
+        if k in ("core", "glow", "haze"): L[k] += list(v)
+        else: L[k] = v
+    L.setdefault("bloom", (.8, .3, (1, .86, .66))); L.setdefault("vig", .18); L.setdefault("vig_col", (.06, .07, .1))
+    return L
+
+def eye_light(p, pts, r, col="#ffffff", k=.9):
+    """a catchlight in each eye (crow lesson: an eye must read inside the black)"""
+    for e in pts:
+        if e is None: continue
+        p.flat(ellipse(e[0] - r * .25, e[1] - r * .3, r * .22, r * .22), col, alpha=k)
+
+def contact_from(back, a, dy=14, sx=1.0, blur=10, k=.7, col=(.2, .2, .26), y_min=None):
+    """a contact shadow taken from the figure's own alpha (crow C lesson): a tight dark core and a wide soft pool, shifted down"""
+    a = np.clip(a, 0, 1).astype(np.float32)
+    if y_min is not None: a = a * (np.arange(H)[:, None] >= y_min)
+    M = np.float32([[sx, 0, (1 - sx) * W / 2], [0, 1, dy]])
+    sh = cv2.warpAffine(a, M, (W, H))
+    core = cv2.GaussianBlur(sh, (0, 0), blur * .35); pool = cv2.GaussianBlur(sh, (0, 0), blur * 2.5)
+    m = np.clip(core * .7 + pool * .6, 0, 1) * k
+    back.rgb[:] = back.rgb * (1 - m[..., None] + m[..., None] * np.float32(col))
+
+def reflect_into(back, p, y0=None, k=.38, blur=5, tint=(.62, .7, .86), ripple=6, seed=0):
+    """the figure's reflection in wet asphalt / a puddle: flipped about its lowest line y0, blurred, cooled, rippled, painted into back"""
+    a = np.clip(p.a, 0, 1)
+    ys = np.nonzero(a.max(axis=1) > .5)[0]
+    if not len(ys): return
+    y0 = int(ys.max()) - 6 if y0 is None else int(y0)
+    rgb = p.straight(); h = H
+    yy = np.arange(h, dtype=np.float32)
+    src_y = 2 * y0 - yy                      # row y reflects row 2*y0 - y
+    rng = np.random.default_rng(seed)
+    wob = cv2.resize(rng.uniform(-1, 1, (24, 6)).astype(np.float32), (W, h), interpolation=cv2.INTER_CUBIC) * ripple
+    mx = (np.arange(W, dtype=np.float32)[None, :] + wob).astype(np.float32)
+    my = np.repeat(src_y[:, None], W, axis=1).astype(np.float32)
+    r_ = cv2.remap(rgb, mx, my, cv2.INTER_LINEAR, borderValue=0); a_ = cv2.remap(a, mx, my, cv2.INTER_LINEAR, borderValue=0)
+    a_ = a_ * (yy[:, None] > y0) * np.exp(-np.maximum(0, yy[:, None] - y0) / 380.0)
+    r_ = cv2.GaussianBlur(r_, (0, 0), blur); a_ = cv2.GaussianBlur(a_, (0, 0), blur) * k
+    r_ = r_ * np.float32(tint)
+    back.rgb[:] = back.rgb * (1 - a_[..., None]) + r_ * a_[..., None]
+
+def puddle(back, x, y, rx, ry, sky=(.55, .6, .7), k=.6, seed=0):
+    """a puddle holding the pale sky: a lighter cool ellipse with a darker rim and soft edge"""
+    rng = np.random.default_rng(seed)
+    pts = [(x + math.cos(t) * rx * rng.uniform(.7, 1.1), y + math.sin(t) * ry * rng.uniform(.7, 1.1)) for t in np.linspace(0, 6.283, 10)[:-1]]
+    shp = spline(pts, t=.8)
+    back.add(shp, sky, alpha=k * .3, blur=4)
+    back.multiply(shp, (.7, .72, .8), alpha=.25, blur=2)
+    back.add(ellipse(x - rx * .25, y - ry * .15, rx * .45, ry * .2), (.85, .88, .95), alpha=k * .25, blur=8)
+
+def wet_ground(back, y0, seed=0, k=.4, streaks=(), sheen=(.8, .86, 1.0), y1=H):
+    """the wet asphalt / sodden verge below y0: broad paint variation (patches cross the flat gate's bins), soft vertical sheen streaks
+    under the lights (x, width, alpha) and a few darker water-filled cracks. Never grain."""
+    m = np.zeros((H, W), np.float32); m[y0:y1] = 1; m = cv2.GaussianBlur(m, (0, 0), 30)
+    B.tex(back, m, k=k, seed=seed, octaves=((9, 5, .45), (26, 14, .35), (70, 40, .2)), tint=(.96, 1.0, 1.06))
+    rng = np.random.default_rng(seed)
+    for (x, w, a) in streaks:
+        pts = [(x + rng.uniform(-w * .3, w * .3), y0 + (y1 - y0) * t) for t in np.linspace(0, 1, 6)]
+        for i in range(len(pts) - 1):
+            (xa, ya), (xb, yb) = pts[i], pts[i + 1]
+            back.add(poly([(xa - w / 2, ya), (xa + w / 2, ya), (xb + w / 2, yb), (xb - w / 2, yb)]), sheen, alpha=a * rng.uniform(.6, 1), blur=w * .6)
+    for _ in range(7):
+        x = rng.uniform(40, W - 40); y = rng.uniform(y0 + 40, y1 - 20); L_ = rng.uniform(120, 340); ang = rng.uniform(-.4, .4)
+        pts = [(x + L_ * t * math.cos(ang) + rng.uniform(-8, 8), y + L_ * t * math.sin(ang) + rng.uniform(-6, 6)) for t in np.linspace(0, 1, 5)]
+        wd = rng.uniform(2, 4); back.stroke(pts, wd, wd * .6, "#10131c", alpha=.35)
+
+def grass_front(y0, seed=0, col="#1f3a26", tip="#4e7a4a", n=70, lean=.15, wet=True):
+    """a foreground bank of tall wet verge grass rising from the frame bottom to about y0: a dark mass with a ragged top, then single
+    blades over it, lighter at the tips (rim from the road light). Returns a Plane."""
+    g = Plane(); g.ink_k = .8; rng = np.random.default_rng(seed)
+    top = [(-40, H + 40)] + [(x, y0 + 90 + rng.uniform(-50, 50)) for x in np.linspace(-40, W + 40, 14)] + [(W + 40, H + 40)]
+    g.flat(poly(top), col); g.grad(poly(top), [(0, mix(col, tip, .35)), (1, col)], (W / 2, y0), (W / 2, y0 + 400), alpha=.7); B.tex(g, g.a, k=.3, seed=seed)
+    for i in range(n):
+        x = rng.uniform(-30, W + 30); hgt = rng.uniform(.45, 1.0) * (H - y0); b = x + rng.uniform(-1, 1) * hgt * lean
+        pts = [(x, H + 20), (x + (b - x) * .4, H - hgt * .5), (b, H - hgt)]
+        w0 = rng.uniform(10, 22)
+        g.stroke(pts, w0, 1.5, mix(col, tip, rng.uniform(0, .5)))
+        g.stroke(pts[1:], w0 * .25, 1, tip, alpha=.6)
+        if wet and rng.random() < .3: g.flat(ellipse(b, H - hgt + 6, 4, 5), "#cfe0ff", alpha=.8)
+    return g
+
+def rim_from(p, rd, col, width=10, k=.8):
+    D.silhouette_rim(p, rd[:2], col, width=width, k=k)
+
+RAIN_LIVE = dict(alpha=.9)
+def road_live(spots=(), drops_at=(), box=None, alpha=1.0, splash_box=(0, 1450, 1080, 1920)):
+    def live(c, f, st):
+        if splash_box: B.splashes(c, f, splash_box, n=26, seed=int(st.get("id", 0)))
+        if spots: B.rings(c, f, spots, period=42, alpha=.7, seed=int(st.get("id", 0)))
+        if drops_at: B.drops(c, f, drops_at, seed=3)
+        B.rain(c, f, alpha=alpha, box=box)
+    return live
+
+R_COOL = (.78, .86, 1.0)
+
+
+# ---------------------------------------------------------------------- 7: the same close as 2, now on the road
+S7_L = (.25, -.55, .75); S7_RD = (.2, -1, 0)
+def _s7_build(eye="half"):
+    pl = road("ROAD_LOW")
+    back = img_plane(pl["img"]); dp = Plane(); dp.ink_k = 1.1
+    an = dog(dp, 470, 700, 265, -32, 6, S7_L, S7_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
+             eyes="half" if eye == "half" else "open", lid=.55 if eye == "half" else .3, pips="up", mouth="closed", tail="tucked")
+    B.wet_sheen(dp, S7_L, k=.45, seed=7)
+    for (px_, py_, rx_, ry_) in ((200, 1500, 230, 50), (800, 1600, 260, 60), (430, 1760, 300, 70)):
+        puddle(back, px_, py_, rx_, ry_, seed=px_)
+    reflect_into(back, dp, k=.4)
+    contact_from(back, dp.a, dy=10, blur=12, k=.75, y_min=900)
+    if eye == "open": eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 30)
+    occl = np.maximum(dp.a, 0)
+    Lp = merge_L(pl["L"], glow=[(pl["pts"]["brk"][0], pl["pts"]["brk"][1], 420, (.95, .92, .86), .3)], vig=.22)
+    return [(back, dict(blur=2.2)), (dp, {})], Lp, occl, dict(back=back, dog=dp), [("dog", .8)]
+
+def _s7_pick(st, f):
+    return ladder_state(st, f, [("dog", "thin_wet_head_eye_open", 746, "open")], "half")
+
+register(7, _s7_build, [("half", dict(eye="half")), ("open", dict(eye="open"))], pick=_s7_pick,
+         live=road_live(spots=[(200, 1500, 90), (820, 1580, 120), (420, 1720, 140), (960, 1820, 110)]), median=32, drift=(0.0, -.25))
+
+
+# ---------------------------------------------------------------------- 8: extreme close from above, one half-shut eye
+S8_L = (.3, -.6, .7); S8_RD = (.3, -1, 0)
+def _s8_build():
+    pl = road("ROAD_HIGH_ECU"); back = img_plane(pl["img"])
+    back.multiply(box_(-20, 1150, W + 20, H + 20), (.55, .58, .68), alpha=.8, blur=60)       # dark wet asphalt in the band (red DYING)
+    wet_ground(back, 1050, seed=8, k=.55, streaks=[(760, 90, .12), (300, 60, .08)])
+    for (px_, py_, rx_, ry_) in ((260, 330, 220, 70), (840, 260, 200, 60)):
+        puddle(back, px_, py_, rx_, ry_, sky=(.75, .78, .85), k=.8, seed=px_)
+    dp = Plane(); dp.ink_k = 1.2
+    an = dog(dp, 500, 700, 380, -30, 35, S8_L, S8_RD, body="thin_wet", collar="none", pose="chin", ears="plastered", eyes="half", lid=.55,
+             pips="up", mouth="closed", tail="tucked")
+    B.wet_sheen(dp, S8_L, k=.55, seed=8)
+    r_ = np.random.default_rng(8)
+    for _ in range(40):          # rain beads sitting on the black fur
+        ys, xs = np.nonzero(dp.a[::8, ::8] > .9)
+        if not len(xs): break
+        i = r_.integers(len(xs)); x_, y_ = xs[i] * 8, ys[i] * 8; rr = r_.uniform(5, 11)
+        dp.flat(ellipse(x_, y_, rr, rr * 1.1), "#9aa8c0", alpha=.55); dp.flat(ellipse(x_ - rr * .3, y_ - rr * .35, rr * .3, rr * .3), "#ffffff", alpha=.9)
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 34, k=.6)
+    contact_from(back, dp.a, dy=8, blur=14, k=.8)
+    Lp = merge_L(pl["L"], glow=[(540, 80, 520, (.85, .9, 1.0), .22)], vig=.3)
+    return [(back, dict(blur=2.5)), (dp, {})], Lp, dp.a, dict(back=back, dog=dp), [("dog", .8)]
+
+register(8, _s8_build, [("a", {})], live=road_live(spots=[(260, 330, 120), (840, 260, 100)], drops_at=[(860, 610)], splash_box=None, alpha=.55),
+         median=28, drift=(0.0, .2))
+
+
+# ---------------------------------------------------------------------- 9: top-down over the verge, curled on his side
+S9_L = (.2, -.7, .7); S9_RD = (0, -1, 0)
+def _s9_build(shiver=0):
+    pl = road("VERGE_TOP"); back = img_plane(pl["img"])
+    # the asphalt's white edge line running diagonally (no text, no markings), worn
+    edge = poly([(-40, 1180), (1120, 760), (1120, 790), (-40, 1212)])
+    back.flat(edge, "#c8ccd0", alpha=.55); B.tex(back, rast(edge).full(), k=.35, seed=9)
+    puddle(back, 700, 1180, 220, 90, sky=(.7, .74, .82), k=.8, seed=19)
+    dp = Plane(); dp.ink_k = 1.1
+    an = dog(dp, 500, 760, 150, -40, 55, S9_L, S9_RD, body="thin_wet", collar="none", pose="chin", at="chest", ears="plastered", eyes="half",
+             lid=.5, pips="up", tail="tucked", curve=1.5, shiver=shiver)
+    B.wet_sheen(dp, S9_L, k=.5, seed=9 + shiver)
+    contact_from(back, dp.a, dy=12, blur=12, k=.75)
+    Lp = merge_L(pl["L"], vig=.24)
+    return [(back, dict(blur=1.6)), (dp, {})], Lp, dp.a, dict(back=back, dog=dp), [("dog", .8)]
+
+def _s9_pick(st, f):
+    f0 = swap_frame(st, "dog", "thin_wet_side_top_a", 940)
+    if f < 940 and f < f0: return "a"
+    return "b" if ((f - 940) // 4) % 2 else "a"
+
+register(9, _s9_build, [("a", dict(shiver=0)), ("b", dict(shiver=1))], pick=_s9_pick,
+         live=road_live(spots=[(700, 1180, 120), (640, 1230, 80)], splash_box=(0, 300, 1080, 1700), alpha=.45), median=30, drift=(0.0, -.2))
+
+
+# ---------------------------------------------------------------------- 10: over the farmer's shoulder, the dog on the verge ahead
+S10_L = (-.35, -.5, .75); S10_RD = (-1, -.4, 0)
+def _s10_build(turn=0):
+    pl = road("ROAD_OTS"); back = img_plane(pl["img"]); dp, fp = Plane(), Plane(); fp.ink_k = 1.15
+    an = dog(dp, 380, 900, 48, 20, 20, S10_L, S10_RD, body="thin_wet", collar="none", pose="chin", ears="plastered", eyes="half", lid=.4, pips="up")
+    contact_from(back, dp.a, dy=6, blur=6, k=.7)
+    yaw = -84 if turn == 0 else -55
+    hx, hy, r = 820, 760, 240
+    wet_ground(back, 1150, seed=10, k=.5, streaks=[(520, 70, .1), (200, 50, .07)])
+    spec = DC.HSPEC(eyes="open", mouth="flat" if turn == 0 else "frown", look=(-.6, .25), lid=.2)
+    fa = farmer(fp, hx, hy, r, yaw, 8, spec, S10_L, S10_RD, scarf="whole", bottom=5.2, wet=1.0, brows="worried", hunch=.15)
+    B.face_fill(fp, hx, hy, r, k=.22)
+    eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .18, k=.5)
+    drops_ = []
+    Lp = merge_L(pl["L"], vig=.2)
+    return [(back, dict(blur=1.8)), (dp, dict(blur=.8)), (fp, {})], Lp, np.maximum(dp.a, fp.a), dict(back=back, dog=dp, farmer=fp), [("dog", .8), ("farmer", .7)]
+
+def _s10_pick(st, f):
+    return ladder_state(st, f, [("farmer", "ots_profile_worried", 1041, "b")], "a")
+
+register(10, _s10_build, [("a", dict(turn=0)), ("b", dict(turn=1))], pick=_s10_pick,
+         live=road_live(spots=[(300, 1550, 110), (640, 1700, 130)], drops_at=[(760, 470)]), median=32, drift=(-.25, 0.0), deep=.015)
+
+
+# ---------------------------------------------------------------------- 11: low at the verge, lifting the dog wrapped in the scarf
+S11_L = (-.3, -.5, .8); S11_RD = (.4, -1, 0)
+def _s11_parts(fp, wet=1.0):
+    hx, hy, r = 640, 600, 190
+    fa = farmer(fp, hx, hy, r, 22, 14, DC.HSPEC(eyes="open", mouth="flat", look=(-.5, .6), lid=.3), S11_L, S11_RD, scarf="wrap_dog",
+                bottom=5.6, wet=wet, brows="worried", hunch=.2,
+                arms=[dict(sh="near", hand=(360, 1230), bend=.35, hr=r * .3, front=False), dict(sh="far", hand=(830, 1230), bend=-.3, hr=r * .3, front=False)])
+    DC.scarf_bundle(fp, 580, 1050, 300, 230, S11_L, S11_RD, wet=wet, ang=-12, opening=(470, 930, 135, 120))
+    dq = Plane()
+    an = dog(dq, 465, 915, 85, -22, 6, S11_L, S11_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="half", lid=.45, pips="up")
+    clipm = rast(ellipse(470, 930, 165, 160)).full()
+    dq.rgb *= clipm[..., None]; dq.a *= clipm
+    DC.over(fp, dq)
+    for x_ in (360, 830): DC.ball(fp, x_, 1230, r * .3, S11_L, S11_RD)
+    B.face_fill(fp, hx, hy, r, k=.22)
+    eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .16, k=.5)
+    eye_light(fp, [an.get("eye_l"), an.get("eye_r")], 10, k=.6)
+    return fa, an
+
+def _s11_build():
+    pl = road("VERGE_LOW"); back = img_plane(pl["img"]); fp = Plane(); fp.ink_k = 1.1
+    fa, an = _s11_parts(fp)
+    B.wet_sheen(fp, S11_L, k=.3, seed=11)
+    gr = grass_front(1280, seed=11)
+    Lp = merge_L(pl["L"], glow=[(560, 300, 500, (.95, .93, .88), .3)], vig=.22)
+    return [(back, dict(blur=3.0)), (fp, {}), (gr, dict(blur=1.2))], Lp, np.maximum(fp.a, gr.a), dict(back=back, farmer=fp, grass=gr), [("farmer", .75)]
+
+register(11, _s11_build, [("a", {})], live=road_live(spots=[(160, 1700, 110), (900, 1800, 130)], drops_at=[(660, 420)]), median=34, drift=(0.0, -.3), deep=.025)
+
+
+# ---------------------------------------------------------------------- 12: the profile track home, the lit window far ahead
+S12_L = (.6, -.3, .7); S12_RD = (1, -.2, 0)
+def _s12_build(step=0):
+    pl = road(eye=(-3.0, 1.0, 4.0), target=(10.0, 1.2, 40.0), f=900.0); back = img_plane(pl["img"]); fp = Plane(); fp.ink_k = 1.1
+    win = pl["pts"]["window"]
+    bob = -8 if step else 6; hx, hy, r = 500, 610 + bob, 150
+    fa = farmer(fp, hx, hy, r, 78, 2, DC.HSPEC(eyes="open", mouth="flat", look=(.6, 0), lid=.25), S12_L, S12_RD, scarf="wrap_dog", bottom=6.6,
+                wet=1.0, brows="hard", lean=.06,
+                arms=[dict(sh="far", hand=(720, 1060 + bob), bend=-.3, hr=r * .3, front=False), dict(sh="near", hand=(600, 1110 + bob), bend=.3, hr=r * .3, front=False)])
+    DC.scarf_bundle(fp, 650, 960 + bob, 190, 170, S12_L, S12_RD, wet=1.0, ang=8, opening=(680, 860 + bob, 90, 85))
+    dq = Plane()
+    dog(dq, 680, 855 + bob, 55, -30, 4, S12_L, S12_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="open", lid=.25, pips="flat")
+    clipm = rast(ellipse(680, 860 + bob, 115, 115)).full(); dq.rgb *= clipm[..., None]; dq.a *= clipm
+    DC.over(fp, dq)
+    for x_, y_ in ((720, 1060 + bob), (600, 1110 + bob)): DC.ball(fp, x_, y_, r * .3, S12_L, S12_RD)
+    B.face_fill(fp, hx, hy, r, k=.16)
+    Lp = merge_L(pl["L"], glow=[(win[0], win[1], 260, (1, .7, .35), .45), (win[0], win[1], 60, (1, .85, .6), .7)], vig=.2)
+    return [(back, dict(blur=2.4)), (fp, {})], Lp, fp.a, dict(back=back, farmer=fp), [("farmer", .75)]
+
+def _s12_pick(st, f):
+    return "b" if ((f - 1192) // 12) % 2 else "a"
+
+register(12, _s12_build, [("a", dict(step=0)), ("b", dict(step=1))], pick=_s12_pick,
+         live=road_live(splash_box=(0, 1500, 1080, 1920)), median=32, drift=(.6, 0.0))
+
+
+# ---------------------------------------------------------------------- 13: high at the doorstep, the first bowl of bread by lamplight
+S13_L = (-.2, -.7, .6); S13_RD = (0, -1, 0)
+def _s13_build(eat=0):
+    pl = yard(eye=(1.3, 2.4, 4.6), target=(1.1, 0.0, 5.75), f=1100.0, tod="rain_night", door=.4); back = img_plane(pl["img"])
+    dp, bp, hp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
+    an = dog(dp, 440, 780, 118, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin" if not eat else "chin", ears="plastered",
+             eyes="half", lid=.35 if not eat else .55, look=(.4, .5), pips="up", mouth="closed" if not eat else "eat", head_pitch=12 if eat else 0, tail="tucked")
+    B.wet_sheen(dp, S13_L, k=.4, seed=13)
+    contact_from(back, dp.a, dy=10, blur=12, k=.7)
+    DC.bowl(bp, 600, 960, 290, el=.45, state="bread", L=S13_L, rd=S13_RD)
+    contact_from(back, bp.a, dy=8, blur=10, k=.7)
+    # the farmer's right hand from the right edge, still on the rim; his knee and the wet whole scarf soft at the edge
+    form(hp, ellipse(1080, 1250, 210, 300), PAL["farmer_shirt"], light=S13_L, ink=10, R=120)
+    DC.scarf_shoulder(hp, 1130, 880, 160, -60, S13_L, S13_RD, state="whole", wet=1.0)
+    DC.sleeve(hp, (1140, 820), (740, 925), S13_L, S13_RD, 42, bend=-.12, roll=.55)
+    lx, ly = pl["lamp_xy"]
+    Lp = merge_L(pl["L"], glow=[(540, 80, 520, (1, .7, .35), .4)], vig=.22)
+    return [(back, dict(blur=1.6)), (dp, {}), (bp, {}), (hp, dict(blur=2.2))], Lp, np.maximum(dp.a, bp.a), dict(back=back, dog=dp, bowl=bp, hand=hp), [("dog", .8), ("hand", .6)]
+
+def _s13_pick(st, f):
+    return ladder_state(st, f, [("dog", "thin_wet_eat_lying", 1279, "eat")], "a")
+
+def _s13_live(c, f, st):
+    B.rain(c, f, box=(0, 0, 1080, 420), alpha=.9, lit=(540, 120, 500, (1, .75, .4)))     # the rain curtain off the eave, lit gold
+    B.drops(c, f, [(120, 400), (380, 410), (700, 405), (960, 398)], period=36, fall=180, col=(1, .9, .7))
+
+register(13, _s13_build, [("a", dict(eat=0)), ("eat", dict(eat=1))], pick=_s13_pick, live=_s13_live, median=30, drift=(0.0, .25))
+
+
+# ---------------------------------------------------------------------- 14: under the eave, tying the torn strip as a collar
+S14_L = (-.1, -.6, .75); S14_RD = (0, -1, 0)
+def _s14_build(after=0):
+    pl = yard(eye=(.7, .75, 3.55), target=(1.15, 1.9, 6.0), f=1100.0, tod="rain_night", door=.5); back = img_plane(pl["img"])
+    fp, dp = Plane(), Plane(); fp.ink_k = 1.1; dp.ink_k = 1.15
+    hx, hy, r = 730, 520, 150
+    if not after:
+        fa = farmer(fp, hx, hy, r, -28, 26, DC.HSPEC(eyes="open", mouth="flat", look=(-.5, .6), lid=.3), S14_L, S14_RD, scarf="torn", bottom=6.6,
+                    wet=.8, brows="soft", arms=[dict(sh="near", hand=(330, 1080), bend=.25, hr=r * .3), dict(sh="far", hand=(560, 1110), bend=-.2, hr=r * .3)])
+    else:
+        fa = farmer(fp, hx, hy, r, -28, 20, DC.HSPEC(eyes="happy", mouth="smile", lid=.2), S14_L, S14_RD, scarf="torn", bottom=6.6, wet=.8,
+                    brows="soft", arms=[dict(sh="near", hand=(560, 1250), bend=.2, hr=r * .3), dict(sh="far", hand=(820, 1270), bend=-.2, hr=r * .3)])
+    B.face_fill(fp, hx, hy, r, k=.2)
+    an = dog(dp, 400, 820, 205, -30, -6, S14_L, S14_RD, body="thin_wet", collar="strip", pose="sit", ears="perk" if after else "plastered",
+             eyes="open", lid=.1, look=(.55, -.7), pips="raised", head_pitch=-16, tail="mid")
+    B.wet_sheen(dp, S14_L, k=.3, seed=14)
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 36)
+    if not after:    # his hands knotting the strip at the dog's neck, OVER the dog
+        k_ = an.get("collar") or (420, 1080)
+        hq = Plane()
+        for (x_, y_) in ((330, 1080), (560, 1110)):
+            DC.ball(hq, x_, y_, r * .3, S14_L, S14_RD)
+        DC.over(dp, hq)
+    Lp = merge_L(pl["L"], glow=[(600, 250, 420, (1, .7, .35), .45)], vig=.22)
+    layers = [(back, dict(blur=2.6)), (fp, {}), (dp, {})] if not after else [(back, dict(blur=2.6)), (dp, {}), (fp, {})]
+    return layers, Lp, np.maximum(fp.a, dp.a), dict(back=back, farmer=fp, dog=dp), [("dog", .8), ("farmer", .7)]
+
+def _s14_pick(st, f):
+    return ladder_state(st, f, [("dog", "thin_collar_ears_lift", 1381, "b")], "a")
+
+def _s14_live(c, f, st):
+    B.rain(c, f, box=(0, 0, 1080, 430), alpha=.8, lit=(600, 250, 460, (1, .75, .4)))
+
+register(14, _s14_build, [("a", dict(after=0)), ("b", dict(after=1))], pick=_s14_pick, live=_s14_live, median=32, drift=(0.0, -.25))
+
+
+# ---------------------------------------------------------------------- 15: the parcel opening on his knee; the dog's face at the mesh
+S15_L = (-.4, -.6, .7); S15_RD = (-.6, -1, 0)
+def parcel(p, x, y, w, L, rd=None, open_=1.0):
+    """a plain brown paper parcel (no print) opened on a knee: a creased sheet with folded-back flaps, the raw meat strip on it"""
+    h = w * .62
+    sheet = spline([(x - w * .55, y - h * .1), (x - w * .3, y - h * .55), (x + w * .25, y - h * .6), (x + w * .58, y - h * .2), (x + w * .5, y + h * .4),
+                    (x - w * .1, y + h * .55), (x - w * .52, y + h * .35)], t=.5)
+    m = form(p, sheet, "#c89a62", light=L, shade="#7a5a38", core=-.25, grad=.5, ink=7, R=w * .2, rim=DC.RIM if rd else None, rim_dir=rd)
+    for i in range(6):
+        a_ = i * 1.05
+        p.stroke([(x + math.cos(a_) * w * .15, y + math.sin(a_) * h * .12), (x + math.cos(a_) * w * .48, y + math.sin(a_) * h * .45)], 3, 1.5, "#7a5a38", alpha=.5, clip=m.full())
+    p.multiply(ellipse(x, y, w * .3, h * .25), (.75, .62, .5), alpha=.5, blur=12, clip=m.full())
+    DC.meat_strip(p, x, y - h * .02, w * .42, ang=-12, L=L, rd=rd)
+    return m
+
+def _s15_build(ears=0):
+    pl = yard(eye=(1.6, 1.45, 4.9), target=(.6, .55, 2.2), f=1000.0, tod="day_gold"); back = img_plane(pl["img"])
+    dp, mp, kp = Plane(), Plane(), Plane(); dp.ink_k = 1.05
+    an = dog(dp, 540, 470, 150, 10, -4, S15_L, S15_RD, body="recovering", collar="strip", pose="sit", ears="perk" if ears else "normal",
+             eyes="wide" if ears else "open", look=(0, .6), pips="raised" if ears else "flat", mouth="pant" if ears else "closed", tail="up")
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 26)
+    # the mesh in front of his face (soft, a little out of focus)
+    DC.mesh_screen(mp, box_(-20, 150, W + 20, 760), cell=46, ang=0.0, w=3.0, alpha=.8)
+    # his knees, trouser cloth, the step boards running off the bottom
+    kn = Plane()
+    form(kn, spline([(60, 1500), (200, 1080), (540, 1020), (900, 1080), (1040, 1500), (1080, 1960), (0, 1960)], t=.6), "#5a5048", light=S15_L,
+         shade="#2e2826", core=.0, ink=10, R=200)
+    B.tex(kn, kn.a, k=.18, seed=15)
+    parcel(kn, 540, 900, 380, S15_L, S15_RD)
+    for (sh_, hd) in (((-60, 1500), (300, 960)), ((1140, 1500), (790, 950))):
+        DC.sleeve(kn, sh_, hd, S15_L, S15_RD, 46, bend=.15, roll=.5)
+    Lp = merge_L(pl["L"], vig=.18)
+    return [(back, dict(blur=2.2)), (dp, dict(blur=.8)), (mp, dict(blur=2.0)), (kn, {})], Lp, np.maximum(dp.a, kn.a), dict(back=back, dog=dp, knee=kn), [("dog", .8)]
+
+def _s15_pick(st, f):
+    return ladder_state(st, f, [("dog", "mesh_face_ears_up", 1523, "b")], "a")
+
+def _s15_live(c, f, st):
+    motes(c, f, (100, 200, 1000, 900), n=14, seed=15, col=(1, .9, .6))
+
+register(15, _s15_build, [("a", dict(ears=0)), ("b", dict(ears=1))], pick=_s15_pick, live=_s15_live, median=40, drift=(0.0, .3))
 
 
 # ====================================================================== MEMORY SHOTS (29-31): a source drawing, the drain baked in steps

@@ -396,7 +396,7 @@ def shot39(c, f, st):
     if key == "base" and 4052 <= f < 4055: key = "base_bl"
     with U.cam(c, st, drift=(0, -8)):
         C.put(c, S[key])
-        steam(c, f, 400, 900 - (36 * 210 / 100) * ({"base": 0, "squint": 1, "heart": 2}[key]) * .76, .9, seed=5, a=.28, h=260)
+        steam(c, f, 400, 900 - (36 * 210 / 100) * ({"squint": 1, "heart": 2}.get(key, 0)) * .76, .9, seed=5, a=.28, h=260)
     tag(c, st, f)
 
 
@@ -483,32 +483,29 @@ def shot44(c, f, st):
 
 
 # ============================================================================================== 45: the 80 and the 20 (KT_TIERS_HIGH)
-TIERS_ROW = [(160, 820, "rice"), (360, 850, "dal"), (560, 860, "carrot"), (760, 850, "heart"), (950, 820, "empty")]
+TIERS_ROW = [(150, 900, "rice"), (355, 935, "dal"), (560, 945, "carrot"), (765, 935, "heart"), (965, 900, "empty")]
 def s45_build(blink=False):
     kp = kitchen("KT_TIERS_HIGH", "overcast"); src = kp["src"]
     bg, tab = kp["bg"], kp["table"]
     sonp = Plane(); fr = Plane(); hp = Plane()
-    hx, hy, r = 540, 340, 112
+    hx, hy, r = 540, 420, 124
     rd = C.rim_dir(hx, hy, src)
     sp = HS(eyes="closed" if blink else "open", lid=.55, look=(0, 1), mouth="flat")
     so = C.son(sonp, hx, hy, r, 8, 34, sp, LF, rd, rimc=RIM_CO, ink=10, bottom=3.4)
     soft_rim(sonp, (.4, -1), RIM_CO, 10, .6)
-    C.arm(hp, "son", so["sh_l"], (hx - 40, 560), LF, rd, r, rimc=RIM_CO, ink=9, bend=.3)
-    C.arm(hp, "son", so["sh_r"], (hx + 50, 565), LF, rd, r, rimc=RIM_CO, ink=9, bend=-.3)
-    C.phone(hp, hx + 5, 548, 62, 82, LF, rd)
-    C.ball(hp, hx - 40, 560, r * .3, LF, rd, ink=8); C.ball(hp, hx + 50, 565, r * .3, LF, rd, ink=8)
+    C.arm(hp, "son", so["sh_l"], (hx - 44, hy + 225), LF, rd, r, rimc=RIM_CO, ink=9, bend=.3)
+    C.arm(hp, "son", so["sh_r"], (hx + 54, hy + 230), LF, rd, r, rimc=RIM_CO, ink=9, bend=-.3)
+    C.phone(hp, hx + 5, hy + 212, 66, 88, LF, rd)
+    C.ball(hp, hx - 44, hy + 225, r * .3, LF, rd, ink=8); C.ball(hp, hx + 54, hy + 230, r * .3, LF, rd, ink=8)
     hp.add(ellipse(hx, hy + 60, 160, 120), "#bcd8f0", alpha=.25, blur=30)
     for k, (x, y, kind) in enumerate(TIERS_ROW):
-        C.tier_open(fr, x, y, 178, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
+        C.tier_open(fr, x, y, 190, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
     near = Plane()          # the opened tiffin's lids and its carry frame lying on the near table, soft
     rdn = C.rim_dir(540, 1600, src)
     for k in range(5):
-        x, y = 300 + k * 14, 1560 - k * 26
+        x, y = 250 + k * 14, 1790 - k * 24
         form(near, ellipse(x, y, 150, 56), C.STEEL, light=LF, shade=C.STEEL_SH, core=None, grad=.6, spec=(.7, 10), rim=RIM_CO, rim_dir=rdn, rim_px=4, ink=7, R=30)
         near.ink(ellipse(x, y - 4, 128, 46), 3, alpha=.5)
-    fx_ = [(640, 1760), (660, 1480), (980, 1450), (1010, 1740)]
-    near.stroke(fx_, 22, 22, C.STEEL_SH, taper=(0, 0)); near.stroke(fx_, 9, 9, C.STEEL_HI, alpha=.9, taper=(0, 0))
-    near.multiply(ellipse(820, 1780, 240, 40), (.5, .45, .5), alpha=.5, blur=16)
     layers = [(bg, dict(blur=2.2)), (sonp, dict(blur=.8)), (tab, {}), (hp, dict(blur=.6)), (fr, {}), (near, dict(blur=3.0))]
     L = dict(kp["L"]); L["glow"] = list(L["glow"]) + [(hx, hy + 120, 220, (.7, .85, 1), .25, 1.5)]
     return layers, L, occl_of(sonp, fr), np.maximum(sonp.a, fr.a)
@@ -633,3 +630,7 @@ def shot48(c, f, st):
 SHOTS = dict(_stubs("C"))          # the yard shots stay Director stubs until A's Farmyard, farmer and dog land (CAST_READY)
 SHOTS.update({36: shot36, 37: shot37, 38: shot38, 39: shot39, 40: shot40, 41: shot41, 42: shot42, 43: shot43, 44: shot44, 45: shot45,
               46: shot46, 47: shot47, 48: shot48})
+
+# the yard shots: C's stand-ins on A's brief (cast_C_yard.py) while dog_cast.CAST_READY is False
+import shots_C_yard as _YARD
+SHOTS.update(_YARD.SHOTS)
