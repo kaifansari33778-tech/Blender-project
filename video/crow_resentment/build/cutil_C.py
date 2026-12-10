@@ -2,7 +2,7 @@
 Beats: read BOTH st["actors"][id]["drawing"] and "drawing_b" + "blend" (blend >= .5 = drawing_b on screen); fall back to the
 shot list's beat frames when the beats file does not name the drawing (genius_habits lesson)."""
 import sys, os, math, contextlib
-import numpy as np, skia
+import numpy as np, skia, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import cast_C as C
@@ -68,24 +68,31 @@ def front_alpha(layers, blur_k=1.0):
         a = a + x * (1 - a)
     return np.clip(a, 0, 1)
 
-def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None):
+def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None, keep=.75):
     """{key: kwargs}: one finished picture per key; ONE grade measured on the reference key (default the first) and fixed"""
     def make():
         out = {}; keys = list(grid)
         if ref is not None: keys.remove(ref); keys = [ref] + keys
         prm = tuple(fixed) if fixed is not None else None      # fixed: a set grade (black, gamma) for very bright snow pictures, where the
         for k in keys:                                          # median fit would crush the black crow (the gamma clamp)
-            ly, Lp, oc = builder(**grid[k])
+            res = builder(**grid[k])
+            ly, Lp, oc = res[:3]; km = res[3] if len(res) > 3 else None
             if prm is None:
                 img, p2 = C.finish(ly, Lp, None, median=median, occl=oc)
                 prm = (min(p2[0], .05), min(max(p2[1], .45), 2.6))
                 if tuple(prm) != tuple(p2): img, _ = C.finish(ly, Lp, prm, median=median, occl=oc)
             else:
                 img, _ = C.finish(ly, Lp, prm, median=median, occl=oc)
+            if km is not None and keep:
+                # (A's crow fix) the crow's own blue-black and violet sheen: the painted colours under the same fixed grade, WITHOUT the
+                # warm light pass / warm darks, mixed back in inside its mask, so it never goes brown under the warm grade
+                true = D.soften(C.grade_fixed(np.clip(D.compose(ly), 0, 1), prm), .3, 1.0)
+                am = cv2.GaussianBlur(np.clip(km, 0, 1).astype(np.float32), (0, 0), 1.5)[..., None] * keep
+                img = img * (1 - am) + true * am
             out[k] = C.rgba8(img)
             if split: out[k + "__front"] = C.sprite_of(img, front_alpha(ly), pad=3)
         return out
-    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra))
+    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra), keep=keep)
 
 def source_tag(c, st, f, oid):
     """screen-fixed tag: on from its entrance (at_frame, slid in 10 f) or from the cut (from_cut); drawn OUTSIDE the camera"""
