@@ -774,6 +774,9 @@ def thought_bubble(pl, cx, cy, rx, ry, picture=None, L=(-.3, -.5, .8), ink=9, gl
     into an inner oval (the warm memory of evening 3), its edge softened. Returns the bubble's Mask."""
     path = bubble_path(cx, cy, rx, ry)
     m = form(pl, path, "#fbf4e8", light=L, shade="#d8c8cc", core=-.35, grad=.35, ink=ink, R=min(rx, ry) * .3)
+    mf = m.full()      # the cloud keeps a soft warm-to-cool turn and a little paint (a flat white fails the flat gate)
+    pl.grad(path, [(0, "#fff6e4"), (.55, "#f1e6ee"), (1, "#d4cce0")], (cx - rx * .4, cy - ry), (cx + rx * .3, cy + ry), alpha=.55, clip=mf)
+    tex(pl, mf, k=.07, seed=int(cx + cy))
     if picture is not None:
         rgb, a = picture
         win = rast(ellipse(cx, cy, rx * .74, ry * .7)).full()

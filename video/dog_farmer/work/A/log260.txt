@@ -13,3 +13,4 @@ shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
 shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
 shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
 shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+wrote ../work/A/f260.png

@@ -16,7 +16,7 @@ import dog_cast as DC
 from dog_cast import D, Plane, form, ellipse, spline, poly, rast, mix, INK_W, W, H, LIN, HSPEC, PAL
 import scenelib as SL
 
-KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A1")
+KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A2")   # bump on every edit of a constant a kept picture reads
 RIM = DC.RIM
 LF = (-.35, -.45, .82)          # the figures' key: a soft front fill (the lamp/sky behind gives the rim)
 
@@ -258,7 +258,7 @@ def s1_bg():
 
 def s1_L():
     y = yard(CAM1, TOD1, **Y1KW); L = dict(y["L"])
-    L["haze"] = list(L.get("haze", [])) + [[1380, 1920, [.12, .09, .15], .5]]
+    L["haze"] = list(L.get("haze", [])) + [[1380, 1920, [.16, .12, .18], .3]]
     L["vig"] = .2
     return L
 
@@ -388,8 +388,10 @@ def s3_bg():
     img = y["img"].copy()
     # the kennel floor, dark and cool where the caption sits; the gate post at x 860
     yy = np.arange(H, dtype=np.float32)[:, None, None]
-    k = np.clip((yy - 1060) / 260, 0, 1) * .72
-    img = img * (1 - k) + np.array((.07, .07, .11), np.float32) * k
+    xx = np.arange(W, dtype=np.float32)[None, :, None]
+    mot = .5 + .25 * np.sin(xx * .031 + yy * .017) * np.sin(xx * .013 - yy * .041) + .25 * np.sin(xx * .07 + yy * .11)
+    k = np.clip((yy - 1060) / 260, 0, 1) * (.42 + .16 * mot)
+    img = img * (1 - k) + np.array((.12, .12, .19), np.float32) * k
     p = Plane()
     form(p, poly([(828, -40), (900, -40), (904, H + 40), (832, H + 40)]), "#6a4e36", light=LF, shade="#2a1a14", core=.1, grad=.6,
          rim=RIM, rim_dir=(1, -.4), rim_px=6, ink=8, R=30, flat=.5)
@@ -428,7 +430,7 @@ def shot3(c, f, st):
 # ====================================================================== SHOT 4: GATE_TWO. The leftover smile; G1 the eyes go round.
 CAM4 = "GATE_TWO"; TOD4 = "dusk_violet"
 FARM4 = (720, 560, 150)
-DOG4 = dict(x=290, y=985, s=60)
+DOG4 = dict(x=270, y=960, s=64)
 
 def s4_bg(): return yard(CAM4, TOD4)["img"]
 def s4_L():
@@ -440,14 +442,17 @@ def s4_dog(stt):
            pips="hard", look=(.6, .1), head_yaw=-10, tail="ground")
     return [p]
 
-def s4_fence(stt): return [run_plane(yard(CAM4, TOD4))]
+def s4_fence(stt):
+    p = Plane()   # the run's wire in front of him (the plank wall and kennel stay behind him in the bg)
+    DC.mesh_screen(p, ellipse(DOG4["x"], DOG4["y"] + 60, 260, 200), cell=30, ang=0.0, w=2.0, alpha=.7, rd=(.8, -.6))
+    return [p]
 
 def s4_farmer(stt):
     eyes = stt
     p = Plane(); hx, hy, r = FARM4
     DC.farmer(p, hx, hy, r, -22, 12, HSPEC(mouth="smile", eyes="wide" if eyes == "round" else "open", lid=.0 if eyes == "round" else .22,
                                            look=(-.2, .5) if eyes != "round" else (0, 0)), LF, (.7, -.8), scarf="torn",
-              bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.45, brows="up" if eyes == "round" else "soft",
+              bottom=(1990 - hy) / r, w=1.16, hunch=.45, brows="up" if eyes == "round" else "soft",
               arms=[dict(sh="far", hand=(hx + 40, hy + 470), hr=50, bend=.12, front=True),
                     dict(sh="near", hand=(hx - 70, hy + 420), hr=52, bend=-.2, front=True)])
     return [p]
@@ -481,7 +486,7 @@ def s5_face(stt):
     else:
         spec = HSPEC(mouth="flat", eyes="closed" if stt == "blink" else "open", lid=.2, look=(-.3, -.9))
         brows = "worried"
-    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.2, brows=brows)
+    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=(1990 - hy) / r, w=1.16, hunch=.2, brows=brows)
     return [p]
 
 def s5_hand(stt):
@@ -524,7 +529,7 @@ def shot5(c, f, st):
 
 # ====================================================================== SHOT 6: YARD_HIGH. "It hurts." The dusk drains to rain.
 CAM6 = "YARD_HIGH"
-FARM6 = (560, 900, 70)
+FARM6 = (700, 805, 66)
 
 def s6_bg_v(): return yard(CAM6, "dusk_violet")["img"]
 def s6_bg_r(): return yard(CAM6, "rain_dusk")["img"]
@@ -542,8 +547,8 @@ def s6_fig(stt):
               arms=[dict(sh="near", hand=(hx - 6, hy + r * 2.0), hr=r * .3, bend=-.3), dict(sh="far", hand=(hx + r * .9, hy + r * 3.4), hr=r * .3, bend=.1)])
     return [p]
 
-S6V = Shot("6v", s6_bg_v, dict(fig=s6_fig), s6_L_v, dict(fig=(False, False)), median=40, keep=dict(fig=.6), toe=(.42, 5.0, .03))
-S6R = Shot("6r", s6_bg_r, dict(fig=s6_fig), s6_L_r, dict(fig=(False, True)), median=40, keep=dict(fig=.6), toe=(.42, 5.0, .03))
+S6V = Shot("6v", s6_bg_v, dict(fig=s6_fig), s6_L_v, dict(fig=(False, False)), median=40, keep=dict(fig=.6), toe=(.5, 6.5, .03))
+S6R = Shot("6r", s6_bg_r, dict(fig=s6_fig), s6_L_r, dict(fig=(False, True)), median=44, keep=dict(fig=.6), toe=(.3, 3.0, .045))
 
 def shot6(c, f, st):
     dr = max(0.0, min(1.0, light_ch(st, "drain", 0.0 if f < 598 else min(1.0, (f - 598) / 40))))

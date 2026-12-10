@@ -69,6 +69,12 @@ def floor_detail(p, y0, seed=0, n=900, col="#c8a860", moon=(.35, .42, .7), k=1.0
         p.stroke([(x, y), (x + math.cos(a) * ln, y + math.sin(a) * ln * .35)], r_.uniform(2.5, 5), 1.5, mix(col, "#2a2030", r_.uniform(.3, .7)),
                  alpha=.8 * k, clip=fm, taper=(.1, .4))
 
+def night_wash(p, box, col=(.30, .36, .62), a=.35, seed=0, n=40, mcol="#5a6490"):
+    """a cool moon haze + soft mottle over a box the plate leaves flat dark"""
+    x0, y0, x1, y1 = box; sh = poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+    p.add(sh, col, alpha=a, blur=120)
+    C.mottle(p, rast(sh).full(), box, mcol, n=n, r=(60, 180), a=a, seed=seed)
+
 def band_shadow(p, y0=1230, y1=1500, k=.55, col=(.32, .36, .55)):
     """the cool dark field under the caption band (red words need a dark or cool field)"""
     p.multiply(poly([(-40, y0), (1120, y0), (1120, y1), (-40, y1)]), col, alpha=k, blur=60)
@@ -80,7 +86,7 @@ BOWL24 = (470, 1000, 250)
 
 def s24_build(pose="covered"):
     r = yard("EVENING_LOCK", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); floor_detail(bg, 1060, 24); band_shadow(bg, k=.4)
+    bg = bg_of(r); floor_detail(bg, 1060, 24, n=2200, k=1.3); band_shadow(bg, k=.4)
     dp = Plane(); pr = Plane(); fp = Plane()
     inspect = pose == "inspect"
     DC.dog(dp, 300, 840, 74, yaw=-32, pitch=8, L=LF, rd=rdir(300, 840, lamp), body="fed15", pose="sit", ears="back" if inspect else "normal",
@@ -126,7 +132,7 @@ def s25_build(pose="base"):
     DC.farmer(fp, hx, hy, r_, -24, 8, HS(mouth="smile", mouth_w=.8, eyes="open", look=(-.7, .6)), LF, rdir(hx, hy, lamp), scarf="torn",
               bottom=3.9, legs="kneel", ground=1290, hunch=.3, brows="soft",
               arms=[dict(sh="near", hand=(530, 820), hr=52, bend=-.2, hold=hold_bone), dict(sh="far", hand=(hx + 60, hy + 470), hr=52, bend=.2, front=False)])
-    DC.dog(dp, 250, 1060, 170, yaw=140, pitch=4, L=LF, rd=rdir(250, 1060, lamp), body="fed15", pose="sit", head_yaw=-75,
+    DC.dog(dp, 230, 1080, 135, yaw=-150, pitch=4, L=LF, rd=rdir(230, 1080, lamp), body="fed15", pose="sit", head_yaw=-90,
            ears="back" if hard else "normal", eyes="half" if hard else "open", pips="hard" if hard else "flat", look=(.6, -.3))
     layers = [(bg, dict(blur=1.6)), (fp, dict(blur=.6)), (dp, {})]
     return layers, Lof(r, .9), occl(fp, dp), np.maximum(dp.a, fp.a)
@@ -143,7 +149,7 @@ def shot25(c, f, st):
 # ================================================================================ 26: the lip lifts (LIP_ECU)
 def s26_build(lip=.25):
     r = yard("LIP_ECU", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r)
+    bg = bg_of(r); night_wash(bg, (560, -100, 1180, 2020), a=.4, seed=26, n=60)
     hp = Plane(); dp = Plane()
     def hold_bone(q, h): DC.bone(q, h[0] - 30, h[1] + 40, 240, 70, L=LF, rd=(-.5, -1))
     DC.hand(hp, 1010, 640, 100, LF, (-.5, -1), sleeve_from=(1200, 900), hold=hold_bone)
@@ -177,7 +183,7 @@ def s27_build(pose="snap"):
         mx, my = probe["mouth"][:2]
         def in_mouth(q): DC.ball(q, mx, my, 50, LF, (.3, -1))
         arms = [dict(sh="near", hand=(mx, my), hr=50, bend=.1)]
-        DC.farmer(fp, hx, hy, r_, -112, 30, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="stunned", arms=arms)
+        DC.farmer(fp, hx, hy, r_, -78, 24, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="stunned", arms=arms)
         DC.dog(dp, dx, dy, ds, yaw=20, pitch=22, L=LF, rd=rdir(dx, dy, lamp), body="fed15", pose="snap", mouth="bite", jaw=.8, ears="back",
                eyes="open", pips="hard", in_mouth=in_mouth)
         DC.bone(hp, 660, 1060, 210, 58, L=LF, rd=(.3, -1))                 # tumbling out of the hand
@@ -189,7 +195,7 @@ def s27_build(pose="snap"):
         dp.multiply(ellipse(kd[0], kd[1] + 60, 260, 200), (.4, .42, .55), alpha=.4, blur=50)
         DC.bone(hp, 600, 1180, 210, 10, L=LF, rd=(.3, -1))
         arms = [dict(sh="near", hand=(hx - 150, hy + 330), hr=50, bend=-.5)]     # the hand pulled back to his chest
-        DC.farmer(fp, hx, hy, r_, -112, 26, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="worried", arms=arms)
+        DC.farmer(fp, hx, hy, r_, -78, 20, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="worried", arms=arms)
         layers = [(bg, dict(blur=1.0)), (dp, {}), (hp, {}), (fp, {})]
     return layers, Lof(r, .7, dark=True), occl(fp, dp), np.maximum(dp.a, fp.a)
 
@@ -208,7 +214,8 @@ def shot27(c, f, st):
 # ================================================================================ 35: the bandaged hand sets the bowl down (CRATE_SIDE)
 def s35_build(pose="up"):
     r = yard("CRATE_SIDE", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); floor_detail(bg, 1150, 35, k=.8)
+    bg = bg_of(r); floor_detail(bg, 1150, 35, n=2200, k=1.3)
+    night_wash(bg, (-200, -200, 1280, 560), a=.42, seed=351, n=70)       # moonlit sky haze: the plate is flat black up there
     dp = Plane(); cp = Plane(); hp = Plane()
     DC.dog(dp, 720, 640, 95, yaw=25, pitch=4, L=LF, rd=rdir(720, 640, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .5))
     run = run_of(r)
@@ -234,7 +241,7 @@ def shot35(c, f, st):
 # ================================================================================ 49: the stack by the kennel (YARD_HIGH, dusk_cool)
 def s49_build(pose="in"):
     r = yard("YARD_HIGH", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); band_shadow(bg, k=.35)
+    bg = bg_of(r); floor_detail(bg, 1420, 49, n=1400, k=.9); band_shadow(bg, k=.35)
     dp = Plane(); sp = Plane(); hp = Plane()
     DC.dog(dp, 790, 760, 70, yaw=-25, pitch=35, L=LF, rd=rdir(790, 760, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .4))
     run = run_of(r)

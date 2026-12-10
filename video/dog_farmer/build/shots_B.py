@@ -159,6 +159,9 @@ def ladder_state(st, f, ladder, first):
     return cur
 
 def run(sid, c, f, st):
+    with fast_blur(): _run(sid, c, f, st)
+
+def _run(sid, c, f, st):
     sp = SPEC[sid]; S = shot_states(sid)
     name = sp["pick"](st, f) if "pick" in sp else sp["states"][0][0]
     live = sp.get("live")
@@ -193,15 +196,15 @@ def _s20_build(look="bread"):
     def yard_dog(pl):
         # the plump dog lying by his empty bowl, far, face toward the door (A's figure)
         dog(pl, 245, 905, 95, -20, 8, (-.3, -.5, .7), (0, -1, 0), body="fed15", collar="strip", pose="lie", eyes="open", ears="normal")
-        DC.bowl(pl, 320, 935, 40, (-.3, -.5, .7), state="empty") if cast_ready() else pl.flat(ellipse(320, 935, 34, 12), PAL["bowl_enamel"])
+        DC.bowl(pl, 320, 935, 40, el=.3, state="empty", L=(-.3, -.5, .7), rd=(0, -1))
     an = B.Kitchen().render("TABLE_HIGH", back, front, K_L, yard_fn=yard_dog, seed=1)
     hx, hy, r = 640, 640, 150
     spec = DC.HSPEC(eyes="half", mouth="flat", look=(-.1, .3), lid=.45) if look == "bread" else DC.HSPEC(eyes="open", mouth="o", look=(.55, -.5), lid=.1)
     brows = "worried" if look == "bread" else "up"
     pitch = 14 if look == "bread" else -10; yaw = 24 if look == "bread" else 34
-    bread = lambda p_, h_: B.bread_heel(p_, h_[0] + r * .06, h_[1] - r * .2, r * .36, K_L, ang=-25, rd=K_RD)
+    bread = lambda p_, h_: B.bread_heel(p_, h_[0] + r * .1, h_[1] - r * .3, r * .62, K_L, ang=-25, rd=K_RD)
     fa = farmer(fig, hx, hy, r, yaw, pitch, spec, K_L, K_RD, scarf="torn", bottom=4.6, brows=brows,
-                arms=[dict(sh="near", hand=(hx - 190, hy + 400), bend=.4, hr=r * .3, hold=bread), dict(sh="far", hand=(hx + 180, hy + 430), bend=-.35, hr=r * .3)])
+                arms=[dict(sh="near", hand=(hx - 170, hy + 330), bend=.45, hr=r * .3, hold=bread), dict(sh="far", hand=(hx + 180, hy + 430), bend=-.35, hr=r * .3)])
     eye_light(fig, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
     B.face_fill(fig, hx, hy, r, k=.22)
     lx, ly = an["lamp"]
@@ -226,11 +229,15 @@ register(20, _s20_build, [("bread", dict(look="bread")), ("look", dict(look="tin
 def _s21_build(pose="tip", part="all"):
     back, front, fig, tinp = Plane(), Plane(), Plane(), Plane(); fig.ink_k = 1.1
     an = B.Kitchen().render("TABLE_LOW", back, front, (-.5, -.4, .7), seed=2)
+    low = np.zeros((H, W), np.float32); low[1440:] = 1; low = cv2.GaussianBlur(low, (0, 0), 20)
+    for pl_, sd in ((back, 211), (front, 212)):      # the dark apron and floor under the band keep their paint (flat gate)
+        B.tex(pl_, low * pl_.a, k=.45, seed=sd, octaves=((6, 3, .45), (18, 9, .35), (50, 26, .2)))
+    B.grain_lines(front, front.a * low, (0, 1450, W, H), 14, "#1a120c", seed=213, alpha=.35)
     L = (-.45, -.35, .75); rd = (-1, -.7, 0)      # the lamp behind him at the left of his head (screen left-up)
-    hx, hy, r = 660, 720, 150
+    hx, hy, r = 760, 720, 150
     if pose == "tip":
         spec = DC.HSPEC(eyes="open", mouth="flat", look=(-.4, -.6), lid=.2)
-        tx, ty, tr = 520, 560, 150
+        tx, ty, tr = 460, 650, 140
         fa = farmer(fig, hx, hy, r, -26, -6, spec, L, rd, scarf="torn", bottom=4.4, brows="worried",
                     arms=[dict(sh="near", hand=(tx - tr * .9, ty + 10), bend=.3, hr=r * .3), dict(sh="far", hand=(tx + tr * .95, ty + 20), bend=-.3, hr=r * .3)])
         eye_light(fig, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
@@ -252,7 +259,7 @@ def _s21_build(pose="tip", part="all"):
     occl = np.clip(np.maximum(fig.a, tinp.a), 0, 1)
     Lp = B.lit(core=[(lx, ly, 110, (1, .85, .6), .9)], glows=[(lx, ly, 560, (1, .62, .28), .55), (lx, ly, 170, (1, .8, .5), .5)],
                haze=[(0, 900, "#ff9a50", .05)], bloom=(.78, .35, (1, .8, .55)), vig=.24)
-    layers = [(back, dict(blur=1.8)), (fig, {}), (tinp, {}), (front, {})]
+    layers = [(back, dict(blur=1.8)), (tinp, {}), (fig, {}), (front, {})] if pose == "tip" else [(back, dict(blur=1.8)), (fig, {}), (tinp, {}), (front, {})]
     if part == "plate": layers = [(back, dict(blur=1.8)), (front, {})]
     return layers, Lp, occl, dict(back=back, fig=fig, front=front, tin=tinp), [("fig", .7)]
 
@@ -297,24 +304,24 @@ register(21, _s21_build, [("tip", dict(pose="tip")), ("peer", dict(pose="peer"))
 # ---------------------------------------------------------------------- 22: the waiting set; the dog expectant; the farmer in the doorway, empty-handed
 S22_L = (.45, -.45, .75); S22_RD = (1, -.5, 0)          # the house lamp beside the door: behind the dog, to the farmer's side
 def _s22_build(tilt=0):
-    pl = yard(eye=(-.2, .6, 2.2), target=(.3, .85, 6.0), f=1250.0, tod="night_moon", door=1.0, lamp=1.0); back = img_plane(pl["img"])
+    pl = yard(eye=(-.2, .6, 2.6), target=(.3, .85, 6.0), f=1150.0, tod="night_moon", door=1.0, lamp=1.0); back = img_plane(pl["img"])
     wet_ground(back, 1180, seed=22, k=.35)
     sp, fp, dp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
     # far: the farmer standing in the lit doorway, empty ball hands; a front-side fill from the lamp so he is never a silhouette
-    hx, hy, r = 823, 690, 46
+    hx, hy, r = 827, 676, 50
     if not tilt:
-        arms = [dict(sh="near", hand=(hx - 70, hy + 250), bend=.1, hr=r * .32), dict(sh="far", hand=(hx + 72, hy + 252), bend=-.1, hr=r * .32)]
+        arms = [dict(sh="left", hand=(hx - 72, hy + 250), bend=.1, hr=r * .32), dict(sh="right", hand=(hx + 74, hy + 252), bend=-.1, hr=r * .32)]
         spec = DC.HSPEC(eyes="open", mouth="flat", look=(-.6, .35), lid=.3)
     else:          # hands open, turned out a little from his sides: nothing
-        arms = [dict(sh="near", hand=(hx - 120, hy + 205), bend=.3, hr=r * .32), dict(sh="far", hand=(hx + 122, hy + 207), bend=-.3, hr=r * .32)]
+        arms = [dict(sh="left", hand=(hx - 125, hy + 205), bend=.3, hr=r * .32), dict(sh="right", hand=(hx + 127, hy + 207), bend=-.3, hr=r * .32)]
         spec = DC.HSPEC(eyes="open", mouth="frown", look=(-.6, .4), lid=.2)
-    fa = farmer(fp, hx, hy, r, 12, 4, spec, S22_L, S22_RD, scarf="torn", bottom=3.9, legs="stand", ground=1160, brows="worried", arms=arms)
+    fa = farmer(fp, hx, hy, r, 12, 4, spec, S22_L, S22_RD, scarf="torn", bottom=7.0, brows="worried", arms=arms)
     B.face_fill(fp, hx, hy, r, col="#ffd9a8", k=.35)
     eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .2, k=.6)
     # mid: the set on the crate (blue-check cloth, the bowl under the tin basin), waiting, rimmed gold from the lamp
-    DC.crate(sp, 610, 960, 300, el=.28, L=S22_L, rd=S22_RD)
-    DC.cloth(sp, 610, 960, 300, el=.28, L=S22_L, rd=S22_RD)
-    DC.basin(sp, 615, 945, 170, L=S22_L, rd=S22_RD)
+    DC.crate(sp, 760, 990, 400, el=.28, L=S22_L, rd=S22_RD)       # the set in front of him cuts him at the waist: chest-up
+    DC.cloth(sp, 760, 990, 400, el=.28, L=S22_L, rd=S22_RD)
+    DC.basin(sp, 770, 972, 210, L=S22_L, rd=S22_RD)
     contact_from(back, sp.a, dy=10, blur=12, k=.7)
     # front: the plump dog sitting up, three-quarter profile to the right, face toward the house
     an = dog(dp, 330, 660, 118, -58, 2, S22_L, S22_RD, body="fed15", collar="strip", pose="sit", ears="perk" if tilt else "forward",
@@ -381,10 +388,28 @@ def road(name=None, eye=None, target=None, f=None, cy=960.0):
     cam_ = R.cam(name, cy=cy) if eye is None else R.cam_at(eye, target, f=f, cy=cy)
     return R.render(cam_)
 
+_GB = cv2.GaussianBlur
+def _fast_gb(src, ksize, sigmaX, *a, **k):
+    """a very wide Gaussian (a lamp wash seen from 1 m: sigma 600 px) done at a reduced size: the same soft result, minutes faster"""
+    s_ = float(sigmaX)
+    if ksize in ((0, 0), None) and s_ > 48 and not a and not k and src.ndim in (2, 3) and min(src.shape[:2]) > 16:
+        q = max(2, int(s_ // 16)); h_, w_ = src.shape[:2]
+        sm = cv2.resize(src, (max(1, w_ // q), max(1, h_ // q)), interpolation=cv2.INTER_AREA)
+        sm = _GB(sm, (0, 0), s_ / q)
+        return cv2.resize(sm, (w_, h_), interpolation=cv2.INTER_LINEAR).astype(src.dtype)
+    return _GB(src, ksize, sigmaX, *a, **k)
+
+@contextlib.contextmanager
+def fast_blur():
+    cv2.GaussianBlur = _fast_gb
+    try: yield
+    finally: cv2.GaussianBlur = _GB
+
 def yard(name=None, tod="night_moon", eye=None, target=None, f=None, cy=960.0, **kw):
     Y = DC.Farmyard()
     cam_ = Y.cam(name, cy=cy) if eye is None else Y.cam_at(eye, target, f=f, cy=cy)
-    return Y.render(cam_, tod, **kw)
+    with fast_blur():
+        return Y.render(cam_, tod, **kw)
 
 def merge_L(base, **extra):
     """the place's own light dict + mine"""
@@ -469,6 +494,35 @@ def grass_front(y0, seed=0, col="#1f3a26", tip="#4e7a4a", n=70, lean=.15, wet=Tr
         g.stroke(pts[1:], w0 * .25, 1, tip, alpha=.6)
         if wet and rng.random() < .3: g.flat(ellipse(b, H - hgt + 6, 4, 5), "#cfe0ff", alpha=.8)
     return g
+
+def boards(back, y0, y1=H + 40, vp=(540, -1100), n=9, col="#6a4c34", seam="#22160f", seed=0, wet=0.0, x_span=(-500, 1580)):
+    """painted step / deck boards seen from above: planks converging on a vanishing point above the frame, each plank its own tone,
+    grain strokes along it, a cross joint or two, nail heads; wet adds a cool sheen down the middle of the planks"""
+    rng = np.random.default_rng(seed)
+    xs = np.linspace(x_span[0], x_span[1], n + 1)
+    def at(x_b, y):   # the board line through (x_b, y1) toward vp, at height y
+        t = (y - y1) / (vp[1] - y1); return x_b + (vp[0] - x_b) * t
+    for i in range(n):
+        xa, xb = xs[i], xs[i + 1]
+        q = [(at(xa, y0), y0), (at(xb, y0), y0), (xb, y1), (xa, y1)]
+        c_ = mix(col, "#3a2a20", rng.uniform(0, .45)); c_ = mix(c_, "#8a6a4a", rng.uniform(0, .25))
+        back.flat(poly(q), c_)
+        m = rast(poly(q)).full()
+        B.tex(back, m, k=.22, seed=seed + i, octaves=((4, 1, .5), (16, 3, .3), (50, 8, .2)))
+        for g in range(7):        # grain along the plank
+            u = rng.uniform(.1, .9); ya = rng.uniform(y0, y1 - 200); yb = min(y1, ya + rng.uniform(200, 700))
+            pa = (at(xa + (xb - xa) * u, ya), ya); pb = (at(xa + (xb - xa) * u, yb), yb)
+            back.stroke([pa, ((pa[0] + pb[0]) / 2 + rng.uniform(-6, 6), (ya + yb) / 2), pb], 2.5, 1.0, mix(c_, seam, .5), alpha=.35, clip=m)
+        for _ in range(rng.integers(0, 2)):   # a cross joint
+            yj = rng.uniform(y0 + 100, y1 - 100)
+            back.stroke([(at(xa, yj), yj), (at(xb, yj), yj + rng.uniform(-4, 4))], 4, 4, seam, alpha=.8)
+        for yn in (rng.uniform(y0, y1), rng.uniform(y0, y1)):
+            back.flat(ellipse(at(xa + (xb - xa) * .5, yn), yn, 4, 3), "#1a1410", alpha=.7)
+        if wet:
+            mid = [(at((xa + xb) / 2, y), y) for y in np.linspace(y0, y1, 5)]
+            back.stroke(mid, (xb - xa) * .22, (xb - xa) * .1, "#a8b8d8", alpha=.12 * wet, blur=10, clip=m)
+    for i in range(n + 1):        # the dark gaps between planks
+        back.stroke([(at(xs[i], y0), y0), (xs[i], y1)], 3.0, 9.0, seam, alpha=.9)
 
 def rim_from(p, rd, col, width=10, k=.8):
     D.silhouette_rim(p, rd[:2], col, width=width, k=k)
@@ -619,18 +673,21 @@ register(11, _s11_build, [("a", {})], live=road_live(spots=[(160, 1700, 110), (9
 S12_L = (.6, -.3, .7); S12_RD = (1, -.2, 0)
 def _s12_build(step=0):
     pl = road(eye=(-3.0, 1.0, 4.0), target=(10.0, 1.2, 40.0), f=900.0); back = img_plane(pl["img"]); fp = Plane(); fp.ink_k = 1.1
+    wet_ground(back, 1250, seed=12, k=.45, streaks=[(860, 70, .1)])
     win = pl["pts"]["window"]
-    bob = -8 if step else 6; hx, hy, r = 500, 610 + bob, 150
-    fa = farmer(fp, hx, hy, r, 78, 2, DC.HSPEC(eyes="open", mouth="flat", look=(.6, 0), lid=.25), S12_L, S12_RD, scarf="wrap_dog", bottom=6.6,
-                wet=1.0, brows="hard", lean=.06,
-                arms=[dict(sh="far", hand=(720, 1060 + bob), bend=-.3, hr=r * .3, front=False), dict(sh="near", hand=(600, 1110 + bob), bend=.3, hr=r * .3, front=False)])
-    DC.scarf_bundle(fp, 650, 960 + bob, 190, 170, S12_L, S12_RD, wet=1.0, ang=8, opening=(680, 860 + bob, 90, 85))
+    bob = -8 if step else 6; hx, hy, r = 500, 600 + bob, 200
+    hold = [dict(sh="far", hand=(760, 1080 + bob), bend=-.3, hr=r * .3, front=False), dict(sh="near", hand=(620, 1150 + bob), bend=.3, hr=r * .3, front=False)]
+    fa = farmer(fp, hx, hy, r, 78, 2, DC.HSPEC(eyes="open", mouth="flat", look=(.6, 0), lid=.25), S12_L, S12_RD, scarf="wrap_dog", bottom=6.8,
+                wet=1.0, brows="hard", lean=.06, arms=hold)
+    DC.scarf_bundle(fp, 680, 960 + bob, 240, 210, S12_L, S12_RD, wet=1.0, ang=8, opening=(650, 860 + bob, 110, 100))
     dq = Plane()
-    dog(dq, 680, 855 + bob, 55, -30, 4, S12_L, S12_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="open", lid=.25, pips="flat")
-    clipm = rast(ellipse(680, 860 + bob, 115, 115)).full(); dq.rgb *= clipm[..., None]; dq.a *= clipm
+    an = dog(dq, 650, 850 + bob, 72, -30, 4, S12_L, S12_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="open", lid=.25, pips="flat")
+    clipm = rast(ellipse(650, 860 + bob, 140, 135)).full(); dq.rgb *= clipm[..., None]; dq.a *= clipm
+    eye_light(dq, [an.get("eye_l"), an.get("eye_r")], 9, k=.7)
     DC.over(fp, dq)
-    for x_, y_ in ((720, 1060 + bob), (600, 1110 + bob)): DC.ball(fp, x_, y_, r * .3, S12_L, S12_RD)
-    B.face_fill(fp, hx, hy, r, k=.16)
+    for d_ in hold: DC.ball(fp, d_["hand"][0], d_["hand"][1], r * .3, S12_L, S12_RD)
+    B.face_fill(fp, hx, hy, r, k=.18)
+    eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
     Lp = merge_L(pl["L"], glow=[(win[0], win[1], 260, (1, .7, .35), .45), (win[0], win[1], 60, (1, .85, .6), .7)], vig=.2)
     return [(back, dict(blur=2.4)), (fp, {})], Lp, fp.a, dict(back=back, farmer=fp), [("farmer", .75)]
 
@@ -644,21 +701,32 @@ register(12, _s12_build, [("a", dict(step=0)), ("b", dict(step=1))], pick=_s12_p
 # ---------------------------------------------------------------------- 13: high at the doorstep, the first bowl of bread by lamplight
 S13_L = (-.2, -.7, .6); S13_RD = (0, -1, 0)
 def _s13_build(eat=0):
-    pl = yard(eye=(1.3, 2.4, 4.6), target=(1.1, 0.0, 5.75), f=1100.0, tod="rain_night", door=.4); back = img_plane(pl["img"])
+    back = Plane(); back.flat(box_(-10, -10, W + 10, H + 10), "#141820")
+    # beyond the step's edge: the dark wet yard far below, a little mud texture and the lamp's spill on it
+    back.grad(box_(-10, -10, W + 10, 400), [(0, "#0e1220"), (1, "#242a36")], (540, 0), (540, 400))
+    B.tex(back, rast(box_(-10, -10, W + 10, 400)).full(), k=.35, seed=131)
+    back.add(ellipse(560, 330, 420, 90), (1, .7, .4), alpha=.25, blur=40)
+    boards(back, 380, vp=(540, -1300), n=8, seed=13, wet=.6)
+    back.flat(box_(-10, 372, W + 10, 392), "#3a2a20"); back.stroke([(-10, 392), (W + 10, 390)], 4, 4, "#1a120c")     # the step's edge
+    B.light_paint(back, back.a, 520, 820, 760, "#ffb070", k=.55)                              # the lamp's warm pool on the boards
     dp, bp, hp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
-    an = dog(dp, 440, 780, 118, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin" if not eat else "chin", ears="plastered",
+    an = dog(dp, 450, 760, 170, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
              eyes="half", lid=.35 if not eat else .55, look=(.4, .5), pips="up", mouth="closed" if not eat else "eat", head_pitch=12 if eat else 0, tail="tucked")
     B.wet_sheen(dp, S13_L, k=.4, seed=13)
-    contact_from(back, dp.a, dy=10, blur=12, k=.7)
-    DC.bowl(bp, 600, 960, 290, el=.45, state="bread", L=S13_L, rd=S13_RD)
-    contact_from(back, bp.a, dy=8, blur=10, k=.7)
-    # the farmer's right hand from the right edge, still on the rim; his knee and the wet whole scarf soft at the edge
-    form(hp, ellipse(1080, 1250, 210, 300), PAL["farmer_shirt"], light=S13_L, ink=10, R=120)
-    DC.scarf_shoulder(hp, 1130, 880, 160, -60, S13_L, S13_RD, state="whole", wet=1.0)
-    DC.sleeve(hp, (1140, 820), (740, 925), S13_L, S13_RD, 42, bend=-.12, roll=.55)
-    lx, ly = pl["lamp_xy"]
-    Lp = merge_L(pl["L"], glow=[(540, 80, 520, (1, .7, .35), .4)], vig=.22)
-    return [(back, dict(blur=1.6)), (dp, {}), (bp, {}), (hp, dict(blur=2.2))], Lp, np.maximum(dp.a, bp.a), dict(back=back, dog=dp, bowl=bp, hand=hp), [("dog", .8), ("hand", .6)]
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 22, k=.6)
+    contact_from(back, dp.a, dy=12, blur=14, k=.75)
+    DC.bowl(bp, 590, 950, 290, el=.45, state="bread", L=S13_L, rd=S13_RD)
+    contact_from(back, bp.a, dy=10, blur=10, k=.75)
+    # the farmer: his right hand from the right edge resting on the rim; his knee in patched trousers and the wet scarf soft at the edge
+    kn = spline([(1180, 1050), (980, 1120), (900, 1350), (930, 1640), (1180, 1760)], t=.7)
+    form(hp, kn, DC.FARM["trousers"], light=S13_L, shade="#24221e", core=.05, ink=10, R=160)
+    B.tex(hp, rast(kn).full(), k=.25, seed=133)
+    DC.scarf_shoulder(hp, 1150, 860, 150, -60, S13_L, S13_RD, state="whole", wet=1.0)
+    DC.sleeve(hp, (1180, 760), (755, 905), S13_L, S13_RD, 44, bend=-.12, roll=.55)
+    Lp = B.lit(glows=[(540, 60, 620, (1, .7, .35), .45), (560, 880, 520, (1, .72, .42), .25)], haze=[(0, 420, "#ffb070", .05)],
+               bloom=(.8, .3, (1, .86, .66)), vig=.24)
+    return ([(back, dict(blur=1.2)), (dp, {}), (bp, {}), (hp, dict(blur=2.4))], Lp, np.maximum(dp.a, bp.a),
+            dict(back=back, dog=dp, bowl=bp, hand=hp), [("dog", .8), ("hand", .6)])
 
 def _s13_pick(st, f):
     return ladder_state(st, f, [("dog", "thin_wet_eat_lying", 1279, "eat")], "a")
@@ -674,28 +742,40 @@ register(13, _s13_build, [("a", dict(eat=0)), ("eat", dict(eat=1))], pick=_s13_p
 S14_L = (-.1, -.6, .75); S14_RD = (0, -1, 0)
 def _s14_build(after=0):
     pl = yard(eye=(.7, .75, 3.55), target=(1.15, 1.9, 6.0), f=1100.0, tod="rain_night", door=.5); back = img_plane(pl["img"])
-    fp, dp = Plane(), Plane(); fp.ink_k = 1.1; dp.ink_k = 1.15
+    fp, dp, kp = Plane(), Plane(), Plane(); fp.ink_k = 1.1; dp.ink_k = 1.15
     hx, hy, r = 730, 520, 150
-    if not after:
-        fa = farmer(fp, hx, hy, r, -28, 26, DC.HSPEC(eyes="open", mouth="flat", look=(-.5, .6), lid=.3), S14_L, S14_RD, scarf="torn", bottom=6.6,
-                    wet=.8, brows="soft", arms=[dict(sh="near", hand=(330, 1080), bend=.25, hr=r * .3), dict(sh="far", hand=(560, 1110), bend=-.2, hr=r * .3)])
-    else:
-        fa = farmer(fp, hx, hy, r, -28, 20, DC.HSPEC(eyes="happy", mouth="smile", lid=.2), S14_L, S14_RD, scarf="torn", bottom=6.6, wet=.8,
-                    brows="soft", arms=[dict(sh="near", hand=(560, 1250), bend=.2, hr=r * .3), dict(sh="far", hand=(820, 1270), bend=-.2, hr=r * .3)])
-    B.face_fill(fp, hx, hy, r, k=.2)
-    an = dog(dp, 400, 820, 205, -30, -6, S14_L, S14_RD, body="thin_wet", collar="strip", pose="sit", ears="perk" if after else "plastered",
+    if not after:      # leaning down, elbows low by his knee, the forearms up to the knot under the dog's chin, OVER the dog
+        spec = DC.HSPEC(eyes="open", mouth="smile", look=(-.5, .6), lid=.35); brows = "soft"
+        arms = []
+    else:              # the kind smile, hands away to his knee
+        spec = DC.HSPEC(eyes="happy", mouth="smile", lid=.2); brows = "soft"
+        arms = [dict(sh="near", hand=(800, 1600), bend=.25, hr=r * .3), dict(sh="far", hand=(960, 1640), bend=-.2, hr=r * .3)]
+    # the dog first (he is behind the farmer's hands, in front of his body)
+    an = dog(dp, 350, 800, 215, -30, -6, S14_L, S14_RD, body="thin_wet", collar="strip", pose="sit", ears="perk" if after else "plastered",
              eyes="open", lid=.1, look=(.55, -.7), pips="raised", head_pitch=-16, tail="mid")
     B.wet_sheen(dp, S14_L, k=.3, seed=14)
-    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 36)
-    if not after:    # his hands knotting the strip at the dog's neck, OVER the dog
-        k_ = an.get("collar") or (420, 1080)
-        hq = Plane()
-        for (x_, y_) in ((330, 1080), (560, 1110)):
-            DC.ball(hq, x_, y_, r * .3, S14_L, S14_RD)
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 30)
+    fa = farmer(fp, hx, hy, r, -28, 26 if not after else 18, spec, S14_L, S14_RD, scarf="torn", bottom=6.0, wet=.8, brows=brows,
+                lean=.12, hunch=.35, arms=arms)
+    B.face_fill(fp, hx, hy, r, k=.24)
+    eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
+    if not after:      # his hands at the two sides of the dog's neck, knotting the strip (y ~1000-1100, above the band); arms behind the dog
+        hq = Plane(); yk = 1040
+        row = np.nonzero(an["mask"][yk] > .5)[0]
+        xl, xr = (int(row.min()), int(row.max())) if len(row) else (180, 560)
+        for (sh_, el, hd) in ((fa["far"], (640, 1010), (xl + 10, yk + 30)), (fa["near"], (780, 1060), (xr - 10, yk))):
+            DC.sleeve(fp, sh_, el, S14_L, S14_RD, 2, bend=.05, roll=None, cuff=False)        # the upper arm down his front to the elbow
+            DC.sleeve(fp, el, hd, S14_L, S14_RD, r * .3, bend=.05, roll=.08)                  # the bare forearm in under the dog's chin
+            DC.ball(hq, hd[0], hd[1], r * .3, S14_L, S14_RD)
         DC.over(dp, hq)
+    # his knee, near and soft at the lower right: it cuts his body so he is chest-up, not a tube
+    kn = spline([(1200, 1180), (900, 1230), (700, 1420), (720, 1700), (1000, 1960), (1200, 1960)], t=.7)
+    form(kp, kn, DC.FARM["trousers"], light=S14_L, shade="#24221e", core=.05, ink=10, R=180)
+    B.tex(kp, rast(kn).full(), k=.25, seed=141)
     Lp = merge_L(pl["L"], glow=[(600, 250, 420, (1, .7, .35), .45)], vig=.22)
-    layers = [(back, dict(blur=2.6)), (fp, {}), (dp, {})] if not after else [(back, dict(blur=2.6)), (dp, {}), (fp, {})]
-    return layers, Lp, np.maximum(fp.a, dp.a), dict(back=back, farmer=fp, dog=dp), [("dog", .8), ("farmer", .7)]
+    kp.multiply(box_(0, 0, W, H), (.55, .52, .55), alpha=.6)        # the near knee darker: out of the light, out of focus
+    layers = [(back, dict(blur=2.6)), (fp, {}), (dp, {}), (kp, dict(blur=7.0))]
+    return layers, Lp, np.maximum(np.maximum(fp.a, dp.a), kp.a), dict(back=back, farmer=fp, dog=dp, knee=kp), [("dog", .8), ("farmer", .7)]
 
 def _s14_pick(st, f):
     return ladder_state(st, f, [("dog", "thin_collar_ears_lift", 1381, "b")], "a")
@@ -709,34 +789,48 @@ register(14, _s14_build, [("a", dict(after=0)), ("b", dict(after=1))], pick=_s14
 # ---------------------------------------------------------------------- 15: the parcel opening on his knee; the dog's face at the mesh
 S15_L = (-.4, -.6, .7); S15_RD = (-.6, -1, 0)
 def parcel(p, x, y, w, L, rd=None, open_=1.0):
-    """a plain brown paper parcel (no print) opened on a knee: a creased sheet with folded-back flaps, the raw meat strip on it"""
-    h = w * .62
-    sheet = spline([(x - w * .55, y - h * .1), (x - w * .3, y - h * .55), (x + w * .25, y - h * .6), (x + w * .58, y - h * .2), (x + w * .5, y + h * .4),
-                    (x - w * .1, y + h * .55), (x - w * .52, y + h * .35)], t=.5)
-    m = form(p, sheet, "#c89a62", light=L, shade="#7a5a38", core=-.25, grad=.5, ink=7, R=w * .2, rim=DC.RIM if rd else None, rim_dir=rd)
-    for i in range(6):
-        a_ = i * 1.05
-        p.stroke([(x + math.cos(a_) * w * .15, y + math.sin(a_) * h * .12), (x + math.cos(a_) * w * .48, y + math.sin(a_) * h * .45)], 3, 1.5, "#7a5a38", alpha=.5, clip=m.full())
-    p.multiply(ellipse(x, y, w * .3, h * .25), (.75, .62, .5), alpha=.5, blur=12, clip=m.full())
-    DC.meat_strip(p, x, y - h * .02, w * .42, ang=-12, L=L, rd=rd)
+    """a plain brown paper parcel (no print) opened on a knee: the square of paper with its four flaps folded back (each flap's paler
+    underside up, creased), the raw red meat strip lying on it"""
+    h = w * .55; rng = np.random.default_rng(15)
+    c = [(x - w * .30, y - h * .34), (x + w * .32, y - h * .30), (x + w * .30, y + h * .36), (x - w * .32, y + h * .32)]
+    flaps = []
+    for i in range(4):
+        a_, b_ = c[i], c[(i + 1) % 4]; mx, my = (a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2
+        nx, ny = mx - x, my - y; nl = math.hypot(nx, ny); nx, ny = nx / nl, ny / nl
+        tip = (mx + nx * w * .26 + rng.uniform(-12, 12), my + ny * h * .45 + rng.uniform(-8, 8))
+        flaps.append([a_, tip, b_])
+    for fl in flaps:      # the folded-back flaps: the paper's paler underside, a crease line along the fold
+        form(p, poly(fl), "#d8b384", light=L, shade="#9a7650", core=-.2, grad=.6, ink=6, R=w * .1, rim=DC.RIM if rd else None, rim_dir=rd)
+        p.stroke([fl[0], ((fl[0][0] + fl[1][0]) / 2 + 6, (fl[0][1] + fl[1][1]) / 2), fl[1]], 2, 1, "#8a6644", alpha=.5)
+    m = form(p, poly(c), "#c08c58", light=L, shade="#7a5634", core=-.25, grad=.5, ink=7, R=w * .12, rim=DC.RIM if rd else None, rim_dir=rd)
+    for i in range(5):    # creases in the paper
+        a_ = rng.uniform(0, math.pi)
+        p.stroke([(x + math.cos(a_) * w * .26, y + math.sin(a_) * h * .3), (x - math.cos(a_) * w * .2, y - math.sin(a_) * h * .25)], 2.5, 1.0, "#7a5634", alpha=.35, clip=m.full())
+    p.multiply(ellipse(x, y + h * .05, w * .22, h * .22), (.8, .64, .52), alpha=.5, blur=14, clip=m.full())     # the meat's damp patch
+    DC.meat_strip(p, x, y, w * .62, ang=-14, L=L, rd=rd)
     return m
 
 def _s15_build(ears=0):
     pl = yard(eye=(1.6, 1.45, 4.9), target=(.6, .55, 2.2), f=1000.0, tod="day_gold"); back = img_plane(pl["img"])
-    dp, mp, kp = Plane(), Plane(), Plane(); dp.ink_k = 1.05
+    boards(back, 760, vp=(540, -900), n=7, seed=15, col="#7a5a3a")
+    B.light_paint(back, back.a, 300, 900, 700, "#ffc080", k=.35)
+    dp, mp, kn = Plane(), Plane(), Plane(); dp.ink_k = 1.05
     an = dog(dp, 540, 470, 150, 10, -4, S15_L, S15_RD, body="recovering", collar="strip", pose="sit", ears="perk" if ears else "normal",
              eyes="wide" if ears else "open", look=(0, .6), pips="raised" if ears else "flat", mouth="pant" if ears else "closed", tail="up")
     eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 26)
-    # the mesh in front of his face (soft, a little out of focus)
     DC.mesh_screen(mp, box_(-20, 150, W + 20, 760), cell=46, ang=0.0, w=3.0, alpha=.8)
-    # his knees, trouser cloth, the step boards running off the bottom
-    kn = Plane()
-    form(kn, spline([(60, 1500), (200, 1080), (540, 1020), (900, 1080), (1040, 1500), (1080, 1960), (0, 1960)], t=.6), "#5a5048", light=S15_L,
-         shade="#2e2826", core=.0, ink=10, R=200)
-    B.tex(kn, kn.a, k=.18, seed=15)
-    parcel(kn, 540, 900, 380, S15_L, S15_RD)
-    for (sh_, hd) in (((-60, 1500), (300, 960)), ((1140, 1500), (790, 950))):
-        DC.sleeve(kn, sh_, hd, S15_L, S15_RD, 46, bend=.15, roll=.5)
+    # his two thighs coming at the lens from the frame bottom, the knees under the parcel; patched work trousers
+    tr, trs = DC.FARM["trousers"], "#26241f"
+    for (base, knee, w0, w1, sd) in (((60, 2050), (330, 1090), 640, 400, 151), ((1020, 2050), (760, 1080), 640, 400, 152)):
+        th = D.path_union(D.taper_poly([base, knee], w0 / 2, w1 / 2, taper=(0, 0)), ellipse(knee[0], knee[1], w1 * .52, w1 * .42))
+        form(kn, th, tr, light=S15_L, shade=trs, core=.08, grad=.65, ink=10, R=w1 * .4, rim=DC.RIM, rim_dir=S15_RD)
+        B.tex(kn, rast(th).full(), k=.28, seed=sd)
+        for k_ in range(3):   # cloth folds across the thigh
+            t_ = .35 + k_ * .18; fx, fy = base[0] + (knee[0] - base[0]) * t_, base[1] + (knee[1] - base[1]) * t_
+            kn.stroke([(fx - w0 * .3, fy + 10), (fx, fy - 8), (fx + w0 * .28, fy + 14)], 4, 1.5, trs, alpha=.45, clip=rast(th).full())
+    parcel(kn, 545, 950, 460, S15_L, S15_RD)
+    for (sh_, hd) in (((-80, 1500), (285, 975)), ((1160, 1500), (810, 965))):
+        DC.sleeve(kn, sh_, hd, S15_L, S15_RD, 48, bend=.15, roll=.5)
     Lp = merge_L(pl["L"], vig=.18)
     return [(back, dict(blur=2.2)), (dp, dict(blur=.8)), (mp, dict(blur=2.0)), (kn, {})], Lp, np.maximum(dp.a, kn.a), dict(back=back, dog=dp, knee=kn), [("dog", .8)]
 
@@ -789,20 +883,26 @@ def straw_floor(back, y0, seed=0, n=260, col="#c8a060", dark="#2a2018", k=.5, y1
         ln = rng.uniform(40, 120) * (1.0 if top_down else .6 + .8 * (y - y0) / max(1, y1 - y0))
         a_ = rng.uniform(0, math.pi) if top_down else rng.normal(0, .35)
         pts = [(x - math.cos(a_) * ln / 2, y - math.sin(a_) * ln / 2 * (1 if top_down else .3)), (x + math.cos(a_) * ln / 2, y + math.sin(a_) * ln / 2 * (1 if top_down else .3))]
-        back.stroke(pts, rng.uniform(2.5, 5), 1.5, mix(col, dark, rng.uniform(.25, .85)), alpha=rng.uniform(.35, .8) * k)
+        grow = 1.0 if top_down else .7 + 1.3 * (y - y0) / max(1, y1 - y0)
+        back.stroke(pts, rng.uniform(2.5, 5) * grow, 1.5, mix(col, dark, rng.uniform(.1, .7)), alpha=rng.uniform(.45, .9) * k)
+    if not top_down:      # a cool moon sheen and a few clumps of shadow so the dark floor keeps its form
+        back.add(ellipse(W * .6, y0 + (y1 - y0) * .55, W * .5, (y1 - y0) * .25), (.55, .62, .85), alpha=.18, blur=60)
+        for _ in range(6):
+            cx_, cy_ = rng.uniform(0, W), rng.uniform(y0, y1)
+            back.multiply(ellipse(cx_, cy_, rng.uniform(80, 200), rng.uniform(30, 70)), (.6, .58, .62), alpha=.5, blur=30)
 
 # ---------------------------------------------------------------------- 28: through the mesh at night, the hard stare; the bandaged hand leaving
 S28_L = (-.5, -.5, .7); S28_RD = (-1, -.6, 0)       # the house lamp up-left behind; the moon fill from the front
 def _s28_build(look=0, part="all"):
     pl = yard("DOG_MESH", tod="night_moon"); back = img_plane(pl["img"])
     back.multiply(box_(-20, 980, W + 20, H + 20), (.6, .62, .72), alpha=.7, blur=50)
-    straw_floor(back, 1000, seed=28)
+    straw_floor(back, 1000, seed=28, n=520, k=1.0)
     dp, hp = Plane(), Plane(); dp.ink_k = 1.1
-    an = dog(dp, 470, 690, 255, 35, 4, S28_L, S28_RD, body="fed15", collar="strip", pose="lie", ears="plastered", eyes="open",
-             lid=.42, look=((-.05, .05) if not look else (-.15, .85)), pips="hard", mouth="closed", tail="down")
-    B.face_fill(dp, 470, 700, 260, col="#cfd8ff", k=.12)
+    DC.bone(back, 820, 1215, 300, ang=-8, L=S28_L, rd=S28_RD)         # on the straw by his paws, untouched
+    an = dog(dp, 470, 660, 205, 35, 4, S28_L, S28_RD, body="fed15", collar="strip", pose="lie", ears="plastered", eyes="open",
+             lid=.18, look=((-.05, .05) if not look else (.45, .8)), pips="hard", mouth="closed", tail="down")
+    B.face_fill(dp, 470, 670, 210, col="#cfd8ff", k=.12)
     eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 34, k=.8)
-    DC.bone(dp, 560, 1150, 330, ang=-8, L=S28_L, rd=S28_RD)
     contact_from(back, dp.a, dy=12, blur=18, k=.8, y_min=900)
     mp = mesh_front(box_(-20, 100, W + 20, 1300), cell=84, alpha=.45)
     DC.hand(hp, 900, 300, 62, S28_L, S28_RD, scarf="bandage", sleeve_from=(1220, 40))
@@ -842,6 +942,8 @@ MEM = {}
 def register_memory(sid, src_build, src_kw, dflt, src_sid=None, dur=40, drift=(0.0, -.2), median=34.0, toe=(.16, 1.2, .03), deep=True):
     DRIFT[str(sid)] = drift
     def fn(c, f, st):
+        with fast_blur(): _fn(c, f, st)
+    def _fn(c, f, st):
         if sid not in MEM:
             sp = SPEC.get(src_sid, {})
             MEM[sid] = memory_states(sid, src_build, src_kw, sp.get("fixed"), median=sp.get("median", median), toe=sp.get("toe", toe),
@@ -861,7 +963,7 @@ S32_L = (.5, -.5, .7); S32_RD = (1, -.6, 0)
 def _s32_build(up=0):
     pl = yard("RUN_LOW_NIGHT", tod="night_moon"); back = img_plane(pl["img"])
     back.multiply(box_(-20, 1250, W + 20, H + 20), (.6, .62, .72), alpha=.6, blur=40)
-    straw_floor(back, 1060, seed=32)
+    straw_floor(back, 1060, seed=32, n=520, k=1.0)
     dp, bp = Plane(), Plane(); dp.ink_k = 1.1
     an = dog(dp, 520, 790, 205, -35, 6, S32_L, S32_RD, body="fed15", collar="strip", pose="chin", ears="normal",
              eyes="up" if up else "half", lid=.38 if not up else .3, look=(.1, -.9) if up else (0, .2), pips="flat", mouth="closed", tail="down")
@@ -924,7 +1026,7 @@ def steak_picture(cx, cy, s):
 def _s34_build(part="all"):
     pl = yard("BUBBLE_MED", tod="night_moon"); back = img_plane(pl["img"])
     back.multiply(box_(-20, 1240, W + 20, 1500), (.45, .5, .66), alpha=.8, blur=40)     # dark cool straw under the red MEAT
-    straw_floor(back, 1000, seed=34, col="#9aa0b8", k=.6)
+    straw_floor(back, 1000, seed=34, col="#9aa0b8", k=.9, n=520)
     dp, bp, tp, bb = Plane(), Plane(), Plane(), Plane(); dp.ink_k = 1.1
     an = dog(dp, 420, 880, 125, 35, 4, S34_L, S34_RD, body="fed15", collar="strip", pose="chin", ears="normal", eyes="up", look=(.6, -.8),
              lid=.2, pips="raised", mouth="closed", tail="down")
