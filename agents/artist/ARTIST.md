@@ -1629,3 +1629,10 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **Mask crops `x0 = xs.min() - 3` go negative at the frame edge** and slice to an empty mask (the crash surfaces far away, in D.dome). Clamp every crop start at 0.
 - **A full-width ink line (the counter rail's bottom edge) stacked on a multiplied shadow band scans as a black row.** Start the shadow below the ink and put a pale grout or highlight line under it.
 - **Garment details (buttons) must stop at the hem** (`bottom`), or they float below a chest-up torso.
+- **(Fish C, sent back v1)** Sizes from the 3D room made everyone small: the hero at r 160-170 showed 6+ head radii of body and read as a long mustard tube. Chest-up in 1080x1920 means r 200-265 for the lead (35-60 % of the width) with the head centre at y 680-860, and `bottom = (1990 - hy) / r` so the body always leaves the frame.
+- **(Fish C, sent back v1)** A beat the beats file keys (17's `slide`) must be DRAWN: I read the channel and then ignored it. Grep each shot's channels in motion_notes and give every one a picture.
+- **(Fish C, sent back v1)** A reaction swap on a small face (17 brows up) is invisible. Change the whole head: lift it (pitch 38 -> 12), wide eyes, o mouth, a hand coming in.
+- **(Fish C, sent back v1)** Marking a board above him: the face three-quarter TO the camera (yaw -18, pitch -16) and the arm up past the far side of the head. Tipping the face up to the board (pitch -36) and lifting the arm across it hides the face.
+- **(Fish C, sent back v1)** Straight top-down on four seated people shows crowns. A high three-quarter from the bench end (eye 2.45 m, 1.5 m below in front) shows the far faces tipped down and lets the near pair stand at the frame edges in three-quarter.
+- **(Fish C, sent back v1)** A projected lamp glow that lands on a face washes it out. Move the glow above the head (y < hy - 2.2 r) and drop its hot core (wsL(face=...)).
+- **(Fish C, sent back v1)** Arms with bend .1-.2 read as stiff straight tubes. Use .35-.45 for any arm reaching forward or onto a table.

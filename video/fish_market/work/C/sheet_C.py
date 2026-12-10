@@ -3,7 +3,7 @@ plus a black-rows scan and the mean brightness (V) of every part. Writes sheets/
 import os, glob, json, subprocess, sys
 import numpy as np, cv2
 ROOT = "/home/user/Blender-project/video/fish_market"
-PARTS = sorted(glob.glob(os.path.join(ROOT, "build/out/parts/p*.mp4")))
+PARTS = sorted(p for p in glob.glob(os.path.join(ROOT, "build/out/parts/p*.mp4")) if ".tmp" not in p)
 sys.path.insert(0, os.path.join(ROOT, "build"))
 import timeline as T
 tl = T.Timeline()

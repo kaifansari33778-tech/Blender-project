@@ -14,7 +14,7 @@ def flat_gate(rgb8, want_mask=False):
             if st[i, cv2.CC_STAT_AREA] > best: best = st[i, cv2.CC_STAT_AREA]; bm = lab_ == i
     return best / q.size * 100, bm
 def frame(f):
-    for p in sorted(glob.glob("/home/user/Blender-project/video/fish_market/build/out/parts/p*.mp4")):
+    for p in sorted(q for q in glob.glob("/home/user/Blender-project/video/fish_market/build/out/parts/p*.mp4") if ".tmp" not in q):
         a, b = [int(x) for x in os.path.basename(p)[1:-4].split("_")]
         if a <= f < b:
             raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "%.4f" % ((f - a) / 60), "-i", p, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout

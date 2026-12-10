@@ -567,6 +567,8 @@ S9_POSES = {"close_34R": (34, 0, dict(eyes="open", mouth="flat", brows="calm", l
             "smug": (0, 0, dict(eyes="half", lid=.3, mouth="smirk", brows="smug", look=(0, 0)))}
 def _s9_build(pose="close_34R", part="all"):
     far, soft = Plane(), Plane(); B.office_close_set(far, None or Plane(), S9_L, seed=9)
+    for y in range(0, 760, 34):      # venetian blinds over the bright windows (lead gate: the glass was one flat field)
+        far.stroke([(-40, y), (W + 40, y + 6)], 5, 5, "#7a9aa0", alpha=.22, taper=(0, 0)); far.stroke([(-40, y + 6), (W + 40, y + 12)], 2, 2, "#ffffff", alpha=.3, taper=(0, 0))
     hero = Plane(); hero.ink_k = 1.15
     Cm = CC(); hx, hy, r = 545, 960, 245      # chest-up (lead gate)
     bliss = H_(eyes="closed", mouth="o", brows="up", look=(0, -.3))      # sniffing: eyes shut, nose up, a little "o"
@@ -996,7 +998,13 @@ def _s15_set(far, front, L, ox, seed=15):
         x0, x1 = x0 - ox, x1 - ox
         if x1 < -60 or x0 > W + 60: continue
         fr = box_(x0 - 22, y0 - 22, x1 + 22, y1 + 30); form(far, fr, B.CAFE["frame"], light=L, ink=6, R=10, flat=.6)
-        B.rain_glass(far, (x0, y0, x1, y1), seed=seed + 31 * i, streaks=26, drops=180)
+        def town(pl, cm, x0=x0, x1=x1, y0=y0, y1=y1, i=i):     # the street across, soft through the rain (world-fixed shapes)
+            for k in range(5):
+                bx0 = x0 + (x1 - x0) * k / 5 - 10; bw = (x1 - x0) / 5 + 30; top = y0 + (y1 - y0) * (.25 + .12 * ((k * 7 + i * 3) % 4))
+                pl.flat(box_(bx0, top, bx0 + bw, y1), mix("#7a8898", "#4a5664", ((k + i) % 3) / 3), alpha=.55, clip=cm, blur=5)
+                for wy in range(int(top) + 40, int(y1) - 40, 90):
+                    pl.flat(box_(bx0 + 24, wy, bx0 + 60, wy + 40), "#d8e0c8" if (k + wy // 90) % 3 == 0 else "#9aa8b4", alpha=.5, clip=cm, blur=3)
+        B.rain_glass(far, (x0, y0, x1, y1), seed=seed + 31 * i, streaks=26, drops=180, blur_out=town)
         far.stroke([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], 10, 10, B.CAFE["frame"], taper=(0, 0))
         far.ink(box_(x0, y0, x1, y1), 5)
     for (a, b) in S15_PILLARS:         # flat pillars: the seams hide in these
@@ -1071,7 +1079,7 @@ def _s15_build(ox=0, sigh=False, part="all"):
             q = Cm.nb_quad(hx - 200, 1215, 270, -4, (0, .25)); Cm.notebook(p, q, S15_L, S15_RD, state="ring", view="cover", ink=6)
             B.mug(p, hx - 205, 1206, 108, col="#c4c8cc", L=S15_L, ink=5)
         Cm.hero(hero, hx, hy + 20, r, 25, 12, spec, S15_L, S15_RD, ink=13, bottom=5.5, w=1.15, hunch=.6,
-                arms=[dict(sh="near", hand=(hx + 130, hy + 205), bend=.4, hr=r * .32, before_head=False)], prop=None)
+                arms=[dict(sh="near", hand=(hx + 205, hy + 175), bend=.4, hr=r * .32, before_head=False)], prop=None)
         Cm.scarf_roll(hero, hx, hy + 20 + r * .6, r * .92, 25, S15_L, S15_RD, "#8e9096", ink=12)
         face_fill(hero, hx, hy + 20, r)
         nb(front)

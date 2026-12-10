@@ -60,7 +60,7 @@ def front_of(pt, t, soft=1.2):
     if soft: a = cv2.GaussianBlur(a, (0, 0), soft)
     return plane_of(pt["img"], a)
 
-def wsL(pt, tod="afternoon", k=1.0, haze=(150, 900), motes=None, beam=True, extra_glow=(), win=0.0, warm=.12):
+def wsL(pt, tod="afternoon", k=1.0, haze=(150, 900), motes=None, beam=True, extra_glow=(), win=0.0, warm=.12, face=None):
     """the depthlight pass for a workshop plate: glows on the lamps that are in frame (A's WS_LAMPS projected), the beam under the
     nearest one, haze, and for dusk a soft glow on the window"""
     cam = pt["cam"]; pts = []
@@ -73,7 +73,10 @@ def wsL(pt, tod="afternoon", k=1.0, haze=(150, 900), motes=None, beam=True, extr
     glow = []
     for i, (x, y, dd) in enumerate(pts):
         kk = k * (1.0 if i == 0 else .6)
-        glow += [(x, y, 520, col, .42 * kk, 1.25), (x, y, 110, (1, .92, .75), .6 * kk, 1.6)]
+        if face is not None and abs(x - face[0]) < face[2] * 1.6 and y > face[1] - face[2] * 2.2:
+            y = min(y, face[1] - face[2] * 2.2); glow += [(x, y, 380, col, .3 * kk, 1.25)]
+        else:
+            glow += [(x, y, 520, col, .42 * kk, 1.25), (x, y, 110, (1, .92, .75), .6 * kk, 1.6)]
     if win:
         x0, x1, y0, y1 = FC.WS_WIN; Pw = ((x0 + x1) / 2, (y0 + y1) / 2, FC.WZ)
         if cam.depth(Pw) > .2:
@@ -94,6 +97,8 @@ def wsL(pt, tod="afternoon", k=1.0, haze=(150, 900), motes=None, beam=True, extr
 
 def hero_sh(hx, hy, r, yaw, which="near", shrug=0.0):
     return FC._anchors(hx, hy, r, yaw, shrug)[which]
+
+def bot(hy, r): return (1990.0 - hy) / r + .3
 
 def rim_dir(hx, hy, src):
     v = np.array([src[0] - hx, src[1] - hy], float); v /= (np.linalg.norm(v) + 1e-6)
@@ -197,7 +202,7 @@ def clutch(p, who, hx, hy, r, yaw, spec, L, rd, nb_state="ring", view="cover", m
         else: FC.notebook(pp, nbq, L, rd, nb_state, view=view)
     fn = FC.hero if who == "hero" else (lambda *a, **kw: FC.person(a[0], who, *a[1:], **kw))
     kw = dict(look=look) if who == "hero" else {}
-    out = fn(p, hx, hy, r, yaw, 4, spec, L, rd, ink=12, bottom=bottom, shrug=.75 * (1 - .4 * reach), w=1.18,
+    out = fn(p, hx, hy, r, yaw, 4, spec, L, rd, ink=12, bottom=max(bottom, bot(hy, r)), shrug=.75 * (1 - .4 * reach), w=1.18,
              arms=[dict(a, front=False) for a in arms], prop=prop, **kw)
     # the ball hands over the book (sunk on its lower corners); the reaching one leaves it
     FC.ball(p, hL[0], hL[1] + 2, hr, L, rd)
@@ -233,13 +238,13 @@ def builders_low(mid, front, L, pt, work=False, blink=False, tod="afternoon", so
     C.robot(front, 250, yb + 10, 110, L, rd, eyes_on=True, yaw=.3)
     C.cardboard(front, 440, yb + 20, 100, L, rd, seed=3)
     tip = C.soldering_iron(front, 205, yb - 40, 95, -25, L, rd, hot=True)
-    FC.sleeve(front, (tx + tr * 1.0, ty + tr * 1.4), (205, yb - 40), L, rd, tr * .3, ink=10, col=FC.PAL["tinkerer_shirt"], shade="#7a3018", roll=.5, bend=.15)
-    FC.sleeve(front, (tx - tr * .9, ty + tr * 1.4), (110, yb + 40), L, rd, tr * .3, ink=10, col=FC.PAL["tinkerer_shirt"], shade="#7a3018", roll=.5, bend=-.1)
-    FC.sleeve(front, (mx + mr * .9, my + mr * 1.4), (400, yb - 8), L, rd, mr * .3, ink=9, col="#8a8e94", shade="#4a4e58", bend=-.12)
+    FC.sleeve(front, (tx + tr * 1.0, ty + tr * 1.4), (205, yb - 40), L, rd, tr * .3, ink=10, col=FC.PAL["tinkerer_shirt"], shade="#7a3018", roll=.5, bend=.38)
+    FC.sleeve(front, (tx - tr * .9, ty + tr * 1.4), (110, yb + 40), L, rd, tr * .3, ink=10, col=FC.PAL["tinkerer_shirt"], shade="#7a3018", roll=.5, bend=-.35)
+    FC.sleeve(front, (mx + mr * .9, my + mr * 1.4), (400, yb - 8), L, rd, mr * .3, ink=9, col="#8a8e94", shade="#4a4e58", bend=-.38)
     front.stroke([(330, yb - 6), (430, yb - 14)], 9, 9, "#e8c43a", taper=(0, 0))      # the maker's tape measure along the box
     hand = (560, yb - 30) if not work else (640, 700)
     FC.sleeve(front if not work else mid, (px + pr * 1.0, py + pr * 1.4), hand, L, rd, pr * .3, ink=10, col=FC.PAL["planner_denim"],
-              shade="#2a3a5a", roll=.62, bend=-.2 if not work else .35)
+              shade="#2a3a5a", roll=.62, bend=-.4 if not work else .4)
     if not work:
         FC.marker_2d(front, (hand[0] - 10, hand[1] + 6), (hand[0] + 40, hand[1] + 22), 14, L, rd)
     return tip
@@ -249,7 +254,7 @@ def _s16_build(work=False, blink=False, hero_blink=False):
     bg = plane_of(pt["img"]); mid = Plane(); front = Plane(); hero = Plane()
     tip = builders_low(mid, front, LF, pt, work=work, blink=blink)
     near = front_of(pt, T_BUILD)
-    hx, hy, r = 790, 700, 180
+    hx, hy, r = 775, 700, 215
     src = wsL(pt)["sun"]; rd = rim_dir(hx, hy, src)
     sp = HS(eyes="closed" if hero_blink else "open", lid=.06, brows="up", mouth="flat", mouth_w=.6, look=(-.25, 0), tilt=-3)
     clutch(hero, "hero", hx, hy, r, -24, sp, LF, rd, nb_state="ring")
@@ -301,43 +306,91 @@ def open_spread(p, quad, L, rd, img, thick=10):
     C.place_img(p, img, [tuple(v) for v in qq])
     p.ink(poly([tuple(map(float, v)) for v in qq]), 5)
 
-def _s17_build(write=1.0, brows=False, blink=False):
+def bench_clutter(p, L, rd, seed=17, y0=1180):
+    """the bench top below the notebook: a steel rule, pencils, a screwdriver, the glue gun, a coil of solder, wood shavings"""
+    rr = np.random.default_rng(seed)
+    p.multiply(ellipse(560, 1500, 700, 380), (.82, .72, .66), alpha=.45, blur=90)
+    rule = poly([(120, y0 + 140), (700, y0 + 60), (706, y0 + 100), (126, y0 + 180)])
+    form(p, rule, "#c8ccd4", light=L, shade="#5a5e68", core=.1, spec=(.5, 10), ink=6, R=4)
+    for k in range(24):
+        t = k / 24; x = 126 + t * 575; y = y0 + 178 - t * 80
+        p.stroke([(x, y), (x, y - (14 if k % 4 == 0 else 8))], 2, 2, "#2a2a30", alpha=.8, taper=(0, 0))
+    C.pencil(p, 640, y0 + 330, 900, y0 + 250, 14, L, rd)
+    C.pencil(p, 180, y0 + 420, 420, y0 + 470, 14, L, rd, col="#2a8a5a")
+    form(p, poly([(760, y0 + 470), (980, y0 + 560), (970, y0 + 584), (750, y0 + 494)]), "#c8ccd4", light=L, shade="#4a4e58", core=.1, spec=(.5, 8), ink=6, R=4)
+    form(p, poly([(640, y0 + 420), (770, y0 + 470), (750, y0 + 520), (620, y0 + 470)]), "#d8a020", light=L, shade="#7a5010", core=.1, ink=7, R=14)
+    C.glue_gun(p, 280, y0 + 600, 150, 160, L, rd, glow=False)
+    for k in range(3):
+        p.stroke([(860 + 44 * math.cos(t) * (1 - k * .2), y0 + 650 + 30 * math.sin(t) * (1 - k * .2)) for t in np.linspace(0, 6.1, 30)], 5, 5, "#9aa0a8", alpha=.9, taper=(0, 0))
+    for _ in range(26):      # pale wood shavings: small open curls
+        x, y = rr.uniform(60, 1020), rr.uniform(y0 + 40, 1880); s_ = rr.uniform(10, 24); a0 = rr.uniform(0, 6.28)
+        p.stroke([(x + s_ * math.cos(a0 + t) * (1 - t / 9), y + s_ * .6 * math.sin(a0 + t) * (1 - t / 9)) for t in np.linspace(0, 4.6, 14)],
+                 6, 3, "#f0d098", alpha=.9, taper=(.2, .5))
+        p.stroke([(x + s_ * math.cos(a0 + t) * (1 - t / 9), y + s_ * .6 * math.sin(a0 + t) * (1 - t / 9)) for t in np.linspace(0, 4.6, 14)],
+                 1.5, 1, "#8a5a2a", alpha=.6, taper=(.2, .5))
+
+def _s17_build(write=1.0, slide=0.0, brows=False, blink=False):
     pt = plate(*CAM17, tod="later", hide=("lampshade", "cord", "bulb"))
-    bg = plane_of(pt["img"]); fg = Plane(); faces = Plane()
-    src = (540, -200)
-    quad = [(240, 700), (850, 690), (900, 1060), (190, 1075)]
+    bg = plane_of(pt["img"]); fg = Plane(); faces = Plane(); props = Plane()
+    bench_clutter(props, LD, (0, -1, 0))
+    # the open notebook; on the slide (eased) it travels back across the bench to the hero (right and down, a small turn)
+    base = np.array([(220, 700), (830, 690), (880, 1060), (170, 1075)], float)
+    a = math.radians(8 * slide); Rm = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+    cen = base.mean(0); quad = [tuple(Rm @ (v - cen) + cen + np.array([150, 70]) * slide) for v in base]
     open_spread(fg, quad, LD, (0, -1, 0), C.spread_img("sketching", 900, 620, k=write))
-    # the planner's ball hand with the marker on the right page, sleeve from the top-left
-    hand = (560 + 200 * write, 820 + 90 * math.sin(write * 5))
-    FC.sleeve(fg, (360, 560), hand, LD, (0, -1, 0), 44, ink=10, col=FC.PAL["planner_denim"], shade="#2a3a5a", roll=.62, bend=-.15)
-    FC.marker_2d(fg, (hand[0] + 8, hand[1] + 20), (hand[0] + 40, hand[1] - 50), 16, LD, (0, -1, 0))
-    FC.ball(fg, hand[0], hand[1], 44, LD, (0, -1, 0))
+    if slide <= 0:
+        # the planner's ball hand with the marker on the right page
+        hand = (560 + 200 * write, 820 + 90 * math.sin(write * 5))
+        FC.sleeve(fg, (360, 560), hand, LD, (0, -1, 0), 46, ink=10, col=FC.PAL["planner_denim"], shade="#2a3a5a", roll=.62, bend=-.3)
+        FC.marker_2d(fg, (hand[0] + 8, hand[1] + 20), (hand[0] + 40, hand[1] - 50), 16, LD, (0, -1, 0))
+        FC.ball(fg, hand[0], hand[1], 46, LD, (0, -1, 0))
+    else:
+        # both his ball hands push the book across by its near edge
+        q = np.array(quad)
+        for t_ in (.35, .7):
+            h = tuple(q[0] + (q[3] - q[0]) * t_ + np.array([-10, 0]))
+            FC.sleeve(fg, (330 - 60 * (t_ > .5), 560), h, LD, (0, -1, 0), 46, ink=10, col=FC.PAL["planner_denim"], shade="#2a3a5a", roll=.62,
+                      bend=-.3 if t_ < .5 else .3)
+            FC.ball(fg, h[0], h[1], 46, LD, (0, -1, 0))
+    if brows:
+        # his hand comes in to take it
+        q = np.array(quad); h = tuple(q[1] + (q[2] - q[1]) * .3 + np.array([10, 0]))
+        FC.sleeve(fg, (860, 560), h, LD, (0, -1, 0), 46, ink=10, col=FC.PAL["hoodie"], shade=FC.PAL["hoodie_sh"], bend=.3)
+        FC.ball(fg, h[0], h[1], 46, LD, (0, -1, 0))
     eye = "closed" if blink else "open"
-    high_face(faces, "planner", 290, 400, 165, HS(eyes=eye, lid=.45, look=(.3, .7), brows="calm", mouth="flat"), LD, (0, 1, 0), flip=True)
-    high_face(faces, "hero", 790, 380, 165, HS(eyes=eye, lid=.1 if brows else .35, look=(-.3, .7), brows="up" if brows else "calm",
-                                                mouth="o" if brows else "flat"), LD, (0, 1, 0), flip=True, look="plain")
+    high_face(faces, "planner", 290, 400, 180, HS(eyes=eye, lid=.45, look=(.3, .7) if slide <= 0 else (.6, .3), brows="calm",
+                                                  mouth="flat" if slide <= 0 else "smile", mouth_w=.5), LD, (0, 1, 0))
+    if brows:     # the reaction: the head lifts, round eyes, brows high, a small o
+        high_face(faces, "hero", 790, 360, 190, HS(eyes="closed" if blink else "wide", lid=0, look=(-.2, .2), brows="up", mouth="o"), LD,
+                  (0, 1, 0), look="plain", pitch=12)
+    else:
+        high_face(faces, "hero", 790, 380, 180, HS(eyes=eye, lid=.4, look=(-.3, .8), brows="calm", mouth="flat"), LD, (0, 1, 0), look="plain")
     soft_rim(faces, (0, -1), 10, .5)
     Lp = wsL(pt, "later", beam=False, extra_glow=[(540, 100, 700, (1, .75, .5), .35, 1.2)])
-    return [(bg, dict(blur=1.5)), (fg, {}), (faces, {})], Lp, occl_of(faces, fg, k=(1, .5)), faces.a
+    return [(bg, dict(blur=1.5)), (props, {}), (fg, {}), (faces, {})], Lp, occl_of(faces, fg, k=(1, .5)), faces.a
 
 def _s17():
     g = {}
     for w in (.3, .5, .7, .85, 1.0):
         g["w%.2f" % w] = dict(write=w)
-    g["brows"] = dict(write=1.0, brows=True); g["brows_blink"] = dict(write=1.0, brows=True, blink=True); g["blink"] = dict(write=.5, blink=True)
-    return states("s17", _s17_build, g, (_s17_build, high_face, open_spread), "w1.00", median=42)
+    for sl in (.33, .66, 1.0):
+        g["s%.2f" % sl] = dict(slide=sl)
+    g["brows"] = dict(slide=1.0, brows=True); g["brows_blink"] = dict(slide=1.0, brows=True, blink=True); g["blink"] = dict(write=.5, blink=True)
+    return states("s17", _s17_build, g, (_s17_build, high_face, open_spread, bench_clutter), "w1.00", median=40)
 
 def shot17(c, f, st):
     S = _s17()
     w = chv(st, "notebook", "write", min(1.0, .3 + .7 * max(0, f - 1658) / 25.0))
-    sl = chv(st, "notebook", "slide", 0.0)
+    sl = chv(st, "notebook", "slide", U.prog(f, 1683, 12))
     if U.swapped(st, "hero", ("brows_up",), 1698, f):
         key = "brows_blink" if U.blink(st, "hero", f) else "brows"
+    elif sl > .05:
+        key = "s%.2f" % min((.33, .66, 1.0), key=lambda v: abs(v - sl))
     elif U.blink(st, "hero", f, (1674,)): key = "blink"
     else:
         key = "w%.2f" % min((.3, .5, .7, .85, 1.0), key=lambda v: abs(v - w))
     with U.cam(c, st):
-        C.put(c, S[key], dx=0, dy=-40 * U.ease_io(sl) if False else 0)
+        C.put(c, S[key])
 
 
 # ============================================================================================== SHOT 18
@@ -347,16 +400,16 @@ def _s18_build(dab=0, blink=False):
     bg = plane_of(pt["img"]); mid = Plane(); front = Plane(); hero = Plane(); work = Plane()
     builders_low(mid, front, LF, pt, tod="later")
     near = front_of(pt, T_BUILD)
-    hx, hy, r = 790, 760, 180
+    hx, hy, r = 770, 760, 215
     src = wsL(pt, "later")["sun"]; rd = rim_dir(hx, hy, src)
     sp = HS(eyes="closed" if blink else "open", lid=.4, brows="calm", mouth="smirk", smirk_side=1, look=(-.3, .9), mouth_w=.7, tilt=3)
-    part = (700, 1120); gun = (905, 1045 + 6 * dab)
+    part = (680, 1150); gun = (930, 1075 + 6 * dab)
     def hold_part(p, h): C.cardboard(p, h[0] - 10, h[1] - 50, 150, LF, rd, seed=8)
     def hold_gun(p, h):
         tip = C.glue_gun(p, h[0] - 8, h[1] - 8, 120, 200, LF, rd, glow=True)
         p.stroke([tip, (tip[0] - 4, tip[1] + 22), (tip[0] + 2, tip[1] + 40)], 5, 2, "#fff8e8", alpha=.85, taper=(0, .6))
     arms = [dict(sh="left", hand=part, bend=.25, hr=r * .3, hand_under=hold_part), dict(sh="right", hand=gun, bend=-.3, hr=r * .3, hand_under=hold_gun)]
-    a = FC.hero(hero, hx, hy, r, -16, 34, sp, LF, rd, ink=12, bottom=8, hunch=.7, w=1.15, look="builder", arms=arms, head_dy=22)
+    a = FC.hero(hero, hx, hy, r, -16, 34, sp, LF, rd, ink=12, bottom=bot(hy, r), hunch=.7, w=1.12, look="builder", arms=arms, head_dy=22)
     # tongue at the corner of the mouth (absorbed)
     mx, my = a["mouth"]; form(hero, ellipse(mx - r * .12, my + r * .03, r * .05, r * .045), "#e86a78", light=LF, shade="#9a2a3a", core=.2, ink=3, R=4)
     # his open notebook on the near bench corner beside him
@@ -386,7 +439,7 @@ CAM19 = ((2.2, 1.3, 0.5), (3.3, 1.75, 3.6), 760)
 def _s19_build(look=(0, 0), turn=0.0, shrug=0.0, blink=False):
     pt = plate(*CAM19, tod="later")
     bg = plane_of(pt["img"]); hero = Plane(); near = Plane()
-    hx, hy, r = 545, 650, 235
+    hx, hy, r = 545, 700, 265
     src = wsL(pt, "later")["sun"]; rd = rim_dir(hx, hy, src)
     yaw = lerp(32, 3, turn) - 6 * shrug
     if turn > .5:
@@ -395,14 +448,17 @@ def _s19_build(look=(0, 0), turn=0.0, shrug=0.0, blink=False):
         sp = HS(eyes="closed" if blink else "happy", brows="calm", mouth="smile", look=(.3, .6), mouth_w=.7)
     else:
         sp = HS(eyes="closed" if blink else "open", lid=.12, brows="raised" if look[1] < -.3 else "calm", mouth="flat", look=look, mouth_w=.6)
-    gun = (790, 1000 - 30 * shrug)
+    gun = (815, 1080 - 30 * shrug)
     def hold(p, h): C.glue_gun(p, h[0] - 10, h[1] - 10, 130, 30, LF, rd, glow=True)
     arms = [dict(sh="right", hand=gun, bend=.25, hr=r * .3, hand_under=hold)]
-    FC.hero(hero, hx, hy, r, yaw, 2 - 4 * turn, sp, LF, rd, ink=14, bottom=7, w=1.12, look="builder", arms=arms, shrug=.6 * shrug)
+    FC.hero(hero, hx, hy, r, yaw, 2 - 4 * turn, sp, LF, rd, ink=14, bottom=bot(hy, r), w=1.1, look="builder", arms=arms, shrug=.6 * shrug)
     # the tinkerer's shoulder soft at the near left edge (rust boiler shirt, her ponytail tip)
-    FC.person(near, "tinkerer", -230, 700, 250, 70, 6, HS(), LF, (1, -.5, 0), ink=10, bottom=7, head=False)
+    # the bench's shadow and the lamp's falloff across the hoodie's lower half (the pocket read as one flat block)
+    hm = hero.a.copy()
+    hero.multiply(ellipse(hx - r * .5, hy + r * 4.4, r * 1.5, r * .9), (.74, .64, .56), alpha=.7, blur=70, clip=hm)
+    FC.person(near, "tinkerer", -230, 700, 250, 70, 6, HS(), LF, (1, -.5, 0), ink=10, bottom=bot(700, 250), head=False)
     soft_rim(hero, (.3, -1), 14, .8)
-    Lp = wsL(pt, "later", k=.75, haze=(150, 700))
+    Lp = wsL(pt, "later", k=.4, haze=(150, 600), face=(hx, hy, r))
     return [(bg, dict(blur=6.0)), (hero, {}), (near, dict(blur=10.0))], Lp, occl_of(hero), hero.a
 
 S19_KEYS = {"ahead": dict(), "down": dict(look=(.35, .95)), "up": dict(look=(.05, -.95)), "up_blink": dict(look=(.05, -.95), blink=True),
@@ -441,17 +497,17 @@ def _s20_build(gest=False, mouth="talk", pmouth="talk", blink=False):
     bg = plane_of(pt["img"]); back = Plane(); hero = Plane(); edge = Plane()
     src = (540, -100)
     # the planner at the board, behind-right, smaller
-    px, py, pr = 800, 540, 100; rd = rim_dir(px, py, src)
-    ph = (px + pr * 1.35, py - pr * .05) if gest else (px + pr * .9, py + pr * 3.0)
-    FC.person(back, "planner", px, py, pr, -32, 0, HS(lid=.15, brows="raised", mouth=pmouth, look=(-.4, 0)), LF, rd, ink=10, bottom=7,
-              arms=[dict(sh="right", hand=ph, bend=-.45 if gest else .1, hr=pr * .32, hold=palm if gest else None)])
+    px, py, pr = 790, 540, 108; rd = rim_dir(px, py, src)
+    ph = (px - pr * 1.45, py - pr * .05) if gest else (px - pr * .9, py + pr * 3.0)
+    FC.person(back, "planner", px, py, pr, -32, 0, HS(lid=.15, brows="raised", mouth=pmouth, look=(-.4, 0)), LF, rd, ink=10, bottom=bot(py, pr),
+              arms=[dict(sh="left", hand=ph, bend=.45 if gest else -.25, hr=pr * .32, hold=palm if gest else None)])
     # the hero near-left, explaining toward the maker at the right edge
-    hx, hy, r = 400, 660, 168; rd = rim_dir(hx, hy, src)
+    hx, hy, r = 360, 720, 205; rd = rim_dir(hx, hy, src)
     hh = (hx + r * 1.35, hy - r * .05) if gest else (hx + r * .9, hy + r * 3.1)
     sp = HS(eyes="closed" if blink else "open", lid=.12, brows="raised", mouth=mouth, look=(.5, 0), mouth_w=.75)
-    FC.hero(hero, hx, hy, r, 30, 0, sp, LF, rd, ink=13, bottom=7.5, look="builder", arms=[dict(sh="right", hand=hh, bend=-.45 if gest else .12, hr=r * .3, hold=palm if gest else None)])
+    FC.hero(hero, hx, hy, r, 30, 0, sp, LF, rd, ink=13, bottom=bot(hy, r), w=1.1, look="builder", arms=[dict(sh="right", hand=hh, bend=-.45 if gest else .3, hr=r * .3, hold=palm if gest else None)])
     # the maker at the right edge, listening: orange beanie, cheek, ear (never the bare back of the head)
-    FC.person(edge, "maker", 1040, 760, 175, -66, 4, HS(lid=.2, look=(-.6, 0), mouth="flat"), LF, (-.4, -1, 0), ink=11, bottom=7)
+    FC.person(edge, "maker", 1040, 820, 185, -66, 4, HS(lid=.2, look=(-.6, 0), mouth="flat"), LF, (-.4, -1, 0), ink=11, bottom=bot(820, 185))
     soft_rim(hero, (.2, -1), 13, .8); soft_rim(back, (.2, -1), 9, .55)
     Lp = wsL(pt, "later", k=1.0, haze=(150, 800))
     return [(bg, dict(blur=3.0)), (back, dict(blur=1.6)), (hero, {}), (edge, dict(blur=5.0))], Lp, occl_of(hero, back, edge, k=(1, .6, .8)), np.maximum(hero.a, edge.a)
@@ -486,19 +542,19 @@ def _s21_build(fold=1, blink=False):
     roll = .62 if fold == 1 else .46
     def roll_arms(hx, hy, r, sg, ax):
         sh = hero_sh(hx, hy, r, 0, "left" if sg > 0 else "right")
-        hand = (hx + sg * r * 1.15, hy + r * 3.0)
+        hand = (hx + sg * r * 1.35, hy + r * 2.8)
         rp = (sh[0] + (hand[0] - sh[0]) * roll, sh[1] + (hand[1] - sh[1]) * roll)
-        return [dict(sh="left" if sg > 0 else "right", hand=hand, bend=.25 * sg, hr=r * .3, roll=roll),
-                dict(sh="right" if sg > 0 else "left", hand=(rp[0] + sg * r * .05, rp[1] - r * .12), bend=-.35 * sg, hr=r * .3, roll=.5)]
+        return [dict(sh="left" if sg > 0 else "right", hand=hand, bend=.42 * sg, hr=r * .3, roll=roll),
+                dict(sh="right" if sg > 0 else "left", hand=(rp[0] + sg * r * .05, rp[1] - r * .12), bend=-.45 * sg, hr=r * .3, roll=.5)]
     # the tinkerer behind-left, the same roll on her sleeve
-    tx, ty, tr = 340, 420, 112
+    tx, ty, tr = 300, 430, 130
     FC.person(back, "tinkerer", tx, ty, tr, 18, 34, HS(eyes="closed" if blink else "open", lid=.4, look=(.3, .9)), LD, (0, -1, 0), ink=10,
-              bottom=7, arms=roll_arms(tx, ty, tr, 1, 0))
+              bottom=bot(ty, tr), arms=roll_arms(tx, ty, tr, 1, 0))
     C.robot(back, 150, 980, 120, LD, (0, -1, 0), eyes_on=True, yaw=.4)
     C.soldering_iron(back, 120, 1130, 90, 10, LD, (0, -1, 0), hot=True)
     # the hero near-right, looking down at his forearm while rolling the second sleeve
-    hx, hy, r = 720, 600, 160
-    FC.hero(hero, hx, hy, r, -22, 36, HS(lid=.4, look=(-.1, .95), brows="calm", mouth="flat", mouth_w=.6), LD, (0, -1, 0), ink=12, bottom=8, look="builder",
+    hx, hy, r = 700, 640, 200
+    FC.hero(hero, hx, hy, r, -22, 36, HS(lid=.4, look=(-.1, .95), brows="calm", mouth="flat", mouth_w=.6), LD, (0, -1, 0), ink=12, bottom=bot(hy, r), w=1.08, look="builder",
             arms=roll_arms(hx, hy, r, 1, 0))
     soft_rim(hero, (0, -1), 12, .6); soft_rim(back, (0, -1), 9, .5)
     Lp = wsL(pt, "later", beam=False, extra_glow=[(540, 60, 700, (1, .75, .5), .35, 1.2)])
@@ -529,17 +585,17 @@ def board_pt(cam, u, v):
 def _s22_build(up=False, wide=0.0, blink=False):
     pt = plate(*CAM22, tod="later", cy=430)
     bg = plane_of(pt["img"]); hero = Plane(); edge = Plane()
-    hx, hy, r = 470, 800, 165
+    hx, hy, r = 360, 860, 205
     src = wsL(pt, "later")["sun"]; rd = rim_dir(hx, hy, src)
     cx, cy = board_pt(pt["cam"], *_BOX)
     sp = HS(eyes="closed" if blink else ("wide" if wide > .5 else "open"), lid=lerp(.15, 0, wide), brows="up" if wide > .5 else "raised",
-            mouth="o" if wide > .5 else "flat", look=(.5, -1.0), mouth_w=.6)
-    hand = (cx + 90, cy + 120) if up else (hx + r * 1.2, hy + r * 3.2)
+            mouth="o" if wide > .5 else ("smile" if up else "flat"), look=(.55, -.85), mouth_w=.55)
+    hand = (max(cx + 110, hx + r * 1.55), cy + 140) if up else (hx + r * 1.2, hy + r * 3.0)
     def mk(p, h):
         if up: FC.marker_2d(p, (h[0] - 10, h[1] + 30), (h[0] + 20, h[1] - 50), 18, LF, rd)
-    FC.hero(hero, hx, hy, r, 30, -36, sp, LF, rd, ink=13, bottom=7.5, look="builder",
-            arms=[dict(sh="right", hand=hand, bend=-.25 if up else .1, hr=r * .3, hold=mk if up else None, roll=.55, before_head=not up)])
-    FC.person(edge, "planner", -60, 900, 200, 60, 10, HS(), LF, (1, -.5, 0), ink=10, bottom=7)
+    FC.hero(hero, hx, hy, r, -18, -16, sp, LF, rd, ink=13, bottom=bot(hy, r), w=1.1, look="builder",
+            arms=[dict(sh="right", hand=hand, bend=.3 if up else .25, hr=r * .3, hold=mk if up else None, roll=.55)])
+    FC.person(edge, "planner", 1130, 960, 210, -60, 10, HS(), LF, (-1, -.5, 0), ink=10, bottom=bot(960, 210), head=False)
     soft_rim(hero, (.3, -1), 13, .8)
     Lp = wsL(pt, "later", haze=(200, 900))
     return [(bg, dict(blur=1.6)), (hero, {}), (edge, dict(blur=9.0))], Lp, occl_of(hero), hero.a
@@ -593,36 +649,40 @@ def top_person(p, who, hx, hy, r, L, rd, ang, spec, chin=False, arms_to=(), roll
     t2 = FC.roll_plane(tmp, ang, hx, hy)
     al = t2.a[..., None]; p.rgb = p.rgb * (1 - al) + t2.rgb; p.a = p.a + t2.a * (1 - p.a)
 
+CAM23B = ((2.9, 2.45, -.2), (2.9, .95, 2.6), 900)
+
 def _s23_build(prub=False, hrub=False, cyc=0):
-    pt = plate(*CAM23, tod="later", hide=("lampshade", "cord", "bulb"))
-    bg = plane_of(pt["img"]); far = Plane(); near = Plane()
-    rd = (0, -1, 0); L = (-.2, -.4, .9)
-    eye = HS(lid=.5, look=(0, .9))
-    # across the bench at the top: the tinkerer and the maker leaning in (shoulders behind their heads), hands on the work
-    for (who, x, y, r, hands) in (("tinkerer", 300, 360, 118, ((230, 590 - 30 * cyc), (400, 610))), ("maker", 780, 350, 116, ((690, 600), (870, 590 + 30 * cyc)))):
-        high_face(far, who, x, y, r, eye, L, rd, pitch=28)
-        for hx_, hy_ in hands:
-            sh = (x + (hx_ - x) * .6, y - r * .1)
-            FC.sleeve(far, sh, (hx_, hy_), L, rd, r * .3, ink=10, col=FC.OUTFIT[who]["top"], shade=mix(FC.OUTFIT[who]["top"], "#000000", .45), roll=.5, bend=.1)
-            FC.ball(far, hx_, hy_, r * .3, L, rd)
-    # the near side at the bottom: the planner and the hero, heads bowed over the bench, faces tipped down (seen from above)
-    def chin_ball(hx, hy, r, pitch):
-        def fn(p):
-            x, y, _ = FC.on_ball(hx, hy, r, 0, -66, 0, pitch); FC.ball(p, x + r * .1, y + r * .22, r * .3, L, rd)
-        return fn
-    for (who, x, y, r, rub, side) in (("planner", 300, 1180, 126, prub, 1), ("hero", 780, 1190, 130, hrub, -1)):
-        sp = HS(lid=.5, look=(0, .9), brows="raised" if rub else "calm", mouth="flat")
-        arms = [dict(sh="left", hand=(x - r * .5, y - r * 1.9), bend=.3, hr=r * .3, roll=.55 if who != "planner" else .62)]
-        if not rub: arms.append(dict(sh="right", hand=(x + r * .6, y - r * 2.0), bend=-.3, hr=r * .3, roll=.55 if who != "planner" else .62))
+    """high three-quarter from the near end, over the bench: the tinkerer and the maker across it (faces tipped down, readable), the
+    planner near-left and the hero near-right in three-quarter, each at their work; nobody looks at him"""
+    pt = plate(*CAM23B, tod="later", hide=("lampshade", "cord", "bulb"))
+    bg = plane_of(pt["img"]); far = Plane(); near = Plane(); work = Plane()
+    src = (540, -200); L = (-.25, -.35, .9)
+    for (who, x, y, r, yw, hands) in (("tinkerer", 330, 520, 140, 20, ((250, 900 - 20 * cyc), (430, 930))),
+                                       ("maker", 760, 500, 136, -20, ((660, 920), (850, 900 + 20 * cyc)))):
+        rd = rim_dir(x, y, src)
+        arms = [dict(sh="left", hand=hands[0], bend=.4, hr=r * .3, roll=.5), dict(sh="right", hand=hands[1], bend=-.4, hr=r * .3, roll=.5)]
+        FC.person(far, who, x, y, r, yw, 30, HS(lid=.45, look=(0, .9), mouth="flat"), L, rd, ink=10, bottom=bot(y, r), arms=arms)
+    C.robot(work, 340, 960, 120, L, (0, -1, 0), eyes_on=True, yaw=.3)
+    C.cardboard(work, 760, 960, 120, L, (0, -1, 0), seed=4)
+    near_b = front_of(pt, 2.2)
+    for (who, x, y, r, yw, rub) in (("planner", 230, 1060, 175, 38, prub), ("hero", 850, 1070, 180, -38, hrub)):
+        rd = rim_dir(x, y, src); sg = 1 if yw > 0 else -1
+        sp = HS(lid=.45 if not rub else .3, look=(.3 * sg, .8) if not rub else (.4 * sg, .5), brows="raised" if rub else "calm", mouth="flat")
+        work_h = (x + sg * r * 1.5, y + r * 2.3)
+        if rub:
+            cxb, cyb, _ = FC.on_ball(x, y, r, 0, -72, yw, 24)
+            arms = [dict(sh="near", hand=work_h, bend=-.35 * sg, hr=r * .3, roll=.55),
+                    dict(sh="far", hand=(cxb - sg * r * .25, cyb + r * .2), bend=.5 * sg, hr=r * .3, roll=.55, before_head=False)]
         else:
-            cxb, cyb, _ = FC.on_ball(x, y, r, 0, -70, 0, 44)
-            arms.append(dict(sh="right", hand=(cxb + r * .42, cyb + r * .12), bend=-.5, hr=r * .28, before_head=False))
+            arms = [dict(sh="near", hand=work_h, bend=-.35 * sg, hr=r * .3, roll=.55),
+                    dict(sh="far", hand=(x - sg * r * .2, y + r * 2.6), bend=.4 * sg, hr=r * .3, roll=.55)]
         kw = dict(look="builder") if who == "hero" else {}
         fn = FC.hero if who == "hero" else (lambda *a, **k: FC.person(a[0], "planner", *a[1:], **k))
-        fn(near, x, y, r, 0, 44, sp, L, rd, ink=11, bottom=6, hunch=.6, arms=arms, **kw)
-    soft_rim(far, (0, -1), 8, .4); soft_rim(near, (0, -1), 8, .4)
-    Lp = wsL(pt, "later", beam=False, extra_glow=[(540, 760, 520, (1, .78, .5), .3, 1.3)])
-    return [(bg, dict(blur=1.2)), (far, {}), (near, {})], Lp, occl_of(far, near), np.maximum(far.a, near.a)
+        fn(near, x, y, r, yw, 24, sp, L, rd, ink=12, bottom=bot(y, r), w=1.05, arms=arms, **kw)
+    soft_rim(far, (0, -1), 8, .5); soft_rim(near, (0, -1), 11, .6)
+    Lp = wsL(pt, "later", beam=False, extra_glow=[(540, 700, 560, (1, .78, .5), .3, 1.3)])
+    return [(bg, dict(blur=1.6)), (far, dict(blur=.8)), (near_b, dict(blur=1.0)), (work, {}), (near, {})], Lp, occl_of(near, far, k=(1, .7)), \
+        np.maximum(near.a, far.a * .7)
 
 def _s23():
     g = {"base": dict(), "base_c": dict(cyc=1), "prub": dict(prub=True), "both": dict(prub=True, hrub=True)}
@@ -644,7 +704,7 @@ CAM25 = ((3.05, 1.32, 2.2), (2.95, 1.5, 5.6), 900)
 def _s25_build(k=0.0, blink=False):
     pt = plate(*CAM25, tod="dusk")
     bg = plane_of(pt["img"]); hero = Plane(); far = Plane()
-    hx, hy, r = 500, 650, 158
+    hx, hy, r = 440, 680, 200
     src = wsL(pt, "dusk")["sun"]; rd = rim_dir(hx, hy, src)
     # two builders small at the far end, soft, still working
     for (x, y, rr, who, yw) in ((850, 840, 58, "planner", -40), (960, 860, 54, "tinkerer", -60)):
@@ -657,8 +717,8 @@ def _s25_build(k=0.0, blink=False):
     h1 = lp((700, 990), (650, 1150), k); h2 = lp((790, 790), (840, 1120), k)
     def prop(p):
         if k < .5: FC.notebook(p, quad, LF, rd, "sketched", view=view)
-    sp = HS(eyes="closed" if blink else "open", lid=.35, brows="calm", mouth="flat", look=(.5, lerp(.5, .9, k)), mouth_w=.55)
-    FC.hero(hero, hx, hy, r, 66, lerp(14, 30, k), sp, LF, rd, ink=12, bottom=9, look="builder", hunch=.3 + .2 * k,
+    sp = HS(eyes="closed" if blink else "open", lid=.3, brows="calm", mouth="flat" if k < .5 else "smile", look=(.6, lerp(.55, .9, k)), mouth_w=.5)
+    FC.hero(hero, hx, hy, r, 38, lerp(10, 26, k), sp, LF, rd, ink=12, bottom=bot(hy, r), w=1.08, look="builder", hunch=.3 + .2 * k,
             arms=[dict(sh="far", hand=h2, bend=-.15, hr=r * .3, front=False), dict(sh="near", hand=h1, bend=.2, hr=r * .3)], prop=prop)
     soft_rim(hero, (.6, -.8), 16, .9)
     near = front_of(pt, 2.15)
@@ -726,14 +786,14 @@ def _s27_build(turn=0.0, blink=False, pupil=0.0):
         rd = rim_dir(x, y, src)
         hand = (x - rr * 1.2, y + rr * 3.6)
         FC.person(back, who, x, y, rr, yw, 26, HS(lid=.4, look=(-.3, .9), mouth="smile" if who == "planner" else "flat", mouth_w=.5), LF, rd,
-                  ink=10, bottom=6, arms=[dict(sh="left", hand=hand, bend=.2, hr=rr * .3, roll=.5)])
+                  ink=10, bottom=bot(y, rr), arms=[dict(sh="left", hand=hand, bend=.4, hr=rr * .3, roll=.5)])
         if prop == "iron": C.soldering_iron(back, hand[0] - 10, hand[1] + 10, 80, -20, LF, rd, hot=True)
         else: FC.pencil_2d(back, (hand[0] - 30, hand[1] + 10), (hand[0] + 20, hand[1] - 30), 10, LF, rd)
-    hx, hy, r = 330, 650, 158; rd = rim_dir(hx, hy, src)
+    hx, hy, r = 320, 720, 205; rd = rim_dir(hx, hy, src)
     yaw = lerp(-6, 42, turn)
     sp = HS(eyes="closed" if blink else "open", lid=.15, brows="calm", mouth="flat" if turn < .5 else "smile", mouth_w=.5,
             look=(lerp(.0, .6, max(turn, pupil)), lerp(.1, 0, turn)))
-    FC.hero(hero, hx, hy, r, yaw, lerp(10, 2, turn), sp, LF, rd, ink=12, bottom=9, look="builder",
+    FC.hero(hero, hx, hy, r, yaw, lerp(10, 2, turn), sp, LF, rd, ink=12, bottom=bot(hy, r), w=1.08, look="builder",
             arms=[dict(sh="right", hand=(hx + r * 1.3, hy + r * 3.4), bend=.15, hr=r * .3, roll=.55)])
     soft_rim(hero, (.4, -1), 14, .85); soft_rim(back, (.2, -1), 9, .6)
     Lp = wsL(pt, "dusk", k=1.1, win=1.0)
@@ -807,9 +867,9 @@ def _s28_build(hands=0.0, blink_h=False, blink_p=False):
         FC.sleeve(hands_p, sh, hp, L, rd, 42, ink=10, col=col, shade=shd, roll=roll, bend=.12)
         FC.pencil_2d(hands_p, (hp[0] - 16, hp[1] + 26), (hp[0] + 30, hp[1] - 50), 11, L, rd)
         FC.ball(hands_p, hp[0], hp[1], 42, L, rd)
-    high_face(faces, "hero", 330, 300, 128, HS(eyes="closed" if blink_h else "open", lid=.4, look=(.2, .9), brows="sad", mouth="smile", mouth_w=.45),
+    high_face(faces, "hero", 300, 330, 192, HS(eyes="closed" if blink_h else "open", lid=.4, look=(.2, .9), brows="sad", mouth="smile", mouth_w=.45),
               L, rd, flip=True)
-    high_face(faces, "planner", 720, 290, 122, HS(eyes="closed" if blink_p else "open", lid=.45, look=(-.2, .9), mouth="flat"), L, rd, flip=True)
+    high_face(faces, "planner", 770, 320, 186, HS(eyes="closed" if blink_p else "open", lid=.45, look=(-.2, .9), mouth="flat"), L, rd, flip=True)
     soft_rim(faces, (0, -1), 10, .5)
     Lp = wsL(pt, "dusk", beam=False, extra_glow=[(540, 120, 760, (1, .7, .45), .4, 1.2), (540, 900, 700, (1, .85, .6), .18, 1.4)])
     return [(bg, dict(blur=2.0)), (book, {}), (hands_p, {}), (faces, {})], Lp, occl_of(faces, hands_p, book, k=(1, .8, .3)), \
@@ -830,7 +890,7 @@ def shot28(c, f, st):
     with U.cam(c, st):
         C.put(c, S[key])
         if key.startswith("h1") or key == "blink_p":     # the new lines under the three pencils (write-on, quiet)
-            pnt = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap, StrokeWidth=4.5)
+            pnt = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap, StrokeWidth=8.5)
             for (x0, y0, ln, col) in ((610, 790, 150, (.2, .26, .5)), (690, 900, 160, (.6, .22, .14)), (600, 1000, 150, (.25, .2, .18))):
                 pa = skia.Path(); n = max(1, int(24 * w))
                 for i in range(n + 1):
@@ -846,16 +906,16 @@ TIP29 = (585, 1040)
 def _s29_build(smile=0.0, blink=False):
     pt = plate(*CAM29, tod="dusk")
     bg = plane_of(pt["img"]); hero = Plane(); her = Plane(); work = Plane()
-    hx, hy, r = 650, 640, 168
+    hx, hy, r = 660, 700, 205
     src = wsL(pt, "dusk")["sun"]; rd = rim_dir(hx, hy, src)
     sp = HS(eyes="closed" if blink else ("happy" if smile > .6 else "open"), lid=lerp(.4, .3, smile), look=(-.3, .9), brows="calm",
             mouth="smile" if smile > .3 else "flat", mouth_w=lerp(.5, .65, smile))
-    FC.hero(hero, hx, hy, r, -30, 30, sp, LF, rd, ink=12, bottom=9, look="builder", hunch=.35,
+    FC.hero(hero, hx, hy, r, -30, 30, sp, LF, rd, ink=12, bottom=bot(hy, r), w=1.08, look="builder", hunch=.35,
             arms=[dict(sh="left", hand=(TIP29[0] + 40, TIP29[1] - 40), bend=-.2, hr=r * .3, roll=.55)])
     # the iron in his hand, her ball hand over his
     C.soldering_iron(work, TIP29[0] + 40, TIP29[1] - 40, 120, -150, LF, rd, hot=True)
     # her near shoulder, cheek, ear, goggles strap and ponytail at the left edge (never an egg), then her hand over his
-    FC.person(her, "tinkerer", 150, 680, 215, 72, 22, HS(lid=.4, look=(.6, .9), mouth="smile", mouth_w=.4), LF, (.6, -1, 0), ink=11, bottom=8)
+    FC.person(her, "tinkerer", 150, 680, 215, 72, 22, HS(lid=.4, look=(.6, .9), mouth="smile", mouth_w=.4), LF, (.6, -1, 0), ink=11, bottom=bot(680, 215))
     FC.sleeve(her, (300, 1000), (TIP29[0] + 60, TIP29[1] - 70), LF, (1, -.3, 0), 52, ink=11, col=FC.PAL["tinkerer_shirt"], shade="#7a3018", roll=.7, bend=-.12)
     FC.ball(her, TIP29[0] + 60, TIP29[1] - 70, 52, LF, (1, -.3, 0))
     # (her body was drawn first, below)
@@ -895,21 +955,21 @@ def _s31_build(reach=0.0, blink=False):
     for (who, x, y, rr, yw) in (("planner", 520, 820, 64, -20), ("maker", 660, 850, 58, 20)):
         FC.person(mid, who, x, y, rr, yw, 24, HS(lid=.4, look=(0, .9)), LF, rim_dir(x, y, src), ink=8, bottom=5)
     # the hero behind-right, across the bench corner, leaning on it, sliding the pencil across the wood toward her, smiling
-    hx, hy, r = 790, 640, 122; rd = rim_dir(hx, hy, src)
+    hx, hy, r = 810, 620, 150; rd = rim_dir(hx, hy, src)
     FC.hero(hero, hx, hy, r, -30, 14, HS(lid=.2, look=(-.6, .5), brows="calm", mouth="smile", mouth_w=.65, eyes="happy" if reach > .5 else "open"),
-            LF, rd, ink=12, bottom=7, look="builder", lean=-14, w=1.1)
+            LF, rd, ink=12, bottom=bot(hy, r), look="builder", lean=-14, w=1.1)
     FC.sleeve(front, hero_sh(hx, hy, r, -30, "left"), (PEN31[0] + 70, PEN31[1] - 10), LF, rd, r * .3, ink=12, roll=.55, bend=-.2)
     near = front_of(pt, 1.75)
     FC.pencil_2d(front, (PEN31[0] - 70, PEN31[1] + 8), (PEN31[0] + 60, PEN31[1] - 6), 14, LF, rd)
     FC.ball(front, PEN31[0] + 70, PEN31[1] - 12, r * .3, LF, rd)
     # the newcomer near-left: the frame-1 statue mirrored, her own plain notebook (the back cover: no words)
-    nx, ny, nr = 330, 650, 165; rdn = rim_dir(nx, ny, src)
+    nx, ny, nr = 320, 690, 200; rdn = rim_dir(nx, ny, src)
     sp = HS(eyes="closed" if blink else "open", lid=.05, brows="up" if reach < .5 else "raised", mouth="flat" if reach < .5 else "smile",
             mouth_w=.5, look=(.3, .1) if reach < .3 else (.5, .7))
     clutch(her, "newcomer", nx, ny, nr, 22, sp, LF, rdn, nb_state="clean", view="plain", mirror=True, reach=reach,
            reach_to=(PEN31[0] - 95, PEN31[1] - 25))
     soft_rim(her, (.2, -1), 13, .75); soft_rim(hero, (-.2, -1), 12, .75)
-    Lp = wsL(pt, "dusk", k=1.15, win=1.0, motes=(150, 300, 900, 1000))
+    Lp = wsL(pt, "dusk", k=.8, win=1.0, motes=(150, 300, 900, 1000), face=(nx, ny, nr))
     return [(bg, dict(blur=2.2)), (mid, dict(blur=2.5)), (hero, dict(blur=.5)), (near, dict(blur=.8)), (front, dict(blur=.4)), (her, {})], Lp, \
         occl_of(her, hero, mid, k=(1, 1, .5)), np.maximum(her.a, hero.a)
 
