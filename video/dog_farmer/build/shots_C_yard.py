@@ -175,7 +175,7 @@ def shot26(c, f, st):
 def s27_build(pose="snap"):
     r = yard("OTS_FARMER_HIGH", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
     bg = bg_of(r); bg.multiply(poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)]), (.7, .72, .85), alpha=.5)
-    floor_detail(bg, 700, 27, n=1600, k=.8); band_shadow(bg, 1150, 1700, .45)
+    floor_detail(bg, 360, 27, n=2400, k=1.0); band_shadow(bg, 1150, 1700, .45)
     fp = Plane(); dp = Plane(); hp = Plane()
     snap = pose == "snap"
     hx, hy, r_ = 820, 250, 200
@@ -219,7 +219,8 @@ def shot27(c, f, st):
 def s35_build(pose="up"):
     r = yard("CRATE_SIDE", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
     bg = bg_of(r); floor_detail(bg, 1150, 35, n=2200, k=1.3)
-    night_wash(bg, (-200, -200, 1280, 560), a=.42, seed=351, n=70)       # moonlit sky haze: the plate is flat black up there
+    for i, yy in enumerate(range(-60, 620, 85)):                            # moonlit sky: banded haze, lighter toward the hills, never one flat field
+        bg.add(poly([(-60, yy), (1140, yy), (1140, yy + 85), (-60, yy + 85)]), (.22 + i * .02, .26 + i * .025, .46 + i * .03), alpha=.25 + i * .04, blur=30)       # moonlit sky haze: the plate is flat black up there
     dp = Plane(); cp = Plane(); hp = Plane()
     DC.dog(dp, 720, 640, 95, yaw=25, pitch=4, L=LF, rd=rdir(720, 640, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .5))
     run = run_of(r)

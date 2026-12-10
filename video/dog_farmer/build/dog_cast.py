@@ -26,6 +26,8 @@ CHANGES (newest last; every edit to this file changes its hash, so B and C re-ba
                        dog() returns head (x, y, px), eyes; NEW hand() (lone ball hand, sleeve from the edge, bandage); Farmyard.render
                        returns run (the run's own plane, pre-light-pass) and ground_depth; run sides can be skipped by name; EVENING_LOCK
                        re-aimed (lamp ~ (570, 400), step ~ (560, 860)); bone() redrawn as a sawn raw knuckle; ears a little wider.
+  A 2026-12-10 v1.2    KEN_IN_LOW refit (lamp over the kneeling farmer, step below); softer yard ground noise; litter only past depth
+                       .9 m (straw) / 1.5 m (pebbles), no tufts on the step; wall stones drawn as polygons. No API change.
 
 API TO BUILD (A; names fixed by the shot list, shotlist_full.json + artist_requests.md):
   farmer(p, hx, hy, r, yaw, pitch, spec, L, rd, scarf='torn', arms=[...], **hooks) -> anchors

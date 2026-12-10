@@ -241,7 +241,10 @@ def _s21_build(pose="tip", part="all"):
         fa = farmer(fig, hx, hy, r, -26, -6, spec, L, rd, scarf="torn", bottom=4.4, brows="worried",
                     arms=[dict(sh="near", hand=(tx - tr * .9, ty + 10), bend=.3, hr=r * .3), dict(sh="far", hand=(tx + tr * .95, ty + 20), bend=-.3, hr=r * .3)])
         eye_light(fig, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
-        B.money_tin(tinp, tx, ty, tr, L, rd, upside=True, tilt=-6, below=.55)
+        tm = B.money_tin(tinp, tx, ty, tr, L, rd, upside=True, tilt=-6, below=.55)
+        # its upturned base darkened to the rim tone so the tin reads as one big dark circle, not a lit pan (sheet v1, optional 5)
+        cxa, cya = tx + (tr * .8 / 2) * math.sin(math.radians(-6)), ty - (tr * .8 / 2) * math.cos(math.radians(-6))
+        tinp.multiply(ellipse(cxa, cya, tr * .93, tr * .34 * .9, rot=-6), (.34, .38, .36), alpha=.9, blur=3, clip=tm.full())
     else:
         # deadpan: the far eye shut, the near eye hidden behind the tin's rim (A's faces have no per-eye wink)
         spec = DC.HSPEC(eyes="closed", mouth="flat", look=(0, 0))
@@ -641,18 +644,23 @@ register(10, _s10_build, [("a", dict(turn=0)), ("b", dict(turn=1))], pick=_s10_p
 
 # ---------------------------------------------------------------------- 11: low at the verge, lifting the dog wrapped in the scarf
 S11_L = (-.3, -.5, .8); S11_RD = (.4, -1, 0)
+HB = {}      # (shot, state) -> full-frame alpha of the hands / bundle / meat only: the caption-band test (lead PAT, sheet v1)
+
 def _s11_parts(fp, wet=1.0):
     hx, hy, r = 640, 600, 190
     fa = farmer(fp, hx, hy, r, 22, 14, DC.HSPEC(eyes="open", mouth="flat", look=(-.5, .6), lid=.3), S11_L, S11_RD, scarf="wrap_dog",
                 bottom=5.6, wet=wet, brows="worried", hunch=.2,
-                arms=[dict(sh="near", hand=(360, 1230), bend=.35, hr=r * .3, front=False), dict(sh="far", hand=(830, 1230), bend=-.3, hr=r * .3, front=False)])
-    DC.scarf_bundle(fp, 580, 1050, 300, 230, S11_L, S11_RD, wet=wet, ang=-12, opening=(470, 930, 135, 120))
+                arms=[dict(sh="near", hand=(370, 1130), bend=.35, hr=r * .3, front=False), dict(sh="far", hand=(820, 1130), bend=-.3, hr=r * .3, front=False)])
+    hb = Plane()       # the bundle and the hands lifted so their lowest point clears the caption band at the largest drift scale
+    DC.scarf_bundle(hb, 590, 960, 290, 215, S11_L, S11_RD, wet=wet, ang=-12, opening=(480, 845, 130, 115))
     dq = Plane()
-    an = dog(dq, 465, 915, 85, -22, 6, S11_L, S11_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="half", lid=.45, pips="up")
-    clipm = rast(ellipse(470, 930, 165, 160)).full()
+    an = dog(dq, 475, 830, 85, -22, 6, S11_L, S11_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="half", lid=.45, pips="up")
+    clipm = rast(ellipse(480, 845, 160, 155)).full()
     dq.rgb *= clipm[..., None]; dq.a *= clipm
-    DC.over(fp, dq)
-    for x_ in (360, 830): DC.ball(fp, x_, 1230, r * .3, S11_L, S11_RD)
+    DC.over(hb, dq)
+    for x_ in (370, 820): DC.ball(hb, x_, 1130, r * .3, S11_L, S11_RD)
+    HB[(11, "a")] = hb.a.copy()
+    DC.over(fp, hb)
     B.face_fill(fp, hx, hy, r, k=.22)
     eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .16, k=.5)
     eye_light(fp, [an.get("eye_l"), an.get("eye_r")], 10, k=.6)
@@ -676,16 +684,19 @@ def _s12_build(step=0):
     wet_ground(back, 1250, seed=12, k=.45, streaks=[(860, 70, .1)])
     win = pl["pts"]["window"]
     bob = -8 if step else 6; hx, hy, r = 470, 600 + bob, 215
-    hold = [dict(sh="far", hand=(820, 1110 + bob), bend=-.3, hr=r * .3, front=False), dict(sh="near", hand=(640, 1180 + bob), bend=.3, hr=r * .3, front=False)]
+    hold = [dict(sh="far", hand=(820, 1060 + bob), bend=-.3, hr=r * .3, front=False), dict(sh="near", hand=(640, 1120 + bob), bend=.3, hr=r * .3, front=False)]
     fa = farmer(fp, hx, hy, r, 78, 2, DC.HSPEC(eyes="open", mouth="flat", look=(.6, 0), lid=.25), S12_L, S12_RD, scarf="wrap_dog", bottom=6.8,
                 wet=1.0, brows="hard", lean=.14, arms=hold)
-    DC.scarf_bundle(fp, 720, 1000 + bob, 300, 250, S12_L, S12_RD, wet=1.0, ang=8, opening=(680, 880 + bob, 125, 115))
+    hb = Plane()
+    DC.scarf_bundle(hb, 720, 945 + bob, 290, 235, S12_L, S12_RD, wet=1.0, ang=8, opening=(680, 830 + bob, 125, 115))
     dq = Plane()
-    an = dog(dq, 680, 868 + bob, 88, -30, 4, S12_L, S12_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="open", lid=.25, pips="flat")
-    clipm = rast(ellipse(680, 880 + bob, 160, 150)).full(); dq.rgb *= clipm[..., None]; dq.a *= clipm
+    an = dog(dq, 680, 818 + bob, 88, -30, 4, S12_L, S12_RD, body="thin_wet", collar="none", pose="sit", ears="plastered", eyes="open", lid=.25, pips="flat")
+    clipm = rast(ellipse(680, 830 + bob, 160, 150)).full(); dq.rgb *= clipm[..., None]; dq.a *= clipm
     eye_light(dq, [an.get("eye_l"), an.get("eye_r")], 9, k=.7)
-    DC.over(fp, dq)
-    for d_ in hold: DC.ball(fp, d_["hand"][0], d_["hand"][1], r * .3, S12_L, S12_RD)
+    DC.over(hb, dq)
+    for d_ in hold: DC.ball(hb, d_["hand"][0], d_["hand"][1], r * .3, S12_L, S12_RD)
+    HB[(12, "b" if step else "a")] = hb.a.copy()
+    DC.over(fp, hb)
     B.face_fill(fp, hx, hy, r, k=.18)
     eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .15, k=.5)
     gr = grass_front(1270, seed=12, n=140)          # the wet verge grass passing close in front: cuts him at the waist
@@ -711,19 +722,21 @@ def _s13_build(eat=0):
     back.flat(box_(-10, 372, W + 10, 392), "#3a2a20"); back.stroke([(-10, 392), (W + 10, 390)], 4, 4, "#1a120c")     # the step's edge
     B.light_paint(back, back.a, 520, 820, 760, "#ffb070", k=.55)                              # the lamp's warm pool on the boards
     dp, bp, hp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
-    an = dog(dp, 450, 760, 170, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
-             eyes="half", lid=.35 if not eat else .55, look=(.4, .5), pips="up", mouth="closed" if not eat else "eat", head_pitch=12 if eat else 0, tail="tucked")
+    # the head turned three-quarter to us at the bowl rim (sheet v1: every shot has a face): one eye and the snout show, ears down
+    an = dog(dp, 400, 790, 205, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
+             eyes="open", lid=.28 if not eat else .36, look=(.5, .45), pips="up", mouth="closed" if not eat else "eat", head_yaw=25,
+             head_pitch=-10 if not eat else -4, tail="tucked")
     B.wet_sheen(dp, S13_L, k=.4, seed=13)
-    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 22, k=.6)
+    eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 30, k=.9)
     contact_from(back, dp.a, dy=12, blur=14, k=.75)
-    DC.bowl(bp, 590, 950, 290, el=.45, state="bread", L=S13_L, rd=S13_RD)
+    DC.bowl(bp, 745, 985, 300, el=.45, state="bread", L=S13_L, rd=S13_RD)
     contact_from(back, bp.a, dy=10, blur=10, k=.75)
     # the farmer: his right hand from the right edge resting on the rim; his knee in patched trousers and the wet scarf soft at the edge
     kn = spline([(1180, 1050), (980, 1120), (900, 1350), (930, 1640), (1180, 1760)], t=.7)
     form(hp, kn, DC.FARM["trousers"], light=S13_L, shade="#24221e", core=.05, ink=10, R=160)
     B.tex(hp, rast(kn).full(), k=.25, seed=133)
     DC.scarf_shoulder(hp, 1150, 860, 150, -60, S13_L, S13_RD, state="whole", wet=1.0)
-    DC.sleeve(hp, (1180, 760), (755, 905), S13_L, S13_RD, 44, bend=-.12, roll=.55)
+    DC.sleeve(hp, (1180, 770), (900, 945), S13_L, S13_RD, 44, bend=-.12, roll=.55)
     Lp = B.lit(glows=[(540, 60, 620, (1, .7, .35), .45), (560, 880, 520, (1, .72, .42), .25)], haze=[(0, 420, "#ffb070", .05)],
                bloom=(.8, .3, (1, .86, .66)), vig=.24)
     return ([(back, dict(blur=1.2)), (dp, {}), (bp, {}), (hp, dict(blur=2.4))], Lp, np.maximum(dp.a, bp.a),
@@ -770,12 +783,13 @@ def _s14_build(after=0):
             DC.ball(hq, hd[0], hd[1], r * .3, S14_L, S14_RD)
         DC.over(dp, hq)
     # his knee, near and soft at the lower right: it cuts his body so he is chest-up, not a tube
-    kn = spline([(1200, 1180), (900, 1230), (700, 1420), (720, 1700), (1000, 1960), (1200, 1960)], t=.7)
-    form(kp, kn, DC.FARM["trousers"], light=S14_L, shade="#24221e", core=.05, ink=10, R=180)
+    # (sheet v1) only the edge of it, entering from the right frame edge (< 15 % of the width), with a lamp rim and a trouser crease
+    kn = spline([(1200, 1200), (1010, 1250), (935, 1430), (945, 1700), (1030, 1960), (1200, 1960)], t=.7)
+    form(kp, kn, DC.FARM["trousers"], light=S14_L, shade="#24221e", core=.05, ink=10, R=120, rim=DC.RIM, rim_dir=(-1, -.6), rim_px=10)
     B.tex(kp, rast(kn).full(), k=.25, seed=141)
+    kp.stroke([(1000, 1290), (975, 1460), (990, 1680)], 5, 2, "#1c1a16", alpha=.7, clip=rast(kn).full())
     Lp = merge_L(pl["L"], glow=[(600, 250, 420, (1, .7, .35), .45)], vig=.22)
-    kp.multiply(box_(0, 0, W, H), (.55, .52, .55), alpha=.6)        # the near knee darker: out of the light, out of focus
-    layers = [(back, dict(blur=2.6)), (fp, {}), (dp, {}), (kp, dict(blur=7.0))]
+    layers = [(back, dict(blur=2.6)), (fp, {}), (dp, {}), (kp, dict(blur=3.0))]
     return layers, Lp, np.maximum(np.maximum(fp.a, dp.a), kp.a), dict(back=back, farmer=fp, dog=dp, knee=kp), [("dog", .8), ("farmer", .7)]
 
 def _s14_pick(st, f):
@@ -932,7 +946,10 @@ def _s31_build():
     strip = lambda p_, h_: DC.meat_strip(p_, h_[0] - r * .1, h_[1] - r * .25, r * 1.5, ang=-25, L=S31_L, rd=S31_RD)
     fa = farmer(fp, hx, hy, r, 14, -16, DC.HSPEC(eyes="happy", mouth="smile", look=(0, -.2)), S31_L, S31_RD, scarf="torn", bottom=7.6,
                 brows="soft", lean=.08, hunch=.1,
-                arms=[dict(sh="near", hand=(590, 1080), bend=.25, hr=r * .42, hold=strip), dict(sh="far", hand=(900, 1300), bend=-.2, hr=r * .3, front=False)])
+                arms=[dict(sh="near", hand=(590, 1040), bend=.25, hr=r * .42, hold=strip), dict(sh="far", hand=(880, 1120), bend=-.2, hr=r * .3, front=False)])
+    hb = Plane()        # the band test: the same hands and strip, measured only
+    DC.ball(hb, 590, 1040, r * .42, S31_L, S31_RD); DC.ball(hb, 880, 1120, r * .3, S31_L, S31_RD); strip(hb, (590, 1040))
+    HB[(31, "a")] = hb.a.copy()
     B.face_fill(fp, hx, hy, r, k=.25)
     eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .14, k=.4)
     gr = grass_front(1230, seed=31, col="#5a3c1c", tip="#e0a858", n=90, wet=False)       # straw at the dog's eye line, soft

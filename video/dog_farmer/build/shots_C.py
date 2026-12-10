@@ -468,7 +468,10 @@ def s44_build(pose="hold"):
         C.arm(fr, "mother", mo["sh_r"], (sx + sw / 2 + 16, top + 70), LF, rd, r, rimc=RIM_ST, bend=-.2, roll=.5)
     for pl in (mp,):
         pl.add(ellipse(hx - 80, hy + 40, 260, 260), "#ffc890", alpha=.15, blur=60)     # a soft warm fill on her face
-    layers = [(bg, dict(blur=1.8)), (mp, {}), (cnt, {}), (fr, {})]
+    cm = Plane(); bx = (-20, 1240, 460, 1940); cf = rast(poly([(bx[0], bx[1]), (bx[2], bx[1]), (bx[2], bx[3]), (bx[0], bx[3])])).full()
+    C.mottle(cm, cf, bx, "#3a5a66", n=22, r=(50, 140), a=.55, seed=44)                 # the cabinet front was one flat dark slab
+    cm.add(ellipse(120, 1500, 260, 420), "#6a8a96", alpha=.25, blur=90)
+    layers = [(bg, dict(blur=1.8)), (mp, {}), (cnt, {}), (cm, dict(blur=3)), (fr, {})]
     return layers, kp["L"], occl_of(mp, fr), mp.a
 
 def _s44():
@@ -564,7 +567,7 @@ def s47_build(look="down"):
     kp = kitchen("KT_EYES", "overcast"); src = kp["src"]
     bg = kp["bg"]
     sonp = Plane()
-    hx, hy, r = 520, 820, 600
+    hx, hy, r = 540, 860, 330         # was r 600: a face wider than the frame is one flat white field (16 % flat) and breaks 35-60 %
     rd = C.rim_dir(hx, hy, src)
     sp = (HS(lid=.5, look=(-.1, .9), mouth="flat") if look == "down" else
           HS(lid=.25, look=(.85, -.55), mouth="flat", brows="angry", tilt=.25))

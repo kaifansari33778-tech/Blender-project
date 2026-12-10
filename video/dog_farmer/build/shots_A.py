@@ -16,7 +16,7 @@ import dog_cast as DC
 from dog_cast import D, Plane, form, ellipse, spline, poly, rast, mix, INK_W, W, H, LIN, HSPEC, PAL
 import scenelib as SL
 
-KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A2")   # bump on every edit of a constant a kept picture reads
+KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A3")   # bump on every edit of a constant a kept picture reads
 RIM = DC.RIM
 LF = (-.35, -.45, .82)          # the figures' key: a soft front fill (the lamp/sky behind gives the rim)
 
@@ -71,6 +71,38 @@ def arr_cache(name, fn, *extra):
     _ARR[key] = a
     return a
 
+def _blot(rng, H, W, cell):
+    g = rng.standard_normal((H // cell + 3, W // cell + 3)).astype(np.float32)
+    return cv2.resize(g, (W + 3 * cell, H + 3 * cell), interpolation=cv2.INTER_CUBIC)[cell:cell + H, cell:cell + W]
+
+def floor_grain(img, gd, seed=0):
+    """the near yard floor is one smooth tone once the camera is close (fails the flat gate): flat painted patches of trodden earth
+    (posterized blotches, soft edges), a light fine tooth, straw strands and dark grit, strongest on the nearest ground, nothing on
+    walls or sky"""
+    H, W = gd.shape; rng = np.random.default_rng(seed)
+    near = np.clip((9.0 - np.minimum(gd, 99)) / 6.0, 0, 1) * np.isfinite(gd)
+    near = cv2.GaussianBlur(near.astype(np.float32), (0, 0), 3)
+    n = .7 * _blot(rng, H, W, 90) + .45 * _blot(rng, H, W, 34)
+    lvl = (n > -.7).astype(np.float32) + (n > .1) + (n > .9) - 1.2        # four flat tones, like painted patches
+    lvl = cv2.GaussianBlur(lvl, (0, 0), 1.6)
+    tooth = _blot(rng, H, W, 6) * .35
+    k = (.085 * lvl + .03 * tooth) * near
+    out = img * (1 + k[..., None]) + (.018 * lvl * near)[..., None] * np.array((1.0, .82, .66), np.float32)
+    lite = np.zeros((H, W), np.float32); dark = np.zeros((H, W), np.float32)
+    ys, xs = np.nonzero(near > .35)
+    if len(xs):
+        for i in rng.choice(len(xs), min(len(xs) // 900, 2600), replace=False):   # straw: short light strokes, mostly lying across
+            x, y = int(xs[i]), int(ys[i]); L = rng.uniform(14, 46) * near[y, x]; an = rng.uniform(-.45, .45) + (np.pi if rng.random() < .5 else 0)
+            cv2.line(lite, (x, y), (int(x + L * np.cos(an)), int(y + L * .4 * np.sin(an))), 1.0, int(rng.integers(2, 4)), cv2.LINE_AA)
+        for i in rng.choice(len(xs), min(len(xs) // 2800, 800), replace=False):  # grit: small dark pits
+            x, y = int(xs[i]), int(ys[i]); r = rng.uniform(2, 6) * near[y, x]
+            cv2.ellipse(dark, (x, y), (max(1, int(r * 1.4)), max(1, int(r * .7))), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    lite = cv2.GaussianBlur(lite, (0, 0), .7) * near; dark = cv2.GaussianBlur(dark, (0, 0), .7) * near
+    straw = np.array((.95, .78, .48), np.float32)
+    out = out * (1 - .55 * lite[..., None]) + straw * (.55 * lite[..., None]) * np.maximum(lum := img.mean(axis=2, keepdims=True) * 2.2, .35)
+    out = out * (1 - .45 * dark[..., None])
+    return np.clip(out, 0, None).astype(np.float32)
+
 def yard(cam, tod, **kw):
     """the Farmyard render for a named camera (or (eye, target, f)) + light state, kept: img, occl, the run's own plane (rgb, a), and meta
     (pts, L, lamp_xy)"""
@@ -79,12 +111,13 @@ def yard(cam, tod, **kw):
     nm = "yard_%s_%s" % (cam if isinstance(cam, str) else "c%s" % hashlib.sha1(repr(cam).encode()).hexdigest()[:6], tod)
     def mk():
         r = DC.Farmyard().render(mkcam(), tod, **kw)
-        return np.concatenate([r["img"], r["occl"][..., None], r["run"][0], r["run"][1][..., None]], axis=2)
+        img = floor_grain(r["img"], r["ground_depth"], seed=sum(map(ord, nm)))
+        return np.concatenate([img, r["occl"][..., None], r["run"][0], r["run"][1][..., None]], axis=2)
     def mkm():
         r = DC.Farmyard().render(mkcam(), tod, **kw)
         return dict(pts={k: list(map(float, v)) for k, v in r["pts"].items()}, L=json.loads(json.dumps(r["L"], default=float)),
                     lamp=list(map(float, r["lamp_xy"])), horizon=float(r["horizon"]))
-    a = arr_cache(nm, mk, repr(kw), repr(cam))
+    a = arr_cache(nm, mk, repr(kw), repr(cam), "grain3")
     m = KP.json(nm + "_meta", mkm, repr(kw), repr(cam))
     return dict(img=a[..., :3], occl=a[..., 3], run_rgb=a[..., 4:7], run_a=a[..., 7], **m)
 
@@ -386,18 +419,13 @@ def s3_anch():
 def s3_bg():
     y = yard(CAM3, TOD3, skip=("north_e", "north_w", "gate"))
     img = y["img"].copy()
-    # the kennel floor, dark and cool where the caption sits; the gate post at x 860
+    # the kennel floor, dark and cool where the caption sits
     yy = np.arange(H, dtype=np.float32)[:, None, None]
     xx = np.arange(W, dtype=np.float32)[None, :, None]
     mot = .5 + .25 * np.sin(xx * .031 + yy * .017) * np.sin(xx * .013 - yy * .041) + .25 * np.sin(xx * .07 + yy * .11)
     k = np.clip((yy - 1060) / 260, 0, 1) * (.42 + .16 * mot)
     img = img * (1 - k) + np.array((.12, .12, .19), np.float32) * k
-    p = Plane()
-    form(p, poly([(828, -40), (900, -40), (904, H + 40), (832, H + 40)]), "#6a4e36", light=LF, shade="#2a1a14", core=.1, grad=.6,
-         rim=RIM, rim_dir=(1, -.4), rim_px=6, ink=8, R=30, flat=.5)
-    for yy_ in (520, 1180):
-        p.stroke([(830, yy_), (902, yy_ - 6)], 5, 5, "#2a1a10", alpha=.6, taper=(0, 0))
-    return D.compose([(p, {})], base=img)
+    return img   # (no gate post: it ran down through the standing farmer)
 
 def s3_L():
     L = dict(yard(CAM3, TOD3, skip=("north_e", "north_w", "gate"))["L"]); L["vig"] = .24
@@ -407,7 +435,7 @@ def s3_L():
 def s3_farmer(stt):
     p = Plane(); hx, hy, r = FARM3
     hxy = tuple(s3_anch()["hand"])
-    DC.farmer(p, hx, hy, r, -34, 16, HSPEC(mouth="smile", eyes="wide", look=(-.7, .5)), LF, (.5, -1), scarf="torn", bottom=(1990 - hy) / r, hunch=.35,
+    DC.farmer(p, hx, hy, r, -34, 16, HSPEC(mouth="smile", eyes="wide", look=(-.7, .5)), LF, (.5, -1), scarf="torn", bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.35,
               brows="up", arms=[dict(sh="near", hand=hxy, hr=58, bend=-.15, front=True, roll=.42)])
     return [p]
 
@@ -452,7 +480,7 @@ def s4_farmer(stt):
     p = Plane(); hx, hy, r = FARM4
     DC.farmer(p, hx, hy, r, -22, 12, HSPEC(mouth="smile", eyes="wide" if eyes == "round" else "open", lid=.0 if eyes == "round" else .22,
                                            look=(-.2, .5) if eyes != "round" else (0, 0)), LF, (.7, -.8), scarf="torn",
-              bottom=(1990 - hy) / r, w=1.16, hunch=.45, brows="up" if eyes == "round" else "soft",
+              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.45, brows="up" if eyes == "round" else "soft",
               arms=[dict(sh="far", hand=(hx + 40, hy + 470), hr=50, bend=.12, front=True),
                     dict(sh="near", hand=(hx - 70, hy + 420), hr=52, bend=-.2, front=True)])
     return [p]
@@ -486,7 +514,7 @@ def s5_face(stt):
     else:
         spec = HSPEC(mouth="flat", eyes="closed" if stt == "blink" else "open", lid=.2, look=(-.3, -.9))
         brows = "worried"
-    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=(1990 - hy) / r, w=1.16, hunch=.2, brows=brows)
+    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.2, brows=brows)
     return [p]
 
 def s5_hand(stt):
