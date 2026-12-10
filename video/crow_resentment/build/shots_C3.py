@@ -115,18 +115,108 @@ def crow_pt(info, P):
     M = info["M"]
     return (M[0, 0] * x + M[0, 1] * y + M[0, 2], M[1, 0] * x + M[1, 1] * y + M[1, 2])
 
-def snow_field(p, seed=0, base="#e4eaf0", dark="#b8c6d6", n=26, sparkle=140, box=(0, 0, W, H)):
-    """an untouched snow surface seen from above: soft wind ripples (blue-grey), a few crystals baked"""
+def _noise(shape, cells, seed, blur=1.0):
+    r = np.random.default_rng(seed)
+    a = cv2.resize(r.random(cells).astype(np.float32), (shape[1], shape[0]), interpolation=cv2.INTER_CUBIC)
+    if blur: a = cv2.GaussianBlur(a, (0, 0), blur)
+    return (a - a.min()) / (a.max() - a.min() + 1e-6)
+
+def _amask(fn):
+    """a Mask from whatever fn paints on a scratch plane (strokes / shapes)"""
+    t = Plane(); fn(t); return Mask(t.a, 0, 0)
+
+SNOW_SH, SNOW_WARM = "#8ea6c8", "#ffcf8e"
+
+def snow_mottle(p, cm, seed, k=.3, w=(.6, .8, .45), shade=SNOW_SH, lift="#ffeed8", scales=((4, 7, 40), (11, 18, 14), (26, 40, 5))):
+    """two or three octaves of soft paint variation (cold hollows / warm lifts) so no stretch of snow is one flat colour"""
+    for i, (cx, cy, bl) in enumerate(scales):
+        n = (_noise((H, W), (cy, cx), seed + 11 * i, bl) - .5) * 2
+        kk = k * w[i]
+        p.multiply(Mask(np.clip(n, 0, 1) * kk * cm, 0, 0), shade)
+        p.add(Mask(np.clip(-n, 0, 1) * kk * .55 * cm, 0, 0), lift)
+
+def snow_top(p, box=(0, 0, W, H), seed=0, far="#d4dde9", lit="#f2f1ee", shade=SNOW_SH, warm=SNOW_WARM, ripples=11, dents=(), k=.32,
+             sparkle=150):
+    """snow seen from above with the low dawn sun at the TOP of the frame (beyond the fence): a far-to-near grade, wind ripples each a
+    form (a lit face toward the sun, a warm dawn line on the crest, a cold-blue lee shadow down-frame), soft old dents (each a shadowed
+    upper wall and a lit lower wall), mottle in three octaves, baked sparkles. Returns the clip."""
     r = np.random.default_rng(seed)
     x0, y0, x1, y1 = box
-    p.flat(poly([(x0 - 60, y0 - 60), (x1 + 60, y0 - 60), (x1 + 60, y1 + 60), (x0 - 60, y1 + 60)]), base)
-    for _ in range(n):
-        x, y = r.uniform(x0, x1), r.uniform(y0, y1); w = r.uniform(120, 360); h = r.uniform(18, 46)
-        p.flat(ellipse(x, y, w, h, rot=r.uniform(-12, 12)), dark, alpha=r.uniform(.12, .3), blur=h * .8)
-        p.flat(ellipse(x + 6, y - h * .5, w * .9, h * .35, rot=r.uniform(-12, 12)), "#ffffff", alpha=r.uniform(.2, .4), blur=h * .5)
+    m = p.grad(poly([(x0 - 60, y0 - 60), (x1 + 60, y0 - 60), (x1 + 60, y1 + 60), (x0 - 60, y1 + 60)]), [(0, far), (.55, mix(far, lit, .7)), (1, lit)],
+               (0, y0), (0, y1))
+    cm = m.full()
+    snow_mottle(p, cm, seed, k=k, shade=shade)
+    for i in range(ripples):
+        y = y0 + (y1 - y0) * (i + r.uniform(.15, .85)) / ripples
+        cx, w, h = r.uniform(x0, x1), r.uniform(220, 480), r.uniform(34, 70)
+        ph, amp, tilt = r.uniform(0, 6.28), r.uniform(8, 24), r.uniform(-.12, .12)
+        pts = [(x, y + amp * math.sin(ph + (x - cx) / w * 2.0) + h * .6 * ((x - cx) / w) ** 2 + tilt * (x - cx)) for x in np.linspace(cx - w, cx + w, 13)]
+        lee(p, pts, h, shade, r.uniform(.5, .7), cm)
+        p.add(_amask(lambda t: t.stroke([(x, yy - h * .35) for x, yy in pts], h * .6, h * .3, "#000000", taper=(.5, .5))), "#fffaf2", alpha=.45,
+              blur=h * .3, clip=cm)
+        p.stroke(pts, max(3, h * .13), max(1.5, h * .05), warm, alpha=.85, clip=cm, taper=(.45, .45), blur=1.5)
+        p.stroke([(x, yy - h * .06) for x, yy in pts], max(1.5, h * .05), 1, "#ffffff", alpha=.8, clip=cm, taper=(.5, .5))
+    for (dx, dy, rx, ry, rot) in dents:           # old prints softened by the night's snow
+        a = math.radians(rot)
+        p.multiply(ellipse(dx, dy, rx, ry, rot=rot), shade, alpha=.18, blur=ry * .3, clip=cm)
+        p.multiply(ellipse(dx + ry * .25 * math.sin(a), dy - ry * .3, rx * .85, ry * .45, rot=rot), shade, alpha=.38, blur=ry * .18, clip=cm)
+        p.add(ellipse(dx, dy + ry * .45, rx * .85, ry * .4, rot=rot), warm, alpha=.3, blur=ry * .3, clip=cm)
     for _ in range(sparkle):
-        x, y = r.uniform(x0, x1), r.uniform(y0, y1)
-        p.flat(ellipse(x, y, 1.6, 1.6), "#ffffff", alpha=r.uniform(.5, 1.0))
+        x, y = r.uniform(x0, x1), r.uniform(y0, y1); rr = r.uniform(1.2, 2.4)
+        p.add(ellipse(x, y, rr, rr), "#ffffff", alpha=r.uniform(.5, 1.0), clip=cm)
+    return cm
+
+def lee(p, pts, h, shade, k, cm):
+    """the cold-blue lee shadow of a snow ridge: crisp at the crest line, fading down-frame over ~h"""
+    t = Plane(); t.flat(poly(list(pts) + [(x, yy + h * 1.6) for x, yy in pts[::-1]]), "#000000", blur=2)
+    line = np.full((H, W), 255, np.uint8)
+    cv2.polylines(line, [np.array(pts, np.int32)], False, 0, 3)
+    d = cv2.distanceTransform(line, cv2.DIST_L2, 3)
+    xs = np.array([q[0] for q in pts]); cx, hw = (xs.min() + xs.max()) / 2, (xs.max() - xs.min()) / 2
+    fx = np.clip(1 - ((np.arange(W, dtype=np.float32) - cx) / hw) ** 2, 0, 1) ** .8
+    a = t.a * np.exp(-d / (h * .55)) * k * fx[None, :]
+    lx = cv2.GaussianBlur(a, (0, 0), 1.5)
+    p.multiply(Mask(lx, 0, 0), shade, clip=cm)
+
+def prints_trail(x0, y0, x1, y1, n, size=(34, 20), seed=0, wob=26):
+    """a line of soft boot dents from (x0, y0) to (x1, y1), alternating left / right, growing toward the lens (y down)"""
+    r = np.random.default_rng(seed); out = []
+    for i in range(n):
+        t = i / max(1, n - 1); x = x0 + (x1 - x0) * t; y = y0 + (y1 - y0) * t
+        sc = .55 + .9 * t
+        out.append((x + (wob if i % 2 else -wob) * sc + r.uniform(-4, 4), y, size[0] * sc, size[1] * sc, r.uniform(-8, 8)))
+    return out
+
+def snow_dress(p, cm, seed, sun_x=540, horizon=900, bottom=H, k=.3, drifts=9, shade=SNOW_SH, warm=SNOW_WARM, dents=(), backlit=True):
+    """depthlight form on a perspective snow lawn already painted (cm: its mask): mottle, drifts growing toward the lens (cold-blue
+    side toward the camera when backlit, a warm dawn line on each crest), long soft shadows toward the lens, old dents"""
+    r = np.random.default_rng(seed)
+    snow_mottle(p, cm, seed, k=k, shade=shade)
+    for i in range(drifts):
+        u = (i + r.uniform(.2, .8)) / drifts
+        y = horizon + (bottom - horizon) * u ** 1.5
+        sc = .25 + 1.6 * u
+        cx, w, h = r.uniform(-100, W + 100), r.uniform(220, 480) * sc, r.uniform(16, 34) * sc
+        crest = [(cx - w, y + h * .5), (cx - w * .5, y - h * .15), (cx, y - h * .4), (cx + w * .5, y - h * .1), (cx + w, y + h * .55)]
+        p.multiply(ellipse(cx, y + h * .9, w * .9, h * 1.1), shade, alpha=.55 if backlit else .35, blur=h * .7, clip=cm)
+        p.add(ellipse(cx, y - h * .35, w * .8, h * .5), "#ffffff", alpha=.3, blur=h * .5, clip=cm)
+        p.stroke(crest, max(2, h * .12), max(1, h * .05), warm, alpha=.75, clip=cm, taper=(.4, .4), blur=1)
+    for (dx, dy, rx, ry, rot) in dents:
+        p.multiply(ellipse(dx, dy, rx, ry, rot=rot), shade, alpha=.32, blur=ry * .4, clip=cm)
+        p.multiply(ellipse(dx, dy + ry * .3, rx * .85, ry * .55, rot=rot), shade, alpha=.35, blur=ry * .3, clip=cm)
+        p.add(ellipse(dx, dy - ry * .45, rx * .8, ry * .35, rot=rot), warm, alpha=.35, blur=ry * .3, clip=cm)
+
+def contact(p, x, y, rx, ry, rot=0.0, k=1.0, cm=None):
+    """the cold-blue contact shadow under something lying in the snow: a wide soft pool and a tight dark core"""
+    p.multiply(ellipse(x, y, rx * 1.25, ry * 1.4, rot=rot), "#6a84aa", alpha=.55 * k, blur=ry * .7, clip=cm)
+    p.multiply(ellipse(x, y, rx * .9, ry * .7, rot=rot), "#4c6488", alpha=.7 * k, blur=ry * .3, clip=cm)
+
+def snow_mask_of(img, occl, horizon=0):
+    """where a Yard render is snow (bright, little colour, not sky): for dressing it"""
+    mx = img.max(axis=2); mn = img.min(axis=2)
+    m = ((mx > .62) & (mx - mn < .14)).astype(np.float32) * np.clip(occl, 0, 1)
+    m[:int(horizon)] = 0
+    return cv2.GaussianBlur(m, (0, 0), 2)
 
 def glitter(c, f, box, n=40, seed=7, k=1.0, size=(2.0, 5.0), col=(1, 1, 1)):
     """live frost glitter: tiny four-point stars twinkling (each its own phase)"""
@@ -278,8 +368,8 @@ def _picket_tops(p, L, y_base=380, post_x=420, seed=32):
         d = np.array([x - 540.0, y_base - 960.0]); d /= np.linalg.norm(d); ln = 240 if big else 170
         a0, a1 = (x - w / 2, y_base), (x + w / 2, y_base)
         b0 = (a0[0] + d[0] * ln * 1.0 - w * .1, a0[1] + d[1] * ln); b1 = (a1[0] + d[0] * ln + w * .1, a1[1] + d[1] * ln)
-        p.flat(poly([(x - w * .4, y_base + 4), (x + w * .4, y_base + 4), (x + w * .6, y_base + 420), (x - w * .6, y_base + 420)]), "#8aa0c0",
-               alpha=.35, blur=14)        # its shadow on the snow, down the frame (the low sun is beyond the fence)
+        p.flat(poly([(x - w * .4, y_base + 4), (x + w * .4, y_base + 4), (x + w * .7, y_base + 520), (x - w * .5, y_base + 520)]), "#8aa0c0",
+               alpha=.3, blur=5)        # its shadow on the snow, down the frame (the low sun is beyond the fence)
         form(p, poly([a0, a1, b1, b0]), WOOD, light=L, shade=WOOD_SH, core=-.3, grad=.6, ink=6, R=8)
         p.flat(poly([(b0[0], b0[1]), (b1[0], b1[1]), (b1[0] + d[0] * 26, b1[1] + d[1] * 26), (b0[0] + d[0] * 26, b0[1] + d[1] * 26)]), "#f0f4fa", alpha=.95)
         p.flat(ellipse(x, y_base + 6, w * .75, 12), "#f4f8ff", alpha=.95, blur=3)      # the snow banked at its foot
@@ -288,30 +378,30 @@ def _picket_tops(p, L, y_base=380, post_x=420, seed=32):
 
 def _s32_build():
     L = S32_L
-    bg = Plane(); snow_field(bg, seed=32)
+    bg = Plane()
+    cm = snow_top(bg, seed=32, ripples=16, k=.3, dents=prints_trail(900, 420, 860, 1850, 7, size=(36, 22), seed=32))
     _picket_tops(bg, L)
-    body, info = dead_crow(92, 0, 89.9, (380, 640), rot=-15, flip=True, head=(0, 0, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.9)
-    # the shallow dent in the snow around it, and the contact shadow
+    body, info = dead_crow(92, 0, 89.9, (380, 640), rot=-15, flip=True, head=(0, 0, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.8)
+    # the shallow dent it made, lit on its lower wall (the sun is beyond the fence, up-frame), and the cold-blue contact shadow down-frame
     mid = ((380 + 720) / 2, (640 + 1020) / 2)
-    bg.flat(ellipse(mid[0] + 10, mid[1] + 14, 330, 130, rot=48), "#9fb2c8", alpha=.45, blur=40)
-    bg.flat(ellipse(mid[0] - 14, mid[1] - 22, 320, 110, rot=48), "#ffffff", alpha=.35, blur=26)
-    sh = Plane(); sh.flat(ellipse(mid[0] + 6, mid[1] + 10, 250, 70, rot=48), "#6a7a90", alpha=.55, blur=16)
-    over(bg, sh)
+    bg.multiply(ellipse(mid[0] + 10, mid[1] + 6, 340, 140, rot=48), SNOW_SH, alpha=.35, blur=40, clip=cm)
+    bg.add(ellipse(mid[0] + 40, mid[1] + 60, 300, 80, rot=48), SNOW_WARM, alpha=.35, blur=26, clip=cm)
+    contact(bg, mid[0] + 14, mid[1] + 26, 250, 64, rot=48, k=1.0, cm=cm)
     over(bg, body)
-    # a little powder snow on its upper side
-    pw = Plane()
+    km = body.a.copy()
+    pw = Plane()        # a little powder snow on its upper side
     r = np.random.default_rng(320)
     for _ in range(160):
         x, y = r.uniform(300, 760), r.uniform(560, 1060)
         pw.flat(ellipse(x, y, r.uniform(1.5, 3.5), r.uniform(1.5, 3.5)), "#f0f4ff", alpha=r.uniform(.4, .9))
     pw.a = pw.a * body.a; pw.rgb = pw.rgb * body.a[..., None]
     over(bg, pw)
-    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .9, .82), .25, 1.6)], haze=[], bloom=(.86, .2, (.95, .95, 1.0)), vig=.2,
-              vig_col=(.1, .11, .16), sat=.9)
-    return [(bg, {})], Lp, None
+    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .86, .7), .3, 1.6)], haze=[(0, 500, "#f6dcc4", .12)], bloom=(.86, .2, (1, .94, .86)),
+              vig=.2, vig_col=(.1, .11, .16), sat=.95)
+    return [(bg, {})], Lp, None, km
 
 def _s32_states():
-    return U.step_states("s32", _s32_build, {"body": dict()}, deps=(_s32_build, _picket_tops, dead_crow, snow_field), v=1, median=74.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
+    return U.step_states("s32", _s32_build, {"body": dict()}, deps=(_s32_build, _picket_tops, dead_crow) + SNOW_DEPS, v=2, median=74.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot32(c, f, st):
     S = _s32_states()
@@ -764,3 +854,5 @@ def shot47(c, f, st):
 
 
 SHOTS = {31: shot31, 32: shot32, 33: shot33, 34: shot34, 35: shot35, 43: shot43, 44: shot44, 45: shot45, 46: shot46, 47: shot47}
+
+SNOW_DEPS = (lee, _noise, _amask, snow_mottle, snow_top, prints_trail, snow_dress, contact, snow_mask_of)
