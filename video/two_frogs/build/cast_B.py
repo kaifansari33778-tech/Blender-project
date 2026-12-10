@@ -551,7 +551,7 @@ def mud(pl, a_mask, horizon, seed=5, stops=MUD, sky_cols=("#ffe2a4", "#e2a86a"),
         rd = np.random.default_rng(seed + 31)
         for i in range(5):
             y = rd.uniform(max(horizon + 300, H * .7), H - 40); x = rd.uniform(0, W)
-            pl.add(ellipse(x, y, rd.uniform(220, 420), rd.uniform(26, 50)), "#a8c0d0", alpha=.14, blur=30, clip=a_mask)
+            pl.add(ellipse(x, y, rd.uniform(220, 420), rd.uniform(26, 50)), "#a8c0d0", alpha=.26, blur=30, clip=a_mask)
             pl.multiply(ellipse(x + 30, y + 60, rd.uniform(220, 380), rd.uniform(30, 50)), (.82, .8, .8), alpha=.8, blur=36)
         for i in range(6):
             y = rd.uniform(max(horizon + 260, H * .66), H - 30); x = rd.uniform(-40, W + 40); ln = rd.uniform(120, 260); a_ = rd.uniform(-.4, .4)
@@ -559,6 +559,8 @@ def mud(pl, a_mask, horizon, seed=5, stops=MUD, sky_cols=("#ffe2a4", "#e2a86a"),
             pl.stroke(pts, rd.uniform(8, 14), 3, col="#3e3228", taper=(0, .8))
             pl.stroke([(px, py - 4) for px, py in pts[:4]], 2.5, 1, col="#e8b070", alpha=.45, taper=(0, .8))
         pebbles(pl, (0, max(horizon + 200, int(H * .68)), W, H - 20), 14, seed=seed + 9, size=(10, 26))
+        # bounce: the low sun off the wet floor behind the camera lifts the near mud (cool, so the pit stays a pit)
+        pl.add(ellipse(W * .5, H + 60, W * .85, 420), "#9aaab8", alpha=.3, blur=150, clip=a_mask)
     rp = np.random.default_rng(seed + 77)
     for (cx, cy, rx, ry) in puddles:
         # a wet hollow: a soft darker, cooler dip in the mud (no outline) with thin broken streaks of the sky across it
@@ -608,7 +610,7 @@ def wet_print(pl, cx, cy, s, ang=0.0, alpha=.85, seed=0):
     shapes.append(ellipse(cx, cy - s * .5, s * .38, s * .3, ang))      # the head
     shp = D.path_union(*shapes)
     # soaked earth: a soft darker-mud STAIN in the splat shape (wide blurred edge, no rim, no body), a faint wet sheen
-    pl.multiply(shp, (.84, .78, .74), alpha=alpha, blur=max(10, s * .09))
+    pl.multiply(shp, (.74, .68, .64), alpha=alpha, blur=max(8, s * .06))
     pl.multiply(ellipse(cx, cy - s * .1, s * .5, s * .5), (.92, .88, .85), alpha=alpha, blur=s * .2)
     pl.add(ellipse(cx - s * .15, cy - s * .2, s * .35, s * .12, -25), "#fff0c8", alpha=.16 * alpha, blur=12)
     for k in range(5):      # runs below

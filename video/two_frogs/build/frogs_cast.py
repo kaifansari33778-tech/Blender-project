@@ -1275,6 +1275,7 @@ class Frog:
                     pl.stroke([(x + math.cos(a0 + 1.6) * rr * .9, y + math.sin(a0 + 1.6) * rr * .9), (x + math.cos(a0 + 1.6) * rr * .45, y + math.sin(a0 + 1.6) * rr * .55)],
                               max(1.2, rr * .025), 1, D.mix(Pp["belly_sh"], "#c08070", .3), alpha=.35, taper=(.3, .3))
         info["eyes"] = [cam.pt(self.Wp(ec)) for s, ec in self.eyes]
+        info["eye_r"] = [cam.rad(self.Wp(ec), self.er * self.sc) for s, ec in self.eyes]
         info["head"] = cam.pt(self.Wp(self.hp((0, 1.9, 1.1))))
 
     def _mouth(self, pl, cam, hpx, inkw, vis, clipm, info):
@@ -1293,6 +1294,9 @@ class Frog:
             if mouth == "frown": yv -= .1 * abs(u) ** 2
             if mouth == "wavy": yv += .035 * math.sin(u * 9)
             if mouth == "open" and cor > .5: yv += (cor - .5) * 1.5 * abs(u) ** 1.6      # a cheer: the open mouth is a big grin, corners high
+            if mouth == "open" and f.get("down", 0): yv -= f["down"] * abs(u) ** 1.5          # a shout: the corners dragged DOWN
+            if mouth == "open" and f.get("up", 0): yv += f["up"] * abs(u) ** 1.5              # a beaming open smile: corners pulled UP
+            if mouth == "smile" and f.get("grin", 0): yv += f["grin"] * min(1.0, (u / .5) ** 2)   # a content smile across the front
             nrm = np.array([math.sin(ph), 0, math.cos(ph)])
             p_top = self.surf((0, yv, self.mouth_zc), nrm, .012)
             drop = op * .95 * (1 - abs(u) ** 2.2) * (1.0 if mouth == "open" else .7)
@@ -1322,7 +1326,7 @@ class Frog:
             pl.multiply(ellipse(mx, my - hmo * .95, wmo * .6, hmo * .4), (.4, .3, .35), alpha=.6, blur=max(1, hmo * .2), clip=mm)
             pl.ink(shp, max(2.0, inkw * .6), INK_W)
         else:
-            pl.stroke(T, max(2.0, inkw * .62), max(1.5, inkw * .45), INK_W, taper=(.12, .12))
+            pl.stroke(T, max(2.0, inkw * (.62 + f.get("grin", 0) * 2)), max(1.5, inkw * .45), INK_W, taper=(.12, .12))
             if mouth in ("smile",) and len(T) > 6:
                 for e_ in (T[0], T[-1]):
                     pass
@@ -1863,9 +1867,15 @@ def restore_sat(img, ref, m, k=1.0):
     out = l1 + (img - l1) * (1 + (ratio - 1) * k * m[..., None])
     return np.clip(out, 0, 1)
 
-def finish2(img, L, prm, occl=None, chroma=.9, sat_mask=None, sat_k=.85):
-    """light pass, the shot's FIXED grade, warm darks, less chroma (not inside the frogs), soften"""
+def finish2(img, L, prm, occl=None, chroma=.9, sat_mask=None, sat_k=.85, protect=None):
+    """light pass, the shot's FIXED grade, warm darks, less chroma (not inside the frogs), soften.
+    protect: a 0..1 mask of characters that stay OPAQUE: the glow, haze, motes and bloom are air BEHIND them, so under the
+    mask the plain paint (its own rim light is in the paint) goes through the vignette only"""
     lit = light_pass(img, L, occl)
+    if protect is not None:
+        plain = D.vignette(img, k=L.get("vig", .18), col=L.get("vig_col", (.12, .08, .12)))
+        p = np.clip(protect, 0, 1)[..., None]
+        lit = lit * (1 - p) + plain * p
     g = grade_fixed(lit, prm)
     g = warm_darks(g)
     lum = D.lum(g)[..., None]
@@ -1895,11 +1905,11 @@ class Shot:
     (painted over bg; a Plane with .frog = True counts toward the saturation mask). L: the light-pass dict (or a fn);
     ref: {layer: state} for the reference picture the ONE grade is measured on. Each (layer, state) is finished over the bg
     with the same grade and cut to its own alpha, so layers move independently and never flash."""
-    def __init__(self, keeper, n, bg, layers, L, ref, median=36.0, occl=None, chroma=.88, ver="1", pre=None):
-        self.pre = pre
+    def __init__(self, keeper, n, bg, layers, L, ref, median=36.0, occl=None, chroma=.88, ver="1", pre=None, protect=0.0):
+        self.pre = pre; self.protect = protect
         self.K, self.n, self.bgfn, self.layers, self.L, self.ref, self.median, self.occlfn, self.chroma = keeper, n, bg, layers, L, ref, median, occl, chroma
         self._bg = None; self._prm = None; self._occl = None; self.ver = ver
-        self.src = _deep_src(bg) + "".join(_deep_src(f) for f in layers.values()) + repr(L if not callable(L) else _deep_src(L))[:6000] + ver + (_deep_src(pre) if pre else "")
+        self.src = _deep_src(bg) + "".join(_deep_src(f) for f in layers.values()) + repr(L if not callable(L) else _deep_src(L))[:6000] + ver + (_deep_src(pre) if pre else "") + ("|protect%.2f" % protect if protect else "")
     def raw_bg(self):
         if self._bg is None: self._bg = arr_cache(self.K, "bg%s" % self.n, self.bgfn, self.ver + hashlib.sha1(self.src.encode()).hexdigest()[:12])
         return self._bg
@@ -1931,7 +1941,8 @@ class Shot:
             for p in pls:
                 a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
                 if getattr(p, "frog", False): fm = np.maximum(fm, np.clip(p.a, 0, 1))
-            fin = finish2(self.P(img), self.L_of(), self.prm(), self.occl(), self.chroma, sat_mask=fm if fm.any() else None)
+            pm = fm * self.protect if (self.protect and fm.any()) else None
+            fin = finish2(self.P(img), self.L_of(), self.prm(), self.occl(), self.chroma, sat_mask=fm if fm.any() else None, protect=pm)
             return sprite_of(fin, np.clip(a * 1.01, 0, 1))
         return self.K.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt))
 

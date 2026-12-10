@@ -68,7 +68,7 @@ def cam(c, st, depth=1.0):
     finally:
         c.restore()
 
-def motes(c, f, box, n=14, seed=0, col=(1.0, .86, .6), size=(3, 7), speed=(.25, .7), alpha=.55, src=None):
+def motes(c, f, box, n=14, seed=0, col=(1.0, .86, .6), size=(5, 11), speed=(.35, .9), alpha=.75, src=None):
     rng = np.random.default_rng(seed); x0, y0, x1, y1 = box
     for i in range(n):
         px, py = rng.uniform(x0, x1), rng.uniform(y0, y1); r = rng.uniform(*size); sp = rng.uniform(*speed)
@@ -88,10 +88,10 @@ def motes(c, f, box, n=14, seed=0, col=(1.0, .86, .6), size=(3, 7), speed=(.25, 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0):
     B.put(c, item, dx, dy, alpha)
 
-def put_k(c, item, k, px, py, dx=0.0, dy=0.0, rot=0.0, alpha=1.0):
+def put_k(c, item, k, px, py, dx=0.0, dy=0.0, rot=0.0, alpha=1.0, ky=1.0):
     c.save(); c.translate(px + dx, py + dy)
     if rot: c.rotate(rot)
-    c.scale(k, k); c.translate(-px, -py); B.put(c, item, alpha=alpha); c.restore()
+    c.scale(k, k * ky); c.translate(-px, -py); B.put(c, item, alpha=alpha); c.restore()
 
 
 # ====================================================================== bake: states -> full pictures and sprites, one grade
@@ -217,14 +217,14 @@ SETDEPS = (set_floor_up, crowd_row, light_up, frog_box_bottom, contact)
 
 
 # ====================================================================== SHOT 12: frog 1 in the mud looks up at the row
-def s12_build(state="rest"):
+def s12_build(state="rest", parts=("frog", "crowd"), crowd_face="shout"):
     P, sky_a, rf, ff = set_floor_up(rim_y=400, foot_y=850, seed=12, puddles=[(180, 1130, 150, 22), (240, 1600, 230, 52), (880, 1760, 190, 44), (930, 1240, 110, 18)],
                                     sun=(200, 250))
     pf = P["floor"]
     B.pebbles(pf, (0, 1120, 1080, 1900), 26, seed=3)
     for (x, y, s_, a) in ((120, 1240, 60, 30), (930, 1180, 48, -50), (700, 1780, 80, 70)):
         B.dead_leaf(pf, x, y, s_, a)
-    crowd = crowd_row([130, 315, 520, 735, 920, 1010], rf, ppu=40, dy=-8)
+    crowd = crowd_row([130, 315, 520, 735, 920, 1010], rf, ppu=40, dy=-8, face=crowd_face) if "crowd" in parts else Plane()
     fr = Plane()
     look_up = state == "look_up"
     B.frog(fr, "frog1", pose="sit", face="deflated" if look_up else "sleepy", at=(520, 760), ppu=118, yaw=-34, pitch=6,
@@ -232,6 +232,7 @@ def s12_build(state="rest"):
            look=(.1, .95) if look_up else (0, .1))
     yb = frog_box_bottom(fr)
     contact(pf, 520, yb - 18, 330, 50, .45)
+    if "frog" not in parts: fr = Plane()
     pf.add(ellipse(520, yb - 14, 360, 30), "#e8c890", alpha=.2, blur=6)
     fg = Plane(); B.fg_mounds(fg, [(-60, 1900, 330, 170), (1150, 1840, 300, 200), (80, 1650, 120, 60)], seed=12)
     layers = [(P["sky"], {}), (crowd, dict(blur=.6, haze=.08, haze_col=(.95, .75, .55))), (P["wall"], {}), (pf, {}), (fr, {}), (fg, dict(blur=9))]
@@ -243,9 +244,16 @@ def s12_build(state="rest"):
 
 def s12(c, f, st):
     d = cur(st, "frog1", "crouch_34R")
-    k = states(12, s12_build, [(dict(state="rest"), {"rest": "full"}), (dict(state="look_up"), {"look_up": "full"})], deps=SETDEPS)
+    jobs = [(dict(state="rest"), {"rest": "full", "fr_rest": ("frog", None), "cr_open": ("crowd", ("wall",))}),
+            (dict(state="look_up"), {"fr_up": ("frog", None)}), (dict(parts=()), {"plate": "full"}),
+            (dict(crowd_face="unmoved"), {"cr_shut": ("crowd", ("wall",))})]
+    k = states(12, s12_build, jobs, deps=SETDEPS)
+    a = act(st, "frog1"); jaw = float(act(st, "crowd").get("jaw") or 0.0)
+    br = 1 + .012 * math.sin((f - 1140) / 90.0 * 2 * math.pi)        # breathing: the throat and back swell 1.2 %
     with cam(c, st):
-        put(c, k["look_up" if d == "look_up" else "rest"])
+        put(c, k["plate"])
+        put(c, k["cr_open" if jaw > .35 or (f // 9) % 2 == 0 else "cr_shut"])
+        put_k(c, k["fr_up" if d == "look_up" else "fr_rest"], 1.0, 520, 860, dy=a.get("dy", 0.0), ky=br)
     motes(c, f, (0, 280, 1080, 1100), n=12, seed=12, src=(230, 300))
 
 
@@ -495,10 +503,10 @@ def flag_joints(level, circle=0.0):
     """the foot-flag on the near (right) hind leg: 0 rest .. .5 half out .. 1 straight out sideways, circle turns the foot"""
     if level <= 0: return None
     if level < .9:
-        return {"L": dict(knee=(1.95, 1.0, -.8), ankle=(2.5, 1.0, -1.45), foot=(3.05, 1.2, -.95), fdir=(.8, .45, .5), spread=1.3)}
-    ca, sa = math.cos(circle), math.sin(circle)
-    return {"L": dict(knee=(2.05, 1.25, -1.1), ankle=(2.95, 1.55 + .2 * sa, -1.0 + .2 * ca), foot=(3.6, 1.85 + .28 * sa, -.75 + .28 * ca),
-                      fdir=(.75, .55 + .25 * sa, .45 + .25 * ca), spread=1.5)}
+        return {"L": dict(knee=(2.0, 1.4, -.8), ankle=(2.6, 1.9, -1.1), foot=(3.1, 2.4, -.8), fdir=(.6, .7, .5), spread=1.5)}
+    rk = math.sin(circle)          # the rock: the raised foot tips out and back
+    return {"L": dict(knee=(2.1, 1.6, -.9), ankle=(2.8 + .15 * rk, 2.45, -1.0), foot=(3.35 + .45 * rk, 3.15 - .15 * abs(rk), -.7),
+                      fdir=(.45 + .4 * rk, .85, .45), spread=1.8)}
 
 def s17_build(state="rest", flag=0.0, circle=0.0, crowd_face="shout", parts=("frog", "crowd")):
     P, sky_a, rf, ff = set_floor_up(rim_y=400, foot_y=850, seed=17, puddles=[(200, 1180, 150, 22), (240, 1640, 230, 52), (900, 1780, 170, 40)],
@@ -511,7 +519,7 @@ def s17_build(state="rest", flag=0.0, circle=0.0, crowd_face="shout", parts=("fr
     fr = Plane()
     if "frog" in parts:
         up = state != "rest"
-        B.frog(fr, "frog2", pose="sit", face="bright" if up else "hopeful", at=(560, 760), ppu=132, yaw=-34, pitch=6,
+        B.frog(fr, "frog2", pose="sit", face=("smile" if flag > 0 else "bright") if up else "hopeful", at=(560, 760), ppu=132, yaw=-34, pitch=6,
                anchor=(0, 1.9, .9), head=(-6, -22, 0) if up else (-4, -4, 0), joints=flag_joints(flag, circle), up=.9, back=.6, side=-.35,
                fill_k=1.0, rim="#ffe0a0", rim_k=1.4, look=(.1, .9) if up else (0, .2))
         contact(pf, 560, frog_box_bottom(fr) - 22, 340, 50, .45)
@@ -525,6 +533,7 @@ def s17_build(state="rest", flag=0.0, circle=0.0, crowd_face="shout", parts=("fr
     L["sat_masks"] = [sat_mask(fr, k=.6)]
     return layers, L, np.maximum(crowd.a, P["wall"].a), dict(frog=fr, crowd=crowd, wall=P["wall"])
 
+WAVE17 = 1723
 def flag_pic(a, flag):
     """which baked foot-flag drawing: 'rest' / 'half' / 'a' 'b' 'c' (the three toe-circle keys), from drawing/drawing_b/blend/toe"""
     d, db, bl = a.get("drawing"), a.get("drawing_b"), float(a.get("blend") or 0.0)
@@ -542,18 +551,21 @@ def s17(c, f, st):
             (dict(state="smile", parts=("frog",)), {"smile": "full"}),
             (dict(state="smile", flag=.5, parts=("frog",)), {"flag_half": "full"}),
             (dict(state="smile", flag=1.0, circle=0.0, parts=("frog",)), {"flag_a": "full"}),
-            (dict(state="smile", flag=1.0, circle=2.1, parts=("frog",)), {"flag_b": "full"}),
-            (dict(state="smile", flag=1.0, circle=4.2, parts=("frog",)), {"flag_c": "full"}),
+            (dict(state="smile", flag=1.0, circle=1.2, parts=("frog",)), {"flag_b": "full"}),
+            (dict(state="smile", flag=1.0, circle=-1.2, parts=("frog",)), {"flag_c": "full"}),
             (dict(state="smile"), {"crowd": ("crowd", ("wall",))}),
             (dict(state="smile", crowd_face="blank"), {"crowd_stall": ("crowd", ("wall",))})]
     k = states(17, s17_build, jobs, deps=SETDEPS + (flag_joints,))
     a = act(st, "frog2")
     d = cur(st, "frog2", "crouch_34R")
-    fp = flag_pic(a, "footflag")
     pic = "plate_rest_nc" if d == "crouch_34R" else "smile"
-    if fp != "rest": pic = "flag_" + fp
-    toe = float(a.get("toe") or 0.0)
-    stall = 1728 <= f < 1736
+    t = f - WAVE17
+    if 0 <= t < 34:          # out 4 f, rock out-in three times (8 f each), back 6 f: 34 f with the foot up and the toes fanned
+        if t < 4: pic = "flag_half"
+        elif t < 28: pic = "flag_" + "bacacb"[min(5, (t - 4) // 4)]
+        else: pic = "flag_a" if t < 31 else "flag_half"
+    jaw = float(act(st, "crowd").get("jaw") or 0.0)
+    stall = 0 <= t < 10 or jaw < .2
     with cam(c, st):
         put(c, k[pic])
         put(c, k["crowd_stall" if stall else "crowd"])
@@ -565,7 +577,9 @@ def s18_build(state="leap", parts=("frog",)):
     fr = Plane()
     if "frog" in parts:
         if state == "leap":
-            B.frog(fr, "frog2", pose="leap", face="lockin", at=(330, 760), ppu=112, yaw=78, pitch=4, anchor=(0, 1.4, -1.5),
+            j = {n: dict(knee=(s_ * 1.6, 1.3, -2.3), ankle=(s_ * 1.3, 1.9, -3.1), foot=(s_ * 1.7, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
+                 for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(330, 760), ppu=112, yaw=62, pitch=10, anchor=(0, 1.4, -1.5), joints=j,
                    up=.8, back=.7, fill_k=1.0, rim_k=1.4, look=(0, .1))
         elif state == "crouch":         # crouched at the wall foot, profile left, eyes on the wall (placed by the beats' dx 380, dy 180)
             B.frog(fr, "frog2", pose="lockin", face="lockin", at=(300, 760), ppu=108, yaw=70, pitch=4, anchor=(0, 1.3, .7),
@@ -593,7 +607,7 @@ def s18(c, f, st):
     with cam(c, st):
         if d in ("crouch_profileL", "leap_profileL"):
             put(c, k["plate"])
-            put(c, k["crouch" if d == "crouch_profileL" else "leap"], dx=dx, dy=dy)
+            put(c, k["crouch" if d == "crouch_profileL" else "leap"], dx=dx + (150 if d == "leap_profileL" else 0), dy=dy)
         elif d == "splat_starfish" and abs(dy) < .5:
             put(c, k["splat"])
         else:
@@ -606,17 +620,17 @@ def set_wall_up(rim_y=300, bow=160, seed=19, sky_cols=("#f8dc98", "#f6bc66", "#e
                                     stops=stops or B.WALL_WARM, roots_n=16, sun=sun, wall_v_pow=.55)
     if print_at is not None: B.wet_print(P["wall"], *print_at, seed=seed)
     # warm bounce off the wet pit floor behind the camera: the foot of the wall is never a black hole
-    P["wall"].add(ellipse(540, 1820, 1000, 520), "#d89a62", alpha=.4, blur=140, clip=P["wall"].a)
+    P["wall"].add(ellipse(540, 1820, 1000, 520), "#e0a46a", alpha=.6, blur=140, clip=P["wall"].a)
     P["wall"].add(ellipse(300, 1500, 500, 260), "#e8b880", alpha=.18, blur=90, clip=P["wall"].a)
     return P, sky_a, rf
 
 
 # ====================================================================== SHOT 19: he drops back toward us; the print; the bullfrog nods
 def s19_build(c1nod=0.0, parts=("frog", "c1")):
-    P, sky_a, rf = set_wall_up(rim_y=330, seed=19, print_at=(540, 520, 190, 0))
+    P, sky_a, rf = set_wall_up(rim_y=330, seed=19, print_at=(250, 470, 170, -12))
     c1 = Plane(); fr = Plane()
     if "c1" in parts:
-        B.frog(c1, "c1", pose="lounge", face="unmoved", at=(560, float(rf(560)) - 8), ppu=60, yaw=-4, pitch=-48, anchor=(0, .7, .9),
+        B.frog(c1, "c1", pose="lounge", face="unmoved", at=(560, float(rf(560)) - 8), ppu=84, yaw=-4, pitch=-48, anchor=(0, .7, .9),
                head=(0, 26 + c1nod, 0), up=.4, back=1.0, fill_k=.6, rim_k=1.5, tint=("#8a6a70", .15), look=(0, -.9))
     if "frog" in parts:
         B.frog(fr, "frog2", pose="splat", face="dazed", at=(540, 820), ppu=112, yaw=38, pitch=-18, anchor=(0, .6, -.5),
@@ -629,14 +643,15 @@ def s19_build(c1nod=0.0, parts=("frog", "c1")):
 
 def s19(c, f, st):
     jobs = [(dict(), {"full": "full", "frog": ("frog", None)}), (dict(parts=()), {"plate": "full"}),
-            (dict(parts=("c1",)), {"c1a": ("c1", ("wall",))}), (dict(parts=("c1",), c1nod=18), {"c1b": ("c1", ("wall",))})]
+            (dict(parts=("c1",)), {"c1a": ("c1", ("wall",))}), (dict(parts=("c1",), c1nod=32), {"c1b": ("c1", ("wall",))})]
     k = states(19, s19_build, jobs, deps=SETDEPS + (set_wall_up,), protect=True)
     a = act(st, "frog2")
     nod = cur(st, "c1", "peer_over_small") == "nod_told_you"
     with cam(c, st):
         put(c, k["plate"]); put(c, k["c1b" if nod else "c1a"])
-        near = float(a.get("near") or 0.0)
-        put_k(c, k["frog"], 1 + .25 * near, 540, 820, dx=a.get("dx", 0.0), dy=a.get("dy", 0.0))
+        # he falls back TOWARD us: grows 1.0 -> 1.3 and drops only 230 px, so his face stays near y 900-1000 and he stays in frame
+        u = min(1.0, max(0.0, (f - 1872) / 32.0)); u2 = u * u
+        put_k(c, k["frog"], 1 + .18 * u2, 540, 760, dx=-30 * u2, dy=230 * u2 + 6 * math.sin(f / 9.0) * (u >= 1))
     motes(c, f, (0, 300, 1080, 1500), n=12, seed=19)
 
 # ====================================================================== SHOT 20: the launch, the skid in the drip, the flip
@@ -651,6 +666,11 @@ def s20_build(state="crouch", parts=("frog",)):
         elif state == "coil":        # coiled deep: haunches up, chin up, eyes on the top of the wall
             B.frog(fr, "frog2", pose="lockin", face="lockin", at=(590, 925), ppu=132, yaw=48, pitch=6, anchor=(0, 1.3, .7),
                    head=(0, -22, 0), up=.8, back=.6, fill_k=1.0, rim_k=1.4, look=(0, .95))
+        elif state == "launch":       # leaving the puddle up the wall: stretched, face to us three-quarter
+            j = {n: dict(knee=(s_ * 1.05, 1.15, -2.9), ankle=(s_ * 1.2, 1.0, -4.0), foot=(s_ * 1.4, .9, -4.7)) for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(620, 860), ppu=118, yaw=40, pitch=-6, anchor=(0, 1.4, -1.0),
+                   M=((0, 0, 0), B.A()._rot(0, -50, 0), 1.0), head=(0, 24, 0), joints=j, up=.8, back=.6, fill_k=.9, rim="#ffd27a",
+                   rim_k=1.6, look=(0, .9))
         elif state == "skid":
             j = {"R": dict(knee=(-1.6, .2, -2.6), ankle=(-1.4, -.9, -3.0), foot=(-1.9, -1.4, -2.4), fdir=(-.4, -.8, .4))}
             B.frog(fr, "frog2", pose="leap", face="wide", at=(620, 860), ppu=130, yaw=70, pitch=4, roll=-110, anchor=(0, 1.4, -1.0),
@@ -664,28 +684,39 @@ def s20_build(state="crouch", parts=("frog",)):
     L["sat_masks"] = [sat_mask(fr, k=.6)]
     return layers, L, P["near"].a, dict(frog=fr)
 
+S20 = dict(coil=1948, leave=1953, slip=2010, land=2056, down=2080)     # keyed to the words: jumped 1953, slipped 2010, landed 2056
 def s20(c, f, st):
     jobs = [(dict(state="crouch"), {"crouch": "full"}), (dict(state="coil"), {"coil": "full"}), (dict(parts=()), {"plate": "full"}),
+            (dict(state="launch"), {"launch": ("frog", None)}),
             (dict(state="skid"), {"skid": ("frog", None)}), (dict(state="flip"), {"flip": ("frog", None)})]
     k = states(20, s20_build, jobs, deps=SETDEPS + (set_side_wall,), protect=True)
-    a = act(st, "frog2"); dx, dy = a.get("dx", 0.0), a.get("dy", 0.0)
-    d = cur(st, "frog2", "crouch_puddle_34")
+    T = S20
     with cam(c, st):
-        if d in ("crouch_puddle_34", "launch_side"):
-            put(c, k["crouch" if d == "crouch_puddle_34" else "coil"])
+        if f < T["leave"]:
+            put(c, k["crouch" if f < T["coil"] + 1 else "coil"])
         else:
             put(c, k["plate"])
-            if d == "flip_midair":
-                # the beats' drop ends near the bottom edge: carry on falling (2x past the apex) so the wall is empty for the last 17 f
-                put_k(c, k["flip"], 1.0, 620, 860, dx=dx, dy=dy + max(0.0, dy + 258) * 1.2, rot=a.get("rot_add", 0.0))
-            else:
-                put_k(c, k["skid"], 1.0, 620, 860, dx=dx, dy=dy)
+            if f < T["slip"]:            # up the wall in 22 f, then clinging high by the print, still creeping up
+                u = min(1.0, (f - T["leave"]) / 22.0)
+                y = -330 * ease_out(u) - 20 * max(0.0, (f - T["leave"] - 22) / (T["slip"] - T["leave"] - 22))
+                put_k(c, k["launch"], 1.0, 620, 860, dy=y)
+            elif f < T["land"]:          # the foot skids out in the drip: he pops off and back, tipping, then drops
+                u = (f - T["slip"]) / float(T["land"] - T["slip"])
+                dx = 90 * ease_out(min(1, u * 2)); dy = -350 - 70 * math.sin(min(1, u * 1.6) * math.pi / 2) + 160 * max(0, u - .6) / .4
+                put_k(c, k["skid"], 1.0, 620, 860, dx=dx, dy=dy, rot=-12 * u)
+            else:                        # the flip: half a turn on the way down, lands belly-up in the puddle on frame 2080, settles
+                u = min(1.0, (f - T["land"]) / float(T["down"] - T["land"]))
+                y = lerp(-250, 40, u * u); rot = 160 * (1 - u)
+                if f >= T["down"]:
+                    tt = f - T["down"]; y = 40 - 18 * math.exp(-tt / 4.0) * abs(math.sin(tt * .7))
+                put_k(c, k["flip"], 1.0, 620, 860, dx=90 * (1 - u * .5), dy=y, rot=rot)
         # the drip off the print: a drop on a 40 f saw
         u = ((f - 1948) % 40) / 40.0
         x, y = 205, 420 + 680 * u * u
         p = skia.Paint(AntiAlias=True, Color=skia.Color4f(.85, .93, 1, .8))
         c.drawOval(skia.Rect.MakeXYWH(x - 5, y - 7, 10, 14), p)
         c.drawCircle(x - 2, y - 3, 2, skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))
+
 
 # ====================================================================== SHOT 21: belly-up in the mud, the upside-down wave
 def s21_build(flag=0.0, circle=0.0, parts=("frog",)):
@@ -704,10 +735,10 @@ def s21_build(flag=0.0, circle=0.0, parts=("frog",)):
             lvl = flag; ca, sa = math.cos(circle), math.sin(circle)
             j = {"L": dict(knee=(2.4, .6 + .3 * lvl, -1.4), ankle=(3.2 + .5 * lvl, .9 + .4 * lvl + .2 * sa, -1.9 + .3 * ca),
                            foot=(3.9 + .7 * lvl, 1.2 + .5 * lvl + .3 * sa, -1.7 + .35 * ca), fdir=(.9, .3 + .2 * sa, .2 * ca), spread=1.45)}
-        info, cm, frg = B.frog(fr, "frog2", pose="splat", face="cheer", at=(540, 760), ppu=140, yaw=0, pitch=46,
+        info, cm, frg = B.frog(fr, "frog2", pose="splat", face="bright", corners=-1.0, lid=.25, at=(540, 760), ppu=140, yaw=0, pitch=46,
                                anchor=(0, .6, -.5), M=((0, 0, 0), A_roll(), 1.0), head=(0, 82, 0), joints=j, up=.6, back=0.2, side=-.2,
                                fill_k=.6, rim="#ffd27a", rim_k=1.6, look=(0, .3), tint=("#c0a080", .15))
-        contact(pf, 540, 860, 330, 300, .6)
+    contact(pf, 540, 860, 330, 300, .6)
     layers = [(pf, {}), (fr, {})]
     L = dict(glow=[(540, 240, 600, (1, .8, .5), .35, 1.6)], haze=[], bloom=(.82, .3, (1, .86, .62)), vig=.16, sat=1.0,
              motes=dict(box=(0, 200, 1080, 1300), n=25, seed=21, k=.4))
@@ -719,11 +750,13 @@ def A_roll():
     return B.A()._rot(0, 0, 180)
 
 def s21(c, f, st):
-    jobs = [(dict(), {"rest": "full"}), (dict(flag=.5), {"half": "full"}), (dict(flag=1.0, circle=0.0), {"a": "full"}),
-            (dict(flag=1.0, circle=2.1), {"b": "full"}), (dict(flag=1.0, circle=4.2), {"c": "full"})]
-    k = states(21, s21_build, jobs, deps=SETDEPS + (A_roll,), protect=True)
+    # D1: the round-2 wave read as a kick and was cut; he lies belly-up grinning, breathing (the belly rises and falls)
+    k = states(21, s21_build, [(dict(), {"rest": "full"}), (dict(parts=()), {"plate": "full"}), (dict(), {"fr": ("frog", None)})],
+               deps=SETDEPS + (A_roll,), protect=True)
+    br = 1 + .015 * math.sin((f - 2100) / 40.0 * 2 * math.pi)
     with cam(c, st):
-        put(c, k[flag_pic(act(st, "frog2"), "bellyup_footflag")])
+        put(c, k["plate"]); put_k(c, k["fr"], br, 540, 860)
+
 
 # ====================================================================== SHOT 25: the lock-in crouch, pupils to slits
 def s25_build(slit=0.0):
@@ -774,35 +807,40 @@ def s26_build(state="coil", stretch=1.0, parts=("frog",), crowd=False):
     fr = Plane()
     if "frog" in parts:
         if state == "coil":
-            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(540, 1000), ppu=135, yaw=10, pitch=-14, anchor=(0, 1.3, .7),
-                   head=(0, -10, 0), up=.8, back=.8, fill_k=.5, rim="#ffd27a", rim_k=1.8, look=(0, .9))
+            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(560, 1000), ppu=130, yaw=42, pitch=-4, anchor=(0, 1.3, .7),
+                   head=(0, -14, 0), up=.8, back=.6, fill_k=.85, rim="#ffd27a", rim_k=1.8, look=(0, .9))
         else:
             j = {n: dict(knee=(s_ * 1.05, 1.15, -3.2 * stretch + .2), ankle=(s_ * .95, 1.05, -4.55 * stretch + .5), foot=(s_ * 1.05, 1.0, -5.3 * stretch + .6))
                  for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog2", pose="leap", face="straining", at=(540, 900), ppu=115, yaw=36, pitch=-8, anchor=(0, 1.4, -1.2),
-                   M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 18, 0),
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(540, 900), ppu=115, yaw=48, pitch=-6, anchor=(0, 1.4, -1.2),
+                   M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 22, 0),
                    joints=j, up=.8, back=.6, fill_k=.7, rim="#ffd27a", rim_k=2.0, look=(0, .9))
     layers = [(P["sky"], {}), (cr, dict(blur=.5)), (P["wall"], {}), (fr, {})]
     L = light_up((300, 180), sky_a, rays_k=.55, haze=[(250, 420, (1, .7, .45), .22)], motes=dict(box=(0, 300, 1080, 1500), n=40, seed=26, k=.5))
     L["sat_masks"] = [sat_mask(fr, cr, k=.6)]
     return layers, L, np.maximum(cr.a, P["wall"].a), dict(frog=fr, crowd=cr, wall=P["wall"])
 
+S26 = (2556, 2604, 2627)          # harder, higher, again: each new, higher position arrives 2 f after its word
 def s26(c, f, st):
     jobs = [(dict(state="coil"), {"coil": "full"}), (dict(parts=()), {"plate": "full"}),
             (dict(state="jump", stretch=.85), {"j1": ("frog", None)}), (dict(state="jump", stretch=1.0), {"j2": ("frog", None)}),
             (dict(state="jump", stretch=1.15), {"j3": ("frog", None)}), (dict(parts=(), crowd=True), {"crowd": ("crowd", ("wall",))})]
     k = states(26, s26_build, jobs, deps=SETDEPS + (set_wall_up,), protect=True)
-    a = act(st, "frog2")
-    d = cur(st, "frog2", "coil_below")
-    if d == "coil_below":
+    if f < S26[0] - 4:
         with cam(c, st): put(c, k["coil"])
         return
-    idx = {"jump_h1": 0, "jump_h2": 1, "jump_h3": 2}.get(d, 0)
     ys = (1000, 760, 520); sc = (1.0, .95, .9)
+    idx = 0
+    for i, fw in enumerate(S26):
+        if f >= fw - 4: idx = i
+    t = f - (S26[idx] - 4)                # 4 f launch into the new height, arriving on word + 0 .. +2, then the hang drifts up
+    y0 = (1180 if idx == 0 else ys[idx - 1]); y1 = ys[idx]
+    y = lerp(y0, y1, ease_out(min(1.0, t / 6.0))) - 14 * min(1.0, max(0, t - 6) / 40.0)
     with cam(c, st):
         put(c, k["plate"])
         if idx == 2: put(c, k["crowd"])
-        put_k(c, k["j%d" % (idx + 1)], sc[idx], 540, 900, dx=a.get("dx", 0.0), dy=ys[idx] - 900 + a.get("dy", 0.0))
+        put_k(c, k["j%d" % (idx + 1)], sc[idx], 540, 900, dy=y - 900)
+
 
 # ====================================================================== SHOT 27: the rim row, long lens: heads track his arc
 def set_rim_tele(seed=27, lip_y=800, sky_cols=("#f8b870", "#e8743a", "#b8402a")):
@@ -861,13 +899,13 @@ def s28_build(state="head", heads="shout", parts=("frog", "crowd")):
     if "crowd" in parts:
         hp = -32 if heads == "back" else 14
         for kind, x, yaw in (("c5", 90, 30), ("c3", 250, 16), ("c1", 870, -14), ("c4", 1010, -28)):
-            B.frog(cr, kind, pose="lounge", face="gasp" if heads == "back" else "furious", at=(x, float(rf(x)) - 6), ppu=46, yaw=yaw,
+            B.frog(cr, kind, pose="lounge", face="gasp" if heads == "back" else ("unmoved" if heads == "shut" else "furious"), at=(x, float(rf(x)) - 6), ppu=46, yaw=yaw,
                    pitch=-30, anchor=(0, .6, .2), head=(0, hp, 0), sac={"c1": 1.0, "c4": 1.9}.get(kind, .8), up=.3, back=1.0,
                    fill_k=.3, rim_k=2.0, rim="#fff0c0", tint=("#4a2a30", .55))
     fr = Plane()
     if "frog" in parts:
         if state == "head":
-            B.frog(fr, "frog2", pose="lockin", face="calm_up", at=(500, 930), ppu=145, yaw=30, pitch=-12, anchor=(0, 2.0, 1.0),
+            B.frog(fr, "frog2", pose="lockin", face="calm_up", at=(520, 940), ppu=140, yaw=42, pitch=-2, anchor=(0, 2.0, 1.0),
                    head=(0, -26, 0), up=.6, back=.4, side=0, fill_k=.75, rim="#fff0b0", rim_k=1.8, look=(0, .9))
         else:
             j = {n: dict(knee=(s_ * 1.5, 1.3, -2.3), ankle=(s_ * 1.2, 1.9, -3.1), foot=(s_ * 1.5, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
@@ -886,10 +924,19 @@ def s28(c, f, st):
             (dict(parts=("crowd",), heads="shout"), {"front": ("crowd", ("wall",))}),
             (dict(parts=("crowd",), heads="back"), {"back": ("crowd", ("wall",))}),
             (dict(state="sil", parts=("frog",)), {"sil": ("frog", None)})]
+    jobs = jobs + [(dict(parts=("crowd",), heads="shut"), {"shut": ("crowd", ("wall",))}),
+                   (dict(parts=("crowd",), state="head", heads="shout"), {"plate_h": "full"}),
+                   (dict(state="head", parts=("frog",)), {"head_fr": ("frog", None)}),
+                   (dict(parts=(), heads="shout"), {"plate_h0": "full"})]
     k = states(28, s28_build, jobs, median=44, deps=SETDEPS + (set_wall_up,), protect=True)
     a = act(st, "frog2")
+    jaw = float(act(st, "crowd").get("jaw") or 0.0)
     if cur(st, "frog2", "head_up_lit_34L") != "silhouette_stretch":
-        with cam(c, st): put(c, k["head"])
+        br = 1 + .012 * math.sin((f - 2751) / 70.0 * 2 * math.pi)
+        with cam(c, st):
+            put(c, k["plate_h0"])
+            put(c, k["front" if (jaw > .35 and f < 2787) else "shut"])
+            put_k(c, k["head_fr"], 1.0, 520, 1100, dy=act(st, "frog2").get("dy", 0.0), ky=br)
         return
     back = cur(st, "crowd", "rim_silhouettes") == "heads_back"
     u = float(a.get("arc") or 0.0)
@@ -935,14 +982,19 @@ def s29_build(state="still", parts=("frog", "c1", "c4"), look="up"):
     P, sky_a = set_rim_eye()
     pc, fr = Plane(), Plane()
     if "c1" in parts:
-        B.frog(pc, "c1", pose="lounge", face="gasp", at=(225, 800), ppu=50, yaw=34, pitch=4, anchor=(0, 1.2, .4),
+        B.frog(pc, "c1", pose="lounge", face="gasp", at=(265, 810), ppu=44, yaw=34, pitch=4, anchor=(0, 1.2, .4),
                head=(-20, -30, 0) if not dn else (14, 4, 0), sac=1.0, up=.6, back=1.0, side=-.5, fill_k=.9, rim_k=1.6,
                look=(-.3, .9) if not dn else (.9, -.3))
         contact(P["ground"], 210, frog_box_bottom(pc) - 24, 260, 40, .55)
     if "c4" in parts:
-        B.frog(pc, "c4", pose="sit", face="gasp", at=(870, 840), ppu=100, yaw=-30, pitch=4, anchor=(0, 1.2, .4),
-               head=(20, -30, 0) if not dn else (-14, 4, 0), sac=1.9, up=.6, back=1.0, side=-.5, fill_k=.9, rim_k=1.6,
+        ic4, _, _ = B.frog(pc, "c4", pose="sit", face="gasp", at=(870, 840), ppu=100, yaw=-30, pitch=4, anchor=(0, 1.2, .4),
+               head=(20, -30, 0) if not dn else (-14, 4, 0), sac=1.9, up=.9, back=.45, side=-.5, fill_k=1.3, rim_k=1.6,
                look=(.3, .9) if not dn else (-.9, -.3))
+        if ic4.get("sac"):            # the balloon sac lit like A's shot 22: a soft sky sheen and a sharp window highlight
+            sx, sy, sr = ic4["sac"]
+            pc.add(ellipse(sx - sr * .2, sy - sr * .25, sr * .75, sr * .6), "#9ab8ff", alpha=.35, blur=sr * .25)
+            pc.add(ellipse(sx - sr * .38, sy - sr * .42, sr * .24, sr * .16, -30), "#ffffff", alpha=.9, blur=2)
+            pc.add(ellipse(sx + sr * .35, sy + sr * .3, sr * .5, sr * .35), "#ffd890", alpha=.3, blur=sr * .2)
         contact(P["ground"], 870, frog_box_bottom(pc) - 16, 130, 24, .55)
     if "frog" in parts:
         if state == "drop":         # falling in from above, legs reaching down for the rim
@@ -971,7 +1023,7 @@ def s29(c, f, st):
     with cam(c, st):
         if d != "land_still_aura":
             put(c, k["plate"])
-            if a.get("drawing"): put(c, k["drop"], dy=a.get("dy", -2000.0))
+            if f >= 2883: put(c, k["drop"], dy=a.get("dy", -2000.0))
         elif f < 2898:
             put(c, k["plate"]); put(c, k["land"], dy=a.get("dy", 0.0))
         else:

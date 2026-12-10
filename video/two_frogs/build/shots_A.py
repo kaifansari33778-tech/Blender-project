@@ -17,7 +17,7 @@ import scenelib as SL
 
 KP = F.Keeper(os.path.join(HERE, "cache_A"), "A1")
 PIT = F.Pit()
-VER = "4"
+VER = "5"
 
 # ====================================================================== beats helpers
 def act(st, aid): return (st.get("actors") or {}).get(aid) or {}
@@ -185,11 +185,40 @@ def row_frog(kind, st_):
     if kind == "c6" and xt == "shut": kw["lid"] = 1.0
     look = (0, lky)
     if xt and "blink" in xt: kw["blink"] = True
+    if face in ("shout", "scream", "furious"): kw["down"] = .2                 # a jeer: the corners dragged down
+    if face in ("cheer", "cheer_wide"):                                        # the payoff: the same mouths turned UP
+        kw["up"] = .45 if kind == "c2" else .3
+        if kind == "c4": kw["blink"] = True                                    # C4 beams with his eyes shut
     fr = F.Frog(kind, pose, head=(0, 18 + nod * 16, 0), face=F.FACE(face, look=look, **kw), sac=sac if sac > 0 else 0,
                 sac_empty=sac < 0, paddle=1.0 if xt == "lifted_b" else 0.0, seed=sum(map(ord, kind)) % 7)
     return fr
 
-def build_row(n, sun, pre=None, median=38.0, members=("c3", "c5", "c1", "c2", "c4", "c6"), lean=None, L=None, phi=None, scale=None, glow=None, paint_kw=None):
+JEER = ("shout", "scream", "furious")
+CHEER = ("cheer", "cheer_wide")
+def face_marks(pl, info, kind, face):
+    """brows drawn over the eyes in screen space (the model's brows hide from below): hard V brows on a jeer, high arched
+    brows on the payoff; C4's shut eyes as happy arcs; a round wet highlight on a cheering sac"""
+    if not info or "eyes" not in info: return
+    hpx = info.get("hpx", 0)
+    if hpx < 40: return
+    E = sorted(zip(info["eyes"], info.get("eye_r", [hpx * .2] * 2)), key=lambda e: e[0][0])
+    (x0, y0), (x1, y1) = E[0][0], E[1][0]; r = max(E[0][1], E[1][1]); ink = "#2a1812"
+    for ex, ey, s in ((x0, y0, -1), (x1, y1, 1)):
+        if face in JEER:
+            inner = (ex - s * r * .8, ey - r * .55); outer = (ex + s * r * .95, ey - r * 1.15)
+            mid = ((inner[0] + outer[0]) / 2, (inner[1] + outer[1]) / 2 - r * .08)
+            pl.stroke([outer, mid, inner], hpx * .045, hpx * .03, ink, alpha=1.0, taper=(.1, .2))
+        elif face in CHEER:
+            pl.stroke([(ex - r * .8, ey - r * 1.15), (ex, ey - r * 1.55), (ex + r * .8, ey - r * 1.15)], hpx * .04, hpx * .03, ink, alpha=1.0, taper=(.2, .2))
+            if kind == "c4":
+                pl.stroke([(ex - r * .6, ey + r * .15), (ex, ey - r * .35), (ex + r * .6, ey + r * .15)], hpx * .05, hpx * .04, ink, alpha=1.0, taper=(.1, .1))
+    if face in CHEER and info.get("sac"):
+        x, y, rr = info["sac"]
+        pl.add(ellipse(x - rr * .35, y - rr * .38, rr * .34, rr * .2, -30), "#ffffff", alpha=.6, blur=max(1, rr * .05))
+        pl.add(ellipse(x - rr * .5, y - rr * .5, rr * .08, rr * .06), "#ffffff", alpha=.9)
+        pl.add(ellipse(x + rr * .45, y + rr * .3, rr * .2, rr * .1, 40), "#fff0c0", alpha=.35, blur=max(1, rr * .06))
+
+def build_row(n, sun, pre=None, median=38.0, members=("c3", "c5", "c1", "c2", "c4", "c6"), lean=None, L=None, phi=None, scale=None, glow=None, paint_kw=None, c2_free=False):
     cam = row_cam(n); PH = phi or ROW_PHI; SC = scale or ROW_SCALE
     leanv = lean or {"c3": 30, "c5": 28, "c1": 22, "c4": 30, "c6": 30, "c2": 30}
     def M_of(kind, st_):
@@ -197,7 +226,7 @@ def build_row(n, sun, pre=None, median=38.0, members=("c3", "c5", "c1", "c2", "c
         xt = st_[5] if st_ else None
         if kind == "c4" and xt and "rock" in xt: ln -= 14
         if kind == "c4" and xt and xt.startswith("lifted"): lift = 0.0
-        if kind == "c2":
+        if kind == "c2" and not c2_free:
             fr1 = row_frog("c1", ("bored", 0, 0, 0, 0, None))
             M1 = crowd_M("c1", PH["c1"], leanv["c1"], SC["c1"])
             p, Rm = on_head("c1", M1, fr1)
@@ -208,7 +237,8 @@ def build_row(n, sun, pre=None, median=38.0, members=("c3", "c5", "c1", "c2", "c
     def mk_layer(kind):
         def fn(st_):
             fr = row_frog(kind, st_)
-            pl, _ = paint_frogs(cam, sun, [(fr, M_of(kind, st_))], **(paint_kw or {}))
+            pl, infos = paint_frogs(cam, sun, [(fr, M_of(kind, st_))], **(paint_kw or {}))
+            face_marks(pl, infos[0], kind, st_[0])
             return [pl]
         fn.__name__ = "row_" + kind
         return fn
@@ -217,7 +247,7 @@ def build_row(n, sun, pre=None, median=38.0, members=("c3", "c5", "c1", "c2", "c
     gl = glow or (540, 520)
     Lr = L or L_back(cam, sun, gl, k=.75, haze=(150, 600))
     ref = {k: ("shout", .7, .55, 0, -.7, None) for k in members}
-    S = F.Shot(KP, n, bg, layers, Lr, ref, median=median, ver=VER + "r" + camkey(cam) + repr(sorted(PH.items())) + repr(sorted(SC.items())) + repr(paint_kw), pre=pre)
+    S = F.Shot(KP, n, bg, layers, Lr, ref, median=median, ver=VER + "r" + camkey(cam) + repr(sorted(PH.items())) + repr(sorted(SC.items())) + repr(paint_kw) + repr(sorted(leanv.items())) + ("free" if c2_free else ""), pre=pre, protect=.9)
     S.cam = cam; S.M_of = M_of
     return S
 
@@ -252,8 +282,9 @@ def _row_states_11(st, f, cheer=False, cold=False):
     sacv = act(st, "crowd").get("sac"); sz = q(sac_size(sacv if sacv is not None else 1.0), .1)
     face = "cheer" if cheer else "shout"
     sts = {}
+    szc = q(sz * 1.12, .1) if cheer else sz                                   # the payoff: rounder sacs
     for k in ("c3", "c5", "c1", "c2", "c6"):
-        sts[k] = (face, op if nod < .5 else .35, sz if k != "c2" else q(sz * .9, .1), nod, -.7, "shut" if k == "c6" else None)
+        sts[k] = (face, op if nod < .5 else .35, szc if k != "c2" else q(szc * .9, .1), nod, -.7 if not cheer else -.3, "shut" if (k == "c6" and not cheer) else None)
     a4 = act(st, "c4"); j4 = a4.get("jaw"); m4, o4 = mouth_of(st, "c4", "open", .9)
     o4 = qn(j4 if j4 is not None else o4, [.5, .75, 1.0])
     s4 = a4.get("sac"); dr = cur(st, "c4", "shout_34")
@@ -335,7 +366,7 @@ def mk8():
     cam = aim((-7.6, -1.4, .6), PIT.rim_pt(180, 0, 0), 540, 1010, 1300)
     c1cam = staged_cam("c1", 26, 14, 540, 720, 430)
     c2cam = staged_cam("c2", 22, 4, 545, 590, 150)
-    c6cam = staged_cam("c6", -35, 4, 790, 560, 150)
+    c6cam = staged_cam("c6", 35, 4, 790, 560, 150)
     def bg(): return rim_bg(cam, sun, (150, 210), fern=(620, 1050, 1000, 520, 5, 8, .9))
     def l_c1(stt):
         sac, mo, op, lid = stt
@@ -348,9 +379,9 @@ def mk8():
     def l_c6(stt):
         pose, face, lid, op = stt
         fr = F.Frog("c6", pose, head=(0, 8, 0), face=F.FACE(face, lid=lid, open=op, look=(0, -.8)), sac=.4 if face == "shout" else 0)
-        return [soft_plane(paint_staged(fr, c6cam, sun, -35)[0], 1.2)]
+        return [soft_plane(paint_staged(fr, c6cam, sun, 35)[0], 1.2)]
     L = L_back(cam, sun, (560, 330), haze=(250, 700))
-    S = F.Shot(KP, "8", bg, dict(c1=l_c1, c2=l_c2, c6=l_c6), L, dict(c1=(.6, "open", .4, .5)), median=38, ver=VER + srch())
+    S = F.Shot(KP, "8", bg, dict(c1=l_c1, c2=l_c2, c6=l_c6), L, dict(c1=(.6, "open", .4, .5)), median=44, ver=VER + srch(), protect=.9)
     return S
 
 def shot8(c, f, st):
@@ -364,10 +395,11 @@ def shot8(c, f, st):
     s2 = (nod, mo2, q(op2, .1), bool(a2.get("blink")))
     d6 = cur(st, "c6", "offscreen_right"); a6 = act(st, "c6")
     s6 = None
-    if d6 == "hop_in": s6 = ("leap", "shout", 1.0, .7)
+    if d6 == "hop_in": s6 = ("sit", "shout", 1.0, .7)          # the hop is carried by dx/dy: a "leap" pose seen from here is a smear
     elif d6 == "land_eyes_shut": s6 = ("sit", "shout", 1.0, .8)
     elif d6 == "look_down_open": s6 = ("sit", "gasp", 0.0, .45)
     items = []
+    if s6 and 790 + float(a6.get("dx") or 0) > 985: s6 = None          # never a half frog at the edge: he enters with his whole head
     if s6: items.append(("c6", s6, dict(dx=float(a6.get("dx") or 0), dy=float(a6.get("dy") or 0))))
     items += [("c1", s1, dict(dx=float(a1.get("dx") or 0), dy=float(a1.get("dy") or 0))),
               ("c2", s2, dict(dx=float(a1.get("dx") or 0) + float(a2.get("dx") or 0), dy=float(a1.get("dy") or 0) + float(a2.get("dy") or 0)))]
@@ -393,7 +425,7 @@ def mk9():
         F.over(a, b)
         return [soft_plane(a, 3.0, F.sky_pal(sun)["near"], .18)]
     L = L_back(cam, sun, (330, 360), haze=(250, 700))
-    return F.Shot(KP, "9", bg, dict(c3=l_c3, bgrow=l_bg), L, dict(c3=(1.0, .3, "open", .4), bgrow=0.0), median=38, ver=VER + srch())
+    return F.Shot(KP, "9", bg, dict(c3=l_c3, bgrow=l_bg), L, dict(c3=(1.0, .3, "open", .4), bgrow=0.0), median=44, ver=VER + srch())
 
 def shot9(c, f, st):
     S = get("9", mk9)
@@ -445,7 +477,7 @@ def mk23():
         fr = F.Frog("c2", "sit", head=(0, 12 + look * 30, 0), face=F.FACE(face, mouth=mo, open=op, look=(0, -.5 - look * .5)), sac=sac)
         return [paint_staged(fr, c2cam, sun, 15, glow=.9)[0]]
     L = L_back(cam, sun, (700, 300), haze=(240, 600))
-    return F.Shot(KP, "23", bg, dict(c1=l_c1, c2=l_c2), L, dict(c1=0, c2=(0, .6, "shout", "open", .8)), median=36, ver=VER + srch())
+    return F.Shot(KP, "23", bg, dict(c1=l_c1, c2=l_c2), L, dict(c1=0, c2=(0, .6, "shout", "open", .8)), median=42, ver=VER + srch(), protect=.9)
 
 def shot23(c, f, st):
     S = get("23", mk23)
@@ -474,12 +506,16 @@ def mk40():
         return img
     def l_f2(stt):
         blink, lift = stt
-        fr = F.Frog("frog2", "sit", head=(0, -22, 0), face=F.FACE("watch", blink=blink, corners=.45 + lift * .2))
-        return [paint_staged(fr, f2cam, sun, -35, Lw=back_L(-35, up=.8), fill_k=.7, glow=.3)[0]]
+        fr = F.Frog("frog2", "sit", head=(0, -22, 0), face=F.FACE("watch", blink=blink, corners=.7 + lift * .2, grin=.13 + lift * .04, brow=-2, tilt=0))
+        pl, info = paint_staged(fr, f2cam, sun, -35, Lw=back_L(-35, up=.8), fill_k=.7, glow=.3)
+        if not blink:                                        # eyes bright: a catch-light in each, even in the cold
+            for (ex, ey), er in zip(info["eyes"], info.get("eye_r", [40, 40])):
+                pl.flat(ellipse(ex - er * .2, ey - er * .68, er * .13, er * .11), "#ffffff")
+        return [pl]
     pal = F.sky_pal(sun)
     L = dict(glow=[(540, 120, 640, D.C("#d8e4f0"), .35, 1.6)], haze=[(200, 600, "#c8d4e0", .1)], bloom=(.8, .25, (.85, .9, 1.0)), vig=.18,
              vig_col=(.06, .08, .12), sat=.95)
-    return F.Shot(KP, "40", bg, dict(frog2=l_f2), L, dict(frog2=(False, 0)), median=30, ver=VER + srch(), pre=cold)
+    return F.Shot(KP, "40", bg, dict(frog2=l_f2), L, dict(frog2=(False, 0)), median=32, ver=VER + srch(), pre=cold, protect=.85)
 
 def shot40(c, f, st):
     S = get("40", mk40)
@@ -524,11 +560,13 @@ def shot41(c, f, st):
 
 # ---------------------------------------------------------------- 5: the row from below, every pupil drops; the latecomer hops in
 def shot5(c, f, st):
-    S = get("5", lambda: build_row("5", 11, median=32, paint_kw=dict(fill_k=.2, glow=(F.sky_pal(11)["near"], .12), rim_k=1.4), lean={"c3": 34, "c5": 30, "c1": 24, "c4": 34, "c6": 30, "c2": 34}))
+    S = get("5", lambda: build_row("5", 11, median=32, paint_kw=dict(fill_k=.2, glow=(F.sky_pal(11)["near"], .12), rim_k=1.4), lean={"c3": 34, "c5": 30, "c1": 62, "c4": 34, "c6": 30, "c2": 40},
+                                    phi=dict(ROW_PHI, c2=186.5, c4=193.0, c6=201.0), c2_free=True))
     b = blend(st, "crowd", "pupils_down"); look = -.25 - .75 * qn(max(0, min(1, b)), [0, .5, 1])
     sts = {}
     for k in ("c3", "c5", "c1", "c2", "c4"):
-        sts[k] = ("blank" if k != "c4" else "curious", .2, 0.0, 0, look, None)
+        lk = look if k != "c1" else .65 + (look + .25) * .53              # C1's eyes are seen from below: his drop stays inside the eye
+        sts[k] = ("blank" if k != "c4" else "curious", .2, 0.0, 0, lk, None)
     d6 = cur(st, "c6", "offscreen_right"); a6 = act(st, "c6")
     if d6 == "gasping":
         sv = a6.get("sac"); sts["c6"] = ("gasp", .55, q(sac_size(sv or 0) * .8, .15), 0, look, None)
@@ -612,7 +650,7 @@ def mk4():
     sun = 12
     cam = aim((2.2, -45.3, 1.2), (0, 0, 0), 540, 640, 1600, up=(-1, 0, 0))
     f2cam = staged_cam("frog2", 30, -2, 700, 1000, 300)
-    f1cam = staged_cam("frog1", -35, 6, 300, 1035, 250)
+    f1cam = staged_cam("frog1", -35, 6, 465, 1035, 205)
     def bg():
         img = pit_bg(cam, sun, None, dof=0)
         pl = Plane(); pl.rgb[:] = img; pl.a[:] = 1
@@ -668,7 +706,7 @@ def mk4():
     wp = np.array(cam.pt(PIT.rim_pt(180, 0, .1))); vv = (wp - rc) / np.linalg.norm(wp - rc); spt = rc + vv * rr * .86
     L = L_back(cam, sun, (float(spt[0]), float(spt[1])), k=.8, haze=(700, 950))
     ref = dict(frog2=False, frog1=False, c1=1.0, lip=0)
-    S = F.Shot(KP, "4", bg, layers, L, ref, median=36, ver=VER + srch())
+    S = F.Shot(KP, "4", bg, layers, L, ref, median=36, ver=VER + srch(), protect=.9)
     S.ring = poly(ring)
     return S
 

@@ -9295,23 +9295,23 @@
        "sac": 2.0
       },
       {
-       "f": 3027,
+       "f": 3019,
        "drawing": "profileR_balloon",
        "drawing_b": "empty_bag",
        "blend": 0.0,
        "ease": "step"
       },
       {
-       "f": 3027,
+       "f": 3019,
        "sac": 2.0
       },
       {
-       "f": 3033,
+       "f": 3022,
        "blend": 1.0,
        "ease": "in_cubic"
       },
       {
-       "f": 3033,
+       "f": 3022,
        "sac": -0.5,
        "ease": "in_cubic",
        "why": "deflates"
@@ -9383,64 +9383,64 @@
        "c4.dy": -60.0
       },
       {
-       "f": 3027,
+       "f": 3019,
        "drawing": "row_profile_balloon",
        "drawing_b": "deflate",
        "blend": 0.0,
        "ease": "step"
       },
       {
-       "f": 3027,
+       "f": 3019,
        "sac": 2.0
       },
       {
-       "f": 3033,
+       "f": 3022,
        "blend": 1.0,
        "ease": "in_cubic"
       },
       {
-       "f": 3033,
+       "f": 3022,
        "sac": 0.0,
        "ease": "in_cubic",
        "why": "every sac deflates"
       },
       {
-       "f": 3035,
+       "f": 3027,
        "c4.dy": -60.0
       },
       {
-       "f": 3035,
+       "f": 3027,
        "c4.dy": -60.0,
        "ease": "linear",
        "why": "C4 drops back onto his feet"
       },
       {
-       "f": 3036,
+       "f": 3028,
        "c4.dy": -58.3333,
        "ease": "linear"
       },
       {
-       "f": 3037,
+       "f": 3029,
        "c4.dy": -53.3333,
        "ease": "linear"
       },
       {
-       "f": 3038,
+       "f": 3030,
        "c4.dy": -45.0,
        "ease": "linear"
       },
       {
-       "f": 3039,
+       "f": 3031,
        "c4.dy": -33.3333,
        "ease": "linear"
       },
       {
-       "f": 3040,
+       "f": 3032,
        "c4.dy": -18.3333,
        "ease": "linear"
       },
       {
-       "f": 3041,
+       "f": 3033,
        "c4.dy": 0.0,
        "ease": "linear"
       }
@@ -9474,7 +9474,7 @@
      "kind": "sine",
      "amp": 9.0,
      "period": 22,
-     "f0": 3033,
+     "f0": 3022,
      "f1": 3083,
      "why": "the empty bag swings twice and settles",
      "decay": 3.0

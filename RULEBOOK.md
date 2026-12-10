@@ -952,3 +952,15 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Camera tilts can run off the drawn set and leave black bands: over-scan or scale-tilt, and run a black-rows scan before reporting.
 - Every shot needs a face (person or animal); one palette for a shared room across all artists.
 - Whole style + agents packed as skill `unlearn-depthlight-team` (zip in project root); rebuild it after a video changes the pipeline.
+
+## two_frogs (2026-12-10) - lessons
+- First video made on Linux in a cloud container: Windows fonts are replaced by stand-ins in assets/fonts (Nunito ExtraBold for ARLRDBD, Archivo Black for ariblk...); doodle.FONTS falls back to it. Never hard-code C:/Windows/Fonts.
+- The skill's end card names assets/unlearn_host_cta.jpg, but only unlearn_host_suit.jpg ships; scenelib falls back to the suit photo.
+- GHOST FROGS were the main first-pass failure in all three artists: the light pass (glow, haze, bloom, rays) was drawn over the whole frame, figures included, so the frogs looked see-through. Fix: a `protect` mask (the figure's alpha) so the haze sits BEHIND figures and only their own rim light is on them. Plates must be rendered without the moving figures, or sprites show a double.
+- A replayed payoff frame (shot 11 -> 41) must change the FACES (brows, mouth corners, eyes), not only the grade. Light alone reads as "the same frame, but yellow".
+- Puddles drawn as filled light ellipses read as UI pills. Use darker wet patches with thin broken sky streaks.
+- A frog's eardrum drawn shiny with rings reads as a snail shell and invites a laugh at a sincere deafness reveal: draw it as a flat disc in the skin colour with one faint ring.
+- A "wave" gag on a frog's hind leg needs a high, sideways lift with fanned toes and 2-3 rocks over ~30 f, or it reads as a kick, twig or tail. Cut it where it does not read.
+- Contact shadows must come from the feet, or frogs float 30-40 px above the ground.
+- Loudness range stayed 3.6 LU (target < 3) on purpose: the crowd shouts versus the quiet give-up lines. Flagged to the user rather than flattened.
+- Lead mistake: two SendMessage notes went to the wrong artist (agent ids mixed up). Map each id to its role in writing before sending gate notes.
