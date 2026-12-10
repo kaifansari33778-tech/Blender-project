@@ -87,18 +87,17 @@ def fly(p, x, y, s=1.0):
     for k in range(1, 4): p.flat(ellipse(x - 14 * k * s, y + 6 * k * s, 2, 2), "#1e1c22", alpha=.35 / k)
 
 def monger():
-    """the fishmonger behind his counter at the left, cut by the edge, grinning, holding a big fish up toward the hero"""
+    """the fishmonger behind his counter at the left, cut by the edge, grinning toward the hero under a hung fish"""
     p = Plane()
     hx, hy, r = 92, 772, 90
     rd = (-.4, -1.0)
     spec = HSPEC(eyes="happy", brows="up", mouth="laugh", mouth_w=.8, look=(.4, 0))
-    hand = (192, 446)
-    G.fishmonger(p, hx, hy, r, 32, 2, spec, L_MKT, rd, ink=9, bottom=(1990 - hy) / r + .3,
-                 arms=[dict(sh="right", hand=hand, bend=.25, hr=28)])
-    # held up by the tail, head down, beside his face (the smell rises clear of the faces, into the tiles)
-    A.fish(p, 176, 566, 236, -80, L_MKT, rd, ink=7, tail=.2, eye_k=1.2, sheen=.6)
-    G.ball(p, hand[0], hand[1], 28, L_MKT, rd)
-    smell(p, 160, 410, 170, seed=3, n=3, spread=42)
+    G.fishmonger(p, hx, hy, r, 32, 2, spec, L_MKT, rd, ink=9, bottom=(1990 - hy) / r + .3, arms=[])
+    # a fish hung by the tail from the tube rail on a string and hook (no floating hand), the smell rising off it over the dark board
+    p.stroke([(178, 322), (178, 438)], 3, 3, "#2a2e34", taper=(0, 0))
+    p.stroke([(178, 436), (186, 452), (176, 462), (168, 452)], 4, 4, "#8a949c", taper=(0, 0))
+    A.fish(p, 176, 572, 236, -80, L_MKT, rd, ink=7, tail=.2, eye_k=1.2, sheen=.6)
+    smell(p, 96, 640, 210, seed=3, n=3, spread=34)
     fly(p, 300, 330, 1.1); fly(p, 70, 300, .9)
     return p
 
@@ -243,7 +242,7 @@ def picture():
     hp.a = hp.a * (1 - np.clip(fg.a, 0, 1))
     occl = cv2.GaussianBlur(np.clip(hp.a, 0, 1), (0, 0), 6)
     L = light(lamp)
-    prm = G.grade_clamp(G.grade_params(G.light_pass(img, L, occl), 45.0))
+    prm = G.grade_clamp(G.grade_params(G.light_pass(img, L, occl), 52.0))
     print("grade (black, gamma)", prm)
     fin = G.finish(img, L, prm, occl, .92)
     fin = G.keep_mix(fin, img, hp.a, keep=.7, prm=prm)        # the mustard hoodie and the kraft cover keep their painted colours
