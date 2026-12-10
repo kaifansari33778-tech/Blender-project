@@ -18,3 +18,14 @@ Still open (small, only if cheap):
    ridge drawn on the head would help any close-up.
 3. **Yard looking south** (eye (-1.4, 4.2, 13.2) -> (-.2, 1.3, 1.0)) did not finish in 2+ minutes (the feeder point projects to
    millions of px); B painted 19 by hand. A guard for points behind the camera would avoid a hang for anyone else.
+
+# Requests from Artist C (crow_cast.py read only)
+
+C uses: `Yard` (render, cam_at, crow_anchor, CAMS["STAKEOUT_CAM"], WINDOW / HOUSE_Z / EAVES_Y / HOUSE_X / FENCE_Z / POST_TOP), `Crow` (pose 'hunch'
+frost_thin in 31; pose 'lying' cond 'dead' in 32-35), `boy`, `boy_head`, `BSPEC`, `bobble_cap(on_head=False)`, `stone(view='top')`, `source_tag`,
+`RIM_GOLD` / `RIM_SILVER`. Please keep them stable.
+
+Nothing blocking. Notes, not requests:
+1. pose 'lying' is the perch body rolled 90 deg: the legs stand out stiff (C sets `legs_on = False` and paints curled feet itself) and the closed
+   eye does not show on the black from above (C paints a pale lid seam at `hpt(+-.74, .2, .62)`). If you ever give 'lying' its own legs or a
+   visible closed lid, tell C so the two do not double.

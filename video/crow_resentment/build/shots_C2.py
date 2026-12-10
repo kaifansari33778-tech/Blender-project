@@ -207,12 +207,17 @@ def shot48(c, f, st):
     S = _s48_states()
     lock = 1 if U.swapped(st, "holder", ("lockon",), S48_SNAP, f) else 0
     ring = U.swapped(st, "bell", ("swing",), S48_BELL, f)
-    if ring:
+    bell = (st.get("actors") or {}).get("bell") or {}
+    cyc = bell.get("cyc")
+    if ring and cyc is not None:
+        b = ("swl", "sws", "swr")[int(math.floor(float(cyc) * 3)) % 3]        # the beats' cycle: 3 drawings
+    elif ring:
         k = (f - S48_BELL) // 2
         b = ("swl", "swr", "swl", "swr", "sws", "swr", "sws")[k] if k < 7 else "still"
     else:
         b = "still"
-    ch = (f // 8) % 2
+    fm = ((st.get("actors") or {}).get("friends") or {}).get("mouth")
+    ch = (0 if fm == "laugh_open" else 1) if fm else (f // 8) % 2
     with U.cam(c, st, drift=(6, 0)):
         k = "l%d_%s_c%d" % (lock, b, ch)
         C.put(c, S[k])

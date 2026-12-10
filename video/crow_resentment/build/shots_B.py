@@ -468,7 +468,7 @@ def leaves_on_crow(pl, cr, L, rim, rd, n=14, seed=0, crown=False, size=1.0):
                L=L, rim=rim, rim_dir=rd, kind=int(rng.random() < .5), ink=3, curl=rng.uniform(0, .3))
 
 S16 = dict(fx=450, fy=1060, ppu=88, yaw=-90, pitch=4)
-def _s16_build(lockon=False, part="all", crown_leaf=True, leafsheet=False):
+def _s16_build(lockon=False, part="all", crown_leaf=True, leafsheet=False, head_k=None):
     L = (.35, -.5, .6); rd = (1, -.35, 0); rim = B.PAL()["crow_rim_gold"]
     far = Plane(); far.ink_k = .55; mid = Plane(); bird = Plane(); bird.ink_k = 1.15; lf = Plane(); sheet = Plane()
     sun = (1050, 360)
@@ -479,7 +479,9 @@ def _s16_build(lockon=False, part="all", crown_leaf=True, leafsheet=False):
     B.leaf_pile(mid, 470, 1890, 760, 150, n=34, seed=5, L=L, rim=rim, rim_dir=rd, size=(80, 120), ink=5)
     if part in ("all", "crow"):
         kw = dict(head_yaw=0, crest=.1, brow="glare") if not lockon else dict(head_yaw=-25, head_roll=-38, crest=1.0, brow="glare")
-        cr = crow(bird, "hunch" if not lockon else "lockon", "hunched", S16["yaw"], S16["pitch"], S16["fx"], S16["fy"], S16["ppu"], L, rd, rim=rim, ink=11, rim_k=.8, **kw)
+        if head_k is not None:     # the reset's in-betweens: the hunch body, the head part of the way back from the lock-on
+            kw = dict(head_yaw=-25 * head_k, head_roll=-38 * head_k, crest=.1 + .9 * head_k, brow="glare"); crown_leaf = False
+        cr = crow(bird, "hunch" if (not lockon or head_k is not None) else "lockon", "hunched", S16["yaw"], S16["pitch"], S16["fx"], S16["fy"], S16["ppu"], L, rd, rim=rim, ink=11, rim_k=.8, **kw)
         leaves_on_crow(bird, cr, L, rim, rd, n=9, seed=16, size=1.35)
         if crown_leaf and not lockon:
             t = crow_pt(cr, 0, 1.02, -.1)
@@ -517,28 +519,42 @@ def _s16_states():
     jobs = [(dict(), {"full": "full", "crow": ("crow", None), "leaf": ("leaf", None)}),
             (dict(part="none"), {"plate": "full"}),
             (dict(lockon=True), {"lock": ("crow", None)}),
+            (dict(lockon=True, head_k=.7), {"r1": ("crow", None)}), (dict(lockon=True, head_k=.4), {"r2": ("crow", None)}),
+            (dict(lockon=True, head_k=.15), {"r3": ("crow", None)}),
             leaf_sheet_jobs({})]
-    return bake_shot("s16", _s16_build, jobs, S16_MED, deps=(_s16_states, autumn_side_set, leaves_on_crow, leaf_sheet_jobs), v=1)
+    return bake_shot("s16", _s16_build, jobs, S16_MED, deps=(_s16_states, autumn_side_set, leaves_on_crow, leaf_sheet_jobs), v=2)
 
 DRIFT.update({"16": (.5, -.15)})
 def shot16(c, f, st):
+    """the door leaf taps; LOCK-ON L3 (2 f swap, a small pop); the crown leaf slides off (slide 0-1) and drops; dead still; then the
+    SLOW RESET (1585-1599) drawn by the blend: the lock-on dissolves back into the frozen hunch (no cut at .5); no breath after the
+    lock-on."""
     S = _s16_states(); lf = f - st["f0"]
     f_lk = swap_frame(st, "crow", "profile_lockon_leaves", beat_frame(st, 0, 1553))
-    on = swapped(st, "crow", f, f_lk)
+    a = act(st, "crow"); d0, d1, b = a.get("drawing"), a.get("drawing_b"), a.get("blend")
+    reset = d0 == "profile_lockon_leaves" and d1 == "profile_leaves_frozen" and b is not None
+    on = swapped(st, "crow", f, f_lk) or reset
+    sl = chan(st, "leaf", "slide", None)
+    fx, fy = S16["fx"], S16["fy"]
     with cam(c, st):
         B.put(c, S["plate"])
         leaf_fall(c, f, S, n=8, seed=161, scale=.6, speed=(1.4, 2.2), alpha=.85)
-        if not on:
-            k = breath_k(f, 140, .005); fx, fy = S16["fx"], S16["fy"]
+        if f < f_lk:
+            k = breath_k(f, 140, .005)
             c.save(); c.translate(fx, fy); c.scale(1.0, k); c.translate(-fx, -fy)
             B.put(c, S["crow"]); B.put(c, S["leaf"]); c.restore()
+        elif reset:      # five drawings stepped by the eased blend: lock -> r1 -> r2 -> r3 -> the frozen hunch
+            t = min(1.0, max(0.0, float(b)))
+            B.put(c, S[["lock", "r1", "r2", "r3", "crow"][int(round(t * 4))]])
         else:
-            B.put(c, S["lock"])
+            c.save(); pop_about(c, b if d1 == "profile_lockon_leaves" else 1.0, fx, fy); B.put(c, S["lock"]); c.restore()
+        if f >= f_lk:
             t = f - f_lk
-            if t < 26:        # the crown leaf slides off the back of the head (eased 12 f) then drops away turning
-                g = ease(min(1.0, t / 12.0)); dropy = max(0, t - 10) ** 2 * .9
-                c.save(); c.translate(-150 * g - max(0, t - 10) * 6, 40 * g + dropy)
-                B.put_rot(c, S["leaf"], -60 * g - max(0, t - 10) * 9, S16["fx"] + 60, S16["fy"] - 470); c.restore()
+            g = ease(min(1.0, t / 12.0)) if sl is None else min(1.0, max(0.0, float(sl)))
+            if t < 30:        # the crown leaf slides off the back of the head (slide 0-1) then drops away turning
+                dropy = max(0, t - 14) ** 2 * .9
+                c.save(); c.translate(-150 * g - max(0, t - 14) * 6, 40 * g + dropy)
+                B.put_rot(c, S["leaf"], -60 * g - max(0, t - 14) * 9, fx + 60, fy - 470); c.restore()
         leaf_fall(c, f, S, n=6, seed=162, scale=1.25, speed=(3.2, 4.6), alpha=1.0)
 
 
@@ -874,7 +890,7 @@ def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, 
             bird.rgb[:] = bird.rgb * (1 - .45 * night_k)
     sn = Plane(); sn.ink_k = 1.0
     if snail is not None:     # a snail sprite (drawn level, turned when placed)
-        Cm.snail(sn, 540, 1800, 13, S13_L, rd=S13_RD, ink=3.5, rim=rim, facing=1, stretch=snail, eyes=1.0)
+        Cm.snail(sn, 540, 1800, 24, S13_L, rd=S13_RD, ink=4, rim=rim, facing=1, stretch=snail, eyes=1.0)
         if night_k > 0: sn.rgb[:] = sn.rgb * (1 - .55 * night_k)
     occl = np.clip(far.a * (R["occl"] if R.get("occl") is not None else 1) + bird.a, 0, 1)
     nightish = season == "winter_night"
@@ -1085,7 +1101,7 @@ def shot14(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 17 (the yard whitens) and 21 (tiny, high, steel)
-S17 = dict(eye=(0.6, 3.4, -1.6), tgt=(0.5, 2.2, 7.0), f=1300, cx=670, cy=750)
+S17 = dict(eye=(0.6, 2.6, -0.6), tgt=(0.5, 1.9, 7.0), f=1000, cx=700, cy=760)
 def s17_cam(): return ycam(S17["eye"], S17["tgt"], S17["f"], S17["cx"], S17["cy"])
 def _s17_build(season="late_autumn", stone="visible", part="all", cap=False, cam_=None, tod=None, branches=False):
     cam = cam_ or s17_cam(); Cm = CC()
@@ -1118,7 +1134,7 @@ def _s17_states():
             (dict(part="none", season="winter", stone="under_snow"), {"winter": "full"}),
             (dict(part="crow", season="winter", stone="under_snow"), {"crow1": ("crow", None)}),
             (dict(part="crow", season="winter", stone="under_snow", cap=True), {"crow2": ("crow", None)})]
-    return bake_shot("s17", _s17_build, jobs, 76.0, deps=(_s17_states, yard_far, yard_dress, yard_crow, yard_Lp, s17_cam), v=1)
+    return bake_shot("s17", _s17_build, jobs, 76.0, deps=(_s17_states, yard_far, yard_dress, yard_crow, yard_Lp, s17_cam), v=2)
 
 DRIFT.update({"17": (.45, -.25)})
 def shot17(c, f, st):
@@ -1225,13 +1241,13 @@ def _s18_build(part="all", jay=None, head=0.0, fly=0.0):
         t = crow_pt(cr, 0, 1.0, -.05); hr = crow_head_r(cr)
         B.snow_cap(capp, t[0], t[1] + 6, hr * 1.15, 26, L=L, rim=rim, rim_dir=rd, ink=8, seed=18)
     if jay == "fly":
-        bird_at(jp, "jay", 540, 1400, 92, 90, -4, L, rd, rim, ink=8, pose="fly", wing=.4 + .6 * fly, crest=.3, hold="acorn")
+        bird_at(jp, "jay", 540, 1400, 66, 60, -25, L, rd, rim, ink=7, pose="fly", wing=.2 + .8 * fly, crest=.3, hold="acorn")
     elif jay == "land":
         bird_at(jp, "jay", S18["jx"], S18["fy"] + 2, 92, 40, -6, L, rd, rim, ink=8, pose="perch", cond="sleek", crest=.3, hold="acorn",
-                head_yaw=-25 - 70 * head, head_pitch=2, brow="flat", catch=1.0)
+                head_yaw=-25 + 85 * head, head_pitch=2, brow="flat", catch=1.0)
     elif jay == "double":
         bird_at(jp, "jay", S18["jx"], S18["fy"] + 2, 92, 40, -6, L, rd, rim, ink=8, pose="perch", cond="puffed", crest=.9, hold="acorn",
-                head_yaw=48, head_pitch=-6, brow="soft", catch=1.0)
+                head_yaw=-45, head_pitch=-8, brow="soft", catch=1.0)
     occl = np.clip(mid.a + bird.a + jp.a + capp.a, 0, 1)
     sky = np.zeros((H, W), np.float32); sky[:880] = 1
     Lp = dict(sun=(860, 300), glow=[(860, 300, 520, (1, .9, .7), .45), (860, 300, 150, (1, .97, .85), .5)],
@@ -1314,8 +1330,9 @@ def _s19_build(part="all", push=0.0, pop=False, bob=0):
         B.post(far, px, 1380 + (i % 2) * 3, 22, 1480, L=L, rim=rim, rim_dir=rd, snow=5, seed=190 + i, ink=3)
     B.rail(far, 1410, -20, W + 20, 9, L=L, rim=rim, rim_dir=rd, snow=4, seed=192, ink=2)
     B.post(far, 300, 1345, 30, 1500, L=L, rim=rim, rim_dir=rd, snow=0, seed=193, ink=3)
+    fc = Plane()
     if part in ("all", "crow"):
-        crow(far, "hunch", "puffed", 160, 10, 300, 1346, 15, L, rd, rim=rim, ink=3, rim_k=1.2, head_yaw=35)
+        crow(fc, "hunch", "puffed", 150, 10, 300, 1346, 20, L, rd, rim=rim, ink=3, rim_k=1.3, rim_px=3, head_yaw=40)
     B.bare_branches(far, (W + 30, 1120), 200, 420, 16, depth=5, col="#3a3440", seed=194, snow=1.0)
     # the wall and the eaves (we look up along the wall: the soffit at the top, clapboards receding)
     wall = poly([(-60, 0), (W + 60, 0), (W + 60, 1060), (-60, 1180)])
@@ -1354,7 +1371,7 @@ def _s19_build(part="all", push=0.0, pop=False, bob=0):
               rays=dict(mask=(1 - occl) * (np.arange(H)[:, None] > 1000), k=.25, length=.4, tint=(1, .92, .76), src=(980, 1100)),
               haze=[(1150, 1500, "#e0e8f0", .14)], bloom=(.82, .3, (1, .94, .82)), vig=.14, vig_col=(.08, .08, .14), sat=1.0,
               sat_masks=[(birds.a + pop_p.a, .35)])
-    layers = [(far, dict(blur=4.0, haze=.18, haze_col="#d0dce8")), (mid, {}), (birds, {}), (pop_p, {})]
+    layers = [(far, dict(blur=4.0, haze=.18, haze_col="#d0dce8")), (fc, dict(blur=.8, haze=.08, haze_col="#d0dce8")), (mid, {}), (birds, {}), (pop_p, {})]
     return layers, Lp, occl, dict(far=far, mid=mid, birds=birds, pop=pop_p)
 
 S19_PUSH = [0.0, .5, 1.0]
@@ -1364,7 +1381,7 @@ def _s19_states():
         jobs.append((dict(part="birds", push=p), {"birds%d" % i: ("birds", None)}))
         jobs.append((dict(part="birds", push=p, bob=1), {"birdsb%d" % i: ("birds", None)}))
     jobs.append((dict(part="birds", push=1.0, pop=True), {"birds_pop": ("birds", None), "pop": ("pop", None)}))
-    return bake_shot("s19", _s19_build, jobs, 74.0, deps=(_s19_states, nest_box, bird_at), v=1)
+    return bake_shot("s19", _s19_build, jobs, 74.0, deps=(_s19_states, nest_box, bird_at), v=2)
 
 DRIFT.update({"19": (-.3, -.45)})
 def shot19(c, f, st):
@@ -1496,9 +1513,9 @@ def _s25_build(part="all", boy=True, eyes="happy", shut=False, birds=None, peck=
             pk = peck if i != 1 else 1 - peck
             bird_at(brd, "sparrow", fx + dx, jy + 2, 15, yaw, -4, L, rd, rim, ink=3, pose="perch", cond="puffed", head_pitch=8 + 45 * pk, catch=1.0)
     elif birds == "fly":
-        bird_at(brd, "jay", 540, 960, 30, -80, -10, L, rd, rim, ink=5, pose="fly", wing=.7, crest=.3)
+        bird_at(brd, "jay", 540, 960, 30, 60, -25, L, rd, rim, ink=5, pose="fly", wing=.8, crest=.3)
     elif birds == "flys":
-        bird_at(brd, "sparrow", 540, 960, 15, -80, -10, L, rd, rim, ink=3, pose="fly", wing=.7)
+        bird_at(brd, "sparrow", 540, 960, 15, 60, -25, L, rd, rim, ink=3, pose="fly", wing=.8)
     if part in ("all", "crow"):
         c0 = Cm.Crow(pose="lockon", cond="puffed")
         cc = Cm.crow_cam(-118, 6, S25["head"][0], S25["head"][1], 235, anchor=tuple(c0.hc))

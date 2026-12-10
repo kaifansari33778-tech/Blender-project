@@ -170,11 +170,16 @@ def _s36_states():
 
 def shot36(c, f, st):
     S = _s36_states()
-    t = U.swapped(st, "holder", ("turn_stone",), S36_TURN, f)
-    k = "still0" if not t else ("turn" if f < S36_TURN + 34 or (st.get("beats") and U.blend_of(st, "holder", "turn_stone") not in (None, 1.0)) else "still1")
-    if k != "turn" and U.blink(st, "holder", f, (3448, 3560)): k += "_b"
+    # the turn LERPED by the beats' blend (no switch at .5): still0 -> turn (first half) -> still1 (second half), so the settle shows
+    b = U.blend_of(st, "holder", "turn_stone")
+    if b is None: b = 0.0 if st.get("beats") else U.prog(f, S36_TURN - 8, 16)
+    p = min(1.0, max(0.0, float(b)))
+    bl = "_b" if U.blink(st, "holder", f, (3487,)) else ""
     with U.cam(c, st, drift=(0, 10)):
-        C.put(c, S[k])
+        C.put(c, S[("still0" if p < 1 else "still1") + (bl if p in (0.0, 1.0) else "")])
+        if 0 < p < 1:
+            C.put(c, S["turn"], alpha=min(1.0, 2 * p))
+            if p > .5: C.put(c, S["still1"], alpha=2 * p - 1)
     U.motes(c, f, (300, 200, 900, 900), n=26, seed=36)
     U.source_tag(c, st, f, "tag_nolen")
 
@@ -247,7 +252,11 @@ def _s37_states():
 
 def shot37(c, f, st):
     S = _s37_states()
-    if U.swapped(st, "replay", ("throw_cycle",), S37_SNAP, f):
+    rp = (st.get("actors") or {}).get("replay") or {}
+    cyc = rp.get("cyc")
+    if cyc is not None and U.swapped(st, "replay", ("throw_cycle",), S37_SNAP, f):
+        k = ("windup", "follow")[int(math.floor(float(cyc) * 2)) % 2]           # the beats' cycle: drawing = floor(cyc * 2)
+    elif U.swapped(st, "replay", ("throw_cycle",), S37_SNAP, f):
         k = "windup" if ((f - S37_SNAP) % 24) < 9 else "follow"
     else:
         k = "follow"

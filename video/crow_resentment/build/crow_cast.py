@@ -41,6 +41,10 @@ Change log (announce every change here):
   2026-12-10  first release (crow, boy, stone, source_tag); Yard and the other animals follow, under these names.
   2026-12-10  + species/hold on Crow, jay, sparrow, roost_crow, worm, snail, boy(jumper=), Yard.crow_anchor. No existing signature changed.
               coat_arm: the sleeve now ends one hand radius short of the hand (no gap between cuff and ball on long arms).
+  2026-12-10b (lead gate) Crow pose 'lying' now has its own build (feet forward, toes curled, head dropped, wing loose) and paint() rolls
+              it 90 deg when M has no roll; snow_cap sits on the crown (no gap); sparrow beak short, conical, brown-grey; hold='feather'
+              is a real vane hanging from the beak; boy(jumper=True) has shoulder seams, a ribbed hem at the hip and navy trousers below.
+              No signature changed.
               `crest` is a float: the beats' lock-on channel 0 -> 1.08 -> 1 can be passed straight in.
 No grain anywhere."""
 CAST_READY = True
@@ -1067,8 +1071,8 @@ def _scallops(pl, clip, cam, W_, centre, u_axis, v_axis, rows, cols, size, col, 
 SPECIES = {
     "jay": dict(base="#b48c7c", shade="#5a3a34", sheen="#d6b0a0", glint="#f4e0d4", feather="#d8bcae", eye="#b8cad8", beak="#2a2a30", beak_sh="#0c0c10",
                 wing="#a8846e", tail="#16161a", sheen_k=.18, eye_ring="#6a5048", brow="#a07e6e", bristle="#16161a", bl=.82, bd=.85, leg="#9a7e72", leg_sh="#4a3630"),
-    "sparrow": dict(base="#a08466", shade="#4a3626", sheen="#c8b49a", glint="#f0e4d0", feather="#cbbba6", eye="#120c08", beak="#3a3028", beak_sh="#141010",
-                    wing="#8a5e3a", tail="#5a4430", sheen_k=.12, eye_ring="#3a2a20", brow="#8c8a90", bristle="#3a3028", bl=.55, bd=1.1, leg="#a08070", leg_sh="#4a3428"),
+    "sparrow": dict(base="#a08466", shade="#4a3626", sheen="#c8b49a", glint="#f0e4d0", feather="#cbbba6", eye="#120c08", beak="#6a5a4e", beak_sh="#2a2220",
+                    wing="#8a5e3a", tail="#5a4430", sheen_k=.12, eye_ring="#3a2a20", brow="#8c8a90", bristle="#3a3028", bl=.38, bd=.85, leg="#a08070", leg_sh="#4a3428"),
 }
 
 
@@ -1148,6 +1152,14 @@ class Crow:
             raise ValueError(P)
         if P == "lockon":
             self.hc = self.hc + np.array([0, .15, -.05])
+        if P == "lying":
+            # dead on its side (paint() rolls it 90 deg unless M gives a roll): feet stuck forward with the toes curled,
+            # the neck slack and the head dropped, the far wing a little loose
+            self.legs = [((.42, 1.0, .45), (.55, .95, 1.45)), ((-.42, 1.0, .45), (-.25, 1.25, 1.35))]
+            self.hc = self.hc + np.array([0, -.35, .25])
+            self.hp_ = self.hp_ - 32.0
+            self.wing_pts = [(x * (1.12 if z < 0 else 1.0), y, z) for (x, y, z) in self.wing_pts]
+            self.tail = [(0, 1.55, -1.5), (0, .55, -2.6), (0, -.25, -3.45)]
 
     # ---------------------------------------------------------------- head frame
     def hrot(self, v):
@@ -1169,7 +1181,7 @@ class Crow:
         rd: the 2D direction TOWARD the back light on screen (rim side). Returns self (head_px, eye_xy, beak_tip_xy, mask)."""
         if M is None: M = ((0, 0, 0), 0.0, 1.0)
         O, hd, sc = np.array(M[0], float), M[1], M[2]
-        roll = M[3] if len(M) > 3 else 0.0
+        roll = M[3] if len(M) > 3 else (90.0 if self.pose == "lying" else 0.0)
         def W_(p): return O + _ry(_rz(np.asarray(p, float), roll), hd) * sc
         self._W = W_; self.cam = cam; self.sc = sc
         if self.frost > .3 and rim == RIM_GOLD: rim = mix(RIM_GOLD, RIM_SILVER, min(1, self.frost))
@@ -1220,9 +1232,13 @@ class Crow:
             m = form(pl, cup, "#7a5a32", light=L, shade="#2e1e10", core=.1, ink=ink * .6, R=k * .15)
             for i in range(5): pl.flat(ellipse(x - k * .24 + i * k * .12, y + k * .02, k * .04, k * .03), "#3a2812", alpha=.7, clip=m.full())
         elif self.hold == "feather":
-            tip = self.beak_tip; a = (tip[0] + k * .9, tip[1] + k * .35)
-            pl.stroke([mid, ((mid[0] + a[0]) / 2, (mid[1] + a[1]) / 2 - k * .15), a], k * .14, k * .3, "#f4f2ee", taper=(.1, .8))
-            pl.stroke([mid, a], max(1, k * .02), 1, "#9a9690", alpha=.8)
+            a = (mid[0] + k * .35, mid[1] + k * 1.25); c_ = ((mid[0] + a[0]) / 2 + k * .25, (mid[1] + a[1]) / 2)
+            vane = spline([mid, (c_[0] + k * .22, c_[1] - k * .1), a, (c_[0] - k * .12, c_[1] + k * .1)], t=.6)
+            form(pl, vane, "#f4f2ee", light=L, shade="#a8a8b4", core=.1, rim=rim, rim_dir=rd, rim_px=2, ink=max(1.5, ink * .35), R=k * .15)
+            pl.stroke([mid, c_, a], max(1.2, k * .035), 1, "#9a9690", alpha=.9, taper=(0, .6))
+            for t_ in (.3, .5, .7):
+                q_ = (mid[0] + (a[0] - mid[0]) * t_ + k * .1, mid[1] + (a[1] - mid[1]) * t_)
+                pl.stroke([q_, (q_[0] + k * .18, q_[1] - k * .08)], 1.2, 1, "#c8c8d0", alpha=.8, taper=(0, .5))
         elif self.hold == "worm":
             tip = self.beak_tip
             pl.stroke([mid, (tip[0], tip[1] + k * .5), (tip[0] - k * .3, tip[1] + k * .9)], k * .1, k * .07, "#d88a84", taper=(0, .3))
@@ -1613,6 +1629,7 @@ class Crow:
         sg = 1 if foot[0] > 0 else -1
         toes = [(sg * .3, -.05, .8), (0, -.05, .92), (-sg * .22, -.05, .76), (0, -.05, -.6)]
         if self.pose == "flare": toes = [(.25, -.15, .8), (0, -.25, .95), (-.25, -.15, .8), (0, .1, -.6)]
+        if self.pose == "lying": toes = [(sg * .18, .25, .45), (0, .3, .5), (-sg * .14, .25, .42), (0, .25, -.35)]      # curled in
         for tx, ty, tz in toes:
             end = foot + np.array([tx, ty, tz])
             midp = foot + np.array([tx, ty, tz]) * .55 + np.array([0, .06, 0])
@@ -1627,11 +1644,11 @@ class Crow:
         """a puffed cap of snow on the crown and the back (B's rule of three: snow_cap 0..1 grows the cap)"""
         S = lambda p: cam.pt(self._W(p))
         k = self.snow_cap
-        top = self.hpt(0, 1.0, -.05); tp = S(top)
+        top = self.hpt(0, .78, -.05); tp = S(top)          # sunk into the crown: the cap sits ON the head, its rim wraps down
         r = cam.rad(self._W(top), (.55 + .5 * k) * self.sc)
         h = cam.rad(self._W(top), (.25 + 1.1 * k) * self.sc)
-        cap = spline([(tp[0] - r, tp[1] + r * .12), (tp[0] - r * .8, tp[1] - h * .5), (tp[0] - r * .2, tp[1] - h), (tp[0] + r * .4, tp[1] - h * .9),
-                      (tp[0] + r * .95, tp[1] - h * .35), (tp[0] + r, tp[1] + r * .12), (tp[0], tp[1] + r * .25)], t=.7)
+        cap = spline([(tp[0] - r * 1.05, tp[1] + r * .3), (tp[0] - r * .8, tp[1] - h * .5), (tp[0] - r * .2, tp[1] - h), (tp[0] + r * .4, tp[1] - h * .9),
+                      (tp[0] + r * .95, tp[1] - h * .35), (tp[0] + r * 1.05, tp[1] + r * .3), (tp[0] + r * .5, tp[1] + r * .42), (tp[0] - r * .5, tp[1] + r * .42)], t=.7)
         form(pl, cap, PAL["snow"], light=L, shade=PAL["snow_shadow"], core=.05, grad=.6, rim="#ffffff", rim_px=4, ink=max(2, self.ink_px * .6), R=r * .5)
         back = self.blobs[0][0]; bp = S((0, back[1] + self.blobs[0][1][1] * .7, back[2] - .4))
         rb = cam.rad(self._W(back), (.9 + .3 * k) * self.sc)
@@ -1795,7 +1812,7 @@ def coat_front(p, bm, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, pocket
           w=r * .2, dark="#3a2206", lit="#fff0b0", a=.42, blur=r * .06, light2=(-L[0], -L[1]))
     mottle(p, bm, (int(hx - 2 * r), int(hy), int(hx + 2 * r), int(hy + r * bottom)), COAT_DK, n=9, r=(r * .3, r * .8), a=.16, seed=int(abs(yaw)) + 5)
 
-def jumper_knit(p, bm, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5):
+def jumper_knit(p, bm, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, info=None):
     """the mustard knit jumper (cap off, shot 25): ribbed crew neck, vertical cable ribs, a soft hem rib, no sheen"""
     a = math.radians(yaw); s = math.sin(a); cb = math.cos(a)
     fx = hx + s * r * .45
@@ -1803,12 +1820,28 @@ def jumper_knit(p, bm, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5):
     form(p, neck, mix(JUMPER, "#ffffff", .06), light=L, shade=JUMPER_SH, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .15, clip=bm)
     for k in range(-6, 7):
         x0 = fx + k * r * .22 * max(.4, abs(cb))
-        p.stroke([(x0, hy + r * 1.15), (x0 + s * r * .05, hy + r * bottom)], r * .05, r * .05, JUMPER_SH, alpha=.28, clip=bm, taper=(0, 0))
+        p.stroke([(x0, hy + r * 1.15), (x0 + s * r * .05, hy + r * min(bottom, 4.0))], r * .05, r * .05, JUMPER_SH, alpha=.28, clip=bm, taper=(0, 0))
     for k in (-1, 1):
         x0 = fx + k * r * .45 * max(.4, abs(cb))
         pts = [(x0 + r * .07 * math.sin(t * 2.2), hy + r * (1.4 + t * .45)) for t in range(12)]
         p.stroke(pts, r * .12, r * .12, mix(JUMPER, "#ffffff", .12), alpha=.5, clip=bm, taper=(0, 0))
     mottle(p, bm, (int(hx - 2 * r), int(hy), int(hx + 2 * r), int(hy + r * bottom)), JUMPER_SH, n=7, r=(r * .3, r * .8), a=.12, seed=9)
+    # shoulder seams (set-in sleeves) so it reads as a jumper, not a dress
+    for sg in (-1, 1):
+        sx = hx + sg * r * 1.0 * max(.45, abs(cb)) - s * r * .15
+        p.stroke([(sx - sg * r * .05, hy + r * 1.05), (sx + sg * r * .12, hy + r * 1.7), (sx + sg * r * .1, hy + r * 2.4)], 3, 3, JUMPER_SH, alpha=.7, clip=bm, taper=(.1, .1))
+    # the ribbed hem at the hip and the navy trousers below it
+    hem = hy + r * 4.2
+    if hy + r * bottom > hem + r * .3:
+        tro = poly([(hx - r * 2.5, hem + r * .25), (hx + r * 2.5, hem + r * .25), (hx + r * 2.5, hy + r * bottom + r), (hx - r * 2.5, hy + r * bottom + r)])
+        form(p, tro, TROUSER, light=L, shade=TROUSER_SH, core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=6, ink=0, R=r * .6, clip=bm)
+        p.stroke([(fx + s * r * .1, hem + r * .5), (fx + s * r * .15, hy + r * bottom)], 3, 3, INK_W, alpha=.7, clip=bm, taper=(0, 0))
+        band = poly([(hx - r * 2.5, hem - r * .2), (hx + r * 2.5, hem - r * .2), (hx + r * 2.5, hem + r * .28), (hx - r * 2.5, hem + r * .28)])
+        form(p, band, mix(JUMPER, "#000000", .06), light=L, shade=JUMPER_SH, core=.1, ink=0, R=r * .2, clip=bm)
+        for k in range(-14, 15):
+            x0 = hx + k * r * .13
+            p.stroke([(x0, hem - r * .18), (x0, hem + r * .26)], 2, 2, JUMPER_SH, alpha=.45, clip=bm, taper=(0, 0))
+        p.stroke([(hx - r * 2.5, hem + r * .28), (hx + r * 2.5, hem + r * .28)], ink * .6, ink * .6, INK_W, clip=bm, taper=(0, 0))
 
 def coat_arm(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, rim=RIM, hold=None, dark=0.0, hand_under=None, jumper=False):
     """a raincoat sleeve as ONE tube from the shoulder + a darker cuff band + the round ball hand. hold(p, hand): a prop drawn after the
@@ -1886,7 +1919,7 @@ def boy(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, bottom=6.5, arms
     if legs is not None: boy_legs(p, hx, hy, r, yaw, L, rd, ink, rim, **legs)
     if cb > -.2 and not jumper: coat_hood(p, hx, hy, r, yaw, L, rd, ink, rim)
     bm, shp, info = coat_torso(p, hx, hy, r, yaw, L, rd, ink, bottom, w, lean, rim, jumper=jumper)
-    if jumper: jumper_knit(p, bm, hx, hy, r, yaw, L, rd, ink, rim, bottom)
+    if jumper: jumper_knit(p, bm, hx, hy, r, yaw, L, rd, ink, rim, bottom, info=info)
     else: coat_front(p, bm, hx, hy, r, yaw, L, rd, ink, rim, bottom, pockets)
     if cb <= -.2 and not jumper: coat_hood(p, hx, hy, r, yaw, L, rd, ink, rim)
     p.multiply(ellipse(hx + s * r * .1, hy + r * .95, r * .75, r * .3), (.55, .5, .58), alpha=.6, blur=r * .08, clip=bm)

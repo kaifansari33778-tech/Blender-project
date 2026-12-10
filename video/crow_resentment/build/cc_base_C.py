@@ -798,7 +798,7 @@ def paint_hair(pl, hx, hy, r, yaw, pitch, col, fn, light, rim=RIM, rim_dir=None,
         a = m.a.copy(); qq = q.crop_of(np.zeros((H, W), np.float32)) * 0
         full = np.maximum(m.full(), q.full())
         ys, xs = np.nonzero(full > .01)
-        x0, y0 = xs.min() - 4, ys.min() - 4
+        x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)          # (C) clamp: a negative start sliced an EMPTY mask at the frame edge
         m = Mask(full[y0:ys.max() + 5, x0:xs.max() + 5].copy(), x0, y0)
     sh = shade or mix(col, "#1a1020", .5)
     form_m(pl, m, col, light=light, shade=sh, core=.15, grad=.8, rim=rim, rim_dir=rim_dir, rim_px=max(4, r * .05), spec=(.25, 18),

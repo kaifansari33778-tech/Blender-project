@@ -76,9 +76,10 @@ def arr_cache(name, fn, *extra):
 class Shot:
     """bg(): raw float rgb full frame. layers: name -> fn(state) -> list of Planes. L: light-pass dict (or fn). ref: {layer: state}
     the reference picture the ONE grade is measured on. restore: {layer: sat} gives a layer its saturation back after the grade."""
-    def __init__(self, n, bg, layers, L, ref, median=36.0, occl="ref", chroma=.9, restore=None):
+    def __init__(self, n, bg, layers, L, ref, median=36.0, occl="ref", chroma=.9, restore=None, keep=None):
         self.n, self.bgfn, self.layers, self.L, self.ref, self.median, self.occlfn, self.chroma = n, bg, layers, L, ref, median, occl, chroma
         self.restore = restore or {}
+        self.keep = keep or {}
         self._bg = None; self._prm = None; self._occl = None
         self.src = G._deep_src(bg) + "".join(G._deep_src(f) for f in layers.values()) + repr(L if not callable(L) else G._deep_src(L))[:4000]
     def raw_bg(self):
@@ -118,10 +119,17 @@ class Shot:
             a = np.zeros((H, W), np.float32)
             for p in pls: a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
             fin = G.finish(img, self.L_of(), self.prm(), self.occl(), self.chroma)
+            if nm in self.keep:
+                # the crow's own blue-black and violet sheen: the painted colours under the same fixed tone curve, WITHOUT the warm
+                # light pass / warm darks, mixed back in inside its mask (the lead gate: the crow went brown-olive under the warm grade)
+                k = self.keep[nm]
+                true = D.soften(G.grade_fixed(np.clip(img, 0, 1), self.prm()), .3, 1.0)
+                am = cv2.GaussianBlur(np.clip(a, 0, 1), (0, 0), 1.5)[..., None] * k
+                fin = fin * (1 - am) + true * am
             if nm in self.restore: fin = G.restore(fin, a, self.restore[nm])
             return G.sprite_of(fin, np.clip(a * 1.01, 0, 1))
         return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
-                       repr(self.restore.get(nm)))
+                       repr(self.restore.get(nm)), repr(self.keep.get(nm)))
 
 def frame(c, st, S, items):
     """the finished bg under the beats' camera, then items [(layer, state, dict(dx, dy, alpha, scale, about, rot))] in order"""
@@ -342,7 +350,7 @@ def s2_stone(stt):
     p = Plane()
     G.stone_smear(p, -260, 430, 0, 420, 64, FILL_L)
     return [p]
-S2 = Shot(2, s2_bg, dict(crow=s2_crow, stone=s2_stone), s2_L, dict(crow="open"), median=36, restore=dict(crow=1.5))
+S2 = Shot(2, s2_bg, dict(crow=s2_crow, stone=s2_stone), s2_L, dict(crow="open"), median=36, restore=dict(crow=1.3), keep=dict(crow=.75))
 
 def shot2(c, f, st):
     blink = bool(act(st, "crow").get("blink"))
@@ -359,7 +367,7 @@ def shot2(c, f, st):
 # ====================================================================== SHOT 3 (159-292): high over the crow's shoulder: the stone, then the first LOCK-ON
 S3_CAM = lambda: YARD.cam_at((-.3, 2.6, -.2), (1.6, 0.0, 6.5), f=800)
 S3_C = (360, 1360, 128)          # feet x, y, px per unit
-S3_BOY = (735, 880, 50)
+S3_BOY = (800, 690, 96)
 S3_STONE = (585, 1640)
 def s3_bg():
     cam = S3_CAM()
@@ -389,7 +397,7 @@ def s3_boy(stt):
     hx, hy, r = S3_BOY
     pts, sun = yard_info(S3_CAM()); rd = rd_to((hx, hy), sun)
     mouth = {0: "smile", 1: "flat", 2: "frown"}[stt]
-    G.boy(p, hx, hy, r, -18, -10, BSPEC(mouth=mouth, brows="calm" if stt == 0 else "sad", look=(-.3, -.4)), FILL_L, rd, ink=5, rim=RIM,
+    G.boy(p, hx, hy, r, -24, -6, BSPEC(mouth=mouth, brows="calm" if stt == 0 else "sad", look=(-.4, -.3)), FILL_L, rd, ink=9, rim=RIM,
           bottom=3.6, legs=dict(hem=3.4, ground=5.4, stance=.4),
           arms=[dict(sh="right", hand=(hx + r * 1.3, hy - r * 1.1), bend=.12, hr=r * .3), dict(sh="left", hand=(hx - r * 1.2, hy + r * 2.6), bend=-.1, hr=r * .3)])
     contact(p, hx + r * .2, hy + r * 5.45, r * 1.6, r * .3, a=.45, blur=4)
@@ -399,7 +407,7 @@ def s3_stone(stt):
     G.stone(p, S3_STONE[0], S3_STONE[1], 30, FILL_L, (.3, -1), ink=5, rot=8, view="top")
     return [p]
 S3 = Shot(3, s3_bg, dict(crow=s3_crow, boy=s3_boy, stone=s3_stone), s3_L, dict(boy=0, stone=0, crow=("neutral", 0.0)), median=38,
-          restore=dict(crow=1.5, boy=1.2))
+          restore=dict(crow=1.3, boy=1.2), keep=dict(crow=.7))
 
 def shot3(c, f, st):
     d0, d1, bl = pair(st, "crow", "ots_high_neutral")
@@ -437,7 +445,7 @@ def s4_crow_obj(mem):
     p = Plane()
     pts, sun = yard_info(S4_CAM())
     x, y, ppu = S4_HEAD
-    cr = Crow(pose="perch", crest=.3, brow="glare", membrane=mem, seed=4)
+    cr = Crow(pose="perch", crest=.0, brow="glare", membrane=mem, seed=4)
     cr.build()
     cam = crow_cam(-90, 2, x, y, ppu, anchor=tuple(cr.hc))
     cr.paint(p, cam, L=FILL_L, rd=rd_to((x, y), sun), ink=16, rim=RIM, rim_px=12, rim_k=.8)
@@ -451,15 +459,23 @@ def s4_crow(stt):
         # the fisheye reflection: a bright sky arc, the gold lawn, the tiny boy with his red cap, arm up (the only red)
         q.flat(ellipse(ex - er * .2, ey - er * .55, er * 1.1, er * .6), "#cfe6ee", alpha=.35, clip=em, blur=er * .08)
         q.flat(ellipse(ex - er * .1, ey + er * .55, er * 1.2, er * .55), "#d8a24a", alpha=.22, clip=em, blur=er * .08)
-        bx, by, br = ex - er * .28, ey - er * .02, er * .12
-        q.flat(ellipse(bx, by + br * 2.2, br * 1.15, br * 1.6), "#e8b030", alpha=.55, clip=em)
-        q.flat(ellipse(bx, by, br, br), "#f4f0ea", alpha=.6, clip=em)
-        q.flat(ellipse(bx, by - br * .75, br * 1.02, br * .55), "#e8402e", alpha=.8, clip=em)
-        q.stroke([(bx + br * .9, by + br * 1.2), (bx + br * 1.6, by - br * .6)], br * .5, br * .45, "#e8b030", alpha=.55, clip=em, taper=(0, 0))
+        # the boy, big in the iris (fisheye: his head fills about half of it): the ball face, the red cap, the coat, the raised arm
+        bx, by, br = ex - er * .12, ey + er * .05, er * .3
+        q.flat(ellipse(bx, by + br * 2.0, br * 1.5, br * 1.3), "#e8b030", alpha=.7, clip=em)
+        q.stroke([(bx + br * 1.1, by + br * 1.4), (bx + br * 1.9, by - br * .6)], br * .55, br * .5, "#e8b030", alpha=.7, clip=em, taper=(0, 0))
+        q.flat(ellipse(bx + br * 1.95, by - br * .75, br * .3, br * .3), "#f4f0ea", alpha=.75, clip=em)
+        q.flat(ellipse(bx, by, br, br), "#f4f0ea", alpha=.8, clip=em)
+        q.flat(ellipse(bx - br * .33, by + br * .05, br * .1, br * .14), "#1a1010", alpha=.85, clip=em)
+        q.flat(ellipse(bx + br * .3, by + br * .05, br * .1, br * .14), "#1a1010", alpha=.85, clip=em)
+        q.stroke([(bx - br * .3, by + br * .5), (bx + br * .3, by + br * .5)], br * .08, br * .08, "#1a1010", alpha=.8, clip=em, taper=(.2, .2))
+        q.flat(spline([(bx - br * 1.08, by - br * .15), (bx - br * .9, by - br * .85), (bx, by - br * 1.15), (bx + br * .9, by - br * .85), (bx + br * 1.08, by - br * .15)], t=.6),
+               "#e2402c", alpha=.92, clip=em)
+        q.flat(ellipse(bx, by - br * 1.2, br * .3, br * .28), "#e2402c", alpha=.92, clip=em)
+        q.stroke([(bx - br * 1.05, by - br * .2), (bx + br * 1.05, by - br * .2)], br * .22, br * .22, "#a82a1c", alpha=.8, clip=em, taper=(0, 0))
         q.stroke([(ex - er * .7, ey - er * .3), (ex - er * .3, ey - er * .75)], er * .06, er * .03, "#ffffff", alpha=.5, clip=em, taper=(.3, .3))
         p = G.over(p, q) if hasattr(G, "over") else p
     return [p]
-S4 = Shot(4, s4_bg, dict(crow=s4_crow), s4_L, dict(crow=0), median=24, restore=dict(crow=1.5))
+S4 = Shot(4, s4_bg, dict(crow=s4_crow), s4_L, dict(crow=0), median=26, restore=dict(crow=1.3), keep=dict(crow=.85))
 
 def shot4(c, f, st):
     d0, d1, bl = pair(st, "crow", "eye_ecu_profile_glare")
@@ -493,7 +509,7 @@ def s5_crow(stt):
     else: kw = dict(pose="hunch", cond="hunched", head_yaw=-76, head_pitch=-8, brow="glare")
     crow_at(p, x, y, ppu, -146, 14, FILL_L, rd_to((x + 100, y - 600), sun), anchor=(0, 0, 0), ink=11, seed=5, **kw)
     return [p]
-S5 = Shot(5, s5_bg, dict(crow=s5_crow), s5_L, dict(crow="perch"), median=38, restore=dict(crow=1.5))
+S5 = Shot(5, s5_bg, dict(crow=s5_crow), s5_L, dict(crow="perch"), median=38, restore=dict(crow=1.3), keep=dict(crow=.7))
 
 def shot5(c, f, st):
     d = on_screen(st, "crow", "stakeout_perched")
@@ -543,7 +559,7 @@ def s6_worm(stt):
     pts = [(x + 135, y - 6 * math.sin(k * 2.1)), (x + 45, y + 6), (x - 45, y - 8 + 4 * math.sin(k * 2.1 + 1)), (x - 135, y + 2)]
     G.worm(p, [(x + (q[0] - x) * 1.3, q[1]) for q in pts], 44, FILL_L, (.3, -1), ink=7, rim=RIM, lift=lift, phase=k / 3.0)
     return [p]
-S6 = Shot(6, s6_bg, dict(crow=s6_crow, worm=s6_worm), s6_L, dict(crow=0, worm=("crawl", 0)), median=36, restore=dict(crow=1.5, worm=1.3))
+S6 = Shot(6, s6_bg, dict(crow=s6_crow, worm=s6_worm), s6_L, dict(crow=0, worm=("crawl", 0)), median=36, restore=dict(crow=1.3, worm=1.3), keep=dict(crow=.7))
 
 def shot6(c, f, st):
     d = on_screen(st, "worm", "worm_crawl")
@@ -561,8 +577,8 @@ def shot6(c, f, st):
 
 # ====================================================================== SHOT 7 (579-702): over the crow's shoulder, the head tracks the boy in steps
 S7_CAM = lambda: YARD.cam_at((-.6, 1.6, .2), (2.5, .9, 8.0), f=900)
-S7_HEAD = (250, 640, 165)
-S7_BOY = (300, 1020, 58)          # start head x, y, r (travel moves x by +480)
+S7_HEAD = (225, 560, 160)
+S7_BOY = (560, 700, 94)          # start head x, y, r (travel moves x by +290)
 S7_TRACK = [-52, -62, -72, -82, -88]
 def s7_bg():
     return yard_img("s7", S7_CAM(), "autumn", blur=2.5, skip=("post",))
@@ -594,7 +610,7 @@ def s7_boy(stt):
         arms = [dict(sh="left", hand=(hx - r * .9, hy + r * 2.6), bend=-.1, hr=r * .3), dict(sh="right", hand=(hx + r * .95, hy + r * 2.6), bend=.1, hr=r * .3)]
         spec = BSPEC(mouth="flat", look=(.2, .2))
     contact(p, hx + r * .3, ground, r * 1.7, r * .3, a=.45, blur=5)
-    G.boy(p, hx, hy, r, 35, 4, spec, FILL_L, rd, ink=7, rim=RIM, bottom=3.6, legs=legs, arms=arms)
+    G.boy(p, hx, hy, r, 35, 4, spec, FILL_L, rd, ink=9, rim=RIM, bottom=3.6, legs=legs, arms=arms)
     br = r * .55; by = ground - br * (1.0 if kind == "dribble" else 1.3)
     contact(p, bx, ground, br * 1.1, br * .25, a=.5, blur=4)
     form(p, ellipse(bx, by, br, br), "#f4f0ea", light=FILL_L, shade="#9a9aa8", core=.12, rim=RIM, rim_dir=rd, rim_px=4, ink=5, R=br)
@@ -602,7 +618,7 @@ def s7_boy(stt):
         aa = math.radians(a + k * 40)
         p.flat(ellipse(bx + br * .55 * math.cos(aa), by + br * .55 * math.sin(aa), br * .22, br * .2), "#2a2a3a", clip=rast(ellipse(bx, by, br, br)).full())
     return [p]
-S7 = Shot(7, s7_bg, dict(crow=s7_crow, boy=s7_boy), s7_L, dict(crow=0, boy=("dribble", 0)), median=38, restore=dict(crow=1.5, boy=1.2))
+S7 = Shot(7, s7_bg, dict(crow=s7_crow, boy=s7_boy), s7_L, dict(crow=0, boy=("dribble", 0)), median=38, restore=dict(crow=1.3, boy=1.2), keep=dict(crow=.7))
 
 def shot7(c, f, st):
     d = on_screen(st, "crow", "ots_lockon_left")
@@ -613,7 +629,7 @@ def shot7(c, f, st):
     trv = ch(st, "boy", "travel", 0.0)
     if b == "stop_ball": bst = ("stop", 0); trv = 1.0
     else: bst = ("dribble", int(math.floor((ch(st, "boy", "cyc", 0.0) % 1.0) * 3)) % 3)
-    items = [("boy", bst, dict(dx=480 * trv, dy=ch(st, "boy", "dy", 0.0))), ("crow", cst)]
+    items = [("boy", bst, dict(dx=290 * trv, dy=ch(st, "boy", "dy", 0.0))), ("crow", cst)]
     frame(c, st, S7, items)
     with SL.camera(c, st):
         leaf_fall(c, f, 6, 71, (400, -60, 1120, 1300), size=(7, 12), alpha=.85)
@@ -661,6 +677,310 @@ def shot8(c, f, st):
     frame(c, st, S8, items)
     with SL.camera(c, st):
         leaf_fall(c, f, 5, 81, (-40, -60, 1120, 1700), size=(7, 12), alpha=.8)
+
+
+# ====================================================================== shared: the open doorway (a warm dark hall), the umbrella
+NAVY, NAVY_SH = "#26355e", "#0c1226"
+
+def door_quad(cam):
+    x0, x1, y0, y1 = G.DOOR; z = G.HOUSE_Z - .01
+    return [cam.pt((x0, y0, z)), cam.pt((x1, y0, z)), cam.pt((x1, y1, z)), cam.pt((x0, y1, z))]
+
+def hall(p, cam, light=.5):
+    """the open doorway seen from outside: a warm dim hall, a lit wall, the stair rail, the hall lamp glow"""
+    qd = door_quad(cam)
+    shp = poly(qd); m = rast(shp, pad=6).full()
+    xs = [a[0] for a in qd]; ys = [a[1] for a in qd]; x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    p.flat(shp, "#2a1a16")
+    p.grad(shp, [(0, "#6a4632"), (1, "#1e1410")], (x0, y0), (x0, y1), clip=m)
+    p.flat(poly([(x0 + (x1 - x0) * .55, y0), (x1, y0), (x1, y1), (x0 + (x1 - x0) * .62, y1)]), "#8a5a3a", alpha=.55 * light, clip=m)
+    for k in range(5):
+        xx = x0 + (x1 - x0) * (.15 + k * .08)
+        p.stroke([(xx, y0 + (y1 - y0) * (.35 + k * .05)), (xx, y1)], 3, 3, "#1a100c", alpha=.7, clip=m, taper=(0, 0))
+    p.flat(ellipse((x0 + x1) / 2, y0 + (y1 - y0) * .18, (x1 - x0) * .35, (x1 - x0) * .35), "#ffcf8a", alpha=.35 * light, clip=m, blur=(x1 - x0) * .2)
+    p.ink(shp, 4, INK_W)
+
+def umbrella_dome(p, cx, cy, rx, ry, L, rd, ink=10, rot=0.0, rim=RIM, ribs=8):
+    """the navy umbrella seen side-on held low like a shield: a dome with ribs and scalloped rim, the ferrule on top"""
+    a = math.radians(rot); ca, sa = math.cos(a), math.sin(a)
+    R = lambda x, y: (cx + x * ca - y * sa, cy + x * sa + y * ca)
+    pts = [R(rx * math.cos(t), -ry * math.sin(t)) for t in np.linspace(0, math.pi, 24)]
+    sc = []
+    for k in range(ribs):
+        t0 = math.pi - k * math.pi / (ribs - 1) if False else None
+    bottom = []
+    for k in range(ribs + 1):
+        u = -1 + 2 * k / ribs
+        bottom.append(R(u * rx, 0))
+        if k < ribs: bottom.append(R((u + 1 / ribs) * rx, ry * .1))
+    shp = spline(pts + bottom[::-1], t=.3)
+    m = form(p, shp, NAVY, light=L, shade=NAVY_SH, core=.12, grad=.75, rim=rim, rim_dir=rd, rim_px=8, spec=(.12, 18), ink=ink, R=rx * .5)
+    mm = m.full()
+    for k in range(1, ribs):
+        u = -1 + 2 * k / ribs
+        p.stroke([R(0, -ry), R(u * rx * .6, -ry * .75), R(u * rx, 0)], 3, 2, NAVY_SH, alpha=.7, clip=mm, taper=(.1, .1))
+    tip = R(0, -ry * 1.15)
+    p.stroke([R(0, -ry * .98), tip], ink * .9, ink * .6, "#c8c0b0", taper=(0, 0))
+    return m
+
+# ====================================================================== SHOT 9 (812-900): the boy creeps out under the umbrella (overcast)
+S9_CAM = lambda: YARD.cam_at((1.5, 1.0, 9.6), (1.1, 1.35, 14.0), f=900)
+S9_BOY = (520, 820, 145)
+def s9_bg():
+    cam = S9_CAM()
+    img = yard_img("s9", cam, "autumn", blur=1.5, tod="overcast", door=1.0, curtain=1.0)
+    p = Plane(); hall(p, cam, .7)
+    return D.compose([(p, {})], base=img)
+def s9_L(): return grey_L((760, 200), 1.0, vig=.22)
+def s9_boy(stt):
+    kind, k = stt
+    p = Plane(); p.ink_k = 1.25
+    hx, hy, r = S9_BOY
+    rd = (.3, -1)
+    look = (-.7, -.1) if kind == "tip" else (lerp(-.7, .9, k / 2), -.1)
+    tw = 0.0 if kind == "tip" else 6 * k / 2
+    tip = .9 if (kind == "tip" and k == 0) else .5
+    ground = hy + r * 5.4
+    contact(p, hx + r * .2, ground, r * 1.9, r * .3, a=.5, blur=6)
+    G.boy(p, hx, hy, r, 24, 6, BSPEC(eyes="wide", mouth="flat", brows="up", look=look), FILL_L, rd, ink=10, rim="#e8eef4", bottom=3.6,
+          legs=dict(hem=3.4, ground=5.4, stance=.2 + .15 * k if kind == "tip" else .25, tiptoe=tip, bend=.45))
+    hands = [(hx - r * .55, hy + r * 2.25), (hx + r * .45, hy + r * 2.35)]
+    umbrella_dome(p, hx - r * .05, hy + r * 2.0, r * 2.2, r * 1.35, FILL_L, rd, ink=9, rot=-10 + tw, rim="#e8eef4")
+    for h in hands:
+        form(p, ellipse(h[0], h[1] + r * .05, r * .3, r * .29), G.SKIN, light=FILL_L, shade=G.SKIN_SH, core=.2, ink=8, R=r * .3)
+    p.stroke([(hx - r * .05, hy + r * 2.0), (hx - r * .1, hy + r * 2.45)], r * .09, r * .09, "#3a2a20", taper=(0, 0))
+    return [p]
+S9 = Shot(9, s9_bg, dict(boy=s9_boy), s9_L, dict(boy=("tip", 0)), median=40, restore=dict(boy=1.25))
+
+def shot9(c, f, st):
+    d0, d1, bl = pair(st, "boy", "umbrella_tiptoe_34R")
+    if d1 == "umbrella_peer_R" and d0 != d1: kst = ("peer", int(round(max(0, min(1, bl)) * 2)))
+    elif d0 == "umbrella_peer_R": kst = ("peer", 2)
+    else: kst = ("tip", int(math.floor((ch(st, "boy", "cyc", 0.0) % 1.0) * 2)) % 2)
+    trv = ch(st, "boy", "travel", 1.0 if kst[0] == "peer" else 0.0)
+    items = [("boy", kst, dict(dx=60 * trv, dy=ch(st, "boy", "bob", 0.0) + ch(st, "boy", "dy", 0.0)))]
+    frame(c, st, S9, items)
+
+# ====================================================================== SHOT 10 (901-1024): worm's-eye past the umbrella rim: the crow drops out of the sky
+S10_C = (540, 900, 120)
+def s10_bg():
+    img = np.zeros((H, W, 3), np.float32)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    t = np.clip(yy / H, 0, 1)[..., None]
+    top, low = np.array(D.C("#9aa8b8"), np.float32), np.array(D.C("#d6dade"), np.float32)
+    img[:] = top * (1 - t) + low * t
+    p = Plane()
+    r_ = np.random.default_rng(10)
+    for k in range(9):
+        G.cloud2(p, r_.uniform(-100, 1180), r_.uniform(100, 1400), r_.uniform(300, 600), r_.uniform(90, 180), (700, -200), base="#8e98a8", lit="#e4e8ee",
+                 shade="#6e7888", rim="#f4f6f8", seed=k)
+    # the gutter edge and the eaves at the top right
+    form(p, poly([(560, -20), (1120, -20), (1120, 260), (980, 300)]), "#4a3a3a", light=FILL_L, shade="#1a1416", core=.1, ink=10, R=60)
+    form(p, poly([(540, -20), (600, -20), (1000, 320), (960, 330)]), "#6a6e74", light=FILL_L, shade="#2a2e34", core=.1, spec=(.3, 10), ink=8, R=10)
+    img = D.compose([(p, {})], base=img)
+    img = cv2.GaussianBlur(img, (0, 0), 2.0)
+    q = Plane()
+    # the umbrella's rim across the bottom: a dark navy curve with the ribs' tips
+    shp = spline([(-60, 1960), (-60, 1620), (300, 1530), (780, 1540), (1140, 1650), (1140, 1960)], t=.5)
+    m = form(q, shp, NAVY, light=FILL_L, shade=NAVY_SH, core=.12, grad=.8, rim="#e8eef4", rim_dir=(0, -1), rim_px=10, ink=14, R=300)
+    for k in range(7):
+        x = -20 + k * 190
+        q.stroke([(x, 1960), (x + 30, 1600 - 40 * math.sin(k))], 6, 4, NAVY_SH, alpha=.7, clip=m.full(), taper=(0, .3))
+    return D.compose([(q, {})], base=img)
+def s10_L(): return grey_L((640, 120), 1.1, vig=.2)
+def s10_crow(stt):
+    p = Plane()
+    x, y, ppu = S10_C
+    if stt == "tuck": kw = dict(pose="dive", crest=.8, brow="glare", wing=0.0)
+    elif stt == "back": kw = dict(pose="dive", crest=.9, brow="glare", wing=.6)
+    elif stt == "flare": kw = dict(pose="flare", crest=1.0, brow="glare", beak=.3)
+    else: kw = dict(pose="flare", crest=1.0, brow="glare", beak={"open": .7, "wide": 1.0}[stt])
+    cr = Crow(seed=10, **kw); cr.build()
+    cam = crow_cam(0, -38, x, y, ppu, anchor=(0, .3, .8))
+    cr.paint(p, cam, L=(-.2, -.6, .7), rd=(.2, -1), ink=11, rim="#e8eef4", rim_k=.8)
+    return [p]
+S10 = Shot(10, s10_bg, dict(crow=s10_crow), s10_L, dict(crow="flare"), median=40, restore=dict(crow=1.5))
+
+def shot10(c, f, st):
+    d = on_screen(st, "crow", "dive_tucked_small")
+    dv = ch(st, "crow", "dive", 0.0)
+    if d == "dive_flare_scold":
+        m = act(st, "crow").get("mouth"); stt = m if m in ("open", "wide") else "flare"; dv = 1.0
+    elif d == "dive_cycle":
+        stt = ("tuck", "back", "flare")[int(math.floor((ch(st, "crow", "cyc", 0.0) % 1.0) * 3)) % 3]
+    else:
+        stt = "tuck"
+    sc = .1 + .9 * dv
+    y = lerp(160, 900, dv)
+    frame(c, st, S10, [("crow", stt, dict(scale=sc, about=(S10_C[0], S10_C[1]), dy=y - S10_C[1], dx=30 * (1 - dv)))])
+
+# ====================================================================== SHOT 11 (1025-1107): high on the step: the O, the cap flies, he bolts, the door slams
+S11_CAM = lambda: YARD.cam_at((.9, 3.4, 11.9), (1.1, .2, 13.8), f=800)
+S11_BOY = (540, 860, 190)
+S11_CAP = (540, 640)
+def s11_bg():
+    cam = S11_CAM()
+    img = yard_img("s11", cam, "autumn", blur=1.5, tod="overcast", door=1.0)
+    p = Plane(); hall(p, cam, .6)
+    return D.compose([(p, {})], base=img)
+def s11_L(): return grey_L((540, 80), 1.0, vig=.22)
+def s11_door(stt):
+    cam = S11_CAM()
+    img = yard_img("s11shut", cam, "autumn", blur=1.5, tod="overcast", door=0.0)
+    p = Plane()
+    qd = door_quad(cam)
+    xs = [a[0] for a in qd]; ys = [a[1] for a in qd]
+    shp = poly([(min(xs) - 40, min(ys) - 6), (max(xs) + 6, min(ys) - 6), (max(xs) + 6, max(ys) + 4), (min(xs) - 40, max(ys) + 4)])
+    m = rast(shp, pad=2)
+    a = m.full()
+    p.rgb = img * a[..., None]; p.a = a
+    return [p]
+def s11_boy(stt):
+    p = Plane(); p.ink_k = 1.3
+    hx, hy, r = S11_BOY; rd = (.2, -1)
+    if stt == "shock":
+        # the inside-out umbrella above him first (behind the head)
+        ux, uy = hx + r * 1.2, hy - r * 1.9
+        cup = spline([(ux - r * 1.4, uy - r * .9), (ux - r * .7, uy + r * .1), (ux, uy + r * .35), (ux + r * .7, uy + r * .1), (ux + r * 1.4, uy - r * .9),
+                      (ux + r * .6, uy - r * .55), (ux, uy - r * .75), (ux - r * .6, uy - r * .55)], t=.5)
+        m = form(p, cup, NAVY, light=FILL_L, shade=NAVY_SH, core=.12, grad=.8, rim="#e8eef4", rim_dir=rd, rim_px=6, ink=10, R=r * .5)
+        for k in range(-3, 4):
+            p.stroke([(ux, uy + r * .3), (ux + k * r * .45, uy - r * .75 + abs(k) * r * .05)], 4, 3, "#8a8a96", alpha=.9, clip=m.full(), taper=(0, 0))
+        p.stroke([(ux, uy + r * .3), (ux - r * .25, uy + r * 1.6)], 9, 9, "#3a2a20", taper=(0, 0))
+        G.boy(p, hx, hy, r, -28, 16, BSPEC(eyes="wide", mouth="o", brows="raised", look=(-.2, -.5), lid=0.0), FILL_L, rd, ink=13, rim="#e8eef4",
+              cap=False, arms=[dict(sh="left", hand=(hx - r * 1.25, hy - r * .1), bend=-.3, hr=r * .3, before_head=False),
+                               dict(sh="right", hand=(hx + r * 1.22, hy - r * .05), bend=.3, hr=r * .3, before_head=False)])
+    else:   # the sprint drawing: rear view, small, leaning into the doorway, a smear behind
+        bx, by, br = 600, 760, 120
+        for k in range(3):
+            p.flat(ellipse(bx - 40 - k * 40, by + br * 2 + k * 30, br * 1.3, br * 2.2), "#d8a830", alpha=.18, blur=20)
+        G.boy(p, bx, by, br, 170, 10, BSPEC(), FILL_L, rd, ink=10, rim="#e8eef4", cap=False, lean=-.6, bottom=5.0)
+    return [p]
+def s11_cap(stt):
+    p = Plane()
+    hx, hy, r = S11_BOY
+    G.bobble_cap(p, S11_CAP[0], S11_CAP[1] + r * .7, r * .9, -20, 30, FILL_L, (.2, -1), ink=11, rim="#e8eef4", on_head=False)
+    return [p]
+def s11_crow(stt):
+    p = Plane()
+    crow_at(p, 120, 160, 95, 180, -45, (-.2, -.6, .7), (.2, -1), anchor=(0, .3, -1.0), ink=9, rim="#e8eef4", pose="fly", seed=11)
+    return [p]
+S11 = Shot(11, s11_bg, dict(boy=s11_boy, cap=s11_cap, door=s11_door, crow=s11_crow), s11_L, dict(boy="shock"), median=40,
+           restore=dict(boy=1.2, cap=1.5, crow=1.4))
+
+def shot11(c, f, st):
+    items = []
+    d0, d1, bl = pair(st, "boy", "shock_O_inside_out")
+    b = on_screen(st, "boy", "shock_O_inside_out")
+    if b == "gone_in":
+        if d0 == "shock_O_inside_out" and abs(bl - .5) < .02: items.append(("boy", "sprint"))
+    else:
+        items.append(("boy", "shock", dict(dx=ch(st, "boy", "dx", 0.0))))
+    if on_screen(st, "door", "open") == "slammed": items.insert(0, ("door", 0))
+    # the cap: along its arc up toward the lens and down onto the step, then the bounces and the spin
+    cd = on_screen(st, "cap", "flying")
+    a = ch(st, "cap", "arc", 0.0)
+    P0, P1, P2 = np.array(S11_CAP, float), np.array((830.0, 300.0)), np.array((330.0, 1500.0))
+    if cd == "spin_on_step":
+        pos = P2; scl = .75; rot = 720 * (1 - ch(st, "cap", "spin", 1.0)) + 25; dyc = ch(st, "cap", "dy", 0.0)
+    else:
+        pos = (1 - a) ** 2 * P0 + 2 * (1 - a) * a * P1 + a * a * P2; scl = 1.0 + .5 * math.sin(math.pi * a) - .25 * a; rot = -320 * a; dyc = 0.0
+    items.append(("cap", 0, dict(dx=pos[0] - S11_CAP[0], dy=pos[1] - S11_CAP[1] + dyc, scale=scl, rot=rot, about=S11_CAP)))
+    ex = ch(st, "crow", "exit", 1.0)
+    if ex < 1.0: items.append(("crow", 0, dict(dx=-260 * ex, dy=-420 * ex)))
+    frame(c, st, S11, items)
+
+# ====================================================================== SHOT 12 (1108-1221): inside: the boy at the curtain gap, the crow's eye RIGHT THERE
+S12_BOY = (270, 920, 230)
+S12_WIN = (600, 330, 1010, 1240)        # x0, y0, x1, y1 of the window opening
+S12_GAP = (760, 860)                    # where the gap opens (x of the curtain edge), the eye's height
+def s12_bg():
+    img = np.zeros((H, W, 3), np.float32)
+    p = Plane()
+    L = (.5, -.5, .7); rd = (1, -.2)
+    p.flat(poly([(0, 0), (W, 0), (W, H), (0, H)]), "#c8884a")
+    for k in range(-2, 14):                                 # the striped wallpaper
+        x = k * 90
+        p.stroke([(x, 0), (x, H)], 26, 26, "#b8763c", alpha=.55, taper=(0, 0))
+        p.stroke([(x + 45, 0), (x + 45, H)], 4, 4, "#e0a860", alpha=.5, taper=(0, 0))
+    p.flat(poly([(0, 1560), (W, 1560), (W, H), (0, H)]), "#7a4a2a")                      # the dado / skirting
+    p.stroke([(0, 1560), (W, 1560)], 18, 18, "#e8c890", taper=(0, 0))
+    x0, y0, x1, y1 = S12_WIN
+    form(p, poly([(x0 - 40, y0 - 40), (x1 + 40, y0 - 40), (x1 + 40, y1 + 60), (x0 - 40, y1 + 60)]), "#f0e6d0", light=L, shade="#8a7a62", core=.1, ink=10, R=40)
+    p.flat(poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), "#5a6a7a")                      # the glass: the grey day outside
+    p.grad(poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]), [(0, "#9aa8b6"), (1, "#4a5a68")], (x0, y0), (x0, y1))
+    p.stroke([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], 16, 16, "#e8dcc4", taper=(0, 0))
+    p.stroke([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], 16, 16, "#e8dcc4", taper=(0, 0))
+    form(p, poly([(x0 - 70, y1 + 40), (x1 + 70, y1 + 40), (x1 + 90, y1 + 90), (x0 - 90, y1 + 90)]), "#f4ecdc", light=L, shade="#8a7a62", core=.1, ink=9, R=30)
+    # the curtain rail and a lamp glow on the left wall
+    p.stroke([(x0 - 120, y0 - 80), (x1 + 120, y0 - 80)], 14, 14, "#6a4a2a", taper=(0, 0)); p.ink(ellipse(x0 - 120, y0 - 80, 14, 14), 4, INK_W)
+    img = D.compose([(p, {})], base=img)
+    return img
+def s12_L():
+    return dict(glow=[(150, 250, 900, (1, .7, .38), .34, 1.7), (800, 780, 500, (.78, .84, .95), .12, 2.0)],
+                haze=[(900, 1700, (.95, .66, .4), .08)], bloom=(.82, .3, (1, .8, .55)), vig=.26, sat=1.0,
+                motes=dict(box=(60, 200, 600, 1200), n=26, seed=12, col="#ffe0b0", k=.4))
+def s12_window(stt):
+    """the curtains (closed / a hand's-width gap) and, in the gap behind the glass, the crow's lock-on eye and crest"""
+    p = Plane()
+    x0, y0, x1, y1 = S12_WIN; gx, gy = S12_GAP
+    L = (.5, -.5, .7)
+    if stt == "eye":
+        g = Plane()
+        cr = Crow(pose="lockon", head_yaw=0, head_roll=0, crest=1.0, brow="glare", seed=12); cr.build()
+        cam = crow_cam(-72, 4, gx + 40, gy, 250, anchor=tuple(cr.hpt(-.74, .2, .62)))
+        cr.paint(g, cam, L=(-.5, -.4, .8), rd=(-.6, -1), ink=10, rim=RIM_GOLD, rim_k=1.2)
+        if cr.eye_xy is not None:
+            ex, ey = cr.eye_xy; er = cr.eye_r
+            g.flat(ellipse(ex, ey, er * 1.25, er * 1.25), (1.0, .8, .45), alpha=.35, blur=er * .4)     # the window light catching the eye
+            g.stroke([(ex - er * 1.05 * math.cos(t), ey - er * 1.05 * math.sin(t)) for t in np.linspace(.2, 2.4, 8)], er * .16, er * .1, RIM_GOLD, alpha=.95, taper=(.3, .3))
+            g.flat(ellipse(ex - er * .32, ey - er * .38, er * .26, er * .2), "#ffffff", alpha=1.0)
+            g.flat(ellipse(ex + er * .3, ey + er * .35, er * .08, er * .07), "#ffffff", alpha=.7)
+        clipm = rast(poly([(gx - 70, y0), (gx + 150, y0), (gx + 150, y1), (gx - 70, y1)]), pad=2).full()
+        g.rgb *= clipm[..., None]; g.a *= clipm
+        G.over(p, g)
+        p.stroke([(gx - 60, y0 + 150), (gx + 140, y0 + 40)], 26, 20, "#ffffff", alpha=.25, taper=(.2, .2), blur=4)   # the glass streak
+        p.stroke([(gx - 50, y0 + 420), (gx + 140, y0 + 300)], 12, 8, "#ffffff", alpha=.18, taper=(.2, .2), blur=3)
+    gap = stt in ("gap", "eye")
+    lw = (gx - 70) if gap else (x0 + x1) / 2 + 10
+    rw0 = (gx + 150) if gap else (x0 + x1) / 2 - 10
+    for (a, b, side) in ((x0 - 110, lw, -1), (rw0, x1 + 110, 1)):
+        top, bot = y0 - 80, y1 + 140
+        pts = [(a, top)] + [(b + (14 * math.sin(t * 9) if side > 0 else -14 * math.sin(t * 9)), top + (bot - top) * t) for t in np.linspace(0, 1, 8)] + [(a, bot)]
+        if side > 0: pts = [(b, top)] + [(b + 14 * math.sin(t * 9), top + (bot - top) * t) for t in np.linspace(0, 1, 8)][1:] + [(a, bot), (a, top)]
+        shp = spline(pts, t=.3)
+        m = form(p, shp, "#efe2c4", light=L, shade="#9a7a52", core=.1, grad=.7, rim="#ffe8c0", rim_dir=(1, 0), rim_px=6, ink=10, R=60)
+        for k in range(1, 6):
+            xx = a + (b - a) * k / 6
+            p.stroke([(xx, top + 10), (xx + 8 * math.sin(k), bot - 10)], 10, 6, "#b8986a", alpha=.45, clip=m.full(), taper=(.1, .1), blur=3)
+    return [p]
+def s12_boy(stt):
+    kind, lean = stt
+    p = Plane(); p.ink_k = 1.35
+    hx, hy, r = S12_BOY
+    L = (.5, -.5, .7); rd = (-.4, -1)
+    if kind == "rear":
+        G.boy(p, hx + lean * 60, hy, r, -150 + lean * 40, 4, BSPEC(), L, rd, ink=14, rim="#ffd8a0", bobble_dx=-r * .1,
+              arms=[dict(sh="right", hand=(S12_GAP[0] - 75, S12_GAP[1] + 250), bend=.15, hr=r * .3, front=False)] if lean > .3 else [])
+    else:
+        G.boy(p, hx - 30, hy + 10, r, -12, -4, BSPEC(eyes="wide", mouth="grit", brows="raised", look=(.7, 0), lid=0.0), L, rd, ink=14, rim="#ffd8a0",
+              arms=[dict(sh="left", hand=(hx - r * 1.35, hy + r * 2.6), bend=-.1, hr=r * .3), dict(sh="right", hand=(hx + r * 1.3, hy + r * 2.7), bend=.1, hr=r * .3)])
+    return [p]
+S12 = Shot(12, s12_bg, dict(window=s12_window, boy=s12_boy), s12_L, dict(window="closed", boy=("rear", 0.0)), median=38,
+           restore=dict(boy=1.2, window=1.3))
+
+def shot12(c, f, st):
+    b0, b1, bbl = pair(st, "boy", "wall_breath_rear34")
+    b = on_screen(st, "boy", "wall_breath_rear34")
+    if b == "recoil_flat": bst = ("flat", 0.0)
+    elif b1 == "peek_gap" and b0 != b1: bst = ("rear", round(max(0, min(1, bbl)) * 3) / 3)
+    elif b0 == "peek_gap": bst = ("rear", 1.0)
+    else: bst = ("rear", 0.0)
+    e = on_screen(st, "eye", "curtain_closed")
+    if e == "eye_in_gap": wst = "eye"
+    elif e == "curtain_shut": wst = "closed"
+    else: wst = "gap" if (bst[0] == "rear" and bst[1] > .6) else "closed"
+    frame(c, st, S12, [("window", wst), ("boy", bst, dict(dy=ch(st, "boy", "dy", 0.0)))])
 
 # ==== SHOTS (keep last)
 import placeholder

@@ -433,7 +433,7 @@ def shot34(c, f, st):
 # ============================================================================================== SHOT 35
 # at the height of the post cap: the frosted cap close and EMPTY, two dark grooves worn where the toes held all winter; beyond, soft,
 # the white lawn and the shut green door with the warm window. The crow's closed eye at the lower left (lead decision, from 34).
-S35_CAM = dict(eye=(-.2, 2.25, -1.25), target=(.9, 1.15, 14.0), f=1050)
+S35_CAM = dict(eye=(-.2, 2.25, -1.25), target=(3.6, 1.15, 14.0), f=1050)     # the door to the LEFT of the cap
 
 def _s35_bg():
     cam = CC.Yard.cam_at(S35_CAM["eye"], S35_CAM["target"], f=S35_CAM["f"])
@@ -442,12 +442,12 @@ def _s35_bg():
 def _s35_build():
     bg, r = _memo("s35bg", _s35_bg)
     sx, sy = r["sun"]
-    rd = U_rd((540, 900), (sx, sy))
+    rd = U_rd((720, 900), (sx, sy))
     near = Plane()
-    post_cap_close(near, 540, 820, 700, (-.1, -.5, .86), rd, CC.RIM_GOLD)
+    post_cap_close(near, 730, 820, 560, (-.1, -.5, .86), rd, CC.RIM_GOLD)
     eye = Plane()       # the crow's head lying in the snow at the lower left, eye closed (the same drawing as 34, nearer)
-    eye.flat(spline([(-60, 1560), (180, 1520), (360, 1600), (380, 2000), (-60, 2000)], t=.5), "#e8eef6")
-    body, info = dead_crow(120, 0, 89.9, (150, 1600), flip=True, head=(0, 45, 0), rot=120, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
+    eye.flat(spline([(-60, 1540), (200, 1500), (380, 1580), (400, 2000), (-60, 2000)], t=.5), "#e8eef6")
+    body, info = dead_crow(100, 0, 89.9, (250, 1660), flip=True, head=(0, 45, 0), rot=135, feet=False, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
     over(eye, body)
     em = eye.a.copy()
     Lp = dict(sun=(sx, sy), glow=[(sx, sy, 620, (1, .88, .72), .4, 1.5)], haze=[(300, 900, "#f4dcc8", .1)], bloom=(.82, .3, (1, .9, .78)),
@@ -647,19 +647,19 @@ def _s45_build(boy_open=True, fam_open=True):
            jumper=True, arms=[dict(sh="left", hand=(620, 1140), bend=.2), dict(sh="right", hand=(800, 1150), bend=-.2)])
     tab = Plane()
     form(tab, poly([(-60, 1180), (1140, 1180), (1140, 1980), (-60, 1980)]), "#9a6238", light=L, shade="#4a2614", core=-.5, grad=.7, ink=10, R=400)
-    form(tab, ellipse(280, 1420, 200, 60), "#f4ece0", light=L, shade="#9a8a78", core=.1, ink=7, R=30)          # a plate
+    form(tab, ellipse(280, 1660, 200, 60), "#f4ece0", light=L, shade="#9a8a78", core=.1, ink=7, R=30)          # a plate
     mug = Plane()
     form(mug, poly([(640, 1010), (780, 1010), (772, 1180), (648, 1180)]), "#c84a3a", light=L, shade="#5a1a10", core=.1, grad=.6, ink=9, R=20)
     form(mug, ellipse(710, 1010, 70, 18), "#6a3a1a", light=L, shade="#2a1208", core=.1, ink=7, R=10)              # the cocoa
     for k in range(3):
         mug.stroke([(690 + k * 20, 990), (680 + k * 20, 940), (700 + k * 20, 890)], 5, 2, "#fff0dc", alpha=.35, taper=(0, .8))   # steam
     C.ball_hand(mug, 630, 1110, 52, L, rd, H_RIM, ink=9); C.ball_hand(mug, 792, 1112, 52, L, rd, H_RIM, ink=9)
-    over(boy, mug)
     D.silhouette_rim(boy, rd, H_RIM, width=10, k=.75)
+    over(tab, mug)                  # the table in FRONT of him (he sits behind it), the mug and his hands on it
     occl = np.clip(fig.a + boy.a, 0, 1)
     Lp = dict(sun=(140, 200), glow=[(140, 200, 700, (1, .74, .44), .5, 1.4)], haze=[(0, 1200, "#ffb070", .06)], bloom=(.8, .35, (1, .8, .58)), vig=.22,
               vig_col=(.08, .05, .04))
-    return [(bg, dict(blur=4.0)), (fig, dict(blur=1.0)), (tab, {}), (boy, {})], Lp, occl
+    return [(bg, dict(blur=4.0)), (fig, dict(blur=1.0)), (boy, {}), (tab, {})], Lp, occl
 
 def _s45_states():
     g = {"b%d_f%d" % (bo, fo): dict(boy_open=bool(bo), fam_open=bool(fo)) for bo in (0, 1) for fo in (0, 1)}
@@ -675,7 +675,9 @@ def shot45(c, f, st):
 
 
 # ============================================================================================== SHOT 46
-S46_HEAD = (250, 640, 150)
+S46_HEAD = (90, 640, 150)          # drawn upright, then the whole figure leans 14 deg toward the house about his seat on the post
+S46_LEAN = 14.0
+S46_SEAT = (70, 1178)
 
 def _s46_build(snow=False, blink=False):
     bg, r = _memo("s44bg", _s44_bg)
@@ -688,6 +690,8 @@ def _s46_build(snow=False, blink=False):
     if snow:    # fresh snow settled on his shoulders and beanie
         for (x, y, w_) in ((hx - rr * .9, hy + rr * 1.15, rr * .55), (hx + rr * .8, hy + rr * 1.1, rr * .6), (hx, hy - rr * .95, rr * .6)):
             form(fig, ellipse(x, y, w_, w_ * .28), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=4, R=10)
+    M = cv2.getRotationMatrix2D(S46_SEAT, -S46_LEAN, 1.0)
+    fig = warp_plane(fig, M)
     D.silhouette_rim(fig, (.6, -.8), "#c8d8ff", width=10, k=.8)
     wx, wy = r["pts"]["window"]
     Lp = dict(sun=(wx, wy), glow=[(wx, wy, 260, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .6, .3), .15, 1.8)],
@@ -709,6 +713,8 @@ def shot46(c, f, st):
         C.put(c, S[k0])
         if sn > .01: C.put(c, S[k1], alpha=min(1.0, sn))
         hx, hy, rr = S46_HEAD
+        M = cv2.getRotationMatrix2D(S46_SEAT, -S46_LEAN, 1.0)
+        hx, hy = M[0, 0] * hx + M[0, 1] * hy + M[0, 2], M[1, 0] * hx + M[1, 1] * hy + M[1, 2]
         if fog: breath_fog(c, hx + rr * 1.0, hy + rr * .35, float(fog) * .8 + .1 if fog < 1 else .5, scale=.9)
         U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=50, seed=46, size=(2, 6), speed=(1.0, 2.4), col=(.85, .9, 1, .75), drift=.4)
 

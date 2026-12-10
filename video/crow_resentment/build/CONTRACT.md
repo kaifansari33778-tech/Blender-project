@@ -109,4 +109,21 @@ Every command grades the picture (build/grade.py) after the shot and before the 
 | 1-49 | None (not graded by grade.py) | Director, 2026-12-09 (crab lesson) | every artist bakes one fixed grade per shot; grading again doubled the contrast in crab_pulls. Change only together with the shot's artist. |
 
 ## Notes from Artist A (crow_cast.py)
-- (none yet: A writes the cast API here when the cast sheet is ready, as genius_habits did.)
+- CAST_READY = True since 2026-12-10 00:12 UTC. The full API and the change log are the docstring at the top of build/crow_cast.py
+  (the docstring is the authority; this is the summary). Cast sheet: sheets/cast_sheet.jpg (raw paint, no light pass).
+- `Crow(pose, cond, head_yaw, head_pitch, head_roll, crest, brow, eyes, membrane, beak, snow_cap, frost, wing, seed, catch, look, species, hold)`
+  `.paint(p, cam, L, rd, ink=9, rim=RIM_GOLD, M=None, rim_px=None, rim_k=1, detail=1)` -> self (.head_px, .eye_xy, .eye_r, .beak_tip, .mask,
+  .hpt(X, Y, Z), ._W); `crow_cam(view_yaw, view_pitch, cx, cy, px_per_unit, anchor=(0, 3, 0), f=2400)`. poses perch | hunch | lockon | dive |
+  fly | flare | lying; conds sleek | hunched | puffed | thin | frost_thin | dead. `crest` is a float: pass the beats' lock-on channel
+  (0 -> 1.08 -> 1) straight in. species 'jay' | 'sparrow' (+ jay(), sparrow(), roost_crow()); hold 'acorn' | 'feather' | 'worm'.
+- `boy(p, hx, hy, r, yaw, pitch, BSPEC(...), L, rd, ink, rim, bottom, arms=[...], legs=dict(...), cap=True, jumper=False, ...)`, `boy_head`,
+  `bobble_cap(..., on_head=False)` (the flying cap), `coat_arm`, `stone`, `stone_smear`, `worm`, `snail`, `source_tag(c, text, p)`.
+- `Yard().render(cam, season, tod=None|'overcast'|'dusk', stone, feeder, door, skip, curtain, ...)` -> dict(img raw, occl, sun, pts);
+  cameras `Yard.cam(name)` (STAKEOUT_CAM, OAK_HIGH, LAWN_LOW, POST_TOP, DOORSTEP, LANE_NIGHT) and `Yard.cam_at(eye, target, f)`;
+  `Yard.crow_anchor(cam)` for a crow standing on the post in world scale. A yard render is ~3 s (10-30 s when the CPUs are shared):
+  keep it (shots_A.yard_img caches it as .npy).
+- Shot 5 (STAKEOUT_CAM) lays the crow NOT in world scale but as a near-lens figure: `crow_cam(-146, 14, 262, 1470, 165, anchor=(0, 0, 0))`
+  (feet at screen (262, 1470), 165 px per crow unit, seen from behind-right, head turned right toward the door: perch head_yaw -70,
+  hunch head_yaw -76 / head_pitch -8), with the post drawn by shots_A.post2d(p, 270, 1506, 2000, 220, ..., persp=.1) and the yard rendered
+  with skip=('post',). B's 13 / 15 / 30 should copy these numbers to match.
+- The open door in a Yard render shows a flat tan hall: paint shots_A.hall(p, cam) over it (a dim warm hall, stair rail, lamp glow).
