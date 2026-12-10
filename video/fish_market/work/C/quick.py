@@ -16,9 +16,9 @@ b = grid.pop("_b"); keys = sys.argv[2:] or list(grid)[:1]
 outs = []
 for k in keys:
     res = b(**grid[k]); ly, Lp, oc = res[:3]
-    img, prm = C.finish(ly, Lp, None, median=40, occl=oc)
+    med = float(sys.argv[0] and __import__("os").environ.get("MED", "40")); img, prm = C.finish(ly, Lp, None, median=med, occl=oc)
     p2 = (min(prm[0], .05), min(max(prm[1], .45), 2.6))
-    if tuple(p2) != tuple(prm): img, prm = C.finish(ly, Lp, p2, median=40, occl=oc)
+    if tuple(p2) != tuple(prm): img, prm = C.finish(ly, Lp, p2, median=med, occl=oc)
     a = (np.clip(img, 0, 1) * 255).astype(np.uint8)
     g, _ = flat_gate(a.copy())
     bgr = a[..., ::-1].copy()

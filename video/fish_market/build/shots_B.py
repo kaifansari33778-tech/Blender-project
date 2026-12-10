@@ -943,7 +943,7 @@ S15_PILLARS = ((690, 830), (1440, 1590), (2250, 2390))
 S15_PEOPLE = dict(roller=380, sigher=1110, scroller=1660, hero=2060)
 S15_HY = 840
 def _s15_set(far, front, L, ox, seed=15):
-    B.cafe_wall(far, L, -40, W + 40, win=None, wains_y=1250, seed=seed + ox, prints=False)
+    B.cafe_wall(far, L, -40, W + 40, win=None, wains_y=1150, seed=seed + ox, prints=False)
     for i, (x0, y0, x1, y1) in enumerate(S15_WIN):
         x0, x1 = x0 - ox, x1 - ox
         if x1 < -60 or x0 > W + 60: continue
@@ -954,29 +954,29 @@ def _s15_set(far, front, L, ox, seed=15):
     for (a, b) in S15_PILLARS:         # flat pillars: the seams hide in these
         a, b = a - ox, b - ox
         if b < -60 or a > W + 60: continue
-        pm = far.grad(box_(a, -40, b, 1250), [(0, mix(B.CAFE["wall"], "#2a3038", .35)), (1, mix(B.CAFE["wall"], "#9aa4ae", .1))], (0, -40), (0, 1250)).full()
-        far.ink(box_(a, -40, b, 1250), 6)
+        pm = far.grad(box_(a, -40, b, 1150), [(0, mix(B.CAFE["wall"], "#2a3038", .35)), (1, mix(B.CAFE["wall"], "#9aa4ae", .1))], (0, -40), (0, 1150)).full()
+        far.ink(box_(a, -40, b, 1150), 6)
     # the long table: a top band 1060-1190 and the dark front edge, all in world x (plank joins every 420 px)
     tcol = B.PAL().get("cafe_table", "#9a8a78")
-    top = box_(-40, 1300, W + 40, 1430); front.grad(top, [(0, mix(tcol, "#ffffff", .15)), (1, tcol)], (0, 1300), (0, 1430)); front.ink(top, 6)
-    ed = box_(-40, 1430, W + 40, H + 40)
-    em = front.grad(ed, [(0, "#8a7a68"), (.08, "#6e6052"), (1, "#4e443c")], (0, 1430), (0, H)).full(); front.ink(ed, 7)
+    top = box_(-40, 1170, W + 40, 1290); front.grad(top, [(0, mix(tcol, "#ffffff", .15)), (1, tcol)], (0, 1170), (0, 1290)); front.ink(top, 6)
+    ed = box_(-40, 1290, W + 40, H + 40)
+    em = front.grad(ed, [(0, "#8a7a68"), (.08, "#6e6052"), (1, "#4e443c")], (0, 1290), (0, H)).full(); front.ink(ed, 7)
     for k in range(-1, 8):
         x = k * 420 + 130 - ox
         if -60 < x < W + 60:
-            front.stroke([(x, 1300), (x - 6, 1430)], 3, 3, "#5a4c40", alpha=.6, taper=(0, 0))
-            front.stroke([(x + 40, 1430), (x + 40, H + 40)], 5, 5, "#2e2620", alpha=.6, clip=em, taper=(0, 0))
+            front.stroke([(x, 1170), (x - 6, 1290)], 3, 3, "#5a4c40", alpha=.6, taper=(0, 0))
+            front.stroke([(x + 40, 1290), (x + 40, H + 40)], 5, 5, "#2e2620", alpha=.6, clip=em, taper=(0, 0))
     for y in (1560, 1720, 1880): front.stroke([(-40, y), (W + 40, y)], 4, 4, "#3a3028", alpha=.5, clip=em, taper=(0, 0))
     for j, y in enumerate((1480, 1620, 1780, 1900)):          # long grain lines, world-periodic
         pts = [(x - ox, y + 10 * math.sin(x / 260.0 + j)) for x in range(-200 + (ox // 40) * 40, ox + W + 240, 40)]
         front.stroke(pts, 2, 2, "#3e3228", alpha=.35, clip=em, taper=(0, 0))
-    front.multiply(box_(-40, 1430, W + 40, 1500), (.6, .56, .58), alpha=.6, blur=14, clip=em)
-    for (x, y, h, c) in ((600, 1365, 120, "#c4c8cc"), (1360, 1350, 112, "#b8bcc0"), (1530, 1375, 106, "#c8ccd0")):
+    front.multiply(box_(-40, 1290, W + 40, 1360), (.6, .56, .58), alpha=.6, blur=14, clip=em)
+    for (x, y, h, c) in ((600, 1240, 120, "#c4c8cc"), (1360, 1228, 112, "#b8bcc0"), (1530, 1250, 106, "#c8ccd0")):
         x -= ox
         if -150 < x < W + 150:
             front.multiply(ellipse(x + 10, y + 6, h * .5, h * .12), (.6, .58, .64), alpha=.7, blur=6); B.mug(front, x, y, h, col=c, L=L, ink=5)
     for (x, s, sd) in ((230, 36, 1), (980, 40, 2), (1900, 34, 3)):
-        if -100 < x - ox < W + 100: B.napkin(front, x - ox, 1390, s * 1.3, L=L, seed=sd)
+        if -100 < x - ox < W + 100: B.napkin(front, x - ox, 1250, s * 1.3, L=L, seed=sd)
 
 def _s15_build(ox=0, sigh=False, part="all"):
     far, front = Plane(), Plane(); _s15_set(far, front, S15_L, ox)
@@ -989,13 +989,13 @@ def _s15_build(ox=0, sigh=False, part="all"):
     if near(X["roller"]):
         poses["roller"] = dict(x=X["roller"], y=hy + 40, r=190, yaw=15, pitch=14, spec=dict(sad, look=(.2, .4)),
                                arms=[dict(sh="near", hand=(X["roller"] + 52, hy + 260), bend=-.4, hr=190 * .32, before_head=True),
-                                     dict(sh="far", hand=(X["roller"] + 170, 1350), bend=.4, hr=190 * .3)], kw=dict(bottom=5.5, hunch=.6))
+                                     dict(sh="far", hand=(X["roller"] + 170, 1220), bend=.4, hr=190 * .3)], kw=dict(bottom=5.5, hunch=.6))
     if near(X["sigher"]):
         poses["sigher"] = dict(x=X["sigher"], y=hy + 20, r=196, yaw=25, pitch=12, spec=sad,
                                arms=[dict(sh="near", hand=(X["sigher"] + 128, hy + 200), bend=.4, hr=196 * .32, before_head=False)], kw=dict(bottom=5.5, hunch=.6))
     if near(X["scroller"]):
         poses["scroller"] = dict(x=X["scroller"], y=hy + 30, r=186, yaw=10, pitch=22, spec=dict(sad, look=(.1, .9)),
-                                 arms=[dict(sh="near", hand=(X["scroller"] + 26, 1340), bend=.3, hr=186 * .3,
+                                 arms=[dict(sh="near", hand=(X["scroller"] + 26, 1210), bend=.3, hr=186 * .3,
                                             hold=lambda p, h: phone(p, h, S15_L, ang=10, face_us=False, s=1.3))], kw=dict(bottom=5.5, hunch=.7))
     if part in ("all", "trio") and poses: trio(P, poses, S15_L, S15_RD)
     hx = X["hero"]
@@ -1003,8 +1003,8 @@ def _s15_build(ox=0, sigh=False, part="all"):
         r = 200
         spec = H_(eyes="closed", mouth="o", brows="sad") if sigh else H_(**sad)
         def nb(p):        # the notebook flat on the table, a mug standing on it (the ring)
-            q = Cm.nb_quad(hx - 200, 1370, 300, -4, (0, .2)); Cm.notebook(p, q, S15_L, S15_RD, state="ring", view="cover", ink=6)
-            B.mug(p, hx - 205, 1362, 116, col="#c4c8cc", L=S15_L, ink=5)
+            q = Cm.nb_quad(hx - 200, 1215, 270, -4, (0, .25)); Cm.notebook(p, q, S15_L, S15_RD, state="ring", view="cover", ink=6)
+            B.mug(p, hx - 205, 1206, 108, col="#c4c8cc", L=S15_L, ink=5)
         Cm.hero(hero, hx, hy + 20, r, 25, 12, spec, S15_L, S15_RD, ink=13, bottom=5.5, w=1.15, hunch=.6,
                 arms=[dict(sh="near", hand=(hx + 130, hy + 205), bend=.4, hr=r * .32, before_head=False)], prop=None)
         Cm.scarf_roll(hero, hx, hy + 20 + r * .28, r, 25, S15_L, S15_RD, "#8e9096", ink=12)

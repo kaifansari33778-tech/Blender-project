@@ -22,13 +22,14 @@ def grab(f):
     if len(r.stdout) < 1080 * 1920 * 3: return None
     return np.frombuffer(r.stdout[:1080 * 1920 * 3], np.uint8).reshape(1920, 1080, 3)
 
-C_SHOTS = [s for s in tl.shots if 2860 <= s.f0 < 4979]
+C_IDS = {16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31}
+C_SHOTS = [s for s in tl.shots if s.id in C_IDS or str(s.id) in {str(i) for i in C_IDS}]
 frames = []
 for s in C_SHOTS:
     frames.append(((s.f0 + s.f1) // 2, "%s mid" % s.id))
-SWAPS = [(2925, "31 sun"), (3108, "33 flake"), (3240, "34 stone"), (3518, "36 turn"), (3638, "37 cyc"), (3730, "38 band"), (3936, "40 flare"),
-         (4014, "41 days"), (4024, "41 night"), (4181, "43 turn"), (4290, "44 lean"), (4480, "46 snow"), (4644, "48 bell"), (4664, "48 LOCK"),
-         (4734, "49 nudge"), (4745, "49 narrow"), (4810, "end")]
+SWAPS = [(1616, "16 work"), (1698, "17 brows"), (1811, "19 eyes"), (1848, "19 dbltake"), (1875, "19 shrug"), (1989, "20 gesture"),
+         (2046, "21 fold2"), (2109, "22 marker"), (2160, "22 circle"), (2170, "22 widen"), (2244, "23 p chin"), (2261, "23 h chin"),
+         (2479, "25 lay"), (2606, "27 turn"), (2730, "28 write"), (2770, "28 lines"), (2853, "29 smile"), (3112, "31 reach"), (3188, "31 last")]
 frames += SWAPS
 frames.sort()
 tiles = []
@@ -48,7 +49,7 @@ cv2.imwrite(out, np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 88]); print("wrote"
 # black-rows scan + brightness per part (every 6th frame)
 for p in PARTS:
     a, b = [int(x) for x in os.path.basename(p)[1:-4].split("_")]
-    if b <= 2860 or a >= 4979: continue
+    if b <= 1585 or a >= 3189 or (b <= 2441 and a >= 2301) or (a >= 2923 and b <= 3047): continue
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "select='not(mod(n\\,6))',scale=270:480", "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                        capture_output=True)
     n = len(r.stdout) // (270 * 480 * 3)
