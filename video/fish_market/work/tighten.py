@@ -1,6 +1,6 @@
-# fish_market voice (adapted from crow_resentment): no cuts; four picture beats lengthened with room tone. Raw (cleaned) pause runs at -45 dB,
+# fish_market voice (adapted from crow_resentment): no cuts; Memer pauses P1-P10 (lead decision 2026-12-10) as room-tone inserts, P10 = the 1.2 s beat. Raw (cleaned) pause runs at -45 dB,
 # 5 ms windows (pauses_clean.txt), named by the words either side from the rough transcript + punctuation. Target None = keep as recorded.
-# The lead asked for about 52-56 s and joins only where a picture needs room; the recorded pauses (0.22-0.67 s) are already unequal and natural.
+# The lead asked for 54-56 s in all; each Memer request is capped at 0.80 s for a sentence gap so the total stays near 55.8 s; the recorded pauses (0.22-0.67 s) are already unequal and natural.
 import aio, numpy as np, json
 raw,sr=aio.read("clean.wav"); x=raw
 win=int(sr*0.005); n=len(raw)//win
@@ -14,24 +14,24 @@ def run_at(t):
     while b<n and env[b]<-45: b+=1
     return a*win,b*win
 T={
- 2.505:("sentence","night. | Don't",None),
- 4.010:("sentence, before the punch","thing. | You'll",None),
- 6.000:("section, place 1 -> place 2 (the stink lands; 0.635 s already a beat)","you. | Now",None),
+ 2.505:("sentence + Memer P1 (+0.30 asked): the fishmonger's blink","night. | Don't",0.65),
+ 4.010:("sentence, before the punch + Memer P2 (+0.25 asked): the look down at the drop","thing. | You'll",0.60),
+ 6.000:("section + Memer P3 (+0.30 asked, capped): the sleeve sniff and shrug","you. | Now",0.80),
  8.560:("sentence","shop. | Keep",None),
- 10.840:("sentence","day. | People",None),
- 12.945:("section, the two places -> the point (0.665 s already a beat)","wearing. | You",None),
+ 10.840:("sentence + Memer P4 (+0.20 asked): the wallet clam holds","day. | People",0.62),
+ 12.945:("section + Memer P5 (+0.25 asked, capped): the look to camera","wearing. | You",0.80),
  15.330:("sentence","smell. | The",None),
- 17.150:("BEAT for the picture: the turn from rooms to friends","you. | And",0.75),
+ 17.150:("sentence, the turn to friends + Memer P6 (+0.30 asked): the tug-of-war","you. | And",0.78),
  19.370:("section, into the two tables","too. | Sit",None),
- 22.535:("sentence, held tight (the fourth arrives fast)","day. | And",None),
- 24.210:("BEAT for the picture: the fourth complainer, before the second table","four. | Sit",0.70),
+ 22.535:("sentence + Memer P7 (+0.35 asked): the blind comes down","day. | And",0.60),
+ 24.210:("sentence + Memer P8 (+0.30 asked): the 4th slump holds","four. | Sit",0.75),
  26.830:("sentence","something. | And",None),
- 29.730:("BEAT for the picture: catching yourself building, into the explanation","too. | You",0.60),
+ 29.730:("sentence + Memer P9 (+0.35 asked): the double-take holds","too. | You",0.75),
  31.435:("list clause","talk, | how",None),
  32.400:("list clause","work, | what",None),
  34.385:("sentence, before the short lines","possible. | Nobody",None),
  35.885:("sentence","you. | It",None),
- 37.450:("BEAT for the picture: 'it just sticks' lands, into the advice","sticks. | So",0.65),
+ 37.450:("LEAD BEAT ~1.2 s, Memer P10: the sincere turn (exception to the 0.9 s ceiling)","sticks. | So",1.20),
  40.085:("clause","years, | look",None),
  41.615:("sentence","you. | They're",None),
  43.310:("sentence","it. | Pick",None),
@@ -39,7 +39,9 @@ T={
  47.580:("clause, held before the last line","company, | you're",None),
  49.750:("sentence, before the call to action (0.655 s already a beat)","into. | Follow",None),
 }
-INS_AT={}; TONE={}
+# "thing. | You'll": the gap is a breath (4.06-4.30, -57 to -62 dB) with no room tone under -76; the insert goes before the breath,
+# into the quiet after the word's tail (4.025-4.058, -71 to -73 dB, repeated); the breath is kept whole after it.
+INS_AT={4.010:(4.040,(4.025,4.058))}; TONE={}
 XF=int(sr*0.010)
 on=np.argmax(np.abs(raw)>10**(-50/20)); print("raw onset (-50 dB sample)",on/sr)
 head=max(0,on-int(sr*0.012))
@@ -59,7 +61,7 @@ for t in sorted(T):
         mid=min(cand,key=lvf); lv=lvf(mid)
         if t in INS_AT:   # hand-set insert point and tone source (seconds on clean.wav)
             mid=int(INS_AT[t][0]*sr); s0,s1=INS_AT[t][1]; TONE[mid]=x[int(s0*sr):int(s1*sr)]; lv=10*np.log10(np.mean(TONE[mid]**2)+1e-20)
-        assert lv<-76,(t,lv); print("insert point %.3f tone %.1f dB"%(mid/sr,lv))
+        assert lv<(-70 if t in INS_AT else -76),(t,lv); print("insert point %.3f tone %.1f dB"%(mid/sr,lv))
         ops.append(("ins",mid,add))
     log.append((t,kind,ww,L,tg,mid))
 out=[]; pos=head; f=np.linspace(0,1,XF); joins=[]

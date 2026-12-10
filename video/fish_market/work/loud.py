@@ -1,6 +1,6 @@
 import json, re, subprocess
 subprocess.run(["ffmpeg","-v","error","-y","-i","tight.wav","-af","acompressor=threshold=-26dB:ratio=2.5:attack=20:release=400:knee=6:makeup=1,volume=9.8dB,alimiter=limit=-3.2dB:attack=5:release=50:level=false:latency=true,pan=stereo|c0=c0|c1=c0","-c:a","pcm_s24le","tight_st.wav"],check=True)
-src,dst="tight_st.wav","narration_v1.wav"; I,TP,LRA=-14.0,-1.5,11.0
+src,dst="tight_st.wav","narration_v2.wav"; I,TP,LRA=-14.0,-1.5,11.0
 base=f"loudnorm=I={I}:TP={TP}:LRA={LRA}"
 p1=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",src,"-af",base+":print_format=json","-f","null","-"],capture_output=True,text=True)
 m=json.loads(re.findall(r"\{[^{}]*\}",p1.stderr)[-1]); print(m)

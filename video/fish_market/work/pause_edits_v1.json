@@ -1,0 +1,199 @@
+{
+ "head_trim_s": 0.048604166666666664,
+ "pauses": [
+  {
+   "raw_t": 2.505,
+   "kind": "sentence",
+   "between": "night. | Don't",
+   "was": 0.405,
+   "now": 0.405
+  },
+  {
+   "raw_t": 4.01,
+   "kind": "sentence, before the punch",
+   "between": "thing. | You'll",
+   "was": 0.385,
+   "now": 0.385
+  },
+  {
+   "raw_t": 6.0,
+   "kind": "section, place 1 -> place 2 (the stink lands; 0.635 s already a beat)",
+   "between": "you. | Now",
+   "was": 0.635,
+   "now": 0.635
+  },
+  {
+   "raw_t": 8.56,
+   "kind": "sentence",
+   "between": "shop. | Keep",
+   "was": 0.415,
+   "now": 0.415
+  },
+  {
+   "raw_t": 10.84,
+   "kind": "sentence",
+   "between": "day. | People",
+   "was": 0.45,
+   "now": 0.45
+  },
+  {
+   "raw_t": 12.945,
+   "kind": "section, the two places -> the point (0.665 s already a beat)",
+   "between": "wearing. | You",
+   "was": 0.665,
+   "now": 0.665
+  },
+  {
+   "raw_t": 15.33,
+   "kind": "sentence",
+   "between": "smell. | The",
+   "was": 0.43,
+   "now": 0.43
+  },
+  {
+   "raw_t": 17.15,
+   "kind": "BEAT for the picture: the turn from rooms to friends",
+   "between": "you. | And",
+   "was": 0.515,
+   "now": 0.75
+  },
+  {
+   "raw_t": 19.37,
+   "kind": "section, into the two tables",
+   "between": "too. | Sit",
+   "was": 0.61,
+   "now": 0.61
+  },
+  {
+   "raw_t": 22.535,
+   "kind": "sentence, held tight (the fourth arrives fast)",
+   "between": "day. | And",
+   "was": 0.27,
+   "now": 0.27
+  },
+  {
+   "raw_t": 24.21,
+   "kind": "BEAT for the picture: the fourth complainer, before the second table",
+   "between": "four. | Sit",
+   "was": 0.48,
+   "now": 0.7
+  },
+  {
+   "raw_t": 26.83,
+   "kind": "sentence",
+   "between": "something. | And",
+   "was": 0.345,
+   "now": 0.345
+  },
+  {
+   "raw_t": 29.73,
+   "kind": "BEAT for the picture: catching yourself building, into the explanation",
+   "between": "too. | You",
+   "was": 0.45,
+   "now": 0.6
+  },
+  {
+   "raw_t": 31.435,
+   "kind": "list clause",
+   "between": "talk, | how",
+   "was": 0.305,
+   "now": 0.305
+  },
+  {
+   "raw_t": 32.4,
+   "kind": "list clause",
+   "between": "work, | what",
+   "was": 0.39,
+   "now": 0.39
+  },
+  {
+   "raw_t": 34.385,
+   "kind": "sentence, before the short lines",
+   "between": "possible. | Nobody",
+   "was": 0.595,
+   "now": 0.595
+  },
+  {
+   "raw_t": 35.885,
+   "kind": "sentence",
+   "between": "you. | It",
+   "was": 0.435,
+   "now": 0.435
+  },
+  {
+   "raw_t": 37.45,
+   "kind": "BEAT for the picture: 'it just sticks' lands, into the advice",
+   "between": "sticks. | So",
+   "was": 0.45,
+   "now": 0.65
+  },
+  {
+   "raw_t": 40.085,
+   "kind": "clause",
+   "between": "years, | look",
+   "was": 0.22,
+   "now": 0.22
+  },
+  {
+   "raw_t": 41.615,
+   "kind": "sentence",
+   "between": "you. | They're",
+   "was": 0.5,
+   "now": 0.5
+  },
+  {
+   "raw_t": 43.31,
+   "kind": "sentence",
+   "between": "it. | Pick",
+   "was": 0.465,
+   "now": 0.465
+  },
+  {
+   "raw_t": 45.45,
+   "kind": "sentence",
+   "between": "something. | Because",
+   "was": 0.485,
+   "now": 0.485
+  },
+  {
+   "raw_t": 47.58,
+   "kind": "clause, held before the last line",
+   "between": "company, | you're",
+   "was": 0.435,
+   "now": 0.435
+  },
+  {
+   "raw_t": 49.75,
+   "kind": "sentence, before the call to action (0.655 s already a beat)",
+   "between": "into. | Follow",
+   "was": 0.655,
+   "now": 0.655
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 17.59,
+   "len_s": 0.235,
+   "tight_s": 17.541
+  },
+  {
+   "kind": "insert",
+   "raw_s": 24.465,
+   "len_s": 0.22,
+   "tight_s": 24.651
+  },
+  {
+   "kind": "insert",
+   "raw_s": 29.865,
+   "len_s": 0.15,
+   "tight_s": 30.271
+  },
+  {
+   "kind": "insert",
+   "raw_s": 37.83,
+   "len_s": 0.2,
+   "tight_s": 38.386
+  }
+ ]
+}
