@@ -130,6 +130,21 @@ def zcam(name, k, zx, zy):
     e, t, f = DC.Farmyard.CAMS[name]
     return (tuple(map(float, e)), tuple(map(float, t)), float(f * k), float(zx + k * (540 - zx)), float(zy + k * (960 - zy)))
 
+def coat_sheen(p, seed=0, dens=1.0):
+    """a big black coat is one flat tone after the toe (flat gate): short glossy fur strokes in two tones (the coat's own highlight and a
+    cool blue-grey), lying along the body, clipped to the black of the coat only (not the tan, the white or the collar)"""
+    lum = p.rgb.mean(axis=2)
+    m = ((p.a > .95) & (lum < .25)).astype(np.uint8)
+    m = cv2.erode(m, np.ones((7, 7), np.uint8)).astype(np.float32)
+    ys, xs = np.nonzero(m)
+    if not len(xs): return
+    rng = np.random.default_rng(seed)
+    hi = mix(PAL["dog_black_hi"], "#9aaad0", .5)
+    for i in rng.choice(len(xs), min(int(len(xs) / 380 * dens), 1800), replace=False):
+        x, y = float(xs[i]), float(ys[i]); L = rng.uniform(14, 34); an = rng.uniform(-.6, .2)
+        col = hi if rng.random() < .65 else "#4a5270"
+        p.stroke([(x, y), (x + L * math.cos(an), y + L * math.sin(an))], rng.uniform(2.6, 4.4), .8, col, alpha=rng.uniform(.55, .85), clip=m, taper=(.2, .9))
+
 def chest_up(hy, r): return (1990 - hy) / r     # the body runs off the frame bottom: no knees, no boots
 
 def consts_key():
@@ -420,8 +435,8 @@ CAM3 = "SNAP_PROFILE"; TOD3 = "dusk_violet"
 DOG3 = dict(x=430, y=770, s=210)
 FARM3 = (830, 1075, 195)
 BITE3 = (545, 850)          # the clamp: the ball hand in the jaws, near the frame centre
-HR3 = 66
-JAW3 = .42
+HR3 = 78
+JAW3 = .3
 
 def s3_dog_draw(p, in_mouth=None, at=None):
     x, y = at if at else s3_at()
@@ -473,12 +488,13 @@ def s3_teeth(stt):
     """the clamp made legible: small teeth over the ball hand, the upper row biting down, the lower row up, a dark seam where they sink"""
     p = Plane(); x, y, r = BITE3[0], BITE3[1], HR3
     m = rast(ellipse(x, y, r * 1.02, r * 1.02)).full()
-    for row, n_, sgn in ((-.5, 4, 1), (.56, 3, -1)):
+    for row, n_, sgn in ((-.46, 4, 1), (.5, 3, -1)):
         yy = y + row * r
         p.stroke([(x - r * .8, yy + sgn * 3), (x + r * .8, yy + sgn * 3)], 6, 6, "#5a2a2a", alpha=.55, clip=m, blur=2)
         for i_ in range(n_):
-            tx = x + (i_ - (n_ - 1) / 2) * r * .36
-            tp = [(tx - r * .11, yy - sgn * r * .02), (tx + r * .11, yy - sgn * r * .02), (tx, yy + sgn * r * .26)]
+            tx = x + (i_ - (n_ - 1) / 2) * r * .4
+            tp = [(tx - r * .16, yy - sgn * r * .1), (tx + r * .16, yy - sgn * r * .1), (tx, yy + sgn * r * .34)]
+            p.multiply(ellipse(tx, yy + sgn * r * .3, r * .09, r * .05), (.62, .4, .42), alpha=.6, blur=2, clip=m)   # the dent it sinks into
             p.flat(poly(tp), "#f6f1e6")
             p.ink(poly(tp), 3, INK_W, alpha=.85)
     return [p]
@@ -494,12 +510,13 @@ def shot3(c, f, st):
 
 # ====================================================================== SHOT 4: GATE_TWO. The leftover smile; G1 the eyes go round.
 CAM4 = "GATE_TWO"; TOD4 = "dusk_violet"
-FARM4 = (720, 560, 150)
-DOG4 = dict(x=270, y=960, s=64)
+CAM4Z = zcam(CAM4, 1.35, 303, 1400)      # pushed in on the run: the dog at the farmer's shoulder, the farmer chest-up in front
+FARM4 = (760, 1050, 200)
+DOG4 = dict(x=290, y=880, s=92)
 
-def s4_bg(): return yard(CAM4, TOD4)["img"]
+def s4_bg(): return yard(CAM4Z, TOD4)["img"]
 def s4_L():
-    L = dict(yard(CAM4, TOD4)["L"]); L["vig"] = .2; return L
+    L = dict(yard(CAM4Z, TOD4)["L"]); L["vig"] = .2; return L
 
 def s4_dog(stt):
     p = Plane()
@@ -509,7 +526,7 @@ def s4_dog(stt):
 
 def s4_fence(stt):
     p = Plane()   # the run's wire in front of him (the plank wall and kennel stay behind him in the bg)
-    DC.mesh_screen(p, ellipse(DOG4["x"], DOG4["y"] + 60, 260, 200), cell=30, ang=0.0, w=2.0, alpha=.7, rd=(.8, -.6))
+    DC.mesh_screen(p, ellipse(DOG4["x"], DOG4["y"] + 80, 360, 280), cell=40, ang=0.0, w=2.0, alpha=.7, rd=(.8, -.6))
     return [p]
 
 def s4_farmer(stt):
@@ -517,9 +534,9 @@ def s4_farmer(stt):
     p = Plane(); hx, hy, r = FARM4
     DC.farmer(p, hx, hy, r, -22, 12, HSPEC(mouth="smile", eyes="wide" if eyes == "round" else "open", lid=.0 if eyes == "round" else .22,
                                            look=(-.2, .5) if eyes != "round" else (0, 0)), LF, (.7, -.8), scarf="torn",
-              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.45, brows="up" if eyes == "round" else "soft",
-              arms=[dict(sh="far", hand=(hx + 40, hy + 470), hr=50, bend=.12, front=True),
-                    dict(sh="near", hand=(hx - 70, hy + 420), hr=52, bend=-.2, front=True)])
+              bottom=chest_up(hy, r), hunch=.45, brows="up" if eyes == "round" else "soft",
+              arms=[dict(sh="far", hand=(hx + 60, hy + 560), hr=66, bend=.12, front=True),
+                    dict(sh="near", hand=(hx - 90, hy + 500), hr=68, bend=-.2, front=True)])
     return [p]
 
 S4 = Shot(4, s4_bg, dict(dog=s4_dog, fence=s4_fence, farmer=s4_farmer), s4_L, dict(dog=0, fence=0, farmer="smile"), median=40,
@@ -533,8 +550,8 @@ def shot4(c, f, st):
 
 
 # ====================================================================== SHOT 5: the hand insert. The neat oval of dents; G1 he blows on it.
-HAND5 = (540, 640, 180)
-FACE5 = (650, 930, 150)
+HAND5 = (500, 660, 175)
+FACE5 = (720, 1080, 200)
 
 def s5_bg():
     img = yard(CAM4, TOD4)["img"]
@@ -551,28 +568,38 @@ def s5_face(stt):
     else:
         spec = HSPEC(mouth="flat", eyes="closed" if stt == "blink" else "open", lid=.2, look=(-.3, -.9))
         brows = "worried"
-    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.2, brows=brows)
+    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=chest_up(hy, r), hunch=.2, brows=brows)
     return [p]
 
 def s5_hand(stt):
+    """his hand held up to look at: the blue sleeve to the wrist (cuff), the big ball hand, and the bite: one curved row of small dark-red
+    tooth dents across the back of the hand, two deeper marks below it, the skin pinked round them"""
     p = Plane(); x, y, r = HAND5
-    DC.sleeve(p, (150, 1640), (x, y), LF, (.6, -1), r, ink=14, w=r * .95, bend=.12, rim=RIM, col=PAL["farmer_shirt"], shade=PAL["farmer_shirt_sh"],
-              roll=.45)
+    # the sleeve runs to a smaller hand inside the big one, so the big ball overlaps the cuff (the hand comes out of the sleeve)
+    DC.sleeve(p, (40, 2080), (x, y - r * .1), LF, (.6, -1), r * .62, ink=14, w=r * .66, bend=.08, rim=RIM, col=PAL["farmer_shirt"],
+              shade=PAL["farmer_shirt_sh"])
+    DC.ball(p, x, y, r, LF, (.6, -1), ink=14)
     m = rast(ellipse(x, y, r, r * .97)).full()
-    # the neat oval ring of tooth dents, and two tiny red marks
-    for i in range(14):
-        t = 2 * math.pi * i / 14
-        dx, dy = math.cos(t) * r * .55, math.sin(t) * r * .38
-        ax, ay = x + dx - r * .05, y + dy + r * .05
-        ang = math.degrees(math.atan2(dy, dx)) + 90
-        p.flat(ellipse(ax, ay, r * .055, r * .028, rot=ang), "#c8a8a4", alpha=.9, clip=m)
-        p.stroke([(ax - math.cos(math.radians(ang)) * r * .05, ay - math.sin(math.radians(ang)) * r * .05),
-                  (ax + math.cos(math.radians(ang)) * r * .05, ay + math.sin(math.radians(ang)) * r * .05)], 3, 2, "#8a6a6a", alpha=.75, clip=m, taper=(.3, .3))
-    for (u, v) in ((.42, -.22), (-.3, .3)):
-        p.flat(ellipse(x + u * r, y + v * r, r * .028, r * .022), "#c8303a", clip=m)
+    tilt = math.radians(-24)
+    def at(u, v):    # hand-local (u, v) in radii, the bite turned to lie across the knuckles at a slant
+        return x + (u * math.cos(tilt) - v * math.sin(tilt)) * r, y + (u * math.sin(tilt) + v * math.cos(tilt)) * r
+    p.multiply(ellipse(*at(-.05, .02), r * .6, r * .42, rot=math.degrees(tilt)), (1.0, .82, .82), alpha=.5, blur=r * .12, clip=m)  # sore skin
+    n = 8
+    for i in range(n):
+        t = math.radians(198 + (342 - 198) * i / (n - 1))
+        u, v = .55 * math.cos(t), .1 + .42 * math.sin(t)
+        px, py = at(u, v)
+        ang = math.degrees(math.atan2(.42 * math.cos(t), -.55 * math.sin(t))) + math.degrees(tilt)
+        deep = i in (0, n - 1)                       # the canines at the two ends went deeper
+        sz = r * (.075 if deep else .052)
+        p.flat(ellipse(px, py + sz * .3, sz * 1.5, sz * 1.0, rot=ang), "#ecbcb8", alpha=.75, clip=m)    # the raised, pinked lip of the dent
+        e = ellipse(px, py, sz * (1.0 if deep else 1.3), sz * (.9 if deep else .6), rot=ang)
+        p.flat(e, "#9a1e2a" if deep else "#8e2a32", clip=m)
+        p.multiply(e, (.6, .45, .5), alpha=.45, blur=1, clip=m)
+        p.ink(e, 2, INK_W, alpha=.55)
     return [p]
 
-S5 = Shot(5, s5_bg, dict(face=s5_face, hand=s5_hand), s5_L, dict(face="look", hand=0), median=42, keep=dict(face=.6, hand=.5), toe=(.42, 5.0, .03))
+S5 = Shot(5, s5_bg, dict(face=s5_face, hand=s5_hand), s5_L, dict(face="look", hand=0), median=42, keep=dict(face=.6, hand=.5), toe=(.52, 7.0, .026))
 
 def shot5(c, f, st):
     d = on_screen(st, "farmer", "hand_insert_34FL")
@@ -631,9 +658,14 @@ def shot6(c, f, st):
 
 
 # ====================================================================== SHOTS 16-18: EVENING_LOCK. The set grows; same camera.
-CAM16 = "EVENING_LOCK"
-FARM16 = (790, 600, 140)
-DOGX = 330
+CAM16 = zcam("EVENING_LOCK", 1.4, 540, 1010)    # pushed in: the step and lamp over his shoulder, everyone chest-up and close
+FARM16 = (800, 1060, 200)
+DOGX = 300
+DOG16 = dict(x=DOGX - 50, y=1060, s=110)
+DOG17 = dict(x=DOGX - 40, y=1080, s=104)
+DOG18 = dict(x=DOGX - 80, y=1150, s=104)
+BOWL16 = (420, 1590, 350)
+CRATE = (440, 1540, 380)
 
 def ev_bg(tod): return yard(CAM16, tod)["img"]
 def ev_L(tod):
@@ -641,7 +673,7 @@ def ev_L(tod):
 
 def ev_plate(p, food):
     st_ = yard(CAM16, "dusk_amber")["pts"]["step"]
-    DC.plate(p, st_[0] + 70, st_[1] - 12, 120, el=.28, food=food, L=LF, rd=(-.2, -1), steam=0.0)
+    DC.plate(p, st_[0] + 90, st_[1] - 16, 168, el=.28, food=food, L=LF, rd=(-.2, -1), steam=0.0)
 
 def ev_bowl(p, state, x=470, y=1000, w=250, el=.36):
     DC.contact(p, x, y + w * .32, w * .55, 22, alpha=.7, blur=10)
@@ -658,27 +690,28 @@ def s16_props(stt):
     p = Plane(); ev_plate(p, "stew"); return [p]
 
 def s16_bowl(stt):
-    p = Plane(); ev_bowl(p, "strip" if stt == "strip" else "empty"); return [p]
+    p = Plane(); x, y, w = BOWL16; ev_bowl(p, "strip" if stt == "strip" else "empty", x, y, w); return [p]
 
 SPIN = {"spin_a": (-70, .0), "spin_b": (20, .9), "spin_c": (110, .0), "spin_d": (200, -.9)}
 def s16_dog(stt):
     d, blinked = stt
     p = Plane()
     if d == "lick":
-        DC.dog(p, DOGX + 70, 900, 80, yaw=-55, pitch=10, L=LF, rd=(.3, -1), body="fed0", pose="eat", mouth="lick", eyes="closed", ears="forward",
+        DC.dog(p, BOWL16[0] - 20, BOWL16[1] - 170, 110, yaw=-55, pitch=10, L=LF, rd=(.3, -1), body="fed0", pose="eat", mouth="lick", eyes="closed", ears="forward",
                pips="raised", tail="up", wag=.5)
     else:
         vy, cu = SPIN[d]
-        DC.dog(p, DOGX, 800, 82, yaw=vy, pitch=8, L=LF, rd=(.3, -1), body="fed0", pose="stand", curve=cu, mouth="joy", jaw=.5,
+        DC.dog(p, DOG16["x"], DOG16["y"], DOG16["s"], yaw=vy, pitch=8, L=LF, rd=(.3, -1), body="fed0", pose="stand", curve=cu, mouth="joy", jaw=.5,
                eyes="closed" if blinked else "open", ears="perk", pips="raised", head_yaw=(-30 if 60 < vy % 360 < 250 else 0), tail="up", wag=.8)
+    coat_sheen(p, seed=17)
     return [p]
 
 def s16_farmer(stt):
     blinked = stt
     p = Plane(); hx, hy, r = FARM16
     DC.farmer(p, hx, hy, r, -26, 10, HSPEC(mouth="smile", eyes="closed" if blinked else "open", look=(-.6, .35)), LF, (-.4, -1), scarf="torn",
-              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.35, brows="soft",
-              arms=[dict(sh="near", hand=(hx - 210, hy + 380), hr=48, bend=-.25), dict(sh="far", hand=(hx + 60, hy + 520), hr=48, bend=.1, front=False)])
+              bottom=chest_up(hy, r), hunch=.35, brows="soft",
+              arms=[dict(sh="near", hand=(hx - 300, hy + 470), hr=64, bend=-.25), dict(sh="far", hand=(hx + 90, hy + 720), hr=64, bend=.1, front=False)])
     return [p]
 
 S16 = Shot(16, s16_bg, dict(props=s16_props, bowl=s16_bowl, dog=s16_dog, farmer=s16_farmer), s16_L,
@@ -692,32 +725,32 @@ def shot16(c, f, st):
     if not lick and d not in SPIN: d = ["spin_a", "spin_b", "spin_c", "spin_d"][((f - 1562) // 4) % 4]
     sk = ch(st, "dog", "skid", 0.0) * 40
     items = [("props", 0), ("bowl", "empty" if lick else "strip", dict(dx=sk)),
-             ("dog", ("lick", False) if lick else (d, blink(st, "dog")), dict(dx=sk, dy=ch(st, "dog", "dy", 0.0), scale=pop(st, "dog"), about=(DOGX, 1050))),
+             ("dog", ("lick", False) if lick else (d, blink(st, "dog")), dict(dx=sk, dy=ch(st, "dog", "dy", 0.0), scale=pop(st, "dog"), about=(DOG16["x"], DOG16["y"] + 250))),
              ("farmer", blink(st, "farmer"), dict(dy=ch(st, "farmer", "dy", 0.0)))]
     frame(c, st, S16, items, lambda c: lamp_flicker(c, st, yard(CAM16, "dusk_amber")["lamp"]))
 
-CRATE = (500, 1010, 270)
 def s17_props(stt):
     p = Plane(); ev_plate(p, "bread_onion")
     x, y, w = CRATE
     DC.contact(p, x, y + w * .55 + 40, w * .62, 22, alpha=.7, blur=10)
     DC.crate(p, x, y, w, el=.28, L=LF, rd=(.2, -1))
-    DC.bowl(p, x, y - 16, 220, el=.36, state="chop", L=LF, rd=(.2, -1))
+    DC.bowl(p, x, y - 22, 300, el=.36, state="chop", L=LF, rd=(.2, -1))
     return [p]
 
 def s17_dog(stt):
     wag, blinked = stt
     p = Plane()
-    DC.dog(p, DOGX - 60, 860, 70, yaw=-40, pitch=6, L=LF, rd=(.3, -1), body="fed8", pose="sit", mouth="closed", eyes="closed" if blinked else "open",
+    DC.dog(p, DOG17["x"], DOG17["y"], DOG17["s"], yaw=-40, pitch=6, L=LF, rd=(.3, -1), body="fed8", pose="sit", mouth="closed", eyes="closed" if blinked else "open",
            ears="normal", pips="up", look=(.6, -.2), head_yaw=-10, tail="ground", wag=wag)
+    coat_sheen(p, seed=17)
     return [p]
 
 def s17_farmer(stt):
     blinked = stt
     p = Plane(); hx, hy, r = FARM16
     DC.farmer(p, hx, hy, r, -24, 6, HSPEC(mouth="smile", eyes="closed" if blinked else "happy", look=(-.5, .3)), LF, (-.4, -1), scarf="torn",
-              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.3, brows="proud",
-              arms=[dict(sh="near", hand=(hx - 190, hy + 300), hr=48, bend=-.3), dict(sh="far", hand=(hx - 40, hy + 360), hr=48, bend=.25)])
+              bottom=chest_up(hy, r), hunch=.3, brows="proud",
+              arms=[dict(sh="near", hand=(hx - 280, hy + 400), hr=64, bend=-.3), dict(sh="far", hand=(hx - 60, hy + 480), hr=64, bend=.25)])
     return [p]
 
 S17 = Shot(17, s17_bg, dict(props=s17_props, dog=s17_dog, farmer=s17_farmer), s17_L, dict(props=0, dog=(-.6, False), farmer=False), median=42,
@@ -736,15 +769,16 @@ def s18_props(stt):
     DC.contact(p, x, y + w * .55 + 40, w * .62, 22, alpha=.7, blur=10)
     DC.crate(p, x, y, w, el=.28, L=LF, rd=(.2, -1))
     DC.cloth(p, x, y, w, el=.28, L=LF, rd=(.2, -1))
-    DC.bowl(p, x, y - 18, 220, el=.36, state="steak", L=LF, rd=(.2, -1))
+    DC.bowl(p, x, y - 24, 300, el=.36, state="steak", L=LF, rd=(.2, -1))
     return [p]
 
 THUMP = {0: "ground", 1: "thump1", 2: "thump2"}
 def s18_dog(stt):
     th = stt
     p = Plane()
-    DC.dog(p, DOGX, 950, 70, yaw=-30, pitch=12, L=LF, rd=(.3, -1), body="fed15", pose="chin", eyes="up", pips="up", ears="normal", look=(.2, -1),
+    DC.dog(p, DOG18["x"], DOG18["y"], DOG18["s"], yaw=-30, pitch=12, L=LF, rd=(.3, -1), body="fed15", pose="chin", eyes="up", pips="up", ears="normal", look=(.2, -1),
            tail=THUMP[th])
+    coat_sheen(p, seed=17)
     return [p]
 
 def s18_farmer(stt):
@@ -755,10 +789,10 @@ def s18_farmer(stt):
     else:
         spec = HSPEC(mouth="flat", eyes="open", lid=.15, look=(-.8 * look, .9 * look)); pitch = 4 + 10 * look; brows = "up"
     def basin_hold(q_, h):
-        DC.basin(q_, h[0] - 10, h[1] - 20, 210, lift=0.0, tilt=-14, L=LF, rd=(-.3, -1))
-    DC.farmer(p, hx, hy, r, -18, pitch, spec, LF, (-.4, -1), scarf="napkin", bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.15, brows=brows,
-              arms=[dict(sh="near", hand=(hx - 120, hy - 190), hr=48, bend=-.35, hold=basin_hold, before_head=False),
-                    dict(sh="far", hand=(hx + 40, hy + 400), hr=48, bend=.4, napkin=True, napkin_at=.55)])
+        DC.basin(q_, h[0] - 14, h[1] - 28, 290, lift=0.0, tilt=-14, L=LF, rd=(-.3, -1))
+    DC.farmer(p, hx, hy, r, -18, pitch, spec, LF, (-.4, -1), scarf="napkin", bottom=chest_up(hy, r), hunch=.15, brows=brows,
+              arms=[dict(sh="near", hand=(hx - 190, hy - 280), hr=64, bend=-.35, hold=basin_hold, before_head=False),
+                    dict(sh="far", hand=(hx + 60, hy + 560), hr=64, bend=.4, napkin=True, napkin_at=.55)])
     return [p]
 
 S18 = Shot(18, s18_bg, dict(props=s18_props, dog=s18_dog, farmer=s18_farmer), s18_L, dict(props=0, dog=0, farmer=0), median=40,
@@ -775,14 +809,14 @@ def shot18(c, f, st):
                                                                                                  about=(FARM16[0], FARM16[1] + 500)))]
     def after(c):
         lamp_flicker(c, st, yard(CAM16, "dusk_violet")["lamp"])
-        if 0 < pu < 1: dust_puff(c, DOGX - 190, 1020, pu, 50)
+        if 0 < pu < 1: dust_puff(c, DOG18["x"] - 230, DOG18["y"] + 120, pu, 70)
         # steam off the steak (loop 'bg:steam' rise): soft wisps on twos
         ff = (f // 2) * 2
         pt = skia.Paint(AntiAlias=True, ImageFilter=skia.ImageFilters.Blur(8, 8))
         for i in range(3):
             ph = ((ff * .012 + i / 3) % 1.0)
-            x = CRATE[0] - 20 + (i - 1) * 40 + 16 * math.sin(ph * 6 + i); y = CRATE[1] - 60 - ph * 200
-            pt.setColor4f(skia.Color4f(1, .96, .9, .4 * math.sin(ph * math.pi))); c.drawCircle(x, y, 18 + ph * 26, pt)
+            x = CRATE[0] - 28 + (i - 1) * 56 + 22 * math.sin(ph * 6 + i); y = CRATE[1] - 90 - ph * 280
+            pt.setColor4f(skia.Color4f(1, .96, .9, .4 * math.sin(ph * math.pi))); c.drawCircle(x, y, 25 + ph * 36, pt)
     frame(c, st, S18, items, after)
 
 
