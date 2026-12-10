@@ -576,7 +576,7 @@ def s6_fig(stt):
     return [p]
 
 S6V = Shot("6v", s6_bg_v, dict(fig=s6_fig), s6_L_v, dict(fig=(False, False)), median=40, keep=dict(fig=.6), toe=(.5, 6.5, .03))
-S6R = Shot("6r", s6_bg_r, dict(fig=s6_fig), s6_L_r, dict(fig=(False, True)), median=44, keep=dict(fig=.6), toe=(.3, 3.0, .045))
+S6R = Shot("6r", s6_bg_r, dict(fig=s6_fig), s6_L_r, dict(fig=(False, True)), median=44, keep=dict(fig=.6), toe=(.38, 4.2, .036))
 
 def shot6(c, f, st):
     dr = max(0.0, min(1.0, light_ch(st, "drain", 0.0 if f < 598 else min(1.0, (f - 598) / 40))))
