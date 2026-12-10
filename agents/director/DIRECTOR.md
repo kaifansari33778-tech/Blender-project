@@ -394,3 +394,10 @@ The user pointed to Circle Toon History as the model for the 3D videos. For any 
 - **Truth on pictures, not only words:** a time card is a claim too (3:07 AM reads 'no sleep'; 1:07 AM reads 'late'); the generator fails a clock past 2 AM when the fact sheet says 'never no sleep = smart'.
 - **Jokes +1 frame:** joke beats anchor at word frame + 1 (lead rule); a joke on a number word right after the cut breaks the 15 f window, so put the number on the cut and the joke on the next stressed word, or fold the title into the habit shot (4).
 - **Split by world and balance on NEW items** (A 37 / B 36 / C 26 here, A also owns the shared models); move a whole stretch (14-16 with the head-room 17) so a match cut has one owner.
+
+## Learned on crow_resentment (2026-12-09)
+- **A fable with a sincere half:** the lead's quiet zone (here 36 s, from the wasting to the moral) drops the gag rate to ~9 a minute over the story; say the miss, keep ~18 a minute in the first half, and put every quiet shot's change in light, snow or breath, never a pop.
+- **A running gag that is a POSE** (the crow's one-eyed lock-on): plan it per camera for the cast owner, escalate the trigger (boy, handle, leaf, window), turn it sincere once (eased, trembling, no snap), and pay it off on a person in the same angle and timing.
+- **One composition as the spine:** a named camera in the shared 3D set (STAKEOUT_CAM) used six times by three artists (5, 13, 15, 30, 44, 46); the generator lets a deliberate rule-of-three repeat its cam_key only with `rhyme_ok` on the shot.
+- **A gag with no cut word** (the jump-scare peek on 'inside,'): keep the reveal inside the shot (the eye in the curtain gap) rather than cutting under 0.8 s.
+- **State checks for a slow loss:** season and condition orders (`SEASONS`, `CONDITION`) per shot; the generator fails if either goes back, and checks a cut lands exactly on the death word.
