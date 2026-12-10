@@ -1010,7 +1010,7 @@ def shot15(c, f, st):
 def _s30_states():
     jobs = [(dict(season="winter_night", drawing="stakeout_lockon_frost"), {"full": "full", "crow": ("crow", None), "door": ("door", None)}),
             (dict(season="winter_night", part="none"), {"plate": "full"})]
-    return bake_shot("s30", _s13_build, jobs, 52.0, deps=(_s30_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=1)
+    return bake_shot("s30", _s13_build, jobs, 64.0, deps=(_s30_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=1)
 
 DRIFT.update({"30": (.4, -.3)})
 def shot30(c, f, st):
@@ -1200,7 +1200,7 @@ def _s27b_build(flick=0.0, part="all"):
 
 def _s27_states():
     jobs = [(dict(), {"full": "full"})]
-    return bake_shot("s27", _s27b_build, jobs, 50.0, deps=(_s27_states, yard_far, yard_dress, yard_crow, s27_cam), v=1)
+    return bake_shot("s27", _s27b_build, jobs, 62.0, deps=(_s27_states, yard_far, yard_dress, yard_crow, s27_cam), v=1)
 
 DRIFT.update({"27": (.45, -.25)})
 def shot27(c, f, st):

@@ -44,7 +44,7 @@ Change log (announce every change here):
   2026-12-10b (lead gate) Crow pose 'lying' now has its own build (feet forward, toes curled, head dropped, wing loose) and paint() rolls
               it 90 deg when M has no roll; snow_cap sits on the crown (no gap); sparrow beak short, conical, brown-grey; hold='feather'
               is a real vane hanging from the beak; boy(jumper=True) has shoulder seams, a ribbed hem at the hip and navy trousers below.
-              No signature changed.
+              No signature changed. snow_cap is now a soft pad on the crown (lower and wider), not a tall egg.
               `crest` is a float: the beats' lock-on channel 0 -> 1.08 -> 1 can be passed straight in.
 No grain anywhere."""
 CAST_READY = True
@@ -1368,7 +1368,7 @@ class Crow:
                     gp = [S(self.hpt(sg_ * .38, -.03, .86)), S(self.hpt(sg_ * .22, -.1, 1.35)), S(self.hpt(sg_ * .08, -.25, 1.85)), tip_u]
                     pl.stroke(gp, max(2, ink * .45), 1, INK_W, alpha=.95, taper=(.1, .5))
         # nostril under the bristles + the nasal-bristle tuft (feathers lying forward over the beak base)
-        for sg_ in (-1, 1):
+        for sg_ in ((-1, 1) if self.species == "crow" else ()):
             if self._facing(self.hdir(sg_, .3, .3), self.hpt(sg_ * .3, .2, 1.0)) < -.05: continue
             b0, b1, b2 = S(self.hpt(sg_ * .3, .4, .72)), S(self.hpt(sg_ * .2, .28, 1.32)), S(self.hpt(sg_ * .38, .05, .8))
             tuft = spline([b0, ((b0[0] + b1[0]) / 2, (b0[1] + b1[1]) / 2 - 1), b1, ((b1[0] + b2[0]) / 2, (b1[1] + b2[1]) / 2 + 1), b2], t=.6)
@@ -1645,12 +1645,13 @@ class Crow:
         S = lambda p: cam.pt(self._W(p))
         k = self.snow_cap
         top = self.hpt(0, .78, -.05); tp = S(top)          # sunk into the crown: the cap sits ON the head, its rim wraps down
-        r = cam.rad(self._W(top), (.55 + .5 * k) * self.sc)
-        h = cam.rad(self._W(top), (.25 + 1.1 * k) * self.sc)
+        r = cam.rad(self._W(top), (.6 + .45 * k) * self.sc)
+        h = cam.rad(self._W(top), (.2 + .5 * k) * self.sc)          # a soft pad of snow, not a tall egg
         cap = spline([(tp[0] - r * 1.05, tp[1] + r * .3), (tp[0] - r * .8, tp[1] - h * .5), (tp[0] - r * .2, tp[1] - h), (tp[0] + r * .4, tp[1] - h * .9),
                       (tp[0] + r * .95, tp[1] - h * .35), (tp[0] + r * 1.05, tp[1] + r * .3), (tp[0] + r * .5, tp[1] + r * .42), (tp[0] - r * .5, tp[1] + r * .42)], t=.7)
         form(pl, cap, PAL["snow"], light=L, shade=PAL["snow_shadow"], core=.05, grad=.6, rim="#ffffff", rim_px=4, ink=max(2, self.ink_px * .6), R=r * .5)
         back = self.blobs[0][0]; bp = S((0, back[1] + self.blobs[0][1][1] * .7, back[2] - .4))
+        if self._facing((0, .6, -.8), (0, back[1] + self.blobs[0][1][1] * .7, back[2] - .4)) < .05: return      # the back is hidden: no snow over the face
         rb = cam.rad(self._W(back), (.9 + .3 * k) * self.sc)
         sb = spline([(bp[0] - rb, bp[1]), (bp[0] - rb * .4, bp[1] - rb * .3 * (.5 + k)), (bp[0] + rb * .5, bp[1] - rb * .25 * (.5 + k)), (bp[0] + rb, bp[1]), (bp[0], bp[1] + rb * .2)], t=.7)
         form(pl, sb, PAL["snow"], light=L, shade=PAL["snow_shadow"], core=.05, grad=.6, rim="#ffffff", rim_px=4, ink=max(2, self.ink_px * .6), R=rb * .4)

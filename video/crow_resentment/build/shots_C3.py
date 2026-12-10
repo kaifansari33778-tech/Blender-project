@@ -17,6 +17,8 @@ import crow_cast as CC
 
 W, H = 1080, 1920
 YARD = CC.Yard()
+import hashlib
+CC_SRC = hashlib.sha1(open(CC.__file__, "rb").read()).hexdigest()[:12]      # every bake re-keys when A changes crow_cast.py (the crow, the yard, the boy)
 _MEMO = {}
 def _memo(k, fn):
     if k not in _MEMO: _MEMO[k] = fn()
@@ -246,7 +248,7 @@ def U_rd(a, b):
 
 def _s31_states():
     return U.step_states("s31", _s31_build, {"dawn": dict(sun=0.0), "sun": dict(sun=1.0)}, deps=(_s31_build, _s31_bg, icicles, yard_plane, _s31_cam),
-                         v=2, median=72.0, ref="sun", fixed=(.03, 1.45))
+                         v=2, median=72.0, ref="sun", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot31(c, f, st):
     S = _s31_states()
@@ -309,7 +311,7 @@ def _s32_build():
     return [(bg, {})], Lp, None
 
 def _s32_states():
-    return U.step_states("s32", _s32_build, {"body": dict()}, deps=(_s32_build, _picket_tops, dead_crow, snow_field), v=1, median=74.0, ref="body", fixed=(.03, 1.45))
+    return U.step_states("s32", _s32_build, {"body": dict()}, deps=(_s32_build, _picket_tops, dead_crow, snow_field), v=1, median=74.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot32(c, f, st):
     S = _s32_states()
@@ -353,7 +355,7 @@ def _s33_build():
     return [(bg, {}), (near, {})], Lp, near.a.copy()
 
 def _s33_states():
-    return U.step_states("s33", _s33_build, {"body": dict()}, deps=(_s33_build, _s33_bg, dead_crow, snow_field, yard_plane), v=1, median=70.0, ref="body", fixed=(.03, 1.45))
+    return U.step_states("s33", _s33_build, {"body": dict()}, deps=(_s33_build, _s33_bg, dead_crow, snow_field, yard_plane), v=1, median=70.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot33(c, f, st):
     S = _s33_states()
@@ -406,7 +408,7 @@ def _s34_build(revealed=False):
 
 def _s34_states():
     return U.step_states("s34", _s34_build, {"mound": dict(), "clean": dict(revealed=True)}, deps=(_s34_build, dead_crow, snow_field), v=1,
-                         median=74.0, ref="mound", fixed=(.03, 1.45))
+                         median=74.0, ref="mound", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot34(c, f, st):
     S = _s34_states()
@@ -456,7 +458,7 @@ def _s35_build():
 
 def _s35_states():
     return U.step_states("s35", _s35_build, {"cap": dict()}, deps=(_s35_build, _s35_bg, post_cap_close, dead_crow, yard_plane), v=1,
-                         median=58.0, ref="cap", fixed=(.03, 1.45))
+                         median=58.0, ref="cap", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot35(c, f, st):
     S = _s35_states()
@@ -545,7 +547,7 @@ def _s43_build(turn=False):
 
 def _s43_states():
     return U.step_states("s43", _s43_build, {"asleep": dict(), "turn": dict(turn=True)}, deps=(_s43_build, frosted_window, warm_wall), v=1,
-                         median=40.0, ref="asleep")
+                         median=40.0, ref="asleep", extra=CC_SRC)
 
 def shot43(c, f, st):
     S = _s43_states()
@@ -605,7 +607,7 @@ def _s44_build(lean=False):
 
 def _s44_states():
     return U.step_states("s44", _s44_build, {"table": dict(), "lean": dict(lean=True)}, deps=(_s44_build, _s44_bg, window_family, window_quad, yard_plane),
-                         v=1, median=34.0, ref="table")
+                         v=1, median=34.0, ref="table", extra=CC_SRC)
 
 def shot44(c, f, st):
     S = _s44_states()
@@ -663,7 +665,7 @@ def _s45_build(boy_open=True, fam_open=True):
 
 def _s45_states():
     g = {"b%d_f%d" % (bo, fo): dict(boy_open=bool(bo), fam_open=bool(fo)) for bo in (0, 1) for fo in (0, 1)}
-    return U.step_states("s45", _s45_build, g, deps=(_s45_build, frosted_window, warm_wall), v=1, median=40.0, ref="b1_f1")
+    return U.step_states("s45", _s45_build, g, deps=(_s45_build, frosted_window, warm_wall), v=1, median=40.0, ref="b1_f1", extra=CC_SRC)
 
 def shot45(c, f, st):
     S = _s45_states()
@@ -700,7 +702,7 @@ def _s46_build(snow=False, blink=False):
 
 def _s46_states():
     return U.step_states("s46", _s46_build, {"a": dict(), "snow": dict(snow=True), "a_b": dict(blink=True), "snow_b": dict(snow=True, blink=True)},
-                         deps=(_s46_build, _s44_bg, window_family, yard_plane), v=1, median=34.0, ref="a")
+                         deps=(_s46_build, _s44_bg, window_family, yard_plane), v=1, median=34.0, ref="a", extra=CC_SRC)
 
 def shot46(c, f, st):
     S = _s46_states()
@@ -748,7 +750,7 @@ def _s47_build():
     return [(bg, {}), (fig, {})], Lp, fig.a.copy()
 
 def _s47_states():
-    return U.step_states("s47", _s47_build, {"a": dict()}, deps=(_s47_build, _s47_bg, yard_plane), v=1, median=34.0, ref="a")
+    return U.step_states("s47", _s47_build, {"a": dict()}, deps=(_s47_build, _s47_bg, yard_plane), v=1, median=34.0, ref="a", extra=CC_SRC)
 
 def shot47(c, f, st):
     S = _s47_states()

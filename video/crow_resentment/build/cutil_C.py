@@ -68,7 +68,7 @@ def front_alpha(layers, blur_k=1.0):
         a = a + x * (1 - a)
     return np.clip(a, 0, 1)
 
-def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None):
+def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None):
     """{key: kwargs}: one finished picture per key; ONE grade measured on the reference key (default the first) and fixed"""
     def make():
         out = {}; keys = list(grid)
@@ -85,7 +85,7 @@ def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=N
             out[k] = C.rgba8(img)
             if split: out[k + "__front"] = C.sprite_of(img, front_alpha(ly), pad=3)
         return out
-    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed))
+    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra))
 
 def source_tag(c, st, f, oid):
     """screen-fixed tag: on from its entrance (at_frame, slid in 10 f) or from the cut (from_cut); drawn OUTSIDE the camera"""
