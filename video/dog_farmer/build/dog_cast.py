@@ -3079,7 +3079,7 @@ class Farmyard:
         for i in range(900):
             inside = i < 700
             P = np.array([r_.uniform(x0, x1), 0.004, r_.uniform(z0, z1)]) if inside else np.array([r_.uniform(x0 - .6, x1 + .8), .004, r_.uniform(z1, z1 + 1.2)])
-            if cam.depth(P) < .15: continue
+            if cam.depth(P) < .9: continue
             a = r_.uniform(0, math.pi); ln = r_.uniform(.06, .16)
             Q = P + np.array([math.cos(a) * ln, 0, math.sin(a) * ln])
             if cam.depth(Q) < .15: continue
@@ -3090,7 +3090,7 @@ class Farmyard:
             pl.stroke([(pa[0], pa[1] - w_ * .4), (pb[0], pb[1] - w_ * .4)], w_, w_ * .8, strawc, alpha=.85, taper=(.1, .1))
         for i in range(120):   # pebbles
             P = np.array([r_.uniform(-4, 4), 0, r_.uniform(-2, HOUSE_Z - .2)])
-            if cam.depth(P) < .2: continue
+            if cam.depth(P) < 1.5: continue
             c = cam.pt(P); rr = cam.rad(P, r_.uniform(.02, .05))
             if rr < 1.2 or not (-20 < c[0] < W + 20 and -20 < c[1] < H + 20): continue
             col = tuple(np.clip(np.array(D.C("#9a9086")) * k, 0, 1))
@@ -3132,10 +3132,11 @@ class Farmyard:
                 sx = cx_ + r_.uniform(-w_ / 2, w_ / 2); sy = cy_ + r_.uniform(-h_ / 2, h_ / 2)
                 P = (sx, sy, z - .01)
                 if cam.depth(P) < .2: continue
-                c = cam.pt(P); rr = cam.rad(P, r_.uniform(.06, .1))
+                c = cam.pt(P); rr = cam.rad(P, r_.uniform(.05, .08))
                 kk = self._k(P, (0, 0, -1))
-                pl.flat(ellipse(c[0], c[1], rr * 1.3, rr * .8), tuple(np.clip(np.array(D.C("#8a7a6a")) * kk, 0, 1)))
-                pl.ink(ellipse(c[0], c[1], rr * 1.3, rr * .8), max(1.2, rr * .12), "#3a2a20", alpha=.7)
+                st_ = poly([(c[0] + rr * 1.3 * math.cos(t_) * r_.uniform(.8, 1.1), c[1] + rr * .8 * math.sin(t_) * r_.uniform(.8, 1.1)) for t_ in np.linspace(0, 2 * math.pi, 6, endpoint=False)])
+                pl.flat(st_, tuple(np.clip(np.array(D.C(mix(PAL["yard_wall"], "#6a5a4a", .4))) * kk, 0, 1)), alpha=.8)
+                pl.ink(st_, max(1.0, rr * .08), "#3a2a20", alpha=.45)
         # the log pile against the wall west of the window
         for row in range(4):
             for i in range(6 - row):

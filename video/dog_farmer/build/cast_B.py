@@ -151,6 +151,17 @@ def lit(glows=(), core=(), haze=(), rays=None, bloom=(.8, .3, (1, .86, .66)), vi
 def sprite(img, a, pad=3):
     return DC.sprite_of(img, np.clip(a, 0, 1), pad)
 
+def black_level(img, deep=True):
+    v_ = np.concatenate([img[:1290], img[1440:]]).reshape(-1, 3)[::5]
+    return np.clip(np.percentile(v_, 2, axis=0) - (.05 if deep is True else float(deep)), 0, .3).astype(np.float32)
+
+def apply_black(img, bk):
+    img = np.clip((img - bk) / (1 - bk), 0, 1)
+    fl_ = np.clip(1 - img / .1, 0, 1); return img + .03 * fl_ * fl_      # a floor: deep, never pure black
+
+def deep_black(img, deep=True):
+    return apply_black(img, black_level(img, deep)) if deep else img
+
 def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, None | box, [tags in front])})]; the FIRST job is the grade reference.
     builder(**kw) -> (layers, Lp, occl, planes{tag: Plane}, keep[(tag, k)]). Returns {key: (skia image, (x0, y0))}, all kept."""
@@ -164,10 +175,8 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
             img, prm2 = finish(layers, Lp, prm, median=median, occl=occl, toe=toe, keep=[(planes[t], k) for t, k in keep if t in planes])
             if deep:   # (fish GRADE-01) one per-channel black level for the whole shot, measured on the reference state
                 if bk is None:
-                    v_ = np.concatenate([img[:1290], img[1440:]]).reshape(-1, 3)[::5]
-                    bk = np.clip(np.percentile(v_, 2, axis=0) - (.05 if deep is True else float(deep)), 0, .3).astype(np.float32); print("bake %s black level %s" % (name, np.round(bk, 3)))
-                img = np.clip((img - bk) / (1 - bk), 0, 1)
-                fl_ = np.clip(1 - img / .1, 0, 1); img = img + .03 * fl_ * fl_      # a floor: deep, never pure black
+                    bk = black_level(img, deep); print("bake %s black level %s" % (name, np.round(bk, 3)))
+                img = apply_black(img, bk)
             if prm is None: prm = prm2; print("bake %s prm %s" % (name, [round(float(x), 3) for x in prm]))
             for key, spec in ex.items():
                 if spec == "full": out[key] = (img, None, (0, 0)); continue

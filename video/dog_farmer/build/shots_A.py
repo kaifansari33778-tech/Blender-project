@@ -235,8 +235,8 @@ def dust_puff(c, x, y, k, s=60, col=(.78, .64, .46)):
 # ====================================================================== SHOT 1: KEN_IN_LOW, dusk_violet. The bone lands; he ate well.
 CAM1 = "KEN_IN_LOW"; TOD1 = "dusk_violet"
 FARM1 = (690, 560, 135)
-DOG1 = dict(x=300, y=880, s=88, yaw=-140, pitch=6)
-HAND1 = (500, 560)
+DOG1 = dict(x=300, y=880, s=104, yaw=-140, pitch=6)
+HAND1 = (420, 610)
 STACK1 = (1010, 1232, 300)
 
 def s1_dog_draw(p, ears="normal", eyes="open", tail=0.0, an=False):
@@ -258,7 +258,7 @@ def s1_bg():
 
 def s1_L():
     y = yard(CAM1, TOD1, **Y1KW); L = dict(y["L"])
-    L["haze"] = list(L.get("haze", [])) + [[1500, 1920, [.16, .12, .2], .25]]
+    L["haze"] = list(L.get("haze", [])) + [[1380, 1920, [.12, .09, .15], .5]]
     L["vig"] = .2
     return L
 
@@ -292,8 +292,8 @@ def s1_stack(stt):
     DC.contact(p, x, y, w * .6, 22, alpha=.7, blur=10)
     DC.stack(p, x, y, w, L=LF, rd=(-.6, -1)); return [p]
 
-S1 = Shot(1, s1_bg, dict(farmer=s1_farmer, fence=s1_fence, dog=s1_dog, bone=s1_bone, stack=s1_stack), s1_L,
-          dict(farmer=False, fence=0, dog=("normal", False, 0.0), stack=0), median=40, keep=dict(dog=.82, farmer=.6), toe=(.42, 5.0, .03))
+S1 = Shot(1, s1_bg, dict(farmer=s1_farmer, dog=s1_dog, bone=s1_bone, stack=s1_stack), s1_L,
+          dict(farmer=False, dog=("normal", False, 0.0), stack=0), median=40, keep=dict(dog=.82, farmer=.6), toe=(.42, 5.0, .03))
 
 def bone_flight(arc):
     """the bone's parabola from the farmer's hand (arc 0) to the straw between the paws (arc 1): returns (dx, dy, rot) for the 'air' sprite"""
@@ -309,7 +309,7 @@ def shot1(c, f, st):
     tail = q(.5 + .5 * ch(st, "dog", "tail", 0.0), 2) * 2 - 1
     b = on_screen(st, "bone", "in_air")
     arc = ch(st, "bone", "arc", .45 + .55 * min(1, f / 63))
-    items = [("farmer", blink(st, "farmer"), dict(dy=ch(st, "farmer", "dy", 0.0))), ("fence", 0), ("stack", 0)]
+    items = [("farmer", blink(st, "farmer"), dict(dy=ch(st, "farmer", "dy", 0.0))), ("stack", 0)]
     if b == "landed": items.append(("bone", "landed", dict(scale=pop(st, "bone"), about=tuple(s1_anch()["land"]))))
     items.append(("dog", (ears, blink(st, "dog"), tail), dict(dy=ch(st, "dog", "dy", 0.0), scale=pop(st, "dog"), about=(DOG1["x"], DOG1["y"] + 200))))
     if b != "landed":
@@ -343,8 +343,8 @@ def s2_dog(stt):
 
 def s2_bone(stt):
     p = Plane()
-    DC.contact(p, 600, 1180, 170, 26, alpha=.7, blur=10)
-    DC.bone(p, 600, 1150, 330, ang=-12, L=LF, rd=(.6, -1), ink=8)
+    DC.contact(p, 590, 1110, 150, 24, alpha=.7, blur=10)
+    DC.bone(p, 590, 1075, 300, ang=-14, L=LF, rd=(.6, -1), ink=8)
     return [p]
 
 def s2_mesh(stt):
@@ -361,7 +361,7 @@ S2 = Shot(2, s2_bg, dict(bone=s2_bone, dog=s2_dog, mesh=s2_mesh), s2_L, dict(bon
 def shot2(c, f, st):
     d = on_screen(st, "dog", "lying_34F_close")
     mode = "freeze" if "freeze" in d else "calm"
-    items = [("bone", 0), ("dog", (mode, blink(st, "dog") and mode == "calm"), dict(dy=ch(st, "dog", "dy", 0.0))),
+    items = [("dog", (mode, blink(st, "dog") and mode == "calm"), dict(dy=ch(st, "dog", "dy", 0.0))), ("bone", 0),
              ("mesh", 0, dict(blur=2.2))]
     frame(c, st, S2, items)
     tag(c, st, "A parable")
@@ -370,7 +370,7 @@ def shot2(c, f, st):
 # ====================================================================== SHOT 3: SNAP_PROFILE. BIT.
 CAM3 = "SNAP_PROFILE"; TOD3 = "dusk_violet"
 DOG3 = dict(x=430, y=770, s=200)
-FARM3 = (790, 300, 128)
+FARM3 = (880, 250, 150)
 
 def s3_dog_draw(p, in_mouth=None):
     return DC.dog(p, DOG3["x"], DOG3["y"], DOG3["s"], yaw=-90, pitch=4, L=LF, rd=(.55, -1), body="fed15", pose="snap", mouth="bite", jaw=.62,
@@ -384,7 +384,7 @@ def s3_anch():
     return KP.json("s3_anch", mk)
 
 def s3_bg():
-    y = yard(CAM3, TOD3, skip=("north_e",))
+    y = yard(CAM3, TOD3, skip=("north_e", "north_w", "gate"))
     img = y["img"].copy()
     # the kennel floor, dark and cool where the caption sits; the gate post at x 860
     yy = np.arange(H, dtype=np.float32)[:, None, None]
@@ -398,15 +398,15 @@ def s3_bg():
     return D.compose([(p, {})], base=img)
 
 def s3_L():
-    L = dict(yard(CAM3, TOD3, skip=("north_e",))["L"]); L["vig"] = .24
+    L = dict(yard(CAM3, TOD3, skip=("north_e", "north_w", "gate"))["L"]); L["vig"] = .24
     L["glow"] = list(L.get("glow", [])) + [[700, 300, 520, [1, .66, .5], .22]]
     return L
 
 def s3_farmer(stt):
     p = Plane(); hx, hy, r = FARM3
     hxy = tuple(s3_anch()["hand"])
-    DC.farmer(p, hx, hy, r, -32, 14, HSPEC(mouth="smile", eyes="wide", look=(-.6, .4)), LF, (.5, -1), scarf="torn", bottom=3.2, hunch=.3,
-              brows="up", arms=[dict(sh=(1130, 900), hand=hxy, hr=58, bend=-.08, front=True, roll=.42)])
+    DC.farmer(p, hx, hy, r, -34, 16, HSPEC(mouth="smile", eyes="wide", look=(-.7, .5)), LF, (.5, -1), scarf="torn", bottom=(1990 - hy) / r, hunch=.35,
+              brows="up", arms=[dict(sh="near", hand=hxy, hr=58, bend=-.15, front=True, roll=.42)])
     return [p]
 
 def s3_dog(stt):
@@ -428,7 +428,7 @@ def shot3(c, f, st):
 # ====================================================================== SHOT 4: GATE_TWO. The leftover smile; G1 the eyes go round.
 CAM4 = "GATE_TWO"; TOD4 = "dusk_violet"
 FARM4 = (720, 560, 150)
-DOG4 = dict(x=300, y=760, s=62)
+DOG4 = dict(x=290, y=985, s=60)
 
 def s4_bg(): return yard(CAM4, TOD4)["img"]
 def s4_L():
@@ -447,7 +447,7 @@ def s4_farmer(stt):
     p = Plane(); hx, hy, r = FARM4
     DC.farmer(p, hx, hy, r, -22, 12, HSPEC(mouth="smile", eyes="wide" if eyes == "round" else "open", lid=.0 if eyes == "round" else .22,
                                            look=(-.2, .5) if eyes != "round" else (0, 0)), LF, (.7, -.8), scarf="torn",
-              bottom=(1990 - hy) / r, hunch=.45, brows="up" if eyes == "round" else "soft",
+              bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.45, brows="up" if eyes == "round" else "soft",
               arms=[dict(sh="far", hand=(hx + 40, hy + 470), hr=50, bend=.12, front=True),
                     dict(sh="near", hand=(hx - 70, hy + 420), hr=52, bend=-.2, front=True)])
     return [p]
@@ -481,12 +481,12 @@ def s5_face(stt):
     else:
         spec = HSPEC(mouth="flat", eyes="closed" if stt == "blink" else "open", lid=.2, look=(-.3, -.9))
         brows = "worried"
-    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=(1990 - hy) / r, hunch=.2, brows=brows)
+    DC.farmer(p, hx, hy, r, -12, -22, spec, LF, (.6, -1), scarf="torn", bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.2, brows=brows)
     return [p]
 
 def s5_hand(stt):
     p = Plane(); x, y, r = HAND5
-    DC.sleeve(p, (930, 1500), (x, y), LF, (.6, -1), r, ink=14, w=r * .95, bend=-.1, rim=RIM, col=PAL["farmer_shirt"], shade=PAL["farmer_shirt_sh"],
+    DC.sleeve(p, (150, 1640), (x, y), LF, (.6, -1), r, ink=14, w=r * .95, bend=.12, rim=RIM, col=PAL["farmer_shirt"], shade=PAL["farmer_shirt_sh"],
               roll=.45)
     m = rast(ellipse(x, y, r, r * .97)).full()
     # the neat oval ring of tooth dents, and two tiny red marks
@@ -554,7 +554,7 @@ def shot6(c, f, st):
             img, _ = S6V.bg(); c.drawImage(img, 0, 0, LIN); put(c, S6V.layer("fig", (bl, False)), dy=dy)
         if dr > .001:
             img, _ = S6R.bg()
-            c.saveLayer(skia.Paint(Alphaf=dr))
+            c.saveLayer(None, skia.Paint(Alphaf=dr))
             c.drawImage(img, 0, 0, LIN); put(c, S6R.layer("fig", (bl, True)), dy=dy)
             c.restore()
         rain_draw(c, f, rn * .8)
@@ -607,7 +607,7 @@ def s16_farmer(stt):
     blinked = stt
     p = Plane(); hx, hy, r = FARM16
     DC.farmer(p, hx, hy, r, -26, 10, HSPEC(mouth="smile", eyes="closed" if blinked else "open", look=(-.6, .35)), LF, (-.4, -1), scarf="torn",
-              bottom=(1990 - hy) / r, hunch=.35, brows="soft",
+              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.35, brows="soft",
               arms=[dict(sh="near", hand=(hx - 210, hy + 380), hr=48, bend=-.25), dict(sh="far", hand=(hx + 60, hy + 520), hr=48, bend=.1, front=False)])
     return [p]
 
@@ -646,7 +646,7 @@ def s17_farmer(stt):
     blinked = stt
     p = Plane(); hx, hy, r = FARM16
     DC.farmer(p, hx, hy, r, -24, 6, HSPEC(mouth="smile", eyes="closed" if blinked else "happy", look=(-.5, .3)), LF, (-.4, -1), scarf="torn",
-              bottom=(1990 - hy) / r, hunch=.3, brows="proud",
+              bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.3, brows="proud",
               arms=[dict(sh="near", hand=(hx - 190, hy + 300), hr=48, bend=-.3), dict(sh="far", hand=(hx - 40, hy + 360), hr=48, bend=.25)])
     return [p]
 
@@ -686,7 +686,7 @@ def s18_farmer(stt):
         spec = HSPEC(mouth="flat", eyes="open", lid=.15, look=(-.8 * look, .9 * look)); pitch = 4 + 10 * look; brows = "up"
     def basin_hold(q_, h):
         DC.basin(q_, h[0] - 10, h[1] - 20, 210, lift=0.0, tilt=-14, L=LF, rd=(-.3, -1))
-    DC.farmer(p, hx, hy, r, -18, pitch, spec, LF, (-.4, -1), scarf="napkin", bottom=(1990 - hy) / r, hunch=.15, brows=brows,
+    DC.farmer(p, hx, hy, r, -18, pitch, spec, LF, (-.4, -1), scarf="napkin", bottom=3.9, legs="kneel", ground=hy + r * 6.2, hunch=.15, brows=brows,
               arms=[dict(sh="near", hand=(hx - 120, hy - 190), hr=48, bend=-.35, hold=basin_hold, before_head=False),
                     dict(sh="far", hand=(hx + 40, hy + 400), hr=48, bend=.4, napkin=True, napkin_at=.55)])
     return [p]
@@ -749,7 +749,7 @@ def s19_farmer(stt):
     spec = HSPEC(mouth="flat" if falter else "smile", eyes="closed" if blinked else "open", lid=.25, look=(-.6, .8))
     def basin_hold(q_, h):
         DC.basin(q_, h[0] + 20, h[1] - 10, 200, lift=0.0, tilt=10, L=LF, rd=(-.3, -1))
-    DC.farmer(p, hx, hy, r, -30, 26, spec, LF, (-.4, -1), scarf="napkin", bottom=(1990 - hy) / r, hunch=.4, brows="worried" if falter else "soft",
+    DC.farmer(p, hx, hy, r, -30, 26, spec, LF, (-.4, -1), scarf="napkin", bottom=3.9, legs="kneel", ground=hy + r * 6.6, hunch=.4, brows="worried" if falter else "soft",
               arms=[dict(sh="near", hand=(hx - 120, hy + 560), hr=44, bend=-.2, napkin=True, napkin_at=.5),
                     dict(sh="far", hand=(hx + 130, hy + 330), hr=44, bend=.2, hold=basin_hold)])
     return [p]

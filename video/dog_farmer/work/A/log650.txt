@@ -1,0 +1,16 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+wrote ../work/A/f650.png

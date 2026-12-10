@@ -1,45 +1,55 @@
 """shots_C_yard.py - Artist C: the farmyard shots 24-27 (the one bone, the bite), 35 (the bowl: the outgoing half of the match cut) and
-49-51 (the moral's return to the yard), drawn with C's STAND-INS (cast_C_yard.py) because A's Farmyard / farmer / dog had not landed
-(dog_cast.CAST_READY False). Same method as shots_C: every drawing a finished picture with ONE grade per shot measured on the reference
-drawing, the dog's / scarf's painted colours mixed back in (keep-mix), the per-channel black level; kept in build/cache_C/."""
+49-51 (the moral's return to the yard), drawn with A's SHARED CAST (dog_cast: Farmyard, farmer, dog, hand, bowl, basin, bone, crate,
+cloth, stack; CAST v1.1, read-only). Same method as shots_C: every drawing a finished picture (the Farmyard plate + painted figures, the
+light pass with the Farmyard's own lamp glow, ONE fixed grade per shot), the dog's / scarf's painted colours mixed back in (keep-mix),
+the per-channel black level of the reference drawing; kept in build/cache_C/. The run's mesh (Farmyard.render()['run']) is laid back
+over a dog standing inside the run."""
 import sys, os, math
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import cast_C as C
-import cast_C_yard as Y
 import cutil_C as U
 import dog_cast as DC
-from cast_C import D, Plane, form, ellipse, spline, poly, rast, mix, Mask, K
+from cast_C import D, Plane, form, ellipse, spline, poly, rast, mix, Mask
 
 W, H = 1080, 1920
-LF = (-.25, -.35, .9)           # the soft cool front fill on figures at night (camera side)
-RL, RM = Y.RIM_LAMP, Y.RIM_MOON
+LF = (-.35, -.45, .82)           # the figures' key: a soft front fill (the lamp / sky behind gives the rim), as A's shots
+NG = (.02, 1.3)                  # the fixed night grade (the median fit turned the night boards maroon: black .17, gamma .7)
+HS = DC.HSPEC
+LAMP_K = .8                     # the door lamp ON (night_moon has it off by default; the brief wants a small warm point behind)
 
-def HS(**kw):
-    d = dict(eyes="open", lid=.12, brows="calm", mouth="flat", look=(0, 0)); d.update(kw); return d
+def ystates(name, build, grid, ref, keep=.7, fixed=NG, v=2):
+    return U.step_states(name, build, grid, deps=(build,), v=v, ref=ref, keep=keep, deep=True, fixed=fixed)
 
-NG = (.03, 1.0)          # the fixed night grade (the median fit turned the night boards maroon: black .17, gamma .7)
+_YR = {}
+def yard(cam, tod, **kw):
+    """the Farmyard render for a named camera + light state, once per process"""
+    k = (cam, tod, tuple(sorted(kw.items())))
+    if k not in _YR: _YR[k] = DC.Farmyard().render(DC.Farmyard.cam(cam), tod, **kw)
+    return _YR[k]
 
-def ystates(name, build, grid, ref, median=30.0, keep=.6, fixed=None, v=1):
-    return U.step_states(name, build, grid, deps=(build,), v=v, median=median, ref=ref, keep=keep, deep=True, fixed=fixed, extra=Y.FILE_HASH)
+def bg_of(r):
+    return C.plane_of(np.clip(r["img"], 0, 1).astype(np.float32))
+
+def run_of(r):
+    """the run alone (mesh, posts, gate, kennel), premultiplied, to lay over a figure inside it"""
+    p = Plane(); rgb, a = r["run"]; p.rgb[:] = rgb; p.a[:] = a; return p
+
+def Lof(r, k=1.0, vig=.24, extra=(), dark=False):
+    L = {kk: (list(v) if isinstance(v, (list, tuple)) else v) for kk, v in r["L"].items()}
+    L["glow"] = [tuple(g[:4]) + (g[4] * k,) + tuple(g[5:]) for g in L.get("glow", [])] + list(extra)
+    L.setdefault("sun", tuple(r["lamp_xy"]))
+    L.update(vig=.3 if dark else vig, vig_col=(.02, .03, .08), sat=1.0, warm=.06, cap=.97, bloom=(.8, .3, (1, .8, .55)))
+    return L
 
 def occl(*planes):
     a = np.zeros((H, W), np.float32)
     for p in planes: a = np.maximum(a, p.a)
     return np.clip(cv2.GaussianBlur(a, (0, 0), 6), 0, 1)
 
-def Lnight(lamp, moon=None, k=1.0, dark=False, extra=()):
-    """the night light: the house lamp a small warm point behind (glow + core), the moon's cool wash from above, blue haze low"""
-    g = [(lamp[0], lamp[1], 520, (1, .7, .35), .55 * k, 1.2), (lamp[0], lamp[1], 160, (1, .82, .5), .6 * k, 1.6)]
-    if moon: g.append((moon[0], moon[1], 700, (.55, .65, 1.0), .35 * k, 1.1))
-    return dict(sun=lamp, glow=g + list(extra), core=[(lamp[0], lamp[1], 40, (1, .95, .8), .8)], haze=[(900, 1500, "#3a4a7a", .12 * k)],
-                bloom=(.78, .3, (1, .8, .55)), vig=.3 if dark else .22, vig_col=(.02, .03, .08), sat=1.0, warm=.06, cap=.97)
-
-def Ldusk(lamp, k=1.0, extra=()):
-    g = [(lamp[0], lamp[1], 620, (1, .68, .36), .55 * k, 1.15), (lamp[0], lamp[1], 180, (1, .85, .55), .55 * k, 1.6)]
-    return dict(sun=lamp, glow=g + list(extra), core=[(lamp[0], lamp[1], 46, (1, .95, .8), .7)], haze=[(700, 1400, "#8a7aa8", .14 * k)],
-                bloom=(.78, .32, (1, .8, .6)), vig=.22, vig_col=(.05, .04, .1), sat=1.0, warm=.06, cap=.975)
+def rdir(x, y, src):
+    v = np.array([src[0] - x, src[1] - y], float); v /= (np.linalg.norm(v) + 1e-6); return (float(v[0]), float(v[1]))
 
 def tag(c, st, f):
     for ov in st["shot"].get("overlays", []) or []:
@@ -47,66 +57,53 @@ def tag(c, st, f):
 
 def on(st, aid, names, frame, f): return U.swapped(st, aid, names, frame, f)
 
+def floor_detail(p, y0, seed=0, n=900, col="#c8a860", moon=(.35, .42, .7), k=1.0, y1=1980):
+    """the night floor below y0 painted back in: a cool moon wash, mottled boards, loose straw (A's plate goes near-black there)"""
+    fl = poly([(-40, y0), (1120, y0), (1120, y1), (-40, y1)]); fm = rast(fl).full()
+    p.add(fl, moon, alpha=.22 * k, blur=80)
+    C.mottle(p, fm, (-40, y0, 1120, y1), "#6a6a88", n=40, r=(50, 150), a=.3 * k, seed=seed)
+    r_ = np.random.default_rng(seed)
+    for _ in range(n):
+        x, y = r_.uniform(-40, 1120), r_.uniform(y0, y1); a = r_.uniform(-.5, .5) + (math.pi if r_.uniform() < .5 else 0)
+        ln = r_.uniform(30, 90) * (.6 + (y - y0) / max(1, y1 - y0))
+        p.stroke([(x, y), (x + math.cos(a) * ln, y + math.sin(a) * ln * .35)], r_.uniform(2.5, 5), 1.5, mix(col, "#2a2030", r_.uniform(.3, .7)),
+                 alpha=.8 * k, clip=fm, taper=(.1, .4))
+
+def band_shadow(p, y0=1230, y1=1500, k=.55, col=(.32, .36, .55)):
+    """the cool dark field under the caption band (red words need a dark or cool field)"""
+    p.multiply(poly([(-40, y0), (1120, y0), (1120, y1), (-40, y1)]), col, alpha=k, blur=60)
+
 
 # ================================================================================ 24: the one bone (EVENING_LOCK, night_moon)
-def yard_lock_bg(tod="night_moon"):
-    """the locked evening set seen at eye level: sky with the moon over the run's roof, the house wall at the left with its lamp
-    (behind the dog), the run's mesh at the right behind the farmer, the yard boards from y 900 down; straw near the kennel"""
-    p = Plane(); Lb = (-.4, -.5, .75)
-    Y.sky(p, (-40, -40, 1120, 760), tod, moon=(880, 190, 44) if tod == "night_moon" else None, seed=24)
-    Y.far_trees(p, 700, "#121a32" if tod == "night_moon" else "#3a3460", seed=24, h=150)
-    lamp = (190, 470)
-    Y.house_wall(p, (-40, 330, 470, 930), seed=24, dark=.5, door=(250, 520, 430, 930))
-    Y.kennel(p, (560, 470, 900, 900), Lb, (-.6, -.5, 0), rimc=RM, seed=24)
-    pm = rast(poly([(470, 360), (1120, 360), (1120, 930), (470, 930)])).full() * (1 - rast(poly([(560, 470), (900, 470), (900, 900), (560, 900)])).full())
-    Y.mesh(p, (470, 360, 1120, 930), 46, w=3, alpha=.7, clip=pm)
-    for x in (470, 1000): Y.post(p, x, 340, 940, 26, Lb, (-.6, -.5, 0), rimc=RM)
-    p.stroke([(470, 360), (1120, 360)], 14, 14, "#4a3e34", taper=(0, 0))
-    Y.lamp(p, lamp[0], lamp[1], 44, Lb)
-    bm = Y.boards(p, [(-40, 920), (1120, 920), (1120, 1980), (-40, 1980)], (540, 500), 12, seed=241, dark=.55)
-    Y.straw(p, (520, 900, 1100, 1000), 90, seed=24, clip=bm, dark=.2)
-    p.multiply(poly([(-40, 1180), (1120, 1180), (1120, 1980), (-40, 1980)]), (.35, .38, .55), alpha=.55, blur=60)     # the band: cool boards in shadow
-    return p, lamp
+FARM24 = (790, 600, 140)          # = A's FARM16: the locked evening composition
+BOWL24 = (470, 1000, 250)
 
 def s24_build(pose="covered"):
-    bg, lamp = yard_lock_bg()
-    dp = Plane(); fp = Plane(); pr = Plane(); hp = Plane()
-    # the dog, sitting mid-ground left, looking at the basin
-    dx, dy, dr = 235, 690, 135
-    rdd = C.rim_dir(dx, dy, lamp)
-    Y.dog_body(dp, dx, dy, dr, 25, LF, rdd, rimc=RL, pose="sit_legs", low=1225)
-    flat = pose == "inspect"
-    Y.dog_head(dp, dx, dy, dr, 28, 14, LF, rdd, rimc=RL, eyes="hard" if flat else "open", ears="flat" if flat else "normal", look=(.6, .5))
-    D.silhouette_rim(dp, (-.6, -.8), RL, width=10, k=.8)
-    # the bowl with the bone, on the cloth, between them
-    bx, by, bw = 485, 1110, 330
-    Y.cloth(pr, bx, by + 40, 420, LF, C.rim_dir(bx, by, lamp), rimc=RL, folded=True)
-    Y.chipped_bowl(pr, bx, by, bw, LF, C.rim_dir(bx, by, lamp), rimc=RL, content="bone")
-    # the farmer kneeling front right
-    hx, hy, r = 815, 590, 162
-    rd = C.rim_dir(hx, hy, (900, 180))
-    smile = pose != "covered"
-    fo = Y.farmer(fp, hx, hy, r, -30, 6, HS(eyes="open", mouth="smile" if smile else "flat", look=(-.6, .5), brows="raised", mouth_w=1.0),
-                  LF, rd, rimc=RM, kneel=4.25)
-    D.silhouette_rim(fp, (.3, -1), RM, width=12, k=.7)
+    r = yard("EVENING_LOCK", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); floor_detail(bg, 1060, 24); band_shadow(bg, k=.4)
+    dp = Plane(); pr = Plane(); fp = Plane()
+    inspect = pose == "inspect"
+    DC.dog(dp, 300, 840, 74, yaw=-32, pitch=8, L=LF, rd=rdir(300, 840, lamp), body="fed15", pose="sit", ears="back" if inspect else "normal",
+           eyes="half" if inspect else "open", pips="one" if inspect else "flat", look=(.7, .4), tail="ground")
+    bx, by, bw = BOWL24
+    DC.contact(pr, bx, by + bw * .32, bw * .6, 22, alpha=.7, blur=10)
+    DC.cloth(pr, bx, by + 30, bw * 1.25, el=.3, L=LF, rd=(.2, -1))
+    DC.bowl(pr, bx, by, bw, el=.36, state="bone", L=LF, rd=(.2, -1))
+    hx, hy, r_ = FARM24
     if pose == "covered":
-        Y.basin(hp, bx, by + 30, 340, LF, C.rim_dir(bx, by, lamp), rimc=RL, up=True)
-        Y.farm_arm(hp, fo["sh_l"], (bx + 120, by - 50), LF, rd, r, rimc=RM, bend=.15)
-        Y.farm_arm(hp, fo["sh_r"], (bx + 190, by + 10), LF, rd, r, rimc=RM, bend=.35)
+        DC.basin(pr, bx, by + 6, bw * 1.12, lift=0.0, L=LF, rd=(.2, -1))
+        arms = [dict(sh="near", hand=(bx + 60, by - 96), hr=46, bend=-.25), dict(sh="far", hand=(bx + 150, by - 20), hr=46, bend=.15, front=False)]
+        spec = HS(mouth="flat", eyes="open", look=(-.7, .5), lid=.2); brows = "soft"
     else:
-        cx, cy = 760, 960
-        Y.basin(hp, cx, cy + 40, 300, LF, rd, rimc=RM, up=True)
-        Y.farm_arm(hp, fo["sh_l"], (cx - 150, cy + 10), LF, rd, r, rimc=RM, bend=.25)
-        Y.farm_arm(hp, fo["sh_r"], (cx + 150, cy + 10), LF, rd, r, rimc=RM, bend=-.3)
-    fg = Plane()            # soft straw and the near boards' litter in the foreground, under the band
-    Y.straw(fg, (-80, 1560, 1160, 1960), 70, seed=240, s=2.6, dark=.45, alpha=.9)
-    form(fg, ellipse(930, 1800, 190, 70), "#6a6e78", light=LF, shade="#20222a", core=.2, spec=(.4, 8), ink=8, R=40)     # the water dish
-    fg.flat(ellipse(930, 1790, 160, 48), "#20283a")
-    layers = [(bg, dict(blur=1.8)), (dp, dict(blur=.6)), (pr, {}), (fp, {}), (hp, {}), (fg, dict(blur=7))]
-    L = Lnight(lamp, moon=(880, 190), k=.9)
-    return layers, L, occl(dp, fp, hp), np.maximum(dp.a, np.maximum(fp.a, hp.a))
+        cx, cy = 720, 960           # the plain lift: the basin held at his chest, no flourish
+        def hold_basin(q, h): DC.basin(q, cx, cy, 290, lift=0.0, tilt=0, L=LF, rd=(-.3, -1))
+        arms = [dict(sh="far", hand=(cx + 150, cy - 40), hr=46, bend=.2, hand_under=hold_basin), dict(sh="near", hand=(cx - 150, cy - 40), hr=46, bend=-.2)]
+        spec = HS(mouth="smile", mouth_w=.6, eyes="open", look=(-.7, .55), lid=.15); brows = "worried"
+    DC.farmer(fp, hx, hy, r_, -26, 10, spec, LF, (-.4, -1), scarf="torn", bottom=3.9, legs="kneel", ground=1270, hunch=.35, brows=brows, arms=arms)
+    layers = [(bg, {}), (dp, {}), (pr, {}), (fp, {})]
+    return layers, Lof(r, .9), occl(dp, fp), np.maximum(dp.a, fp.a)
 
-def _s24(): return ystates("y24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift", fixed=NG)
+def _s24(): return ystates("z24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift")
 
 def shot24(c, f, st):
     S = _s24()
@@ -120,36 +117,21 @@ def shot24(c, f, st):
 
 # ================================================================================ 25: the bone held out, over the dog's head (OTS_DOG_GATE)
 def s25_build(pose="base"):
-    p = Plane(); Lb = (-.3, -.5, .8)
-    lamp = (770, 300)
-    Y.sky(p, (-40, -40, 1120, 520), "night_moon", moon=(200, 150, 36), seed=25)
-    Y.house_wall(p, (-40, 200, 1120, 900), seed=25, dark=.55, door=(860, 330, 1080, 900))
-    Y.lamp(p, lamp[0], lamp[1], 40, Lb)
-    bm = Y.boards(p, [(-40, 880), (1120, 880), (1120, 1980), (-40, 1980)], (540, 400), 12, seed=251, dark=.6)
-    for x in (360, 1010): Y.post(p, x, 300, 1100, 34, Lb, (.4, -.6, 0), rimc=RL)       # the open gate's posts
-    gm = rast(poly([(380, 330), (560, 360), (560, 1080), (380, 1090)])).full()
-    Y.mesh(p, (380, 330, 560, 1090), 36, w=3, alpha=.8, clip=gm)                        # the gate swung open at the left
-    Y.straw(p, (-40, 1000, 1120, 1300), 120, seed=25, clip=bm, dark=.35)
-    fp = Plane(); hp = Plane(); dp = Plane()
-    hx, hy, r = 700, 560, 160
-    rd = C.rim_dir(hx, hy, lamp)
+    r = yard("OTS_DOG_GATE", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); floor_detail(bg, 1100, 25); band_shadow(bg, k=.4)
+    fp = Plane(); dp = Plane()
     hard = pose == "flat"
-    fo = Y.farmer(fp, hx, hy, r, -24, 8, HS(eyes="open", mouth="smile", brows="raised", look=(-.7, .6), mouth_w=1.0), LF, rd, rimc=RL, kneel=4.1)
-    D.silhouette_rim(fp, (.2, -1), RL, width=14, k=.8)
-    bx, by = 520, 820
-    Y.bone(hp, bx - 30, by + 10, 230, -20, LF, C.rim_dir(bx, by, lamp), rimc=RL)
-    Y.farm_arm(hp, fo["sh_l"], (bx, by), LF, rd, r, rimc=RL, bend=.2)
-    # the dog's head big in the lower-left foreground, three-quarter rear, looking at the bone
-    dx, dy, dr = 230, 1080, 230
-    rdd = C.rim_dir(dx, dy, lamp)
-    Y.dog_body(dp, dx, dy, dr, -60, LF, rdd, rimc=RL, pose="chest", gloss=.8, front=False)
-    Y.dog_head(dp, dx, dy, dr, 112, -6, LF, rdd, rimc=RL, eyes="hard" if hard else "open", ears="flat" if hard else "normal", look=(1, -.3))
-    D.silhouette_rim(dp, (.6, -.8), RL, width=14, k=.9)
-    layers = [(p, dict(blur=2.4)), (fp, dict(blur=.8)), (hp, dict(blur=.5)), (dp, {})]
-    L = Lnight(lamp, moon=(200, 150), k=.9)
-    return layers, L, occl(fp, dp, hp), np.maximum(dp.a, fp.a)
+    hx, hy, r_ = 700, 560, 160
+    def hold_bone(q, h): DC.bone(q, h[0] - 40, h[1] - 6, 210, -24, L=LF, rd=(.3, -1))
+    DC.farmer(fp, hx, hy, r_, -24, 8, HS(mouth="smile", mouth_w=.8, eyes="open", look=(-.7, .6)), LF, rdir(hx, hy, lamp), scarf="torn",
+              bottom=3.9, legs="kneel", ground=1290, hunch=.3, brows="soft",
+              arms=[dict(sh="near", hand=(530, 820), hr=52, bend=-.2, hold=hold_bone), dict(sh="far", hand=(hx + 60, hy + 470), hr=52, bend=.2, front=False)])
+    DC.dog(dp, 250, 1060, 170, yaw=140, pitch=4, L=LF, rd=rdir(250, 1060, lamp), body="fed15", pose="sit", head_yaw=-75,
+           ears="back" if hard else "normal", eyes="half" if hard else "open", pips="hard" if hard else "flat", look=(.6, -.3))
+    layers = [(bg, dict(blur=1.6)), (fp, dict(blur=.6)), (dp, {})]
+    return layers, Lof(r, .9), occl(fp, dp), np.maximum(dp.a, fp.a)
 
-def _s25(): return ystates("y25", s25_build, {"base": dict(), "flat": dict(pose="flat")}, "base", fixed=NG)
+def _s25(): return ystates("z25", s25_build, {"base": dict(), "flat": dict(pose="flat")}, "base")
 
 def shot25(c, f, st):
     S = _s25()
@@ -160,25 +142,17 @@ def shot25(c, f, st):
 
 # ================================================================================ 26: the lip lifts (LIP_ECU)
 def s26_build(lip=.25):
-    p = Plane(); lamp = (860, 300)
-    sh = poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)])
-    p.grad(sh, [(0, "#16203c"), (.45, "#2a3456"), (1, "#141828")], (0, 0), (0, 1920))
-    p.add(ellipse(860, 300, 260, 200), "#ffb060", alpha=.35, blur=80)          # the lamp's blur far behind
-    p.add(ellipse(300, 260, 300, 120), "#4a5a8a", alpha=.4, blur=90)
+    r = yard("LIP_ECU", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r)
     hp = Plane(); dp = Plane()
-    Y.bone(hp, 1010, 760, 260, 70, LF, (-.5, -.5, 0), rimc=RL)
-    form(hp, ellipse(1050, 640, 110, 106), K.SKIN, light=LF, shade=K.SKIN_SH, core=.2, rim=RL, rim_dir=(0, -1, 0), rim_px=5, ink=10, R=100)
-    hx, hy, r = 110, 660, 280
-    rd = C.rim_dir(hx, hy, lamp)
-    Y.dog_body(dp, hx - 60, hy + 40, r, 80, LF, rd, rimc=RL, pose="chest", collar=True, gloss=.8, front=False)
-    Y.dog_head(dp, hx, hy, r, 84, 0, LF, rd, rimc=RL, eyes="open", ears="pinned" if lip > .5 else "flat", lip=lip, whale=.9 if lip > .5 else .3,
-               look=(.6, 0), ink=13)
-    D.silhouette_rim(dp, (.6, -.8), RL, width=16, k=.9)
-    layers = [(p, {}), (hp, dict(blur=7)), (dp, {})]
-    L = Lnight(lamp, k=.8, dark=True)
-    return layers, L, occl(dp), dp.a
+    def hold_bone(q, h): DC.bone(q, h[0] - 30, h[1] + 40, 240, 70, L=LF, rd=(-.5, -1))
+    DC.hand(hp, 1010, 640, 100, LF, (-.5, -1), sleeve_from=(1200, 900), hold=hold_bone)
+    DC.dog(dp, 330, 640, 230, yaw=-90, pitch=0, L=LF, rd=rdir(330, 640, lamp), body="fed15", pose="stand", ears="back", eyes="whale",
+           pips="hard", lip=lip, look=(.6, 0))
+    layers = [(bg, dict(blur=6)), (hp, dict(blur=7)), (dp, {})]
+    return layers, Lof(r, .8, dark=True), occl(dp), dp.a
 
-def _s26(): return ystates("y26", s26_build, {"a": dict(lip=.25), "b": dict(lip=1.0)}, "b", fixed=NG)
+def _s26(): return ystates("z26", s26_build, {"a": dict(lip=.3), "b": dict(lip=1.0)}, "b")
 
 def shot26(c, f, st):
     S = _s26()
@@ -187,65 +161,39 @@ def shot26(c, f, st):
     tag(c, st, f)
 
 
-# ================================================================================ 27: the bite (OTS_FARMER_HIGH, darkest)
+# ================================================================================ 27: the bite (OTS_FARMER_HIGH, the darkest frame)
 def s27_build(pose="snap"):
-    p = Plane(); Lb = (-.2, -.6, .7)
-    lamp = (1000, 40)
-    # the run's straw floor seen from high; the kennel's dark mouth at the left; the open gate's mesh at the right
-    sh = poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)])
-    p.grad(sh, [(0, "#3a3426"), (1, "#16161e")], (0, 300), (0, 1920))
-    sm = rast(sh).full()
-    C.mottle(p, sm, (-40, -40, 1120, 1980), "#5a4a30", n=26, r=(80, 220), a=.3, seed=27)
-    Y.straw(p, (-40, -40, 1120, 1980), 500, seed=27, clip=sm, dark=.4, s=1.3)
-    p.multiply(poly([(-40, 1180), (1120, 1180), (1120, 1980), (-40, 1980)]), (.28, .3, .42), alpha=.65, blur=80)
-    C.mottle(p, sm, (-40, -40, 1120, 1980), "#7a6a50", n=40, r=(60, 160), a=.35, seed=272)
-    Y.straw(p, (-40, -40, 1120, 1200), 500, seed=273, clip=sm, dark=.45, s=1.3, alpha=.7)
-    Y.straw(p, (-40, 1150, 1120, 1980), 1400, seed=271, clip=sm, dark=.5, s=1.5, alpha=.75)
-    Y.kennel(p, (-260, 560, 330, 1260), Lb, (.5, -.6, 0), rimc=RM, seed=27)
-    gm = rast(poly([(700, 700), (1120, 640), (1120, 1980), (760, 1980)])).full()
-    Y.mesh(p, (700, 640, 1120, 1980), 52, w=4, alpha=.5, clip=gm)
-    fp = Plane(); hp = Plane(); dp = Plane()
-    hx, hy, r = 830, 200, 200
-    rd = C.rim_dir(hx, hy, lamp)
-    # his back and right shoulder from above: the knitted vest's back, the torn scarf strip over the shoulder, off the top-right
-    bk = spline([(560, -60), (600, 330), (760, 470), (1000, 520), (1160, 520), (1160, -60)], t=.5)
-    bm = form(fp, bk, Y.VEST, light=LF, shade="#24160e", core=.1, grad=.8, rim=RL, rim_dir=rd, rim_px=10, ink=12, R=200).full()
-    K.knit(fp, bm, (540, -60, 1160, 560), "#2a1a10", step=22, a=.22)
-    sc = spline([(640, 300), (720, 260), (800, 420), (760, 480), (690, 430)], t=.5)
-    scm = form(fp, sc, Y.WHITE, light=LF, shade="#a89aa0", core=.1, ink=0, R=30).full()
-    Y.check(fp, scm, (600, 220, 840, 520), 40, 20); fp.ink(sc, 9)
+    r = yard("OTS_FARMER_HIGH", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); bg.multiply(poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)]), (.7, .72, .85), alpha=.5)
+    floor_detail(bg, 700, 27, n=1600, k=.8); band_shadow(bg, 1150, 1700, .45)
+    fp = Plane(); dp = Plane(); hp = Plane()
     snap = pose == "snap"
-    sp = HS(eyes="wide" if snap else "open", lid=0 if snap else .3, brows="raised" if snap else "sad", mouth="o" if snap else "flat")
-    Y.farmer_head(fp, hx, hy, r, -62, 34, sp, LF, rd, rimc=RL)
+    hx, hy, r_ = 820, 250, 200
+    sp = HS(eyes="wide" if snap else "open", lid=0 if snap else .3, mouth="o" if snap else "flat", look=(-.6, .8))
     if snap:
-        dx, dy, dr = 430, 1030, 150
-        rdd = C.rim_dir(dx, dy, lamp)
-        nx, ny, _ = Y._bp(dx, dy, dr, 0, -20, 1.15, 30, -32)
-        hand = (nx + 48, ny - 8)          # the ball hand inside the closed jaws: the muzzle is drawn over its lower half
-        Y.dog_body(dp, dx, dy, dr, 20, LF, rdd, rimc=RL, pose="sit_legs", gloss=.7, low=1560)
-        Y.farm_arm(hp, (700, 420), hand, LF, rd, r * .8, rimc=RL, bend=-.12, hr=60)
-        Y.bone(hp, 700, 1020, 230, 62, LF, (.5, -.6, 0), rimc=RL)               # the bone tumbling out of the hand
-        jp = Plane()
-        Y.dog_head(jp, dx, dy, dr, 30, -32, LF, rdd, rimc=RL, eyes="hard", ears="pinned", look=(.3, -.7))
-        for k in range(3):          # the teeth closing over the edge of the ball hand
-            tx, ty = hand[0] - 34 + k * 4, hand[1] - 40 + k * 30
-            form(jp, poly([(tx - 9, ty - 8), (tx + 14, ty), (tx - 9, ty + 9)]), "#fbf6ec", light=LF, shade="#c8bca8", core=.3, ink=3, R=4)
-        layers = [(p, dict(blur=1.2)), (dp, {}), (hp, {}), (jp, {}), (fp, {})]
-        dpa = np.maximum(dp.a, jp.a)
+        dx, dy, ds = 450, 1010, 110
+        probe = DC.dog(Plane(), dx, dy, ds, yaw=20, pitch=22, L=LF, rd=(.3, -1), pose="snap", mouth="bite", jaw=.8, ears="back", eyes="open",
+                       pips="hard")
+        mx, my = probe["mouth"][:2]
+        def in_mouth(q): DC.ball(q, mx, my, 50, LF, (.3, -1))
+        arms = [dict(sh="near", hand=(mx, my), hr=50, bend=.1)]
+        DC.farmer(fp, hx, hy, r_, -112, 30, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="stunned", arms=arms)
+        DC.dog(dp, dx, dy, ds, yaw=20, pitch=22, L=LF, rd=rdir(dx, dy, lamp), body="fed15", pose="snap", mouth="bite", jaw=.8, ears="back",
+               eyes="open", pips="hard", in_mouth=in_mouth)
+        DC.bone(hp, 660, 1060, 210, 58, L=LF, rd=(.3, -1))                 # tumbling out of the hand
+        layers = [(bg, dict(blur=1.0)), (hp, {}), (fp, {}), (dp, {})]
     else:
-        Y.farm_arm(hp, (700, 420), (690, 640), LF, rd, r * .8, rimc=RL, bend=.5, hr=60)       # the hand pulled back to his chest
-        dx, dy, dr = 150, 980, 110
-        rdd = C.rim_dir(dx, dy, lamp)
-        Y.dog_body(dp, dx, dy, dr, 30, LF, rdd, rimc=RM, pose="chest", gloss=.5, low=1200)
-        Y.dog_head(dp, dx, dy, dr, 30, -10, LF, rdd, rimc=RM, eyes="hard", ears="pinned", look=(.6, -.4))
-        dp.multiply(ellipse(dx, dy + 120, 260, 220), (.35, .35, .5), alpha=.4, blur=60)
-        Y.bone(hp, 560, 1160, 230, 12, LF, (.5, -.6, 0), rimc=RL)
-        layers = [(p, dict(blur=1.2)), (dp, {}), (hp, {}), (fp, {})]
-        dpa = dp.a
-    L = Lnight(lamp, k=.7, dark=True)
-    return layers, L, occl(fp, dp, hp), np.maximum(dpa, fp.a)
+        kd = r["pts"].get("kennel_door", (200, 1000))
+        DC.dog(dp, kd[0] + 20, kd[1] - 40, 60, yaw=10, pitch=40, L=LF, rd=rdir(kd[0], kd[1], lamp), body="fed15", pose="guard", ears="back",
+               eyes="open", pips="hard", look=(.6, -.6))
+        dp.multiply(ellipse(kd[0], kd[1] + 60, 260, 200), (.4, .42, .55), alpha=.4, blur=50)
+        DC.bone(hp, 600, 1180, 210, 10, L=LF, rd=(.3, -1))
+        arms = [dict(sh="near", hand=(hx - 150, hy + 330), hr=50, bend=-.5)]     # the hand pulled back to his chest
+        DC.farmer(fp, hx, hy, r_, -112, 26, sp, LF, rdir(hx, hy, lamp), scarf="torn", bottom=3.0, hunch=.4, brows="worried", arms=arms)
+        layers = [(bg, dict(blur=1.0)), (dp, {}), (hp, {}), (fp, {})]
+    return layers, Lof(r, .7, dark=True), occl(fp, dp), np.maximum(dp.a, fp.a)
 
-def _s27(): return ystates("y27", s27_build, {"snap": dict(), "back": dict(pose="back")}, "snap", median=26, fixed=NG)
+def _s27(): return ystates("z27", s27_build, {"snap": dict(), "back": dict(pose="back")}, "snap")
 
 def shot27(c, f, st):
     S = _s27()
@@ -259,40 +207,22 @@ def shot27(c, f, st):
 
 # ================================================================================ 35: the bandaged hand sets the bowl down (CRATE_SIDE)
 def s35_build(pose="up"):
-    p = Plane(); Lb = (-.6, -.4, .7)
-    lamp = (120, 400)
-    sh = poly([(-40, -40), (1120, -40), (1120, 1000), (-40, 1000)])
-    p.grad(sh, [(0, "#141a30"), (.6, "#1e2848"), (1, "#2a2a3a")], (0, 0), (0, 1000))
-    Y.house_wall(p, (-40, 100, 300, 1000), seed=35, dark=.55)
-    Y.lamp(p, lamp[0], lamp[1], 44, Lb)
-    mm = rast(poly([(300, 100), (1120, 100), (1120, 1000), (300, 1000)])).full()
-    dp = Plane()        # the dog soft behind the mesh
-    rdd = C.rim_dir(700, 640, lamp)
-    Y.dog_body(dp, 700, 640, 190, -20, LF, rdd, rimc=RL, pose="chest", gloss=.6)
-    Y.dog_head(dp, 700, 640, 190, -24, 6, LF, rdd, rimc=RL, eyes="soft", look=(-.6, .5))
-    mp = Plane()
-    Y.mesh(mp, (300, 100, 1120, 1000), 60, w=4, alpha=.75, clip=mm)
-    Y.post(mp, 300, 80, 1010, 30, Lb, (-1, 0, 0), rimc=RL)
-    cp = Plane()
-    Y.crate(cp, 470, 940, 800, 760, Lb, (-1, -.2, 0), rimc=RL, seed=35, top_d=40)
-    Y.cloth(cp, 440, 930, 520, Lb, (-1, -.2, 0), rimc=RL)
-    cp.multiply(poly([(-40, 1250), (1120, 1250), (1120, 1980), (-40, 1980)]), (.3, .3, .45), alpha=.55, blur=60)
-    fg = Plane()
-    floor = poly([(-40, 1700), (1120, 1700), (1120, 1980), (-40, 1980)])
-    fg.grad(floor, [(0, "#2a2630"), (1, "#16141c")], (0, 1700), (0, 1980))
-    hp = Plane()
-    by = 840 if pose == "up" else 900
-    rd = C.rim_dir(420, by, lamp)
-    Y.chipped_bowl(hp, 420, by, 320, Lb, rd, rimc=RL, content="bone")
-    Y.sleeve_in(hp, 1120, by - 260, 640, by - 20, 70, LF, rd, rimc=RL)
-    Y.bandage(hp, 610, by - 10, 70, LF, rd, rimc=RL)
-    if pose == "down":
-        cp.multiply(ellipse(420, by + 130, 200, 30), (.4, .35, .4), alpha=.6, blur=10)
-    layers = [(p, dict(blur=3)), (dp, dict(blur=7)), (mp, dict(blur=2.5)), (fg, {}), (cp, {}), (hp, {})]
-    L = Lnight(lamp, k=1.0)
-    return layers, L, occl(hp, cp), np.maximum(hp.a, dp.a)
+    r = yard("CRATE_SIDE", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); floor_detail(bg, 1150, 35, k=.8)
+    dp = Plane(); cp = Plane(); hp = Plane()
+    DC.dog(dp, 720, 640, 95, yaw=25, pitch=4, L=LF, rd=rdir(720, 640, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .5))
+    run = run_of(r)
+    DC.crate(cp, 440, 1010, 560, h=420, el=.14, L=LF, rd=(-1, -.3))
+    DC.cloth(cp, 440, 990, 460, el=.14, L=LF, rd=(-1, -.3))
+    by = 880 if pose == "up" else 950
+    def hold_bowl(q, h): DC.bowl(q, 420, by, 320, el=.2, state="bone", L=LF, rd=(-1, -.3))
+    DC.hand(hp, 590, by - 30, 62, LF, (-1, -.3), scarf="bandage", sleeve_from=(1200, by - 320), hold=hold_bowl)
+    if pose == "down": DC.contact(cp, 420, by + 60, 170, 18, alpha=.6, blur=8)
+    band_shadow(cp, 1300, 1700, .35)
+    layers = [(bg, dict(blur=2.5)), (dp, dict(blur=6)), (run, dict(blur=2.0)), (cp, {}), (hp, {})]
+    return layers, Lof(r, 1.0), occl(hp, cp), np.maximum(hp.a, dp.a)
 
-def _s35(): return ystates("y35", s35_build, {"up": dict(), "down": dict(pose="down")}, "down", median=32, fixed=NG)
+def _s35(): return ystates("z35", s35_build, {"up": dict(), "down": dict(pose="down")}, "down")
 
 def shot35(c, f, st):
     S = _s35()
@@ -301,39 +231,28 @@ def shot35(c, f, st):
     tag(c, st, f)
 
 
-# ================================================================================ 49: the stack by the kennel (YARD_HIGH side, dusk_cool)
+# ================================================================================ 49: the stack by the kennel (YARD_HIGH, dusk_cool)
 def s49_build(pose="in"):
-    p = Plane(); Lb = (-.3, -.6, .7)
-    lamp = (1000, 120)
-    bm = Y.boards(p, [(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)], (540, -1400), 12, seed=49, dark=.3)
-    Y.straw(p, (560, 200, 1120, 1500), 160, seed=49, clip=bm, dark=.15)
-    dp = Plane()
-    rdd = C.rim_dir(790, 760, lamp)
-    Y.dog_body(dp, 790, 760, 165, -25, LF, rdd, rimc=RL, pose="chest", gloss=.8, low=1400)
-    Y.dog_head(dp, 790, 760, 165, -28, 18, LF, rdd, rimc=RL, eyes="soft", look=(-.7, .4))
-    mm = rast(poly([(610, -40), (1120, -40), (1120, 1500), (610, 1500)])).full()
-    mp = Plane()
-    Y.mesh(mp, (610, -40, 1120, 1500), 56, w=4, alpha=.75, clip=mm)
-    Y.post(mp, 610, -40, 1500, 30, Lb, (.5, -.8, 0), rimc=RL)
-    sp = Plane()
-    Y.crate(sp, 440, 820, 420, 300, Lb, (.5, -.8, 0), rimc=RL, seed=49, top_d=120)
-    Y.cloth(sp, 430, 860, 330, Lb, (.5, -.8, 0), rimc=RL)
-    hp = Plane()
+    r = yard("YARD_HIGH", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); band_shadow(bg, k=.35)
+    dp = Plane(); sp = Plane(); hp = Plane()
+    DC.dog(dp, 790, 760, 70, yaw=-25, pitch=35, L=LF, rd=rdir(790, 760, lamp), body="fed15", pose="sit", pips="up", eyes="open", look=(-.7, .4))
+    run = run_of(r)
+    x, y, w = 460, 1180, 300
     if pose == "in":
-        Y.basin(hp, 520, 560, 300, Lb, (.5, -.8, 0), rimc=RL, up=True)
-        Y.sleeve_in(hp, 1120, 160, 720, 430, 66, LF, (.5, -.8, 0), rimc=RL)
-        Y.bandage(hp, 700, 450, 66, LF, (.5, -.8, 0), rimc=RL)
+        h = w * .55
+        c_ = DC.crate(sp, x, y - h - w * .5 * .28 / 2, w, h=h, el=.28, L=LF, rd=(.5, -1))
+        DC.cloth(sp, x, c_["top"][1], w * .9, el=.28, L=LF, rd=(.5, -1))
+        DC.bowl(sp, x, c_["top"][1] - 24, w * .6, el=.4, state="empty", L=LF, rd=(.5, -1))
+        def hold_basin(q, h_): DC.basin(q, h_[0] - 110, h_[1] + 120, w * .7, L=LF, rd=(.5, -1))
+        DC.hand(hp, 760, 420, 60, LF, (.5, -1), scarf="bandage", sleeve_from=(1200, 160), hold=hold_basin)
     else:
-        Y.basin(sp, 440, 800, 300, Lb, (.5, -.8, 0), rimc=RL, up=True)
-        Y.sleeve_in(hp, 1120, 120, 860, 300, 66, LF, (.5, -.8, 0), rimc=RL)
-        Y.bandage(hp, 845, 315, 66, LF, (.5, -.8, 0), rimc=RL)
-    sp.multiply(ellipse(470, 1150, 280, 60), (.4, .35, .45), alpha=.6, blur=20)
-    p.multiply(poly([(-40, 1200), (1120, 1200), (1120, 1980), (-40, 1980)]), (.4, .38, .55), alpha=.5, blur=60)
-    layers = [(p, dict(blur=1.0)), (dp, {}), (mp, dict(blur=.8)), (sp, {}), (hp, {})]
-    L = Ldusk(lamp, k=.9)
-    return layers, L, occl(dp, sp, hp), np.maximum(dp.a, hp.a)
+        DC.stack(sp, x, y, w, L=LF, rd=(.5, -1))
+        DC.hand(hp, 860, 300, 60, LF, (.5, -1), scarf="bandage", sleeve_from=(1200, 120))
+    layers = [(bg, {}), (dp, {}), (run, {}), (sp, {}), (hp, {})]
+    return layers, Lof(r, .9), occl(dp, sp, hp), np.maximum(dp.a, hp.a)
 
-def _s49(): return ystates("y49", s49_build, {"in": dict(), "on": dict(pose="on")}, "on", median=40, fixed=NG)
+def _s49(): return ystates("z49", s49_build, {"in": dict(), "on": dict(pose="on")}, "on")
 
 def shot49(c, f, st):
     S = _s49()
@@ -344,39 +263,19 @@ def shot49(c, f, st):
 
 # ================================================================================ 50: the farmer on the step (STEP_LOW, dusk_cool)
 def s50_build(pose="look"):
-    p = Plane(); Lb = (-.3, -.5, .8)
-    lamp = (640, 250)
-    Y.sky(p, (-40, -40, 1120, 500), "dusk_cool", seed=50, stars=12)
-    Y.house_wall(p, (-40, 120, 1120, 1300), seed=50, dark=.45, door=(380, 330, 900, 1300))
-    Y.lamp(p, lamp[0], lamp[1], 46, Lb)
-    step = poly([(-40, 1180), (1120, 1180), (1120, 1980), (-40, 1980)])
-    form(p, step, "#7a6a5a", light=Lb, shade="#2a2026", core=None, grad=.6, ink=8, R=30)
-    stm = rast(step).full()
-    C.mottle(p, stm, (-40, 1180, 1120, 1980), "#3a2a20", n=30, r=(40, 140), a=.35, seed=50)
-    r_ = np.random.default_rng(50)
-    for k in range(9):          # the step's planks: seams and grain
-        y = 1180 + k * 90
-        p.stroke([(-40, y), (1120, y)], 5, 5, "#2a1a14", alpha=.8, clip=stm, taper=(0, 0))
-        for _ in range(30):
-            gx = r_.uniform(-40, 1120); gy = y + r_.uniform(10, 80); ln = r_.uniform(60, 220)
-            p.stroke([(gx, gy), (gx + ln, gy + r_.uniform(-4, 4))], r_.uniform(1.5, 3.5), 1, "#3a2a1c", alpha=r_.uniform(.3, .6), clip=stm, taper=(.3, .3))
-    Y.straw(p, (-40, 1500, 1120, 1980), 120, seed=501, clip=stm, dark=.3, s=1.6)
-    p.multiply(poly([(-40, 1260), (1120, 1260), (1120, 1980), (-40, 1980)]), (.45, .42, .6), alpha=.5, blur=40)
-    fp = Plane(); hp = Plane()
-    hx, hy, r = 600, 620, 175
-    rd = C.rim_dir(hx, hy, lamp)
+    r = yard("STEP_LOW", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); band_shadow(bg, k=.35)
+    fp = Plane()
+    hx, hy, r_ = 600, 620, 150
     down = pose == "down"
-    sp = HS(eyes="open", lid=.5 if not down else .6, brows="sad", mouth="flat", look=(-.8, .1) if not down else (.1, 1))
-    fo = Y.farmer(fp, hx, hy, r, -24 if not down else -14, 4 if not down else 22, sp, LF, rd, rimc=RL, kneel=3.7, scarf="bandage", hunch=.3)
-    D.silhouette_rim(fp, (0, -1), RL, width=16, k=.9)
-    Y.farm_arm(hp, fo["sh_l"], (560, 1060), LF, rd, r, rimc=RL, bend=.3, hr=56)
-    Y.farm_arm(hp, fo["sh_r"], (720, 1090), LF, rd, r, rimc=RL, bend=-.3, hr=56)
-    Y.bandage(hp, 560, 1060, 58, LF, rd, rimc=RL)
-    layers = [(p, dict(blur=2.0)), (fp, {}), (hp, {})]
-    L = Ldusk(lamp, k=1.0)
-    return layers, L, occl(fp, hp), np.maximum(fp.a, hp.a)
+    sp = HS(eyes="open", lid=.5 if not down else .62, mouth="flat", look=(-.8, .1) if not down else (.1, 1))
+    DC.farmer(fp, hx, hy, r_, -24 if not down else -14, 4 if not down else 22, sp, LF, rdir(hx, hy, lamp), scarf="bandage", legs="sit",
+              bottom=3.9, hunch=.35, brows="worried", ground=1700,
+              arms=[dict(sh="left", hand=(560, 1060), hr=50, bend=.3, bandage=True), dict(sh="right", hand=(720, 1090), hr=50, bend=-.3)])
+    layers = [(bg, dict(blur=1.6)), (fp, {})]
+    return layers, Lof(r, 1.0), occl(fp), fp.a
 
-def _s50(): return ystates("y50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look", median=36, fixed=NG)
+def _s50(): return ystates("z50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look")
 
 def shot50(c, f, st):
     S = _s50()
@@ -387,31 +286,17 @@ def shot50(c, f, st):
 
 # ================================================================================ 51: the dog by the untouched bone (BOWL_CLOSE, dusk_cool)
 def s51_build(look="bone"):
-    p = Plane(); Lb = (-.3, -.5, .8)
-    lamp = (860, 260)
-    sh = poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)])
-    p.grad(sh, [(0, "#2a2848"), (.4, "#3a3456"), (1, "#14141e")], (0, 0), (0, 1920))
-    Y.kennel(p, (-200, 60, 760, 700), Lb, (.6, -.6, 0), rimc=RL, seed=51, mouth=False)
-    fl = poly([(-40, 880), (1120, 880), (1120, 1980), (-40, 1980)])
-    p.grad(fl, [(0, "#4a4038"), (1, "#16161e")], (0, 880), (0, 1980))
-    fm = rast(fl).full()
-    Y.straw(p, (-40, 880, 1120, 1600), 260, seed=51, clip=fm, dark=.35, s=1.2)
-    p.multiply(poly([(-40, 1250), (1120, 1250), (1120, 1980), (-40, 1980)]), (.3, .3, .45), alpha=.6, blur=60)
-    C.mottle(p, fm, (-40, 880, 1120, 1980), "#6a5a48", n=30, r=(60, 160), a=.35, seed=512)
-    Y.straw(p, (-40, 1150, 1120, 1980), 1100, seed=511, clip=fm, dark=.5, s=1.5, alpha=.75)
+    r = yard("BOWL_CLOSE", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
+    bg = bg_of(r); band_shadow(bg, 1200, 1600, .55)
     dp = Plane(); pr = Plane()
-    hx, hy, r = 440, 760, 280
-    rd = C.rim_dir(hx, hy, lamp)
-    Y.dog_body(dp, hx + 60, hy - 40, r * .8, -20, LF, rd, rimc=RL, pose="lie", gloss=.8, low=1200, front=False)
-    Y.dog_head(dp, hx, hy, r, -26, 16, LF, rd, rimc=RL, eyes="soft", look=(.7, .7) if look == "bone" else (1, -.1))
-    Y.paws(dp, [(hx - 330, 1010, hx - 200, 1110), (hx + 60, 1050, hx + 230, 1120)], r * .55, LF, rd, rimc=RL)     # the chin on the paws
-    D.silhouette_rim(dp, (.6, -.8), RL, width=16, k=.9)
-    Y.chipped_bowl(pr, 800, 1040, 380, LF, C.rim_dir(800, 1040, lamp), rimc=RL, content="bone")
-    layers = [(p, dict(blur=2.0)), (dp, {}), (pr, {})]
-    L = Ldusk(lamp, k=.9)
-    return layers, L, occl(dp, pr), dp.a
+    DC.dog(dp, 440, 760, 140, yaw=30, pitch=12, L=LF, rd=rdir(440, 760, lamp), body="fed15", pose="chin", pips="up", eyes="open",
+           look=(.7, .7) if look == "bone" else (1, -.1))
+    DC.contact(pr, 790, 1150, 190, 22, alpha=.7, blur=10)
+    DC.bowl(pr, 790, 1040, 340, el=.36, state="bone", L=LF, rd=rdir(790, 1040, lamp))
+    layers = [(bg, dict(blur=1.6)), (dp, {}), (pr, {})]
+    return layers, Lof(r, .9), occl(dp, pr), dp.a
 
-def _s51(): return ystates("y51", s51_build, {"bone": dict(), "step": dict(look="step")}, "bone", median=34, fixed=NG)
+def _s51(): return ystates("z51", s51_build, {"bone": dict(), "step": dict(look="step")}, "bone")
 
 def shot51(c, f, st):
     S = _s51()
@@ -421,5 +306,3 @@ def shot51(c, f, st):
 
 
 SHOTS = {24: shot24, 25: shot25, 26: shot26, 27: shot27, 35: shot35, 49: shot49, 50: shot50, 51: shot51}
-BUILDS = {24: (s24_build, ["covered", "lift", "inspect"]), 25: (s25_build, None), 26: (s26_build, None), 27: (s27_build, None),
-          35: (s35_build, None), 49: (s49_build, None), 50: (s50_build, None), 51: (s51_build, None)}
