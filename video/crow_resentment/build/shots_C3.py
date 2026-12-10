@@ -939,6 +939,7 @@ def _s46_bg():
     cam = CC.Yard.cam_at(S46_CAM["eye"], S46_CAM["target"], f=S46_CAM["f"], cy=S46_CAM["cy"])
     bg, r = yard_plane(cam, "winter_night", blur=3.0, stone="under_snow", feeder=True, skip=("post", "fence"))
     snow_mottle(bg, np.ones((H, W), np.float32), 460, k=.24, shade="#3a5a8a", lift="#5a7ab0")
+    snow_mottle(bg, cv2.GaussianBlur(1 - np.clip(r["occl"], 0, 1).astype(np.float32), (0, 0), 6), 461, k=.3, shade="#1a2a4a", lift="#4a6a9a")
     bg.rgb *= np.array([.86, 1.0, .98], np.float32)
     # the fence running off to the left from his post: the top rail under snow and the picket tops, soft (nearer than the house)
     fn = Plane()
@@ -994,10 +995,15 @@ def _s46_build(snow=False, blink=False):
         C.arm(fig, sh, hand, C.COAT, L, rd, H_RIM, rr * .3, ink=11, bend=.25 * sg)
         form(fig, ellipse(hand[0] - sg * rr * .05, hand[1], rr * .26, rr * .24), "#3e3a44", light=L, shade="#121016", core=.1, rim=H_RIM, rim_dir=rd,
              rim_px=4, ink=9, R=rr * .1)          # a dark woollen glove pushed under the other arm
-    if snow:    # fresh snow settled on his shoulders and beanie
-        for (x, y, w_) in ((hx - rr * .95, hy + rr * 1.05, rr * .55), (hx + rr * .9, hy + rr * 1.0, rr * .6), (hx + 8, hy - rr * 1.02, rr * .62)):
-            form(fig, ellipse(x, y, w_, w_ * .26), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=4, R=10)
     D.silhouette_rim(fig, rd, H_RIM, width=12, k=.85)
+    if snow:    # fresh snow settled along every upward-facing top: the beanie crown, the shoulders, the folded arms
+        a_ = fig.a
+        top = np.clip(a_ - np.roll(a_, 16, axis=0), 0, 1) * a_
+        yy = np.arange(H, dtype=np.float32)[:, None]
+        top *= (yy < hy + rr * 2.2)
+        top = cv2.GaussianBlur(top, (0, 0), 2.0)
+        sn = Plane(); sn.rgb = (np.ones((H, W, 3), np.float32) * np.array([.92, .95, 1.0], np.float32)) * top[..., None]; sn.a = top
+        over(fig, sn)
     D.silhouette_rim(legs, rd, H_RIM, width=8, k=.6)
     over(near, legs); over(near, fig)
     wx, wy = r["pts"]["window"]

@@ -1,0 +1,348 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:56:01 part 2990-3089: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:56:01 part 2990-3089: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:56:01 part 2990-3089: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:56:01 part 2990-3089: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:56:01 part 2990-3089: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:56:01 part 2990-3089: shots_C2: 0 shots []
+01:56:01 part 2990-3089: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2990-3089: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:56:01 part 2990-3089: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:56:01 part 2860-2990: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:56:01 part 2860-2990: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:56:01 part 2860-2990: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:56:01 part 2860-2990: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:56:01 part 2860-2990: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:56:01 part 2860-2990: shots_C2: 0 shots []
+01:56:01 part 2860-2990: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:56:01 part 2860-2990: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:56:01 part 2860-2990: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:56:18 part 2990-3089: 99/99 frames, 174.9 ms/frame (shot 167.7, grade 0.0, caption 0.8, pipe+encode wait 6.2), eta 0 s
+01:56:21 part 2990-3089: done, 99 frames in 19.9 s (200.6 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p02990_03089.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:56:22 part 3089-3199: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:56:22 part 3089-3199: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:56:22 part 3089-3199: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:56:22 part 3089-3199: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:56:22 part 3089-3199: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:56:22 part 3089-3199: shots_C2: 0 shots []
+01:56:22 part 3089-3199: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:56:22 part 3089-3199: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:56:22 part 3089-3199: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:56:22 part 2860-2990: 130/130 frames, 160.6 ms/frame (shot 152.2, grade 0.0, caption 0.9, pipe+encode wait 7.3), eta 0 s
+01:56:24 part 2860-2990: done, 130 frames in 23.2 s (178.2 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p02860_02990.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:56:25 part 3199-3320: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:56:25 part 3199-3320: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:56:25 part 3199-3320: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:56:25 part 3199-3320: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:56:25 part 3199-3320: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:56:25 part 3199-3320: shots_C2: 0 shots []
+01:56:25 part 3199-3320: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:56:25 part 3199-3320: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:56:25 part 3199-3320: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:56:33 part 3089-3199: 110/110 frames, 104.9 ms/frame (shot 96.3, grade 0.0, caption 1.1, pipe+encode wait 7.3), eta 0 s
+01:56:35 part 3089-3199: done, 110 frames in 13.5 s (122.5 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p03089_03199.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:56:36 part 3320-3427: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:56:36 part 3320-3427: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:56:36 part 3320-3427: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:56:36 part 3320-3427: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:56:36 part 3320-3427: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:56:36 part 3320-3427: shots_C2: 0 shots []
+01:56:36 part 3320-3427: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:56:36 part 3320-3427: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:56:36 part 3320-3427: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:56:47 part 3320-3427: 107/107 frames, 102.1 ms/frame (shot 93.8, grade 0.0, caption 0.7, pipe+encode wait 7.5), eta 0 s
+01:56:49 part 3320-3427: done, 107 frames in 12.9 s (120.6 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p03320_03427.mp4
+01:56:59 part 3199-3320: 121/121 frames, 281.1 ms/frame (shot 272.0, grade 0.0, caption 0.9, pipe+encode wait 7.9), eta 0 s
+01:57:00 part 3199-3320: done, 121 frames in 35.4 s (292.5 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p03199_03320.mp4
+01:57:01 run: all parts finished in 60 s -> /home/user/Blender-project/video/crow_resentment/build/out/parts
+01:57:01 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:57:01 part 3870-3971: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:57:01 part 3870-3971: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:57:01 part 3870-3971: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:57:01 part 3870-3971: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:57:01 part 3870-3971: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:57:01 part 3870-3971: shots_C2: 0 shots []
+01:57:01 part 3870-3971: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:57:01 part 3870-3971: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:57:01 part 3870-3971: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:57:15 part 3870-3971: 101/101 frames, 133.0 ms/frame (shot 123.0, grade 0.0, caption 1.0, pipe+encode wait 8.8), eta 0 s
+01:57:16 part 3870-3971: done, 101 frames in 14.9 s (147.9 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p03870_03971.mp4
+01:57:17 run: all parts finished in 16 s -> /home/user/Blender-project/video/crow_resentment/build/out/parts
+01:57:17 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:57:17 part 4235-4331: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:57:17 part 4235-4331: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:57:17 part 4235-4331: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:57:17 part 4235-4331: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:57:17 part 4235-4331: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:57:17 part 4235-4331: shots_C2: 0 shots []
+01:57:17 part 4235-4331: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4235-4331: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:57:17 part 4235-4331: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:57:17 part 4331-4417: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:57:17 part 4331-4417: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:57:17 part 4331-4417: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:57:17 part 4331-4417: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:57:17 part 4331-4417: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:57:17 part 4331-4417: shots_C2: 0 shots []
+01:57:17 part 4331-4417: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:57:17 part 4331-4417: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:57:17 part 4331-4417: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:57:35 part 4235-4331: 96/96 frames, 185.3 ms/frame (shot 176.2, grade 0.0, caption 0.9, pipe+encode wait 8.0), eta 0 s
+01:57:38 part 4235-4331: done, 96 frames in 20.7 s (215.2 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p04235_04331.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+01:57:39 part 4417-4546: shot list: /home/user/Blender-project/video/crow_resentment/shotlist_full.json; beats: /home/user/Blender-project/video/crow_resentment/beats_full.json; end card end from 4804
+01:57:39 part 4417-4546: shots_A: 12 shots [1, 10, 11, 12, 2, 3, 4, 5, 6, 7, 8, 9]
+01:57:39 part 4417-4546: shots_B: WARNING shot 13 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 14 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 15 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 16 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 17 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 18 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 19 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 20 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 21 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 22 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 23 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 24 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 25 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 26 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 27 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 28 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 29 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: WARNING shot 30 also defined in an earlier file; shots_B wins
+01:57:39 part 4417-4546: shots_B: 36 shots [13, '13', 14, '14', 15, '15', 16, '16', 17, '17', 18, '18', 19, '19', 20, '20', 21, '21', 22, '22', 23, '23', 24, '24', 25, '25', 26, '26', 27, '27', 28, '28', 29, '29', 30, '30']
+01:57:39 part 4417-4546: shots_C: 19 shots [31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+01:57:39 part 4417-4546: shots_C2: 0 shots []
+01:57:39 part 4417-4546: shots_C3: WARNING shot 31 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 32 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 33 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 34 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 35 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 43 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 44 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 45 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 46 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: WARNING shot 47 also defined in an earlier file; shots_C3 wins
+01:57:39 part 4417-4546: shots_C3: 10 shots [31, 32, 33, 34, 35, 43, 44, 45, 46, 47]
+01:57:39 part 4417-4546: shot end (end card, from frame 4804): no shot function, using the standard end card (scenelib.end_card)
+01:58:00 part 4331-4417: 86/86 frames, 494.7 ms/frame (shot 486.3, grade 0.0, caption 0.9, pipe+encode wait 7.2), eta 0 s
+01:58:02 part 4331-4417: done, 86 frames in 44.2 s (514.2 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p04331_04417.mp4
+01:58:17 part 4417-4546: 129/129 frames, 300.0 ms/frame (shot 290.7, grade 0.0, caption 0.9, pipe+encode wait 8.1), eta 0 s
+01:58:19 part 4417-4546: done, 129 frames in 40.2 s (311.9 ms/frame) -> /home/user/Blender-project/video/crow_resentment/build/out/parts/p04417_04546.mp4
+01:58:19 run: all parts finished in 63 s -> /home/user/Blender-project/video/crow_resentment/build/out/parts
+01:58:19 run: PASS: every part rendered

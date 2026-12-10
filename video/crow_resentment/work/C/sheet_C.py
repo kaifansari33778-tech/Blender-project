@@ -56,3 +56,11 @@ for p in PARTS:
     rowmax = v.max(axis=3).max(axis=2)          # per frame, per row: the brightest pixel
     black = int((rowmax < 12).sum())
     print("%s frames %d  meanV %.1f  minV(frame) %.1f  black rows %d" % (os.path.basename(p), n, v.max(axis=3).mean(), v.max(axis=3).mean(axis=(1, 2)).min(), black))
+
+# flat gate (< 4 %) on every C shot's middle frame and the sent-back swaps, measured on the rendered parts
+sys.path.insert(0, os.path.join(ROOT, "work/C")); from gate import flat_gate
+for f, lab in frames:
+    im = grab(f)
+    if im is None: continue
+    g, _ = flat_gate(im[..., ::-1].copy())
+    print("flat f%d %-10s %.2f%% %s" % (f, lab, g, "PASS" if g < 4 else "FAIL"))
