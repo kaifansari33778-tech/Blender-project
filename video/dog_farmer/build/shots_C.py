@@ -530,6 +530,7 @@ def shot45(c, f, st):
 
 
 # ============================================================================================== 46: they don't see it (KT_SON_PHONE)
+ROW46, W46 = [(110, 1700, "rice"), (360, 1745, "dal"), (760, 1745, "carrot"), (1000, 1690, "heart")], 260
 def s46_build(blink=False):
     kp = kitchen("KT_SON_PHONE", "overcast"); src = kp["src"]
     bg, cnt, tab = kp["bg"], kp["counter"], kp["table"]
@@ -546,8 +547,8 @@ def s46_build(blink=False):
     C.ball(fr, hx - 90, 1080, r * .3, LF, rd); C.ball(fr, hx + 80, 1095, r * .3, LF, rd)
     sonp.add(ellipse(hx, hy + r * .45, r * .9, r * .6), "#bcd8f0", alpha=.3, blur=40)
     # the four full tiers soft in the foreground
-    for k, (x, y, kind) in enumerate([(120, 1130, "rice"), (330, 1170, "dal"), (790, 1170, "carrot"), (990, 1120, "heart")]):
-        C.tier_open(soft, x, y, 230, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
+    for k, (x, y, kind) in enumerate(ROW46):          # near the lens, BELOW the caption band (was across it at y 1130-1170)
+        C.tier_open(soft, x, y, W46, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
     layers = [(bg, dict(blur=3.0)), (cnt, dict(blur=2.0)), (sonp, {}), (tab, dict(blur=1.0)), (fr, {}), (soft, dict(blur=7.0))]
     L = dict(kp["L"]); L["glow"] = list(L["glow"]) + [(hx - 5, 1050, 260, (.7, .85, 1), .35, 1.5)]
     return layers, L, occl_of(sonp, fr), np.maximum(sonp.a, fr.a)
@@ -560,7 +561,7 @@ def shot46(c, f, st):
     with U.cam(c, st, drift=(0, -10)):
         C.put(c, S["bl" if bl(st, "son", f, (4870,)) else "base"])
         cp = drawing_on(st, "steam", ("curl_past",), 4822, f)
-        for k, (x, y) in enumerate([(330, 1140), (790, 1140)]):
+        for k, (x, y) in enumerate([(ROW46[1][0], ROW46[1][1] - 20), (ROW46[2][0], ROW46[2][1] - 20)]):
             steam(c, f, x, y, 1.6, seed=k * 5, a=.3, h=700 if cp else 380, warm=(1, .93, .82))
     tag(c, st, f)
 
@@ -601,6 +602,7 @@ def shot47(c, f, st):
 
 
 # ============================================================================================== 48: he lifts only the empty tier (KT_SON_FRONT)
+ROW48, W48 = [(150, 1650, "rice"), (400, 1690, "dal"), (690, 1690, "carrot"), (940, 1650, "heart")], 230
 def s48_build(pose="lift", blink=False):
     kp = kitchen("KT_SON_FRONT", "overcast"); src = kp["src"]
     bg, tab = kp["bg"], kp["table"]
@@ -623,8 +625,8 @@ def s48_build(pose="lift", blink=False):
     fr.rgb = tp_.rgb; fr.a = tp_.a
     C.arm(fr, "son", so["sh_l"], (ex - ew / 2 - 10, ey + 60), LF, rd, r, rimc=RIM_CO, bend=.4)
     C.arm(fr, "son", so["sh_r"], (ex + ew / 2 + 10, ey + 55), LF, rd, r, rimc=RIM_CO, bend=-.4)
-    for k, (x, y, kind) in enumerate([(130, 1180, "rice"), (330, 1210, "dal"), (690, 1210, "carrot"), (920, 1180, "heart")]):
-        C.tier_open(pr, x, y, 200, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
+    for k, (x, y, kind) in enumerate(ROW48):          # the four full tiers on the near table, BELOW the caption band
+        C.tier_open(pr, x, y, W48, kind, LF, C.rim_dir(x, y, src), seed=k, rimc=RIM_CO)
     layers = [(bg, dict(blur=2.5)), (far, dict(blur=2.5)), (sonp, {}), (tab, {}), (pr, {}), (fr, {})]
     return layers, kp["L"], occl_of(sonp, fr), np.maximum(sonp.a, fr.a)
 
@@ -637,7 +639,7 @@ def shot48(c, f, st):
     key = "tilt" if t else ("lift_bl" if 5000 <= f < 5003 else "lift")
     with U.cam(c, st, drift=(0, -10)):
         C.put(c, S[key])
-        for k, (x, y) in enumerate([(130, 1180), (330, 1210), (690, 1210), (920, 1180)]):
+        for k, (x, y, _) in enumerate(ROW48):
             steam(c, f, x, y + 10, .9, seed=k * 4, a=.22, h=240, warm=(1, .93, .82))
 
 
