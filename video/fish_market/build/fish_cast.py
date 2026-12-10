@@ -47,7 +47,7 @@ direction toward the BACK light = the rim side; r = head radius in px; yaw + tur
        (see its docstring; WORKSHOP_READY).
 No grain anywhere."""
 CAST_READY = True
-WORKSHOP_READY = False
+WORKSHOP_READY = True
 import sys, math, os
 import numpy as np, cv2, skia
 
@@ -1414,7 +1414,7 @@ def sleeve(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, col=HOOD, shade=HOO
     col = mix(col, "#000000", dark); shade = mix(shade, "#000000", dark)
     d = hand - sh; Ln = np.linalg.norm(d); nrm = np.array([-d[1], d[0]]) / (Ln + 1e-9)
     el = sh + d * .5 + nrm * Ln * bend
-    w = w or hr * 1.15
+    w = w or hr * 1.0
     sp = D.sample_spline([tuple(sh), tuple(el), tuple(hand)], 30)
     end = roll if roll is not None else max(.3, 1 - (hr * .9) / max(Ln, 1))
     k = max(3, int(len(sp) * end))
@@ -1965,6 +1965,11 @@ def complainer(p, hx, hy, r, yaw, pitch, spec, L, rd, which="roller", **kw): ret
 def builder(p, hx, hy, r, yaw, pitch, spec, L, rd, which="tinkerer", **kw): return person(p, which, hx, hy, r, yaw, pitch, spec, L, rd, **kw)
 def newcomer(p, hx, hy, r, yaw, pitch, spec, L, rd, **kw): return person(p, "newcomer", hx, hy, r, yaw, pitch, spec, L, rd, **kw)
 def mum(p, hx, hy, r, yaw, pitch, spec, L, rd, **kw): return person(p, "mum", hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+
+def ball(p, x, y, hr, L, rd=None, ink=12, rim=RIM, col=None):
+    """a lone round ball hand (no digits) - for a hand drawn OVER a prop whose sleeve was drawn under it"""
+    form(p, ellipse(x, y, hr, hr * .97), col or SKIN, light=L, shade=SKIN_SH, core=.2, grad=.7, bounce="#dcb49a", bounce_k=.4, rim=rim,
+         rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
 
 def pinch_hand(p, nose, r, L, rd, ink=12, side=1, rim=RIM):
     """the ball hand pinching the nose (draw as face=lambda p: pinch_hand(p, a['nose'] ...) - after the face): the ball over the nose point,

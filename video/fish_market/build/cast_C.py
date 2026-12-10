@@ -954,7 +954,7 @@ def goggles(p, hx, hy, r, yaw, pitch, L, rd, rimc, ink=10, lat=50, lens=GOG_LENS
         if z < .12: continue
         rx, ry = r * .2 * max(.35, z), r * .17
         cup = ellipse(x, y, rx * 1.18, ry * 1.18)
-        form(p, cup, "#3a3a42", light=L, shade="#121216", core=.12, rim=rimc, rim_dir=rd, rim_px=3, spec=(.4, 10), ink=ink * .7, R=rx * .4)
+        form(p, cup, "#2a2a30", light=L, shade="#0a0a0e", core=.12, rim=rimc, rim_dir=rd, rim_px=3, spec=(.4, 10), ink=ink * .7, R=rx * .4)
         gl = ellipse(x, y, rx * .88, ry * .86)
         p.grad(gl, [(0, mix(lens, "#ffffff", .35)), (1, mix(lens, "#203040", .35))], (x - rx, y - ry), (x + rx, y + ry))
         p.add(ellipse(x - rx * .35, y - ry * .3, rx * .3, ry * .18, -30), "#ffffff", alpha=.8, blur=1.5)
@@ -989,7 +989,7 @@ def hero_head_fm(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=12, rimc=WS_RIM, bui
     curls(p, hx, hy, r, yaw, pitch, HAIR_H, "#0c070a", L, rd, rimc, ink, seed=7, front=40, side=14, back=-52, vol=1.1)
     K.draw_face(p, hx, hy, r, yaw, pitch, sp, ink)
     if builder:
-        if goggle: goggles(p, hx, hy, r, yaw, pitch, L, rd, rimc, ink, lat=54)
+        if goggle: goggles(p, hx, hy, r, yaw, pitch, L, rd, rimc, ink, lat=56, lens="#f0a850")
         if pencil: pencil_behind_ear(p, hx, hy, r, yaw, pitch, L, rd, rimc, ink, side=-1)
 
 def tinkerer_head(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=12, rimc=WS_RIM, goggle=True):

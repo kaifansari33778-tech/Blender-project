@@ -1021,8 +1021,11 @@ def cafe_table_low_set(far, front, L, seed=13):
     m = front.grad(tp, [(0, mix(PAL().get("cafe_table", "#9a8a78"), "#ffffff", .1)), (1, PAL().get("cafe_table", "#9a8a78"))], (0, 1100), (0, 1260)); front.ink(tp, 7)
     mottle(front, (-40, 1100, W + 40, 1260), (.84, .82, .84), k=.2, cells=(8, 2), seed=seed, clip=m.full())
     ed = poly([(-40, 1260), (W + 40, 1240), (W + 40, H + 40), (-40, H + 40)])
-    front.grad(ed, [(0, "#5a524a"), (.08, "#3e3a38"), (1, "#2e2c30")], (0, 1240), (0, H)); front.ink(ed, 7)
-    mottle(front, (-40, 1240, W + 40, H), (.8, .8, .84), k=.25, cells=(8, 6), seed=seed + 1)
+    em = front.grad(ed, [(0, "#8a7a68"), (.1, "#6e6052"), (1, "#5a4e44")], (0, 1240), (0, H)).full(); front.ink(ed, 7)
+    wood_grain(front, em, (-40, 1250, W + 40, H + 40), "#3e3228", n=10, seed=seed, vertical=False, alpha=.5)
+    for y in (1420, 1640, 1860): front.stroke([(-40, y), (W + 40, y - 8)], 5, 5, "#3a3028", alpha=.6, clip=em, taper=(0, 0))
+    mottle(front, (-40, 1240, W + 40, H), (.8, .8, .84), k=.25, cells=(8, 6), seed=seed + 1, clip=em)
+    front.multiply(box_(-40, 1240, W + 40, 1330), (.6, .56, .58), alpha=.6, blur=20, clip=em)
     for (x, y, h, c) in ((880, 1190, 150, "#c4c8cc"), (420, 1150, 95, "#b8bcc0")):
         mug(front, x, y, h, col=c, L=L, ink=6)
     napkin(front, 640, 1180, 46, L=L, seed=seed)
@@ -1038,7 +1041,7 @@ def cafe_high_set(far, front, L, seed=14, sun=0.0):
             if (i + j) % 2: far.flat(box_(x, y, x + 110, y + 110), mix(CAFE["floor"], "#8a8e96", .5))
     mottle(far, (-40, -40, W + 40, H + 40), (.8, .82, .86), k=.25, cells=(7, 10), seed=seed)
     far.multiply(ellipse(540, 900, 600, 700), (.75, .76, .82), alpha=.0)
-    round_table(far, 540, 820, 360, 300, col=PAL().get("cafe_table", "#9a8a78"), L=L, edge=26, seed=seed)
+    round_table(far, 540, 1100, 430, 250, col=PAL().get("cafe_table", "#9a8a78"), L=L, edge=26, seed=seed)
     tm = rast(ellipse(540, 820, 360, 300)).full()
     for (x, y, h) in ((420, 760, 80), (660, 740, 76), (560, 940, 80)):
         far.multiply(ellipse(x + 8, y + 10, h * .45, h * .3), (.6, .58, .64), alpha=.7, blur=6, clip=tm)
