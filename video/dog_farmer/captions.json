@@ -1,0 +1,3619 @@
+{
+ "fps": 60,
+ "total_frames": 5699,
+ "audio": "narration.wav",
+ "voice": "v2 (locked 2026-12-10: recorded pauses kept, no cuts; ten room-tone inserts: the Editor's beats after 'the dog bit him.', 'hurts.' and before 'Why didn't I get meat today?', the Memer's P1-P5 and 'bone.', the lead's 1.2 s beat after 'expected.')",
+ "frame_rule": "frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows (in a pause over 1 s the phrase clears 0.4 s after its last word ends: only after 'expected.')",
+ "style": {
+  "case": "capitals",
+  "cap_height_px": 42,
+  "fill": "white",
+  "red": "#f0262c (kit red)",
+  "outline_px": 6,
+  "centre_x": 540,
+  "line1_top_y": 1321,
+  "line_pitch_px": 68,
+  "pop_frames_scale": [
+   0.8,
+   1.1,
+   1.03,
+   1.0
+  ],
+  "enlarged_scale": 1.5,
+  "font": "ARLRDBD.TTF (kit CAPTION_FONT)",
+  "width_note": "est_width_px measured with fonts/ARLRDBD.TTF (the Linux stand-in the kit resolves) at 42 px capital height, word gap = space x 0.9 + 12 px; limit 800"
+ },
+ "end_card_from": 5516,
+ "phrases": [
+  {
+   "n": 1,
+   "sentence": 1,
+   "in": 0,
+   "out": 48,
+   "text": "A FARMER THREW",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A FARMER THREW",
+     "scale": 1.0,
+     "est_width_px": 625,
+     "words": [
+      {
+       "i": 1,
+       "text": "A",
+       "frame": 0,
+       "t0": 0.0,
+       "red": false
+      },
+      {
+       "i": 2,
+       "text": "FARMER",
+       "frame": 5,
+       "t0": 0.1,
+       "red": false
+      },
+      {
+       "i": 3,
+       "text": "THREW",
+       "frame": 31,
+       "t0": 0.53,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sentence": 1,
+   "in": 48,
+   "out": 76,
+   "text": "A BONE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A BONE",
+     "scale": 1.0,
+     "est_width_px": 270,
+     "words": [
+      {
+       "i": 4,
+       "text": "A",
+       "frame": 48,
+       "t0": 0.81,
+       "red": false
+      },
+      {
+       "i": 5,
+       "text": "BONE",
+       "frame": 61,
+       "t0": 1.035,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sentence": 1,
+   "in": 76,
+   "out": 109,
+   "text": "INTO HIS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "INTO HIS",
+     "scale": 1.0,
+     "est_width_px": 302,
+     "words": [
+      {
+       "i": 6,
+       "text": "INTO",
+       "frame": 76,
+       "t0": 1.28,
+       "red": false
+      },
+      {
+       "i": 7,
+       "text": "HIS",
+       "frame": 94,
+       "t0": 1.575,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "sentence": 1,
+   "in": 109,
+   "out": 182,
+   "text": "DOG'S CAGE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DOG'S CAGE",
+     "scale": 1.0,
+     "est_width_px": 414,
+     "words": [
+      {
+       "i": 8,
+       "text": "DOG'S",
+       "frame": 109,
+       "t0": 1.834,
+       "red": false
+      },
+      {
+       "i": 9,
+       "text": "CAGE",
+       "frame": 133,
+       "t0": 2.232,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "sentence": 1,
+   "in": 182,
+   "out": 224,
+   "text": "AND THE DOG",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THE DOG",
+     "scale": 1.0,
+     "est_width_px": 484,
+     "words": [
+      {
+       "i": 10,
+       "text": "AND",
+       "frame": 182,
+       "t0": 3.051,
+       "red": false
+      },
+      {
+       "i": 11,
+       "text": "THE",
+       "frame": 189,
+       "t0": 3.171,
+       "red": false
+      },
+      {
+       "i": 12,
+       "text": "DOG",
+       "frame": 198,
+       "t0": 3.322,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "sentence": 1,
+   "in": 224,
+   "out": 293,
+   "text": "BIT HIM",
+   "n_words": 2,
+   "emphasis": [
+    "BIT red",
+    "BIT HIM enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "BIT HIM",
+     "scale": 1.5,
+     "est_width_px": 397,
+     "words": [
+      {
+       "i": 13,
+       "text": "BIT",
+       "frame": 224,
+       "t0": 3.75,
+       "red": true
+      },
+      {
+       "i": 14,
+       "text": "HIM",
+       "frame": 232,
+       "t0": 3.891,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "sentence": 2,
+   "in": 293,
+   "out": 349,
+   "text": "NOT A WARNING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NOT A WARNING",
+     "scale": 1.0,
+     "est_width_px": 573,
+     "words": [
+      {
+       "i": 15,
+       "text": "NOT",
+       "frame": 293,
+       "t0": 4.901,
+       "red": false
+      },
+      {
+       "i": 16,
+       "text": "A",
+       "frame": 303,
+       "t0": 5.061,
+       "red": false
+      },
+      {
+       "i": 17,
+       "text": "WARNING",
+       "frame": 310,
+       "t0": 5.181,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "sentence": 2,
+   "in": 349,
+   "out": 421,
+   "text": "A REAL BITE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A REAL BITE",
+     "scale": 1.0,
+     "est_width_px": 426,
+     "words": [
+      {
+       "i": 18,
+       "text": "A",
+       "frame": 349,
+       "t0": 5.831,
+       "red": false
+      },
+      {
+       "i": 19,
+       "text": "REAL",
+       "frame": 355,
+       "t0": 5.931,
+       "red": false
+      },
+      {
+       "i": 20,
+       "text": "BITE",
+       "frame": 381,
+       "t0": 6.361,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "sentence": 2,
+   "in": 421,
+   "out": 448,
+   "text": "RIGHT ON",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "RIGHT ON",
+     "scale": 1.0,
+     "est_width_px": 334,
+     "words": [
+      {
+       "i": 21,
+       "text": "RIGHT",
+       "frame": 421,
+       "t0": 7.037,
+       "red": false
+      },
+      {
+       "i": 22,
+       "text": "ON",
+       "frame": 437,
+       "t0": 7.307,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "sentence": 2,
+   "in": 448,
+   "out": 539,
+   "text": "HIS HAND",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIS HAND",
+     "scale": 1.0,
+     "est_width_px": 339,
+     "words": [
+      {
+       "i": 23,
+       "text": "HIS",
+       "frame": 448,
+       "t0": 7.477,
+       "red": false
+      },
+      {
+       "i": 24,
+       "text": "HAND",
+       "frame": 456,
+       "t0": 7.617,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "sentence": 3,
+   "in": 539,
+   "out": 561,
+   "text": "BUT HERE'S",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT HERE'S",
+     "scale": 1.0,
+     "est_width_px": 395,
+     "words": [
+      {
+       "i": 25,
+       "text": "BUT",
+       "frame": 539,
+       "t0": 9.005,
+       "red": false
+      },
+      {
+       "i": 26,
+       "text": "HERE'S",
+       "frame": 544,
+       "t0": 9.085,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "sentence": 3,
+   "in": 561,
+   "out": 584,
+   "text": "THE PART",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE PART",
+     "scale": 1.0,
+     "est_width_px": 335,
+     "words": [
+      {
+       "i": 27,
+       "text": "THE",
+       "frame": 561,
+       "t0": 9.365,
+       "red": false
+      },
+      {
+       "i": 28,
+       "text": "PART",
+       "frame": 569,
+       "t0": 9.5,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "sentence": 3,
+   "in": 584,
+   "out": 667,
+   "text": "THAT HURTS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT HURTS",
+     "scale": 1.0,
+     "est_width_px": 423,
+     "words": [
+      {
+       "i": 29,
+       "text": "THAT",
+       "frame": 584,
+       "t0": 9.742,
+       "red": false
+      },
+      {
+       "i": 30,
+       "text": "HURTS",
+       "frame": 591,
+       "t0": 9.865,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "sentence": 4,
+   "in": 667,
+   "out": 738,
+   "text": "ONE MONTH EARLIER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ONE MONTH EARLIER",
+     "scale": 1.0,
+     "est_width_px": 721,
+     "words": [
+      {
+       "i": 31,
+       "text": "ONE",
+       "frame": 667,
+       "t0": 11.14,
+       "red": false
+      },
+      {
+       "i": 32,
+       "text": "MONTH",
+       "frame": 682,
+       "t0": 11.39,
+       "red": false
+      },
+      {
+       "i": 33,
+       "text": "EARLIER",
+       "frame": 693,
+       "t0": 11.57,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "sentence": 4,
+   "in": 738,
+   "out": 794,
+   "text": "THAT SAME DOG",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT SAME DOG",
+     "scale": 1.0,
+     "est_width_px": 565,
+     "words": [
+      {
+       "i": 34,
+       "text": "THAT",
+       "frame": 738,
+       "t0": 12.316,
+       "red": false
+      },
+      {
+       "i": 35,
+       "text": "SAME",
+       "frame": 746,
+       "t0": 12.446,
+       "red": false
+      },
+      {
+       "i": 36,
+       "text": "DOG",
+       "frame": 768,
+       "t0": 12.816,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "sentence": 4,
+   "in": 794,
+   "out": 867,
+   "text": "WAS DYING",
+   "n_words": 2,
+   "emphasis": [
+    "DYING red"
+   ],
+   "lines": [
+    {
+     "text": "WAS DYING",
+     "scale": 1.0,
+     "est_width_px": 396,
+     "words": [
+      {
+       "i": 37,
+       "text": "WAS",
+       "frame": 794,
+       "t0": 13.248,
+       "red": false
+      },
+      {
+       "i": 38,
+       "text": "DYING",
+       "frame": 814,
+       "t0": 13.59,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "sentence": 4,
+   "in": 867,
+   "out": 940,
+   "text": "SKIN AND BONES",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "SKIN AND BONES",
+     "scale": 1.0,
+     "est_width_px": 588,
+     "words": [
+      {
+       "i": 39,
+       "text": "SKIN",
+       "frame": 867,
+       "t0": 14.474,
+       "red": false
+      },
+      {
+       "i": 40,
+       "text": "AND",
+       "frame": 890,
+       "t0": 14.854,
+       "red": false
+      },
+      {
+       "i": 41,
+       "text": "BONES",
+       "frame": 904,
+       "t0": 15.085,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "sentence": 4,
+   "in": 940,
+   "out": 971,
+   "text": "LYING IN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LYING IN",
+     "scale": 1.0,
+     "est_width_px": 295,
+     "words": [
+      {
+       "i": 42,
+       "text": "LYING",
+       "frame": 940,
+       "t0": 15.675,
+       "red": false
+      },
+      {
+       "i": 43,
+       "text": "IN",
+       "frame": 959,
+       "t0": 15.994,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "sentence": 4,
+   "in": 971,
+   "out": 995,
+   "text": "THE RAIN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE RAIN",
+     "scale": 1.0,
+     "est_width_px": 325,
+     "words": [
+      {
+       "i": 44,
+       "text": "THE",
+       "frame": 971,
+       "t0": 16.194,
+       "red": false
+      },
+      {
+       "i": 45,
+       "text": "RAIN",
+       "frame": 978,
+       "t0": 16.314,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "sentence": 4,
+   "in": 995,
+   "out": 1029,
+   "text": "BY THE SIDE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BY THE SIDE",
+     "scale": 1.0,
+     "est_width_px": 428,
+     "words": [
+      {
+       "i": 46,
+       "text": "BY",
+       "frame": 995,
+       "t0": 16.604,
+       "red": false
+      },
+      {
+       "i": 47,
+       "text": "THE",
+       "frame": 1002,
+       "t0": 16.715,
+       "red": false
+      },
+      {
+       "i": 48,
+       "text": "SIDE",
+       "frame": 1009,
+       "t0": 16.84,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "sentence": 4,
+   "in": 1029,
+   "out": 1109,
+   "text": "OF THE ROAD",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "OF THE ROAD",
+     "scale": 1.0,
+     "est_width_px": 473,
+     "words": [
+      {
+       "i": 49,
+       "text": "OF",
+       "frame": 1029,
+       "t0": 17.164,
+       "red": false
+      },
+      {
+       "i": 50,
+       "text": "THE",
+       "frame": 1037,
+       "t0": 17.294,
+       "red": false
+      },
+      {
+       "i": 51,
+       "text": "ROAD",
+       "frame": 1041,
+       "t0": 17.374,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "sentence": 5,
+   "in": 1109,
+   "out": 1139,
+   "text": "THE FARMER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FARMER",
+     "scale": 1.0,
+     "est_width_px": 435,
+     "words": [
+      {
+       "i": 52,
+       "text": "THE",
+       "frame": 1109,
+       "t0": 18.492,
+       "red": false
+      },
+      {
+       "i": 53,
+       "text": "FARMER",
+       "frame": 1109,
+       "t0": 18.535,
+       "red": false,
+       "with_previous": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "sentence": 5,
+   "in": 1139,
+   "out": 1192,
+   "text": "PICKED HIM UP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "PICKED HIM UP",
+     "scale": 1.0,
+     "est_width_px": 526,
+     "words": [
+      {
+       "i": 54,
+       "text": "PICKED",
+       "frame": 1139,
+       "t0": 18.995,
+       "red": false
+      },
+      {
+       "i": 55,
+       "text": "HIM",
+       "frame": 1154,
+       "t0": 19.247,
+       "red": false
+      },
+      {
+       "i": 56,
+       "text": "UP",
+       "frame": 1161,
+       "t0": 19.362,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "sentence": 5,
+   "in": 1192,
+   "out": 1251,
+   "text": "CARRIED HIM HOME",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "CARRIED HIM HOME",
+     "scale": 1.0,
+     "est_width_px": 678,
+     "words": [
+      {
+       "i": 57,
+       "text": "CARRIED",
+       "frame": 1192,
+       "t0": 19.882,
+       "red": false
+      },
+      {
+       "i": 58,
+       "text": "HIM",
+       "frame": 1209,
+       "t0": 20.172,
+       "red": false
+      },
+      {
+       "i": 59,
+       "text": "HOME",
+       "frame": 1217,
+       "t0": 20.302,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "sentence": 5,
+   "in": 1251,
+   "out": 1269,
+   "text": "AND GAVE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND GAVE",
+     "scale": 1.0,
+     "est_width_px": 359,
+     "words": [
+      {
+       "i": 60,
+       "text": "AND",
+       "frame": 1251,
+       "t0": 20.86,
+       "red": false
+      },
+      {
+       "i": 61,
+       "text": "GAVE",
+       "frame": 1258,
+       "t0": 20.98,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "sentence": 5,
+   "in": 1269,
+   "out": 1338,
+   "text": "HIM BREAD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIM BREAD",
+     "scale": 1.0,
+     "est_width_px": 391,
+     "words": [
+      {
+       "i": 62,
+       "text": "HIM",
+       "frame": 1269,
+       "t0": 21.17,
+       "red": false
+      },
+      {
+       "i": 63,
+       "text": "BREAD",
+       "frame": 1279,
+       "t0": 21.335,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "sentence": 6,
+   "in": 1338,
+   "out": 1370,
+   "text": "HE SAVED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE SAVED",
+     "scale": 1.0,
+     "est_width_px": 345,
+     "words": [
+      {
+       "i": 64,
+       "text": "HE",
+       "frame": 1338,
+       "t0": 22.313,
+       "red": false
+      },
+      {
+       "i": 65,
+       "text": "SAVED",
+       "frame": 1346,
+       "t0": 22.443,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "sentence": 6,
+   "in": 1370,
+   "out": 1458,
+   "text": "HIS LIFE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIS LIFE",
+     "scale": 1.0,
+     "est_width_px": 281,
+     "words": [
+      {
+       "i": 66,
+       "text": "HIS",
+       "frame": 1370,
+       "t0": 22.842,
+       "red": false
+      },
+      {
+       "i": 67,
+       "text": "LIFE",
+       "frame": 1381,
+       "t0": 23.033,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "sentence": 7,
+   "in": 1458,
+   "out": 1480,
+   "text": "FROM THAT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FROM THAT",
+     "scale": 1.0,
+     "est_width_px": 398,
+     "words": [
+      {
+       "i": 68,
+       "text": "FROM",
+       "frame": 1458,
+       "t0": 24.324,
+       "red": false
+      },
+      {
+       "i": 69,
+       "text": "THAT",
+       "frame": 1467,
+       "t0": 24.474,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "sentence": 7,
+   "in": 1480,
+   "out": 1523,
+   "text": "DAY ON",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DAY ON",
+     "scale": 1.0,
+     "est_width_px": 272,
+     "words": [
+      {
+       "i": 70,
+       "text": "DAY",
+       "frame": 1480,
+       "t0": 24.685,
+       "red": false
+      },
+      {
+       "i": 71,
+       "text": "ON",
+       "frame": 1491,
+       "t0": 24.874,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "sentence": 7,
+   "in": 1523,
+   "out": 1608,
+   "text": "EVERY SINGLE EVENING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY SINGLE EVENING",
+     "scale": 1.0,
+     "est_width_px": 795,
+     "words": [
+      {
+       "i": 72,
+       "text": "EVERY",
+       "frame": 1523,
+       "t0": 25.392,
+       "red": false
+      },
+      {
+       "i": 73,
+       "text": "SINGLE",
+       "frame": 1544,
+       "t0": 25.742,
+       "red": false
+      },
+      {
+       "i": 74,
+       "text": "EVENING",
+       "frame": 1562,
+       "t0": 26.052,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "sentence": 7,
+   "in": 1608,
+   "out": 1637,
+   "text": "THE FARMER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FARMER",
+     "scale": 1.0,
+     "est_width_px": 435,
+     "words": [
+      {
+       "i": 75,
+       "text": "THE",
+       "frame": 1608,
+       "t0": 26.812,
+       "red": false
+      },
+      {
+       "i": 76,
+       "text": "FARMER",
+       "frame": 1613,
+       "t0": 26.892,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "sentence": 7,
+   "in": 1637,
+   "out": 1661,
+   "text": "BROUGHT HIM",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BROUGHT HIM",
+     "scale": 1.0,
+     "est_width_px": 485,
+     "words": [
+      {
+       "i": 77,
+       "text": "BROUGHT",
+       "frame": 1637,
+       "t0": 27.295,
+       "red": false
+      },
+      {
+       "i": 78,
+       "text": "HIM",
+       "frame": 1650,
+       "t0": 27.512,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "sentence": 7,
+   "in": 1661,
+   "out": 1734,
+   "text": "FRESH MEAT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FRESH MEAT",
+     "scale": 1.0,
+     "est_width_px": 429,
+     "words": [
+      {
+       "i": 79,
+       "text": "FRESH",
+       "frame": 1661,
+       "t0": 27.692,
+       "red": false
+      },
+      {
+       "i": 80,
+       "text": "MEAT",
+       "frame": 1686,
+       "t0": 28.115,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "sentence": 7,
+   "in": 1734,
+   "out": 1804,
+   "text": "AND EVERY EVENING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND EVERY EVENING",
+     "scale": 1.0,
+     "est_width_px": 709,
+     "words": [
+      {
+       "i": 81,
+       "text": "AND",
+       "frame": 1734,
+       "t0": 28.918,
+       "red": false
+      },
+      {
+       "i": 82,
+       "text": "EVERY",
+       "frame": 1741,
+       "t0": 29.038,
+       "red": false
+      },
+      {
+       "i": 83,
+       "text": "EVENING",
+       "frame": 1764,
+       "t0": 29.408,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "sentence": 7,
+   "in": 1804,
+   "out": 1827,
+   "text": "THE DOG",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE DOG",
+     "scale": 1.0,
+     "est_width_px": 311,
+     "words": [
+      {
+       "i": 84,
+       "text": "THE",
+       "frame": 1804,
+       "t0": 30.081,
+       "red": false
+      },
+      {
+       "i": 85,
+       "text": "DOG",
+       "frame": 1810,
+       "t0": 30.181,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "sentence": 7,
+   "in": 1827,
+   "out": 1885,
+   "text": "WAGGED HIS TAIL",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WAGGED HIS TAIL",
+     "scale": 1.0,
+     "est_width_px": 611,
+     "words": [
+      {
+       "i": 86,
+       "text": "WAGGED",
+       "frame": 1827,
+       "t0": 30.461,
+       "red": false
+      },
+      {
+       "i": 87,
+       "text": "HIS",
+       "frame": 1855,
+       "t0": 30.941,
+       "red": false
+      },
+      {
+       "i": 88,
+       "text": "TAIL",
+       "frame": 1869,
+       "t0": 31.158,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "sentence": 7,
+   "in": 1885,
+   "out": 1923,
+   "text": "AND ATE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND ATE",
+     "scale": 1.0,
+     "est_width_px": 306,
+     "words": [
+      {
+       "i": 89,
+       "text": "AND",
+       "frame": 1885,
+       "t0": 31.441,
+       "red": false
+      },
+      {
+       "i": 90,
+       "text": "ATE",
+       "frame": 1912,
+       "t0": 31.885,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "sentence": 7,
+   "in": 1923,
+   "out": 2001,
+   "text": "IT ALL",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT ALL",
+     "scale": 1.0,
+     "est_width_px": 216,
+     "words": [
+      {
+       "i": 91,
+       "text": "IT",
+       "frame": 1923,
+       "t0": 32.061,
+       "red": false
+      },
+      {
+       "i": 92,
+       "text": "ALL",
+       "frame": 1933,
+       "t0": 32.231,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "sentence": 8,
+   "in": 2001,
+   "out": 2054,
+   "text": "THEN ONE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEN ONE",
+     "scale": 1.0,
+     "est_width_px": 352,
+     "words": [
+      {
+       "i": 93,
+       "text": "THEN",
+       "frame": 2001,
+       "t0": 33.364,
+       "red": false
+      },
+      {
+       "i": 94,
+       "text": "ONE",
+       "frame": 2038,
+       "t0": 33.975,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "sentence": 8,
+   "in": 2054,
+   "out": 2112,
+   "text": "BAD MONTH",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BAD MONTH",
+     "scale": 1.0,
+     "est_width_px": 423,
+     "words": [
+      {
+       "i": 95,
+       "text": "BAD",
+       "frame": 2054,
+       "t0": 34.245,
+       "red": false
+      },
+      {
+       "i": 96,
+       "text": "MONTH",
+       "frame": 2065,
+       "t0": 34.435,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "sentence": 8,
+   "in": 2112,
+   "out": 2131,
+   "text": "THE MONEY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE MONEY",
+     "scale": 1.0,
+     "est_width_px": 402,
+     "words": [
+      {
+       "i": 97,
+       "text": "THE",
+       "frame": 2112,
+       "t0": 35.222,
+       "red": false
+      },
+      {
+       "i": 98,
+       "text": "MONEY",
+       "frame": 2117,
+       "t0": 35.302,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "sentence": 8,
+   "in": 2131,
+   "out": 2218,
+   "text": "RAN OUT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "RAN OUT",
+     "scale": 1.0,
+     "est_width_px": 313,
+     "words": [
+      {
+       "i": 99,
+       "text": "RAN",
+       "frame": 2131,
+       "t0": 35.532,
+       "red": false
+      },
+      {
+       "i": 100,
+       "text": "OUT",
+       "frame": 2145,
+       "t0": 35.772,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "sentence": 9,
+   "in": 2218,
+   "out": 2244,
+   "text": "THE FARMER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FARMER",
+     "scale": 1.0,
+     "est_width_px": 435,
+     "words": [
+      {
+       "i": 101,
+       "text": "THE",
+       "frame": 2218,
+       "t0": 36.99,
+       "red": false
+      },
+      {
+       "i": 102,
+       "text": "FARMER",
+       "frame": 2223,
+       "t0": 37.06,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "sentence": 9,
+   "in": 2244,
+   "out": 2279,
+   "text": "COULDN'T AFFORD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "COULDN'T AFFORD",
+     "scale": 1.0,
+     "est_width_px": 636,
+     "words": [
+      {
+       "i": 103,
+       "text": "COULDN'T",
+       "frame": 2244,
+       "t0": 37.415,
+       "red": false
+      },
+      {
+       "i": 104,
+       "text": "AFFORD",
+       "frame": 2259,
+       "t0": 37.67,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "sentence": 9,
+   "in": 2279,
+   "out": 2360,
+   "text": "MEAT ANYMORE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "MEAT ANYMORE",
+     "scale": 1.0,
+     "est_width_px": 548,
+     "words": [
+      {
+       "i": 105,
+       "text": "MEAT",
+       "frame": 2279,
+       "t0": 38.0,
+       "red": false
+      },
+      {
+       "i": 106,
+       "text": "ANYMORE",
+       "frame": 2293,
+       "t0": 38.23,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "sentence": 9,
+   "in": 2360,
+   "out": 2388,
+   "text": "BUT HE STILL",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT HE STILL",
+     "scale": 1.0,
+     "est_width_px": 455,
+     "words": [
+      {
+       "i": 107,
+       "text": "BUT",
+       "frame": 2360,
+       "t0": 39.344,
+       "red": false
+      },
+      {
+       "i": 108,
+       "text": "HE",
+       "frame": 2366,
+       "t0": 39.454,
+       "red": false
+      },
+      {
+       "i": 109,
+       "text": "STILL",
+       "frame": 2370,
+       "t0": 39.524,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "sentence": 9,
+   "in": 2388,
+   "out": 2475,
+   "text": "FOUND SOMETHING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOUND SOMETHING",
+     "scale": 1.0,
+     "est_width_px": 660,
+     "words": [
+      {
+       "i": 110,
+       "text": "FOUND",
+       "frame": 2388,
+       "t0": 39.814,
+       "red": false
+      },
+      {
+       "i": 111,
+       "text": "SOMETHING",
+       "frame": 2407,
+       "t0": 40.134,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "sentence": 9,
+   "in": 2475,
+   "out": 2577,
+   "text": "ONE BONE",
+   "n_words": 2,
+   "emphasis": [
+    "BONE red",
+    "ONE BONE enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "ONE BONE",
+     "scale": 1.5,
+     "est_width_px": 539,
+     "words": [
+      {
+       "i": 112,
+       "text": "ONE",
+       "frame": 2475,
+       "t0": 41.267,
+       "red": false
+      },
+      {
+       "i": 113,
+       "text": "BONE",
+       "frame": 2504,
+       "t0": 41.755,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "sentence": 10,
+   "in": 2577,
+   "out": 2595,
+   "text": "HE HELD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE HELD",
+     "scale": 1.0,
+     "est_width_px": 301,
+     "words": [
+      {
+       "i": 114,
+       "text": "HE",
+       "frame": 2577,
+       "t0": 42.972,
+       "red": false
+      },
+      {
+       "i": 115,
+       "text": "HELD",
+       "frame": 2583,
+       "t0": 43.072,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "sentence": 10,
+   "in": 2595,
+   "out": 2612,
+   "text": "IT OUT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT OUT",
+     "scale": 1.0,
+     "est_width_px": 232,
+     "words": [
+      {
+       "i": 116,
+       "text": "IT",
+       "frame": 2595,
+       "t0": 43.272,
+       "red": false
+      },
+      {
+       "i": 117,
+       "text": "OUT",
+       "frame": 2603,
+       "t0": 43.392,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "sentence": 10,
+   "in": 2612,
+   "out": 2694,
+   "text": "WITH A SMILE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WITH A SMILE",
+     "scale": 1.0,
+     "est_width_px": 483,
+     "words": [
+      {
+       "i": 118,
+       "text": "WITH",
+       "frame": 2612,
+       "t0": 43.552,
+       "red": false
+      },
+      {
+       "i": 119,
+       "text": "A",
+       "frame": 2622,
+       "t0": 43.712,
+       "red": false
+      },
+      {
+       "i": 120,
+       "text": "SMILE",
+       "frame": 2625,
+       "t0": 43.765,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "sentence": 10,
+   "in": 2694,
+   "out": 2748,
+   "text": "AND THE DOG",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THE DOG",
+     "scale": 1.0,
+     "est_width_px": 484,
+     "words": [
+      {
+       "i": 121,
+       "text": "AND",
+       "frame": 2694,
+       "t0": 44.921,
+       "red": false
+      },
+      {
+       "i": 122,
+       "text": "THE",
+       "frame": 2701,
+       "t0": 45.041,
+       "red": false
+      },
+      {
+       "i": 123,
+       "text": "DOG",
+       "frame": 2712,
+       "t0": 45.21,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "sentence": 10,
+   "in": 2748,
+   "out": 2794,
+   "text": "BIT THE HAND",
+   "n_words": 3,
+   "emphasis": [
+    "BIT THE HAND enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "BIT THE HAND",
+     "scale": 1.5,
+     "est_width_px": 730,
+     "words": [
+      {
+       "i": 124,
+       "text": "BIT",
+       "frame": 2748,
+       "t0": 45.815,
+       "red": false
+      },
+      {
+       "i": 125,
+       "text": "THE",
+       "frame": 2762,
+       "t0": 46.056,
+       "red": false
+      },
+      {
+       "i": 126,
+       "text": "HAND",
+       "frame": 2770,
+       "t0": 46.181,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "sentence": 10,
+   "in": 2794,
+   "out": 2897,
+   "text": "THAT SAVED HIM",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THAT SAVED HIM",
+     "scale": 1.0,
+     "est_width_px": 580,
+     "words": [
+      {
+       "i": 127,
+       "text": "THAT",
+       "frame": 2794,
+       "t0": 46.575,
+       "red": false
+      },
+      {
+       "i": 128,
+       "text": "SAVED",
+       "frame": 2802,
+       "t0": 46.708,
+       "red": false
+      },
+      {
+       "i": 129,
+       "text": "HIM",
+       "frame": 2827,
+       "t0": 47.128,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "sentence": 11,
+   "in": 2897,
+   "out": 2952,
+   "text": "IN THAT MOMENT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IN THAT MOMENT",
+     "scale": 1.0,
+     "est_width_px": 596,
+     "words": [
+      {
+       "i": 130,
+       "text": "IN",
+       "frame": 2897,
+       "t0": 48.295,
+       "red": false
+      },
+      {
+       "i": 131,
+       "text": "THAT",
+       "frame": 2903,
+       "t0": 48.405,
+       "red": false
+      },
+      {
+       "i": 132,
+       "text": "MOMENT",
+       "frame": 2912,
+       "t0": 48.555,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "sentence": 11,
+   "in": 2952,
+   "out": 2971,
+   "text": "THE DOG",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE DOG",
+     "scale": 1.0,
+     "est_width_px": 311,
+     "words": [
+      {
+       "i": 133,
+       "text": "THE",
+       "frame": 2952,
+       "t0": 49.224,
+       "red": false
+      },
+      {
+       "i": 134,
+       "text": "DOG",
+       "frame": 2959,
+       "t0": 49.334,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "sentence": 11,
+   "in": 2971,
+   "out": 3013,
+   "text": "DIDN'T REMEMBER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DIDN'T REMEMBER",
+     "scale": 1.0,
+     "est_width_px": 630,
+     "words": [
+      {
+       "i": 135,
+       "text": "DIDN'T",
+       "frame": 2971,
+       "t0": 49.534,
+       "red": false
+      },
+      {
+       "i": 136,
+       "text": "REMEMBER",
+       "frame": 2990,
+       "t0": 49.844,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "sentence": 11,
+   "in": 3013,
+   "out": 3068,
+   "text": "THE RAIN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE RAIN",
+     "scale": 1.0,
+     "est_width_px": 325,
+     "words": [
+      {
+       "i": 137,
+       "text": "THE",
+       "frame": 3013,
+       "t0": 50.234,
+       "red": false
+      },
+      {
+       "i": 138,
+       "text": "RAIN",
+       "frame": 3022,
+       "t0": 50.384,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "sentence": 12,
+   "in": 3068,
+   "out": 3103,
+   "text": "HE DIDN'T REMEMBER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE DIDN'T REMEMBER",
+     "scale": 1.0,
+     "est_width_px": 746,
+     "words": [
+      {
+       "i": 139,
+       "text": "HE",
+       "frame": 3068,
+       "t0": 51.15,
+       "red": false
+      },
+      {
+       "i": 140,
+       "text": "DIDN'T",
+       "frame": 3073,
+       "t0": 51.23,
+       "red": false
+      },
+      {
+       "i": 141,
+       "text": "REMEMBER",
+       "frame": 3086,
+       "t0": 51.45,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "sentence": 12,
+   "in": 3103,
+   "out": 3160,
+   "text": "THE BREAD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE BREAD",
+     "scale": 1.0,
+     "est_width_px": 392,
+     "words": [
+      {
+       "i": 142,
+       "text": "THE",
+       "frame": 3103,
+       "t0": 51.74,
+       "red": false
+      },
+      {
+       "i": 143,
+       "text": "BREAD",
+       "frame": 3114,
+       "t0": 51.915,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "sentence": 13,
+   "in": 3160,
+   "out": 3202,
+   "text": "HE DIDN'T REMEMBER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE DIDN'T REMEMBER",
+     "scale": 1.0,
+     "est_width_px": 746,
+     "words": [
+      {
+       "i": 144,
+       "text": "HE",
+       "frame": 3160,
+       "t0": 52.68,
+       "red": false
+      },
+      {
+       "i": 145,
+       "text": "DIDN'T",
+       "frame": 3168,
+       "t0": 52.81,
+       "red": false
+      },
+      {
+       "i": 146,
+       "text": "REMEMBER",
+       "frame": 3181,
+       "t0": 53.04,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "sentence": 13,
+   "in": 3202,
+   "out": 3261,
+   "text": "A SINGLE NIGHT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A SINGLE NIGHT",
+     "scale": 1.0,
+     "est_width_px": 545,
+     "words": [
+      {
+       "i": 147,
+       "text": "A",
+       "frame": 3202,
+       "t0": 53.39,
+       "red": false
+      },
+      {
+       "i": 148,
+       "text": "SINGLE",
+       "frame": 3207,
+       "t0": 53.47,
+       "red": false
+      },
+      {
+       "i": 149,
+       "text": "NIGHT",
+       "frame": 3235,
+       "t0": 53.935,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "sentence": 13,
+   "in": 3261,
+   "out": 3332,
+   "text": "OF MEAT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "OF MEAT",
+     "scale": 1.0,
+     "est_width_px": 308,
+     "words": [
+      {
+       "i": 150,
+       "text": "OF",
+       "frame": 3261,
+       "t0": 54.36,
+       "red": false
+      },
+      {
+       "i": 151,
+       "text": "MEAT",
+       "frame": 3275,
+       "t0": 54.6,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "sentence": 14,
+   "in": 3332,
+   "out": 3392,
+   "text": "ONLY ONE THOUGHT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ONLY ONE THOUGHT",
+     "scale": 1.0,
+     "est_width_px": 695,
+     "words": [
+      {
+       "i": 152,
+       "text": "ONLY",
+       "frame": 3332,
+       "t0": 55.545,
+       "red": false
+      },
+      {
+       "i": 153,
+       "text": "ONE",
+       "frame": 3345,
+       "t0": 55.765,
+       "red": false
+      },
+      {
+       "i": 154,
+       "text": "THOUGHT",
+       "frame": 3368,
+       "t0": 56.155,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "sentence": 14,
+   "in": 3392,
+   "out": 3411,
+   "text": "WAS IN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WAS IN",
+     "scale": 1.0,
+     "est_width_px": 261,
+     "words": [
+      {
+       "i": 155,
+       "text": "WAS",
+       "frame": 3392,
+       "t0": 56.542,
+       "red": false
+      },
+      {
+       "i": 156,
+       "text": "IN",
+       "frame": 3401,
+       "t0": 56.705,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "sentence": 14,
+   "in": 3411,
+   "out": 3491,
+   "text": "HIS HEAD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIS HEAD",
+     "scale": 1.0,
+     "est_width_px": 331,
+     "words": [
+      {
+       "i": 157,
+       "text": "HIS",
+       "frame": 3411,
+       "t0": 56.865,
+       "red": false
+      },
+      {
+       "i": 158,
+       "text": "HEAD",
+       "frame": 3420,
+       "t0": 57.015,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "sentence": 15,
+   "in": 3491,
+   "out": 3515,
+   "text": "WHY DIDN'T",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WHY DIDN'T",
+     "scale": 1.0,
+     "est_width_px": 419,
+     "words": [
+      {
+       "i": 159,
+       "text": "WHY",
+       "frame": 3491,
+       "t0": 58.203,
+       "red": false
+      },
+      {
+       "i": 160,
+       "text": "DIDN'T",
+       "frame": 3500,
+       "t0": 58.353,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "sentence": 15,
+   "in": 3515,
+   "out": 3532,
+   "text": "I GET",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "I GET",
+     "scale": 1.0,
+     "est_width_px": 183,
+     "words": [
+      {
+       "i": 161,
+       "text": "I",
+       "frame": 3515,
+       "t0": 58.603,
+       "red": false
+      },
+      {
+       "i": 162,
+       "text": "GET",
+       "frame": 3521,
+       "t0": 58.703,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "sentence": 15,
+   "in": 3532,
+   "out": 3632,
+   "text": "MEAT TODAY",
+   "n_words": 2,
+   "emphasis": [
+    "MEAT red",
+    "MEAT TODAY enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "MEAT TODAY",
+     "scale": 1.5,
+     "est_width_px": 658,
+     "words": [
+      {
+       "i": 163,
+       "text": "MEAT",
+       "frame": 3532,
+       "t0": 58.877,
+       "red": true
+      },
+      {
+       "i": 164,
+       "text": "TODAY",
+       "frame": 3551,
+       "t0": 59.195,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "sentence": 16,
+   "in": 3632,
+   "out": 3682,
+   "text": "PSYCHOLOGISTS",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "PSYCHOLOGISTS",
+     "scale": 1.0,
+     "est_width_px": 544,
+     "words": [
+      {
+       "i": 165,
+       "text": "PSYCHOLOGISTS",
+       "frame": 3632,
+       "t0": 60.554,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "sentence": 16,
+   "in": 3682,
+   "out": 3714,
+   "text": "CALL THIS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "CALL THIS",
+     "scale": 1.0,
+     "est_width_px": 347,
+     "words": [
+      {
+       "i": 166,
+       "text": "CALL",
+       "frame": 3682,
+       "t0": 61.38,
+       "red": false
+      },
+      {
+       "i": 167,
+       "text": "THIS",
+       "frame": 3693,
+       "t0": 61.574,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "sentence": 16,
+   "in": 3714,
+   "out": 3832,
+   "text": "HEDONIC ADAPTATION",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HEDONIC ADAPTATION",
+     "scale": 1.0,
+     "est_width_px": 764,
+     "words": [
+      {
+       "i": 168,
+       "text": "HEDONIC",
+       "frame": 3714,
+       "t0": 61.922,
+       "red": false
+      },
+      {
+       "i": 169,
+       "text": "ADAPTATION",
+       "frame": 3750,
+       "t0": 62.514,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "sentence": 17,
+   "in": 3832,
+   "out": 3885,
+   "text": "AT THE START",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AT THE START",
+     "scale": 1.0,
+     "est_width_px": 479,
+     "words": [
+      {
+       "i": 170,
+       "text": "AT",
+       "frame": 3832,
+       "t0": 63.886,
+       "red": false
+      },
+      {
+       "i": 171,
+       "text": "THE",
+       "frame": 3839,
+       "t0": 63.999,
+       "red": false
+      },
+      {
+       "i": 172,
+       "text": "START",
+       "frame": 3843,
+       "t0": 64.06,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "sentence": 17,
+   "in": 3885,
+   "out": 3916,
+   "text": "EVERY BIT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY BIT",
+     "scale": 1.0,
+     "est_width_px": 353,
+     "words": [
+      {
+       "i": 173,
+       "text": "EVERY",
+       "frame": 3885,
+       "t0": 64.761,
+       "red": false
+      },
+      {
+       "i": 174,
+       "text": "BIT",
+       "frame": 3909,
+       "t0": 65.165,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "sentence": 17,
+   "in": 3916,
+   "out": 3948,
+   "text": "OF CARE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "OF CARE",
+     "scale": 1.0,
+     "est_width_px": 302,
+     "words": [
+      {
+       "i": 175,
+       "text": "OF",
+       "frame": 3916,
+       "t0": 65.281,
+       "red": false
+      },
+      {
+       "i": 176,
+       "text": "CARE",
+       "frame": 3927,
+       "t0": 65.47,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "sentence": 17,
+   "in": 3948,
+   "out": 3979,
+   "text": "FEELS LIKE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FEELS LIKE",
+     "scale": 1.0,
+     "est_width_px": 375,
+     "words": [
+      {
+       "i": 177,
+       "text": "FEELS",
+       "frame": 3948,
+       "t0": 65.811,
+       "red": false
+      },
+      {
+       "i": 178,
+       "text": "LIKE",
+       "frame": 3970,
+       "t0": 66.185,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "sentence": 17,
+   "in": 3979,
+   "out": 4044,
+   "text": "A GIFT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "A GIFT",
+     "scale": 1.0,
+     "est_width_px": 228,
+     "words": [
+      {
+       "i": 179,
+       "text": "A",
+       "frame": 3979,
+       "t0": 66.341,
+       "red": false
+      },
+      {
+       "i": 180,
+       "text": "GIFT",
+       "frame": 3991,
+       "t0": 66.536,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "sentence": 18,
+   "in": 4044,
+   "out": 4104,
+   "text": "EXTRA EFFORT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EXTRA EFFORT",
+     "scale": 1.0,
+     "est_width_px": 499,
+     "words": [
+      {
+       "i": 181,
+       "text": "EXTRA",
+       "frame": 4044,
+       "t0": 67.422,
+       "red": false
+      },
+      {
+       "i": 182,
+       "text": "EFFORT",
+       "frame": 4067,
+       "t0": 67.795,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "sentence": 18,
+   "in": 4104,
+   "out": 4166,
+   "text": "EXTRA LOVE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EXTRA LOVE",
+     "scale": 1.0,
+     "est_width_px": 420,
+     "words": [
+      {
+       "i": 183,
+       "text": "EXTRA",
+       "frame": 4104,
+       "t0": 68.414,
+       "red": false
+      },
+      {
+       "i": 184,
+       "text": "LOVE",
+       "frame": 4121,
+       "t0": 68.704,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "sentence": 18,
+   "in": 4166,
+   "out": 4266,
+   "text": "EXTRA TIME",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EXTRA TIME",
+     "scale": 1.0,
+     "est_width_px": 406,
+     "words": [
+      {
+       "i": 185,
+       "text": "EXTRA",
+       "frame": 4166,
+       "t0": 69.454,
+       "red": false
+      },
+      {
+       "i": 186,
+       "text": "TIME",
+       "frame": 4188,
+       "t0": 69.82,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "sentence": 19,
+   "in": 4266,
+   "out": 4324,
+   "text": "BUT SLOWLY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT SLOWLY",
+     "scale": 1.0,
+     "est_width_px": 437,
+     "words": [
+      {
+       "i": 187,
+       "text": "BUT",
+       "frame": 4266,
+       "t0": 71.112,
+       "red": false
+      },
+      {
+       "i": 188,
+       "text": "SLOWLY",
+       "frame": 4271,
+       "t0": 71.192,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "sentence": 19,
+   "in": 4324,
+   "out": 4369,
+   "text": "GIFTS BECOME",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GIFTS BECOME",
+     "scale": 1.0,
+     "est_width_px": 498,
+     "words": [
+      {
+       "i": 189,
+       "text": "GIFTS",
+       "frame": 4324,
+       "t0": 72.084,
+       "red": false
+      },
+      {
+       "i": 190,
+       "text": "BECOME",
+       "frame": 4342,
+       "t0": 72.379,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "sentence": 19,
+   "in": 4369,
+   "out": 4422,
+   "text": "NORMAL",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NORMAL",
+     "scale": 1.0,
+     "est_width_px": 295,
+     "words": [
+      {
+       "i": 191,
+       "text": "NORMAL",
+       "frame": 4369,
+       "t0": 72.834,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "sentence": 19,
+   "in": 4422,
+   "out": 4447,
+   "text": "AND NORMAL",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND NORMAL",
+     "scale": 1.0,
+     "est_width_px": 467,
+     "words": [
+      {
+       "i": 192,
+       "text": "AND",
+       "frame": 4422,
+       "t0": 73.724,
+       "red": false
+      },
+      {
+       "i": 193,
+       "text": "NORMAL",
+       "frame": 4430,
+       "t0": 73.844,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "sentence": 19,
+   "in": 4447,
+   "out": 4549,
+   "text": "BECOMES EXPECTED",
+   "n_words": 2,
+   "emphasis": [
+    "EXPECTED red"
+   ],
+   "lines": [
+    {
+     "text": "BECOMES EXPECTED",
+     "scale": 1.0,
+     "est_width_px": 693,
+     "words": [
+      {
+       "i": 194,
+       "text": "BECOMES",
+       "frame": 4447,
+       "t0": 74.13,
+       "red": false
+      },
+      {
+       "i": 195,
+       "text": "EXPECTED",
+       "frame": 4477,
+       "t0": 74.625,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 87,
+   "sentence": 20,
+   "in": 4593,
+   "out": 4646,
+   "text": "THEN ONE DAY",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEN ONE DAY",
+     "scale": 1.0,
+     "est_width_px": 515,
+     "words": [
+      {
+       "i": 196,
+       "text": "THEN",
+       "frame": 4593,
+       "t0": 76.56,
+       "red": false
+      },
+      {
+       "i": 197,
+       "text": "ONE",
+       "frame": 4601,
+       "t0": 76.7,
+       "red": false
+      },
+      {
+       "i": 198,
+       "text": "DAY",
+       "frame": 4617,
+       "t0": 76.96,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 88,
+   "sentence": 20,
+   "in": 4646,
+   "out": 4673,
+   "text": "YOU CAN ONLY",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU CAN ONLY",
+     "scale": 1.0,
+     "est_width_px": 515,
+     "words": [
+      {
+       "i": 199,
+       "text": "YOU",
+       "frame": 4646,
+       "t0": 77.445,
+       "red": false
+      },
+      {
+       "i": 200,
+       "text": "CAN",
+       "frame": 4652,
+       "t0": 77.555,
+       "red": false
+      },
+      {
+       "i": 201,
+       "text": "ONLY",
+       "frame": 4660,
+       "t0": 77.675,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 89,
+   "sentence": 20,
+   "in": 4673,
+   "out": 4780,
+   "text": "GIVE 80%",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GIVE 80%",
+     "scale": 1.0,
+     "est_width_px": 325,
+     "words": [
+      {
+       "i": 202,
+       "text": "GIVE",
+       "frame": 4673,
+       "t0": 77.895,
+       "red": false
+      },
+      {
+       "i": 203,
+       "text": "80%",
+       "frame": 4678,
+       "t0": 77.975,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 90,
+   "sentence": 20,
+   "in": 4780,
+   "out": 4817,
+   "text": "AND THEY DON'T SEE",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THEY DON'T SEE",
+     "scale": 1.0,
+     "est_width_px": 728,
+     "words": [
+      {
+       "i": 204,
+       "text": "AND",
+       "frame": 4780,
+       "t0": 79.682,
+       "red": false
+      },
+      {
+       "i": 205,
+       "text": "THEY",
+       "frame": 4785,
+       "t0": 79.762,
+       "red": false
+      },
+      {
+       "i": 206,
+       "text": "DON'T",
+       "frame": 4791,
+       "t0": 79.872,
+       "red": false
+      },
+      {
+       "i": 207,
+       "text": "SEE",
+       "frame": 4800,
+       "t0": 80.015,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 91,
+   "sentence": 20,
+   "in": 4817,
+   "out": 4861,
+   "text": "THE 80%",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE 80%",
+     "scale": 1.0,
+     "est_width_px": 300,
+     "words": [
+      {
+       "i": 208,
+       "text": "THE",
+       "frame": 4817,
+       "t0": 80.302,
+       "red": false
+      },
+      {
+       "i": 209,
+       "text": "80%",
+       "frame": 4822,
+       "t0": 80.375,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 92,
+   "sentence": 20,
+   "in": 4861,
+   "out": 4921,
+   "text": "YOU GAVE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU GAVE",
+     "scale": 1.0,
+     "est_width_px": 352,
+     "words": [
+      {
+       "i": 210,
+       "text": "YOU",
+       "frame": 4861,
+       "t0": 81.032,
+       "red": false
+      },
+      {
+       "i": 211,
+       "text": "GAVE",
+       "frame": 4871,
+       "t0": 81.202,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 93,
+   "sentence": 21,
+   "in": 4921,
+   "out": 4964,
+   "text": "THEY ONLY SEE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THEY ONLY SEE",
+     "scale": 1.0,
+     "est_width_px": 526,
+     "words": [
+      {
+       "i": 212,
+       "text": "THEY",
+       "frame": 4921,
+       "t0": 82.034,
+       "red": false
+      },
+      {
+       "i": 213,
+       "text": "ONLY",
+       "frame": 4928,
+       "t0": 82.144,
+       "red": false
+      },
+      {
+       "i": 214,
+       "text": "SEE",
+       "frame": 4947,
+       "t0": 82.464,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 94,
+   "sentence": 21,
+   "in": 4964,
+   "out": 5020,
+   "text": "THE 20%",
+   "n_words": 2,
+   "emphasis": [
+    "THE 20% enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "THE 20%",
+     "scale": 1.5,
+     "est_width_px": 438,
+     "words": [
+      {
+       "i": 215,
+       "text": "THE",
+       "frame": 4964,
+       "t0": 82.744,
+       "red": false
+      },
+      {
+       "i": 216,
+       "text": "20%",
+       "frame": 4977,
+       "t0": 82.961,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 95,
+   "sentence": 21,
+   "in": 5020,
+   "out": 5109,
+   "text": "YOU DIDN'T",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU DIDN'T",
+     "scale": 1.0,
+     "est_width_px": 397,
+     "words": [
+      {
+       "i": 217,
+       "text": "YOU",
+       "frame": 5020,
+       "t0": 83.684,
+       "red": false
+      },
+      {
+       "i": 218,
+       "text": "DIDN'T",
+       "frame": 5027,
+       "t0": 83.805,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "sentence": 22,
+   "in": 5109,
+   "out": 5144,
+   "text": "GIVING MORE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GIVING MORE",
+     "scale": 1.0,
+     "est_width_px": 457,
+     "words": [
+      {
+       "i": 219,
+       "text": "GIVING",
+       "frame": 5109,
+       "t0": 85.17,
+       "red": false
+      },
+      {
+       "i": 220,
+       "text": "MORE",
+       "frame": 5121,
+       "t0": 85.37,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 97,
+   "sentence": 22,
+   "in": 5144,
+   "out": 5172,
+   "text": "AND MORE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND MORE",
+     "scale": 1.0,
+     "est_width_px": 376,
+     "words": [
+      {
+       "i": 221,
+       "text": "AND",
+       "frame": 5144,
+       "t0": 85.75,
+       "red": false
+      },
+      {
+       "i": 222,
+       "text": "MORE",
+       "frame": 5152,
+       "t0": 85.89,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 98,
+   "sentence": 22,
+   "in": 5172,
+   "out": 5213,
+   "text": "DOESN'T ALWAYS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DOESN'T ALWAYS",
+     "scale": 1.0,
+     "est_width_px": 593,
+     "words": [
+      {
+       "i": 223,
+       "text": "DOESN'T",
+       "frame": 5172,
+       "t0": 86.21,
+       "red": false
+      },
+      {
+       "i": 224,
+       "text": "ALWAYS",
+       "frame": 5198,
+       "t0": 86.65,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 99,
+   "sentence": 22,
+   "in": 5213,
+   "out": 5296,
+   "text": "RAISE YOUR VALUE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "RAISE YOUR VALUE",
+     "scale": 1.0,
+     "est_width_px": 653,
+     "words": [
+      {
+       "i": 225,
+       "text": "RAISE",
+       "frame": 5213,
+       "t0": 86.9,
+       "red": false
+      },
+      {
+       "i": 226,
+       "text": "YOUR",
+       "frame": 5233,
+       "t0": 87.24,
+       "red": false
+      },
+      {
+       "i": 227,
+       "text": "VALUE",
+       "frame": 5241,
+       "t0": 87.37,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 100,
+   "sentence": 23,
+   "in": 5296,
+   "out": 5350,
+   "text": "SOMETIMES IT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "SOMETIMES IT",
+     "scale": 1.0,
+     "est_width_px": 478,
+     "words": [
+      {
+       "i": 228,
+       "text": "SOMETIMES",
+       "frame": 5296,
+       "t0": 88.291,
+       "red": false
+      },
+      {
+       "i": 229,
+       "text": "IT",
+       "frame": 5345,
+       "t0": 89.105,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 101,
+   "sentence": 23,
+   "in": 5350,
+   "out": 5394,
+   "text": "ONLY RAISES",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ONLY RAISES",
+     "scale": 1.0,
+     "est_width_px": 441,
+     "words": [
+      {
+       "i": 230,
+       "text": "ONLY",
+       "frame": 5350,
+       "t0": 89.19,
+       "red": false
+      },
+      {
+       "i": 231,
+       "text": "RAISES",
+       "frame": 5364,
+       "t0": 89.421,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 102,
+   "sentence": 23,
+   "in": 5394,
+   "out": 5516,
+   "text": "THEIR EXPECTATIONS",
+   "n_words": 2,
+   "emphasis": [
+    "EXPECTATIONS red"
+   ],
+   "lines": [
+    {
+     "text": "THEIR EXPECTATIONS",
+     "scale": 1.0,
+     "est_width_px": 717,
+     "words": [
+      {
+       "i": 232,
+       "text": "THEIR",
+       "frame": 5394,
+       "t0": 89.92,
+       "red": false
+      },
+      {
+       "i": 233,
+       "text": "EXPECTATIONS",
+       "frame": 5405,
+       "t0": 90.101,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 103,
+   "sentence": 24,
+   "in": 5516,
+   "out": 5580,
+   "text": "FOLLOW UNLEARN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOLLOW UNLEARN",
+     "scale": 1.0,
+     "est_width_px": 632,
+     "words": [
+      {
+       "i": 234,
+       "text": "FOLLOW",
+       "frame": 5516,
+       "t0": 91.944,
+       "red": false
+      },
+      {
+       "i": 235,
+       "text": "UNLEARN",
+       "frame": 5544,
+       "t0": 92.41,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 104,
+   "sentence": 24,
+   "in": 5580,
+   "out": 5609,
+   "text": "FOR MORE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR MORE",
+     "scale": 1.0,
+     "est_width_px": 364,
+     "words": [
+      {
+       "i": 236,
+       "text": "FOR",
+       "frame": 5580,
+       "t0": 93.024,
+       "red": false
+      },
+      {
+       "i": 237,
+       "text": "MORE",
+       "frame": 5594,
+       "t0": 93.254,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 105,
+   "sentence": 24,
+   "in": 5609,
+   "out": 5699,
+   "text": "STORIES LIKE THIS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STORIES LIKE THIS",
+     "scale": 1.0,
+     "est_width_px": 624,
+     "words": [
+      {
+       "i": 238,
+       "text": "STORIES",
+       "frame": 5609,
+       "t0": 93.494,
+       "red": false
+      },
+      {
+       "i": 239,
+       "text": "LIKE",
+       "frame": 5633,
+       "t0": 93.894,
+       "red": false
+      },
+      {
+       "i": 240,
+       "text": "THIS",
+       "frame": 5645,
+       "t0": 94.099,
+       "red": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

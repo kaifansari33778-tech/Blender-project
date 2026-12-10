@@ -6,11 +6,13 @@ import aio
 from faster_whisper import WhisperModel
 x,sr=aio.read("../narration.wav",16000)
 W=json.load(open(sys.argv[1])); OUT=sys.argv[2]; offs=[float(v) for v in sys.argv[3].split(",")]; ONLY=[int(v) for v in sys.argv[4].split(",")]
-HOMO={"youll":{"youll","you","yule","yall"},"four":{"four","for","4","fore"},"three":{"three","3","free"},"five":{"five","5"},"whos":{"whos","whose","who"},
-      "theyre":{"theyre","there","their","they"},"youre":{"youre","your","you","yore"},"unlearn":{"unlearn","unlearned","unlearning","learn"},"too":{"too","to","two","2"},
-      "a":{"a","uh","the"},"the":{"the","a"},"it":{"it"},"its":{"its","it's","it"},"are":{"are","our","r"},"for":{"for","four","4"},"ones":{"ones","once","one"},"chose":{"chose","choose","shows"},
-      "choose":{"choose","chose","chews"},"dont":{"dont","do"},"in":{"in","and"},"one":{"one","won","1"},"day":{"day","stay"},"sit":{"sit","set"},"thing":{"thing","sing"},
-      "who":{"who","whom"},"not":{"not","knot"},"more":{"more","moore"},"you":{"you","u","ya"},"your":{"your","youre","you"},"so":{"so","sew"},"at":{"at"},"and":{"and","an","in"}}
+HOMO={"a":{"a","uh","the"},"the":{"the","a"},"his":{"his","is"},"him":{"him","them","em","in"},"dogs":{"dogs","dog","dogs"},"and":{"and","an","in","n"},
+      "one":{"one","won","1"},"80":{"80","eighty","80s"},"20":{"20","twenty"},"he":{"he","hey"},"heres":{"heres","here","hears"},"its":{"its","it"},"it":{"it"},
+      "in":{"in","and"},"on":{"on"},"for":{"for","four","4"},"too":{"too","to","two"},"their":{"their","there","theyre"},"theyre":{"theyre","there","their"},
+      "you":{"you","u","ya"},"your":{"your","youre","you"},"unlearn":{"unlearn","unlearned","unlearning","learn"},"meat":{"meat","meet"},"bit":{"bit","bitten"},
+      "bite":{"bite","byte"},"right":{"right","write"},"rain":{"rain","reign"},"bread":{"bread","bred"},"tail":{"tail","tale"},"ate":{"ate","eight","8"},
+      "gave":{"gave"},"i":{"i","eye"},"that":{"that"},"by":{"by","buy","bye"},"so":{"so","sew"},"real":{"real","reel"},"bones":{"bones"},"was":{"was"},"didnt":{"didnt","didn"},
+      "night":{"night","knight"},"dont":{"dont","do"},"see":{"see","sea"},"its":{"its","it"},"more":{"more","moore"},"value":{"value"},"care":{"care"}}
 CH=json.load(open("chunks.json")); cend={}
 for (a,b),ws in zip(CH["chunks"],CH["ch_words"]):
     for i in ws: cend[i]=b

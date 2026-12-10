@@ -1,0 +1,111 @@
+{
+ "sections": [
+  [
+   "Hook: the bite",
+   1,
+   2
+  ],
+  [
+   "The turn: the part that hurts",
+   3,
+   3
+  ],
+  [
+   "Flashback: the rescue",
+   4,
+   6
+  ],
+  [
+   "Every evening, fresh meat",
+   7,
+   7
+  ],
+  [
+   "The money runs out: one bone",
+   8,
+   9
+  ],
+  [
+   "The second bite",
+   10,
+   10
+  ],
+  [
+   "He didn't remember",
+   11,
+   15
+  ],
+  [
+   "The lesson: hedonic adaptation",
+   16,
+   18
+  ],
+  [
+   "Gifts become expected",
+   19,
+   19
+  ],
+  [
+   "The 80 and the 20",
+   20,
+   21
+  ],
+  [
+   "The moral",
+   22,
+   23
+  ],
+  [
+   "Call to action (end card)",
+   24,
+   24
+  ]
+ ],
+ "sources": [
+  [
+   "A parable",
+   1,
+   14
+  ],
+  [
+   "Frederick & Loewenstein, 1999",
+   165,
+   186
+  ],
+  [
+   "Lucas et al., 2003",
+   187,
+   195
+  ],
+  [
+   "Kahneman & Tversky, 1979",
+   196,
+   211
+  ]
+ ],
+ "voice": [
+  "- Voice **v2 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched; decoded once to work/voice_48k.wav (48 kHz mono). v1 (the Editor's three beats only, 93.43 s) is kept as work/narration_v1.wav; nothing was measured on it (the forced alignment was stopped when the lead's pause list arrived, and every word time was made on v2).",
+  "- Raw recording: 92.447 s, -15.2 LUFS (as two-channel), true peak -0.5 dBTP, loudness range 3.6 LU, no clipped samples; pauses are gated to a -84 to -135 dB floor: no noise reduction needed.",
+  "- Chain (work/clean_chain.txt): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +6 dB, limiter -3 dB -> clean.wav; ten room-tone inserts (work/tighten.py) -> tight.wav; second gentle compressor 2.5:1 from -26 dB, +9.8 dB, limiter -3.2 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear** (work/loud.py). No speed change. Cross-correlation tight.wav vs narration.wav at seven points: 0 samples lag.",
+  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -1.7 dBTP, loudness range 2.7 LU**.",
+  "- No pause was shortened and nothing was cut. Each join is a 10 ms crossfade into a repeated 60 ms of room tone from the quietest point of that same pause (-85 to -101 dB), placed at least 60 ms before the next word; where a breath follows a word, the insert sits after the breath in the quiet before the next word. The tail is padded to 0.5 s after the last sound."
+ ],
+ "method": [
+  "- Text = the approved script (24 sentences, 240 words); both small.en transcripts of the locked file (with and without a prompt) match it word for word (the prompted pass repeats 'every' once and the unprompted pass adds a stray 'night,' in a pause; both ignored). 80% and 20% were aligned as 'eighty percent' / 'twenty percent' and mapped back to one caption word each.",
+  "- Every pause of 0.17 s or more was named by transcribing the clip on each side of it (work/edges.py, lesson 31); all 47 names agree with the script (the rough file's 'and | they' at 76.9 s is '80%, | and').",
+  "- Chunked forced alignment (small.en, faster-whisper find_alignment) between the 47 named pauses (work/chunks_auto.py maps each pause from clean.wav through the exact insert table, chunks.json); the first word of each chunk starts at the end of its silent run.",
+  "- Onsets snapped to the energy rise after a dip (work/snap.py); word ends from fix_ends.py (-50 dB for 80 ms), then end_trim.py.",
+  "- Front-cut test on every word 2-240 (lesson 29, work/frontstep.py, step_a.json): the clip is cut at the start + 0, 20, 40 ... 160 ms; the first clip that opens on the word sets the start (minus 10 ms). Then a spectrogram check (work/specs/) of the words flagged by the scan (work/scan.py) and the hand cases listed in work/mkmanual.py.",
+  "- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early.",
+  "- The front-cut test only catches EARLY starts: whisper drops the fragment of the previous word, so a late start also 'passes' (step_b.json: from t0-0.10 s nearly every clip still passed). So every word was also read on 1.6 s spectrogram strips of the whole file (work/review.py, specs/rev/r0-r14.png) plus a closure scan (work/closures.py): 41 starts were set by hand (mkmanual.py), among them both 'bit's (220 and 270 ms early, on 'dog'), 'bone' x2, 'lying', 'every bit', 'Sometimes, it' (350 ms early), and the two '80%' (260 and 105 ms late) and 'see' (125 ms late)."
+ ],
+ "listen": [
+  "- The ten inserted pauses (table above), most of all the 1.2 s beat after 'expected.', the 0.96 s after 'out.' and the beat before 'Why didn't I get meat today?': natural, or held dead air? Each is room tone at -85 to -101 dB.",
+  "- After 'gift.' (+0.10 s) the insert sits right after an exhale tail (tone -85 dB): listen for a step in the background there.",
+  "- Any click or thump at the ten joins (10 ms crossfades).",
+  "- Sibilance on 'skin', 'single', 'still', 'Psychologists', 'Sometimes', 'expectations', 'stories' after the de-esser and two compressors: harsh or lisping?",
+  "- Overall tone after about +16 dB of compression and gain: pumping, or breaths too loud in the pauses?",
+  "- 'UNLEARN' in the call to action: the timing puts it at the clear break after 'Follow'; confirm the caption lands on it.",
+  "Listen once on the phone speaker and once on earbuds."
+ ]
+}

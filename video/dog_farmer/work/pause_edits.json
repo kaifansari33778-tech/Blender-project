@@ -31,10 +31,10 @@
   },
   {
    "raw_t": 8.17,
-   "kind": "sentence, into the turn",
+   "kind": "sentence, into the turn + Memer P1 (+0.18): the blow on the hand holds",
    "between": "hand. | But",
    "was": 0.705,
-   "now": 0.705
+   "now": 0.885
   },
   {
    "raw_t": 10.2,
@@ -122,10 +122,10 @@
   },
   {
    "raw_t": 32.23,
-   "kind": "section: the money runs out",
+   "kind": "section: the money runs out + Memer P2 (+0.10): the nose-push and look up land",
    "between": "all. | Then,",
    "was": 0.79,
-   "now": 0.79
+   "now": 0.89
   },
   {
    "raw_t": 33.15,
@@ -143,10 +143,10 @@
   },
   {
    "raw_t": 35.6,
-   "kind": "sentence",
+   "kind": "sentence + Memer P3 (+0.35, lead): the coin settles, the one-eye peer holds (gag fills the gap: over the 0.9 s line)",
    "between": "out. | The",
    "was": 0.61,
-   "now": 0.61
+   "now": 0.96
   },
   {
    "raw_t": 37.96,
@@ -164,10 +164,10 @@
   },
   {
    "raw_t": 41.39,
-   "kind": "sentence",
+   "kind": "sentence + Memer (+0.14, sincere): the one bone is seen before the smile",
    "between": "bone. | He",
    "was": 0.73,
-   "now": 0.73
+   "now": 0.87
   },
   {
    "raw_t": 43.38,
@@ -241,10 +241,10 @@
   },
   {
    "raw_t": 65.7,
-   "kind": "sentence",
+   "kind": "sentence + Memer P4 (+0.10): the gasp holds",
    "between": "gift. | Extra",
    "was": 0.385,
-   "now": 0.385
+   "now": 0.485
   },
   {
    "raw_t": 66.78,
@@ -262,10 +262,10 @@
   },
   {
    "raw_t": 69.09,
-   "kind": "sentence",
+   "kind": "sentence + Memer P5 (+0.12): the jolt awake and the stir",
    "between": "time. | But",
    "was": 0.73,
-   "now": 0.73
+   "now": 0.85
   },
   {
    "raw_t": 70.31,
@@ -283,10 +283,10 @@
   },
   {
    "raw_t": 74.03,
-   "kind": "sentence",
+   "kind": "LEAD BEAT 1.2 s, Memer P7: the breath before the sincere 'Then one day' (exception to the 0.9 s ceiling)",
    "between": "expected. | Then",
    "was": 0.645,
-   "now": 0.645
+   "now": 1.2
   },
   {
    "raw_t": 75.14,
@@ -340,15 +340,57 @@
   },
   {
    "kind": "insert",
+   "raw_s": 8.43,
+   "len_s": 0.18,
+   "tight_s": 8.745
+  },
+  {
+   "kind": "insert",
    "raw_s": 10.435,
    "len_s": 0.145,
-   "tight_s": 10.75
+   "tight_s": 10.93
+  },
+  {
+   "kind": "insert",
+   "raw_s": 32.385,
+   "len_s": 0.1,
+   "tight_s": 33.025
+  },
+  {
+   "kind": "insert",
+   "raw_s": 35.83,
+   "len_s": 0.35,
+   "tight_s": 36.57
+  },
+  {
+   "kind": "insert",
+   "raw_s": 41.65,
+   "len_s": 0.14,
+   "tight_s": 42.74
   },
   {
    "kind": "insert",
    "raw_s": 56.705,
    "len_s": 0.21,
-   "tight_s": 57.165
+   "tight_s": 57.935
+  },
+  {
+   "kind": "insert",
+   "raw_s": 65.825,
+   "len_s": 0.1,
+   "tight_s": 67.265
+  },
+  {
+   "kind": "insert",
+   "raw_s": 69.385,
+   "len_s": 0.12,
+   "tight_s": 70.925
+  },
+  {
+   "kind": "insert",
+   "raw_s": 74.29,
+   "len_s": 0.555,
+   "tight_s": 75.95
   }
  ]
 }

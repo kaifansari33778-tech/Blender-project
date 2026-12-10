@@ -1,0 +1,240 @@
+  1 s1  A            -3.31  -11.2 dB   113 Hz 0.10 s 
+  2 s1  farmer        2.78   -9.3 dB   193 Hz 0.43 s *
+  3 s1  threw        -0.43   -9.7 dB   119 Hz 0.28 s 
+  4 s1  a            -2.03  -10.5 dB   107 Hz 0.23 s 
+  5 s1  bone          1.31   -8.4 dB   128 Hz 0.24 s 
+  6 s1  into          2.12   -8.9 dB   174 Hz 0.29 s *
+  7 s1  his          -2.27  -10.5 dB    89 Hz 0.26 s 
+  8 s1  dog's        -0.75   -9.6 dB    82 Hz 0.40 s 
+  9 s1  cage,         0.85  -10.5 dB  None Hz 0.65 s 
+ 10 s1  and           0.14   -8.5 dB   112 Hz 0.12 s 
+ 11 s1  the          -1.91  -10.1 dB   107 Hz 0.15 s 
+ 12 s1  dog           0.17  -10.4 dB   144 Hz 0.43 s 
+ 13 s1  bit           1.08   -9.3 dB   182 Hz 0.14 s 
+ 14 s1  him.          2.25   -9.2 dB   187 Hz 0.32 s *
+ 15 s2  Not           0.40   -8.1 dB  None Hz 0.16 s 
+ 16 s2  a             2.06   -8.0 dB   233 Hz 0.12 s *
+ 17 s2  warning,      2.29   -8.5 dB   198 Hz 0.50 s *
+ 18 s2  a            -4.62  -12.4 dB   109 Hz 0.10 s 
+ 19 s2  real          1.01   -8.2 dB   154 Hz 0.43 s 
+ 20 s2  bite,        -1.62  -11.2 dB   128 Hz 0.50 s 
+ 21 s2  right        -0.51  -10.0 dB   169 Hz 0.27 s 
+ 22 s2  on            0.79   -8.7 dB   198 Hz 0.17 s 
+ 23 s2  his          -1.03   -9.5 dB   157 Hz 0.14 s 
+ 24 s2  hand.         1.23   -9.9 dB   188 Hz 0.55 s 
+ 25 s3  But           0.44   -8.6 dB  None Hz 0.08 s 
+ 26 s3  here's        1.22   -8.6 dB   156 Hz 0.28 s 
+ 27 s3  the          -0.41  -10.4 dB  None Hz 0.14 s 
+ 28 s3  part         -0.28  -10.9 dB  None Hz 0.24 s 
+ 29 s3  that         -2.37  -13.7 dB  None Hz 0.12 s 
+ 30 s3  hurts.        1.41  -10.5 dB  None Hz 0.61 s 
+ 31 s4  One           3.31   -8.2 dB   172 Hz 0.25 s *
+ 32 s4  month         1.71   -9.8 dB   163 Hz 0.18 s *
+ 33 s4  earlier,      2.46  -10.3 dB   148 Hz 0.52 s *
+ 34 s4  that         -0.48  -10.4 dB  None Hz 0.13 s 
+ 35 s4  same          0.94  -10.2 dB   126 Hz 0.37 s 
+ 36 s4  dog           1.22  -10.1 dB   124 Hz 0.43 s 
+ 37 s4  was           1.01  -10.4 dB   133 Hz 0.34 s 
+ 38 s4  dying,        0.76  -11.4 dB  None Hz 0.51 s 
+ 39 s4  skin          1.60   -9.0 dB   124 Hz 0.38 s *
+ 40 s4  and           0.65   -9.9 dB   130 Hz 0.23 s 
+ 41 s4  bones,        0.14  -11.0 dB    90 Hz 0.59 s 
+ 42 s4  lying         1.32   -9.0 dB   124 Hz 0.32 s 
+ 43 s4  in            0.01  -10.2 dB   123 Hz 0.20 s 
+ 44 s4  the          -1.31  -10.6 dB   103 Hz 0.12 s 
+ 45 s4  rain         -0.94  -10.9 dB    98 Hz 0.29 s 
+ 46 s4  by           -3.88  -16.3 dB  None Hz 0.11 s 
+ 47 s4  the          -2.39  -13.8 dB  None Hz 0.12 s 
+ 48 s4  side         -1.37  -11.1 dB    85 Hz 0.32 s 
+ 49 s4  of           -2.81  -11.8 dB    81 Hz 0.13 s 
+ 50 s4  the          -2.57  -13.7 dB  None Hz 0.08 s 
+ 51 s4  road.         0.61  -10.9 dB  None Hz 0.42 s 
+ 52 s5  The          -1.83  -11.1 dB  None Hz 0.04 s 
+ 53 s5  farmer        3.12   -9.7 dB   163 Hz 0.46 s *
+ 54 s5  picked       -0.31  -10.9 dB   135 Hz 0.25 s 
+ 55 s5  him           2.09   -8.7 dB   158 Hz 0.12 s *
+ 56 s5  up,           0.03  -12.1 dB   166 Hz 0.32 s 
+ 57 s5  carried       0.35  -10.7 dB   139 Hz 0.29 s 
+ 58 s5  him           0.81   -9.6 dB   145 Hz 0.13 s 
+ 59 s5  home,         0.37   -9.9 dB   101 Hz 0.41 s 
+ 60 s5  and          -0.34   -8.8 dB    93 Hz 0.12 s 
+ 61 s5  gave         -1.55  -10.4 dB    93 Hz 0.19 s 
+ 62 s5  him          -1.83  -10.6 dB    97 Hz 0.17 s 
+ 63 s5  bread.       -0.91  -11.4 dB   110 Hz 0.40 s 
+ 64 s6  He            0.59   -9.0 dB   109 Hz 0.13 s 
+ 65 s6  saved         1.19  -10.1 dB   119 Hz 0.40 s 
+ 66 s6  his          -1.93   -9.9 dB    91 Hz 0.19 s 
+ 67 s6  life.         0.16  -11.3 dB   115 Hz 0.60 s 
+ 68 s7  From         -0.65   -8.7 dB   102 Hz 0.15 s 
+ 69 s7  that          0.34  -10.0 dB   168 Hz 0.21 s 
+ 70 s7  day           1.52   -7.9 dB   174 Hz 0.19 s *
+ 71 s7  on,          -0.55  -12.3 dB  None Hz 0.37 s 
+ 72 s7  every         1.47   -9.3 dB   172 Hz 0.35 s 
+ 73 s7  single        0.33   -9.8 dB   140 Hz 0.31 s 
+ 74 s7  evening,      2.17   -9.4 dB   129 Hz 0.69 s *
+ 75 s7  the          -1.14  -10.9 dB  None Hz 0.08 s 
+ 76 s7  farmer       -0.15  -11.1 dB   128 Hz 0.40 s 
+ 77 s7  brought      -1.46  -10.5 dB    96 Hz 0.22 s 
+ 78 s7  him          -1.20   -9.6 dB    91 Hz 0.18 s 
+ 79 s7  fresh         0.17  -11.5 dB  None Hz 0.42 s 
+ 80 s7  meat,         3.11  -10.5 dB   276 Hz 0.38 s *
+ 81 s7  and          -1.22  -11.4 dB  None Hz 0.12 s 
+ 82 s7  every         3.61   -8.8 dB   256 Hz 0.37 s *
+ 83 s7  evening,      2.15   -9.5 dB   176 Hz 0.49 s *
+ 84 s7  the          -1.62  -11.9 dB  None Hz 0.10 s 
+ 85 s7  dog          -1.66  -11.9 dB   108 Hz 0.28 s 
+ 86 s7  wagged        0.10  -11.4 dB   130 Hz 0.48 s 
+ 87 s7  his           0.58   -8.6 dB   143 Hz 0.22 s 
+ 88 s7  tail         -1.39  -11.4 dB   107 Hz 0.28 s 
+ 89 s7  and          -0.83  -13.9 dB   162 Hz 0.44 s 
+ 90 s7  ate          -0.34  -10.5 dB   158 Hz 0.18 s 
+ 91 s7  it           -0.11  -10.3 dB   163 Hz 0.17 s 
+ 92 s7  all.         -3.24  -16.7 dB  None Hz 0.31 s 
+ 93 s8  Then,         2.51   -8.9 dB   141 Hz 0.61 s *
+ 94 s8  one           0.47   -9.3 dB   128 Hz 0.27 s 
+ 95 s8  bad          -0.20   -9.6 dB   122 Hz 0.19 s 
+ 96 s8  month,        3.46   -9.5 dB   166 Hz 0.62 s *
+ 97 s8  the          -1.99  -10.0 dB    95 Hz 0.08 s 
+ 98 s8  money        -0.88   -9.4 dB   102 Hz 0.23 s 
+ 99 s8  ran          -1.52  -15.0 dB   136 Hz 0.24 s 
+100 s8  out.         -1.84  -15.6 dB  None Hz 0.32 s 
+101 s9  The          -1.27  -11.2 dB  None Hz 0.07 s 
+102 s9  farmer        0.40  -10.0 dB   133 Hz 0.35 s 
+103 s9  couldn't      0.73   -8.4 dB   130 Hz 0.26 s 
+104 s9  afford        0.49   -9.8 dB   136 Hz 0.33 s 
+105 s9  meat          0.66   -9.9 dB   160 Hz 0.23 s 
+106 s9  anymore,     -1.57  -16.0 dB  None Hz 0.59 s 
+107 s9  but          -1.06   -9.8 dB   111 Hz 0.11 s 
+108 s9  he           -3.31  -13.8 dB   107 Hz 0.07 s 
+109 s9  still         2.69  -10.1 dB   232 Hz 0.29 s *
+110 s9  found         1.98   -8.5 dB   171 Hz 0.32 s *
+111 s9  something,    0.85  -10.6 dB   121 Hz 0.63 s 
+112 s9  one           0.51   -9.9 dB   115 Hz 0.49 s 
+113 s9  bone.        -1.10  -11.3 dB    83 Hz 0.47 s 
+114 s10 He           -0.95   -9.9 dB    98 Hz 0.10 s 
+115 s10 held          0.90   -9.6 dB   127 Hz 0.20 s 
+116 s10 it            1.04   -9.0 dB   131 Hz 0.12 s 
+117 s10 out          -0.80  -10.6 dB   104 Hz 0.16 s 
+118 s10 with         -1.73  -11.9 dB   100 Hz 0.16 s 
+119 s10 a            -1.52  -10.7 dB   100 Hz 0.05 s 
+120 s10 smile,        4.53   -9.3 dB   169 Hz 0.58 s *
+121 s10 and           1.71   -9.7 dB   157 Hz 0.12 s *
+122 s10 the          -1.30  -12.5 dB  None Hz 0.17 s 
+123 s10 dog           0.44  -11.4 dB   105 Hz 0.54 s 
+124 s10 bit           0.01  -10.3 dB   118 Hz 0.17 s 
+125 s10 the           0.66   -9.4 dB   127 Hz 0.12 s 
+126 s10 hand         -0.85  -11.1 dB    86 Hz 0.39 s 
+127 s10 that         -0.64  -11.1 dB  None Hz 0.13 s 
+128 s10 saved         1.46   -9.7 dB  None Hz 0.42 s 
+129 s10 him.         -2.96  -16.4 dB  None Hz 0.29 s 
+130 s11 In           -0.99   -8.7 dB   105 Hz 0.11 s 
+131 s11 that          0.09  -10.5 dB   168 Hz 0.15 s 
+132 s11 moment,       1.99   -9.3 dB   151 Hz 0.54 s *
+133 s11 the          -1.59   -9.4 dB    98 Hz 0.11 s 
+134 s11 dog           1.51   -9.2 dB   182 Hz 0.20 s *
+135 s11 didn't        2.30   -7.7 dB   162 Hz 0.31 s *
+136 s11 remember      0.73   -9.4 dB   133 Hz 0.39 s 
+137 s11 the          -2.86  -13.7 dB  None Hz 0.15 s 
+138 s11 rain.        -1.18  -11.2 dB    93 Hz 0.50 s 
+139 s12 He           -1.44   -9.1 dB   115 Hz 0.08 s 
+140 s12 didn't        1.94   -8.9 dB   153 Hz 0.22 s *
+141 s12 remember      0.48   -9.4 dB   133 Hz 0.29 s 
+142 s12 the          -3.09  -10.8 dB   120 Hz 0.17 s 
+143 s12 bread.        2.11   -9.8 dB   157 Hz 0.42 s *
+144 s13 He           -0.45   -8.4 dB   160 Hz 0.13 s 
+145 s13 didn't        0.65   -8.4 dB   203 Hz 0.23 s 
+146 s13 remember     -0.01   -9.7 dB   144 Hz 0.35 s 
+147 s13 a            -3.50  -17.1 dB  None Hz 0.08 s 
+148 s13 single        0.73   -9.7 dB   155 Hz 0.47 s 
+149 s13 night         0.43   -9.7 dB   148 Hz 0.42 s 
+150 s13 of            1.43  -12.4 dB   356 Hz 0.24 s 
+151 s13 meat.         0.72   -9.3 dB   160 Hz 0.42 s 
+152 s14 Only          0.12  -10.0 dB   100 Hz 0.22 s 
+153 s14 one           3.19   -9.7 dB   140 Hz 0.39 s *
+154 s14 thought       2.27  -10.4 dB   136 Hz 0.39 s *
+155 s14 was          -1.57  -11.9 dB  None Hz 0.16 s 
+156 s14 in           -1.22  -11.5 dB  None Hz 0.16 s 
+157 s14 his          -1.65  -10.5 dB    80 Hz 0.15 s 
+158 s14 head.        -1.13  -12.7 dB  None Hz 0.34 s 
+159 s15 Why          -1.88   -9.0 dB   163 Hz 0.15 s 
+160 s15 didn't        1.10   -9.1 dB   230 Hz 0.25 s 
+161 s15 I            -0.07   -8.8 dB   213 Hz 0.10 s 
+162 s15 get           0.05   -8.4 dB   193 Hz 0.17 s 
+163 s15 meat          1.65   -9.2 dB   236 Hz 0.32 s *
+164 s15 today?       -0.86  -11.4 dB  None Hz 0.47 s 
+165 s16 Psychologists  3.91   -7.4 dB   216 Hz 0.83 s *
+166 s16 call         -2.34   -9.7 dB   100 Hz 0.19 s 
+167 s16 this         -1.85   -9.5 dB    97 Hz 0.35 s 
+168 s16 hedonic      -0.32   -9.7 dB   150 Hz 0.59 s 
+169 s16 adaptation.   0.61  -10.5 dB   193 Hz 0.89 s 
+170 s17 At           -2.78  -13.4 dB  None Hz 0.11 s 
+171 s17 the          -1.34  -10.2 dB   113 Hz 0.06 s 
+172 s17 start,        4.99   -7.8 dB   207 Hz 0.60 s *
+173 s17 every         2.52   -9.4 dB   183 Hz 0.40 s *
+174 s17 bit           0.40   -8.6 dB   129 Hz 0.12 s 
+175 s17 of           -0.41  -10.0 dB   120 Hz 0.19 s 
+176 s17 care         -0.48  -10.5 dB   107 Hz 0.34 s 
+177 s17 feels         0.39   -9.3 dB   102 Hz 0.37 s 
+178 s17 like         -2.66  -11.8 dB    85 Hz 0.16 s 
+179 s17 a            -1.15  -11.5 dB  None Hz 0.20 s 
+180 s17 gift.         0.50  -10.6 dB  None Hz 0.44 s 
+181 s18 Extra         2.71   -9.2 dB   296 Hz 0.37 s *
+182 s18 effort,      -1.60  -12.5 dB   121 Hz 0.52 s 
+183 s18 extra         0.31   -8.8 dB   153 Hz 0.29 s 
+184 s18 love,         0.65  -10.8 dB   140 Hz 0.64 s 
+185 s18 extra        -0.74  -10.1 dB   119 Hz 0.37 s 
+186 s18 time.        -1.34  -11.9 dB    98 Hz 0.55 s 
+187 s19 But          -0.40   -9.1 dB  None Hz 0.08 s 
+188 s19 slowly,       3.06   -8.9 dB   192 Hz 0.71 s *
+189 s19 gifts         1.23   -7.8 dB   160 Hz 0.29 s 
+190 s19 become       -0.21   -9.4 dB   122 Hz 0.46 s 
+191 s19 normal,      -0.05  -10.3 dB   131 Hz 0.55 s 
+192 s19 and          -1.37  -11.7 dB  None Hz 0.12 s 
+193 s19 normal        0.71   -9.1 dB   161 Hz 0.29 s 
+194 s19 becomes      -4.75  -16.5 dB    93 Hz 0.24 s 
+195 s19 expected.     1.77  -10.1 dB   160 Hz 0.80 s *
+196 s20 Then          0.67   -9.9 dB   159 Hz 0.14 s 
+197 s20 one           1.18   -9.7 dB   163 Hz 0.26 s 
+198 s20 day,         -0.68   -9.9 dB    89 Hz 0.40 s 
+199 s20 you          -1.07   -9.6 dB    92 Hz 0.11 s 
+200 s20 can          -0.92   -9.7 dB   100 Hz 0.12 s 
+201 s20 only          0.21  -10.1 dB   142 Hz 0.22 s 
+202 s20 give         -3.70  -14.2 dB   124 Hz 0.08 s 
+203 s20 80%,          2.34   -9.1 dB   106 Hz 1.21 s *
+204 s20 and          -1.33   -9.6 dB    85 Hz 0.08 s 
+205 s20 they          1.68   -9.1 dB   177 Hz 0.11 s *
+206 s20 don't         1.98   -8.8 dB   178 Hz 0.14 s *
+207 s20 see           1.81  -10.0 dB   191 Hz 0.29 s *
+208 s20 the           0.03   -9.5 dB  None Hz 0.07 s 
+209 s20 80%          -0.19  -10.5 dB   100 Hz 0.66 s 
+210 s20 you          -2.07  -12.6 dB  None Hz 0.17 s 
+211 s20 gave.         0.07  -10.8 dB   126 Hz 0.56 s 
+212 s21 They         -0.49  -10.6 dB  None Hz 0.11 s 
+213 s21 only          0.63  -10.7 dB   134 Hz 0.32 s 
+214 s21 see           0.10  -10.5 dB   120 Hz 0.28 s 
+215 s21 the          -1.62  -11.7 dB    98 Hz 0.22 s 
+216 s21 20%           3.52   -9.7 dB   165 Hz 0.72 s *
+217 s21 you          -2.91  -14.9 dB  None Hz 0.12 s 
+218 s21 didn't.       0.77   -9.2 dB    87 Hz 0.66 s 
+219 s22 Giving        3.17   -8.3 dB   183 Hz 0.20 s *
+220 s22 more          2.86   -9.4 dB   172 Hz 0.38 s *
+221 s22 and          -1.16  -10.8 dB   128 Hz 0.14 s 
+222 s22 more         -0.25  -10.3 dB   115 Hz 0.32 s 
+223 s22 doesn't      -3.34  -13.3 dB   123 Hz 0.13 s 
+224 s22 always        0.42   -9.9 dB   135 Hz 0.25 s 
+225 s22 raise         0.10  -10.1 dB   117 Hz 0.34 s 
+226 s22 your         -2.11  -10.4 dB    94 Hz 0.13 s 
+227 s22 value.        0.31  -10.8 dB   109 Hz 0.53 s 
+228 s23 Sometimes,    4.48   -8.5 dB   172 Hz 0.81 s *
+229 s23 it           -1.39  -11.1 dB  None Hz 0.09 s 
+230 s23 only          0.04  -10.3 dB   127 Hz 0.23 s 
+231 s23 raises       -0.06  -10.4 dB   110 Hz 0.50 s 
+232 s23 their        -2.41  -11.3 dB    86 Hz 0.18 s 
+233 s23 expectations. -0.67  -11.3 dB    87 Hz 1.02 s 
+234 s24 Follow        3.52   -8.9 dB   188 Hz 0.47 s *
+235 s24 UNLEARN       0.90  -10.4 dB   128 Hz 0.61 s 
+236 s24 for          -1.41  -10.4 dB   117 Hz 0.23 s 
+237 s24 more         -0.16  -10.1 dB   142 Hz 0.24 s 
+238 s24 stories      -0.07  -11.1 dB  None Hz 0.40 s 
+239 s24 like         -2.96  -13.7 dB  None Hz 0.20 s 
+240 s24 this.         0.17  -10.9 dB  None Hz 0.42 s 

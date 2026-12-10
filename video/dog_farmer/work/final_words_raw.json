@@ -1,0 +1,3362 @@
+[
+{
+"i": 1,
+"w": "A",
+"s": 1,
+"t0": 0.0,
+"src": "acoustic onset (end of the silent run)",
+"fa": -0.3,
+"asr": [
+0.0,
+0.0
+],
+"dis": 0.3,
+"t1": 0.1
+},
+{
+"i": 2,
+"w": "farmer",
+"s": 1,
+"t0": 0.1,
+"src": "forced alignment (small.en, chunked)",
+"fa": 0.1,
+"asr": [
+0.16,
+0.16
+],
+"dis": 0.06,
+"t1": 0.48
+},
+{
+"i": 3,
+"w": "threw",
+"s": 1,
+"t0": 0.48,
+"src": "forced alignment (small.en, chunked)",
+"fa": 0.48,
+"asr": [
+0.48,
+0.48
+],
+"dis": 0.0,
+"t1": 0.8
+},
+{
+"i": 4,
+"w": "a",
+"s": 1,
+"t0": 0.8,
+"src": "forced alignment (small.en, chunked)",
+"fa": 0.8,
+"asr": [
+0.82,
+0.82
+],
+"dis": 0.02,
+"t1": 0.94
+},
+{
+"i": 5,
+"w": "bone",
+"s": 1,
+"t0": 0.94,
+"src": "forced alignment (small.en, chunked)",
+"fa": 0.94,
+"asr": [
+0.98,
+0.98
+],
+"dis": 0.04,
+"t1": 1.28
+},
+{
+"i": 6,
+"w": "into",
+"s": 1,
+"t0": 1.28,
+"src": "forced alignment (small.en, chunked)",
+"fa": 1.28,
+"asr": [
+1.28,
+1.28
+],
+"dis": 0.0,
+"t1": 1.6
+},
+{
+"i": 7,
+"w": "his",
+"s": 1,
+"t0": 1.6,
+"src": "forced alignment (small.en, chunked)",
+"fa": 1.6,
+"asr": [
+1.6,
+1.6
+],
+"dis": 0.0,
+"t1": 1.8
+},
+{
+"i": 8,
+"w": "dog's",
+"s": 1,
+"t0": 1.8,
+"src": "forced alignment (small.en, chunked)",
+"fa": 1.8,
+"asr": [
+1.8,
+1.8
+],
+"dis": 0.0,
+"t1": 2.22
+},
+{
+"i": 9,
+"w": "cage,",
+"s": 1,
+"t0": 2.22,
+"src": "forced alignment (small.en, chunked)",
+"fa": 2.22,
+"asr": [
+2.24,
+2.24
+],
+"dis": 0.02,
+"t1": 2.823
+},
+{
+"i": 10,
+"w": "and",
+"s": 1,
+"t0": 3.051,
+"src": "acoustic onset (end of the silent run)",
+"fa": 2.731,
+"asr": [
+2.96,
+2.96
+],
+"dis": 0.229,
+"t1": 3.171
+},
+{
+"i": 11,
+"w": "the",
+"s": 1,
+"t0": 3.171,
+"src": "forced alignment (small.en, chunked)",
+"fa": 3.171,
+"asr": [
+3.16,
+3.16
+],
+"dis": 0.011,
+"t1": 3.271
+},
+{
+"i": 12,
+"w": "dog",
+"s": 1,
+"t0": 3.271,
+"src": "forced alignment (small.en, chunked)",
+"fa": 3.271,
+"asr": [
+3.28,
+3.28
+],
+"dis": 0.009,
+"t1": 3.531
+},
+{
+"i": 13,
+"w": "bit",
+"s": 1,
+"t0": 3.531,
+"src": "forced alignment (small.en, chunked)",
+"fa": 3.531,
+"asr": [
+3.56,
+3.56
+],
+"dis": 0.029,
+"t1": 3.891
+},
+{
+"i": 14,
+"w": "him.",
+"s": 1,
+"t0": 3.891,
+"src": "forced alignment (small.en, chunked)",
+"fa": 3.891,
+"asr": [
+3.88,
+3.88
+],
+"dis": 0.011,
+"t1": 4.184
+},
+{
+"i": 15,
+"w": "Not",
+"s": 2,
+"t0": 4.901,
+"src": "acoustic onset (end of the silent run)",
+"fa": 4.581,
+"asr": [
+4.8,
+4.8
+],
+"dis": 0.219,
+"t1": 5.061
+},
+{
+"i": 16,
+"w": "a",
+"s": 2,
+"t0": 5.061,
+"src": "forced alignment (small.en, chunked)",
+"fa": 5.061,
+"asr": [
+5.06,
+5.06
+],
+"dis": 0.001,
+"t1": 5.181
+},
+{
+"i": 17,
+"w": "warning,",
+"s": 2,
+"t0": 5.181,
+"src": "forced alignment (small.en, chunked)",
+"fa": 5.181,
+"asr": [
+5.2,
+5.2
+],
+"dis": 0.019,
+"t1": 5.66
+},
+{
+"i": 18,
+"w": "a",
+"s": 2,
+"t0": 5.831,
+"src": "acoustic onset (end of the silent run)",
+"fa": 5.511,
+"asr": [
+5.84,
+5.84
+],
+"dis": 0.329,
+"t1": 5.931
+},
+{
+"i": 19,
+"w": "real",
+"s": 2,
+"t0": 5.931,
+"src": "forced alignment (small.en, chunked)",
+"fa": 5.931,
+"asr": [
+5.94,
+5.94
+],
+"dis": 0.009,
+"t1": 6.331
+},
+{
+"i": 20,
+"w": "bite,",
+"s": 2,
+"t0": 6.331,
+"src": "forced alignment (small.en, chunked)",
+"fa": 6.331,
+"asr": [
+6.36,
+6.36
+],
+"dis": 0.029,
+"t1": 6.836
+},
+{
+"i": 21,
+"w": "right",
+"s": 2,
+"t0": 7.037,
+"src": "acoustic onset (end of the silent run)",
+"fa": 6.717,
+"asr": [
+6.98,
+6.98
+],
+"dis": 0.263,
+"t1": 7.297
+},
+{
+"i": 22,
+"w": "on",
+"s": 2,
+"t0": 7.297,
+"src": "forced alignment (small.en, chunked)",
+"fa": 7.297,
+"asr": [
+7.32,
+7.32
+],
+"dis": 0.023,
+"t1": 7.477
+},
+{
+"i": 23,
+"w": "his",
+"s": 2,
+"t0": 7.477,
+"src": "forced alignment (small.en, chunked)",
+"fa": 7.477,
+"asr": [
+7.46,
+7.46
+],
+"dis": 0.017,
+"t1": 7.617
+},
+{
+"i": 24,
+"w": "hand.",
+"s": 2,
+"t0": 7.617,
+"src": "forced alignment (small.en, chunked)",
+"fa": 7.617,
+"asr": [
+7.62,
+7.62
+],
+"dis": 0.003,
+"t1": 8.145
+},
+{
+"i": 25,
+"w": "But",
+"s": 3,
+"t0": 9.005,
+"src": "acoustic onset (end of the silent run)",
+"fa": 8.685,
+"asr": [
+8.88,
+8.88
+],
+"dis": 0.195,
+"t1": 9.085
+},
+{
+"i": 26,
+"w": "here's",
+"s": 3,
+"t0": 9.085,
+"src": "forced alignment (small.en, chunked)",
+"fa": 9.085,
+"asr": [
+9.08,
+9.08
+],
+"dis": 0.005,
+"t1": 9.365
+},
+{
+"i": 27,
+"w": "the",
+"s": 3,
+"t0": 9.365,
+"src": "forced alignment (small.en, chunked)",
+"fa": 9.365,
+"asr": [
+9.36,
+9.36
+],
+"dis": 0.005,
+"t1": 9.505
+},
+{
+"i": 28,
+"w": "part",
+"s": 3,
+"t0": 9.505,
+"src": "forced alignment (small.en, chunked)",
+"fa": 9.505,
+"asr": [
+9.5,
+9.5
+],
+"dis": 0.005,
+"t1": 9.665
+},
+{
+"i": 29,
+"w": "that",
+"s": 3,
+"t0": 9.665,
+"src": "forced alignment (small.en, chunked)",
+"fa": 9.665,
+"asr": [
+9.68,
+9.68
+],
+"dis": 0.015,
+"t1": 9.865
+},
+{
+"i": 30,
+"w": "hurts.",
+"s": 3,
+"t0": 9.865,
+"src": "forced alignment (small.en, chunked)",
+"fa": 9.865,
+"asr": [
+9.86,
+9.86
+],
+"dis": 0.005,
+"t1": 10.43
+},
+{
+"i": 31,
+"w": "One",
+"s": 4,
+"t0": 11.14,
+"src": "acoustic onset (end of the silent run)",
+"fa": 10.82,
+"asr": [
+11.1,
+11.1
+],
+"dis": 0.28,
+"t1": 11.32
+},
+{
+"i": 32,
+"w": "month",
+"s": 4,
+"t0": 11.32,
+"src": "forced alignment (small.en, chunked)",
+"fa": 11.32,
+"asr": [
+11.34,
+11.34
+],
+"dis": 0.02,
+"t1": 11.52
+},
+{
+"i": 33,
+"w": "earlier,",
+"s": 4,
+"t0": 11.52,
+"src": "forced alignment (small.en, chunked)",
+"fa": 11.52,
+"asr": [
+11.54,
+11.54
+],
+"dis": 0.02,
+"t1": 12.05
+},
+{
+"i": 34,
+"w": "that",
+"s": 4,
+"t0": 12.316,
+"src": "acoustic onset (end of the silent run)",
+"fa": 11.996,
+"asr": [
+12.28,
+12.28
+],
+"dis": 0.284,
+"t1": 12.456
+},
+{
+"i": 35,
+"w": "same",
+"s": 4,
+"t0": 12.456,
+"src": "forced alignment (small.en, chunked)",
+"fa": 12.456,
+"asr": [
+12.46,
+12.46
+],
+"dis": 0.004,
+"t1": 12.816
+},
+{
+"i": 36,
+"w": "dog",
+"s": 4,
+"t0": 12.816,
+"src": "forced alignment (small.en, chunked)",
+"fa": 12.816,
+"asr": [
+12.82,
+12.82
+],
+"dis": 0.004,
+"t1": 13.176
+},
+{
+"i": 37,
+"w": "was",
+"s": 4,
+"t0": 13.176,
+"src": "forced alignment (small.en, chunked)",
+"fa": 13.176,
+"asr": [
+13.18,
+13.18
+],
+"dis": 0.004,
+"t1": 13.456
+},
+{
+"i": 38,
+"w": "dying,",
+"s": 4,
+"t0": 13.456,
+"src": "forced alignment (small.en, chunked)",
+"fa": 13.456,
+"asr": [
+13.44,
+13.44
+],
+"dis": 0.016,
+"t1": 14.074
+},
+{
+"i": 39,
+"w": "skin",
+"s": 4,
+"t0": 14.474,
+"src": "acoustic onset (end of the silent run)",
+"fa": 14.154,
+"asr": [
+14.62,
+14.62
+],
+"dis": 0.466,
+"t1": 14.854
+},
+{
+"i": 40,
+"w": "and",
+"s": 4,
+"t0": 14.854,
+"src": "forced alignment (small.en, chunked)",
+"fa": 14.854,
+"asr": [
+14.88,
+14.88
+],
+"dis": 0.026,
+"t1": 15.054
+},
+{
+"i": 41,
+"w": "bones,",
+"s": 4,
+"t0": 15.054,
+"src": "forced alignment (small.en, chunked)",
+"fa": 15.054,
+"asr": [
+15.06,
+15.06
+],
+"dis": 0.006,
+"t1": 15.494
+},
+{
+"i": 42,
+"w": "lying",
+"s": 4,
+"t0": 15.494,
+"src": "forced alignment (small.en, chunked)",
+"fa": 15.494,
+"asr": [
+15.76,
+15.76
+],
+"dis": 0.266,
+"t1": 15.994
+},
+{
+"i": 43,
+"w": "in",
+"s": 4,
+"t0": 15.994,
+"src": "forced alignment (small.en, chunked)",
+"fa": 15.994,
+"asr": [
+16.0,
+16.0
+],
+"dis": 0.006,
+"t1": 16.194
+},
+{
+"i": 44,
+"w": "the",
+"s": 4,
+"t0": 16.194,
+"src": "forced alignment (small.en, chunked)",
+"fa": 16.194,
+"asr": [
+16.2,
+16.2
+],
+"dis": 0.006,
+"t1": 16.314
+},
+{
+"i": 45,
+"w": "rain",
+"s": 4,
+"t0": 16.314,
+"src": "forced alignment (small.en, chunked)",
+"fa": 16.314,
+"asr": [
+16.32,
+16.32
+],
+"dis": 0.006,
+"t1": 16.574
+},
+{
+"i": 46,
+"w": "by",
+"s": 4,
+"t0": 16.574,
+"src": "forced alignment (small.en, chunked)",
+"fa": 16.574,
+"asr": [
+16.58,
+16.58
+],
+"dis": 0.006,
+"t1": 16.814
+},
+{
+"i": 47,
+"w": "the",
+"s": 4,
+"t0": 16.814,
+"src": "forced alignment (small.en, chunked)",
+"fa": 16.814,
+"asr": [
+16.82,
+16.82
+],
+"dis": 0.006,
+"t1": 16.974
+},
+{
+"i": 48,
+"w": "side",
+"s": 4,
+"t0": 16.974,
+"src": "forced alignment (small.en, chunked)",
+"fa": 16.974,
+"asr": [
+16.96,
+16.96
+],
+"dis": 0.014,
+"t1": 17.154
+},
+{
+"i": 49,
+"w": "of",
+"s": 4,
+"t0": 17.154,
+"src": "forced alignment (small.en, chunked)",
+"fa": 17.154,
+"asr": [
+17.16,
+17.16
+],
+"dis": 0.006,
+"t1": 17.294
+},
+{
+"i": 50,
+"w": "the",
+"s": 4,
+"t0": 17.294,
+"src": "forced alignment (small.en, chunked)",
+"fa": 17.294,
+"asr": [
+17.28,
+17.28
+],
+"dis": 0.014,
+"t1": 17.374
+},
+{
+"i": 51,
+"w": "road.",
+"s": 4,
+"t0": 17.374,
+"src": "forced alignment (small.en, chunked)",
+"fa": 17.374,
+"asr": [
+17.38,
+17.38
+],
+"dis": 0.006,
+"t1": 17.756
+},
+{
+"i": 52,
+"w": "The",
+"s": 5,
+"t0": 18.492,
+"src": "acoustic onset (end of the silent run)",
+"fa": 18.172,
+"asr": [
+18.4,
+18.4
+],
+"dis": 0.228,
+"t1": 18.572
+},
+{
+"i": 53,
+"w": "farmer",
+"s": 5,
+"t0": 18.572,
+"src": "forced alignment (small.en, chunked)",
+"fa": 18.572,
+"asr": [
+18.6,
+18.6
+],
+"dis": 0.028,
+"t1": 18.852
+},
+{
+"i": 54,
+"w": "picked",
+"s": 5,
+"t0": 18.852,
+"src": "forced alignment (small.en, chunked)",
+"fa": 18.852,
+"asr": [
+18.86,
+18.86
+],
+"dis": 0.008,
+"t1": 19.172
+},
+{
+"i": 55,
+"w": "him",
+"s": 5,
+"t0": 19.172,
+"src": "forced alignment (small.en, chunked)",
+"fa": 19.172,
+"asr": [
+19.18,
+19.18
+],
+"dis": 0.008,
+"t1": 19.352
+},
+{
+"i": 56,
+"w": "up,",
+"s": 5,
+"t0": 19.352,
+"src": "forced alignment (small.en, chunked)",
+"fa": 19.352,
+"asr": [
+19.34,
+19.34
+],
+"dis": 0.012,
+"t1": 19.625
+},
+{
+"i": 57,
+"w": "carried",
+"s": 5,
+"t0": 19.882,
+"src": "acoustic onset (end of the silent run)",
+"fa": 19.562,
+"asr": [
+19.88,
+19.88
+],
+"dis": 0.318,
+"t1": 20.142
+},
+{
+"i": 58,
+"w": "him",
+"s": 5,
+"t0": 20.142,
+"src": "forced alignment (small.en, chunked)",
+"fa": 20.142,
+"asr": [
+20.12,
+20.12
+],
+"dis": 0.022,
+"t1": 20.302
+},
+{
+"i": 59,
+"w": "home,",
+"s": 5,
+"t0": 20.302,
+"src": "forced alignment (small.en, chunked)",
+"fa": 20.302,
+"asr": [
+20.3,
+20.3
+],
+"dis": 0.002,
+"t1": 20.675
+},
+{
+"i": 60,
+"w": "and",
+"s": 5,
+"t0": 20.86,
+"src": "acoustic onset (end of the silent run)",
+"fa": 20.54,
+"asr": [
+20.82,
+20.82
+],
+"dis": 0.28,
+"t1": 20.98
+},
+{
+"i": 61,
+"w": "gave",
+"s": 5,
+"t0": 20.98,
+"src": "forced alignment (small.en, chunked)",
+"fa": 20.98,
+"asr": [
+21.0,
+21.0
+],
+"dis": 0.02,
+"t1": 21.16
+},
+{
+"i": 62,
+"w": "him",
+"s": 5,
+"t0": 21.16,
+"src": "forced alignment (small.en, chunked)",
+"fa": 21.16,
+"asr": [
+21.16,
+21.16
+],
+"dis": 0.0,
+"t1": 21.32
+},
+{
+"i": 63,
+"w": "bread.",
+"s": 5,
+"t0": 21.32,
+"src": "forced alignment (small.en, chunked)",
+"fa": 21.32,
+"asr": [
+21.34,
+21.34
+],
+"dis": 0.02,
+"t1": 21.703
+},
+{
+"i": 64,
+"w": "He",
+"s": 6,
+"t0": 22.313,
+"src": "acoustic onset (end of the silent run)",
+"fa": 21.993,
+"asr": [
+22.24,
+22.24
+],
+"dis": 0.247,
+"t1": 22.433
+},
+{
+"i": 65,
+"w": "saved",
+"s": 6,
+"t0": 22.433,
+"src": "forced alignment (small.en, chunked)",
+"fa": 22.433,
+"asr": [
+22.44,
+22.44
+],
+"dis": 0.007,
+"t1": 22.793
+},
+{
+"i": 66,
+"w": "his",
+"s": 6,
+"t0": 22.793,
+"src": "forced alignment (small.en, chunked)",
+"fa": 22.793,
+"asr": [
+22.8,
+22.8
+],
+"dis": 0.007,
+"t1": 23.033
+},
+{
+"i": 67,
+"w": "life.",
+"s": 6,
+"t0": 23.033,
+"src": "forced alignment (small.en, chunked)",
+"fa": 23.033,
+"asr": [
+23.04,
+23.04
+],
+"dis": 0.007,
+"t1": 23.6
+},
+{
+"i": 68,
+"w": "From",
+"s": 7,
+"t0": 24.324,
+"src": "acoustic onset (end of the silent run)",
+"fa": 24.004,
+"asr": [
+24.34,
+24.34
+],
+"dis": 0.336,
+"t1": 24.444
+},
+{
+"i": 69,
+"w": "that",
+"s": 7,
+"t0": 24.444,
+"src": "forced alignment (small.en, chunked)",
+"fa": 24.444,
+"asr": [
+24.44,
+24.44
+],
+"dis": 0.004,
+"t1": 24.624
+},
+{
+"i": 70,
+"w": "day",
+"s": 7,
+"t0": 24.624,
+"src": "forced alignment (small.en, chunked)",
+"fa": 24.624,
+"asr": [
+24.64,
+24.64
+],
+"dis": 0.016,
+"t1": 24.864
+},
+{
+"i": 71,
+"w": "on,",
+"s": 7,
+"t0": 24.864,
+"src": "forced alignment (small.en, chunked)",
+"fa": 24.864,
+"asr": [
+24.84,
+24.84
+],
+"dis": 0.024,
+"t1": 25.214
+},
+{
+"i": 72,
+"w": "every",
+"s": 7,
+"t0": 25.392,
+"src": "acoustic onset (end of the silent run)",
+"fa": 25.072,
+"asr": [
+25.72,
+25.34
+],
+"dis": 0.648,
+"t1": 25.712
+},
+{
+"i": 73,
+"w": "single",
+"s": 7,
+"t0": 25.712,
+"src": "forced alignment (small.en, chunked)",
+"fa": 25.712,
+"asr": [
+25.86,
+25.72
+],
+"dis": 0.148,
+"t1": 26.052
+},
+{
+"i": 74,
+"w": "evening,",
+"s": 7,
+"t0": 26.052,
+"src": "forced alignment (small.en, chunked)",
+"fa": 26.052,
+"asr": [
+26.1,
+26.1
+],
+"dis": 0.048,
+"t1": 26.702
+},
+{
+"i": 75,
+"w": "the",
+"s": 7,
+"t0": 26.812,
+"src": "acoustic onset (end of the silent run)",
+"fa": 26.492,
+"asr": [
+26.76,
+26.66
+],
+"dis": 0.268,
+"t1": 26.892
+},
+{
+"i": 76,
+"w": "farmer",
+"s": 7,
+"t0": 26.892,
+"src": "forced alignment (small.en, chunked)",
+"fa": 26.892,
+"asr": [
+26.92,
+26.92
+],
+"dis": 0.028,
+"t1": 27.192
+},
+{
+"i": 77,
+"w": "brought",
+"s": 7,
+"t0": 27.192,
+"src": "forced alignment (small.en, chunked)",
+"fa": 27.192,
+"asr": [
+27.2,
+27.2
+],
+"dis": 0.008,
+"t1": 27.512
+},
+{
+"i": 78,
+"w": "him",
+"s": 7,
+"t0": 27.512,
+"src": "forced alignment (small.en, chunked)",
+"fa": 27.512,
+"asr": [
+27.5,
+27.5
+],
+"dis": 0.012,
+"t1": 27.692
+},
+{
+"i": 79,
+"w": "fresh",
+"s": 7,
+"t0": 27.692,
+"src": "forced alignment (small.en, chunked)",
+"fa": 27.692,
+"asr": [
+27.7,
+27.68
+],
+"dis": 0.012,
+"t1": 28.032
+},
+{
+"i": 80,
+"w": "meat,",
+"s": 7,
+"t0": 28.032,
+"src": "forced alignment (small.en, chunked)",
+"fa": 28.032,
+"asr": [
+28.06,
+28.04
+],
+"dis": 0.028,
+"t1": 28.457
+},
+{
+"i": 81,
+"w": "and",
+"s": 7,
+"t0": 28.918,
+"src": "acoustic onset (end of the silent run)",
+"fa": 28.598,
+"asr": [
+28.82,
+28.8
+],
+"dis": 0.222,
+"t1": 29.038
+},
+{
+"i": 82,
+"w": "every",
+"s": 7,
+"t0": 29.038,
+"src": "forced alignment (small.en, chunked)",
+"fa": 29.038,
+"asr": [
+29.04,
+29.02
+],
+"dis": 0.018,
+"t1": 29.398
+},
+{
+"i": 83,
+"w": "evening,",
+"s": 7,
+"t0": 29.398,
+"src": "forced alignment (small.en, chunked)",
+"fa": 29.398,
+"asr": [
+29.42,
+29.42
+],
+"dis": 0.022,
+"t1": 29.878
+},
+{
+"i": 84,
+"w": "the",
+"s": 7,
+"t0": 30.081,
+"src": "acoustic onset (end of the silent run)",
+"fa": 29.761,
+"asr": [
+30.04,
+29.82
+],
+"dis": 0.279,
+"t1": 30.181
+},
+{
+"i": 85,
+"w": "dog",
+"s": 7,
+"t0": 30.181,
+"src": "forced alignment (small.en, chunked)",
+"fa": 30.181,
+"asr": [
+30.22,
+30.22
+],
+"dis": 0.039,
+"t1": 30.461
+},
+{
+"i": 86,
+"w": "wagged",
+"s": 7,
+"t0": 30.461,
+"src": "forced alignment (small.en, chunked)",
+"fa": 30.461,
+"asr": [
+30.48,
+30.48
+],
+"dis": 0.019,
+"t1": 30.941
+},
+{
+"i": 87,
+"w": "his",
+"s": 7,
+"t0": 30.941,
+"src": "forced alignment (small.en, chunked)",
+"fa": 30.941,
+"asr": [
+30.88,
+30.9
+],
+"dis": 0.061,
+"t1": 31.101
+},
+{
+"i": 88,
+"w": "tail",
+"s": 7,
+"t0": 31.101,
+"src": "forced alignment (small.en, chunked)",
+"fa": 31.101,
+"asr": [
+31.12,
+31.14
+],
+"dis": 0.039,
+"t1": 31.441
+},
+{
+"i": 89,
+"w": "and",
+"s": 7,
+"t0": 31.441,
+"src": "forced alignment (small.en, chunked)",
+"fa": 31.441,
+"asr": [
+31.4,
+31.44
+],
+"dis": 0.041,
+"t1": 31.761
+},
+{
+"i": 90,
+"w": "ate",
+"s": 7,
+"t0": 31.761,
+"src": "forced alignment (small.en, chunked)",
+"fa": 31.761,
+"asr": [
+31.76,
+31.76
+],
+"dis": 0.001,
+"t1": 32.061
+},
+{
+"i": 91,
+"w": "it",
+"s": 7,
+"t0": 32.061,
+"src": "forced alignment (small.en, chunked)",
+"fa": 32.061,
+"asr": [
+32.06,
+32.06
+],
+"dis": 0.001,
+"t1": 32.201
+},
+{
+"i": 92,
+"w": "all.",
+"s": 7,
+"t0": 32.201,
+"src": "forced alignment (small.en, chunked)",
+"fa": 32.201,
+"asr": [
+32.2,
+32.2
+],
+"dis": 0.001,
+"t1": 32.515
+},
+{
+"i": 93,
+"w": "Then,",
+"s": 8,
+"t0": 33.364,
+"src": "acoustic onset (end of the silent run)",
+"fa": 33.044,
+"asr": [
+33.22,
+33.32
+],
+"dis": 0.276,
+"t1": 33.805
+},
+{
+"i": 94,
+"w": "one",
+"s": 8,
+"t0": 33.975,
+"src": "acoustic onset (end of the silent run)",
+"fa": 33.655,
+"asr": [
+33.64,
+33.64
+],
+"dis": 0.015,
+"t1": 34.195
+},
+{
+"i": 95,
+"w": "bad",
+"s": 8,
+"t0": 34.195,
+"src": "forced alignment (small.en, chunked)",
+"fa": 34.195,
+"asr": [
+34.18,
+34.18
+],
+"dis": 0.015,
+"t1": 34.435
+},
+{
+"i": 96,
+"w": "month,",
+"s": 8,
+"t0": 34.435,
+"src": "forced alignment (small.en, chunked)",
+"fa": 34.435,
+"asr": [
+34.46,
+34.46
+],
+"dis": 0.025,
+"t1": 35.014
+},
+{
+"i": 97,
+"w": "the",
+"s": 8,
+"t0": 35.222,
+"src": "acoustic onset (end of the silent run)",
+"fa": 34.902,
+"asr": [
+35.1,
+35.1
+],
+"dis": 0.198,
+"t1": 35.302
+},
+{
+"i": 98,
+"w": "money",
+"s": 8,
+"t0": 35.302,
+"src": "forced alignment (small.en, chunked)",
+"fa": 35.302,
+"asr": [
+35.32,
+35.32
+],
+"dis": 0.018,
+"t1": 35.482
+},
+{
+"i": 99,
+"w": "ran",
+"s": 8,
+"t0": 35.482,
+"src": "forced alignment (small.en, chunked)",
+"fa": 35.482,
+"asr": [
+35.5,
+35.5
+],
+"dis": 0.018,
+"t1": 35.742
+},
+{
+"i": 100,
+"w": "out.",
+"s": 8,
+"t0": 35.742,
+"src": "forced alignment (small.en, chunked)",
+"fa": 35.742,
+"asr": [
+35.74,
+35.74
+],
+"dis": 0.002,
+"t1": 36.064
+},
+{
+"i": 101,
+"w": "The",
+"s": 9,
+"t0": 36.99,
+"src": "acoustic onset (end of the silent run)",
+"fa": 36.67,
+"asr": [
+36.78,
+36.7
+],
+"dis": 0.11,
+"t1": 37.07
+},
+{
+"i": 102,
+"w": "farmer",
+"s": 9,
+"t0": 37.07,
+"src": "forced alignment (small.en, chunked)",
+"fa": 37.07,
+"asr": [
+37.08,
+37.08
+],
+"dis": 0.01,
+"t1": 37.31
+},
+{
+"i": 103,
+"w": "couldn't",
+"s": 9,
+"t0": 37.31,
+"src": "forced alignment (small.en, chunked)",
+"fa": 37.31,
+"asr": [
+37.32,
+37.3
+],
+"dis": 0.01,
+"t1": 37.67
+},
+{
+"i": 104,
+"w": "afford",
+"s": 9,
+"t0": 37.67,
+"src": "forced alignment (small.en, chunked)",
+"fa": 37.67,
+"asr": [
+37.62,
+37.62
+],
+"dis": 0.05,
+"t1": 37.95
+},
+{
+"i": 105,
+"w": "meat",
+"s": 9,
+"t0": 37.95,
+"src": "forced alignment (small.en, chunked)",
+"fa": 37.95,
+"asr": [
+37.96,
+37.96
+],
+"dis": 0.01,
+"t1": 38.23
+},
+{
+"i": 106,
+"w": "anymore,",
+"s": 9,
+"t0": 38.23,
+"src": "forced alignment (small.en, chunked)",
+"fa": 38.23,
+"asr": [
+38.22,
+38.22
+],
+"dis": 0.01,
+"t1": 38.783
+},
+{
+"i": 107,
+"w": "but",
+"s": 9,
+"t0": 39.344,
+"src": "acoustic onset (end of the silent run)",
+"fa": 39.024,
+"asr": [
+39.0,
+39.0
+],
+"dis": 0.024,
+"t1": 39.424
+},
+{
+"i": 108,
+"w": "he",
+"s": 9,
+"t0": 39.424,
+"src": "forced alignment (small.en, chunked)",
+"fa": 39.424,
+"asr": [
+39.42,
+39.42
+],
+"dis": 0.004,
+"t1": 39.524
+},
+{
+"i": 109,
+"w": "still",
+"s": 9,
+"t0": 39.524,
+"src": "forced alignment (small.en, chunked)",
+"fa": 39.524,
+"asr": [
+39.52,
+39.52
+],
+"dis": 0.004,
+"t1": 39.764
+},
+{
+"i": 110,
+"w": "found",
+"s": 9,
+"t0": 39.764,
+"src": "forced alignment (small.en, chunked)",
+"fa": 39.764,
+"asr": [
+39.78,
+39.78
+],
+"dis": 0.016,
+"t1": 40.124
+},
+{
+"i": 111,
+"w": "something,",
+"s": 9,
+"t0": 40.124,
+"src": "forced alignment (small.en, chunked)",
+"fa": 40.124,
+"asr": [
+40.1,
+40.08
+],
+"dis": 0.044,
+"t1": 40.737
+},
+{
+"i": 112,
+"w": "one",
+"s": 9,
+"t0": 41.267,
+"src": "acoustic onset (end of the silent run)",
+"fa": 40.947,
+"asr": [
+41.24,
+41.24
+],
+"dis": 0.293,
+"t1": 41.567
+},
+{
+"i": 113,
+"w": "bone.",
+"s": 9,
+"t0": 41.567,
+"src": "forced alignment (small.en, chunked)",
+"fa": 41.567,
+"asr": [
+41.58,
+41.58
+],
+"dis": 0.013,
+"t1": 42.195
+},
+{
+"i": 114,
+"w": "He",
+"s": 10,
+"t0": 42.972,
+"src": "acoustic onset (end of the silent run)",
+"fa": 42.652,
+"asr": [
+42.9,
+42.86
+],
+"dis": 0.248,
+"t1": 43.072
+},
+{
+"i": 115,
+"w": "held",
+"s": 10,
+"t0": 43.072,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.072,
+"asr": [
+43.08,
+43.08
+],
+"dis": 0.008,
+"t1": 43.272
+},
+{
+"i": 116,
+"w": "it",
+"s": 10,
+"t0": 43.272,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.272,
+"asr": [
+43.24,
+43.24
+],
+"dis": 0.032,
+"t1": 43.392
+},
+{
+"i": 117,
+"w": "out",
+"s": 10,
+"t0": 43.392,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.392,
+"asr": [
+43.4,
+43.4
+],
+"dis": 0.008,
+"t1": 43.552
+},
+{
+"i": 118,
+"w": "with",
+"s": 10,
+"t0": 43.552,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.552,
+"asr": [
+43.56,
+43.56
+],
+"dis": 0.008,
+"t1": 43.712
+},
+{
+"i": 119,
+"w": "a",
+"s": 10,
+"t0": 43.712,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.712,
+"asr": [
+43.7,
+43.7
+],
+"dis": 0.012,
+"t1": 43.852
+},
+{
+"i": 120,
+"w": "smile,",
+"s": 10,
+"t0": 43.852,
+"src": "forced alignment (small.en, chunked)",
+"fa": 43.852,
+"asr": [
+43.88,
+43.94
+],
+"dis": 0.088,
+"t1": 44.318
+},
+{
+"i": 121,
+"w": "and",
+"s": 10,
+"t0": 44.921,
+"src": "acoustic onset (end of the silent run)",
+"fa": 44.601,
+"asr": [
+44.54,
+44.64
+],
+"dis": 0.061,
+"t1": 45.041
+},
+{
+"i": 122,
+"w": "the",
+"s": 10,
+"t0": 45.041,
+"src": "forced alignment (small.en, chunked)",
+"fa": 45.041,
+"asr": [
+45.04,
+45.04
+],
+"dis": 0.001,
+"t1": 45.161
+},
+{
+"i": 123,
+"w": "dog",
+"s": 10,
+"t0": 45.161,
+"src": "forced alignment (small.en, chunked)",
+"fa": 45.161,
+"asr": [
+45.16,
+45.18
+],
+"dis": 0.019,
+"t1": 45.541
+},
+{
+"i": 124,
+"w": "bit",
+"s": 10,
+"t0": 45.541,
+"src": "forced alignment (small.en, chunked)",
+"fa": 45.541,
+"asr": [
+45.54,
+45.54
+],
+"dis": 0.001,
+"t1": 45.941
+},
+{
+"i": 125,
+"w": "the",
+"s": 10,
+"t0": 45.941,
+"src": "forced alignment (small.en, chunked)",
+"fa": 45.941,
+"asr": [
+45.94,
+45.94
+],
+"dis": 0.001,
+"t1": 46.181
+},
+{
+"i": 126,
+"w": "hand",
+"s": 10,
+"t0": 46.181,
+"src": "forced alignment (small.en, chunked)",
+"fa": 46.181,
+"asr": [
+46.2,
+46.2
+],
+"dis": 0.019,
+"t1": 46.501
+},
+{
+"i": 127,
+"w": "that",
+"s": 10,
+"t0": 46.501,
+"src": "forced alignment (small.en, chunked)",
+"fa": 46.501,
+"asr": [
+46.5,
+46.5
+],
+"dis": 0.001,
+"t1": 46.701
+},
+{
+"i": 128,
+"w": "saved",
+"s": 10,
+"t0": 46.701,
+"src": "forced alignment (small.en, chunked)",
+"fa": 46.701,
+"asr": [
+46.7,
+46.7
+],
+"dis": 0.001,
+"t1": 47.061
+},
+{
+"i": 129,
+"w": "him.",
+"s": 10,
+"t0": 47.061,
+"src": "forced alignment (small.en, chunked)",
+"fa": 47.061,
+"asr": [
+47.06,
+47.06
+],
+"dis": 0.001,
+"t1": 47.389
+},
+{
+"i": 130,
+"w": "In",
+"s": 11,
+"t0": 48.295,
+"src": "acoustic onset (end of the silent run)",
+"fa": 47.975,
+"asr": [
+48.1,
+48.06
+],
+"dis": 0.125,
+"t1": 48.395
+},
+{
+"i": 131,
+"w": "that",
+"s": 11,
+"t0": 48.395,
+"src": "forced alignment (small.en, chunked)",
+"fa": 48.395,
+"asr": [
+48.4,
+48.4
+],
+"dis": 0.005,
+"t1": 48.555
+},
+{
+"i": 132,
+"w": "moment,",
+"s": 11,
+"t0": 48.555,
+"src": "forced alignment (small.en, chunked)",
+"fa": 48.555,
+"asr": [
+48.56,
+48.56
+],
+"dis": 0.005,
+"t1": 49.093
+},
+{
+"i": 133,
+"w": "the",
+"s": 11,
+"t0": 49.224,
+"src": "acoustic onset (end of the silent run)",
+"fa": 48.904,
+"asr": [
+49.16,
+49.18
+],
+"dis": 0.276,
+"t1": 49.304
+},
+{
+"i": 134,
+"w": "dog",
+"s": 11,
+"t0": 49.304,
+"src": "forced alignment (small.en, chunked)",
+"fa": 49.304,
+"asr": [
+49.32,
+49.34
+],
+"dis": 0.036,
+"t1": 49.524
+},
+{
+"i": 135,
+"w": "didn't",
+"s": 11,
+"t0": 49.524,
+"src": "forced alignment (small.en, chunked)",
+"fa": 49.524,
+"asr": [
+49.54,
+49.54
+],
+"dis": 0.016,
+"t1": 49.844
+},
+{
+"i": 136,
+"w": "remember",
+"s": 11,
+"t0": 49.844,
+"src": "forced alignment (small.en, chunked)",
+"fa": 49.844,
+"asr": [
+49.82,
+49.8
+],
+"dis": 0.044,
+"t1": 50.204
+},
+{
+"i": 137,
+"w": "the",
+"s": 11,
+"t0": 50.204,
+"src": "forced alignment (small.en, chunked)",
+"fa": 50.204,
+"asr": [
+50.2,
+50.22
+],
+"dis": 0.016,
+"t1": 50.384
+},
+{
+"i": 138,
+"w": "rain.",
+"s": 11,
+"t0": 50.384,
+"src": "forced alignment (small.en, chunked)",
+"fa": 50.384,
+"asr": [
+50.38,
+50.38
+],
+"dis": 0.004,
+"t1": 50.844
+},
+{
+"i": 139,
+"w": "He",
+"s": 12,
+"t0": 51.15,
+"src": "acoustic onset (end of the silent run)",
+"fa": 50.83,
+"asr": [
+51.06,
+51.06
+],
+"dis": 0.23,
+"t1": 51.23
+},
+{
+"i": 140,
+"w": "didn't",
+"s": 12,
+"t0": 51.23,
+"src": "forced alignment (small.en, chunked)",
+"fa": 51.23,
+"asr": [
+51.24,
+51.24
+],
+"dis": 0.01,
+"t1": 51.45
+},
+{
+"i": 141,
+"w": "remember",
+"s": 12,
+"t0": 51.45,
+"src": "forced alignment (small.en, chunked)",
+"fa": 51.45,
+"asr": [
+51.42,
+51.42
+],
+"dis": 0.03,
+"t1": 51.71
+},
+{
+"i": 142,
+"w": "the",
+"s": 12,
+"t0": 51.71,
+"src": "forced alignment (small.en, chunked)",
+"fa": 51.71,
+"asr": [
+51.7,
+51.72
+],
+"dis": 0.01,
+"t1": 51.89
+},
+{
+"i": 143,
+"w": "bread.",
+"s": 12,
+"t0": 51.89,
+"src": "forced alignment (small.en, chunked)",
+"fa": 51.89,
+"asr": [
+51.9,
+51.9
+],
+"dis": 0.01,
+"t1": 52.311
+},
+{
+"i": 144,
+"w": "He",
+"s": 13,
+"t0": 52.68,
+"src": "acoustic onset (end of the silent run)",
+"fa": 52.36,
+"asr": [
+52.18,
+52.66
+],
+"dis": 0.3,
+"t1": 52.78
+},
+{
+"i": 145,
+"w": "didn't",
+"s": 13,
+"t0": 52.78,
+"src": "forced alignment (small.en, chunked)",
+"fa": 52.78,
+"asr": [
+52.76,
+52.8
+],
+"dis": 0.02,
+"t1": 53.04
+},
+{
+"i": 146,
+"w": "remember",
+"s": 13,
+"t0": 53.04,
+"src": "forced alignment (small.en, chunked)",
+"fa": 53.04,
+"asr": [
+53.0,
+53.02
+],
+"dis": 0.04,
+"t1": 53.34
+},
+{
+"i": 147,
+"w": "a",
+"s": 13,
+"t0": 53.34,
+"src": "forced alignment (small.en, chunked)",
+"fa": 53.34,
+"asr": [
+53.34,
+53.34
+],
+"dis": 0.0,
+"t1": 53.56
+},
+{
+"i": 148,
+"w": "single",
+"s": 13,
+"t0": 53.56,
+"src": "forced alignment (small.en, chunked)",
+"fa": 53.56,
+"asr": [
+53.58,
+53.58
+],
+"dis": 0.02,
+"t1": 53.98
+},
+{
+"i": 149,
+"w": "night",
+"s": 13,
+"t0": 53.98,
+"src": "forced alignment (small.en, chunked)",
+"fa": 53.98,
+"asr": [
+54.02,
+53.98
+],
+"dis": 0.04,
+"t1": 54.36
+},
+{
+"i": 150,
+"w": "of",
+"s": 13,
+"t0": 54.36,
+"src": "forced alignment (small.en, chunked)",
+"fa": 54.36,
+"asr": [
+54.38,
+54.36
+],
+"dis": 0.02,
+"t1": 54.6
+},
+{
+"i": 151,
+"w": "meat.",
+"s": 13,
+"t0": 54.6,
+"src": "forced alignment (small.en, chunked)",
+"fa": 54.6,
+"asr": [
+54.6,
+54.6
+],
+"dis": 0.0,
+"t1": 54.993
+},
+{
+"i": 152,
+"w": "Only",
+"s": 14,
+"t0": 55.545,
+"src": "acoustic onset (end of the silent run)",
+"fa": 55.225,
+"asr": [
+55.56,
+55.54
+],
+"dis": 0.335,
+"t1": 55.765
+},
+{
+"i": 153,
+"w": "one",
+"s": 14,
+"t0": 55.765,
+"src": "forced alignment (small.en, chunked)",
+"fa": 55.765,
+"asr": [
+55.76,
+55.74
+],
+"dis": 0.025,
+"t1": 56.145
+},
+{
+"i": 154,
+"w": "thought",
+"s": 14,
+"t0": 56.145,
+"src": "forced alignment (small.en, chunked)",
+"fa": 56.145,
+"asr": [
+56.14,
+56.16
+],
+"dis": 0.015,
+"t1": 56.485
+},
+{
+"i": 155,
+"w": "was",
+"s": 14,
+"t0": 56.485,
+"src": "forced alignment (small.en, chunked)",
+"fa": 56.485,
+"asr": [
+56.5,
+56.48
+],
+"dis": 0.015,
+"t1": 56.705
+},
+{
+"i": 156,
+"w": "in",
+"s": 14,
+"t0": 56.705,
+"src": "forced alignment (small.en, chunked)",
+"fa": 56.705,
+"asr": [
+56.72,
+56.7
+],
+"dis": 0.015,
+"t1": 56.865
+},
+{
+"i": 157,
+"w": "his",
+"s": 14,
+"t0": 56.865,
+"src": "forced alignment (small.en, chunked)",
+"fa": 56.865,
+"asr": [
+56.86,
+56.86
+],
+"dis": 0.005,
+"t1": 56.985
+},
+{
+"i": 158,
+"w": "head.",
+"s": 14,
+"t0": 56.985,
+"src": "forced alignment (small.en, chunked)",
+"fa": 56.985,
+"asr": [
+56.98,
+57.0
+],
+"dis": 0.015,
+"t1": 57.33
+},
+{
+"i": 159,
+"w": "Why",
+"s": 15,
+"t0": 58.203,
+"src": "acoustic onset (end of the silent run)",
+"fa": 57.883,
+"asr": [
+57.82,
+57.26
+],
+"dis": 0.623,
+"t1": 58.343
+},
+{
+"i": 160,
+"w": "didn't",
+"s": 15,
+"t0": 58.343,
+"src": "forced alignment (small.en, chunked)",
+"fa": 58.343,
+"asr": [
+58.34,
+58.34
+],
+"dis": 0.003,
+"t1": 58.603
+},
+{
+"i": 161,
+"w": "I",
+"s": 15,
+"t0": 58.603,
+"src": "forced alignment (small.en, chunked)",
+"fa": 58.603,
+"asr": [
+58.54,
+58.54
+],
+"dis": 0.063,
+"t1": 58.683
+},
+{
+"i": 162,
+"w": "get",
+"s": 15,
+"t0": 58.683,
+"src": "forced alignment (small.en, chunked)",
+"fa": 58.683,
+"asr": [
+58.68,
+58.68
+],
+"dis": 0.003,
+"t1": 58.843
+},
+{
+"i": 163,
+"w": "meat",
+"s": 15,
+"t0": 58.843,
+"src": "forced alignment (small.en, chunked)",
+"fa": 58.843,
+"asr": [
+58.84,
+58.86
+],
+"dis": 0.017,
+"t1": 59.123
+},
+{
+"i": 164,
+"w": "today?",
+"s": 15,
+"t0": 59.123,
+"src": "forced alignment (small.en, chunked)",
+"fa": 59.123,
+"asr": [
+59.14,
+59.14
+],
+"dis": 0.017,
+"t1": 59.641
+},
+{
+"i": 165,
+"w": "Psychologists",
+"s": 16,
+"t0": 60.554,
+"src": "acoustic onset (end of the silent run)",
+"fa": 60.234,
+"asr": [
+60.7,
+60.66
+],
+"dis": 0.466,
+"t1": 61.234
+},
+{
+"i": 166,
+"w": "call",
+"s": 16,
+"t0": 61.234,
+"src": "forced alignment (small.en, chunked)",
+"fa": 61.234,
+"asr": [
+61.2,
+61.2
+],
+"dis": 0.034,
+"t1": 61.574
+},
+{
+"i": 167,
+"w": "this",
+"s": 16,
+"t0": 61.574,
+"src": "forced alignment (small.en, chunked)",
+"fa": 61.574,
+"asr": [
+61.56,
+61.58
+],
+"dis": 0.014,
+"t1": 61.794
+},
+{
+"i": 168,
+"w": "hedonic",
+"s": 16,
+"t0": 61.794,
+"src": "forced alignment (small.en, chunked)",
+"fa": 61.794,
+"asr": [
+61.8,
+61.82
+],
+"dis": 0.026,
+"t1": 62.514
+},
+{
+"i": 169,
+"w": "adaptation.",
+"s": 16,
+"t0": 62.514,
+"src": "forced alignment (small.en, chunked)",
+"fa": 62.514,
+"asr": [
+62.5,
+62.52
+],
+"dis": 0.014,
+"t1": 63.375
+},
+{
+"i": 170,
+"w": "At",
+"s": 17,
+"t0": 63.886,
+"src": "acoustic onset (end of the silent run)",
+"fa": 63.566,
+"asr": [
+63.82,
+63.82
+],
+"dis": 0.254,
+"t1": 63.986
+},
+{
+"i": 171,
+"w": "the",
+"s": 17,
+"t0": 63.986,
+"src": "forced alignment (small.en, chunked)",
+"fa": 63.986,
+"asr": [
+63.98,
+63.98
+],
+"dis": 0.006,
+"t1": 64.086
+},
+{
+"i": 172,
+"w": "start,",
+"s": 17,
+"t0": 64.086,
+"src": "forced alignment (small.en, chunked)",
+"fa": 64.086,
+"asr": [
+64.12,
+64.12
+],
+"dis": 0.034,
+"t1": 64.633
+},
+{
+"i": 173,
+"w": "every",
+"s": 17,
+"t0": 64.761,
+"src": "acoustic onset (end of the silent run)",
+"fa": 64.441,
+"asr": [
+64.76,
+64.8
+],
+"dis": 0.359,
+"t1": 65.061
+},
+{
+"i": 174,
+"w": "bit",
+"s": 17,
+"t0": 65.061,
+"src": "forced alignment (small.en, chunked)",
+"fa": 65.061,
+"asr": [
+65.08,
+65.08
+],
+"dis": 0.019,
+"t1": 65.281
+},
+{
+"i": 175,
+"w": "of",
+"s": 17,
+"t0": 65.281,
+"src": "forced alignment (small.en, chunked)",
+"fa": 65.281,
+"asr": [
+65.3,
+65.3
+],
+"dis": 0.019,
+"t1": 65.421
+},
+{
+"i": 176,
+"w": "care",
+"s": 17,
+"t0": 65.421,
+"src": "forced alignment (small.en, chunked)",
+"fa": 65.421,
+"asr": [
+65.44,
+65.46
+],
+"dis": 0.039,
+"t1": 65.741
+},
+{
+"i": 177,
+"w": "feels",
+"s": 17,
+"t0": 65.741,
+"src": "forced alignment (small.en, chunked)",
+"fa": 65.741,
+"asr": [
+65.74,
+65.74
+],
+"dis": 0.001,
+"t1": 66.081
+},
+{
+"i": 178,
+"w": "like",
+"s": 17,
+"t0": 66.081,
+"src": "forced alignment (small.en, chunked)",
+"fa": 66.081,
+"asr": [
+66.08,
+66.08
+],
+"dis": 0.001,
+"t1": 66.341
+},
+{
+"i": 179,
+"w": "a",
+"s": 17,
+"t0": 66.341,
+"src": "forced alignment (small.en, chunked)",
+"fa": 66.341,
+"asr": [
+66.34,
+66.34
+],
+"dis": 0.001,
+"t1": 66.501
+},
+{
+"i": 180,
+"w": "gift.",
+"s": 17,
+"t0": 66.501,
+"src": "forced alignment (small.en, chunked)",
+"fa": 66.501,
+"asr": [
+66.5,
+66.52
+],
+"dis": 0.019,
+"t1": 66.956
+},
+{
+"i": 181,
+"w": "Extra",
+"s": 18,
+"t0": 67.422,
+"src": "acoustic onset (end of the silent run)",
+"fa": 67.102,
+"asr": [
+67.34,
+67.74
+],
+"dis": 0.638,
+"t1": 67.742
+},
+{
+"i": 182,
+"w": "effort,",
+"s": 18,
+"t0": 67.742,
+"src": "forced alignment (small.en, chunked)",
+"fa": 67.742,
+"asr": [
+67.74,
+67.74
+],
+"dis": 0.002,
+"t1": 68.268
+},
+{
+"i": 183,
+"w": "extra",
+"s": 18,
+"t0": 68.414,
+"src": "acoustic onset (end of the silent run)",
+"fa": 68.094,
+"asr": [
+68.44,
+68.46
+],
+"dis": 0.366,
+"t1": 68.694
+},
+{
+"i": 184,
+"w": "love,",
+"s": 18,
+"t0": 68.694,
+"src": "forced alignment (small.en, chunked)",
+"fa": 68.694,
+"asr": [
+68.7,
+68.7
+],
+"dis": 0.006,
+"t1": 69.292
+},
+{
+"i": 185,
+"w": "extra",
+"s": 18,
+"t0": 69.454,
+"src": "acoustic onset (end of the silent run)",
+"fa": 69.134,
+"asr": [
+69.5,
+69.5
+],
+"dis": 0.366,
+"t1": 69.694
+},
+{
+"i": 186,
+"w": "time.",
+"s": 18,
+"t0": 69.694,
+"src": "forced alignment (small.en, chunked)",
+"fa": 69.694,
+"asr": [
+69.72,
+69.72
+],
+"dis": 0.026,
+"t1": 70.344
+},
+{
+"i": 187,
+"w": "But",
+"s": 19,
+"t0": 71.112,
+"src": "acoustic onset (end of the silent run)",
+"fa": 70.792,
+"asr": [
+71.04,
+71.02
+],
+"dis": 0.248,
+"t1": 71.192
+},
+{
+"i": 188,
+"w": "slowly,",
+"s": 19,
+"t0": 71.192,
+"src": "forced alignment (small.en, chunked)",
+"fa": 71.192,
+"asr": [
+71.2,
+71.2
+],
+"dis": 0.008,
+"t1": 71.883
+},
+{
+"i": 189,
+"w": "gifts",
+"s": 19,
+"t0": 72.084,
+"src": "acoustic onset (end of the silent run)",
+"fa": 71.764,
+"asr": [
+72.14,
+72.16
+],
+"dis": 0.396,
+"t1": 72.304
+},
+{
+"i": 190,
+"w": "become",
+"s": 19,
+"t0": 72.304,
+"src": "forced alignment (small.en, chunked)",
+"fa": 72.304,
+"asr": [
+72.36,
+72.34
+],
+"dis": 0.056,
+"t1": 72.824
+},
+{
+"i": 191,
+"w": "normal,",
+"s": 19,
+"t0": 72.824,
+"src": "forced alignment (small.en, chunked)",
+"fa": 72.824,
+"asr": [
+72.82,
+72.84
+],
+"dis": 0.016,
+"t1": 73.347
+},
+{
+"i": 192,
+"w": "and",
+"s": 19,
+"t0": 73.724,
+"src": "acoustic onset (end of the silent run)",
+"fa": 73.404,
+"asr": [
+73.64,
+73.66
+],
+"dis": 0.256,
+"t1": 73.844
+},
+{
+"i": 193,
+"w": "normal",
+"s": 19,
+"t0": 73.844,
+"src": "forced alignment (small.en, chunked)",
+"fa": 73.844,
+"asr": [
+73.86,
+73.88
+],
+"dis": 0.036,
+"t1": 74.224
+},
+{
+"i": 194,
+"w": "becomes",
+"s": 19,
+"t0": 74.224,
+"src": "forced alignment (small.en, chunked)",
+"fa": 74.224,
+"asr": [
+74.22,
+74.22
+],
+"dis": 0.004,
+"t1": 74.684
+},
+{
+"i": 195,
+"w": "expected.",
+"s": 19,
+"t0": 74.684,
+"src": "forced alignment (small.en, chunked)",
+"fa": 74.684,
+"asr": [
+74.7,
+74.7
+],
+"dis": 0.016,
+"t1": 75.39
+},
+{
+"i": 196,
+"w": "Then",
+"s": 20,
+"t0": 76.56,
+"src": "acoustic onset (end of the silent run)",
+"fa": 76.24,
+"asr": [
+76.42,
+76.46
+],
+"dis": 0.22,
+"t1": 76.7
+},
+{
+"i": 197,
+"w": "one",
+"s": 20,
+"t0": 76.7,
+"src": "forced alignment (small.en, chunked)",
+"fa": 76.7,
+"asr": [
+76.7,
+76.7
+],
+"dis": 0.0,
+"t1": 76.9
+},
+{
+"i": 198,
+"w": "day,",
+"s": 20,
+"t0": 76.9,
+"src": "forced alignment (small.en, chunked)",
+"fa": 76.9,
+"asr": [
+76.9,
+76.92
+],
+"dis": 0.02,
+"t1": 77.306
+},
+{
+"i": 199,
+"w": "you",
+"s": 20,
+"t0": 77.445,
+"src": "acoustic onset (end of the silent run)",
+"fa": 77.125,
+"asr": [
+77.4,
+77.46
+],
+"dis": 0.335,
+"t1": 77.525
+},
+{
+"i": 200,
+"w": "can",
+"s": 20,
+"t0": 77.525,
+"src": "forced alignment (small.en, chunked)",
+"fa": 77.525,
+"asr": [
+77.54,
+77.54
+],
+"dis": 0.015,
+"t1": 77.665
+},
+{
+"i": 201,
+"w": "only",
+"s": 20,
+"t0": 77.665,
+"src": "forced alignment (small.en, chunked)",
+"fa": 77.665,
+"asr": [
+77.66,
+77.66
+],
+"dis": 0.005,
+"t1": 77.885
+},
+{
+"i": 202,
+"w": "give",
+"s": 20,
+"t0": 77.885,
+"src": "forced alignment (small.en, chunked)",
+"fa": 77.885,
+"asr": [
+77.92,
+77.94
+],
+"dis": 0.055,
+"t1": 78.185
+},
+{
+"i": 203,
+"w": "80%,",
+"s": 20,
+"t0": 78.185,
+"src": "forced alignment (small.en, chunked)",
+"fa": 78.185,
+"asr": [
+78.2,
+78.16
+],
+"dis": 0.025,
+"t1": 79.152
+},
+{
+"i": 204,
+"w": "and",
+"s": 20,
+"t0": 79.682,
+"src": "acoustic onset (end of the silent run)",
+"fa": 79.362,
+"asr": [
+79.02,
+79.06
+],
+"dis": 0.342,
+"t1": 79.762
+},
+{
+"i": 205,
+"w": "they",
+"s": 20,
+"t0": 79.762,
+"src": "forced alignment (small.en, chunked)",
+"fa": 79.762,
+"asr": [
+79.76,
+79.76
+],
+"dis": 0.002,
+"t1": 79.862
+},
+{
+"i": 206,
+"w": "don't",
+"s": 20,
+"t0": 79.862,
+"src": "forced alignment (small.en, chunked)",
+"fa": 79.862,
+"asr": [
+79.88,
+79.88
+],
+"dis": 0.018,
+"t1": 80.142
+},
+{
+"i": 207,
+"w": "see",
+"s": 20,
+"t0": 80.142,
+"src": "forced alignment (small.en, chunked)",
+"fa": 80.142,
+"asr": [
+80.08,
+80.1
+],
+"dis": 0.062,
+"t1": 80.302
+},
+{
+"i": 208,
+"w": "the",
+"s": 20,
+"t0": 80.302,
+"src": "forced alignment (small.en, chunked)",
+"fa": 80.302,
+"asr": [
+80.32,
+80.32
+],
+"dis": 0.018,
+"t1": 80.482
+},
+{
+"i": 209,
+"w": "80%",
+"s": 20,
+"t0": 80.482,
+"src": "forced alignment (small.en, chunked)",
+"fa": 80.482,
+"asr": [
+80.48,
+80.48
+],
+"dis": 0.002,
+"t1": 80.982
+},
+{
+"i": 210,
+"w": "you",
+"s": 20,
+"t0": 80.982,
+"src": "forced alignment (small.en, chunked)",
+"fa": 80.982,
+"asr": [
+81.0,
+81.02
+],
+"dis": 0.038,
+"t1": 81.202
+},
+{
+"i": 211,
+"w": "gave.",
+"s": 20,
+"t0": 81.202,
+"src": "forced alignment (small.en, chunked)",
+"fa": 81.202,
+"asr": [
+81.22,
+81.2
+],
+"dis": 0.018,
+"t1": 81.725
+},
+{
+"i": 212,
+"w": "They",
+"s": 21,
+"t0": 82.034,
+"src": "acoustic onset (end of the silent run)",
+"fa": 81.714,
+"asr": [
+81.5,
+81.96
+],
+"dis": 0.246,
+"t1": 82.134
+},
+{
+"i": 213,
+"w": "only",
+"s": 21,
+"t0": 82.134,
+"src": "forced alignment (small.en, chunked)",
+"fa": 82.134,
+"asr": [
+82.1,
+82.14
+],
+"dis": 0.034,
+"t1": 82.414
+},
+{
+"i": 214,
+"w": "see",
+"s": 21,
+"t0": 82.414,
+"src": "forced alignment (small.en, chunked)",
+"fa": 82.414,
+"asr": [
+82.4,
+82.44
+],
+"dis": 0.026,
+"t1": 82.734
+},
+{
+"i": 215,
+"w": "the",
+"s": 21,
+"t0": 82.734,
+"src": "forced alignment (small.en, chunked)",
+"fa": 82.734,
+"asr": [
+82.72,
+82.74
+],
+"dis": 0.014,
+"t1": 82.934
+},
+{
+"i": 216,
+"w": "20%",
+"s": 21,
+"t0": 82.934,
+"src": "forced alignment (small.en, chunked)",
+"fa": 82.934,
+"asr": [
+82.94,
+82.92
+],
+"dis": 0.014,
+"t1": 83.654
+},
+{
+"i": 217,
+"w": "you",
+"s": 21,
+"t0": 83.654,
+"src": "forced alignment (small.en, chunked)",
+"fa": 83.654,
+"asr": [
+83.66,
+83.68
+],
+"dis": 0.026,
+"t1": 83.934
+},
+{
+"i": 218,
+"w": "didn't.",
+"s": 21,
+"t0": 83.934,
+"src": "forced alignment (small.en, chunked)",
+"fa": 83.934,
+"asr": [
+83.94,
+83.96
+],
+"dis": 0.026,
+"t1": 84.434
+},
+{
+"i": 219,
+"w": "Giving",
+"s": 22,
+"t0": 85.17,
+"src": "acoustic onset (end of the silent run)",
+"fa": 84.85,
+"asr": [
+85.1,
+84.46
+],
+"dis": 0.39,
+"t1": 85.37
+},
+{
+"i": 220,
+"w": "more",
+"s": 22,
+"t0": 85.37,
+"src": "forced alignment (small.en, chunked)",
+"fa": 85.37,
+"asr": [
+85.36,
+85.34
+],
+"dis": 0.03,
+"t1": 85.75
+},
+{
+"i": 221,
+"w": "and",
+"s": 22,
+"t0": 85.75,
+"src": "forced alignment (small.en, chunked)",
+"fa": 85.75,
+"asr": [
+85.74,
+85.74
+],
+"dis": 0.01,
+"t1": 85.89
+},
+{
+"i": 222,
+"w": "more",
+"s": 22,
+"t0": 85.89,
+"src": "forced alignment (small.en, chunked)",
+"fa": 85.89,
+"asr": [
+85.9,
+85.88
+],
+"dis": 0.01,
+"t1": 86.21
+},
+{
+"i": 223,
+"w": "doesn't",
+"s": 22,
+"t0": 86.21,
+"src": "forced alignment (small.en, chunked)",
+"fa": 86.21,
+"asr": [
+86.18,
+86.22
+],
+"dis": 0.03,
+"t1": 86.65
+},
+{
+"i": 224,
+"w": "always",
+"s": 22,
+"t0": 86.65,
+"src": "forced alignment (small.en, chunked)",
+"fa": 86.65,
+"asr": [
+86.64,
+86.64
+],
+"dis": 0.01,
+"t1": 86.89
+},
+{
+"i": 225,
+"w": "raise",
+"s": 22,
+"t0": 86.89,
+"src": "forced alignment (small.en, chunked)",
+"fa": 86.89,
+"asr": [
+86.88,
+86.9
+],
+"dis": 0.01,
+"t1": 87.19
+},
+{
+"i": 226,
+"w": "your",
+"s": 22,
+"t0": 87.19,
+"src": "forced alignment (small.en, chunked)",
+"fa": 87.19,
+"asr": [
+87.18,
+87.18
+],
+"dis": 0.01,
+"t1": 87.37
+},
+{
+"i": 227,
+"w": "value.",
+"s": 22,
+"t0": 87.37,
+"src": "forced alignment (small.en, chunked)",
+"fa": 87.37,
+"asr": [
+87.38,
+87.38
+],
+"dis": 0.01,
+"t1": 87.862
+},
+{
+"i": 228,
+"w": "Sometimes,",
+"s": 23,
+"t0": 88.291,
+"src": "acoustic onset (end of the silent run)",
+"fa": 87.971,
+"asr": [
+88.28,
+88.3
+],
+"dis": 0.329,
+"t1": 88.751
+},
+{
+"i": 229,
+"w": "it",
+"s": 23,
+"t0": 88.751,
+"src": "forced alignment (small.en, chunked)",
+"fa": 88.751,
+"asr": [
+88.74,
+88.76
+],
+"dis": 0.011,
+"t1": 89.191
+},
+{
+"i": 230,
+"w": "only",
+"s": 23,
+"t0": 89.191,
+"src": "forced alignment (small.en, chunked)",
+"fa": 89.191,
+"asr": [
+89.2,
+89.2
+],
+"dis": 0.009,
+"t1": 89.411
+},
+{
+"i": 231,
+"w": "raises",
+"s": 23,
+"t0": 89.411,
+"src": "forced alignment (small.en, chunked)",
+"fa": 89.411,
+"asr": [
+89.38,
+89.4
+],
+"dis": 0.031,
+"t1": 89.791
+},
+{
+"i": 232,
+"w": "their",
+"s": 23,
+"t0": 89.791,
+"src": "forced alignment (small.en, chunked)",
+"fa": 89.791,
+"asr": [
+89.82,
+89.82
+],
+"dis": 0.029,
+"t1": 90.091
+},
+{
+"i": 233,
+"w": "expectations.",
+"s": 23,
+"t0": 90.091,
+"src": "forced alignment (small.en, chunked)",
+"fa": 90.091,
+"asr": [
+90.08,
+90.08
+],
+"dis": 0.011,
+"t1": 91.097
+},
+{
+"i": 234,
+"w": "Follow",
+"s": 24,
+"t0": 91.944,
+"src": "acoustic onset (end of the silent run)",
+"fa": 91.624,
+"asr": [
+91.94,
+92.1
+],
+"dis": 0.476,
+"t1": 92.304
+},
+{
+"i": 235,
+"w": "UNLEARN",
+"s": 24,
+"t0": 92.304,
+"src": "forced alignment (small.en, chunked)",
+"fa": 92.304,
+"asr": [
+92.3,
+92.3
+],
+"dis": 0.004,
+"t1": 93.024
+},
+{
+"i": 236,
+"w": "for",
+"s": 24,
+"t0": 93.024,
+"src": "forced alignment (small.en, chunked)",
+"fa": 93.024,
+"asr": [
+93.02,
+93.02
+],
+"dis": 0.004,
+"t1": 93.224
+},
+{
+"i": 237,
+"w": "more",
+"s": 24,
+"t0": 93.224,
+"src": "forced alignment (small.en, chunked)",
+"fa": 93.224,
+"asr": [
+93.24,
+93.24
+],
+"dis": 0.016,
+"t1": 93.444
+},
+{
+"i": 238,
+"w": "stories",
+"s": 24,
+"t0": 93.444,
+"src": "forced alignment (small.en, chunked)",
+"fa": 93.444,
+"asr": [
+93.44,
+93.44
+],
+"dis": 0.004,
+"t1": 93.824
+},
+{
+"i": 239,
+"w": "like",
+"s": 24,
+"t0": 93.824,
+"src": "forced alignment (small.en, chunked)",
+"fa": 93.824,
+"asr": [
+93.82,
+93.82
+],
+"dis": 0.004,
+"t1": 94.064
+},
+{
+"i": 240,
+"w": "this.",
+"s": 24,
+"t0": 94.064,
+"src": "forced alignment (small.en, chunked)",
+"fa": 94.064,
+"asr": [
+94.06,
+94.06
+],
+"dis": 0.004,
+"t1": 94.475
+}
+]

@@ -1,4 +1,4 @@
-# dog_farmer voice (from fish_market): no cuts; three room-tone inserts where a picture or beat needs room (lead 2026-12-10: keep 92-97 s).
+# dog_farmer voice (from fish_market): no cuts; ten room-tone inserts: the Editor's three beats (after 'him.', 'hurts.', before 'Why') + the Memer/lead requests (2026-12-10; keep 92-97 s).
 # Pause runs at -45 dB, 5 ms windows (pauses_clean.txt), each named by whisper on the clip either side (edges.py, lesson 31).
 import aio, numpy as np, json
 raw,sr=aio.read("clean.wav"); x=raw
@@ -17,7 +17,7 @@ T={
  4.400:("sentence + BEAT after the first bite (lead: a short beat after 'the dog bit him.')","him. | Not",0.75),
  5.410:("clause","warning, | a",None),
  6.630:("clause","bite, | right",None),
- 8.170:("sentence, into the turn","hand. | But",None),
+ 8.170:("sentence, into the turn + Memer P1 (+0.18): the blow on the hand holds","hand. | But",0.885),
  10.200:("section: the flashback, a new time and place (room for the cut to the dying dog in the rain)","hurts. | One",0.75),
  11.540:("clause","earlier, | that",None),
  13.600:("clause","dying, | skin",None),
@@ -30,13 +30,13 @@ T={
  26.030:("clause","evening, | the",None),
  28.040:("clause","meat, | and",None),
  29.340:("clause","evening, | the",None),
- 32.230:("section: the money runs out","all. | Then,",None),
+ 32.230:("section: the money runs out + Memer P2 (+0.10): the nose-push and look up land","all. | Then,",0.89),
  33.150:("clause","Then, | one",None),
  34.350:("clause","month, | the",None),
- 35.600:("sentence","out. | The",None),
+ 35.600:("sentence + Memer P3 (+0.35, lead): the coin settles, the one-eye peer holds (gag fills the gap: over the 0.9 s line)","out. | The",0.96),
  37.960:("clause","anymore, | but",None),
  39.880:("clause, before the reveal","something, | one",None),
- 41.390:("sentence","bone. | He",None),
+ 41.390:("sentence + Memer (+0.14, sincere): the one bone is seen before the smile","bone. | He",0.87),
  43.380:("clause, before the second bite","smile, | and",None),
  46.570:("section: the turn (recorded 1.0 s, kept)","him. | In",None),
  47.900:("clause","moment, | the",None),
@@ -47,13 +47,13 @@ T={
  58.640:("section: into the lesson (recorded 0.97 s, kept)","today? | Psychologists",None),
  62.160:("sentence","adaptation. | At",None),
  63.230:("clause","start, | every",None),
- 65.700:("sentence","gift. | Extra",None),
+ 65.700:("sentence + Memer P4 (+0.10): the gasp holds","gift. | Extra",0.485),
  66.780:("list clause","effort, | extra",None),
  67.810:("list clause","love, | extra",None),
- 69.090:("sentence","time. | But",None),
+ 69.090:("sentence + Memer P5 (+0.12): the jolt awake and the stir","time. | But",0.85),
  70.310:("clause","slowly, | gifts",None),
  71.860:("clause","normal, | and",None),
- 74.030:("sentence","expected. | Then",None),
+ 74.030:("LEAD BEAT 1.2 s, Memer P7: the breath before the sincere 'Then one day' (exception to the 0.9 s ceiling)","expected. | Then",1.2),
  75.140:("clause","day, | you",None),
  77.190:("clause","80%, | and",None),
  79.640:("sentence","gave. | They",None),

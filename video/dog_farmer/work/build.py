@@ -1,4 +1,4 @@
-# fish_market (adapted from crow_resentment): words.json, words.txt, captions.json, timing.md from final_words_snap.json (locked narration.wav)
+# dog_farmer (adapted from fish_market): words.json, words.txt, captions.json, timing.md from final_words_snap.json (locked narration.wav)
 import json, re, math, subprocess, os, numpy as np, aio
 from PIL import ImageFont
 FPS=60; OUT=".."; VER=open("voice_version.txt").read().strip()
@@ -8,7 +8,7 @@ STRESS=set(json.load(open("stress_other.json")))|set(MAIN.values())
 P=json.load(open("prom.json"))
 W=json.load(open("final_words_snap.json"))
 dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","../narration.wav"],capture_output=True,text=True).stdout)
-TOTAL=math.ceil(round(dur*FPS,3)); RAW=52.689
+TOTAL=math.ceil(round(dur*FPS,3)); RAW=92.447
 fr=lambda t: max(0,int(math.floor((t-0.008)*FPS+1e-9)))     # 8 ms early bias: never late
 norm=lambda w: {'3':'three','4':'four','5':'five'}.get(re.sub(r"[^a-z0-9]","",w.lower()),re.sub(r"[^a-z0-9]","",w.lower()))
 for w in W: w["f0"]=fr(w["t0"]); w["f1"]=max(w["f0"]+1,int(math.floor(w["t1"]*FPS)))
@@ -55,7 +55,7 @@ for a,b in zip(phr,phr[1:]+[None]):
     a["text"]=" / ".join(l["text"] for l in a["lines"]); a["n_words"]=len(ws); a["sentence"]=B[ws[0]["i"]]["s"]
     a["emphasis"]=[q["text"]+" red" for q in ws if q["red"]]+[l["text"]+" enlarged 1.5x" for l in a["lines"] if l["scale"]>1]
 caps={"fps":FPS,"total_frames":TOTAL,"audio":"narration.wav","voice":VER,
- "frame_rule":"frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows (no pause over 1 s in this voice, so no phrase is cleared early)",
+ "frame_rule":"frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows (in a pause over 1 s the phrase clears 0.4 s after its last word ends: only after 'expected.')",
  "style":{"case":"capitals","cap_height_px":42,"fill":"white","red":"#f0262c (kit red)","outline_px":6,"centre_x":540,"line1_top_y":1321,"line_pitch_px":68,"pop_frames_scale":[0.80,1.10,1.03,1.00],"enlarged_scale":1.5,"font":"ARLRDBD.TTF (kit CAPTION_FONT)","width_note":"est_width_px measured with fonts/ARLRDBD.TTF (the Linux stand-in the kit resolves) at 42 px capital height, word gap = space x 0.9 + 12 px; limit 800"},
  "end_card_from":None,
  "phrases":[{kk:p[kk] for kk in ("n","sentence","in","out","text","n_words","emphasis","lines")} for p in phr]}
@@ -63,7 +63,7 @@ NS=max(w["s"] for w in W); cta=[w for w in W if w["s"]==NS]; caps["end_card_from
 json.dump(caps,open(f"{OUT}/captions.json","w"),indent=1)
 json.dump([{"i":w["i"],"w":w["w"],"t0":w["t0"],"t1":w["t1"],"f0":w["f0"],"f1":w["f1"],"sentence":w["s"],"cap":w["cap"],"phrase":w["phrase"],"timing":w["src"],"check":w["i"] in UNSURE,"stress":w["i"] in STRESS} for w in W],open(f"{OUT}/words.json","w"),indent=0)
 with open(f"{OUT}/words.txt","w",encoding="utf8") as f:
-    f.write(f"Fish Market narration.wav ({VER})  |  {len(W)} words  |  {dur:.3f} s  |  {TOTAL} frames at 60 fps\n")
+    f.write(f"Dog Farmer narration.wav ({VER})  |  {len(W)} words  |  {dur:.3f} s  |  {TOTAL} frames at 60 fps\n")
     f.write("no.  sent  frame   start    end     word            caption        how timed\n")
     for w in W:
         fl=" CHECK IN ROUGH REEL" if w["i"] in UNSURE else ""
@@ -75,23 +75,28 @@ lines=open("script.txt",encoding="utf8").read().strip().split("\n")
 pe=json.load(open("pause_edits.json")); NOTES=json.load(open("notes.json"))
 md=[]; A=md.append
 story=[w for w in W if w["s"]<NS]
-A(f"# Fish Market: timing sheet (voice {VER}, locked)\n")
+A(f"# Dog Farmer: timing sheet (voice {VER}, locked)\n")
 A("Made by the Editor from `narration.wav`. All times are on the prepared file, not on the raw recording. Frames are at 60 fps; frame = floor((start - 0.008 s) x 60), so a word never shows late.\n")
 A("**I cannot hear.** Everything here is measured. See the last section for what the user must listen for.\n")
 A("## Totals\n")
 A(f"- Length: **{dur:.3f} s = {TOTAL} frames** (0..{TOTAL-1}). Raw recording {RAW:.3f} s. The file ends {dur-W[-1]['t1']:.2f} s after the last word.")
 A(f"- Words: {len(W)} ({len(story)} story and lesson + {len(cta)} call to action). Sentences: {NS}.")
-A(f"- Pace: **{len(W)/dur*60:.0f} words a minute** over the whole file (raw recording {len(W)/RAW*60:.0f}). Target 170 to 200: the read itself is inside it (174); the ten picture pauses bring the file to 165. No speed change.")
+A(f"- Pace: **{len(W)/dur*60:.0f} words a minute** over the whole file (raw recording {len(W)/RAW*60:.0f}). Target 170 to 200: the read itself is slow and calm (a sincere parable), and the ten picture pauses slow it a little more. No speed change and no pause was cut (the lead asked for 92-97 s).")
 A(f"- First word starts at {W[0]['t0']:.3f} s (frame {W[0]['f0']}).")
-A(f"- Story and lesson end (\"...who you turn into.\"): {story[-1]['t1']:.3f} s, frame {int(story[-1]['t1']*60)}.")
+A(f"- Story and lesson end (\"...their expectations.\"): {story[-1]['t1']:.3f} s, frame {int(story[-1]['t1']*60)}.")
 
-A(f"- **END CARD: frame {cta[0]['f0']}** = the spoken \"Follow\" (word {cta[0]['i']}, starts {cta[0]['t0']:.3f} s). The Unlearn end card owns every frame from {cta[0]['f0']} (0 to 2 frames later allowed) to the last frame {TOTAL-1}. \"Follow UNLEARN for more like this.\" ends {cta[-1]['t1']:.3f} s (frame {int(cta[-1]['t1']*60)}); tail {dur-cta[-1]['t1']:.2f} s.\n")
+A(f"- **END CARD: frame {cta[0]['f0']}** = the spoken \"Follow\" (word {cta[0]['i']}, starts {cta[0]['t0']:.3f} s). The Unlearn end card owns every frame from {cta[0]['f0']} (0 to 2 frames later allowed) to the last frame {TOTAL-1}. \"Follow UNLEARN for more stories like this.\" ends {cta[-1]['t1']:.3f} s (frame {int(cta[-1]['t1']*60)}); tail {dur-cta[-1]['t1']:.2f} s.\n")
 A("## Sections\n")
 A("| # | Section | Sentences | Words | First frame | Start s | Last word ends s | End frame | Length s |\n|---|---|---|---|---|---|---|---|---|")
 for n,(name,a,b) in enumerate(NOTES["sections"]):
     ws=[w for w in W if a<=w["s"]<=b]
     A(f'| {n+1} | {name} | {a}-{b} | {ws[0]["i"]}-{ws[-1]["i"]} | **{ws[0]["f0"]}** | {ws[0]["t0"]:.3f} | {ws[-1]["t1"]:.3f} | {int(ws[-1]["t1"]*60)} | {ws[-1]["t1"]-ws[0]["t0"]:.2f} |')
 A("\nA section boundary is the first frame of its first word; a cut sits on it or up to 2 frames after, never in the gap before.\n")
+A("## Source tags (the Writer's, cut by the lead): on screen from the first word's frame to the last word's end\n")
+A("| Tag | From word | Frame | Start s | To word | Ends s | End frame |\n|---|---|---|---|---|---|---|")
+for tag,i,j in NOTES["sources"]:
+    A(f'| {tag} | {i} {B[i]["w"]} | **{B[i]["f0"]}** | {B[i]["t0"]:.3f} | {j} {B[j]["w"]} | {B[j]["t1"]:.3f} | {int(B[j]["t1"]*60)} |')
+A("\nNo source tags after \"gave.\" (word 211).\n")
 A("## Sentences, with the stressed word and its vowel\n")
 A("Cut point = the frame of the sentence's first word. Stress = the one main stress of the line, chosen from the meaning and checked on the recording (**A** = it also stands out acoustically in its sentence: work/prom.py level + pitch + length, score over 1.5). Vowel frame = the first voiced 10 ms of the stressed word within 8 dB of its peak (the frame for a hit; a hit lands on it or up to 2 frames early). I cannot hear: confirm the stresses by ear.\n")
 A("| # | First-word frame | Start s | End s | End frame | Pause before s | Stressed word (no.) | Word frame | Vowel frame | Voice | Sentence |\n|---|---|---|---|---|---|---|---|---|---|---|")
@@ -108,7 +113,7 @@ gaps=sorted([(b["t0"]-a["t1"],a,b) for a,b in zip(W,W[1:])],key=lambda g:-g[0])
 A("## Longest silent gaps (word end to next word start; a breath before a word counts as gap)\n")
 A("| Gap s | Frames | From s | To s | Between |\n|---|---|---|---|---|")
 for g,a,b in gaps[:14]: A("| %.3f | %d | %.3f | %.3f | \"%s\" / \"%s\" |"%(g,round(g*60),a["t1"],b["t0"],a["w"],b["w"]))
-A(f"\nLongest gap {gaps[0][0]:.3f} s after \"sticks.\" (the lead's 1.2 s beat, the one exception to the 0.9 s limit: the sincere turn); every other gap is {gaps[1][0]:.3f} s or less.\n")
+A(f"\nLongest gap {gaps[0][0]:.3f} s after \"{gaps[0][1]['w']}\" (the lead's 1.2 s beat before \"Then one day\", the one planned exception to the 0.9 s limit); next {gaps[1][0]:.3f} s after \"{gaps[1][1]['w']}\". Gaps over 0.9 s are listed in the table; each is a planned beat with a picture on it.\n")
 A("## Voice preparation and the joins\n")
 for l in NOTES["voice"]: A(l)
 A("\n| # | Kind | Raw time s | Length s | Join at s (narration.wav) | Frame | Between | Pause was s | Pause now s | Why |\n|---|---|---|---|---|---|---|---|---|---|")
@@ -123,8 +128,8 @@ A("| # | In | Out | Frames | Sent. | Caption | Emphasis | Widest line px (est.) 
 for p in phr:
     A("| %d | %d | %d | %d | %d | %s | %s | %d |"%(p["n"],p["in"],p["out"],p["out"]-p["in"],p["sentence"],p["text"],"; ".join(p["emphasis"]).replace(" enlarged 1.5x"," BIG")+("" if p.get("cleared_in_pause") else ""),max(l["est_width_px"] for l in p["lines"])))
 nred=sum(1 for p in phr for l in p["lines"] for q in l["words"] if q["red"]); nbig=sum(1 for p in phr for l in p["lines"] if l["scale"]>1)
-blank=sum(phr[n+1]["in"]-p["out"] for n,p in enumerate(phr[:-1]))
-A(f"\n{len(phr)} phrases; {nred} red words; {nbig} enlarged lines; captions on screen on {100*(TOTAL-blank)/TOTAL:.1f}% of frames ({blank} blank frames). Every caption word is one spoken word (3, 4, 5 are shown as digits, EDITOR caption rule 7). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.\n")
+blank=sum(phr[n+1]["in"]-p["out"] for n,p in enumerate(phr[:-1]))+(TOTAL-phr[-1]["out"])
+A(f"\n{len(phr)} phrases; {nred} red words; {nbig} enlarged lines; captions on screen on {100*(TOTAL-blank)/TOTAL:.1f}% of frames ({blank} blank frames). Every caption word is one spoken word (80% and 20% are one caption word each, in digits, EDITOR caption rule 7). Red words need a cool or dark field behind them (fish_market lesson). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.\n")
 A("## Words checked but still uncertain\n")
 A("| Word | Text | Frame | Why |\n|---|---|---|---|")
 for i,why in sorted(UNSURE.items()): A(f'| {i} | {B[i]["w"]} | {B[i]["f0"]} | {why} |')

@@ -1,0 +1,354 @@
+{
+ "head_trim_s": 0.050458333333333334,
+ "pauses": [
+  {
+   "raw_t": 2.97,
+   "kind": "clause",
+   "between": "cage, | and",
+   "was": 0.285,
+   "now": 0.285
+  },
+  {
+   "raw_t": 4.4,
+   "kind": "sentence + BEAT after the first bite (lead: a short beat after 'the dog bit him.')",
+   "between": "him. | Not",
+   "was": 0.385,
+   "now": 0.75
+  },
+  {
+   "raw_t": 5.41,
+   "kind": "clause",
+   "between": "warning, | a",
+   "was": 0.235,
+   "now": 0.235
+  },
+  {
+   "raw_t": 6.63,
+   "kind": "clause",
+   "between": "bite, | right",
+   "was": 0.255,
+   "now": 0.255
+  },
+  {
+   "raw_t": 8.17,
+   "kind": "sentence, into the turn",
+   "between": "hand. | But",
+   "was": 0.705,
+   "now": 0.705
+  },
+  {
+   "raw_t": 10.2,
+   "kind": "section: the flashback, a new time and place (room for the cut to the dying dog in the rain)",
+   "between": "hurts. | One",
+   "was": 0.605,
+   "now": 0.75
+  },
+  {
+   "raw_t": 11.54,
+   "kind": "clause",
+   "between": "earlier, | that",
+   "was": 0.275,
+   "now": 0.275
+  },
+  {
+   "raw_t": 13.6,
+   "kind": "clause",
+   "between": "dying, | skin",
+   "was": 0.48,
+   "now": 0.48
+  },
+  {
+   "raw_t": 17.48,
+   "kind": "sentence",
+   "between": "road. | The",
+   "was": 0.755,
+   "now": 0.755
+  },
+  {
+   "raw_t": 19.09,
+   "kind": "clause",
+   "between": "up, | carried",
+   "was": 0.3,
+   "now": 0.3
+  },
+  {
+   "raw_t": 20.13,
+   "kind": "clause",
+   "between": "home, | and",
+   "was": 0.195,
+   "now": 0.195
+  },
+  {
+   "raw_t": 21.36,
+   "kind": "sentence",
+   "between": "bread. | He",
+   "was": 0.645,
+   "now": 0.645
+  },
+  {
+   "raw_t": 23.32,
+   "kind": "section",
+   "between": "life. | From",
+   "was": 0.75,
+   "now": 0.75
+  },
+  {
+   "raw_t": 24.66,
+   "kind": "clause",
+   "between": "on, | every",
+   "was": 0.215,
+   "now": 0.215
+  },
+  {
+   "raw_t": 26.03,
+   "kind": "clause",
+   "between": "evening, | the",
+   "was": 0.295,
+   "now": 0.295
+  },
+  {
+   "raw_t": 28.04,
+   "kind": "clause",
+   "between": "meat, | and",
+   "was": 0.49,
+   "now": 0.49
+  },
+  {
+   "raw_t": 29.34,
+   "kind": "clause",
+   "between": "evening, | the",
+   "was": 0.225,
+   "now": 0.225
+  },
+  {
+   "raw_t": 32.23,
+   "kind": "section: the money runs out",
+   "between": "all. | Then,",
+   "was": 0.79,
+   "now": 0.79
+  },
+  {
+   "raw_t": 33.15,
+   "kind": "clause",
+   "between": "Then, | one",
+   "was": 0.17,
+   "now": 0.17
+  },
+  {
+   "raw_t": 34.35,
+   "kind": "clause",
+   "between": "month, | the",
+   "was": 0.27,
+   "now": 0.27
+  },
+  {
+   "raw_t": 35.6,
+   "kind": "sentence",
+   "between": "out. | The",
+   "was": 0.61,
+   "now": 0.61
+  },
+  {
+   "raw_t": 37.96,
+   "kind": "clause",
+   "between": "anymore, | but",
+   "was": 0.615,
+   "now": 0.615
+  },
+  {
+   "raw_t": 39.88,
+   "kind": "clause, before the reveal",
+   "between": "something, | one",
+   "was": 0.595,
+   "now": 0.595
+  },
+  {
+   "raw_t": 41.39,
+   "kind": "sentence",
+   "between": "bone. | He",
+   "was": 0.73,
+   "now": 0.73
+  },
+  {
+   "raw_t": 43.38,
+   "kind": "clause, before the second bite",
+   "between": "smile, | and",
+   "was": 0.635,
+   "now": 0.635
+  },
+  {
+   "raw_t": 46.57,
+   "kind": "section: the turn (recorded 1.0 s, kept)",
+   "between": "him. | In",
+   "was": 1.005,
+   "now": 1.005
+  },
+  {
+   "raw_t": 47.9,
+   "kind": "clause",
+   "between": "moment, | the",
+   "was": 0.205,
+   "now": 0.205
+  },
+  {
+   "raw_t": 49.74,
+   "kind": "sentence",
+   "between": "rain. | He",
+   "was": 0.39,
+   "now": 0.39
+  },
+  {
+   "raw_t": 51.25,
+   "kind": "sentence",
+   "between": "bread. | He",
+   "was": 0.4,
+   "now": 0.4
+  },
+  {
+   "raw_t": 54.03,
+   "kind": "sentence",
+   "between": "meat. | Only",
+   "was": 0.57,
+   "now": 0.57
+  },
+  {
+   "raw_t": 56.42,
+   "kind": "sentence + BEAT before the dog's thought (lead: a short beat before 'Why didn't I get meat today?')",
+   "between": "head. | Why",
+   "was": 0.69,
+   "now": 0.9
+  },
+  {
+   "raw_t": 58.64,
+   "kind": "section: into the lesson (recorded 0.97 s, kept)",
+   "between": "today? | Psychologists",
+   "was": 0.965,
+   "now": 0.965
+  },
+  {
+   "raw_t": 62.16,
+   "kind": "sentence",
+   "between": "adaptation. | At",
+   "was": 0.595,
+   "now": 0.595
+  },
+  {
+   "raw_t": 63.23,
+   "kind": "clause",
+   "between": "start, | every",
+   "was": 0.195,
+   "now": 0.195
+  },
+  {
+   "raw_t": 65.7,
+   "kind": "sentence",
+   "between": "gift. | Extra",
+   "was": 0.385,
+   "now": 0.385
+  },
+  {
+   "raw_t": 66.78,
+   "kind": "list clause",
+   "between": "effort, | extra",
+   "was": 0.195,
+   "now": 0.195
+  },
+  {
+   "raw_t": 67.81,
+   "kind": "list clause",
+   "between": "love, | extra",
+   "was": 0.22,
+   "now": 0.22
+  },
+  {
+   "raw_t": 69.09,
+   "kind": "sentence",
+   "between": "time. | But",
+   "was": 0.73,
+   "now": 0.73
+  },
+  {
+   "raw_t": 70.31,
+   "kind": "clause",
+   "between": "slowly, | gifts",
+   "was": 0.24,
+   "now": 0.24
+  },
+  {
+   "raw_t": 71.86,
+   "kind": "clause",
+   "between": "normal, | and",
+   "was": 0.41,
+   "now": 0.41
+  },
+  {
+   "raw_t": 74.03,
+   "kind": "sentence",
+   "between": "expected. | Then",
+   "was": 0.645,
+   "now": 0.645
+  },
+  {
+   "raw_t": 75.14,
+   "kind": "clause",
+   "between": "day, | you",
+   "was": 0.18,
+   "now": 0.18
+  },
+  {
+   "raw_t": 77.19,
+   "kind": "clause",
+   "between": "80%, | and",
+   "was": 0.55,
+   "now": 0.55
+  },
+  {
+   "raw_t": 79.64,
+   "kind": "sentence",
+   "between": "gave. | They",
+   "was": 0.365,
+   "now": 0.365
+  },
+  {
+   "raw_t": 82.58,
+   "kind": "section: the moral",
+   "between": "didn't. | Giving",
+   "was": 0.765,
+   "now": 0.765
+  },
+  {
+   "raw_t": 85.85,
+   "kind": "sentence",
+   "between": "value. | Sometimes,",
+   "was": 0.475,
+   "now": 0.475
+  },
+  {
+   "raw_t": 89.3,
+   "kind": "sentence, before the call to action",
+   "between": "expectations. | Follow",
+   "was": 0.875,
+   "now": 0.875
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 4.515,
+   "len_s": 0.365,
+   "tight_s": 4.465
+  },
+  {
+   "kind": "insert",
+   "raw_s": 10.435,
+   "len_s": 0.145,
+   "tight_s": 10.75
+  },
+  {
+   "kind": "insert",
+   "raw_s": 56.705,
+   "len_s": 0.21,
+   "tight_s": 57.165
+  }
+ ]
+}

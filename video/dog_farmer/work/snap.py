@@ -8,7 +8,7 @@ NOSNAP=re.compile(r"^(\"?[aeiouAEIOU]|st|sp|sk)",re.I)
 try: MAN=json.load(open("manual.json"))
 except Exception: MAN={}
 n=0
-EXACT={1,82,149}   # fish_market: hand-set on the spectrogram, no re-snap (82's click at 27.555 pulled it back)
+EXACT=set(json.load(open("exact.json")))   # dog_farmer: hand-set on the spectrogram (mkmanual.py M), no re-snap
 LASTS={ws[-1] for ws in json.load(open("chunks.json"))["ch_words"]}
 for k,w in enumerate(W):
     w["raw_t0"]=w["t0"]
