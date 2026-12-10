@@ -1,0 +1,3 @@
+build+finish 5.4 s, grade (0.05, 1.3523384684619277)
+_s28_build V 36.4  low40 V 33.7  flat 3.18%  L p1 1.2 p50 25.5 p99 92.2
+/home/user/Blender-project/video/crow_resentment/work/B/prev__s28_build.png

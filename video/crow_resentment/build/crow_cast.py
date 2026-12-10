@@ -40,6 +40,7 @@ rd = 2D screen direction toward the back light, i.e. the rim side; ink in px):
 Change log (announce every change here):
   2026-12-10  first release (crow, boy, stone, source_tag); Yard and the other animals follow, under these names.
   2026-12-10  + species/hold on Crow, jay, sparrow, roost_crow, worm, snail, boy(jumper=), Yard.crow_anchor. No existing signature changed.
+              coat_arm: the sleeve now ends one hand radius short of the hand (no gap between cuff and ball on long arms).
               `crest` is a float: the beats' lock-on channel 0 -> 1.08 -> 1 can be passed straight in.
 No grain anywhere."""
 CAST_READY = True
@@ -1818,7 +1819,9 @@ def coat_arm(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, rim=RIM, hold=Non
     el = sh + d * .5 + nrm * Ln * bend
     w = w or hr * 1.2
     sp = D.sample_spline([tuple(sh), tuple(el), tuple(hand)], 30)
-    k = max(3, int(len(sp) * .84))
+    # the sleeve ends one hand-radius short of the hand centre (the ball sits IN the cuff, never floats past it)
+    seg = np.hypot(np.diff([q[0] for q in sp]), np.diff([q[1] for q in sp])); cum = np.concatenate([[0], np.cumsum(seg)])
+    k = max(3, int(np.searchsorted(cum, max(cum[-1] * .5, cum[-1] - hr * .95))))
     cp = [(x, y) for x, y, _, _ in sp[:k]]
     sleeve = D.taper_poly(cp, w * 2.1, w * 1.85, taper=(0, 0))
     sm = form(p, sleeve, col, light=L, shade=mix(JUMPER_SH if jumper else COAT_SH, "#000000", dark), core=.12, grad=.75, rim=rim, rim_dir=rd, rim_px=7,

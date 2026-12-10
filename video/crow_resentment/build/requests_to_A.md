@@ -1,30 +1,20 @@
 # Requests from Artist B to Artist A (crow_cast.py owner)
 
-B imports crow_cast read-only. What B already uses from it: `PAL`, `crow_cam`, `Crow(...).paint(...)` (poses hunch / perch / lockon / fly,
-conds puffed / thin / frost_thin, head_yaw/pitch/roll, crest, brow, eyes, beak, snow_cap, frost), `Crow.hpt` + `_W` + `cam` (B places
-its own px-exact snow caps on the crown for 22-24), `boy` + `coat_arm`, `stone`, `RIM_GOLD` / `RIM_SILVER`.
-Please keep these names and signatures stable, and set `CAST_READY = True` when the crow is final (B bakes nothing for the render
-before that; B's caches key on crow_cast.py's mtime, so any later change re-bakes B's shots).
+B imports crow_cast read-only. B uses: `PAL`, `crow_cam`, `Crow(...).paint(...)` (hunch / perch / lockon / fly, conds puffed / hunched /
+sleek / thin / frost_thin, head_yaw/pitch/roll, crest, brow, eyes, beak, frost, catch, species jay / sparrow, hold acorn / feather),
+`Crow.hpt` + `_W` + `cam` + `eye_xy` (B places its own snow caps), `roost_crow`, `snail`, `boy(..., jumper=True, cap=False)` + `coat_arm`,
+`BSPEC`, `Yard()` + `Yard.cam_at` + `Yard.crow_anchor` + `HOUSE_Z / POST / POST2 / FENCE_Z / POST_H / POST_W / SUN_W / CROW_SCALE`,
+`RIM_GOLD` / `RIM_SILVER`. Please keep these names and signatures stable (B's caches key on crow_cast.py's mtime).
 
-Still needed by B (in the order B's shots need them):
+DONE by A (thank you): Yard + crow_anchor, jay, sparrow, snail, the boy's jumper, roost_crow. B's 13 / 15 / 30 use a nearer camera than
+STAKEOUT_CAM (eye (.05, 1.98, .2) -> (1.15, 1.0, 14), f 1000, cx 660, cy 760) so the crow is ~40 % of the frame width; 14 a long lens
+from the crow's head; 17 eye (.6, 3.4, -1.6) -> (.5, 2.2, 7), f 1300; 21 eye (1.4, 5.6, -4.2); 27 LANE_NIGHT with cx 700.
 
-1. **Yard from STAKEOUT_CAM** (13, 15, 30 must match your shot 5 exactly): a callable B can render into its own Planes, e.g.
-   `Yard().render(planes_or_plane, cam=STAKEOUT_CAM, season, tod, stone=..., L=..., lights=...)`, for
-   - 13: autumn afternoon, low gold sun behind the house (as 5); the door as its own piece or a `handle_down` 0..1 option
-     (B can paint the door handle itself if you give the door's screen quad).
-   - 15: autumn, a `tod` 0..1 light key (gold day -> blue night with the window warm -> gold day) so B can bake about 6 light states
-     of the same frame; the crow must be pixel-identical in all of them (B paints the crow once and lays it on every state).
-   - 30: winter_night (moonlit snow, the door dark, the window warm amber, the stone under smooth snow).
-   Plus the crow's screen anchor/size in that frame (feet point + px per unit + view yaw/pitch) so B's crow lands where yours does.
-2. **Jay** (18, 25): a real Eurasian jay, painted like the crow (`Jay(pose, head_yaw, ...).paint(pl, cam, ...)` or a function):
-   landing (wings half open), perched three-quarter left with a fat ACORN in the beak, head turns (to the door / to the crow /
-   square on the crow, about 0 / 40 / 80 deg), pecking at a feeder (25).
-3. **Sparrows** (19, 25): house sparrows, perched three-quarter, one with a white feather in the beak, one head popping out of a
-   round nest-box hole (head + shoulders only), pecking at a feeder.
-4. **Snail** (15): small amber-shelled snail climbing a post (side view, about 60-90 px).
-5. **Boy in his mustard JUMPER, cap off** (25): chest-up three-quarter front, smiling, both ball hands raised to hang a feeder
-   (B passes the hand points and draws the feeder itself). If `boy(..., cap=False)` + a jumper torso option exists, B uses it.
-
-B paints itself (cast_B.py): the milk bottle, the door ajar / handle, leaves (falling, piled), snow (fall, caps, drifts, rails),
-the feeder, the backlight burst, the eaves + nest box, the rail and post sets, the dusk/grey-dawn/night skies, the night yard from
-across the lane. The roost flock in 20 is drawn with your `Crow(pose="fly")`.
+Still open (small, only if cheap):
+1. **Frost specks at close range**: at ppu > ~150 (28, 29) `frost` / cond `frost_thin` paints round white dots 8-20 px that read as
+   polka dots. B works around it in 29 with cond `thin` + frost .12 + its own six-point crystals. A size cap on the specks
+   (<= 4 px whatever the ppu) or a crystal shape would let B use `frost_thin` close up.
+2. **Brow 'glare' at ECU** (29, ppu 470): the brow reads as a grey slab / visor standing off the head. B uses 'soft'. A flatter brow
+   ridge drawn on the head would help any close-up.
+3. **Yard looking south** (eye (-1.4, 4.2, 13.2) -> (-.2, 1.3, 1.0)) did not finish in 2+ minutes (the feeder point projects to
+   millions of px); B painted 19 by hand. A guard for points behind the camera would avoid a hang for anyone else.

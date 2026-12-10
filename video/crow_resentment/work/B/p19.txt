@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/user/Blender-project/video/crow_resentment/work/B/prev.py", line 37, in <module>
+    layers, Lp, occl, planes = getattr(S, name)(**kw)
+                               ~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/user/Blender-project/video/crow_resentment/build/shots_B.py", line 1298, in _s19_build
+    B.rail(far, 1410, -20, W + 20, 9, L=L, rim=rim, rim_dir=rd, snow=4, seed=192, ink=2)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Blender-project/video/crow_resentment/work/B/../../build/cast_B.py", line 506, in rail
+    wood_grain(pl, m.full(), (x0, y, x1, y + dy + th), mix(col, "#20140e", .55), n=4, seed=seed, vertical=False)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Blender-project/video/crow_resentment/work/B/../../build/cast_B.py", line 474, in wood_grain
+    kx, ky = rng.uniform(x0 + 8, x1 - 8), rng.uniform(y0 + 10, y1 - 10)
+                                          ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 1102, in numpy.random._generator.Generator.uniform
+  File "numpy/random/_common.pyx", line 634, in numpy.random._common.cont
+  File "numpy/random/_common.pyx", line 432, in numpy.random._common.check_constraint
+ValueError: high - low < 0

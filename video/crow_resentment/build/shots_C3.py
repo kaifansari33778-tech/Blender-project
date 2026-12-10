@@ -1,0 +1,758 @@
+"""shots_C3.py - Artist C: crow_resentment shots 31-35 (the frozen morning: the crow still on its post, the body in the snow from above
+and from snow level, the stone revealed, the empty post cap) and 43-47 (the boy asleep, the family in the warm window, the family at
+the table, the holder on the fence in the crow's hunch, his frosted face).
+
+Same pattern as shots_C.py: every drawing is a full finished picture (cast_C light pass + ONE fixed grade per shot measured on its
+reference drawing) kept in build/cache_C/; per frame a shot only places kept pictures inside cutil_C.cam and draws live sparkle / snow /
+breath. The yard comes from crow_cast.Yard (Artist A, read only), the crow from crow_cast.Crow (pose 'lying', cond 'dead' for 32-35),
+the boy from crow_cast.boy. No blood, no injury: the death is a cut to a new drawing of the body already lying."""
+import sys, os, math, copy
+import numpy as np, cv2, skia
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import cast_C as C
+import cutil_C as U
+from cast_C import K, D, Plane, form, ellipse, spline, poly, rast, mix, INK, Mask
+import crow_cast as CC
+
+W, H = 1080, 1920
+YARD = CC.Yard()
+_MEMO = {}
+def _memo(k, fn):
+    if k not in _MEMO: _MEMO[k] = fn()
+    return copy.deepcopy(_MEMO[k])
+
+
+# ============================================================================================== helpers
+def act(st, aid):
+    return (st.get("actors") or {}).get(aid) or {}
+
+def light(st, name, default=None):
+    v = (st.get("light") or {}).get(name)
+    return default if v is None else v
+
+def yard_plane(cam, season, blur=0.0, **kw):
+    """the yard (raw, before the light pass) as a full opaque Plane; returns (plane, render info)"""
+    r = YARD.render(cam, season, **kw)
+    img = r["img"].astype(np.float32)
+    if blur: img = cv2.GaussianBlur(img, (0, 0), blur)
+    p = Plane(); p.rgb = img.copy(); p.a = np.ones((H, W), np.float32)
+    return p, r
+
+def over(dst, src):
+    """src over dst (premultiplied planes)"""
+    dst.rgb = src.rgb + dst.rgb * (1 - src.a[..., None]); dst.a = src.a + dst.a * (1 - src.a)
+
+def warp_plane(p, M):
+    q = Plane()
+    q.rgb = cv2.warpAffine(p.rgb, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    q.a = cv2.warpAffine(p.a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    return q
+
+def rot_dir(v, deg):
+    """rotate a screen direction (y down) clockwise by deg"""
+    a = math.radians(deg); c, s = math.cos(a), math.sin(a)
+    return (v[0] * c - v[1] * s, v[0] * s + v[1] * c)
+
+def dead_crow(ppu, view_yaw, view_pitch, head_to, rot=0.0, rd_final=(0, -1), L=(-.3, -.5, .8), rim=CC.RIM_GOLD, rim_k=1.0, frost=.45,
+              feet=True, ink=None, splay=0.0, head=(0.0, 0.0, 0.0), flip=False):
+    """the crow lying dead on its side (eyes closed, beak a little open, the feet curled), painted at the camera's centre, then turned
+    clockwise by rot and moved so its head lands on head_to. Returns (plane, info)"""
+    p = Plane()
+    rd0 = rot_dir(rd_final, -rot)
+    if flip: rd0 = (rd0[0], -rd0[1])          # lying on the other side: the profile mirrored top to bottom (belly and curled feet up)
+    cr = CC.Crow(pose="lying", cond="dead", frost=frost, beak=.12, head_yaw=head[0], head_pitch=head[1], head_roll=head[2])
+    cr.legs_on = False
+    cam = CC.crow_cam(view_yaw, view_pitch, 540, 960, ppu, anchor=(-2.6, 0, 0))
+    cr.paint(p, cam, L=L, rd=rd0, ink=ink or max(5, ppu * .09), rim=rim, rim_k=rim_k, M=((0, 0, 0), 0.0, 1.0, 90))
+    hx, hy = cam.pt(cr._W(cr.hc))
+    eyes = [cr._W(cr.hpt(sg * .74, .2, .62, rad=1.01)) for sg in (-1, 1)]
+    ev = max(eyes, key=lambda P: float(cam.cam(P)[2]))
+    if True:      # the closed eye made readable on the black: a pale lid seam on a soft dark-grey lid (the near side's eye)
+        ex, ey = cam.pt(ev); er = ppu * .2
+        p.flat(ellipse(ex, ey, er * 1.05, er * .8), "#3a3c4e", alpha=.9, blur=er * .15)
+        arc = [(ex + er * math.cos(t), ey + er * .35 * math.sin(t)) for t in np.linspace(.1, math.pi - .1, 9)]
+        p.stroke(arc, max(2.5, ppu * .055), max(2, ppu * .04), "#b8c0d8", alpha=.95, taper=(.3, .3))
+    if splay > 0:   # one wing loose and a little spread on the snow (under the body): a fan of long primaries
+        wp = Plane()
+        sx_, sy_ = cam.pt(cr._W((0, 3.0, .3)))
+        tx_, ty_ = cam.pt(cr._W((0, .4, -2.6)))
+        base = math.degrees(math.atan2(ty_ - sy_, tx_ - sx_))
+        for k in range(7):
+            a = math.radians(base + 18 + k * 9 * splay)
+            ln = ppu * (4.2 - abs(k - 2) * .25)
+            ex, ey = sx_ + math.cos(a) * ln, sy_ + math.sin(a) * ln
+            mx, my = (sx_ + ex) / 2, (sy_ + ey) / 2
+            fm = form(wp, ellipse(mx, my, ln * .52, ppu * .34, rot=math.degrees(a)), "#1c1c26", light=L, shade="#0a0a10", core=.1,
+                      grad=.5, rim=rim, rim_dir=rd0, rim_px=max(2, ppu * .05), ink=max(3, ppu * .05), R=ppu * .2)
+            wp.stroke([(sx_ + math.cos(a) * ln * .1, sy_ + math.sin(a) * ln * .1), (ex, ey)], ppu * .04, ppu * .02, "#5a5e80", alpha=.5,
+                      clip=fm.full(), taper=(0, .6))
+        wp.rgb = wp.rgb * (1 - p.a[..., None]); wp.a = wp.a * (1 - p.a)
+        p.rgb = p.rgb + wp.rgb; p.a = p.a + wp.a
+    if feet:      # the feet curled up against the belly (never stiff legs in the air)
+        for sg, ph in ((1, 0.0), (-1, .5)):
+            fx, fy = cam.pt(cr._W((.42 * sg, 1.0, .45)))
+            r0 = ppu * .38
+            pts = [(fx + r0 * (.2 + .9 * t) * math.cos(math.pi * (1.4 * t + ph * .2)), fy + r0 * .9 * math.sin(math.pi * 1.4 * t) * .8 + r0 * .3)
+                   for t in np.linspace(0, 1, 7)]
+            p.stroke(pts, ppu * .11, ppu * .05, "#2a2a32", alpha=1.0, taper=(0, .6))
+            for k in range(3):
+                bx, by = pts[-1]; a = math.radians(200 + 35 * k)
+                p.stroke([(bx, by), (bx + ppu * .22 * math.cos(a), by + ppu * .22 * math.sin(a))], ppu * .05, ppu * .02, "#1a1a20", taper=(0, .8))
+    M = cv2.getRotationMatrix2D((hx, hy), -rot, 1.0)
+    M[0, 2] += head_to[0] - hx; M[1, 2] += head_to[1] - hy
+    if flip:
+        F = np.array([[1, 0, 0], [0, -1, 2 * hy], [0, 0, 1]], np.float64)
+        M = (np.vstack([M, [0, 0, 1]]) @ F)[:2]
+    q = warp_plane(p, M)
+    return q, dict(head=head_to, M=M, cam=cam, cr=cr)
+
+def crow_pt(info, P):
+    """screen point of a crow-frame point after the placement"""
+    x, y = info["cam"].pt(info["cr"]._W(P))
+    M = info["M"]
+    return (M[0, 0] * x + M[0, 1] * y + M[0, 2], M[1, 0] * x + M[1, 1] * y + M[1, 2])
+
+def snow_field(p, seed=0, base="#e4eaf0", dark="#b8c6d6", n=26, sparkle=140, box=(0, 0, W, H)):
+    """an untouched snow surface seen from above: soft wind ripples (blue-grey), a few crystals baked"""
+    r = np.random.default_rng(seed)
+    x0, y0, x1, y1 = box
+    p.flat(poly([(x0 - 60, y0 - 60), (x1 + 60, y0 - 60), (x1 + 60, y1 + 60), (x0 - 60, y1 + 60)]), base)
+    for _ in range(n):
+        x, y = r.uniform(x0, x1), r.uniform(y0, y1); w = r.uniform(120, 360); h = r.uniform(18, 46)
+        p.flat(ellipse(x, y, w, h, rot=r.uniform(-12, 12)), dark, alpha=r.uniform(.12, .3), blur=h * .8)
+        p.flat(ellipse(x + 6, y - h * .5, w * .9, h * .35, rot=r.uniform(-12, 12)), "#ffffff", alpha=r.uniform(.2, .4), blur=h * .5)
+    for _ in range(sparkle):
+        x, y = r.uniform(x0, x1), r.uniform(y0, y1)
+        p.flat(ellipse(x, y, 1.6, 1.6), "#ffffff", alpha=r.uniform(.5, 1.0))
+
+def glitter(c, f, box, n=40, seed=7, k=1.0, size=(2.0, 5.0), col=(1, 1, 1)):
+    """live frost glitter: tiny four-point stars twinkling (each its own phase)"""
+    if k <= 0: return
+    x0, y0, x1, y1 = box; r = np.random.default_rng(seed)
+    pt = skia.Paint(AntiAlias=True, StrokeWidth=1.4, Style=skia.Paint.kStroke_Style)
+    for i in range(n):
+        x, y, s, ph, sp = r.uniform(x0, x1), r.uniform(y0, y1), r.uniform(*size), r.uniform(0, 6.28), r.uniform(.08, .2)
+        a = max(0.0, math.sin(f * sp + ph)) ** 4 * k
+        if a < .03: continue
+        pt.setColor4f(skia.Color4f(col[0], col[1], col[2], min(1.0, a)))
+        c.drawLine(x - s * 2, y, x + s * 2, y, pt); c.drawLine(x, y - s * 2, x, y + s * 2, pt)
+        c.drawCircle(x, y, s * .45, skia.Paint(AntiAlias=True, Color4f=skia.Color4f(col[0], col[1], col[2], min(1.0, a))))
+
+def breath_fog(c, x, y, t, scale=1.0, dirx=1.0):
+    """a breath cloud: t 0..1 (rises and spreads, then fades)"""
+    if t <= 0 or t >= 1: return
+    a = math.sin(math.pi * t) * .5
+    for k in range(4):
+        rr = (26 + 34 * t + k * 12) * scale
+        cx = x + dirx * (30 + 110 * t + k * 22) * scale; cy = y - (10 + 40 * t + k * 8) * scale
+        pt = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(.92, .95, 1.0, a * (1 - k * .18)))
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, rr * .45))
+        c.drawCircle(cx, cy, rr, pt)
+
+def icicles(p, cam, L, n=34, seed=31):
+    """icicles along the gutter (the house eaves), projected from the yard's layout"""
+    r = np.random.default_rng(seed)
+    for x in np.linspace(CC.HOUSE_X[0] + .2, CC.HOUSE_X[1] - .2, n):
+        a = cam.pt((x, CC.EAVES_Y - .02, CC.HOUSE_Z - .05))
+        rad = cam.rad((x, CC.EAVES_Y, CC.HOUSE_Z), 1.0)
+        ln = rad * r.uniform(.12, .45); w = rad * r.uniform(.02, .035)
+        form(p, poly([(a[0] - w, a[1]), (a[0] + w, a[1]), (a[0] + r.uniform(-1, 1), a[1] + ln)]), "#e8f2ff", light=L, shade="#8aa0c0", core=.1,
+             ink=1.2, R=w)
+
+def post_cap_close(p, x, ytop, w, L, rd, rim, grooves=True, seed=35):
+    """the crow's post seen close at cap height, a little from above: the cap's top face (a wide quad), its front edge, the post below;
+    two curved dark grooves worn into the top where the toes held all winter; frost on the wood but never in the grooves"""
+    r = np.random.default_rng(seed)
+    WOOD, WOOD_SH = "#8a6a4e", "#3a2a24"
+    hw = w / 2; depth = w * .36; lip = w * .1
+    top = poly([(x - hw * .86, ytop), (x + hw * .86, ytop), (x + hw, ytop + depth), (x - hw, ytop + depth)])
+    front = poly([(x - hw, ytop + depth), (x + hw, ytop + depth), (x + hw, ytop + depth + lip), (x - hw, ytop + depth + lip)])
+    body = poly([(x - hw * .8, ytop + depth + lip), (x + hw * .8, ytop + depth + lip), (x + hw * .8, 2000), (x - hw * .8, 2000)])
+    form(p, body, WOOD, light=L, shade=WOOD_SH, core=-.4, grad=.7, rim=rim, rim_dir=rd, rim_px=8, ink=12, R=w * .2)
+    bm = rast(body).full()
+    for k in range(9):      # grain
+        gx = x - hw * .8 + r.uniform(.05, .95) * w * .8
+        pts = [(gx + 6 * math.sin(t * 4 + k), ytop + depth + lip + (2000 - ytop) * t) for t in np.linspace(0, 1, 12)]
+        p.stroke(pts, 3, 2, WOOD_SH, alpha=r.uniform(.25, .5), clip=bm, taper=(.1, .1))
+    p.multiply(poly([(x - hw * .8, ytop + depth + lip), (x + hw * .8, ytop + depth + lip), (x + hw * .8, ytop + depth + lip + 80),
+                     (x - hw * .8, ytop + depth + lip + 80)]), (.5, .42, .42), alpha=.6, blur=24, clip=bm)       # under the cap
+    form(p, front, mix(WOOD, "#000000", .15), light=L, shade=WOOD_SH, core=.1, rim=rim, rim_dir=rd, rim_px=5, ink=10, R=10)
+    tm = form(p, top, mix(WOOD, "#d8c0a0", .25), light=L, shade=WOOD_SH, core=.1, grad=.5, rim=rim, rim_dir=rd, rim_px=7, ink=11, R=w * .1)
+    tmm = tm.full()
+    for k in range(7):      # grain on the top
+        yy = ytop + depth * r.uniform(.1, .9)
+        p.stroke([(x - hw, yy), (x - hw * .3, yy + r.uniform(-4, 4)), (x + hw, yy + r.uniform(-6, 6))], 2.5, 2, WOOD_SH, alpha=.35, clip=tmm, taper=(0, 0))
+    gm = np.zeros((H, W), np.float32)
+    if grooves:     # two worn grooves (the two feet), long slots running front-to-back, both leaning the same way; dark and polished
+        for gx in (x - w * .15, x + w * .11):
+            pts = [(gx - w * .05 + w * .1 * t, ytop + depth * (.16 + .7 * t)) for t in np.linspace(0, 1, 7)]
+            g = Plane(); g.stroke(pts, 24, 18, "#000000", taper=(.35, .35))
+            gm = np.maximum(gm, g.a)
+            p.stroke(pts, 24, 18, "#2a1810", alpha=.95, clip=tmm, taper=(.35, .35))
+            p.stroke([(q[0] - 9, q[1]) for q in pts], 5, 4, "#d8b080", alpha=.55, clip=tmm, taper=(.5, .5))        # the polished lip
+    # frost on the wood (never in the grooves), a little powder snow on the far edge
+    keep = tmm * (1 - np.clip(cv2.GaussianBlur(gm, (0, 0), 6) * 2.2, 0, 1))
+    for _ in range(900):
+        fx, fy = r.uniform(x - hw, x + hw), r.uniform(ytop, ytop + depth + lip)
+        p.flat(ellipse(fx, fy, r.uniform(1.2, 3.2), r.uniform(1.2, 3.2)), "#eef4ff", alpha=r.uniform(.4, .9), clip=keep)
+    p.flat(spline([(x - hw * .86, ytop + 4), (x + hw * .86, ytop + 4), (x + hw * .7, ytop + 26), (x, ytop + 30), (x - hw * .7, ytop + 22)], t=.6),
+           "#f2f6ff", alpha=.9)
+    for _ in range(260):    # frost on the front lip and the post sides
+        fx, fy = r.uniform(x - hw * .8, x + hw * .8), r.uniform(ytop + depth + lip, ytop + depth + lip + 900)
+        p.flat(ellipse(fx, fy, r.uniform(1, 2.4), r.uniform(1, 2.4)), "#e8f0ff", alpha=r.uniform(.2, .6), clip=bm)
+    return tmm
+
+
+# ============================================================================================== SHOT 31
+# high and wide over the frozen yard at dawn: hoarfrost on everything, icicles on the gutter, the crow a still black shape on its post;
+# on 'frozen' the first weak sun reaches the fence top and the crow (a thin pale-gold rim)
+S31_CAM = dict(eye=(-.4, 2.7, -1.6), target=(2.6, 2.0, 14.0), f=1050, cy=460)     # high behind the post: crow at (423, 891) ~150 px, house above
+S31_L = (-.2, -.5, .85)
+
+def _s31_cam():
+    return CC.Yard.cam_at(S31_CAM["eye"], S31_CAM["target"], f=S31_CAM["f"], cy=S31_CAM["cy"])
+
+def _s31_bg():
+    cam = _s31_cam()
+    bg, r = yard_plane(cam, "frozen_morning", stone="under_snow")
+    icicles(bg, cam, S31_L)
+    return bg, r
+
+def _s31_build(sun=0.0):
+    cam = _s31_cam()
+    bg, r = _memo("s31bg", _s31_bg)
+    sx, sy = r["sun"]
+    fig = Plane()
+    an = CC.Yard.crow_anchor(cam)
+    rim = CC.RIM_SILVER if sun < .5 else CC.RIM_GOLD
+    cr = CC.Crow(pose="hunch", cond="frost_thin", frost=.7, head_yaw=-10, head_pitch=6, snow_cap=0.0, seed=31)
+    rd = U_rd(an["feet"], (sx, sy))
+    cr.paint(fig, cam, L=(-.2, -.4, .9), rd=rd, ink=4.5, rim=rim, rim_k=.25 + .9 * sun, M=an["M"])
+    if sun > .5:      # the first thin sun line along the fence top (the rails catch it)
+        ln = Plane()
+        for z in (CC.FENCE_Z,):
+            for xa, xb in ((-6.0, -.3), (-.1, 1.8), (2.0, 9.0)):
+                a = cam.pt((xa, 1.07, z)); b = cam.pt((xb, 1.07, z))
+                ln.stroke([a, b], 3.0, 3.0, "#ffe0a8", alpha=.8, taper=(0, 0))
+        fig.rgb = fig.rgb + ln.rgb * (1 - fig.a[..., None]); fig.a = np.maximum(fig.a, ln.a * .8)
+    k = .25 + .45 * sun
+    Lp = dict(sun=(sx, sy), glow=[(820, 320, 700, (1, .86, .74), k, 1.4), (sx, sy, 260, (1, .92, .8), .3 * sun + .05, 1.8)],
+              haze=[(500, 1300, "#f4d8c8", .1)], bloom=(.82, .3, (1, .9, .78)), vig=.16, vig_col=(.12, .12, .16), sat=.9)
+    return [(bg, {}), (fig, {})], Lp, None
+
+def U_rd(a, b):
+    d = np.array(b, float) - np.array(a, float); d /= (np.linalg.norm(d) + 1e-9); return (float(d[0]), float(d[1]))
+
+def _s31_states():
+    return U.step_states("s31", _s31_build, {"dawn": dict(sun=0.0), "sun": dict(sun=1.0)}, deps=(_s31_build, _s31_bg, icicles, yard_plane, _s31_cam),
+                         v=2, median=72.0, ref="sun", fixed=(.03, 1.45))
+
+def shot31(c, f, st):
+    S = _s31_states()
+    s = light(st, "sun", None)
+    if s is None: s = U.prog(f, 2911, 30)
+    gl = abs(light(st, "glitter", .08)) * 8
+    with U.cam(c, st):
+        C.put(c, S["dawn"])
+        if s > .01: C.put(c, S["sun"], alpha=min(1.0, s))
+        glitter(c, f, (0, 1000, W, 1920), n=50, seed=31, k=.5 + .5 * min(1, gl))
+
+
+# ============================================================================================== SHOT 32
+# THE DEATH: the cut on 'fell' to a new drawing - straight down at the foot of the post, the crow lying on its side in the snow, diagonal,
+# head to the upper left, eye closed, beak a little open, the feet curled; a shallow dent around it; the post and picket feet at the top
+S32_L = (-.2, -.6, .78)
+
+def _picket_tops(p, L, y_base=380, post_x=420, seed=32):
+    """the fence from straight above at its foot: pickets lean out from the frame centre (wide lens), the post bigger, blue shadows down"""
+    r = np.random.default_rng(seed)
+    WOOD, WOOD_SH = "#9a7a5e", "#4a3428"
+    xs = list(range(-40, 1160, 130))
+    for x in xs:
+        big = abs(x - post_x) < 46
+        if big: x = post_x
+        w = 64 if big else 36
+        d = np.array([x - 540.0, y_base - 960.0]); d /= np.linalg.norm(d); ln = 240 if big else 170
+        a0, a1 = (x - w / 2, y_base), (x + w / 2, y_base)
+        b0 = (a0[0] + d[0] * ln * 1.0 - w * .1, a0[1] + d[1] * ln); b1 = (a1[0] + d[0] * ln + w * .1, a1[1] + d[1] * ln)
+        p.flat(poly([(x - w * .4, y_base + 4), (x + w * .4, y_base + 4), (x + w * .6, y_base + 420), (x - w * .6, y_base + 420)]), "#8aa0c0",
+               alpha=.35, blur=14)        # its shadow on the snow, down the frame (the low sun is beyond the fence)
+        form(p, poly([a0, a1, b1, b0]), WOOD, light=L, shade=WOOD_SH, core=-.3, grad=.6, ink=6, R=8)
+        p.flat(poly([(b0[0], b0[1]), (b1[0], b1[1]), (b1[0] + d[0] * 26, b1[1] + d[1] * 26), (b0[0] + d[0] * 26, b0[1] + d[1] * 26)]), "#f0f4fa", alpha=.95)
+        p.flat(ellipse(x, y_base + 6, w * .75, 12), "#f4f8ff", alpha=.95, blur=3)      # the snow banked at its foot
+    p.flat(poly([(-60, 180), (1140, 180), (1140, 214), (-60, 214)]), "#7a5c46", alpha=.9)     # the rail, above (cut by the edge)
+    p.flat(poly([(-60, 176), (1140, 176), (1140, 186), (-60, 186)]), "#f4f8ff", alpha=.9)
+
+def _s32_build():
+    L = S32_L
+    bg = Plane(); snow_field(bg, seed=32)
+    _picket_tops(bg, L)
+    body, info = dead_crow(92, 0, 89.9, (380, 640), rot=0, flip=True, head=(0, 45, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.9)
+    # the shallow dent in the snow around it, and the contact shadow
+    mid = ((380 + 720) / 2, (640 + 1020) / 2)
+    bg.flat(ellipse(mid[0] + 10, mid[1] + 14, 330, 130, rot=48), "#9fb2c8", alpha=.45, blur=40)
+    bg.flat(ellipse(mid[0] - 14, mid[1] - 22, 320, 110, rot=48), "#ffffff", alpha=.35, blur=26)
+    sh = Plane(); sh.flat(ellipse(mid[0] + 6, mid[1] + 10, 250, 70, rot=48), "#6a7a90", alpha=.55, blur=16)
+    over(bg, sh)
+    over(bg, body)
+    # a little powder snow on its upper side
+    pw = Plane()
+    r = np.random.default_rng(320)
+    for _ in range(160):
+        x, y = r.uniform(300, 760), r.uniform(560, 1060)
+        pw.flat(ellipse(x, y, r.uniform(1.5, 3.5), r.uniform(1.5, 3.5)), "#f0f4ff", alpha=r.uniform(.4, .9))
+    pw.a = pw.a * body.a; pw.rgb = pw.rgb * body.a[..., None]
+    over(bg, pw)
+    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .9, .82), .25, 1.6)], haze=[], bloom=(.86, .2, (.95, .95, 1.0)), vig=.2,
+              vig_col=(.1, .11, .16), sat=.9)
+    return [(bg, {})], Lp, None
+
+def _s32_states():
+    return U.step_states("s32", _s32_build, {"body": dict()}, deps=(_s32_build, _picket_tops, dead_crow, snow_field), v=1, median=74.0, ref="body", fixed=(.03, 1.45))
+
+def shot32(c, f, st):
+    S = _s32_states()
+    with U.cam(c, st):
+        C.put(c, S["body"])
+        U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=14, seed=32, size=(2.5, 5), speed=(.6, 1.2), col=(1, 1, 1, .7), drift=.3)
+
+
+# ============================================================================================== SHOT 33
+# at snow level: the body across the foreground (three-quarter from its head end, eye closed, a thin pale-gold rim on its back);
+# far behind, soft, the fence posts and the house with the warm window and the shut green door. One flake lands on the wing.
+S33_CAM = dict(eye=(-.05, .16, .55), target=(1.1, 1.4, 14.0), f=1100)
+S33_HEAD = (300, 980)
+S33_WING = (620, 905)
+
+def _s33_bg():
+    cam = CC.Yard.cam_at(S33_CAM["eye"], S33_CAM["target"], f=S33_CAM["f"])
+    return yard_plane(cam, "frozen_morning", blur=5.0, stone=None, skip=("post",))
+
+def _s33_build():
+    bg, r = _memo("s33bg", _s33_bg)
+    sx, sy = r["sun"]
+    near = Plane()
+    # the snow it lies in (a soft drift rising toward the lens)
+    near.flat(spline([(-60, 1020), (200, 1000), (520, 1030), (860, 1000), (1140, 1020), (1140, 2000), (-60, 2000)], t=.5), "#e6ecf4", alpha=1.0)
+    snow_field(near, seed=33, box=(0, 1000, W, H), n=10, sparkle=90)
+    near.a = np.clip(rast(spline([(-60, 1020), (200, 1000), (520, 1030), (860, 1000), (1140, 1020), (1140, 2000), (-60, 2000)], t=.5)).full(), 0, 1)
+    near.rgb *= near.a[..., None]
+    body, info = dead_crow(72, 60, 22, S33_HEAD, rot=-4, rd_final=U_rd(S33_HEAD, (sx, sy)), L=(.1, -.5, .85), rim=CC.RIM_GOLD, rim_k=.7)
+    sh = Plane(); sh.flat(ellipse(600, 1040, 380, 40), "#7a8aa4", alpha=.6, blur=14)
+    over(near, sh); over(near, body)
+    lip = Plane()       # the lip of snow in front, hiding the bottom of the body
+    lip.flat(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 2000), (-60, 2000)], t=.5), "#eef2f8")
+    lip.flat(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 1110), (-60, 1130)], t=.5), "#ffffff", alpha=.6, blur=6)
+    snow_field(lip, seed=331, box=(0, 1100, W, H), n=8, sparkle=60)
+    lm = rast(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 2000), (-60, 2000)], t=.5)).full()
+    lip.rgb *= lm[..., None]; lip.a = lm
+    over(near, lip)
+    Lp = dict(sun=(sx, sy), glow=[(sx, sy, 520, (1, .88, .72), .4, 1.5), (720, 520, 200, (1, .78, .45), .25, 1.6)],
+              haze=[(600, 1050, "#f4dcc8", .12)], bloom=(.82, .3, (1, .9, .78)), vig=.18, vig_col=(.12, .12, .16), sat=.9)
+    return [(bg, {}), (near, {})], Lp, near.a.copy()
+
+def _s33_states():
+    return U.step_states("s33", _s33_build, {"body": dict()}, deps=(_s33_build, _s33_bg, dead_crow, snow_field, yard_plane), v=1, median=70.0, ref="body", fixed=(.03, 1.45))
+
+def shot33(c, f, st):
+    S = _s33_states()
+    fl = act(st, "crow").get("flake")
+    if fl is None: fl = min(1.0, max(0.0, (f - 3089) / 20.0))
+    with U.cam(c, st):
+        C.put(c, S["body"])
+        # the one flake: falling from above the frame, settling on the folded wing at 3109 (then still)
+        x0, y0 = S33_WING[0] - 120, -40
+        t = min(1.0, max(0.0, fl))
+        x = x0 + (S33_WING[0] - x0) * t + 18 * math.sin(t * 9) * (1 - t); y = y0 + (S33_WING[1] - y0) * t
+        pt = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1, 1, 1, .95))
+        c.drawCircle(x, y, 7, pt)
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6)); pt.setColor4f(skia.Color4f(1, 1, 1, .5))
+        c.drawCircle(x, y, 11, pt)
+
+
+# ============================================================================================== SHOT 34
+# straight down, closer: the crow's head (eye closed) and the edge of its wing at the upper left; a hand's width away a low mound of
+# snow; on 'never' a breath of wind brushes it off and the stone shows, clean and whole
+S34_STONE = (680, 930)
+
+def _s34_build(revealed=False):
+    bg = Plane(); snow_field(bg, seed=34)
+    body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 45, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.5)
+    sh = Plane(); sh.flat(ellipse(640, 560, 560, 110, rot=-14), "#8a9cb4", alpha=.45, blur=30)
+    over(bg, sh); over(bg, body)
+    sx, sy = S34_STONE
+    st_ = Plane()
+    st_.flat(ellipse(sx + 16, sy + 24, 150, 70), "#8a9cb4", alpha=.5, blur=18)
+    CC.stone(st_, sx, sy, 120, (-.2, -.6, .78), (0, -1), ink=7, rot=-18, view="top", rim=CC.RIM_GOLD)
+    if not revealed:        # the low mound of snow over it
+        form(st_, ellipse(sx, sy - 6, 168, 116, rot=-10), "#eef2f8", light=(-.2, -.6, .78), shade="#aab8cc", core=.1, grad=.6, ink=0, R=60)
+        st_.flat(ellipse(sx + 30, sy + 40, 150, 60, rot=-10), "#9cb0c8", alpha=.3, blur=24)
+        for k in range(40):
+            r = np.random.default_rng(340 + k)
+            st_.flat(ellipse(sx + r.uniform(-130, 130), sy + r.uniform(-90, 80), 2, 2), "#ffffff", alpha=.9)
+    else:      # the swept snow lying in a fan down-wind (to the right) and a thin rim of it around the stone
+        for k in range(16):
+            r = np.random.default_rng(360 + k)
+            a = math.radians(r.uniform(-30, 30)); d = r.uniform(140, 330)
+            st_.flat(ellipse(sx + math.cos(a) * d, sy + math.sin(a) * d * .6, r.uniform(20, 60), r.uniform(8, 18), rot=math.degrees(a)), "#f4f8ff",
+                     alpha=.8, blur=6)
+        st_.flat(ellipse(sx, sy, 150, 110, rot=-18), "#f4f8ff", alpha=.55, blur=10)
+        CC.stone(st_, sx, sy, 120, (-.2, -.6, .78), (0, -1), ink=7, rot=-18, view="top", rim=CC.RIM_GOLD)
+    over(bg, st_)
+    Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .9, .78), .3, 1.6), (sx, sy, 300, (1, .9, .7), .12 if revealed else .0, 1.8)],
+              haze=[], bloom=(.86, .25, (1, .94, .84)), vig=.2, vig_col=(.1, .11, .16), sat=.92)
+    return [(bg, {})], Lp, None
+
+def _s34_states():
+    return U.step_states("s34", _s34_build, {"mound": dict(), "clean": dict(revealed=True)}, deps=(_s34_build, dead_crow, snow_field), v=1,
+                         median=74.0, ref="mound", fixed=(.03, 1.45))
+
+def shot34(c, f, st):
+    S = _s34_states()
+    a = act(st, "stone")
+    b = a.get("blend") if a.get("drawing_b") == "revealed_clean" else (1.0 if a.get("drawing") == "revealed_clean" else None)
+    if b is None: b = U.prog(f, 3230, 20)
+    with U.cam(c, st):
+        C.put(c, S["mound"])
+        if b > .01: C.put(c, S["clean"], alpha=min(1.0, b))
+        # the grains blowing off down-wind 3230-3270
+        g = (f - 3230) / 40.0
+        if 0 <= g <= 1:
+            r = np.random.default_rng(34)
+            pt = skia.Paint(AntiAlias=True)
+            for i in range(60):
+                ox, oy, sp, ph = r.uniform(-130, 130), r.uniform(-90, 80), r.uniform(.6, 1.4), r.uniform(0, 1)
+                t = min(1.0, max(0.0, g * sp * 1.6 - ph * .5))
+                if t <= 0 or t >= 1: continue
+                x = S34_STONE[0] + ox + 420 * t; y = S34_STONE[1] + oy + 40 * math.sin(t * 6 + ph * 6) - 30 * t
+                pt.setColor4f(skia.Color4f(1, 1, 1, .9 * (1 - t))); c.drawCircle(x, y, 2.2 + 2 * (1 - t), pt)
+        glitter(c, f, (0, 700, W, 1900), n=30, seed=34, k=.6)
+
+
+# ============================================================================================== SHOT 35
+# at the height of the post cap: the frosted cap close and EMPTY, two dark grooves worn where the toes held all winter; beyond, soft,
+# the white lawn and the shut green door with the warm window. The crow's closed eye at the lower left (lead decision, from 34).
+S35_CAM = dict(eye=(-.2, 2.25, -1.25), target=(.9, 1.15, 14.0), f=1050)
+
+def _s35_bg():
+    cam = CC.Yard.cam_at(S35_CAM["eye"], S35_CAM["target"], f=S35_CAM["f"])
+    return yard_plane(cam, "frozen_morning", blur=6.0, stone="under_snow", skip=("post",))
+
+def _s35_build():
+    bg, r = _memo("s35bg", _s35_bg)
+    sx, sy = r["sun"]
+    rd = U_rd((540, 900), (sx, sy))
+    near = Plane()
+    post_cap_close(near, 540, 820, 700, (-.1, -.5, .86), rd, CC.RIM_GOLD)
+    eye = Plane()       # the crow's head lying in the snow at the lower left, eye closed (the same drawing as 34, nearer)
+    eye.flat(spline([(-60, 1560), (180, 1520), (360, 1600), (380, 2000), (-60, 2000)], t=.5), "#e8eef6")
+    body, info = dead_crow(120, 0, 89.9, (150, 1600), flip=True, head=(0, 45, 0), rot=120, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
+    over(eye, body)
+    em = eye.a.copy()
+    Lp = dict(sun=(sx, sy), glow=[(sx, sy, 620, (1, .88, .72), .4, 1.5)], haze=[(300, 900, "#f4dcc8", .1)], bloom=(.82, .3, (1, .9, .78)),
+              vig=.2, vig_col=(.12, .12, .16), sat=.92)
+    return [(bg, {}), (eye, dict(blur=2.0)), (near, {})], Lp, np.clip(near.a + em, 0, 1)
+
+def _s35_states():
+    return U.step_states("s35", _s35_build, {"cap": dict()}, deps=(_s35_build, _s35_bg, post_cap_close, dead_crow, yard_plane), v=1,
+                         median=58.0, ref="cap", fixed=(.03, 1.45))
+
+def shot35(c, f, st):
+    S = _s35_states()
+    gl = abs(light(st, "glitter", .08)) * 8
+    with U.cam(c, st):
+        C.put(c, S["cap"])
+        glitter(c, f, (220, 800, 860, 1100), n=36, seed=35, k=.6 + .4 * min(1, gl), size=(1.5, 4))
+
+
+
+# ============================================================================================== the warm house and the night yard (43-47)
+WARM = dict(wall="#c8945a", wall_sh="#5a3220", quilt=("#d8a24a", "#b8573a", "#5f8a86", "#e6c48a"), quilt_sh="#5a2a18", sheet="#f2e6d0",
+            night0="#16223e", night1="#34507a")
+H_RIM = "#ffd2a0"
+
+def frosted_window(p, x0, y0, x1, y1, L, seed=43, fence=True):
+    """a night window seen from inside: deep blue, the snowy yard and the fence faint below, frost feathering in from the corners"""
+    win = poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]); wm = rast(win).full()
+    p.grad(win, [(0, WARM["night0"]), (.7, WARM["night1"]), (1, "#6a80a8")], (0, y0), (0, y1))
+    p.flat(poly([(x0, y0 + (y1 - y0) * .72), (x1, y0 + (y1 - y0) * .66), (x1, y1), (x0, y1)]), "#a8b8d4", clip=wm)       # the snowy yard
+    if fence:
+        for k in range(14):
+            fx = x0 + 20 + k * (x1 - x0 - 40) / 13
+            p.flat(poly([(fx - 6, y0 + (y1 - y0) * .64), (fx + 6, y0 + (y1 - y0) * .64), (fx + 6, y0 + (y1 - y0) * .8), (fx - 6, y0 + (y1 - y0) * .8)]),
+                   "#4a5470", alpha=.8, clip=wm)
+        p.flat(poly([(x0, y0 + (y1 - y0) * .68), (x1, y0 + (y1 - y0) * .68), (x1, y0 + (y1 - y0) * .7), (x0, y0 + (y1 - y0) * .7)]), "#4a5470", alpha=.8, clip=wm)
+    r = np.random.default_rng(seed)
+    for (cx, cy) in ((x0, y0), (x1, y0), (x0, y1), (x1, y1)):
+        p.flat(ellipse(cx, cy, (x1 - x0) * .32, (y1 - y0) * .42), "#dce8f8", alpha=.55, blur=40, clip=wm)
+        for _ in range(26):
+            a = r.uniform(0, 2 * math.pi); ln = r.uniform(30, 110)
+            bx, by = cx + r.uniform(-60, 60), cy + r.uniform(-60, 60)
+            p.stroke([(bx, by), (bx + ln * math.cos(a), by + ln * math.sin(a))], 2.2, 1, "#f4f8ff", alpha=.6, clip=wm, taper=(0, .8))
+    fr = Plane()
+    for (a, b) in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1)), (((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1))):
+        fr.stroke([a, b], 26, 26, "#e8dccb", taper=(0, 0))
+    over(p, fr)
+
+def warm_wall(p, L, seed=0):
+    form(p, poly([(-60, -60), (1140, -60), (1140, 1980), (-60, 1980)]), WARM["wall"], light=L, shade=WARM["wall_sh"], core=-.7, grad=.6, ink=0, R=700)
+    r = np.random.default_rng(seed)
+    for x in range(-40, 1140, 70):     # a soft printed stripe
+        p.stroke([(x, -60), (x, 1980)], 10, 10, "#d8a86a", alpha=.25, taper=(0, 0))
+
+# ============================================================================================== SHOT 43
+S43_L, S43_RD = (.35, -.45, .82), (.7, -.7)
+
+def _s43_build(turn=False):
+    L, rd = S43_L, S43_RD
+    bg = Plane(); warm_wall(bg, L, seed=43)
+    frosted_window(bg, 170, 170, 910, 520, L)
+    form(bg, poly([(-60, 520), (1140, 520), (1140, 600), (-60, 600)]), "#7a4a2a", light=L, shade="#3a1a0a", core=.1, grad=.6, ink=9, R=12)     # headboard rail
+    form(bg, poly([(940, 380), (1010, 380), (1010, 1980), (940, 1980)]), "#8a5a34", light=L, shade="#3a1a0a", core=-.3, grad=.6, ink=9, R=20)  # bedpost
+    form(bg, ellipse(975, 372, 52, 44), "#9a6a40", light=L, shade="#3a1a0a", spec=(.4, 10), ink=8, R=20)
+    cap = Plane(); CC.bobble_cap(cap, 975, 470, 70, 15, 30, L, rd, ink=8, on_head=False); over(bg, cap)       # his red bobble cap hung on the post
+    bed = Plane()
+    form(bed, spline([(130, 560), (950, 560), (980, 900), (100, 900)], t=.4), "#f4ece0", light=L, shade="#9a8a78", core=-.2, grad=.6, ink=9, R=60)  # pillow
+    bed.multiply(ellipse(540, 760, 300, 90), (.7, .62, .58), alpha=.5, blur=30)
+    head = Plane()
+    yaw = -28 if turn else 26
+    CC.boy_head(head, 540, 700, 175, yaw, -18, CC.BSPEC(eyes="closed", mouth="smile", brows="calm"), L, rd, ink=11, cap=False)
+    Mr = cv2.getRotationMatrix2D((540, 700), 12 if turn else -14, 1.0)
+    head = warp_plane(head, Mr)
+    over(bed, head)
+    quilt = Plane(); qtop = 830 if turn else 900
+    qs = spline([(-60, qtop + 40), (200, qtop), (480, qtop + 30), (760, qtop - 10), (1140, qtop + 30), (1140, 2000), (-60, 2000)], t=.5)
+    qm = form(quilt, qs, WARM["quilt"][0], light=L, shade=WARM["quilt_sh"], core=-.3, grad=.6, ink=11, R=200).full()
+    r = np.random.default_rng(431)
+    for j in range(-1, 6):
+        for i in range(-1, 5):
+            x, y = i * 250 + (j % 2) * 60, qtop + 60 + j * 230
+            quilt.flat(poly([(x, y), (x + 250, y + 12), (x + 240, y + 240), (x - 8, y + 228)]), WARM["quilt"][r.integers(0, 4)], alpha=.85, clip=qm)
+            quilt.stroke([(x, y), (x + 250, y + 12)], 4, 4, "#7a3a1a", alpha=.5, clip=qm, taper=(0, 0))
+            quilt.stroke([(x, y), (x - 8, y + 228)], 4, 4, "#7a3a1a", alpha=.5, clip=qm, taper=(0, 0))
+    K.folds(quilt, qm, [[(200, qtop + 200), (420, qtop + 520)], [(700, qtop + 120), (900, qtop + 600)], [(400, qtop + 700), (560, qtop + 1000)]],
+            w=60, dark="#3a1408", lit="#ffe0a0", a=.4, blur=18, light2=(1, -1))
+    quilt.flat(spline([(-60, qtop + 40), (200, qtop), (480, qtop + 30), (760, qtop - 10), (1140, qtop + 30), (1140, qtop + 110), (760, qtop + 70),
+                       (480, qtop + 100), (200, qtop + 70), (-60, qtop + 110)], t=.5), WARM["sheet"], alpha=.95)     # the turned-down sheet
+    if turn:    # his ball hand pulling the quilt up under his chin
+        C.ball_hand(quilt, 430, qtop + 30, 58, L, rd, H_RIM, ink=9)
+    bed.rgb = bed.rgb * (1 - quilt.a[..., None]) + quilt.rgb; bed.a = np.maximum(bed.a, quilt.a)
+    D.silhouette_rim(bed, rd, H_RIM, width=8, k=.6)
+    Lp = dict(sun=(1000, 1300), glow=[(1000, 1300, 700, (1, .72, .4), .5, 1.4), (540, 340, 380, (.6, .7, 1.0), .12, 1.6)],
+              haze=[(900, 1920, "#ffb070", .06)], bloom=(.8, .35, (1, .8, .58)), vig=.24, vig_col=(.08, .05, .04))
+    return [(bg, dict(blur=2.0)), (bed, {})], Lp, bed.a.copy()
+
+def _s43_states():
+    return U.step_states("s43", _s43_build, {"asleep": dict(), "turn": dict(turn=True)}, deps=(_s43_build, frosted_window, warm_wall), v=1,
+                         median=40.0, ref="asleep")
+
+def shot43(c, f, st):
+    S = _s43_states()
+    a = act(st, "boy")
+    b = a.get("blend") if a.get("drawing_b") == "sleep_turn" else (1.0 if a.get("drawing") == "sleep_turn" else None)
+    if b is None: b = U.prog(f, 4175, 12)
+    dy = float(a.get("dy") or 0.0)
+    with U.cam(c, st):
+        C.put(c, S["asleep"], dy=dy)
+        if b > .01: C.put(c, S["turn"], alpha=min(1.0, b), dy=dy)
+
+
+# ============================================================================================== the window family (44, 46)
+STAKE = CC.Yard.cam("STAKEOUT_CAM")
+
+def window_quad(cam):
+    x0, x1, y0, y1 = CC.WINDOW; z = CC.HOUSE_Z - .02
+    return [cam.pt((x0, y1, z)), cam.pt((x1, y1, z)), cam.pt((x1, y0, z)), cam.pt((x0, y0, z))]
+
+def window_family(p, cam, lean=0.0, laugh=True):
+    """the boy, mum and dad at their table behind the lit window (tiny, warm): chest-up ball heads, laughing; lean 0..1 = all three lean back"""
+    q = window_quad(cam); wm = rast(poly(q)).full()
+    (ax, ay), (bx, by), (cx_, cy_), (dx, dy_) = q
+    wdt = bx - ax; hgt = dy_ - ay
+    p.grad(poly(q), [(0, "#ffd890"), (1, "#e08a40")], (0, ay), (0, dy_))
+    p.flat(poly([(ax, ay + hgt * .78), (bx, by + hgt * .78), (cx_, cy_), (dx, dy_)]), "#8a4a24", clip=wm)            # their table edge
+    for k, (u, who, col) in enumerate(((.22, "mum", "#7a9a6a"), (.5, "boy", "#d8a32a"), (.78, "dad", "#7a3a5a"))):
+        r = hgt * (.12 if who == "boy" else .14)
+        hx = ax + wdt * u - lean * r * .4 * (1 if u > .5 else -1); hy = ay + hgt * (.42 if who != "boy" else .5) - lean * r * .35
+        p.flat(ellipse(hx, hy + r * 2.0, r * 1.5, r * 1.3), col, clip=wm)
+        p.ink(ellipse(hx, hy + r * 2.0, r * 1.5, r * 1.3), 1.4, "#3a1a10", clip=wm)
+        p.flat(ellipse(hx, hy, r, r), "#fff4e4", clip=wm); p.ink(ellipse(hx, hy, r, r), 1.4, "#3a1a10", clip=wm)
+        hair = {"mum": "#6a3a1a", "dad": "#3a2a20", "boy": "#6a4128"}[who]
+        p.flat(ellipse(hx, hy - r * .55, r * .95, r * .5), hair, clip=wm)
+        for sg in (-1, 1):
+            p.stroke([(hx + sg * r * .45 - r * .18, hy - r * .02), (hx + sg * r * .45, hy - r * .14), (hx + sg * r * .45 + r * .18, hy - r * .02)], 1.3, 1.3, "#2a1410",
+                     clip=wm, taper=(0, 0))
+        if laugh: p.flat(ellipse(hx, hy + r * .42, r * .34, r * .22 + lean * r * .08), "#5a1a14", clip=wm)
+        else: p.stroke([(hx - r * .3, hy + r * .35), (hx, hy + r * .48), (hx + r * .3, hy + r * .35)], 1.3, 1.3, "#2a1410", clip=wm, taper=(0, 0))
+    mx = (ax + bx) / 2
+    p.stroke([(mx, ay), ((cx_ + dx) / 2, dy_)], 3, 3, "#e8dccb", clip=wm, taper=(0, 0))       # the window's middle bar over them
+    p.flat(poly(q), "#ffffff", alpha=.08, clip=wm)                                              # the glass
+
+# ============================================================================================== SHOT 44
+def _s44_bg():
+    bg, r = yard_plane(STAKE, "winter_night", stone="under_snow", feeder=True)
+    return bg, r
+
+def _s44_build(lean=False):
+    bg, r = _memo("s44bg", _s44_bg)
+    fam = Plane(); window_family(fam, STAKE, lean=1.0 if lean else 0.0, laugh=lean)
+    over(bg, fam)
+    wx, wy = r["pts"]["window"]
+    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 260, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .6, .3), .15, 1.8)],
+              haze=[(800, 1300, "#6a7aa8", .08)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.04, .05, .1))
+    return [(bg, {})], Lp, None
+
+def _s44_states():
+    return U.step_states("s44", _s44_build, {"table": dict(), "lean": dict(lean=True)}, deps=(_s44_build, _s44_bg, window_family, window_quad, yard_plane),
+                         v=1, median=34.0, ref="table")
+
+def shot44(c, f, st):
+    S = _s44_states()
+    a = act(st, "family")
+    b = a.get("blend") if a.get("drawing_b") == "laugh_lean" else (1.0 if a.get("drawing") == "laugh_lean" else None)
+    if b is None: b = U.prog(f, 4284, 12)
+    fl = light(st, "window", 0.0)
+    with U.cam(c, st):
+        C.put(c, S["table"])
+        if b > .01: C.put(c, S["lean"], alpha=min(1.0, b))
+        wx, wy = STAKE.pt(((CC.WINDOW[0] + CC.WINDOW[1]) / 2, (CC.WINDOW[2] + CC.WINDOW[3]) / 2, CC.HOUSE_Z))
+        pt = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1, .75, .4, max(0.0, .08 + fl)))
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60)); c.drawCircle(wx, wy, 150, pt)
+        U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=40, seed=44, size=(2, 5), speed=(1.0, 2.2), col=(.85, .9, 1, .7), drift=.4)
+
+
+# ============================================================================================== SHOT 45
+S45_L, S45_RD = (.45, -.4, .8), (-.7, -.7)
+
+def _s45_build(boy_open=True, fam_open=True):
+    L, rd = S45_L, S45_RD
+    bg = Plane(); warm_wall(bg, L, seed=45)
+    frosted_window(bg, 120, 180, 960, 600, L, fence=False)
+    # the feeder outside with two sparrows
+    form(bg, poly([(600, 300), (700, 300), (690, 380), (610, 380)]), "#c8a060", light=L, shade="#5a3a10", core=.1, ink=5, R=8)
+    bg.stroke([(650, 180), (650, 300)], 3, 3, "#2a2a30", taper=(0, 0))
+    for (sx, sy, fl) in ((590, 372, -1), (712, 370, 1)):
+        form(bg, ellipse(sx, sy, 26, 20), "#8a6a48", light=L, shade="#3a2614", core=.1, ink=4, R=8)
+        form(bg, ellipse(sx + fl * 18, sy - 18, 14, 13), "#9a7a58", light=L, shade="#3a2614", core=.1, ink=4, R=6)
+        bg.flat(poly([(sx + fl * 30, sy - 20), (sx + fl * 40, sy - 17), (sx + fl * 30, sy - 14)]), "#3a3030")
+    hanging = Plane()
+    fig = Plane()
+    sp_f = dict(eyes="happy", mouth="laugh" if fam_open else "open", brows="up")
+    C.person(fig, "dad", 470, 520, 135, 24, 4, dict(sp_f), L, rd, H_RIM, ink=11, bottom=6)
+    C.person(fig, "mum", 250, 640, 150, 30, 2, dict(sp_f), L, rd, H_RIM, ink=11, bottom=6)
+    D.silhouette_rim(fig, rd, H_RIM, width=8, k=.7)
+    boy = Plane()
+    CC.boy(boy, 720, 760, 190, -24, 4, CC.BSPEC(eyes="happy", mouth="laugh" if boy_open else "smile", brows="up"), L, rd, ink=13, bottom=6, cap=False,
+           jumper=True, arms=[dict(sh="left", hand=(620, 1140), bend=.2), dict(sh="right", hand=(800, 1150), bend=-.2)])
+    tab = Plane()
+    form(tab, poly([(-60, 1180), (1140, 1180), (1140, 1980), (-60, 1980)]), "#9a6238", light=L, shade="#4a2614", core=-.5, grad=.7, ink=10, R=400)
+    form(tab, ellipse(280, 1420, 200, 60), "#f4ece0", light=L, shade="#9a8a78", core=.1, ink=7, R=30)          # a plate
+    mug = Plane()
+    form(mug, poly([(640, 1010), (780, 1010), (772, 1180), (648, 1180)]), "#c84a3a", light=L, shade="#5a1a10", core=.1, grad=.6, ink=9, R=20)
+    form(mug, ellipse(710, 1010, 70, 18), "#6a3a1a", light=L, shade="#2a1208", core=.1, ink=7, R=10)              # the cocoa
+    for k in range(3):
+        mug.stroke([(690 + k * 20, 990), (680 + k * 20, 940), (700 + k * 20, 890)], 5, 2, "#fff0dc", alpha=.35, taper=(0, .8))   # steam
+    C.ball_hand(mug, 630, 1110, 52, L, rd, H_RIM, ink=9); C.ball_hand(mug, 792, 1112, 52, L, rd, H_RIM, ink=9)
+    over(boy, mug)
+    D.silhouette_rim(boy, rd, H_RIM, width=10, k=.75)
+    occl = np.clip(fig.a + boy.a, 0, 1)
+    Lp = dict(sun=(140, 200), glow=[(140, 200, 700, (1, .74, .44), .5, 1.4)], haze=[(0, 1200, "#ffb070", .06)], bloom=(.8, .35, (1, .8, .58)), vig=.22,
+              vig_col=(.08, .05, .04))
+    return [(bg, dict(blur=4.0)), (fig, dict(blur=1.0)), (tab, {}), (boy, {})], Lp, occl
+
+def _s45_states():
+    g = {"b%d_f%d" % (bo, fo): dict(boy_open=bool(bo), fam_open=bool(fo)) for bo in (0, 1) for fo in (0, 1)}
+    return U.step_states("s45", _s45_build, g, deps=(_s45_build, frosted_window, warm_wall), v=1, median=40.0, ref="b1_f1")
+
+def shot45(c, f, st):
+    S = _s45_states()
+    bm = act(st, "boy").get("mouth"); fm = act(st, "family").get("mouth")
+    bo = 1 if (bm == "laugh_open" if bm else (f // 8) % 2 == 0) else 0
+    fo = 1 if (fm == "laugh_open" if fm else ((f - 4) // 8) % 2 == 0) else 0
+    with U.cam(c, st):
+        C.put(c, S["b%d_f%d" % (bo, fo)], dy=float(act(st, "boy").get("bob") or 0.0) * .5)
+
+
+# ============================================================================================== SHOT 46
+S46_HEAD = (250, 640, 150)
+
+def _s46_build(snow=False, blink=False):
+    bg, r = _memo("s44bg", _s44_bg)
+    fam = Plane(); window_family(fam, STAKE, lean=.3, laugh=True); over(bg, fam)
+    hx, hy, rr = S46_HEAD
+    fig = Plane()
+    sp = dict(eyes="closed" if blink else "open", lid=.3, brows="sad", mouth="flat", mouth_w=.5, look=(.9, .1), mouth_lat=-30, marks=("frost",))
+    C.holder_fig(fig, hx, hy, rr, 70, 6, sp, (.4, -.3, .85), (.6, -.8), "#c8d8ff", ink=10, bottom=3.6, hunch=1.0, roll=10, frost=.8 + (.2 if snow else 0),
+                 collar_up=True, head_yaw=80)
+    if snow:    # fresh snow settled on his shoulders and beanie
+        for (x, y, w_) in ((hx - rr * .9, hy + rr * 1.15, rr * .55), (hx + rr * .8, hy + rr * 1.1, rr * .6), (hx, hy - rr * .95, rr * .6)):
+            form(fig, ellipse(x, y, w_, w_ * .28), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=4, R=10)
+    D.silhouette_rim(fig, (.6, -.8), "#c8d8ff", width=10, k=.8)
+    wx, wy = r["pts"]["window"]
+    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 260, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .6, .3), .15, 1.8)],
+              haze=[(800, 1300, "#6a7aa8", .08)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.04, .05, .1))
+    return [(bg, {}), (fig, {})], Lp, fig.a.copy()
+
+def _s46_states():
+    return U.step_states("s46", _s46_build, {"a": dict(), "snow": dict(snow=True), "a_b": dict(blink=True), "snow_b": dict(snow=True, blink=True)},
+                         deps=(_s46_build, _s44_bg, window_family, yard_plane), v=1, median=34.0, ref="a")
+
+def shot46(c, f, st):
+    S = _s46_states()
+    a = act(st, "holder")
+    sn = a.get("snowfall"); sn = U.prog(f, 4466, 20) if sn is None else float(sn)
+    bl = U.blink(st, "holder", f, (4463,))
+    k0, k1 = ("a_b", "snow_b") if bl else ("a", "snow")
+    fog = a.get("fog")
+    with U.cam(c, st):
+        C.put(c, S[k0])
+        if sn > .01: C.put(c, S[k1], alpha=min(1.0, sn))
+        hx, hy, rr = S46_HEAD
+        if fog: breath_fog(c, hx + rr * 1.0, hy + rr * .35, float(fog) * .8 + .1 if fog < 1 else .5, scale=.9)
+        U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=50, seed=46, size=(2, 6), speed=(1.0, 2.4), col=(.85, .9, 1, .75), drift=.4)
+
+
+# ============================================================================================== SHOT 47
+S47_HEAD = (520, 700, 280)
+S47_CAMY = dict(eye=(-.1, 1.9, .55), target=(1.4, 1.5, 14.0), f=1500)
+
+def _s47_bg():
+    cam = CC.Yard.cam_at(S47_CAMY["eye"], S47_CAMY["target"], f=S47_CAMY["f"])
+    return yard_plane(cam, "winter_night", blur=12.0, stone="under_snow", skip=("post",))
+
+def _s47_build():
+    bg, r = _memo("s47bg", _s47_bg)
+    hx, hy, rr = S47_HEAD
+    fig = Plane()
+    look = (.85, -.05)
+    sp = dict(eyes="open", lid=.28, brows="sad", mouth="flat", mouth_w=.5, look=look, mouth_lat=-30)
+    C.holder_fig(fig, hx, hy, rr, -30, -8, sp, (.4, -.3, .85), (.7, -.7), "#c8d8ff", ink=15, bottom=4.0, hunch=.9, frost=1.0, collar_up=True)
+    # the warm window reflected small in each eye (the rhyme of the boy in the crow's eye)
+    for sg in (-1, 1):
+        ex, ey, ez = K.on_ball(hx, hy, rr, sg * 26, -2, -30, -8)
+        if ez <= 0: continue
+        ex += look[0] * rr * .06; ey += look[1] * rr * .06 - rr * .01
+        fig.flat(poly([(ex - 9, ey - 7), (ex + 9, ey - 7), (ex + 9, ey + 7), (ex - 9, ey + 7)]), "#ffc870", alpha=.95)
+        fig.stroke([(ex, ey - 7), (ex, ey + 7)], 1.6, 1.6, "#5a3010", taper=(0, 0))
+        fig.flat(ellipse(ex - 14, ey - 14, 5, 5), "#ffffff", alpha=.9)
+    D.silhouette_rim(fig, (.7, -.7), "#c8d8ff", width=14, k=.85)
+    Lp = dict(sun=(980, 560), glow=[(980, 560, 380, (1, .7, .36), .35, 1.5)], haze=[(0, 600, "#6a7aa8", .06)], bloom=(.75, .4, (1, .8, .55)), vig=.26,
+              vig_col=(.04, .05, .1))
+    return [(bg, {}), (fig, {})], Lp, fig.a.copy()
+
+def _s47_states():
+    return U.step_states("s47", _s47_build, {"a": dict()}, deps=(_s47_build, _s47_bg, yard_plane), v=1, median=34.0, ref="a")
+
+def shot47(c, f, st):
+    S = _s47_states()
+    fog = act(st, "holder").get("fog")
+    if fog is None: fog = min(1.0, max(0.0, (f - 4562) / 40.0))
+    with U.cam(c, st):
+        C.put(c, S["a"])
+        hx, hy, rr = S47_HEAD
+        if 0 < fog < 1: breath_fog(c, hx + rr * .55, hy + rr * .45, fog, scale=1.6)
+        U.snow_fall(c, f, (-40, -40, W + 40, 700), n=40, seed=47, size=(2, 6), speed=(1.0, 2.4), col=(.85, .9, 1, .75), drift=.4)
+
+
+SHOTS = {31: shot31, 32: shot32, 33: shot33, 34: shot34, 35: shot35, 43: shot43, 44: shot44, 45: shot45, 46: shot46, 47: shot47}

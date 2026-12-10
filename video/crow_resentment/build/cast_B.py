@@ -470,7 +470,7 @@ def wood_grain(pl, clipm, box, col="#5e4632", n=9, seed=0, vertical=True, alpha=
             y = y0 + (y1 - y0) * (i + rng.uniform(.2, .8)) / n
             pts = [(x0 - 10, y + rng.uniform(-3, 3)), ((x0 * 2 + x1) / 3, y + rng.uniform(-6, 6)), ((x0 + x1 * 2) / 3, y + rng.uniform(-6, 6)), (x1 + 10, y + rng.uniform(-3, 3))]
         pl.stroke(pts, rng.uniform(2, 4.5), rng.uniform(1.5, 3), col, alpha=alpha * rng.uniform(.6, 1.2), clip=clipm, taper=(.1, .1))
-    for _ in range(max(1, n // 4)):      # a knot
+    for _ in range(max(1, n // 4) if (x1 - x0 > 20 and y1 - y0 > 24) else 0):      # a knot
         kx, ky = rng.uniform(x0 + 8, x1 - 8), rng.uniform(y0 + 10, y1 - 10)
         pl.ink(ellipse(kx, ky, 6, 10 if vertical else 6), 2.5, col, alpha=alpha * 1.3, clip=clipm)
 
