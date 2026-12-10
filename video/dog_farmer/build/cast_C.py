@@ -6,6 +6,9 @@ state: morning, bright, predawn, night, overcast), the tiffin's contents (rice, 
 Stand-ins: until dog_cast.CAST_READY is True the mother, the son and the tiffin are drawn here on A's brief and in A's palette (PAL):
 mother teal kurta top, low bun + one loose strand, oatmeal apron from 39; son grey hoodie, messy dark hair, white wired earbuds, a
 phone. A's own figures replace them when they land (shots_C.MOTHER/SON switch).
+CHANGES 2026-12-10: CAST_READY landed (CAST v1.1). Per A's answer to C5 the kitchen KEEPS these stand-ins for mother, son and
+tiffin: they were already rendered, are in PAL and match A's brief closely. The yard shots (24-27, 35, 49-51) use A's farmer, dog
+and props directly (shots_C_yard.py); cast_C_yard.py (C's yard stand-ins) is retired.
 
 Base: cc_base_C.py (Artist C's private copy of the house ball head, faces, hair, arms, forms) + agents/artist/kit/depthlight.py.
 Kept pictures: build/cache_C/, keyed on dog_cast.py + depthlight.py + cc_base_C.py + cast_C.py + the builder's own source (fish lesson:

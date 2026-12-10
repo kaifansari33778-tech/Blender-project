@@ -745,13 +745,14 @@ def memory_pass(img, t, vig=.55, bloom=.25, grey=None, keep=.5):
     g = C3(grey or PAL["memory_grey"]); g = g / (g @ np.float32([.2126, .7152, .0722]))
     gl = lum * np.power(g, 2.2) ** .25
     lin = lin * (1 - e) + gl * e
-    lin = lin * (1 - .15 * e) + lum.mean() * .15 * e
+    lin = lin * (1 - .12 * e) + lum * .12 * e * np.clip(lum / .05, 0, 1)     # contrast eased a little, never lifting the blacks
     L1 = float((lin @ np.float32([.2126, .7152, .0722])).mean())
     if L1 < keep * L0: lin = lin * (keep * L0 / max(L1, 1e-6))
     # the vignette into a dark warm grey (memory edge)
-    vc = np.power(C3("#2a2426"), 2.2)
+    vc = np.power(C3("#141012"), 2.2)
     lin = lin * (1 - v[..., None] * vig) + vc * v[..., None] * vig
-    return np.clip(np.power(np.clip(lin, 0, 1), 1 / 2.2), 0, 1).astype(np.float32)
+    out = np.clip(np.power(np.clip(lin, 0, 1), 1 / 2.2), 0, 1).astype(np.float32)
+    return deep_black(out, .03)          # the blur and the grey lift the ink: set the black level again (GRADE-01)
 
 
 # ====================================================================== the thought bubble (32-34)

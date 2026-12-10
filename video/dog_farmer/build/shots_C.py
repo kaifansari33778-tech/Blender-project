@@ -631,6 +631,6 @@ SHOTS = dict(_stubs("C"))          # the yard shots stay Director stubs until A'
 SHOTS.update({36: shot36, 37: shot37, 38: shot38, 39: shot39, 40: shot40, 41: shot41, 42: shot42, 43: shot43, 44: shot44, 45: shot45,
               46: shot46, 47: shot47, 48: shot48})
 
-# the yard shots: C's stand-ins on A's brief (cast_C_yard.py) while dog_cast.CAST_READY is False
+# the yard shots: A's farmer, dog and props (dog_cast CAST v1.1) in shots_C_yard.py
 import shots_C_yard as _YARD
 SHOTS.update(_YARD.SHOTS)

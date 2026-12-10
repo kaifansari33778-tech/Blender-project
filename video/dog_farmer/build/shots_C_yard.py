@@ -149,7 +149,11 @@ def shot25(c, f, st):
 # ================================================================================ 26: the lip lifts (LIP_ECU)
 def s26_build(lip=.25):
     r = yard("LIP_ECU", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); night_wash(bg, (560, -100, 1180, 2020), a=.4, seed=26, n=60)
+    bg = bg_of(r); night_wash(bg, (520, -100, 1180, 2020), col=(.36, .42, .70), a=.55, seed=26, n=110, mcol="#7a84b0")
+    for i in range(-14, 30):                                             # the run's wire mesh, moonlit, soft behind the bone
+        x = 520 + i * 70
+        bg.stroke([(x, -100), (x - 900, 2020)], 5, 5, "#8a94c0", alpha=.55)
+        bg.stroke([(x - 900, -100), (x, 2020)], 5, 5, "#8a94c0", alpha=.55)
     hp = Plane(); dp = Plane()
     def hold_bone(q, h): DC.bone(q, h[0] - 30, h[1] + 40, 240, 70, L=LF, rd=(-.5, -1))
     DC.hand(hp, 1010, 640, 100, LF, (-.5, -1), sleeve_from=(1200, 900), hold=hold_bone)
@@ -271,7 +275,7 @@ def shot49(c, f, st):
 # ================================================================================ 50: the farmer on the step (STEP_LOW, dusk_cool)
 def s50_build(pose="look"):
     r = yard("STEP_LOW", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); band_shadow(bg, k=.35)
+    bg = bg_of(r); floor_detail(bg, 1250, 50, n=1600, k=1.1); band_shadow(bg, k=.35)
     fp = Plane()
     hx, hy, r_ = 600, 620, 150
     down = pose == "down"
@@ -294,7 +298,7 @@ def shot50(c, f, st):
 # ================================================================================ 51: the dog by the untouched bone (BOWL_CLOSE, dusk_cool)
 def s51_build(look="bone"):
     r = yard("BOWL_CLOSE", "dusk_cool", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); band_shadow(bg, 1200, 1600, .55)
+    bg = bg_of(r); floor_detail(bg, 1150, 51, n=1800, k=1.3); night_wash(bg, (-100, 1150, 1180, 2020), a=.3, seed=510, n=50); band_shadow(bg, 1200, 1600, .45)
     dp = Plane(); pr = Plane()
     DC.dog(dp, 440, 760, 140, yaw=30, pitch=12, L=LF, rd=rdir(440, 760, lamp), body="fed15", pose="chin", pips="up", eyes="open",
            look=(.7, .7) if look == "bone" else (1, -.1))
