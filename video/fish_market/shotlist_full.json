@@ -1,0 +1,4454 @@
+{
+ "title": "fish_market: full shot list",
+ "version": "full-v1 (built on the Memer's meme_plan.md + lead decisions: hero male, newcomer woman in the close, 1.2 s beat after 'sticks.', MY 5-YEAR PLAN the only prop text, G6b drops first, G8 one continuous pan, cheerful market, quiet zone from 'So before', one Mas & Moretti tag over 30.0-34.3 s, standard UNLEARN card from 3189; G10 payoff moved to 'It just sticks.')",
+ "fps": 60,
+ "timing_source": "words.json (Editor, voice v2, locked 2026-12-10)",
+ "total_frames": 3348,
+ "frames": [
+  0,
+  3347
+ ],
+ "end_card": [
+  3189,
+  3347
+ ],
+ "end_card_from": 3189,
+ "caption_band": {
+  "y0": 1290,
+  "y1": 1440
+ },
+ "safe_box": {
+  "x0": 60,
+  "x1": 960,
+  "y0": 210,
+  "y1": 1600
+ },
+ "min_shot_frames": 48,
+ "captions": {
+  "overrides": [],
+  "note": "no overrides: the Editor's captions.json as is; the CTA phrases 58-59 (from frame 3189) are hidden by captions.py, so the end card stays clean (lead)"
+ },
+ "notes": [
+  "Built on the Memer's meme_plan.md: G1 split 1/2 (Gilligan cut on 'night.'); G2 = 3; G3 = 4; G4 split 5/6/7 (peek, ambush, price and clam); G5 split 8/9 (the sniff circle, then the look to camera); G6b split 10/11 (sleeves, then the tug); bridge = 12; G7b split 13/14; G8 = 15 (one continuous pan); G9 split 16/17/18/19; the 'warm acting' stretch = 20-23; G10 (the payoff) MOVED to 24; quiet = 25-31.",
+  "G10 MOVED: the meme plan put the payoff on 'Follow UNLEARN' (f3217), but the lead's standard card owns every frame from 3189 with no CTA captions, so the payoff now lands on 'It just sticks.' (24, f2321): the idiom drawn literally, before the quiet zone. The voice's 1.2 s beat after 'sticks.' holds the smile, then the cut to the quiet. The callback to frame 1 moves to the last story frame (31), sincere.",
+  "G6b (the tug, 11) is the first to drop: then 10 runs 'You didn't choose either smell.' as is and 11 becomes a straight high shot of him alone between the two doors (same drawings minus the pullers); nothing else moves.",
+  "Three minor gags were added to close two gaps over 5 s that the meme plan left: G12b (the unison stare, 12), G11b (the gesture copy, 20) and G13b (the chameleon chin rub, 23, the study's own finding). All 'b': drop before anything else if the Critic wants fewer.",
+  "The one Gilligan cut (1 -> 2) and the one continuous pan (15) are the only edit devices; every other cut is a hard cut to a new drawing. No transitions, no freezes, no overlays except source tags.",
+  "Looks to camera: 2 (9 the smug glance; 19 the double-take). Round eyes only once (19).",
+  "Source tags (screen-fixed, x 80, y 236, cap 38): Based on an old proverb (3-4, optional, small); Hatfield et al., 1993 (12); Schwartz-Mette & Rose, 2012 (13-14, OFF on the cut to 'And soon'); Nanda & Sørensen, 2010 (19); Mas & Moretti, 2009 ALONE over 'You pick up ... possible.' (20-22, lead: one tag over 30.0-34.3 s); Chartrand & Bargh, 1999 (23-24). None on 'And soon there are four', the building set-up line, or anything from 'So before' on. The optional 'Based on an old proverb' tag sits on 3-4 (f200 to the cut at 431), not in frames 1-2, where it would compete with the fish eye and the notebook title.",
+  "THE WORKSHOP is ONE 3D layout in fish_cast.py (A), named cameras: WS_BENCH_LOW (16, 18, 31), WS_BENCH_HIGH (17, 21, 28), WS_BOARD_LOW (22), WS_TOP (23, 26), WS_DOOR (30, looking out). B and C render from A's layout; nobody re-models the room. One palette per shared place (PAL in fish_cast.py).",
+  "The street is ONE street of rooms (B): the two shop doors (10-11) and, further along, the cafe window opposite the workshop door (30).",
+  "Every shot has a face: 26 (the cover) and 28 (the pages) carry faces looking down from the top band.",
+  "Dark-material rules do not apply (no victims); the complainers are never the butt as people: the butt is the habit, and in 30 they are far, small and neutral."
+ ],
+ "cast": [
+  {
+   "who": "hero",
+   "name": "the hero ('you'), a young man of about 21",
+   "hat": "short dark CURLY hair, a quarter of a head tall, messy at the front (never a bare egg from any side)",
+   "colour": "MUSTARD hoodie (plain, no print) over a white tee, wired earbuds round the neck, dark jeans, a backpack strap; from shot 18: sleeves rolled, safety goggles pushed up on the forehead, a pencil behind the ear",
+   "role": "stands in every room and takes its mark; carries THE NOTEBOOK; odd one out in the grey cafe, at home in the warm workshop; the only look to camera (9) and the double-take (19)",
+   "shots": "1-12, 14-29, 30, 31 (all but 13, where his near shoulder and cheek frame the trio)"
+  },
+  {
+   "who": "notebook",
+   "name": "THE NOTEBOOK (the running gag, a prop)",
+   "hat": "hand-lettered cover MY 5-YEAR PLAN (the only readable prop text, 4 words, cap 60 px+ whenever it must read)",
+   "colour": "KRAFT brown A5 with a BLACK elastic band; states in order: clean (1-2), drop (3-6), spritz + blotter strip (6-14), ring (15-16), sketched (17-27), full (28-31)",
+   "role": "R0 clutched (1), R1 the drop (3), R2 spritzed (6), R3 the coaster ring (15), R4 the planner sketches in it (17), payoff: it still smells of fish (24), R5 every room in its pages (28)",
+   "shots": "1-3, 5-7, 10-12, 14-17, 21, 24-28; the newcomer's OWN plain notebook in 31"
+  },
+  {
+   "who": "fishmonger",
+   "name": "the fishmonger (cheerful, never the joke)",
+   "hat": "white paper cap",
+   "colour": "TEAL rubber apron, sleeves pushed up, rubber boots",
+   "role": "slaps fish, smiles, pulls the shutter at night and blinks at the still-standing hero; tugs in G6b",
+   "shots": "1, 2, 3, 11"
+  },
+  {
+   "who": "mum",
+   "name": "mum",
+   "hat": "reading glasses on a chain",
+   "colour": "SAGE cardigan",
+   "role": "pinches her nose without looking up from her phone (the nose-hold drawing returns in 24)",
+   "shots": "4"
+  },
+  {
+   "who": "dog",
+   "name": "the dog (a real dog, four legs)",
+   "hat": "none: one folded ear",
+   "colour": "ginger-brown short coat, pale muzzle (Indian pariah type)",
+   "role": "jumps up with both front paws on the hero's thigh, nose glued to his hoodie pocket, tail wagging",
+   "shots": "4"
+  },
+  {
+   "who": "assistants",
+   "name": "the two perfume-shop assistants",
+   "hat": "1 sleek high bun, 2 short side-parted hair",
+   "colour": "BLACK uniforms (keep-mix inside the mask) with a BLUSH PINK neck scarf each",
+   "role": "peek, then ambush with tester bottles raised like pistols and blotter strips fanned; tug in G6b (assistant 1)",
+   "shots": "5, 6, 7 (one far behind), 11"
+  },
+  {
+   "who": "colleagues",
+   "name": "three office colleagues",
+   "hat": "1 side-parting, 2 high ponytail, 3 bald crown",
+   "colour": "1 PALE BLUE shirt, 2 LILAC blouse, 3 OLIVE tie",
+   "role": "lean in 30 degrees, eyes shut, blissful, sniffing the hero (the sniff circle)",
+   "shots": "8, 9 (two soft edges)"
+  },
+  {
+   "who": "complainers",
+   "name": "the three complainers (one trio at a glance: they SLUMP)",
+   "hat": "1 eye-roller: grey scarf wound to the chin; 2 sigher: SLATE beanie; 3 doom-scroller: hood down, short flat hair",
+   "colour": "1 GREY cardigan, 2 oversized grey-blue jumper, 3 OLIVE jacket; no warm colour on them",
+   "role": "moan, roll eyes, sigh, show a phone (blank cool glow); shut out the sun with the blind; the hero becomes the fourth slump",
+   "shots": "12-15, 30 (far, through the cafe window, neutral)"
+  },
+  {
+   "who": "builders",
+   "name": "the three builders (one trio at a glance: they LEAN IN to the work)",
+   "hat": "1 tinkerer: safety goggles pushed up on the forehead, short hair; 2 planner: a marker behind the ear; 3 maker: ORANGE beanie",
+   "colour": "1 RUST boiler shirt, sleeves rolled; 2 DENIM shirt; 3 canvas apron over a cream tee",
+   "role": "busy, never preaching, never looking at the hero to push him; the planner sketches in his notebook; the tinkerer sniffs it (24) and teaches him (29)",
+   "shots": "16-25, 27-29, 31 (one soft behind)"
+  },
+  {
+   "who": "newcomer",
+   "name": "the newcomer (a young woman, the hero's past self)",
+   "hat": "ROUND glasses and a short dark bob",
+   "colour": "TEAL cardigan; her own plain kraft notebook (no title) clutched to her chest",
+   "role": "sincere: sits stiffly at the bench end in the hero's frame-1 clutch; on 'turn' one hand leaves the notebook toward the pencil he offers",
+   "shots": "31"
+  }
+ ],
+ "places": [
+  {
+   "id": "market",
+   "name": "THE FISH MARKET aisle (bright, wet, cheerful: clean aqua tiles, crushed ice glittering, real fish in rows, a striped awning, morning sun BEHIND the stall through the open market front; at night: the same stall, shutter half down from the right, one warm bulb swinging, blue night beyond)",
+   "uses": "1 and 2 (ONE camera, ice level behind the fish tray, looking up at the hero across the counter: day, then night; a deliberate Gilligan rhyme), 3 (the counter from the hero's left side, close)"
+  },
+  {
+   "id": "home",
+   "name": "the hero's home: the hallway opening into a warm living room (sofa, lamp, rug), front door behind him",
+   "uses": "4 (high from the stairs, looking down at him and the dog; mum on the sofa in the mid-ground)"
+  },
+  {
+   "id": "perfume",
+   "name": "THE PERFUME SHOP: glossy blush-pink walls, gold-edged glass shelves of generic bottles (blank labels), mirrored pillars, warm white glow, soft mist",
+   "uses": "5 (from inside, the hero walking in through the door, pillars at both edges hiding the assistants), 6 (low inside the ambush), 7 (profile at the shelf by the window, the light warming toward evening)"
+  },
+  {
+   "id": "office",
+   "name": "an open office / study room: low partitions, cool daylight windows, plants, desks",
+   "uses": "8 (high over the partition: the sniff circle), 9 (close on the hero at his desk, reverse of 8)"
+  },
+  {
+   "id": "street",
+   "name": "THE STREET OF ROOMS (one street; owner B): the fish market's aqua door and the perfume shop's pink glass door face each other across the pavement; further along, the grey cafe's window and the workshop's warm open door face each other too",
+   "uses": "10 (between the two shop doors, eye level), 11 (high from a first-floor window: the tug across the pavement), 30 (from inside the workshop door looking OUT across the street at the cafe window: the same street from the other end)"
+  },
+  {
+   "id": "cafe",
+   "name": "THE COMPLAINERS' CAFE corner: flat cool window light, rain on the glass, a window blind, empty mugs, crumpled napkins, a small round table",
+   "uses": "12 (eye level across the table: the landing), 13 (low across the table: the trio in rows up the frame), 14 (high from the window: the sunbeam on the table), 15 (eye level along the table: the continuous pan), 30 (far, through its window from the street)"
+  },
+  {
+   "id": "workshop",
+   "name": "THE BUILDERS' WORKSHOP (ONE 3D layout, owner A in fish_cast.Workshop; B and C render it read-only): a long wooden bench under a warm hanging lamp, pegboard of tools, a whiteboard of boxes and arrows (LINES ONLY, no words), a window, a cardboard prototype and a small wheeled robot, sawdust and solder smoke in the light shafts; the door to the street",
+   "uses": "WS_BENCH_LOW (bench level at the near end: 16, 18 rhyme, 31 answers frame 1), WS_BENCH_HIGH (17, 21, 28), WS_BOARD_LOW (22), WS_TOP (23, 26), WS_DOOR (30, looking out), plus 19, 20, 24, 25, 27, 29 from their own sides (the bench from the tinkerer's side, the planner's side, the window side)"
+  },
+  {
+   "id": "end_card",
+   "name": "the standard UNLEARN end card (scenelib.end_card: host photo in the gold ring on dark teal)",
+   "uses": "end"
+  }
+ ],
+ "sections": [
+  {
+   "name": "Hook: the fish market (1-4)",
+   "cut": "Stand in a fish",
+   "colour": "WET COLD-BRIGHT MORNING: aqua tiles, white-blue ice, silver fish with coral bellies, the morning sun behind the stall (warm cream glow, rim on the hero's curls); the hero's mustard the one warm accent. 2: NIGHT, the same frame in deep blue with one warm amber bulb (mean brightness 45 %+ of shot 1, crow lesson). 3: back to morning. 4: HOME, warm evening lamp amber, sage sofa."
+  },
+  {
+   "name": "The perfume shop (5-9)",
+   "cut": "Now do the",
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot."
+  },
+  {
+   "name": "The point: the room chose it (10-11)",
+   "cut": "You didn't choose",
+   "colour": "DUSK STREET: peach sky low, blue above; the market door aqua on the left, the perfume door pink on the right: the two rooms in two colours with him between."
+  },
+  {
+   "name": "The turn: friends are a room (12)",
+   "cut": "And your friends",
+   "colour": "COLOUR SLAM to FLAT GREY-BLUE: rain on the window, slate, olive, grey; the hero's mustard the only warm thing in the frame."
+  },
+  {
+   "name": "Two tables: complainers and builders (13-19)",
+   "cut": "Sit with three people who complain",
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here."
+  },
+  {
+   "name": "How it spreads (20-24)",
+   "cut": "You pick up",
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber."
+  },
+  {
+   "name": "The advice: who is next to you (25-31)",
+   "cut": "So before you",
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video."
+  },
+  {
+   "name": "End card",
+   "cut": "Follow UNLEARN",
+   "colour": "end card (dark teal, gold ring) - never graded"
+  }
+ ],
+ "trace_check": [
+  {
+   "against": "crow_resentment (our last video)",
+   "result": "Different opening (a fish eye + a statue, not a low thrower); the running gag is a prop that collects marks, not a pose; the payoff is a sniff, not a lock-on; no shared camera grammar beyond hard cuts."
+  },
+  {
+   "against": "genius_habits",
+   "result": "One room as spine is similar in kind (the workshop); here it is the second half only and the first half has five places; no counter device."
+  },
+  {
+   "against": "the five Historically reference Shorts",
+   "result": "No reference opens on an animal's eye in a market or uses a notebook as a running object; the Gilligan cut and the tracked count are our own stagings of the meme plan's G1 and G8."
+  }
+ ],
+ "facts_to_confirm": [
+  "No number is drawn anywhere. The only readable prop text is MY 5-YEAR PLAN (it repeats the spoken 'five years' and plants it from frame 1).",
+  "'Three ... four' is a figure of speech (fact sheet row 5): the count is done by the camera (15), never by a counter, a label or a percentage; no tag there.",
+  "Nose-blindness (olfactory adaptation) is real (meme plan fact flags): 4 and 24 rest on it.",
+  "Perfume shops do use testers and paper blotter strips; dogs are drawn to fish smell (meme plan fact flags).",
+  "The chin rub in 23 is Chartrand & Bargh's own manipulation (face-rubbing copied without noticing).",
+  "No 'average of the five people' quote, no 'complaining shrinks your brain' (both unsupported) anywhere."
+ ],
+ "stats": {
+  "timing_source": "words.json (Editor, voice v2, locked 2026-12-10)",
+  "length_frames": 3348,
+  "length_s": 55.8,
+  "end_card_from": 3189,
+  "shots": 32,
+  "story_shots": 31,
+  "average_story_shot_s": 1.71,
+  "shortest": [
+   0.98,
+   8
+  ],
+  "longest": [
+   2.48,
+   7
+  ],
+  "beats": 45,
+  "timed_changes": 76,
+  "changes_a_second": 1.36,
+  "most_in_one_second": 3,
+  "gags": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6b",
+   "G12b",
+   "G7b",
+   "G8",
+   "G9",
+   "G11b",
+   "G13b",
+   "G10"
+  ],
+  "gags_minor": [
+   "G6b",
+   "G12b",
+   "G7b",
+   "G11b",
+   "G13b"
+  ],
+  "gags_a_minute": 14.7,
+  "strong": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G7b",
+   "G8",
+   "G9",
+   "G10"
+  ],
+  "strong_a_minute": 10.2,
+  "modern": [
+   "G5",
+   "G8",
+   "G9"
+  ],
+  "picture_only": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6b",
+   "G12b",
+   "G7b",
+   "G8",
+   "G9",
+   "G11b",
+   "G13b",
+   "G10"
+  ],
+  "gag_shots": {
+   "G1": [
+    1,
+    2
+   ],
+   "G2": [
+    3
+   ],
+   "G3": [
+    4
+   ],
+   "G4": [
+    5,
+    6,
+    7
+   ],
+   "G5": [
+    8,
+    9
+   ],
+   "G6b": [
+    10,
+    11
+   ],
+   "G12b": [
+    12
+   ],
+   "G7b": [
+    14
+   ],
+   "G8": [
+    15
+   ],
+   "G9": [
+    17,
+    18,
+    19
+   ],
+   "G11b": [
+    20
+   ],
+   "G13b": [
+    23
+   ],
+   "G10": [
+    24
+   ]
+  },
+  "gag_gaps_over_5s_outside_quiet": [],
+  "low": [
+   1,
+   2,
+   6,
+   13,
+   16,
+   18,
+   22,
+   31
+  ],
+  "high_or_top": [
+   4,
+   8,
+   11,
+   14,
+   17,
+   21,
+   23,
+   26,
+   28
+  ],
+  "eye_level": [
+   3,
+   5,
+   7,
+   9,
+   10,
+   12,
+   15,
+   19,
+   20,
+   24,
+   25,
+   27,
+   29,
+   30
+  ],
+  "wides": [
+   11
+  ],
+  "over_shoulder": [
+   29
+  ],
+  "profile": [
+   7,
+   25
+  ],
+  "front_on_eye": [],
+  "looks_to_camera": [
+   9,
+   19
+  ],
+  "source_tags": {
+   "tag_proverb": [
+    3.33,
+    7.18
+   ],
+   "tag_hatfield": [
+    19.05,
+    21.1
+   ],
+   "tag_smr": [
+    21.35,
+    24.25
+   ],
+   "tag_nanda": [
+    30.13,
+    32.2
+   ],
+   "tag_mas": [
+    32.45,
+    37.0
+   ],
+   "tag_chartrand": [
+    37.25,
+    40.68
+   ]
+  },
+  "notebook_by_shot": {
+   "1": "clean",
+   "2": "clean",
+   "3": "drop",
+   "4": "drop",
+   "5": "drop",
+   "6": "spritz",
+   "7": "spritz",
+   "8": "spritz",
+   "9": "spritz",
+   "10": "spritz",
+   "11": "spritz",
+   "12": "spritz",
+   "13": "spritz",
+   "14": "spritz",
+   "15": "ring",
+   "16": "ring",
+   "17": "sketched",
+   "18": "sketched",
+   "19": "sketched",
+   "20": "sketched",
+   "21": "sketched",
+   "22": "sketched",
+   "23": "sketched",
+   "24": "sketched",
+   "25": "sketched",
+   "26": "sketched",
+   "27": "sketched",
+   "28": "full",
+   "29": "full",
+   "30": "full",
+   "31": "full"
+  },
+  "look_by_shot": {
+   "1": "plain",
+   "2": "plain",
+   "3": "plain",
+   "4": "plain",
+   "5": "plain",
+   "6": "plain",
+   "7": "plain",
+   "8": "plain",
+   "9": "plain",
+   "10": "plain",
+   "11": "plain",
+   "12": "plain",
+   "13": "plain",
+   "14": "plain",
+   "15": "plain",
+   "16": "plain",
+   "17": "plain",
+   "18": "builder",
+   "19": "builder",
+   "20": "builder",
+   "21": "builder",
+   "22": "builder",
+   "23": "builder",
+   "24": "builder",
+   "25": "builder",
+   "26": "builder",
+   "27": "builder",
+   "28": "builder",
+   "29": "builder",
+   "30": "builder",
+   "31": "builder"
+  },
+  "workshop_cameras": [
+   16,
+   17,
+   18,
+   21,
+   22,
+   23,
+   26,
+   28,
+   30,
+   31
+  ],
+  "places": 7,
+  "peaks": [
+   [
+    1,
+    "FIRST FRAME"
+   ],
+   [
+    24,
+    "REVEAL (the payoff)"
+   ],
+   [
+    28,
+    "MAIN TURN (the moral picture, big from the cut)"
+   ],
+   [
+    31,
+    "LAST FRAME (answers frame 1)"
+   ]
+  ],
+  "new_items_by_batch": {
+   "A": 22,
+   "B": 42,
+   "C": 43
+  },
+  "shots_by_batch": {
+   "A": [
+    1,
+    2,
+    3,
+    4,
+    24
+   ],
+   "B": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    30
+   ],
+   "C": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    28,
+    29,
+    31
+   ]
+  }
+ },
+ "problems": [],
+ "shots": [
+  {
+   "id": 1,
+   "cut": "Stand in a fish",
+   "section": "Hook: the fish market (1-4)",
+   "peak": "FIRST FRAME",
+   "batch": "A",
+   "mood": "fm_market_morning",
+   "cam": "LOW ACROSS THE ICE: a real fish's glassy eye huge in the near tray, the hero rigid behind the counter, racked into focus",
+   "cam_key": "ice_low_counter",
+   "idea": "Frame 1: a fish on ice stares at us while, right behind the counter, a young man in a mustard hoodie stands stiff as a statue in a busy, cheerful market, clutching a notebook.",
+   "place": "market (the stall, morning)",
+   "size": "medium: the hero chest-up behind the counter, 520 px wide at the shoulders; the near fish 600 px long across the lower middle",
+   "angle": "low (lens at ice level, looking up past the fish)",
+   "view": "hero three-quarter front-left, rigid; fish in profile, eye to the lens",
+   "seen": "At ice level: the near fish in profile across the tray, its glassy eye toward the lens with a sharp white catchlight, scales silver with a coral belly, crushed ice glittering in front. Behind and above it, across the counter, the hero from slightly below, three-quarter front-left: chin tucked, shoulders up to his ears, elbows locked to his sides, both ball hands pressing the kraft notebook flat to his chest (MY 5-YEAR PLAN readable, 70 px cap), dark curls with a warm rim from the morning sun behind the stall. Further back and smaller: the smiling fishmonger in a teal apron and white paper cap lifting a fish, two shoppers squeezing past, a striped awning.",
+   "reason": "Hook rule: a character mid-situation, close, plus a thing the narrator has not said yet (the fish watching him, his absurd stiffness). Low from the ice makes the stiff hero tower like a monument (mock-epic) and keeps the cheerful market behind him. [Trace: no reference Short opens on a fish eye; crow opened on a low thrower, genius on a sleeper at a desk.]",
+   "top": "The striped awning and the bright market front with the sun glow behind the hero's head (x 600, y 300); his curls at y 330.",
+   "middle": "Hero's face x 600, y 560 (360 px); the notebook on his chest y 820-1040; the fishmonger small behind-right x 860, y 640.",
+   "bottom": "The counter edge y 1080 and the ice tray with the near fish y 1080-1260; crushed ice and the tray front run through the band and off the bottom.",
+   "eye": "the fish eye, then up to the hero's rigid face",
+   "faces": "hero: rigid, eyes fixed ahead, lips pressed (the statue); fishmonger: cheerful smile.",
+   "camera": {
+    "move": "pull back + rack",
+    "z0": 1.1,
+    "z1": 1.0,
+    "zoom_from": 1.1,
+    "zoom_to": 1.0,
+    "about": [
+     560,
+     900
+    ],
+    "note": "eased pull back over the first 40 f while the focus racks from the fish to the hero (the fish softens, the hero sharpens by 'fish' f39)"
+   },
+   "beats": [
+    {
+     "phrase": "morning",
+     "off": 1,
+     "kind": "swap",
+     "what": "behind him the day bustles: the fishmonger slaps a fish down and a shopper squeezes past (background swap); the hero does not move one pixel",
+     "set": [
+      {
+       "id": "fishmonger",
+       "drawing": "slap"
+      },
+      {
+       "id": "crowd",
+       "drawing": "squeeze"
+      }
+     ],
+     "word_index": 7,
+     "word": "morning",
+     "word_frame": 88,
+     "frame": 89
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "statue_34L_low",
+     "note": "the rigid clutch; this exact drawing returns in 2",
+     "at": "chest"
+    },
+    {
+     "id": "fishmonger",
+     "drawing": "lift_smile",
+     "note": "far right",
+     "at": "chest"
+    },
+    {
+     "id": "crowd",
+     "drawing": "shoppers_pass",
+     "note": "two soft shoppers",
+     "at": "chest"
+    },
+    {
+     "id": "fish",
+     "drawing": "near_profile_eye",
+     "note": "the near fish",
+     "at": "chest"
+    }
+   ],
+   "overlays": [],
+   "state": {
+    "notebook": "clean",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G1",
+    "type": "stillness in the bustle (set-up, the statue)",
+    "drawn": "a busy cheerful market moves around a hero frozen stiff like a statue, clutching his notebook",
+    "text": "MY 5-YEAR PLAN (the cover, readable)",
+    "hold_s": 2.1,
+    "trigger_phrase": "fish",
+    "butt": "the hero's stiffness",
+    "reactor": "the fish: dead-eyed stare",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "set-up",
+    "trigger_index": 4,
+    "trigger_frame": 40
+   },
+   "device": "RUNNING GAG R0: the notebook is planted, title readable for 1 s+",
+   "match": "The statue drawing is reused UNCHANGED in 2 (same camera, same pixels); the clutch returns on the newcomer in 31 from the same low bench-level height.",
+   "leave_out": "Dirt, flies, puddles of grime, any 'dirty market' stereotype; any brand; any fish as food on a plate.",
+   "clear": "Hero face y 380-740; notebook y 820-1040; fish tray y 1080-1260 (the band holds ice and tray only, no fish eye); fishmonger y 520-900.",
+   "choreo": "Pull and rack done by f40; the hero is a held drawing all shot (no breathing on him: he is a statue; the market breathes around him). The background swap on 'morning' is on twos.",
+   "big_poses": [
+    "hero statue clutch, low three-quarter front-left (the drawing reused in 2)"
+   ],
+   "drawings": [
+    "NEW hero statue clutch, low three-quarter front-left (notebook clean, title readable)",
+    "NEW fish on ice near profile, glassy eye to lens",
+    "NEW fishmonger lift + slap, smiling, small behind-right",
+    "NEW two shoppers squeezing past (soft)",
+    "NEW market stall from ice level, morning (awning, tiles, ice, rows of fish, sun behind)"
+   ],
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WET COLD-BRIGHT MORNING: aqua tiles, white-blue ice, silver fish with coral bellies, the morning sun behind the stall (warm cream glow, rim on the hero's curls); the hero's mustard the one warm accent. 2: NIGHT, the same frame in deep blue with one warm amber bulb (mean brightness 45 %+ of shot 1, crow lesson). 3: back to morning. 4: HOME, warm evening lamp amber, sage sofa.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the morning sun behind the stall through the open market front (cream-gold), rim on his curls and shoulders, cool bounce off the ice from below, haze over the far aisle",
+   "first": 1,
+   "f0": 0,
+   "f1": 125,
+   "words": "Stand in a fish market from morning to",
+   "t0": 0.0,
+   "t1": 2.083,
+   "seconds": 2.08
+  },
+  {
+   "id": 2,
+   "cut": "night",
+   "section": "Hook: the fish market (1-4)",
+   "batch": "A",
+   "mood": "fm_market_night",
+   "rhyme_ok": "Gilligan cut: the SAME camera and the SAME hero drawing as 1, now at night (the meme plan's 'same framing' is the joke)",
+   "cam": "SAME LOW ACROSS THE ICE, NIGHT: the market empty and dark, the hero still standing in the exact same pose",
+   "cam_key": "ice_low_counter",
+   "idea": "Hard cut to night, same framing: the market is empty, one bulb swings, the fishmonger pulls the shutter down, and the hero is still standing there exactly the same.",
+   "place": "market (the stall, night)",
+   "size": "medium: as 1 (hero 520 px wide)",
+   "angle": "low (as 1)",
+   "view": "hero three-quarter front-left (the identical drawing); fishmonger three-quarter right at the shutter",
+   "seen": "The identical frame of shot 1 at night: the ice tray nearly empty (two fish left), tiles in deep blue, ONE warm bulb on a flex swinging above the counter (it lights the hero's face and the notebook warm), the market front dark blue beyond. The hero: the exact shot-1 drawing, pixel for pixel. The fishmonger, three-quarter right at the right edge, both ball hands on the shutter's handle, the shutter halfway down from the top right, his head turned to the hero.",
+   "reason": "Expectation flip by hard cut on 'night', same framing (Gilligan cut): the sameness of the hero is the joke, so the camera must not change.",
+   "top": "The half-down shutter from the top right (y 210-520) and the swinging bulb x 520, y 300.",
+   "middle": "Hero exactly as 1; the fishmonger x 880, y 560, head turned to him.",
+   "bottom": "The near-empty tray and wet ice in blue, y 1080-1920.",
+   "eye": "the bulb's warm pool on the hero, then the fishmonger's stare",
+   "faces": "hero: same rigid stare; fishmonger: stops, looks, blinks (puzzled, kind).",
+   "camera": {
+    "move": "locked",
+    "z0": 1.0,
+    "z1": 1.0,
+    "zoom_from": 1.0,
+    "zoom_to": 1.0,
+    "about": [
+     560,
+     900
+    ],
+    "note": "locked: the deadpan rhyme (no drift)"
+   },
+   "beats": [
+    {
+     "phrase": "night.",
+     "off": 20,
+     "kind": "swap",
+     "what": "the fishmonger stops pulling, turns his head to the hero and blinks once (3 f shut), mouth a small 'o'",
+     "set": [
+      {
+       "id": "fishmonger",
+       "drawing": "shutter_stare_blink"
+      }
+     ],
+     "word_index": 9,
+     "word": "night.",
+     "word_frame": 125,
+     "frame": 145
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "statue_34L_low",
+     "note": "the same drawing as 1",
+     "at": "chest"
+    },
+    {
+     "id": "fishmonger",
+     "drawing": "shutter_pull",
+     "note": "at the right edge",
+     "at": "chest"
+    },
+    {
+     "id": "bulb",
+     "drawing": "swing",
+     "note": "a slow 90 f pendulum",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "clean",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G1",
+    "type": "expectation flip (Gilligan cut)",
+    "drawn": "the same frame at night: market empty and shut, he has not moved",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "night.",
+    "butt": "the hero's stiffness",
+    "reactor": "fishmonger: puzzled blink",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "pay-off",
+    "trigger_index": 9,
+    "trigger_frame": 126
+   },
+   "device": "hard cut, same framing (the video's one Gilligan cut)",
+   "match": "Pixel-identical hero drawing and camera to 1.",
+   "leave_out": "Any clock or caption-like text; a fully black market (keep the bulb pool and blue bounce: night at 45 %+ of shot 1's brightness).",
+   "clear": "As 1; the fishmonger y 400-1000 at x 760-1000.",
+   "choreo": "Camera locked. The bulb swings on a sine (smooth). The fishmonger's turn is a 2 f swap with a 4 f settle; blink 3 f.",
+   "big_poses": [
+    "fishmonger at the shutter, head turned"
+   ],
+   "drawings": [
+    "NEW market stall at night from the same camera (bulb, shutter half down, near-empty tray)",
+    "NEW fishmonger pulling the shutter + stare and blink"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "colour": "WET COLD-BRIGHT MORNING: aqua tiles, white-blue ice, silver fish with coral bellies, the morning sun behind the stall (warm cream glow, rim on the hero's curls); the hero's mustard the one warm accent. 2: NIGHT, the same frame in deep blue with one warm amber bulb (mean brightness 45 %+ of shot 1, crow lesson). 3: back to morning. 4: HOME, warm evening lamp amber, sage sofa.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the one swinging bulb above and behind him (warm amber) with a blue night fill from the market front behind; keep 45 %+ of shot 1's brightness",
+   "first": 9,
+   "f0": 125,
+   "f1": 185,
+   "words": "night.",
+   "t0": 2.083,
+   "t1": 3.083,
+   "seconds": 1.0
+  },
+  {
+   "id": 3,
+   "cut": "Don't touch",
+   "section": "Hook: the fish market (1-4)",
+   "batch": "A",
+   "mood": "fm_market_morning",
+   "cam": "CLOSE THREE-QUARTER FROM HIS LEFT across the counter: hands up, and the drop lands on the plan",
+   "cam_key": "close_34_handsup",
+   "idea": "He holds both hands up like 'I'm not touching anything', and a slapped fish still flicks one fat drop of fish water dead centre onto his notebook.",
+   "place": "market (the counter, morning)",
+   "size": "close: the hero head and chest, 620 px wide with the raised hands",
+   "angle": "eye level",
+   "view": "hero three-quarter right (we are at his left), leaning back",
+   "seen": "Close at eye level from the hero's left: ball head turned three-quarter right, curls lit from behind, eyes wide-ish and wary, mouth a flat line; both ball hands raised to shoulder height, palms out (the hands-up 'not touching' pose), the notebook pinned flat under his left arm against his ribs, cover facing us. In front-right, the counter edge and the fishmonger's teal apron and ball hand slapping a big silver fish onto the ice; its tail flicks up in an arc.",
+   "reason": "A close at his eye level puts the drop and his face in one look; the hands-up pose is a big silhouette change from the statue, cut on 'Don't' (a new drawing on the cut).",
+   "top": "His raised ball hands x 300 and x 760, y 420-520; the market glow behind.",
+   "middle": "His face x 520, y 640 (330 px); the notebook under his arm y 900-1120.",
+   "bottom": "The counter and the slapped fish y 1150-1260; ice and counter front run through the band.",
+   "eye": "the raised hands, then the drop arcing onto the cover",
+   "faces": "hero: wary, then a slow flat look down at the drop (deadpan); fishmonger (apron only): cheerful work.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     900
+    ],
+    "note": "push toward the notebook"
+   },
+   "beats": [
+    {
+     "phrase": "touch",
+     "off": 1,
+     "kind": "swap",
+     "what": "the fishmonger's slap: the fish lands on the ice, tail flicks (3 drawings on twos)",
+     "set": [
+      {
+       "id": "fish",
+       "drawing": "slap_flick"
+      }
+     ],
+     "word_index": 11,
+     "word": "touch",
+     "word_frame": 203,
+     "frame": 204
+    },
+    {
+     "phrase": "thing.",
+     "off": 1,
+     "kind": "hit",
+     "what": "ONE fat glinting drop arcs up and lands dead centre on MY 5-YEAR PLAN (R1); a tiny splash ring",
+     "set": [
+      {
+       "id": "notebook",
+       "drawing": "drop"
+      }
+     ],
+     "word_index": 13,
+     "word": "thing.",
+     "word_frame": 222,
+     "frame": 223
+    },
+    {
+     "phrase": "thing.",
+     "off": 18,
+     "kind": "swap",
+     "what": "he looks slowly down at the drop (eyes lead by 3 f, head tips 12 f), hands still up",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "handsup_lookdown"
+      }
+     ],
+     "word_index": 13,
+     "word": "thing.",
+     "word_frame": 222,
+     "frame": 240
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "handsup_34R",
+     "note": "the not-touching pose",
+     "at": "chest"
+    },
+    {
+     "id": "fish",
+     "drawing": "held_by_monger",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "notebook",
+     "drawing": "clean_under_arm",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_proverb",
+     "kind": "source_tag",
+     "text": "Based on an old proverb",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "Don't touch",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 200
+    }
+   ],
+   "state": {
+    "notebook": "drop",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G2",
+    "type": "said vs real (the hands-up pose)",
+    "drawn": "hands up 'I didn't touch it' while the market splashes his plan anyway",
+    "text": "none",
+    "hold_s": 1.6,
+    "trigger_phrase": "touch",
+    "butt": "the hero's caution",
+    "reactor": "hero: flat look down at the drop",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 11,
+    "trigger_frame": 204
+   },
+   "device": "RUNNING GAG R1: the fish-water drop on the cover (stays to the end); the optional small tag 'Based on an old proverb' enters (to the cut at 431)",
+   "match": "The drop stain is on the cover in every later shot that shows it (6, 15, 24, 26, 28).",
+   "leave_out": "Fish guts, blood, flies.",
+   "clear": "Hands y 400-540; face y 470-810; notebook y 900-1120; slapped fish y 1150-1260 (above the band's lower part; its tail arcs up, not down).",
+   "choreo": "Hands-up drawing at the cut (no beat in the first 15 f). Drop: an arc of 18 f eased, lands on the stressed vowel of 'thing' + 1. The look-down is the 12 f head tip after the eyes.",
+   "big_poses": [
+    "hero hands up, palms out, three-quarter right, close",
+    "hero hands up looking down"
+   ],
+   "drawings": [
+    "NEW hero hands-up close three-quarter right",
+    "NEW hero hands-up looking down",
+    "NEW slapped fish tail-flick x3",
+    "NEW fish-water drop arc + splash on the cover"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WET COLD-BRIGHT MORNING: aqua tiles, white-blue ice, silver fish with coral bellies, the morning sun behind the stall (warm cream glow, rim on the hero's curls); the hero's mustard the one warm accent. 2: NIGHT, the same frame in deep blue with one warm amber bulb (mean brightness 45 %+ of shot 1, crow lesson). 3: back to morning. 4: HOME, warm evening lamp amber, sage sofa.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the market's bright front behind him (cream), rim on the raised ball hands and the drop's glint",
+   "first": 10,
+   "f0": 185,
+   "f1": 287,
+   "words": "Don't touch a thing.",
+   "t0": 3.083,
+   "t1": 4.783,
+   "seconds": 1.7
+  },
+  {
+   "id": 4,
+   "cut": "You'll still take",
+   "section": "Hook: the fish market (1-4)",
+   "batch": "A",
+   "mood": "fm_home_lamp",
+   "cam": "HIGH FROM THE STAIRS: home, the dog glued to his leg, mum pinching her nose without looking up",
+   "cam_key": "high_stairs_home",
+   "idea": "Home: mum pinches her nose without looking up from her phone, the dog jumps up and glues its nose to his pocket, and he sniffs his own sleeve and smells nothing.",
+   "place": "home (the hallway into the living room, evening)",
+   "size": "medium: the hero from the thighs up, 480 px wide; the dog up on its hind legs 330 px wide; mum on the sofa 260 px wide in the mid-ground",
+   "angle": "high (from the stairs, looking down)",
+   "view": "hero three-quarter front-right; dog in profile facing left, up on its hind legs; mum three-quarter front on the sofa",
+   "seen": "From the stairs above: the hero three-quarter front-right just inside the front door, seen from above (curls on top, face tipped up a little, the notebook under one arm with the drop stain), the backpack strap; the dog in profile up on its hind legs with both front paws on his thigh, nose pressed into his hoodie pocket, tail up, one folded ear; beyond, mum on the sage sofa under the lamp, reading glasses, phone in one ball hand, the other ball hand pinching her nose, eyes still on the phone.",
+   "reason": "High: he is caught out, small in his own home, and the view down lays the three reactions (dog, mum, him) in depth without side-by-side figures.",
+   "top": "Mum on the sofa x 760, y 440 (her face 150 px) under the lamp glow; the warm living room.",
+   "middle": "Hero face x 420, y 700 (300 px); the dog's head at his hip x 560, y 1000.",
+   "bottom": "The hallway rug and floorboards y 1180-1920; the dog's hind legs and tail end above y 1280; the band holds rug only.",
+   "eye": "the dog glued to his leg, then mum's pinch, then his sleeve sniff",
+   "faces": "mum: pinched nose, eyes on the phone (casual); dog: blissful nose; hero: eyes shut sniffing, then a blank shrug.",
+   "camera": {
+    "move": "slow pull",
+    "z0": 1.05,
+    "z1": 1.0,
+    "zoom_from": 1.05,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     860
+    ],
+    "note": "pull back as the room reacts"
+   },
+   "beats": [
+    {
+     "phrase": "stink",
+     "off": 1,
+     "kind": "swap",
+     "what": "mum's ball hand pinches her nose without looking up (NEW drawing); the dog jumps up, front paws on his thigh, nose glued to his pocket, tail wagging (4-drawing cycle on twos)",
+     "set": [
+      {
+       "id": "mum",
+       "drawing": "nosepinch_phone"
+      },
+      {
+       "id": "dog",
+       "drawing": "jumpup_sniff"
+      }
+     ],
+     "word_index": 18,
+     "word": "stink",
+     "word_frame": 331,
+     "frame": 332
+    },
+    {
+     "phrase": "home",
+     "off": 1,
+     "kind": "swap",
+     "what": "the hero lifts his sleeve to his nose and sniffs (eyes shut, chin up)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "sleeve_sniff"
+      }
+     ],
+     "word_index": 19,
+     "word": "home",
+     "word_frame": 351,
+     "frame": 352
+    },
+    {
+     "phrase": "you.",
+     "off": 7,
+     "kind": "swap",
+     "what": "a blank shrug: shoulders up, ball hands out, nothing (the shrug drawing returns in 24)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "shrug_blank"
+      }
+     ],
+     "word_index": 21,
+     "word": "you.",
+     "word_frame": 373,
+     "frame": 380
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "enter_34R_high",
+     "note": "notebook under the arm",
+     "at": "chest"
+    },
+    {
+     "id": "dog",
+     "drawing": "rug_lift_head",
+     "note": "on the rug, head lifting",
+     "at": "chest"
+    },
+    {
+     "id": "mum",
+     "drawing": "sofa_phone",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_proverb",
+     "kind": "source_tag",
+     "text": "Based on an old proverb",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "from_cut": true
+    }
+   ],
+   "state": {
+    "notebook": "drop",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G3",
+    "type": "reaction + true detail (nose-blindness)",
+    "drawn": "everyone smells it but him: mum's casual pinch, the dog's glued nose, his blank sniff",
+    "text": "none",
+    "hold_s": 1.7,
+    "trigger_phrase": "stink",
+    "butt": "the hero's nose-blindness",
+    "reactor": "mum: casual pinch; hero: blank shrug",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 18,
+    "trigger_frame": 332
+   },
+   "device": "none; the nose-pinch and the shrug are drawings that come back in 24 (callback)",
+   "match": "Mum's nose-pinch drawing is mirrored for the tinkerer in 24; the shrug returns in 24.",
+   "leave_out": "Any stink lines or green fog (the reactions carry it); any text.",
+   "clear": "Mum y 330-620; hero face y 550-850; dog y 900-1270; band holds rug.",
+   "choreo": "Dog cycle on twos from 'stink'; the sniff and the shrug are swaps with 4-6 f settles; hold the shrug still 24 f.",
+   "big_poses": [
+    "hero sniffing his sleeve (high three-quarter)",
+    "hero blank shrug (high three-quarter)",
+    "dog up on hind legs, nose to pocket",
+    "mum pinching her nose, eyes on phone"
+   ],
+   "drawings": [
+    "NEW hero entering, high three-quarter front-right",
+    "NEW hero sleeve sniff",
+    "NEW hero blank shrug",
+    "NEW dog (real, four legs) lifting its head, then up on its hind legs sniffing, tail cycle",
+    "NEW mum on the sofa: phone, then nose-pinch",
+    "NEW home hallway + living room from the stairs, evening lamp"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WET COLD-BRIGHT MORNING: aqua tiles, white-blue ice, silver fish with coral bellies, the morning sun behind the stall (warm cream glow, rim on the hero's curls); the hero's mustard the one warm accent. 2: NIGHT, the same frame in deep blue with one warm amber bulb (mean brightness 45 %+ of shot 1, crow lesson). 3: back to morning. 4: HOME, warm evening lamp amber, sage sofa.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the living-room lamp behind mum (amber), a rim on the hero's curls from it, the cool door glass behind him",
+   "first": 14,
+   "f0": 287,
+   "f1": 431,
+   "words": "You'll still take the stink home with you.",
+   "t0": 4.783,
+   "t1": 7.183,
+   "seconds": 2.4
+  },
+  {
+   "id": 5,
+   "cut": "Now do the same",
+   "section": "The perfume shop (5-9)",
+   "batch": "B",
+   "mood": "fm_perfume_gloss",
+   "cam": "EYE LEVEL INSIDE THE DOOR: he walks in calm; two heads peek from behind the mirrored pillars",
+   "cam_key": "eye_door_pillars",
+   "idea": "He steps into a glossy perfume shop calmly, while behind the mirrored pillars at both edges two assistants peek out, waiting.",
+   "place": "perfume (inside, facing the door)",
+   "size": "medium: the hero from the waist up stepping in, 460 px wide; two assistant heads 170 px at the edges",
+   "angle": "eye level",
+   "view": "hero three-quarter front-left walking in; assistants three-quarter, half hidden at the frame edges",
+   "seen": "Inside the shop at eye level facing the glass door: the hero three-quarter front-left stepping in, notebook clutched at his chest (drop stain), shoulders relaxed, bright street behind him through the door glass. Left and right edges: tall mirrored pillars, and from behind each, from the 'same' beat on, half an assistant's head (bun on the left, side-part on the right) and one eye, plus a tester bottle's tip.",
+   "reason": "The contradiction is in the frame before he knows it: eye level keeps it plain (he is calm), and the pillars at the edges give the edge entrance its hiding place.",
+   "top": "Gold-edged glass shelves of generic bottles and a warm glow from the door behind his head (x 540, y 300).",
+   "middle": "Hero face x 520, y 620 (300 px); the assistants' peeking heads x 90 and x 990, y 560.",
+   "bottom": "Glossy floor reflections y 1100-1920; his body cut by the bottom; the band holds floor and hoodie.",
+   "eye": "his calm face, then the two peeking eyes",
+   "faces": "hero: calm, pleased; assistants: wide-eyed, eager.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     760
+    ],
+    "note": "push toward him"
+   },
+   "beats": [
+    {
+     "phrase": "same",
+     "off": 1,
+     "kind": "slide",
+     "what": "the two assistants' heads slide out from behind the pillars, one eye each, tester tips raised (edge entrances, 10 f)",
+     "set": [
+      {
+       "id": "assistants",
+       "drawing": "peek"
+      }
+     ],
+     "word_index": 25,
+     "word": "same",
+     "word_frame": 461,
+     "frame": 462
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "walk_in_34L",
+     "note": "notebook at chest",
+     "at": "chest"
+    },
+    {
+     "id": "assistants",
+     "drawing": "hidden",
+     "note": "behind the pillars",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "drop",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G4",
+    "type": "contradiction (the ambush set-up)",
+    "drawn": "a calm entrance, two predators peeking at the edges",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "same",
+    "butt": "perfume-shop sales tactics",
+    "reactor": "assistants: eager eyes",
+    "strong": false,
+    "source_kind": "P",
+    "modern": true,
+    "carried": "",
+    "part": "set-up",
+    "trigger_index": 25,
+    "trigger_frame": 462
+   },
+   "device": "edge entrances x2 (heads from behind pillars)",
+   "match": "The assistants' designs are A's (fish_cast.assistant); the ambush follows on the cut.",
+   "leave_out": "Brand names or logos on bottles or signs; any price numbers.",
+   "clear": "Hero face y 470-780; peeking heads y 470-660; band holds floor.",
+   "choreo": "Peek slides eased 10 f from the edge; hold still. The hero walks in place with a small bob (cycle on twos).",
+   "big_poses": [
+    "hero walking in, three-quarter front-left"
+   ],
+   "drawings": [
+    "NEW perfume shop interior toward the door (pillars, shelves, glow)",
+    "NEW hero walking in, three-quarter front-left",
+    "NEW assistants' peeking heads x2 at the pillar edges"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the bright street behind the door glass, glowing around him; warm shelf glow at the edges",
+   "first": 22,
+   "f0": 431,
+   "f1": 495,
+   "words": "Now do the same in a",
+   "t0": 7.183,
+   "t1": 8.25,
+   "seconds": 1.07
+  },
+  {
+   "id": 6,
+   "cut": "perfume",
+   "section": "The perfume shop (5-9)",
+   "batch": "B",
+   "mood": "fm_perfume_gloss",
+   "cam": "LOW INSIDE THE AMBUSH: two tester bottles aimed like pistols from both sides, he shields the notebook",
+   "cam_key": "low_ambush",
+   "idea": "The two assistants swing in from both sides with tester bottles raised like pistols, and he turns his shoulder to shield the notebook, not his face; it gets spritzed anyway.",
+   "place": "perfume (the aisle)",
+   "size": "close: the hero head and chest 560 px wide; the assistants' arms and heads cut by the left and right edges",
+   "angle": "low (lens at his chest, looking up)",
+   "view": "hero three-quarter left, shoulder turned, shielding; assistants three-quarter front from both edges",
+   "seen": "Low at his chest: the hero three-quarter left, his near shoulder turned toward the lens-right, both arms wrapped around the notebook held away from the spray, his face squinting the other way; from the left edge, assistant 1 (high bun, black uniform, blush scarf) with a tester bottle held out level in a ball hand like a pistol; from the right edge, assistant 2 (side-part) with a bottle and a fan of white blotter strips; soft cones of mist meeting on the notebook. Mirrored ceiling glow above.",
+   "reason": "Low makes the two bottles loom like weapons (mock-action); the cut on 'perfume' is the ambush as a new drawing, so the joke lands on the word.",
+   "top": "The two bottles and the mist cones meeting, y 300-520; glossy ceiling lights.",
+   "middle": "Hero face x 600, y 640 (320 px); the notebook in his arms x 420, y 900.",
+   "bottom": "His hoodie and arms, the glossy counter edge y 1150; band holds hoodie and counter.",
+   "eye": "the two bottles, then the notebook getting the mist",
+   "faces": "hero: squint, protective; assistants: big eager smiles.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.02,
+    "z1": 1.06,
+    "zoom_from": 1.02,
+    "zoom_to": 1.06,
+    "about": [
+     520,
+     820
+    ],
+    "note": "push into the notebook"
+   },
+   "beats": [
+    {
+     "phrase": "shop.",
+     "off": 1,
+     "kind": "swap",
+     "what": "a blotter strip slides into the notebook's elastic band like a bookmark (R2); a last puff of mist",
+     "set": [
+      {
+       "id": "notebook",
+       "drawing": "spritz_strip"
+      }
+     ],
+     "word_index": 29,
+     "word": "shop.",
+     "word_frame": 521,
+     "frame": 522
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "shield_notebook_34L_low",
+     "note": "turned shoulder",
+     "at": "chest"
+    },
+    {
+     "id": "assistants",
+     "drawing": "aim_both",
+     "note": "bottles level like pistols",
+     "at": "chest"
+    },
+    {
+     "id": "notebook",
+     "drawing": "drop_in_arms",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G4",
+    "type": "overkill (the tester ambush)",
+    "drawn": "a sales ambush with bottles aimed like pistols; he protects his plan, not his face",
+    "text": "none",
+    "hold_s": 1.3,
+    "trigger_phrase": "perfume",
+    "butt": "perfume-shop sales tactics",
+    "reactor": "hero: squint",
+    "strong": true,
+    "source_kind": "P",
+    "modern": true,
+    "carried": "",
+    "part": "ambush",
+    "trigger_index": 28,
+    "trigger_frame": 496
+   },
+   "device": "RUNNING GAG R2: spritz + blotter strip in the elastic",
+   "match": "Blotter strip stays in the elastic until 28; the spritz is a faint pink bloom on the cover.",
+   "leave_out": "Mist over faces (soft cones only, never a white-out); flat white walls (flat gate: gloss gradients and reflections everywhere).",
+   "clear": "Bottles y 300-520; face y 480-800; notebook y 780-1040; band holds hoodie.",
+   "choreo": "The ambush drawing is ON the cut. Mist puffs drift smoothly. The strip slide is a 10 f ease on 'shop' + 1.",
+   "big_poses": [
+    "hero shielding the notebook, low three-quarter left",
+    "assistant 1 aiming a tester bottle from the left edge",
+    "assistant 2 aiming with a blotter fan from the right edge"
+   ],
+   "drawings": [
+    "NEW hero shielding pose, low",
+    "NEW assistant 1 aiming (edge)",
+    "NEW assistant 2 aiming + blotter fan (edge)",
+    "NEW mist cones + puffs",
+    "NEW perfume aisle from low (ceiling lights)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the glossy ceiling lights behind and above (warm white), mist lit from behind like haze",
+   "first": 28,
+   "f0": 495,
+   "f1": 571,
+   "words": "perfume shop.",
+   "t0": 8.25,
+   "t1": 9.517,
+   "seconds": 1.27
+  },
+  {
+   "id": 7,
+   "cut": "Keep your wallet",
+   "section": "The perfume shop (5-9)",
+   "batch": "B",
+   "mood": "fm_perfume_evening",
+   "cam": "PROFILE AT THE SHELF by the window: the price under the bottle, then the clam",
+   "cam_key": "profile_shelf",
+   "idea": "He tips a bottle to read the price underneath, his eyes shrink, he sets it back with great care and clamps his wallet under the notebook like a shut clam, and the light outside turns to evening.",
+   "place": "perfume (the shelf by the window)",
+   "size": "medium: the hero waist-up in profile, 480 px wide",
+   "angle": "eye level",
+   "view": "hero in profile facing right",
+   "seen": "Profile facing right at eye level: the hero holding a generic perfume bottle tipped up over his face with one ball hand, reading its underside (no readable price: a small blank tag), the other arm holding the notebook and wallet against his ribs; the glass shelf of bottles beside him, the shop window behind with the street's daylight, assistant 2 small and soft far behind with a blotter fan.",
+   "reason": "Profile is the angle for an act at the face (reading the tag); the window behind lets the time span 'all day' be told by the light in a fixed frame.",
+   "top": "The shop window and street light behind (x 700, y 360), gold shelf edges.",
+   "middle": "Hero face x 480, y 640 (300 px); the tipped bottle at x 600, y 520.",
+   "bottom": "Shelf and counter edge y 1150-1250; hoodie and arms to the bottom; band holds counter.",
+   "eye": "the bottle's underside, then his shrinking pupils, then the clam",
+   "faces": "hero: pupils shrink (no round eyes: those are saved for 19), then lips pressed, smug-safe.",
+   "camera": {
+    "move": "slow drift right",
+    "z0": 1.03,
+    "z1": 1.0,
+    "zoom_from": 1.03,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "note": "slow pull"
+   },
+   "beats": [
+    {
+     "phrase": "wallet",
+     "off": 1,
+     "kind": "swap",
+     "what": "pupils shrink to dots, brows up (2 f swap) as he reads the tag",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "price_read"
+      }
+     ],
+     "word_index": 32,
+     "word": "wallet",
+     "word_frame": 590,
+     "frame": 591
+    },
+    {
+     "phrase": "closed",
+     "off": 1,
+     "kind": "swap",
+     "what": "the CLAM: he sets the bottle back with both hands, then crosses both arms over notebook and wallet on his chest, chin down (new drawing)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "wallet_clam"
+      }
+     ],
+     "word_index": 33,
+     "word": "closed",
+     "word_frame": 615,
+     "frame": 616
+    },
+    {
+     "phrase": "day.",
+     "off": 1,
+     "kind": "light",
+     "what": "the window light warms from daylight to evening gold over 30 f (a light change in a fixed frame, linear-light fit, no flash)",
+     "word_index": 35,
+     "word": "day.",
+     "word_frame": 662,
+     "frame": 663
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "bottle_tip_profile",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "assistants",
+     "drawing": "far_soft",
+     "note": "assistant 2 far behind",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G4",
+    "type": "relatable suffering (the price, the clam)",
+    "drawn": "reads the price, then locks his wallet away like a clam for the rest of the day",
+    "text": "none",
+    "hold_s": 1.5,
+    "trigger_phrase": "closed",
+    "butt": "the shop's prices",
+    "reactor": "hero: shrinking pupils, then smug-safe clam",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "clam",
+    "trigger_index": 33,
+    "trigger_frame": 616
+   },
+   "device": "time span by light in a fixed frame ('all day')",
+   "match": "The blotter strip in the elastic is visible on the cover in his crossed arms.",
+   "leave_out": "Price numbers, brand names.",
+   "clear": "Face y 490-800; bottle y 440-600; crossed arms y 820-1100; band holds counter.",
+   "choreo": "Swaps with 4-6 f settles; the light warm-up 30 f eased in linear light; hold the clam still 30 f.",
+   "big_poses": [
+    "hero reading the bottle underside (profile)",
+    "hero wallet clam: arms crossed over notebook and wallet (profile)"
+   ],
+   "drawings": [
+    "NEW hero profile tipping a bottle",
+    "NEW hero price-read face",
+    "NEW hero wallet clam (profile)",
+    "NEW perfume shelf by the window, day and evening light states"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the shop window behind him (daylight to evening gold on 'day'), rim on his profile",
+   "first": 30,
+   "f0": 571,
+   "f1": 720,
+   "words": "Keep your wallet closed all day.",
+   "t0": 9.517,
+   "t1": 12.0,
+   "seconds": 2.48
+  },
+  {
+   "id": 8,
+   "cut": "People will still",
+   "section": "The perfume shop (5-9)",
+   "batch": "B",
+   "mood": "fm_office_day",
+   "cam": "HIGH OVER THE PARTITION: a ring of tilted sniffing heads around one upright head",
+   "cam_key": "high_partition_ring",
+   "idea": "At his desk, two colleagues lean in from both sides with their eyes shut, sniffing him blissfully, and a third pops up over the partition.",
+   "place": "office (his desk)",
+   "size": "medium: the hero seated chest-up 440 px wide; two colleagues leaning in from left and right, 360 px each",
+   "angle": "high (over the partition)",
+   "view": "hero three-quarter front, upright; colleagues three-quarter, leaning 30 degrees toward him",
+   "seen": "From above the partition: the hero at his desk three-quarter front, upright, curls from above, the plain mustard hoodie; colleague 1 (side-parting, pale blue shirt) leaning in from the left 30 degrees off vertical, eyes shut, nose up, blissful; colleague 2 (high ponytail, lilac blouse) the same from the right; from the 'still' beat, colleague 3's bald crown and blissful face rising over the far partition behind him.",
+   "reason": "High lays the sniff circle out as a ring around him, readable at 270 px; the partition gives the third head its edge entrance.",
+   "top": "Colleague 3's head rising over the far partition (x 540, y 330); cool office windows.",
+   "middle": "Hero face x 540, y 680 (290 px); the leaning heads x 230 and x 850, y 600.",
+   "bottom": "His desk, keyboard, mug and the notebook lying on it y 1050-1250; band holds desk top.",
+   "eye": "the ring of tilted heads, then his upright one",
+   "faces": "colleagues: blissful, eyes shut; hero: puzzled, still.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     700
+    ],
+    "note": "push into the ring"
+   },
+   "beats": [
+    {
+     "phrase": "still",
+     "off": 1,
+     "kind": "slide",
+     "what": "colleague 3's head rises over the far partition, eyes shut, nose up (edge entrance 10 f)",
+     "set": [
+      {
+       "id": "colleagues",
+       "drawing": "third_rises"
+      }
+     ],
+     "word_index": 38,
+     "word": "still",
+     "word_frame": 743,
+     "frame": 744
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "desk_upright_34",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "colleagues",
+     "drawing": "lean_in_two",
+     "note": "1 left, 2 right",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G5",
+    "type": "reaction (the sniff circle)",
+    "drawn": "three colleagues sniffing him in bliss; he bought nothing",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "still",
+    "butt": "the office's noses",
+    "reactor": "colleagues: blissful",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "circle",
+    "trigger_index": 38,
+    "trigger_frame": 744
+   },
+   "device": "edge entrance (a head over the partition)",
+   "match": "Reverse angle of 9 (same desk).",
+   "leave_out": "Screens with text or logos (blank glows only).",
+   "clear": "Heads y 330-760; hero face y 540-830; band holds the desk top (the notebook on the desk sits at y 1100-1250, above the band).",
+   "choreo": "Leaning colleagues breathe in on a slow cycle (shoulders rise); the rise is an eased slide.",
+   "big_poses": [
+    "colleague 1 leaning 30 degrees, sniffing",
+    "colleague 2 leaning 30 degrees, sniffing",
+    "colleague 3 rising over the partition"
+   ],
+   "drawings": [
+    "NEW office desk area from above the partition",
+    "NEW hero seated upright, high three-quarter front",
+    "NEW colleagues x3 (lean-in sniffers)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the office windows behind the far partition (cool daylight), rims on the leaning heads",
+   "first": 36,
+   "f0": 720,
+   "f1": 779,
+   "words": "People will still ask",
+   "t0": 12.0,
+   "t1": 12.983,
+   "seconds": 0.98
+  },
+  {
+   "id": 9,
+   "cut": "what you're wearing",
+   "section": "The perfume shop (5-9)",
+   "batch": "B",
+   "mood": "fm_office_day",
+   "cam": "CLOSE AT EYE LEVEL: he glances down at his plain hoodie, then turns to the lens with a tiny smug half-smile",
+   "cam_key": "close_look_to_camera",
+   "idea": "He glances down at his plain hoodie, then turns slowly to the lens with a tiny smug half-smile and one brow up: he bought nothing.",
+   "place": "office (his desk, reverse of 8)",
+   "size": "close: the hero head and shoulders 640 px wide",
+   "angle": "eye level",
+   "view": "hero three-quarter right, turning to the lens on 'wearing'",
+   "seen": "Close at eye level: the hero three-quarter right, the plain mustard hoodie collar and earbuds, curls with a cool window rim; soft at the left and right edges, the blissful leaning faces of colleagues 1 and 2 (out of focus). On the beat his eyes drop to the hoodie, then the head turns through three-quarter to face the lens: a tiny half-smile and one raised brow.",
+   "reason": "The look to camera (1 of 2) belongs on the most absurd true beat: he is the best-smelling man in the office and paid nothing. Close and square makes it a held 'smug glance'.",
+   "top": "Cool office window glow behind his curls (x 560, y 300).",
+   "middle": "Hero face x 540, y 640 (420 px); the soft colleagues at x 80 and x 1000, y 560.",
+   "bottom": "Hoodie collar and chest to the bottom edge; band holds hoodie.",
+   "eye": "his eyes",
+   "faces": "hero: glance down, then smug half-smile, one brow up (small, never a wink); colleagues: still blissful, soft.",
+   "camera": {
+    "move": "locked",
+    "z0": 1.0,
+    "z1": 1.0,
+    "zoom_from": 1.0,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     640
+    ],
+    "note": "locked for the deadpan look to camera"
+   },
+   "beats": [
+    {
+     "phrase": "wearing.",
+     "off": 1,
+     "kind": "swap",
+     "what": "eyes drop to his plain hoodie (dots lead the head by 3 f)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "glance_down"
+      }
+     ],
+     "word_index": 42,
+     "word": "wearing.",
+     "word_frame": 798,
+     "frame": 799
+    },
+    {
+     "phrase": "wearing.",
+     "off": 30,
+     "kind": "swap",
+     "what": "the turn to the lens: three-quarter, quarter, front (drawings on twos), landing on the tiny smug half-smile and one brow up; hold dead still",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "smug_to_lens"
+      }
+     ],
+     "word_index": 42,
+     "word": "wearing.",
+     "word_frame": 798,
+     "frame": 828
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "close_34R",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "colleagues",
+     "drawing": "soft_edges",
+     "note": "two blissful faces, soft",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G5",
+    "type": "look to camera (smug glance)",
+    "drawn": "he turns to us, smug, having bought nothing",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "wearing.",
+    "butt": "the hero's unearned confidence",
+    "reactor": "hero: tiny smug half-smile to lens",
+    "strong": true,
+    "source_kind": "P",
+    "modern": true,
+    "carried": "",
+    "part": "look",
+    "trigger_index": 42,
+    "trigger_frame": 799
+   },
+   "device": "LOOK TO CAMERA (1 of 2)",
+   "match": "His hoodie is the same plain mustard as every shot (no change).",
+   "leave_out": "A wink, sparkles, any label.",
+   "clear": "Face y 420-860; band holds hoodie.",
+   "choreo": "Camera LOCKED. Eyes first, then the 3-drawing head turn on twos; then 30 f of total stillness to the cut (the P5 pause).",
+   "big_poses": [
+    "hero turning to the lens, close (3 turn drawings)"
+   ],
+   "drawings": [
+    "NEW hero close three-quarter right (office)",
+    "NEW hero glance down",
+    "NEW hero head turn x3 to the lens, smug half-smile",
+    "NEW office close background with two soft colleagues"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "GLOSSY BLUSH: pink walls, warm white glow, gold edges, pale glass blue; black uniforms and their blush scarves (keep-mix); 7 the window light warms to evening gold on 'day'. 8-9 OFFICE: cool teal-grey daylight, the hero's mustard the warm spot.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the window behind him (cool), soft warm fill on his face from the desk lamp",
+   "first": 40,
+   "f0": 779,
+   "f1": 868,
+   "words": "what you're wearing.",
+   "t0": 12.983,
+   "t1": 14.467,
+   "seconds": 1.48
+  },
+  {
+   "id": 10,
+   "cut": "You didn't choose",
+   "section": "The point: the room chose it (10-11)",
+   "batch": "B",
+   "mood": "fm_street_dusk",
+   "cam": "EYE LEVEL BETWEEN THE TWO DOORS: the fish market's aqua door left, the perfume shop's pink door right, him in the middle",
+   "cam_key": "eye_two_doors",
+   "idea": "Between the fish market's door and the perfume shop's door, he sniffs one sleeve (a fly circles it), then the other (a pink shimmer), and frowns.",
+   "place": "street (between the two shop doors, dusk)",
+   "size": "medium: the hero chest-up 500 px wide, centred low; the two doors at the edges",
+   "angle": "eye level",
+   "view": "hero three-quarter front-left, then right (the sniffs)",
+   "seen": "Eye level on the pavement: the fish market's aqua door and striped awning cut by the left edge (ice glow inside), the perfume shop's pink glass door cut by the right edge (warm glow inside); the hero between them, three-quarter front, notebook under one arm (drop stain, blotter strip), lifting his left sleeve to his nose; later the right one. A small fly circles the left sleeve; a faint pink shimmer rises off the right one.",
+   "reason": "Two sides of the frame for two rooms: the doors carry the comparison, he is the point between them. Eye level because the line is a plain statement.",
+   "top": "The two shop signs' shapes (no words): a fish silhouette on the left, a bottle silhouette on the right, y 260-400; dusk sky between.",
+   "middle": "Hero face x 540, y 680 (320 px); his raised sleeve at x 380 or x 700, y 760.",
+   "bottom": "The pavement and his body cut by the bottom; band holds hoodie and pavement.",
+   "eye": "his sleeve sniff left, then right",
+   "faces": "hero: eyes shut sniffing, then a puzzled frown.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     720
+    ],
+    "note": "push in"
+   },
+   "beats": [
+    {
+     "phrase": "choose",
+     "off": 1,
+     "kind": "swap",
+     "what": "left sleeve to the nose; a small fly circles it (a 6-drawing loop)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "sniff_left"
+      }
+     ],
+     "word_index": 45,
+     "word": "choose",
+     "word_frame": 899,
+     "frame": 900
+    },
+    {
+     "phrase": "smell.",
+     "off": 1,
+     "kind": "swap",
+     "what": "right sleeve to the nose; a faint pink shimmer rises; he frowns",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "sniff_right_frown"
+      }
+     ],
+     "word_index": 47,
+     "word": "smell.",
+     "word_frame": 942,
+     "frame": 943
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "between_doors_34",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G6b",
+    "type": "literal (two smells, one sleeve each)",
+    "drawn": "one sleeve has a fly, the other a pink shimmer",
+    "text": "none",
+    "hold_s": 1.3,
+    "trigger_phrase": "choose",
+    "butt": "the rooms",
+    "reactor": "hero: puzzled frown",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "sleeves",
+    "trigger_index": 45,
+    "trigger_frame": 900
+   },
+   "device": "two sides (doors at the two edges)",
+   "match": "The two doors are the street's; 11 is the same street from above.",
+   "leave_out": "Shop names or words on the signs (silhouette symbols only).",
+   "clear": "Face y 520-840; sleeves y 700-820; band holds pavement.",
+   "choreo": "Two sniff swaps with 4 f settles; the fly loops; the shimmer rises over 20 f.",
+   "big_poses": [
+    "hero sniffing left sleeve",
+    "hero sniffing right sleeve, frowning"
+   ],
+   "drawings": [
+    "NEW street between the two shop doors, dusk, eye level",
+    "NEW hero sniff left + fly",
+    "NEW hero sniff right + frown + pink shimmer"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "DUSK STREET: peach sky low, blue above; the market door aqua on the left, the perfume door pink on the right: the two rooms in two colours with him between.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the dusk sky behind him down the street (peach), aqua and pink door glows at the edges",
+   "first": 43,
+   "f0": 868,
+   "f1": 997,
+   "words": "You didn't choose either smell.",
+   "t0": 14.467,
+   "t1": 16.617,
+   "seconds": 2.15
+  },
+  {
+   "id": 11,
+   "cut": "The room chose",
+   "section": "The point: the room chose it (10-11)",
+   "batch": "B",
+   "mood": "fm_street_dusk",
+   "cam": "HIGH FROM A FIRST-FLOOR WINDOW: the tug-of-war across the pavement",
+   "cam_key": "high_tug_wide",
+   "idea": "The fishmonger takes one of his arms and the perfume assistant the other, and they pull; he is stretched between the two doors with a resigned face while they glare at each other.",
+   "place": "street (from above, dusk)",
+   "size": "wide: the three whole figures across the pavement, the hero 620 px wide stretched",
+   "angle": "high (from a first-floor window)",
+   "view": "hero front-ish from above, arms out; fishmonger three-quarter from the left door; assistant 1 three-quarter from the right door",
+   "seen": "From a first-floor window: the pavement between the aqua door (left) and the pink door (right); the fishmonger leaning back out of the left door holding the hero's left ball hand in both of his; assistant 1 leaning back out of the right door holding his right ball hand; the hero between them, arms stretched wide (one smooth arm shape each), feet sliding, the notebook tucked under his chin, face flat and resigned looking up at us; the two pullers glare at each other across him.",
+   "reason": "The one planned wide: the tug needs whole bodies and both doors; high makes him small and helpless between two rooms ('the room chose it for you').",
+   "top": "The two door awnings from above, y 230-420.",
+   "middle": "The three figures across the frame y 560-1180: hero face x 540, y 640 (220 px).",
+   "bottom": "Pavement slabs and the sliding feet y 1100-1250, kerb and road below the band.",
+   "eye": "the two pullers' glare, then his resigned face",
+   "faces": "hero: flat, resigned; fishmonger and assistant: glaring at each other (never at him).",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     540,
+     800
+    ],
+    "note": "slow push"
+   },
+   "beats": [
+    {
+     "phrase": "chose",
+     "off": 1,
+     "kind": "swap",
+     "what": "the tug: both pull, he stretches, feet slide 30 px (NEW drawing)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "tug_stretched"
+      },
+      {
+       "id": "fishmonger",
+       "drawing": "tug_pull"
+      },
+      {
+       "id": "assistants",
+       "drawing": "tug_pull"
+      }
+     ],
+     "word_index": 50,
+     "word": "chose",
+     "word_frame": 1030,
+     "frame": 1031
+    },
+    {
+     "phrase": "you.",
+     "off": 1,
+     "kind": "slide",
+     "what": "a second small slide of his feet toward the left door, then back (eased 12 f each)",
+     "word_index": 53,
+     "word": "you.",
+     "word_frame": 1069,
+     "frame": 1070
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "grabbed_both",
+     "note": "just taken by both arms",
+     "at": "chest"
+    },
+    {
+     "id": "fishmonger",
+     "drawing": "reach_from_door",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "assistants",
+     "drawing": "reach_from_door",
+     "note": "assistant 1",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G6b",
+    "type": "role swap (the tug-of-war)",
+    "drawn": "two rooms fighting over him; he has no say",
+    "text": "none",
+    "hold_s": 1.3,
+    "trigger_phrase": "chose",
+    "butt": "the rooms (not him)",
+    "reactor": "hero: flat resigned look up",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "tug",
+    "trigger_index": 50,
+    "trigger_frame": 1031
+   },
+   "device": "the one wide shot",
+   "match": "Same street as 10 from above; the pullers are A's designs.",
+   "leave_out": "Any pain on his face; any word. MINOR GAG 'b': if dropped, 10 runs to 'you.' as one shot and 11 becomes a straight high shot of him alone between the doors.",
+   "clear": "Figures y 560-1250; feet above the band; band holds pavement.",
+   "choreo": "The tug is a new drawing; the feet slide eased; the pullers lean on a slow 2-drawing cycle.",
+   "big_poses": [
+    "hero stretched in the tug (high)",
+    "fishmonger pulling from the door",
+    "assistant 1 pulling from the door"
+   ],
+   "drawings": [
+    "NEW street from a first-floor window, dusk",
+    "NEW hero stretched tug, notebook under chin",
+    "NEW fishmonger pull",
+    "NEW assistant 1 pull"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "DUSK STREET: peach sky low, blue above; the market door aqua on the left, the perfume door pink on the right: the two rooms in two colours with him between.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the low dusk sun behind the street's far end, long shadows across the pavement",
+   "first": 48,
+   "f0": 997,
+   "f1": 1128,
+   "words": "The room chose it for you.",
+   "t0": 16.617,
+   "t1": 18.8,
+   "seconds": 2.18
+  },
+  {
+   "id": 12,
+   "cut": "And your friends",
+   "section": "The turn: friends are a room (12)",
+   "batch": "B",
+   "mood": "fm_cafe_grey",
+   "cam": "EYE LEVEL ACROSS THE CAFE TABLE: he has just landed in the chair, and three grey heads turn to him at once",
+   "cam_key": "eye_cafe_landing",
+   "idea": "Colour slam to grey: he has just been plonked into a cafe chair, and the three complainers turn their heads to him in one movement.",
+   "place": "cafe (the corner table, rain)",
+   "size": "medium: the hero seated chest-up front-right 500 px wide; the three complainers behind-left in depth, 260-320 px each",
+   "angle": "eye level",
+   "view": "hero three-quarter front-right in the landing slump; complainers three-quarter, turning",
+   "seen": "Across the small round table at eye level: the hero near the right in a NEW landing drawing (just dropped into the chair, shoulders bounced up, notebook on his lap, mustard bright), behind and left the three complainers in depth around the table, in grey and olive, slumped, faces toward each other; rain streaks on the window behind; on the beat, all three heads turn to him in one movement.",
+   "reason": "The colour slam is the turn ('your friends are a room too'): grey world, one warm hoodie. Eye level across the table makes him one of the table.",
+   "top": "The rain-streaked window and grey sky, y 210-520.",
+   "middle": "Hero face x 720, y 680 (330 px); the trio's faces x 200, x 360, x 470, y 560-700.",
+   "bottom": "Table top with empty mugs and crumpled napkins y 1080-1250; band holds table edge.",
+   "eye": "the mustard hoodie in the grey, then the three turning heads",
+   "faces": "hero: startled-upright; complainers: flat, then a unison stare.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     520,
+     700
+    ],
+    "note": "push"
+   },
+   "beats": [
+    {
+     "phrase": "room",
+     "off": 1,
+     "kind": "swap",
+     "what": "the three complainers turn their heads to him in one movement (one drawing each, swapped together)",
+     "set": [
+      {
+       "id": "complainers",
+       "drawing": "unison_turn"
+      }
+     ],
+     "word_index": 59,
+     "word": "room",
+     "word_frame": 1195,
+     "frame": 1196
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "landing_slump_34R",
+     "note": "just landed",
+     "at": "chest"
+    },
+    {
+     "id": "complainers",
+     "drawing": "slumped_inward",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_hatfield",
+     "kind": "source_tag",
+     "text": "Hatfield et al., 1993",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "And your friends",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 1143
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G12b",
+    "type": "reaction (the unison stare)",
+    "drawn": "three grey heads turn to the new warm one in one movement",
+    "text": "none",
+    "hold_s": 1.1,
+    "trigger_phrase": "room",
+    "butt": "the cafe's gloom",
+    "reactor": "complainers: unison flat stare; hero: startled-upright",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 59,
+    "trigger_frame": 1196
+   },
+   "device": "COLOUR SLAM (warm street to grey cafe); source tag 'Hatfield et al., 1993'",
+   "match": "The trio's seats and the table are the same in 13-15.",
+   "leave_out": "Any mocking of the complainers' looks; any text on phones or mugs.",
+   "clear": "Faces y 470-850; tag at y 236; band holds table top.",
+   "choreo": "The landing drawing is ON the cut with a 6 f settle (a small bounce of the shoulders); the unison turn is a 2 f swap.",
+   "big_poses": [
+    "hero landing slump in the chair (three-quarter front-right)",
+    "complainers x3 unison head turn"
+   ],
+   "drawings": [
+    "NEW cafe corner across the table, eye level, rain",
+    "NEW hero landing slump",
+    "NEW complainers x3 slumped + turned (A designs, B poses)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "COLOUR SLAM to FLAT GREY-BLUE: rain on the window, slate, olive, grey; the hero's mustard the only warm thing in the frame.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the rainy window behind the trio (flat cool), a weak rim; the hero's hoodie the only warm",
+   "first": 54,
+   "f0": 1128,
+   "f1": 1266,
+   "words": "And your friends are a room too.",
+   "t0": 18.8,
+   "t1": 21.1,
+   "seconds": 2.3
+  },
+  {
+   "id": 13,
+   "cut": "Sit with three people who complain",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "B",
+   "mood": "fm_cafe_grey",
+   "cam": "LOW ACROSS THE TABLE: the three complainers in rows up the frame, the hero's warm shoulder and cheek at the near edge",
+   "cam_key": "low_cafe_trio",
+   "idea": "The three complainers, big and overlapping in rows up the frame: one rolls her eyes, one sighs on his hand, one turns his phone to show the others.",
+   "place": "cafe (the table)",
+   "size": "medium: the trio stacked in depth 380-460 px each; the hero's shoulder and cheek cut by the near left edge",
+   "angle": "low (table level)",
+   "view": "eye-roller three-quarter front (near), sigher three-quarter left (middle), doom-scroller three-quarter right (back); hero three-quarter rear-left at the edge (cheek, ear, curls: never an egg)",
+   "seen": "From table level: the eye-roller near-right, grey cardigan and grey scarf wound to her chin, arms folded, dots rolled up under half lids; behind-left the sigher in his slate beanie, cheek squashed on a ball hand, a breath puff; at the back the doom-scroller in his olive jacket holding up a phone (blank cool glow); at the near left edge the hero's mustard shoulder, cheek, ear and curls (three-quarter rear, his face edge visible).",
+   "reason": "Low across the table makes the trio a wall; rows up the frame is the tall-frame way to show 'three people'. The hero's warm edge keeps him in it.",
+   "top": "The doom-scroller's raised phone glow x 640, y 330; rain on the window.",
+   "middle": "Eye-roller face x 700, y 760 (300 px); sigher x 380, y 560; scroller x 640, y 420.",
+   "bottom": "Mugs and the table edge y 1100-1250; hero's shoulder edge x 0-180, y 900-1920; band holds table.",
+   "eye": "the three faces top to bottom",
+   "faces": "eye-roller: eyes rolled; sigher: deep sigh; scroller: moaning, brows pinched.",
+   "camera": {
+    "move": "slow drift up",
+    "z0": 1.02,
+    "z1": 1.0,
+    "zoom_from": 1.02,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     700
+    ],
+    "note": "slow pull"
+   },
+   "beats": [
+    {
+     "phrase": "three",
+     "off": 1,
+     "kind": "swap",
+     "what": "the doom-scroller turns his phone round to show the others (blank glow); the sigher's breath puff",
+     "set": [
+      {
+       "id": "complainers",
+       "drawing": "phone_show"
+      }
+     ],
+     "word_index": 63,
+     "word": "three",
+     "word_frame": 1287,
+     "frame": 1288
+    }
+   ],
+   "actors": [
+    {
+     "id": "complainers",
+     "drawing": "moan_trio",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "edge_shoulder",
+     "note": "near-left edge",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_smr",
+     "kind": "source_tag",
+     "text": "Schwartz-Mette & Rose, 2012",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "Sit with three people who complain",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 1281
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, set-up",
+    "reason": "set-up of G7b (the trio's three moans are character, not a counted gag)"
+   },
+   "device": "source tag 'Schwartz-Mette & Rose, 2012' (in from the cut +15, OFF on the cut to 15)",
+   "match": "Seats as 12; the same trio in 14 and 15.",
+   "leave_out": "Text on the phone; any face that mocks a real group.",
+   "clear": "Faces y 330-920; band holds table; tag y 236.",
+   "choreo": "Phone turn eased 10 f; breath puff 20 f.",
+   "big_poses": [
+    "eye-roller arms folded, eyes rolled (low)",
+    "sigher cheek on hand (low)",
+    "doom-scroller showing phone (low)"
+   ],
+   "drawings": [
+    "NEW cafe table from low (window, rain)",
+    "NEW complainer trio low poses x3",
+    "NEW hero shoulder/cheek edge three-quarter rear"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the rainy window behind the trio (cool), phone glow on the scroller",
+   "first": 61,
+   "f0": 1266,
+   "f1": 1342,
+   "words": "Sit with three people who",
+   "t0": 21.1,
+   "t1": 22.367,
+   "seconds": 1.27
+  },
+  {
+   "id": 14,
+   "cut": "complain all day",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "B",
+   "mood": "fm_cafe_grey",
+   "cam": "HIGH FROM THE WINDOW: a gold sunbeam lands on the grey table; the eye-roller pulls the blind down without unfolding her arms",
+   "cam_key": "high_window_beam",
+   "idea": "The rain stops and a warm sunbeam lands on the table; all three turn to it, and the eye-roller tugs the blind down. Grey again.",
+   "place": "cafe (from the window, high)",
+   "size": "medium: the table from above with the trio around it, 300-380 px each; the hero at the near edge upright, 420 px",
+   "angle": "high (from the window blind)",
+   "view": "trio three-quarter, faces turned up to the light; hero three-quarter front, upright with the notebook open on his lap",
+   "seen": "From up by the window: the round table below with the three complainers around it, faces turned up toward us and the light; the hero at the near-bottom edge upright, the notebook open on his lap, mustard bright; on the beat a warm gold sunbeam falls through the window across the table and their faces; then the eye-roller's ball hand reaches up (arms otherwise still folded) and the blind's lower bar comes down through the top of the frame: grey again.",
+   "reason": "High from the window is the sunbeam's own path; the blind comes down through the top band like a lid.",
+   "top": "The blind's bar descending from y 210 on the second beat; window light.",
+   "middle": "Trio faces y 520-760; the beam pool on the table x 540, y 820.",
+   "bottom": "The hero upright at the near edge y 900-1250 (face 300 px at y 1000) with the open notebook on his lap; band holds his knees and the table.",
+   "eye": "the beam, then the blind",
+   "faces": "trio: squint at the light, annoyed; eye-roller: flat tug; hero: hopeful in the light, then grey.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     540,
+     800
+    ],
+    "note": "push"
+   },
+   "beats": [
+    {
+     "phrase": "day.",
+     "off": 1,
+     "kind": "light",
+     "what": "the SUNBEAM: a warm gold shaft and bounce on the faces (eased 12 f); all three turn to it (one 12 f turn)",
+     "set": [
+      {
+       "id": "complainers",
+       "drawing": "squint_up"
+      }
+     ],
+     "word_index": 68,
+     "word": "day.",
+     "word_frame": 1394,
+     "frame": 1395
+    },
+    {
+     "phrase": "day.",
+     "off": 28,
+     "kind": "swap",
+     "what": "the eye-roller tugs the blind down (3 drawings): the bar drops through the top band, the light goes back to grey (10 f)",
+     "set": [
+      {
+       "id": "complainers",
+       "drawing": "blind_tug"
+      }
+     ],
+     "word_index": 68,
+     "word": "day.",
+     "word_frame": 1394,
+     "frame": 1422
+    }
+   ],
+   "actors": [
+    {
+     "id": "complainers",
+     "drawing": "table_from_high",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "upright_lap_notebook",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_smr",
+     "kind": "source_tag",
+     "text": "Schwartz-Mette & Rose, 2012",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "from_cut": true
+    }
+   ],
+   "state": {
+    "notebook": "spritz",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G7b",
+    "type": "contradiction (even good news is shut out)",
+    "drawn": "the sun comes out and they shut it out",
+    "text": "none",
+    "hold_s": 1.5,
+    "trigger_phrase": "day.",
+    "butt": "the complaining habit",
+    "reactor": "trio: squint, annoyed",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 68,
+    "trigger_frame": 1395
+   },
+   "device": "a real light change (gold beam for 40 f)",
+   "match": "The beam returns nowhere; the grey is the cafe's.",
+   "leave_out": "Any lightning or storm; a full-white window (keep the glass mottled: flat gate).",
+   "clear": "Faces y 520-1180 (the hero's face at y 900-1100, above the band); blind y 210-420; band holds his knees and table edge.",
+   "choreo": "Light in 12 f, hold 28 f, the blind tug 3 drawings on twos, light out 10 f; no flash (fit in linear light).",
+   "big_poses": [
+    "complainers turned up to the light (high)",
+    "eye-roller tugging the blind"
+   ],
+   "drawings": [
+    "NEW cafe from the window, high (table, trio, hero)",
+    "NEW sunbeam light state",
+    "NEW blind + tug drawings"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the window behind the lens side: cool, then the gold sunbeam behind the trio's heads for 40 f",
+   "first": 66,
+   "f0": 1342,
+   "f1": 1455,
+   "words": "complain all day.",
+   "t0": 22.367,
+   "t1": 24.25,
+   "seconds": 1.88
+  },
+  {
+   "id": 15,
+   "cut": "And soon there are four",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "B",
+   "mood": "fm_cafe_grey",
+   "cam": "ONE CONTINUOUS EASED PAN along the table at eye level: slump, slump, slump, and the fourth slump is him",
+   "cam_key": "eye_pan_four",
+   "idea": "A slow pan along the cafe table passes three slumped complainers and settles on the fourth: the hero, in the exact same slump, cheek on hand, with the sigher's mug sitting on his notebook.",
+   "place": "cafe (along the table)",
+   "size": "medium: each slump chest-up 460 px wide as the pan passes; the hero 500 px at the settle",
+   "angle": "eye level",
+   "view": "each in three-quarter left, cheek on a ball hand",
+   "seen": "Eye level along the table: the eye-roller slumped (scarf to chin), the sigher slumped (cheek on ball hand), the doom-scroller slumped (phone face down), and at the end the hero in the identical slump, cheek squashed on his ball hand, lids at half, mouth down, someone's grey scarf now round his neck, his mustard hoodie the only warm thing; in front of him on the table, the notebook with the sigher's mug sitting on it (R3), the title visible under the mug's edge.",
+   "reason": "The track is the reveal (one continuous pan, the meme plan's G8 and the lead's choice): the count happens in the camera, so no number is drawn.",
+   "top": "Grey window and rain behind each head, y 210-480.",
+   "middle": "Each face y 560-720 as the pan passes; the hero's face x 560, y 640 at the settle (330 px).",
+   "bottom": "The table and mugs y 1060-1250; the notebook with the mug on it x 540, y 1150; band holds table edge.",
+   "eye": "each slump in turn, then the hero, then the mug on his plan",
+   "faces": "all four: the same slump (lids half, mouth down); the hero's a line-for-line copy of the sigher's.",
+   "camera": {
+    "move": "pan",
+    "z0": 1.0,
+    "z1": 1.0,
+    "zoom_from": 1.0,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "note": "ONE continuous eased pan left to right across a 2.4x wide drawing (pan_x 0 -> 1, in_out_cubic, settle on 'four' +1); keyed by the Choreographer as camera pan_x"
+   },
+   "beats": [
+    {
+     "phrase": "four.",
+     "off": 1,
+     "kind": "camera",
+     "what": "the pan SETTLES on the hero; a tiny sigh-puff from him in sync with the sigher's",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "slump_copy_sigh"
+      }
+     ],
+     "word_index": 73,
+     "word": "four.",
+     "word_frame": 1515,
+     "frame": 1516
+    }
+   ],
+   "actors": [
+    {
+     "id": "complainers",
+     "drawing": "slump_row",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "slump_copy",
+     "note": "copy of the sigher's drawing, recoloured",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "ring",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G8",
+    "type": "reveal (the same picture, tracked)",
+    "drawn": "the fourth identical slump is him, his plan a coaster",
+    "text": "none",
+    "hold_s": 1.2,
+    "trigger_phrase": "four.",
+    "butt": "the complaining habit",
+    "reactor": "hero: the same slump (dead-eyed)",
+    "strong": true,
+    "source_kind": "P",
+    "modern": true,
+    "carried": "",
+    "part": "",
+    "trigger_index": 73,
+    "trigger_frame": 1516
+   },
+   "device": "the video's one continuous pan (no cut); RUNNING GAG R3: the mug ring on the cover",
+   "match": "The hero's slump copies the sigher's drawing line for line; the mug ring stays on the cover to the end.",
+   "leave_out": "Numbers over heads (no 1-2-3-4 counter: the fact sheet calls 'three ... four' a figure of speech); the source tag (it ended on the cut).",
+   "clear": "Faces y 480-800; mug and notebook y 1080-1260 above the band's lower half (the mug top at y 1090); band holds table edge.",
+   "choreo": "Pan eased over the shot to the settle on 'four' +1, then hold 60 f (the P8 pause) with only the sigh-puffs moving.",
+   "big_poses": [
+    "hero slump copy of the sigher, cheek on hand, borrowed scarf"
+   ],
+   "drawings": [
+    "NEW cafe table panorama (2.4x wide) at eye level",
+    "NEW slump drawings x3 (eye-roller, sigher, scroller)",
+    "NEW hero slump copy with borrowed scarf",
+    "NEW notebook under the mug (ring)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the rainy window behind each head along the table (cool, even)",
+   "first": 69,
+   "f0": 1455,
+   "f1": 1585,
+   "words": "And soon there are four.",
+   "t0": 24.25,
+   "t1": 26.417,
+   "seconds": 2.17
+  },
+  {
+   "id": 16,
+   "cut": "Sit with three people who are",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "BENCH LEVEL AT THE NEAR END (WS_BENCH_LOW): the hero stiff at the end of the bench, the three builders leaning in to the work behind him",
+   "cam_key": "ws_bench_low",
+   "idea": "The warm workshop: the hero sits stiffly at the end of the bench clutching his notebook while three builders lean in over their work; nobody looks at him.",
+   "place": "workshop (WS_BENCH_LOW, afternoon)",
+   "size": "medium: the hero near-right chest-up 520 px wide; the three builders in depth along the bench 260-340 px",
+   "angle": "low (bench level)",
+   "view": "hero three-quarter front-left, stiff; builders three-quarter, leaning in over the bench",
+   "seen": "From bench level at the near end: the hero near-right three-quarter front-left, upright and stiff, both ball hands clutching the notebook (mug ring, drop, blotter strip) to his chest; along the bench behind him, leaning IN: the tinkerer (goggles up, rust boiler shirt) soldering a small wheeled robot with a wisp of smoke, the planner (denim, marker behind the ear) half turned to the whiteboard, the maker (orange beanie, canvas apron) measuring a cardboard prototype; the warm hanging lamp above, sawdust in the shafts, pegboard behind.",
+   "reason": "Bench level makes the work rise (the builders' composition rises, the opposite of the cafe's sag); the hero near and stiff is the newcomer, the builders deep and busy: nobody pushes him.",
+   "top": "The hanging lamp and its shafts x 600, y 260; pegboard of tools.",
+   "middle": "Hero face x 720, y 620 (330 px); builders' faces x 160-480, y 520-700.",
+   "bottom": "The bench top, tools, the robot and the prototype y 1050-1250; band holds bench front.",
+   "eye": "the warm lamp, then the hero's stiff clutch",
+   "faces": "hero: unsure, stiff; builders: absorbed, busy.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     560,
+     700
+    ],
+    "note": "push"
+   },
+   "beats": [
+    {
+     "phrase": "three",
+     "off": 1,
+     "kind": "swap",
+     "what": "a small spark at the tinkerer's iron and a curl of solder smoke; the planner turns to the board",
+     "set": [
+      {
+       "id": "builders",
+       "drawing": "work_beat"
+      }
+     ],
+     "word_index": 76,
+     "word": "three",
+     "word_frame": 1606,
+     "frame": 1607
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "stiff_clutch_34L_bench",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "builders",
+     "drawing": "lean_in_bench",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "ring",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, set-up",
+    "reason": "the warm room's set-up; G9 starts on the cut"
+   },
+   "device": "COLOUR CHANGE grey to gold (the second room)",
+   "match": "WS_BENCH_LOW is used again in 18 (later, his new drawing) and answered in 31 (the newcomer, same height).",
+   "leave_out": "Words on the whiteboard (lines only); anyone looking at him.",
+   "clear": "Faces y 470-800; notebook y 760-980; band holds bench front.",
+   "choreo": "Builders breathe and work on slow cycles; the spark is a 4 f flash on the iron.",
+   "big_poses": [
+    "hero stiff clutch at the bench (low three-quarter front-left)"
+   ],
+   "drawings": [
+    "NEW workshop from WS_BENCH_LOW (A's layout render)",
+    "NEW hero stiff clutch at the bench",
+    "NEW builders x3 leaning in (tinkerer soldering, planner at the board, maker measuring)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the hanging lamp behind and above the builders (gold), shafts through the sawdust",
+   "first": 74,
+   "f0": 1585,
+   "f1": 1658,
+   "words": "Sit with three people who are",
+   "t0": 26.417,
+   "t1": 27.633,
+   "seconds": 1.22
+  },
+  {
+   "id": 17,
+   "cut": "building something",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "HIGH OVER THE BENCH (WS_BENCH_HIGH): the planner's ball hands sketching a diagram in the hero's open notebook",
+   "cam_key": "ws_bench_high",
+   "idea": "The planner has taken the notebook without asking, sketches a quick diagram inside it, and slides it back to the hero, whose brows go up.",
+   "place": "workshop (WS_BENCH_HIGH)",
+   "size": "close: the open notebook 520 px wide on the bench; the planner's face top-left 300 px; the hero's face top-right 300 px",
+   "angle": "high (over the bench)",
+   "view": "planner three-quarter front looking down; hero three-quarter front-left looking down",
+   "seen": "From above the bench: the notebook open in the middle (left page: the fish-water blot and the pink spritz; right page: a fresh diagram of boxes and arrows growing under the planner's marker, no words), the planner's ball hand with the marker sunk in it; above-left the planner's face looking down, marker-behind-the-ear; above-right the hero's face looking down, brows up.",
+   "reason": "High over the bench is the angle for the object that carries the plot (the notebook); both faces look down into it, so the eye goes faces, then page.",
+   "top": "The two faces looking down, y 260-620.",
+   "middle": "The open notebook x 540, y 860; the marker drawing lines.",
+   "bottom": "Bench wood, tools, sawdust y 1100-1250; band holds bench.",
+   "eye": "the planner's marker, then the hero's raised brows",
+   "faces": "planner: absorbed, kind; hero: brows up, surprised.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.05,
+    "zoom_from": 1.0,
+    "zoom_to": 1.05,
+    "about": [
+     540,
+     860
+    ],
+    "note": "push into the page"
+   },
+   "beats": [
+    {
+     "phrase": "something.",
+     "off": 1,
+     "kind": "slide",
+     "what": "the planner slides the notebook back across to the hero (eased 12 f); the hero's brows go up",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "brows_up"
+      }
+     ],
+     "word_index": 81,
+     "word": "something.",
+     "word_frame": 1677,
+     "frame": 1678
+    }
+   ],
+   "actors": [
+    {
+     "id": "planner",
+     "drawing": "sketching_high",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "watching_down",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "notebook",
+     "drawing": "open_sketching",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "plain"
+   },
+   "gag": {
+    "n": "G9",
+    "type": "role swap (they write in his plan)",
+    "drawn": "a stranger sketches in his 5-year plan without asking; he lets it happen",
+    "text": "none",
+    "hold_s": 1.2,
+    "trigger_phrase": "building",
+    "butt": "the hero's plan",
+    "reactor": "hero: brows up",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "R4",
+    "trigger_index": 80,
+    "trigger_frame": 1659
+   },
+   "device": "RUNNING GAG R4: the planner sketches inside the notebook",
+   "match": "The diagram stays in the notebook (28 shows it among the pages).",
+   "leave_out": "Any readable words on the pages.",
+   "clear": "Faces y 260-620; notebook y 640-1080; band holds bench.",
+   "choreo": "Marker lines draw on with a write-on ease; the slide is an eased 12 f.",
+   "big_poses": [
+    "planner sketching, seen from above",
+    "hero looking down, brows up (from above)"
+   ],
+   "drawings": [
+    "NEW workshop bench from WS_BENCH_HIGH",
+    "NEW planner sketching from above",
+    "NEW hero looking down from above",
+    "NEW notebook open spread with diagram write-on"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the two faces (gold), its pool on the page",
+   "first": 80,
+   "f0": 1658,
+   "f1": 1734,
+   "words": "building something.",
+   "t0": 27.633,
+   "t1": 28.9,
+   "seconds": 1.27
+  },
+  {
+   "id": 18,
+   "cut": "And one day you",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "rhyme_ok": "WS_BENCH_LOW again (not a neighbour of 16): the same camera, later, so the change in him is the only change",
+   "cam": "WS_BENCH_LOW AGAIN, LATER: the same frame as 16, but he is now hunched over the bench in goggles, gluing",
+   "cam_key": "ws_bench_low",
+   "idea": "Hard cut to the same camera, later: he is now one of them, sleeves rolled, goggles pushed up, a pencil behind his ear, hunched over the bench gluing a cardboard part.",
+   "place": "workshop (WS_BENCH_LOW, later)",
+   "size": "medium: as 16, the hero 540 px wide hunched",
+   "angle": "low (as 16)",
+   "view": "hero three-quarter front-left, hunched over the work",
+   "seen": "The frame of 16 later in the day (the light a little lower and warmer): the hero in a NEW drawing, hunched over the bench, sleeves rolled, safety goggles pushed up on his forehead over the curls, a pencil behind his ear, a glue gun in one ball hand on a cardboard part, tongue at the corner of his mouth; the notebook open beside him; the builders behind, busy as before.",
+   "reason": "Same camera so the only change is him (the look order: plain to builder, never back).",
+   "top": "The lamp lower and warmer, y 260.",
+   "middle": "Hero face x 700, y 680 (320 px), hunched forward.",
+   "bottom": "The bench, the cardboard part, the glue gun y 1000-1250; band holds bench front.",
+   "eye": "the goggles on his forehead, then his busy hands",
+   "faces": "hero: absorbed, tongue at the mouth corner; builders: busy.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     560,
+     720
+    ],
+    "note": "push"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "builder_gluing_34L",
+     "note": "the new look",
+     "at": "chest"
+    },
+    {
+     "id": "builders",
+     "drawing": "lean_in_bench",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "G9",
+    "type": "time cut (the change in him)",
+    "drawn": "same frame, later: he is one of them",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "And one day",
+    "butt": "the hero",
+    "reactor": "hero: absorbed",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "later",
+    "trigger_index": 82,
+    "trigger_frame": 1735
+   },
+   "device": "time cut by the same framing (deliberate rhyme of 16)",
+   "match": "Look 'builder' from here to the end (goggles, rolled sleeves, pencil).",
+   "leave_out": "A clock or calendar.",
+   "clear": "Face y 520-840; glue gun y 1000-1180; band holds bench.",
+   "choreo": "No beat (59 f): a small glue-gun dab cycle and breathing only.",
+   "big_poses": [
+    "hero hunched builder at the bench, goggles up (low three-quarter front-left)"
+   ],
+   "drawings": [
+    "NEW hero builder look: hunched gluing, goggles, pencil, rolled sleeves",
+    "NEW workshop WS_BENCH_LOW later-light state"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "beats": [],
+   "overlays": [],
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind, lower and warmer (later in the day)",
+   "first": 82,
+   "f0": 1734,
+   "f1": 1793,
+   "words": "And one day you",
+   "t0": 28.9,
+   "t1": 29.883,
+   "seconds": 0.98
+  },
+  {
+   "id": 19,
+   "cut": "catch yourself building",
+   "section": "Two tables: complainers and builders (13-19)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "CLOSE AT HIS EYE LEVEL from the tinkerer's side: the double-take at his own glue gun and goggles, to the lens",
+   "cam_key": "close_doubletake",
+   "idea": "He stops, looks down at the glue gun in his own hand, up at the goggles on his own brow, then does a double-take to us; then shrugs and goes back to gluing, smiling.",
+   "place": "workshop (the bench, the tinkerer's side)",
+   "size": "close: the hero head and shoulders 620 px wide",
+   "angle": "eye level",
+   "view": "hero three-quarter right, turning to the lens on the double-take",
+   "seen": "Close at eye level from the tinkerer's side of the bench: the hero three-quarter right, goggles pushed up over his curls, pencil behind the ear, rolled sleeve, the glue gun in his ball hand raised a little into frame; the warm lamp rim on his curls; the tinkerer's shoulder soft at the near left edge.",
+   "reason": "A close on the face is the place for the realisation; the double-take to the lens is the second and last look to camera (the reaction archetype 'wait, since when?').",
+   "top": "The warm lamp glow behind his head, y 260-400.",
+   "middle": "Hero face x 540, y 640 (420 px); the glue gun x 760, y 940.",
+   "bottom": "His rolled sleeve and the bench edge y 1050-1250; band holds bench.",
+   "eye": "his eyes, down to the gun, up to the goggles, then to us",
+   "faces": "hero: eyes down, eyes up, ROUND EYES to the lens (the only round-eyed shock in the video), then a small smile.",
+   "camera": {
+    "move": "locked",
+    "z0": 1.0,
+    "z1": 1.0,
+    "zoom_from": 1.0,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     640
+    ],
+    "note": "locked for the double-take"
+   },
+   "beats": [
+    {
+     "phrase": "yourself",
+     "off": 4,
+     "kind": "swap",
+     "what": "eyes slide down to the glue gun in his own hand (dots lead), then up to the goggles on his brow",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "eyes_down_up"
+      }
+     ],
+     "word_index": 87,
+     "word": "yourself",
+     "word_frame": 1804,
+     "frame": 1808
+    },
+    {
+     "phrase": "building",
+     "off": 1,
+     "kind": "swap",
+     "what": "DOUBLE-TAKE to the lens: round eyes, 2 f swap, hold 18 f",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "doubletake_lens"
+      }
+     ],
+     "word_index": 88,
+     "word": "building",
+     "word_frame": 1839,
+     "frame": 1840
+    },
+    {
+     "phrase": "too.",
+     "off": 1,
+     "kind": "swap",
+     "what": "a shrug and a small smile, back to gluing (eyes off the lens)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "shrug_smile_glue"
+      }
+     ],
+     "word_index": 89,
+     "word": "too.",
+     "word_frame": 1859,
+     "frame": 1860
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "close_34R_builder",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_nanda",
+     "kind": "source_tag",
+     "text": "Nanda & Sørensen, 2010",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "catch yourself building",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 1808
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "G9",
+    "type": "double-take (wait, since when?)",
+    "drawn": "he catches himself in goggles with a glue gun and stares at us",
+    "text": "none",
+    "hold_s": 1.2,
+    "trigger_phrase": "building",
+    "butt": "the hero (he changed without noticing)",
+    "reactor": "hero: round-eyed double-take to the lens",
+    "strong": true,
+    "source_kind": "P",
+    "modern": true,
+    "carried": "",
+    "part": "double-take",
+    "trigger_index": 88,
+    "trigger_frame": 1840
+   },
+   "device": "LOOK TO CAMERA (2 of 2: the double-take); source tag 'Nanda & Sørensen, 2010'",
+   "match": "Same look as 18.",
+   "leave_out": "Any label ('since when?'), sparkles.",
+   "clear": "Face y 420-860; glue gun y 860-1020; band holds bench; tag y 236.",
+   "choreo": "Camera locked. The eyes lead each head move by 3 f; the double-take is a 2 f swap with a small overshoot (no shake); hold.",
+   "big_poses": [
+    "hero close three-quarter right (builder look)",
+    "hero double-take to the lens, round eyes",
+    "hero shrug-smile back to gluing"
+   ],
+   "drawings": [
+    "NEW hero close three-quarter right builder",
+    "NEW hero eyes down/up",
+    "NEW hero double-take to the lens",
+    "NEW hero shrug smile",
+    "NEW workshop close background (tinkerer's side)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "13-15 the cafe GREY (14: one gold sunbeam for 40 f, then grey again); 16-19 the WORKSHOP WARM LAMP GOLD: rust, orange, denim, wood, sawdust in the shafts; the hero's mustard blends in here.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind his head (gold rim on the curls and goggles)",
+   "first": 86,
+   "f0": 1793,
+   "f1": 1932,
+   "words": "catch yourself building too.",
+   "t0": 29.883,
+   "t1": 32.2,
+   "seconds": 2.32
+  },
+  {
+   "id": 20,
+   "cut": "You pick up how they talk",
+   "section": "How it spreads (20-24)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "EYE LEVEL, TWO IN DEPTH: he explains to the maker with the planner's exact hand gesture; the planner behind does the same",
+   "cam_key": "eye_two_gesture",
+   "idea": "He explains something to the maker using the planner's exact mid-explanation hand gesture, while behind him the planner makes the very same gesture.",
+   "place": "workshop (the planner's side, the whiteboard behind)",
+   "size": "medium: the hero near-left chest-up 500 px wide; the planner behind-right 300 px; the maker's shoulder at the right edge",
+   "angle": "eye level",
+   "view": "hero three-quarter front-right, mid-explanation; planner three-quarter front-left, the same gesture",
+   "seen": "Eye level: the hero near-left three-quarter front-right, one ball hand raised in the planner's open explaining gesture, mouth mid-word (talk shape), goggles up; behind-right and smaller the planner at the whiteboard in the IDENTICAL gesture, mirrored; the maker's orange beanie and cheek at the right edge listening.",
+   "reason": "Two in depth (near and far, not side by side): the copy reads as a rhyme of two shapes in one frame; item 1 of the list, staged on its word.",
+   "top": "The whiteboard's boxes and arrows (lines only) behind, y 240-560.",
+   "middle": "Hero face x 420, y 640 (330 px); planner face x 760, y 520 (190 px).",
+   "bottom": "The bench and his hoodie to the bottom; band holds bench.",
+   "eye": "the two identical raised ball hands",
+   "faces": "hero: earnest, mid-word; planner: the same; maker: listening.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     560,
+     620
+    ],
+    "note": "push"
+   },
+   "beats": [
+    {
+     "phrase": "talk,",
+     "off": 1,
+     "kind": "swap",
+     "what": "the hero's hand lands in the planner's exact gesture at the same moment as the planner's (both swaps together)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "gesture_copy"
+      },
+      {
+       "id": "planner",
+       "drawing": "gesture"
+      }
+     ],
+     "word_index": 95,
+     "word": "talk,",
+     "word_frame": 1980,
+     "frame": 1981
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "explaining_34R",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "planner",
+     "drawing": "at_board",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "kind": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "You pick up",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 1947
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "G11b",
+    "type": "copy (list item 1: talk)",
+    "drawn": "his gesture is the planner's, line for line",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "talk,",
+    "butt": "the hero (he copies without noticing)",
+    "reactor": "maker: listening, mildly amused",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "talk",
+    "trigger_index": 95,
+    "trigger_frame": 1981
+   },
+   "device": "list item 1 of 3 on its word; source tag 'Mas & Moretti, 2009' (the ONE tag over 30.0-34.3 s, lead)",
+   "match": "The gesture drawing is the planner's own, mirrored.",
+   "leave_out": "Words on the whiteboard.",
+   "clear": "Faces y 420-800; raised hands y 560-700; band holds bench; tag y 236.",
+   "choreo": "The two gesture swaps land together on 'talk' +1; the mouth on twos while 'talk' is spoken.",
+   "big_poses": [
+    "hero explaining with the planner's gesture",
+    "planner explaining at the board"
+   ],
+   "drawings": [
+    "NEW hero explaining three-quarter front-right",
+    "NEW planner gesture at the board (mirror pair)",
+    "NEW workshop planner side with whiteboard"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the planner and the whiteboard's warm glow",
+   "first": 90,
+   "f0": 1932,
+   "f1": 2025,
+   "words": "You pick up how they talk,",
+   "t0": 32.2,
+   "t1": 33.75,
+   "seconds": 1.55
+  },
+  {
+   "id": 21,
+   "cut": "how they work",
+   "section": "How it spreads (20-24)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "HIGH OVER THE BENCH (WS_BENCH_HIGH): he rolls his second sleeve exactly the way the tinkerer rolls hers",
+   "cam_key": "ws_bench_high_roll",
+   "idea": "Beside the tinkerer at the bench, he rolls his second sleeve in exactly her way, two neat folds, at the same moment.",
+   "place": "workshop (WS_BENCH_HIGH, the tinkerer's place)",
+   "size": "close: the hero chest-up 540 px wide near-right; the tinkerer behind-left 320 px",
+   "angle": "high (over the bench)",
+   "view": "hero three-quarter front-left looking down at his sleeve; tinkerer three-quarter front-right, the same",
+   "seen": "From above the bench: the hero near-right three-quarter front-left, looking down at his forearm while rolling the second sleeve in two neat folds; behind-left the tinkerer (goggles up, rust boiler shirt) doing the same roll on her sleeve; both ball hands mid-fold; the robot and solder on the bench between them.",
+   "reason": "High lays the two forearms and their identical folds out on the bench like a diagram; item 2 of the list, the same layout idea as item 1 (copying).",
+   "top": "The tinkerer's face x 360, y 380 (200 px), the lamp glow.",
+   "middle": "Hero face x 700, y 600 (300 px); the two sleeve rolls x 400 and x 720, y 860.",
+   "bottom": "Bench with the robot y 1050-1250; band holds bench.",
+   "eye": "the two identical sleeve folds",
+   "faces": "both: absorbed, matter-of-fact.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     560,
+     760
+    ],
+    "note": "push"
+   },
+   "beats": [
+    {
+     "phrase": "work,",
+     "off": 1,
+     "kind": "swap",
+     "what": "both second folds land together (two swaps)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "sleeve_fold2"
+      },
+      {
+       "id": "tinkerer",
+       "drawing": "sleeve_fold2"
+      }
+     ],
+     "word_index": 98,
+     "word": "work,",
+     "word_frame": 2040,
+     "frame": 2041
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "sleeve_fold1",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "tinkerer",
+     "drawing": "sleeve_fold1",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "kind": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "from_cut": true
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, list item 2",
+    "reason": "light acting (the copy continues; counted once in 20)"
+   },
+   "device": "list item 2 of 3 on its word; tag carried",
+   "match": "The robot on the bench as in 16.",
+   "leave_out": "Text.",
+   "clear": "Faces y 300-760; sleeves y 800-940; band holds bench.",
+   "choreo": "One beat; hold.",
+   "big_poses": [
+    "hero rolling his sleeve (high)",
+    "tinkerer rolling her sleeve (high)"
+   ],
+   "drawings": [
+    "NEW hero sleeve roll x2 (high)",
+    "NEW tinkerer sleeve roll x2 (high)",
+    "NEW bench from WS_BENCH_HIGH, tinkerer's place"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the tinkerer (gold)",
+   "first": 96,
+   "f0": 2025,
+   "f1": 2089,
+   "words": "how they work,",
+   "t0": 33.75,
+   "t1": 34.817,
+   "seconds": 1.07
+  },
+  {
+   "id": 22,
+   "cut": "what they believe",
+   "section": "How it spreads (20-24)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "LOW AT THE WHITEBOARD (WS_BOARD_LOW): he looks up at the board, then draws a big circle round his own box",
+   "cam_key": "ws_board_low",
+   "idea": "He looks up at the planner's whiteboard full of boxes and arrows, then reaches up and draws a big circle round a box of his own; his eyes widen softly.",
+   "place": "workshop (WS_BOARD_LOW)",
+   "size": "medium: the hero chest-up 520 px wide, the whiteboard above him",
+   "angle": "low (looking up past him to the board)",
+   "view": "hero three-quarter rear-right turning to three-quarter front as he draws (cheek, ear, goggles, curls always visible)",
+   "seen": "From low beside the board: the hero three-quarter front-right with his face tipped up to the whiteboard, goggles up, marker in his raised ball hand; the board above full of boxes and arrows (lines only), and on the beat a big new circle drawn round one box in his marker colour; the planner's shoulder soft at the left edge.",
+   "reason": "Low looking up: possibility is above him and he reaches it (power, but earned); item 3 of the list changes in kind (from copying to believing: he adds his own).",
+   "top": "The whiteboard and its boxes y 210-640; the big circle at x 640, y 420.",
+   "middle": "Hero face x 480, y 760 (320 px) tipped up.",
+   "bottom": "His hoodie and shoulders y 1000-1920; band holds hoodie.",
+   "eye": "the board, then his circle, then his face",
+   "faces": "hero: looking up, then eyes widen softly (not round), a small open mouth.",
+   "camera": {
+    "move": "slow tilt up",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     600
+    ],
+    "note": "slow push and tilt toward the board"
+   },
+   "beats": [
+    {
+     "phrase": "believe",
+     "off": 1,
+     "kind": "swap",
+     "what": "he raises the marker to the board",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "marker_up"
+      }
+     ],
+     "word_index": 101,
+     "word": "believe",
+     "word_frame": 2106,
+     "frame": 2107
+    },
+    {
+     "phrase": "possible.",
+     "off": 1,
+     "kind": "draw",
+     "what": "the big circle draws on round his own box (write-on 14 f); his eyes widen softly",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "eyes_widen"
+      }
+     ],
+     "word_index": 103,
+     "word": "possible.",
+     "word_frame": 2148,
+     "frame": 2149
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "look_up_board",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_mas",
+     "kind": "source_tag",
+     "text": "Mas & Moretti, 2009",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "from_cut": true
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, list item 3",
+    "reason": "warm acting (the third item changes in kind: he believes, he adds); no counted gag (meme plan)"
+   },
+   "device": "list item 3 of 3 on its word; tag carried to the cut",
+   "match": "The whiteboard is the one in 16 and 20 (A's layout).",
+   "leave_out": "Words on the board; a light bulb; sparkles.",
+   "clear": "Board y 210-640; face y 600-920; band holds hoodie.",
+   "choreo": "Marker raise a swap; the circle is a write-on along a path; eyes widen eased 8 f.",
+   "big_poses": [
+    "hero reaching up to the board with a marker (low)"
+   ],
+   "drawings": [
+    "NEW workshop whiteboard from WS_BOARD_LOW",
+    "NEW hero reaching up with a marker (low)",
+    "NEW circle write-on"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the whiteboard top edge (warm rim on the board and on his tipped-up face)",
+   "first": 99,
+   "f0": 2089,
+   "f1": 2220,
+   "words": "what they believe is possible.",
+   "t0": 34.817,
+   "t1": 37.0,
+   "seconds": 2.18
+  },
+  {
+   "id": 23,
+   "cut": "Nobody forces you",
+   "section": "How it spreads (20-24)",
+   "batch": "C",
+   "mood": "fm_workshop_gold",
+   "cam": "TOP-DOWN OVER THE BENCH (WS_TOP): four heads at work, nobody looking at him; the planner rubs his chin, and so does he",
+   "cam_key": "ws_top_bench",
+   "idea": "From straight above: four people working at the bench, nobody looking at the hero; the planner rubs his chin, and a beat later, without looking, so does the hero.",
+   "place": "workshop (WS_TOP)",
+   "size": "medium: the bench top from above with four heads and shoulders, the hero's 300 px",
+   "angle": "top-down",
+   "view": "all four from above, faces tipped down to their work (faces visible, foreshortened)",
+   "seen": "Straight down on the bench: the planner (marker behind the ear) and the hero side of the bench at the bottom, the tinkerer and the maker across at the top; each face tipped down over its work (faces seen from above: brows, noses, mouths, foreshortened), ball hands busy; tools, the robot, the open notebook between them; the lamp's pool of light on the wood.",
+   "reason": "Top-down shows the whole room at once and that no one is turned to him ('Nobody forces you'); the chin rub is the chameleon effect, the study behind the line.",
+   "top": "The tinkerer and maker heads y 260-520.",
+   "middle": "The bench, the lamp pool, the notebook y 600-960.",
+   "bottom": "The planner's and the hero's heads y 1000-1240 (faces tipped up toward us slightly); band holds bench edge and floor.",
+   "eye": "the planner's chin rub, then the hero's",
+   "faces": "all absorbed; the hero copies the chin rub without noticing.",
+   "camera": {
+    "move": "slow rotate",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     540,
+     800
+    ],
+    "note": "slow push with a 2 degree turn"
+   },
+   "beats": [
+    {
+     "phrase": "forces",
+     "off": 1,
+     "kind": "swap",
+     "what": "the planner rubs his chin with a ball hand",
+     "set": [
+      {
+       "id": "planner",
+       "drawing": "chin_rub"
+      }
+     ],
+     "word_index": 105,
+     "word": "forces",
+     "word_frame": 2235,
+     "frame": 2236
+    },
+    {
+     "phrase": "you.",
+     "off": 1,
+     "kind": "swap",
+     "what": "the hero, not looking, rubs his chin the same way",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "chin_rub_copy"
+      }
+     ],
+     "word_index": 106,
+     "word": "you.",
+     "word_frame": 2260,
+     "frame": 2261
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "top_working",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "planner",
+     "drawing": "top_working",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "builders",
+     "drawing": "top_working",
+     "note": "tinkerer and maker",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_chartrand",
+     "kind": "source_tag",
+     "text": "Chartrand & Bargh, 1999",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "in_phrase": "Nobody forces you",
+     "in_off": 15,
+     "in": "slide from the left edge 10 f, eased",
+     "at_frame": 2235
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "G13b",
+    "type": "copy (the chameleon chin rub)",
+    "drawn": "the planner rubs his chin, and the hero, not looking, does the same",
+    "text": "none",
+    "hold_s": 1.0,
+    "trigger_phrase": "you.",
+    "butt": "the hero (he copies without noticing)",
+    "reactor": "hero: oblivious copy",
+    "strong": false,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 106,
+    "trigger_frame": 2261
+   },
+   "device": "source tag 'Chartrand & Bargh, 1999'",
+   "match": "Seats as 16-21.",
+   "leave_out": "Anyone looking up at him.",
+   "clear": "Heads y 260-520 and y 1000-1240 (the hero's face at y 1050-1230); band holds the near bench edge.",
+   "choreo": "Two swaps 25 f apart; hold.",
+   "big_poses": [
+    "four figures from above at the bench",
+    "planner chin rub (top)",
+    "hero chin rub copy (top)"
+   ],
+   "drawings": [
+    "NEW bench from WS_TOP",
+    "NEW hero, planner, tinkerer, maker from above working",
+    "NEW chin rub x2 (top)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp above and behind the bench centre (a pool on the wood)",
+   "first": 104,
+   "f0": 2220,
+   "f1": 2301,
+   "words": "Nobody forces you.",
+   "t0": 37.0,
+   "t1": 38.35,
+   "seconds": 1.35
+  },
+  {
+   "id": 24,
+   "cut": "It just sticks",
+   "section": "How it spreads (20-24)",
+   "batch": "A",
+   "mood": "fm_workshop_lamp",
+   "peak": "REVEAL (the payoff)",
+   "cam": "CLOSE, TWO IN DEPTH at the bench: the tinkerer sniffs the notebook and pinches her nose; he sniffs it and smells nothing",
+   "cam_key": "close_two_sniff",
+   "idea": "PAYOFF (moved from the CTA): the tinkerer leans over, sniffs his notebook once and pinches her nose; he sniffs it himself, smells nothing, shrugs and smiles. The fish market never left.",
+   "place": "workshop (the bench, lamp)",
+   "size": "close: the hero near-right 560 px wide holding the notebook; the tinkerer leaning in from behind-left 360 px",
+   "angle": "eye level",
+   "view": "hero three-quarter front-left; tinkerer three-quarter front-right leaning in",
+   "seen": "Close at eye level under the lamp: the hero near-right holding the closed notebook up in both ball hands, cover to us (MY 5-YEAR PLAN with the fish-water stain, the pink spritz, the mug ring, the blotter strip), goggles up; the tinkerer leaning in from behind-left, nose to the cover; then her ball hand pinching her nose (mum's drawing from 4, mirrored), eyes squeezed; then the hero lifts the cover to his own nose, sniffs (eyes shut, chin up): nothing; the shrug from 4 and a small smile.",
+   "reason": "'It just sticks' drawn literally: the first room's smell is still on his plan. The cover must read, so it is big in the middle; two faces in depth carry the two reactions.",
+   "top": "The lamp glow behind, y 220-420.",
+   "middle": "Tinkerer face x 330, y 560 (230 px); hero face x 700, y 620 (330 px); the cover x 540, y 900 (420 px wide, title cap 64 px).",
+   "bottom": "His forearms and the bench y 1100-1250; band holds bench.",
+   "eye": "the cover, then her pinched nose, then his blank sniff",
+   "faces": "tinkerer: pinched nose, squeezed eyes; hero: blank sniff, then shrug and a warm smile.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     540,
+     760
+    ],
+    "note": "slow push; settles calm for the 1.2 s beat"
+   },
+   "beats": [
+    {
+     "phrase": "sticks.",
+     "off": 1,
+     "kind": "swap",
+     "what": "the tinkerer sniffs the cover once and pinches her nose (mum's drawing, mirrored)",
+     "set": [
+      {
+       "id": "tinkerer",
+       "drawing": "nosepinch"
+      }
+     ],
+     "word_index": 109,
+     "word": "sticks.",
+     "word_frame": 2320,
+     "frame": 2321
+    },
+    {
+     "phrase": "sticks.",
+     "off": 30,
+     "kind": "swap",
+     "what": "the hero sniffs the cover himself (eyes shut, chin up): nothing",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "cover_sniff"
+      }
+     ],
+     "word_index": 109,
+     "word": "sticks.",
+     "word_frame": 2320,
+     "frame": 2350
+    },
+    {
+     "phrase": "sticks.",
+     "off": 64,
+     "kind": "swap",
+     "what": "the shrug from 4 and a small warm smile; hold through the voice's 1.2 s beat",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "shrug_smile"
+      }
+     ],
+     "word_index": 109,
+     "word": "sticks.",
+     "word_frame": 2320,
+     "frame": 2384
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "cover_up_34L",
+     "note": "notebook closed, cover to us",
+     "at": "chest"
+    },
+    {
+     "id": "tinkerer",
+     "drawing": "lean_in_sniff",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_chartrand",
+     "kind": "source_tag",
+     "text": "Chartrand & Bargh, 1999",
+     "x": 80,
+     "y": 236,
+     "cap_px": 38,
+     "screen_fixed": true,
+     "from_cut": true
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "G10",
+    "type": "callback (the payoff, moved from the CTA)",
+    "drawn": "the first room's fish smell is still stuck to his plan: she holds her nose, he smells nothing",
+    "text": "MY 5-YEAR PLAN (the cover)",
+    "hold_s": 2.0,
+    "trigger_phrase": "sticks.",
+    "butt": "the hero's nose-blindness (and the theme: it sticks)",
+    "reactor": "tinkerer: pinched nose; hero: blank sniff, shrug, smile",
+    "strong": true,
+    "source_kind": "P",
+    "modern": false,
+    "carried": "",
+    "part": "",
+    "trigger_index": 109,
+    "trigger_frame": 2321
+   },
+   "device": "PAYOFF of the running gag; callback drawings from 4 (nose-pinch, shrug)",
+   "match": "Cover shows every mark so far; the nose-pinch is mum's drawing mirrored; the shrug is 4's.",
+   "leave_out": "Stink lines, green fog, flies (the faces carry it).",
+   "clear": "Faces y 420-800; cover y 690-1110; band holds bench.",
+   "choreo": "Three swaps; after the last, 60 f of calm hold (breath, the lamp flicker only): the voice's 1.2 s beat before the sincere turn.",
+   "big_poses": [
+    "hero holding the notebook up, cover to us",
+    "tinkerer leaning in and pinching her nose",
+    "hero sniffing the cover",
+    "hero shrug-smile (close)"
+   ],
+   "drawings": [
+    "NEW hero holding the cover up (close)",
+    "NEW tinkerer sniff + nose-pinch (mirror of mum's)",
+    "NEW hero cover sniff",
+    "NEW hero shrug smile close",
+    "NEW notebook cover all marks (drop, spritz, strip, ring)"
+   ],
+   "long_ok": null,
+   "colour_note": "",
+   "rhyme_ok": null,
+   "colour": "WORKSHOP AFTERNOON GOLD, a little deeper each shot; 22 the whiteboard's cream with a warm rim; 24 the lamp's amber.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the tinkerer (amber), rim on the cover's edge",
+   "first": 107,
+   "f0": 2301,
+   "f1": 2441,
+   "words": "It just sticks.",
+   "t0": 38.35,
+   "t1": 40.683,
+   "seconds": 2.33
+  },
+  {
+   "id": 25,
+   "cut": "So before you plan",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "cam": "PROFILE AT THE BENCH, the dusk window behind: he holds the closed notebook and looks at it, then lays it down",
+   "cam_key": "profile_dusk_page",
+   "idea": "Evening in the workshop: he sits at the bench in profile against the dusk window, holding the closed notebook in both ball hands, looking at it quietly, then lays it down on the bench.",
+   "place": "workshop (the bench by the window, dusk)",
+   "size": "medium: the hero chest-up in profile 480 px wide",
+   "angle": "eye level",
+   "view": "hero in profile facing right",
+   "seen": "Profile facing right at eye level: the hero at the bench, goggles up, pencil from behind his ear now in his ball hand, the closed notebook held in both ball hands at chest height, cover toward him; the window behind him dusk orange, the lamp warm above; the builders soft and small at the far end, still working.",
+   "reason": "Profile is the act at the face and hands (thinking about the plan); the dusk window behind is the quiet zone's colour.",
+   "top": "The dusk window and the lamp, y 210-560.",
+   "middle": "Hero face x 520, y 640 (300 px); the notebook in his hands x 740, y 860.",
+   "bottom": "The bench y 1000-1250; band holds bench.",
+   "eye": "his face, then the pencil over the clean page",
+   "faces": "hero: thoughtful, quiet.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     600,
+     760
+    ],
+    "note": "slow push"
+   },
+   "beats": [
+    {
+     "phrase": "plan",
+     "off": 1,
+     "kind": "swap",
+     "what": "he lays the notebook down flat on the bench, both ball hands on it (quiet, eased 12 f)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "lay_down"
+      }
+     ],
+     "word_index": 113,
+     "word": "plan",
+     "word_frame": 2478,
+     "frame": 2479
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "profile_bench_dusk",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "lead: no joke from 'So before you plan' to 'who you turn into'"
+   },
+   "device": "none (quiet)",
+   "match": "Dusk light carries 25-31.",
+   "leave_out": "Any joke, pop, label.",
+   "clear": "Face y 490-800; notebook y 760-960; band holds bench.",
+   "choreo": "One soft swap; breathing; the window light deepens 2 % over the shot.",
+   "big_poses": [
+    "hero profile at the bench holding the notebook",
+    "hero laying it down"
+   ],
+   "drawings": [
+    "NEW workshop window bench at dusk (profile set-up)",
+    "NEW hero profile holding the notebook",
+    "NEW hero laying it down"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the dusk window behind him (orange), the lamp above",
+   "first": 110,
+   "f0": 2441,
+   "f1": 2521,
+   "words": "So before you plan your next",
+   "t0": 40.683,
+   "t1": 42.017,
+   "seconds": 1.33
+  },
+  {
+   "id": 26,
+   "cut": "five years",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "cam": "TOP-DOWN ON THE COVER (WS_TOP): MY 5-YEAR PLAN under his ball hands, his face above looking down at it",
+   "cam_key": "ws_top_cover",
+   "idea": "Straight down on the closed notebook: MY 5-YEAR PLAN with every stain on it, under his ball hands, and his face above it looking down.",
+   "place": "workshop (WS_TOP, dusk)",
+   "size": "insert: the cover 640 px wide; his face at the top 300 px",
+   "angle": "top-down",
+   "view": "the cover square to the lens; hero's face from above, tipped down to it",
+   "seen": "Straight down: the kraft cover big in the middle, MY 5-YEAR PLAN in marker (cap 80 px), the fish-water stain, the pink spritz bloom, the brown mug ring, the blotter strip in the black elastic; his two ball hands resting on its corners; at the top of the frame his face from above looking down at it (curls, goggles, brows, the bridge of the nose, mouth), warm dusk light raking across the cover.",
+   "reason": "Insert top-down for the object that carries the plot; the number 'five years' is staged by the cover's own title (the only readable prop text), so the number has its picture.",
+   "top": "His face from above, x 540, y 380 (300 px).",
+   "middle": "The cover x 540, y 860 (640 x 860 px), title at y 720.",
+   "bottom": "The bench wood y 1180-1920; band holds wood.",
+   "eye": "the title, then his face",
+   "faces": "hero: quiet, looking down.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     540,
+     800
+    ],
+    "note": "slow push into the title"
+   },
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "top_face_down",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "notebook",
+     "drawing": "cover_all_marks_top",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone"
+   },
+   "device": "the number staged by the prop's title (MY 5-YEAR PLAN)",
+   "match": "The cover marks are exactly those of 24.",
+   "leave_out": "Any other text; any counter.",
+   "clear": "Face y 230-530; cover y 430-1290 (the title y 680-780; the cover's bottom edge at y 1290: nothing on it in the band)",
+   "choreo": "No beat (64 f): push only; the light rakes 1 % warmer.",
+   "drawings": [
+    "NEW notebook cover top-down, all marks",
+    "NEW hero face from above looking down (dusk)"
+   ],
+   "peak": null,
+   "big_poses": [],
+   "long_ok": null,
+   "colour_note": "",
+   "beats": [],
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the dusk window behind the lens side raking across the cover",
+   "first": 116,
+   "f0": 2521,
+   "f1": 2585,
+   "words": "five years,",
+   "t0": 42.017,
+   "t1": 43.083,
+   "seconds": 1.07
+  },
+  {
+   "id": 27,
+   "cut": "look at who's",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "cam": "EYE LEVEL, SLOW PULL ALONG THE BENCH: he looks up, and the people sitting next to him come into frame",
+   "cam_key": "eye_pull_bench",
+   "idea": "He looks up from the notebook and turns his head to the people sitting next to him on the bench: the planner and the tinkerer, working quietly in the dusk light.",
+   "place": "workshop (the bench, dusk)",
+   "size": "medium: the hero near-left chest-up 480 px; the planner and tinkerer in depth to the right 300-340 px",
+   "angle": "eye level",
+   "view": "hero three-quarter front-right turning his head right; builders three-quarter front-left, working",
+   "seen": "Eye level along the bench: the hero near-left, looking up from the notebook and turning his head to his right; beside him in depth the planner (marker behind his ear) sketching and the tinkerer (goggles) soldering, both warm in the lamp, both absorbed; the dusk window behind.",
+   "reason": "A slow pull widens the frame from him to the people next to him exactly as the line says 'look at who's sitting next to you' (the reveal is the camera's).",
+   "top": "The lamp and the dusk window, y 210-520.",
+   "middle": "Hero face x 340, y 640 (300 px); planner x 680, y 600; tinkerer x 880, y 640.",
+   "bottom": "The bench y 1000-1250; band holds bench.",
+   "eye": "his turning face, then the two working beside him",
+   "faces": "hero: quiet attention; builders: absorbed, kind.",
+   "camera": {
+    "move": "slow pull right",
+    "z0": 1.06,
+    "z1": 1.0,
+    "zoom_from": 1.06,
+    "zoom_to": 1.0,
+    "about": [
+     700,
+     700
+    ],
+    "note": "slow eased pull back and right to reveal the two beside him"
+   },
+   "beats": [
+    {
+     "phrase": "who's",
+     "off": 1,
+     "kind": "swap",
+     "what": "he turns his head to them (eyes first)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "turn_to_them"
+      }
+     ],
+     "word_index": 120,
+     "word": "who's",
+     "word_frame": 2599,
+     "frame": 2600
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "look_up_34R",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "builders",
+     "drawing": "dusk_working",
+     "note": "planner and tinkerer",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "sketched",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone"
+   },
+   "device": "none (quiet)",
+   "match": "The same three seats as 16.",
+   "leave_out": "Anyone performing for him.",
+   "clear": "Faces y 470-800; band holds bench.",
+   "choreo": "One head turn swap with a 6 f settle; slow camera.",
+   "big_poses": [
+    "hero turning to the people beside him"
+   ],
+   "drawings": [
+    "NEW bench along its length at dusk (eye level)",
+    "NEW hero head turn to them",
+    "NEW planner + tinkerer working at dusk"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the dusk window behind the builders, the lamp above",
+   "first": 118,
+   "f0": 2585,
+   "f1": 2693,
+   "words": "look at who's sitting next to you.",
+   "t0": 43.083,
+   "t1": 44.883,
+   "seconds": 1.8
+  },
+  {
+   "id": 28,
+   "cut": "They're already writing it",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "peak": "MAIN TURN (the moral picture, big from the cut)",
+   "cam": "HIGH OVER THE OPEN NOTEBOOK (WS_BENCH_HIGH): every room in its pages, and three hands adding to the newest page",
+   "cam_key": "ws_bench_high_pages",
+   "idea": "Over the open notebook: the pages show every room he has sat in (the fish blot, the perfume blot, the coffee ring, the sketches in other hands), and three ball hands, his among them, are adding to the newest page.",
+   "place": "workshop (WS_BENCH_HIGH, dusk)",
+   "size": "close: the open spread 900 px wide, filling the middle; faces at the top 240 px each",
+   "angle": "high (over the bench)",
+   "view": "the spread square-ish to the lens; the hero and the planner looking down from the top edge",
+   "seen": "From above the bench, big from the first frame: the notebook open wide, the visible pages showing in order the fish-water blot, the pink perfume bloom with the blotter strip, the brown mug ring, the planner's diagram, more sketches in three different hands, and the newest page being filled by three ball hands with pencils (the planner's, the tinkerer's and the hero's); at the top edge the hero's and the planner's faces looking down into it.",
+   "reason": "The main turn: the moral as one object. High over the page, big from the cut (crow lesson: the key moral picture is staged big from the start, never grown from small).",
+   "top": "The two faces looking down, y 240-520.",
+   "middle": "The open spread x 540, y 860 (900 x 620 px).",
+   "bottom": "The bench y 1180-1920; band holds wood.",
+   "eye": "the stains in order left to right, then the three hands writing",
+   "faces": "hero: quiet, moved; planner: absorbed.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.05,
+    "zoom_from": 1.0,
+    "zoom_to": 1.05,
+    "about": [
+     540,
+     860
+    ],
+    "note": "slow push into the newest page"
+   },
+   "beats": [
+    {
+     "phrase": "writing",
+     "off": 1,
+     "kind": "draw",
+     "what": "the three pencils add lines to the newest page together (write-on, quiet)",
+     "set": [
+      {
+       "id": "notebook",
+       "drawing": "spread_writing"
+      }
+     ],
+     "word_index": 127,
+     "word": "writing",
+     "word_frame": 2731,
+     "frame": 2732
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "high_face_down",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "planner",
+     "drawing": "high_face_down",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "notebook",
+     "drawing": "spread_all_rooms",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "full",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone; R5 is the running gag's sincere return, not a joke"
+   },
+   "device": "RUNNING GAG R5 (sincere): every room in the pages",
+   "match": "Every mark exactly as it was made: drop (3), spritz + strip (6), ring (15), diagram (17).",
+   "leave_out": "Readable words on the pages; any pop.",
+   "clear": "Faces y 240-520; spread y 550-1170; band holds wood.",
+   "choreo": "Write-on lines only; no pop; the lamp warms the page edges.",
+   "drawings": [
+    "NEW notebook spread with every room's mark + sketches in three hands",
+    "NEW three ball hands writing",
+    "NEW hero + planner faces from above at dusk"
+   ],
+   "big_poses": [],
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the two faces, the dusk window warm on the page edges",
+   "first": 125,
+   "f0": 2693,
+   "f1": 2793,
+   "words": "They're already writing it.",
+   "t0": 44.883,
+   "t1": 46.55,
+   "seconds": 1.67
+  },
+  {
+   "id": 29,
+   "cut": "Pick the ones who teach",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "cam": "OVER THE TINKERER'S SHOULDER, CLOSE: she guides his ball hand on the soldering iron; the glow lights his face",
+   "cam_key": "ots_teach_close",
+   "idea": "Over the tinkerer's shoulder: she guides his ball hand on the soldering iron, and the small glow of the solder lights his face as he gets it.",
+   "place": "workshop (the bench, the tinkerer's place, dusk)",
+   "size": "close: the hero's face and hands 560 px wide; the tinkerer's shoulder, cheek and goggles at the near left edge 380 px",
+   "angle": "eye level",
+   "view": "tinkerer three-quarter rear-left (cheek, ear, goggles strap, hair: never an egg); hero three-quarter front-left",
+   "seen": "Over the tinkerer's right shoulder: her goggles strap, short hair, ear and cheek at the near left edge, her ball hand over his on the soldering iron; the hero three-quarter front-left beyond, head bowed to the work, the tip's small orange glow and a curl of smoke lighting his face from below; the lamp rim on his curls; dusk window soft behind.",
+   "reason": "Over-the-shoulder is our way to put two people in a tall frame; her near, him lit: the teacher frames the learner.",
+   "top": "The lamp and dusk window, y 210-480.",
+   "middle": "Hero face x 640, y 640 (330 px); her cheek x 150, y 620.",
+   "bottom": "Their hands on the iron x 560, y 1000; bench to y 1250; band holds bench.",
+   "eye": "the glow, then his face",
+   "faces": "tinkerer: patient (profile edge); hero: concentrating, then a small smile as he gets it.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     600,
+     760
+    ],
+    "note": "slow push"
+   },
+   "beats": [
+    {
+     "phrase": "teach",
+     "off": 1,
+     "kind": "light",
+     "what": "the solder glow brightens and lights his face; his small smile (quiet, eased 12 f)",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "gets_it_smile"
+      }
+     ],
+     "word_index": 133,
+     "word": "teach",
+     "word_frame": 2844,
+     "frame": 2845
+    }
+   ],
+   "actors": [
+    {
+     "id": "tinkerer",
+     "drawing": "ots_guide",
+     "note": "",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "solder_learn",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "full",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone"
+   },
+   "device": "over-the-shoulder",
+   "match": "Her goggles and rust shirt as in 16-24.",
+   "leave_out": "Sparks flying (one glow only).",
+   "clear": "Faces y 470-820; hands y 900-1100; band holds bench.",
+   "choreo": "Light eased; one face swap; no pop.",
+   "big_poses": [
+    "tinkerer guiding from over the shoulder",
+    "hero learning at the iron"
+   ],
+   "drawings": [
+    "NEW tinkerer OTS three-quarter rear-left guiding",
+    "NEW hero at the iron, lit from below, small smile",
+    "NEW solder glow + smoke"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp and dusk window behind him; the solder glow from below as the key accent",
+   "first": 129,
+   "f0": 2793,
+   "f1": 2923,
+   "words": "Pick the ones who teach you something.",
+   "t0": 46.55,
+   "t1": 48.717,
+   "seconds": 2.17
+  },
+  {
+   "id": 30,
+   "cut": "Because you're not only",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "B",
+   "mood": "fm_street_blue_dusk",
+   "cam": "FROM THE WORKSHOP DOOR (WS_DOOR) looking out: he holds the warm door, across the blue street the grey cafe window",
+   "cam_key": "ws_door_street",
+   "idea": "At the workshop's open door, warm light behind him, he looks across the blue dusk street at the grey cafe window, where three figures sit small and still; he turns back in.",
+   "place": "street (from the workshop door, blue dusk; the same street as 10-11 from its other end)",
+   "size": "medium: the hero chest-up near-right 500 px wide in the doorway; the cafe window small across the street",
+   "angle": "eye level",
+   "view": "hero three-quarter front-left, head turned to look out, then back",
+   "seen": "From just inside the workshop door at eye level: the hero near-right three-quarter front-left holding the door frame, the workshop's gold spilling past him onto the pavement; across the blue-dusk street the cafe's rain-dark window with three small grey figures at their table (neutral, still; no faces needed at that size), a street lamp, the fish market's aqua awning far up the street on the left.",
+   "reason": "Two rooms in one frame: his choice is the depth between the warm near room and the grey far one. Eye level and no joke (the complainers are not mocked, just far).",
+   "top": "The street lamp and blue dusk sky, y 210-520.",
+   "middle": "Hero face x 720, y 640 (330 px); the cafe window x 300, y 640 (260 px wide).",
+   "bottom": "The gold spill on the pavement y 1000-1920; band holds pavement.",
+   "eye": "his face, along his look to the grey window, back to him",
+   "faces": "hero: calm, decided; he turns back toward the warm room.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.03,
+    "zoom_from": 1.0,
+    "zoom_to": 1.03,
+    "about": [
+     600,
+     700
+    ],
+    "note": "slow push"
+   },
+   "beats": [
+    {
+     "phrase": "company,",
+     "off": 1,
+     "kind": "swap",
+     "what": "he turns his head back toward the warm workshop (eyes first), calm",
+     "set": [
+      {
+       "id": "hero",
+       "drawing": "turn_back_in"
+      }
+     ],
+     "word_index": 141,
+     "word": "company,",
+     "word_frame": 2982,
+     "frame": 2983
+    }
+   ],
+   "actors": [
+    {
+     "id": "hero",
+     "drawing": "door_look_out",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "full",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone; the far cafe is neutral (no butt)"
+   },
+   "device": "two rooms in depth",
+   "match": "The cafe window and the fish market awning are the street's (B owns the street and the cafe).",
+   "leave_out": "Any mocking of the far figures; any sign text.",
+   "clear": "Face y 470-820; band holds the gold-lit pavement.",
+   "choreo": "One turn swap with a 6 f settle; slow camera.",
+   "big_poses": [
+    "hero in the doorway looking out, then turning back"
+   ],
+   "drawings": [
+    "NEW street from the workshop door at blue dusk (cafe window across, awning far left)",
+    "NEW hero in the doorway (look out, turn back)",
+    "NEW three far cafe figures (tiny, neutral)"
+   ],
+   "peak": null,
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the workshop's gold behind him spilling out, the blue dusk street beyond",
+   "first": 136,
+   "f0": 2923,
+   "f1": 3047,
+   "words": "Because you're not only picking company,",
+   "t0": 48.717,
+   "t1": 50.783,
+   "seconds": 2.07
+  },
+  {
+   "id": 31,
+   "cut": "you're picking who",
+   "section": "The advice: who is next to you (25-31)",
+   "batch": "C",
+   "mood": "fm_workshop_dusk",
+   "peak": "LAST FRAME (answers frame 1)",
+   "cam": "BENCH LEVEL AT THE NEAR END (WS_BENCH_LOW), answering frame 1: a newcomer clutches her notebook exactly as he once did; he slides her a pencil",
+   "cam_key": "ws_bench_low_newcomer",
+   "idea": "At the end of the bench a young woman sits stiffly, clutching her own notebook to her chest exactly as he did in the fish market; he, now one of the builders, slides a pencil across to her and smiles, and on 'turn' one of her hands leaves the notebook toward it.",
+   "place": "workshop (WS_BENCH_LOW, dusk, warmest frame)",
+   "size": "medium: the newcomer near-left chest-up 500 px wide; the hero behind-right leaning on the bench 440 px",
+   "angle": "low (bench level, as 16 and as frame 1)",
+   "view": "newcomer three-quarter front-right, rigid clutch (the frame-1 pose mirrored); hero three-quarter front-left, leaning in, offering the pencil",
+   "seen": "From bench level at the near end, big from the cut: the newcomer near-left (round glasses, short dark bob, teal cardigan) sitting stiff, elbows locked, both ball hands pressing a plain kraft notebook to her chest, chin tucked (the hero's frame-1 statue pose, mirrored); behind-right the hero in his builder look (goggles up, sleeves rolled, pencil behind the ear) leaning on the bench, sliding a pencil across the wood toward her with a ball hand, smiling; the lamp warm above, the dusk window behind, the builders soft in the background.",
+   "reason": "The last picture answers the first: the same low height and the same clutch, now on someone new, with the hero on the other side of it ('who you turn into'). Staged big from the cut.",
+   "top": "The lamp and the dusk window, y 210-500.",
+   "middle": "Newcomer face x 340, y 640 (320 px); hero face x 760, y 560 (260 px).",
+   "bottom": "The bench and the pencil sliding x 600, y 1150; her notebook y 820-1040; band holds bench front.",
+   "eye": "her clutch (the rhyme), then his offered pencil, then her hand",
+   "faces": "newcomer: stiff, unsure, then a small brave look; hero: warm, open smile.",
+   "camera": {
+    "move": "slow push",
+    "z0": 1.0,
+    "z1": 1.04,
+    "zoom_from": 1.0,
+    "zoom_to": 1.04,
+    "about": [
+     520,
+     760
+    ],
+    "note": "slow push to the end card"
+   },
+   "beats": [
+    {
+     "phrase": "turn",
+     "off": 1,
+     "kind": "swap",
+     "what": "one of her ball hands leaves the notebook and reaches toward the pencil (eased 12 f, sincere, no snap)",
+     "set": [
+      {
+       "id": "newcomer",
+       "drawing": "reach_pencil"
+      }
+     ],
+     "word_index": 146,
+     "word": "turn",
+     "word_frame": 3112,
+     "frame": 3113
+    }
+   ],
+   "actors": [
+    {
+     "id": "newcomer",
+     "drawing": "statue_clutch_34R_low",
+     "note": "the frame-1 pose mirrored",
+     "at": "chest"
+    },
+    {
+     "id": "hero",
+     "drawing": "offer_pencil_lean",
+     "note": "",
+     "at": "chest"
+    }
+   ],
+   "state": {
+    "notebook": "full",
+    "look": "builder"
+   },
+   "gag": {
+    "n": "none",
+    "type": "none, sincere",
+    "reason": "quiet zone; the callback to frame 1 is sincere"
+   },
+   "device": "first/last rhyme (frame 1's clutch and height)",
+   "match": "Frame 1: same lens height, same clutch drawing (mirrored, re-dressed); WS_BENCH_LOW as 16 and 18.",
+   "leave_out": "Any joke, any label, any CTA text (the card follows on 'Follow').",
+   "clear": "Faces y 400-800; notebook y 820-1040; pencil y 1130-1180; band holds bench front.",
+   "choreo": "The reach is the only beat; the shot runs to the card at 3189 (hard cut, no fade).",
+   "big_poses": [
+    "newcomer statue clutch (low three-quarter front-right)",
+    "newcomer reaching for the pencil",
+    "hero leaning on the bench offering a pencil"
+   ],
+   "drawings": [
+    "NEW newcomer statue clutch + reach (A's design)",
+    "NEW hero leaning offering a pencil (builder look)",
+    "NEW WS_BENCH_LOW dusk light state"
+   ],
+   "long_ok": null,
+   "colour_note": "",
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "QUIET: WORKSHOP EVENING, the window dusk orange behind, the lamp warmer, deeper shadows; 30 the street at blue dusk with the cafe window grey across the way and the workshop's gold spilling out; 31 the warmest frame of the video.",
+   "light": "depthlight recipe (crab shot-18): source behind the subject, glow, haze, rim, warm front fill; the lamp behind the hero and the dusk window behind both (the warmest frame)",
+   "first": 142,
+   "f0": 3047,
+   "f1": 3189,
+   "words": "you're picking who you turn into.",
+   "t0": 50.783,
+   "t1": 53.15,
+   "seconds": 2.37
+  },
+  {
+   "id": "end",
+   "cut": "Follow UNLEARN",
+   "section": "End card",
+   "batch": "-",
+   "mood": null,
+   "cam": "END CARD",
+   "cam_key": "end_card",
+   "idea": "The standard UNLEARN end card (scenelib.end_card).",
+   "place": "end_card",
+   "size": "card",
+   "angle": "card",
+   "view": "card",
+   "seen": "The standard card: host photo in the gold ring on dark teal, UNLEARN, FOLLOW FOR MORE STORIES LIKE THIS.",
+   "reason": "User rule: the channel card from the spoken 'Follow'.",
+   "top": "-",
+   "middle": "-",
+   "bottom": "-",
+   "eye": "-",
+   "faces": "host photo",
+   "camera": {
+    "move": "none",
+    "z0": 1.0,
+    "z1": 1.0,
+    "zoom_from": 1.0,
+    "zoom_to": 1.0,
+    "about": [
+     540,
+     960
+    ],
+    "note": "card"
+   },
+   "state": {},
+   "gag": {
+    "n": "none",
+    "type": "none, card",
+    "reason": "end card"
+   },
+   "device": "end card",
+   "match": "-",
+   "leave_out": "Captions (the CTA phrases are hidden from 3189).",
+   "clear": "card 0000",
+   "choreo": "Card whole on its first frame.",
+   "drawings": [],
+   "peak": null,
+   "big_poses": [],
+   "long_ok": null,
+   "colour_note": "",
+   "beats": [],
+   "actors": [],
+   "overlays": [],
+   "rhyme_ok": null,
+   "colour": "end card (dark teal, gold ring) - never graded",
+   "first": 148,
+   "f0": 3189,
+   "f1": 3348,
+   "words": "Follow UNLEARN for more like this.",
+   "t0": 53.15,
+   "t1": 55.8,
+   "seconds": 2.65
+  }
+ ]
+}
