@@ -24,6 +24,7 @@ POST_W = 250
 WARM = "#ffb45a"
 COLD_L = (.55, -.55, .62)             # the cold moonlit key from the upper right (in front of the crow)
 RD_WIN = (-1.0, -.25)                 # the rim on the crow from the window, at its left
+SNOW_CAP = 0.0                        # the kit's crown pad reads as a white beret at cover size: snow along the back instead
 
 # ---------------------------------------------------------------- the place
 def wall_and_snow():
@@ -46,8 +47,8 @@ def wall_and_snow():
         p.stroke([(x0, y), (x0 + 300, y - 14), (x0 + 700, y + 6)], 14, 6, "#dfe6fa", alpha=.35, blur=5, taper=(.3, .3))
         p.stroke([(x0, y + 16), (x0 + 300, y + 2), (x0 + 700, y + 22)], 12, 5, "#4a5684", alpha=.25, blur=6, taper=(.3, .3))
     x0, y0, x1, y1 = WIN
-    p.flat(poly([(x0 + 10, 1175), (x1 - 10, 1175), (x1 + 300, 1760), (x0 - 160, 1760)]), "#ffb868", alpha=.42, blur=60)
-    p.flat(poly([(x0 + 60, 1185), (x1 - 60, 1185), (x1 + 120, 1500), (x0 - 40, 1500)]), "#ffd8a0", alpha=.3, blur=40)
+    p.flat(poly([(x0 + 10, 1175), (x1 - 10, 1175), (x1 + 300, 1760), (x0 - 160, 1760)]), "#ffb868", alpha=.55, blur=60)
+    p.flat(poly([(x0 + 60, 1185), (x1 - 60, 1185), (x1 + 120, 1500), (x0 - 40, 1500)]), "#ffd8a0", alpha=.4, blur=40)
     # the glazing bars' shadows in the pool (the cross of the window laid on the snow)
     p.stroke([(600, 1185), (700, 1700)], 22, 40, "#4a4a80", alpha=.28, blur=14, taper=(0, 0))
     p.stroke([(x0 - 40, 1290), (x1 + 120, 1290)], 18, 22, "#4a4a80", alpha=.22, blur=14, taper=(0, 0))
@@ -147,6 +148,27 @@ def window_front():
              core=.05, ink=3, R=6)
     return p
 
+def fence():
+    """the garden fence running back from the crow's post to the left (it recedes: its lines lead to the crow), snow on the rails"""
+    p = Plane(); p.ink_k = .8
+    L = (.3, -.5, .7)
+    x_p = CROW[0] - 10 - POST_W / 2
+    def top(x): return 1290 + (1470 - 1290) * (x / x_p)        # picket tops
+    def bot(x): return 1560 + (2000 - 1560) * (x / x_p)
+    for rail in (.25, .7):
+        pts = [(-20, top(-20) + (bot(-20) - top(-20)) * rail), (x_p, top(x_p) + (bot(x_p) - top(x_p)) * rail)]
+        th0, th1 = 16, 30
+        p.stroke(pts, th0, th1, "#5a4a52", taper=(0, 0))
+    x = x_p - 40; k = 0
+    while x > -60:
+        w = 22 + 48 * (x / x_p)
+        t, b = top(x), bot(x)
+        sh = poly([(x - w / 2, t + w * .4), (x, t), (x + w / 2, t + w * .4), (x + w / 2, b), (x - w / 2, b)])
+        form(p, sh, "#6a5a5e", light=L, shade="#2a2438", core=.1, grad=.6, rim=RIM_GOLD, rim_dir=(-.4, -1), rim_px=3, ink=4 + 4 * x / x_p, R=w * .4)
+        p.flat(ellipse(x, t + w * .2, w * .62, w * .32), "#eef2fc", alpha=.95)
+        x -= w * 1.7; k += 1
+    return p
+
 # ---------------------------------------------------------------- the crow and its post
 def post_planes():
     x, y, ppu = CROW
@@ -183,15 +205,29 @@ def crow_planes():
     if cr.eye_xy is not None:
         ex, ey = cr.eye_xy; er = cr.eye_r
         q = Plane()
-        q.flat(ellipse(ex, ey, er * 1.5, er * 1.5), (1.0, .78, .42), alpha=.35, blur=er * .5)
-        q.stroke([(ex - er * 1.08 * math.cos(t), ey - er * 1.08 * math.sin(t)) for t in np.linspace(-.6, 1.9, 9)], er * .2, er * .12, RIM_GOLD,
+        q.flat(ellipse(ex, ey, er * 1.5, er * 1.5), (1.0, .78, .42), alpha=.5, blur=er * .5)
+        q.stroke([(ex - er * 1.08 * math.cos(t), ey - er * 1.08 * math.sin(t)) for t in np.linspace(-.6, 1.9, 9)], er * .26, er * .14, RIM_GOLD,
                  alpha=.95, taper=(.3, .3))
         q.flat(ellipse(ex - er * .3, ey - er * .12, er * .26, er * .2), "#ffffff", alpha=1.0)
-        lid = poly([(ex - er * 1.9, ey - er * .05), (ex - er * 1.4, ey - er * 1.9), (ex + er * 1.6, ey - er * 1.9), (ex + er * 1.5, ey - er * .75)])
-        q.flat(lid, "#16161f")
+        lid = spline([(ex - er * 1.8, ey - er * .02), (ex - er * 1.2, ey - er * 1.5), (ex + er * .6, ey - er * 1.9), (ex + er * 2.2, ey - er * 1.5),
+                      (ex + er * 1.2, ey - er * .8), (ex, ey - er * .42)], t=.4)
+        q.flat(lid, "#121219", blur=er * .12)
         q.stroke([(ex - er * 1.7, ey - er * .02), (ex + er * 1.45, ey - er * .78)], er * .32, er * .2, "#08080c", taper=(.1, .4))
         q.stroke([(ex - er * 1.5, ey - er * .3), (ex + er * 1.1, ey - er * 1.0)], er * .1, er * .06, RIM_GOLD, alpha=.6, taper=(.3, .3))
         q.flat(ellipse(ex + er * .3, ey + er * .32, er * .1, er * .08), "#ffe6b0", alpha=.8)
+        p = G.over(p, q)
+    # snow settled along the top of the back and wing (found from the crow's own outline), the crown left black
+    q = Plane(); al = p.a > .5
+    pts = []
+    for xx in range(int(x - 40), min(W - 1, int(x + 330)), 6):
+        ys = np.nonzero(al[int(y - 620):int(y - 60), xx])[0]
+        if len(ys): pts.append((xx, y - 620 + ys[0]))
+    pts = [pt for pt in pts if pt[1] > cr.eye_xy[1] + 140]          # only the back, not the head and crest
+    if len(pts) > 3:
+        r_ = np.random.default_rng(8)
+        top = [(px_, py_ - 10 - 6 * math.sin(i * .9)) for i, (px_, py_) in enumerate(pts)]
+        bot = [(px_, py_ + 14 + r_.uniform(0, 8)) for (px_, py_) in pts[::-1]]
+        form(q, spline(top + bot, t=.4), "#eef2fc", light=(.3, -.8, .5), shade="#8a96c0", core=.06, ink=5, R=10, rim="#ffd8a0", rim_dir=(-1, -.4), rim_px=4)
         p = G.over(p, q)
     return p, cr
 
@@ -223,6 +259,8 @@ def picture():
     bg = cv2.GaussianBlur(bg, (0, 0), 1.4)                  # a touch soft behind the crow
     post = post_planes()
     cp, cr = crow_planes()
+    fp = fence()
+    bg = D.compose([(fp, {})], base=bg)
     img = D.compose([(post, {}), (cp, {}), (cap_snow(), {})], base=bg)
     L = light()
     prm = G.grade_params(G.light_pass(img, L), 30.0)
