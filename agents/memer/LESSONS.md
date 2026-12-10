@@ -48,3 +48,9 @@ Add what worked and what failed after every job. Newest at the bottom.
 - Running gag built from the hero's own true body language (a bird's one-eye head tilt, "the lock-on") instead of a counter; its last return turns sincere ("eyes never left that door"), and the payoff is a person copying the pose. Lesson: for animal heroes, look for a true species behaviour first.
 - Fact trap: the viral "crows hold grudges for 17 years" is unpublished data that actually says the scolding FADED by 2023. Check the primary source behind every viral animal fact before it reaches a label.
 - Plants that pay off sincerely (the stone, the window, the fence composition) are not gags; list them apart so the Director draws them but nobody plays them for laughs.
+
+## 2026-12-10: fish_market meme plan (video/fish_market/meme_plan.md)
+- First motivational essay (no story): the gags live in the concrete half (fish market, perfume shop, complainers vs builders); from "So before you plan your next five years" on it is sincere. 9 gags + 1 CTA payoff.
+- Running gag built as a prop that ABSORBS each room (the hero's "MY 5-YEAR PLAN" notebook: fish drop, spritz, coffee ring, sketches). Lesson: for an essay, make the theme a carried object; its title plants the sincere line, its pages become the sincere picture, and the CTA calls back the first room.
+- Trio design by shared silhouette and light (complainers slump in grey, builders lean in under warm lamps) plus one constant hero colour (mustard) that clashes in one room and belongs in the other: the colour tells the story without labels.
+- Fact traps for self-help scripts: "average of the five people" (a saying) and "complaining shrinks your brain" (viral, unsourced) stay off screen; nose-blindness (olfactory adaptation) is true and carries the stink gag.
