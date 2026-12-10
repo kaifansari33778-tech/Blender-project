@@ -961,3 +961,13 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Snow and night skies fail the flat gate easily: wind ridges with lit face + cold lee shadow, mottle, contact shadows; gate the rendered part, not the preview.
 - Day/night time-lapses can flash: keep the night above ~45% of day brightness (fit in linear light).
 - Container restarts kill background agents: commit every 20 min, and resume agents with "continue where you left off".
+
+## fish_market (2026-12-10) - lessons
+- Keep the bake cache keyed on the shared cast file's hash too (B's cache keyed only on its own shot code, so A's torso change never reached B's parts until fixed).
+- Body framing: the shared cast's long torso reads as a "tube" unless every shot crops chest-up with the body running off the frame bottom. Gate this on the first sheet.
+- Blacks: a black point of .05 is not enough when the fitted gamma is below 1; measure luma p0.5 (<= 13) and the darkest 2% per channel (< 20) on rendered parts. A smooth toe with a floor, or a per-channel black level from the shot's darkest 2%, fixes brown, lifted blacks without black rows.
+- Continuity switches (e.g. rolled sleeves from shot 18 on) belong in the shared cast as a named argument from day one; three artists each improvising one led to flip-flopping.
+- A beat whose blend eases back toward 0 between two swaps makes the state fall back for frames (shot 14's sunbeam switched off). Pick the state per frame from the swap frames for on/off lighting.
+- Check the caption band on every artist sheet at the largest camera scale: hands, props and chins drifted into y 1290-1440 in 11 shots.
+- Red caption words need a cool or dark field behind them; red on a red-orange rug vanished.
+- Close-up beats (clam, sniff) ran the hero to 72-93% of frame width; accepted as close-up framing, flagged as a known weak point.
