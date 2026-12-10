@@ -519,6 +519,8 @@ S34_STONE = (680, 930)
 def _s34_build(revealed=False):
     bg = Plane(); cm = snow_top(bg, seed=34, ripples=15, k=.3, dents=prints_trail(980, 1100, 900, 1900, 4, size=(40, 24), seed=34))
     body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 0, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.6)
+    yr = np.clip((np.arange(H, dtype=np.float32)[:, None] - 1000) / 500, 0, 1) * np.ones((1, W), np.float32)
+    snow_mottle(bg, cm * yr, 344, k=.32, w=(.9, 1.0, .7))
     contact_of(bg, body.a, dx=3, dy=12, k=1.0, cm=cm)
     over(bg, body)
     lipm = np.clip(cv2.GaussianBlur(cv2.dilate(body.a, np.ones((9, 9), np.uint8)), (0, 0), 3) - body.a, 0, 1) * (np.roll(body.a, 14, axis=0) < .5)

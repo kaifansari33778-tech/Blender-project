@@ -1,0 +1,19 @@
+{
+ "f0": 3676,
+ "f1": 3784,
+ "frames": 108,
+ "ok": true,
+ "flags": {
+  "grey": false,
+  "nocap": false,
+  "grade": true
+ },
+ "inputs_mtime": 1796865521.9923964,
+ "seconds": 14.8,
+ "ms_per_frame": 137.41,
+ "failed_shots": [],
+ "cards": false,
+ "shots": [
+  38
+ ]
+}
