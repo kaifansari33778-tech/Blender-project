@@ -1051,7 +1051,12 @@ def cafe_table_low_set(far, front, L, seed=13):
     mottle(front, (-40, 1100, W + 40, 1260), (.84, .82, .84), k=.2, cells=(8, 2), seed=seed, clip=m.full())
     ed = poly([(-40, 1260), (W + 40, 1240), (W + 40, H + 40), (-40, H + 40)])
     em = front.grad(ed, [(0, "#8a7a68"), (.1, "#6e6052"), (1, "#5a4e44")], (0, 1240), (0, H)).full(); front.ink(ed, 7)
-    wood_grain(front, em, (-40, 1250, W + 40, H + 40), "#3e3228", n=10, seed=seed, vertical=False, alpha=.5)
+    wood_grain(front, em, (-40, 1250, W + 40, H + 40), "#3e3228", n=24, seed=seed, vertical=False, alpha=.55)
+    for x in (180, 520, 860):      # plank joints, lit on one side
+        front.stroke([(x, 1250), (x - 4, H + 40)], 5, 5, "#2e2620", alpha=.7, clip=em, taper=(0, 0)); front.stroke([(x + 6, 1250), (x + 2, H + 40)], 3, 3, "#a89480", alpha=.45, clip=em, taper=(0, 0))
+    for (x, y) in ((330, 1560), (720, 1760), (960, 1480)):
+        front.multiply(ellipse(x, y, 26, 12), (.55, .48, .44), alpha=.8, blur=2, clip=em); front.stroke([(x - 70, y - 20), (x - 20, y - 16), (x + 30, y - 18), (x + 80, y - 24)], 2, 2, "#3e3228", alpha=.5, clip=em)
+    front.multiply(box_(-40, 1250, W + 40, H + 40), (.7, .66, .64), alpha=1.0, clip=em * np.clip((np.arange(H)[:, None] - 1350) / 600.0, 0, 1) * np.ones((1, W)))
     for y in (1420, 1640, 1860): front.stroke([(-40, y), (W + 40, y - 8)], 5, 5, "#3a3028", alpha=.6, clip=em, taper=(0, 0))
     mottle(front, (-40, 1240, W + 40, H), (.8, .8, .84), k=.25, cells=(8, 6), seed=seed + 1, clip=em)
     front.multiply(box_(-40, 1240, W + 40, 1330), (.6, .56, .58), alpha=.6, blur=20, clip=em)
@@ -1064,12 +1069,14 @@ def cafe_high_set(far, front, L, seed=14, sun=0.0):
     """shot 14: from up by the window looking down: grey floor tiles, the round table (centre 540, 820), the rain light, the sill
     edge along the top. The sunbeam state is painted by the shot (a warm shaft over this plate)."""
     far.flat(box_(-40, -40, W + 40, H + 40), CAFE["floor"])
-    for i in range(-2, 14):
-        for j in range(-2, 22):
-            x, y = i * 110 + (j % 2) * 0, j * 110
-            if (i + j) % 2: far.flat(box_(x, y, x + 110, y + 110), mix(CAFE["floor"], "#8a8e96", .5))
+    for i in range(-1, 7):        # large, low-contrast tiles (lead gate: the small checker was busy)
+        for j in range(-1, 11):
+            x, y = i * 200 - 60, j * 200 - 80
+            if (i + j) % 2: far.flat(box_(x, y, x + 200, y + 200), mix(CAFE["floor"], "#8a8e96", .2))
+            far.stroke([(x, y), (x + 200, y)], 2, 2, mix(CAFE["floor"], "#2a2c32", .4), alpha=.5, taper=(0, 0))
+            far.stroke([(x, y), (x, y + 200)], 2, 2, mix(CAFE["floor"], "#2a2c32", .4), alpha=.5, taper=(0, 0))
     mottle(far, (-40, -40, W + 40, H + 40), (.8, .82, .86), k=.25, cells=(7, 10), seed=seed)
-    far.multiply(ellipse(540, 900, 600, 700), (.75, .76, .82), alpha=.0)
+    far.multiply(box_(-40, -40, W + 40, H + 40), (.7, .72, .78), alpha=1.0, clip=np.clip(np.hypot((np.arange(W)[None, :] - 540) / 700.0, (np.arange(H)[:, None] - 1000) / 1100.0), 0, 1) ** 1.5)   # falloff
     round_table(far, 540, 1100, 430, 250, col=PAL().get("cafe_table", "#9a8a78"), L=L, edge=26, seed=seed)
     tm = rast(ellipse(540, 820, 360, 300)).full()
     for (x, y, h) in ((420, 760, 80), (660, 740, 76), (560, 940, 80)):

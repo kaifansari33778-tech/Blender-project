@@ -13,7 +13,7 @@ import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import cast_B as B
-from cast_B import D, Plane, form, ellipse, spline, poly, rast, mix, INK, Cam, v3, unit, ease, ease_out, ease_in, lerp, C3, Mask, box_
+from cast_B import rot_pts, D, Plane, form, ellipse, spline, poly, rast, mix, INK, Cam, v3, unit, ease, ease_out, ease_in, lerp, C3, Mask, box_
 
 W, H = 1080, 1920
 ROOT = os.path.dirname(HERE)
@@ -690,26 +690,27 @@ def shoes(p, x, y, r, L, n=2, gap=.5, col="#3a3034"):
 def _s11_build(tug=False, part="all"):
     far, front = Plane(), Plane(); B.street_high_set(far, front, S11_L, seed=11)
     hero, fm, a1 = Plane(), Plane(), Plane(); hero.ink_k = 1.0
-    Cm = CC(); hx, hy, r = 540, 640, 112
+    Cm = CC(); hx, hy, r = 540, 600, 158      # closer (lead gate): all three big and overlapping
     st_ = 1.0 if tug else 0.0
-    lh = (hx - 205 - 40 * st_, hy + 190 - 25 * st_); rh = (hx + 205 + 40 * st_, hy + 190 - 25 * st_)
+    lh = (hx - 235 - 30 * st_, hy + 235 - 25 * st_); rh = (hx + 235 + 30 * st_, hy + 235 - 25 * st_)
     glare_l = H_(eyes="squint", mouth="grit", brows="angry", look=(.5, 0)); glare_r = H_(eyes="squint", mouth="grit", brows="angry", look=(-.5, 0))
     if part in ("all", "fm"):
-        t = Plane(); fx, fy = 215 - 25 * st_, 610
-        shoes(t, fx + 10, fy + 108 * 5.2, 108, S11_L)
-        Cm.fishmonger(t, fx, fy, 108, 40, -14, glare_l, S11_L, S11_RD, ink=12, bottom=5.0,
-                      arms=[dict(sh="near", hand=(lh[0] - 30, lh[1] + 4), bend=-.1, hr=108 * .3), dict(sh="far", hand=(lh[0] - 45, lh[1] + 34), bend=.15, hr=108 * .3)])
-        B.CC().over(fm, lean_plane(t, -9 - 6 * st_, fx, fy + 520))
+        t = Plane(); fx, fy = 225 - 15 * st_, 600
+        shoes(t, fx + 10, fy + 150 * 5.2, 150, S11_L)
+        Cm.fishmonger(t, fx, fy, 150, 40, -14, glare_l, S11_L, S11_RD, ink=12, bottom=5.0,
+                      arms=[dict(sh="near", hand=(lh[0] - 30, lh[1] + 4), bend=-.1, hr=150 * .3), dict(sh="far", hand=(lh[0] - 45, lh[1] + 34), bend=.15, hr=150 * .3)])
+        B.CC().over(fm, lean_plane(t, -9 - 6 * st_, fx, fy + 720))
     if part in ("all", "a1"):
-        t = Plane(); ax, ay = 868 + 25 * st_, 615
-        shoes(t, ax - 10, ay + 100 * 5.2, 100, S11_L)
-        person("assistant", t, ax, ay, 100, -40, -14, glare_r, S11_L, S11_RD, which=1, bottom=5.0,
-               arms=[dict(sh="near", hand=(rh[0] + 30, rh[1] + 4), bend=.1, hr=100 * .3), dict(sh="far", hand=(rh[0] + 45, rh[1] + 34), bend=-.15, hr=100 * .3)])
-        B.CC().over(a1, lean_plane(t, 9 + 6 * st_, ax, ay + 520))
+        t = Plane(); ax, ay = 860 + 15 * st_, 610
+        shoes(t, ax - 10, ay + 140 * 5.2, 140, S11_L)
+        person("assistant", t, ax, ay, 140, -40, -14, glare_r, S11_L, S11_RD, which=1, bottom=5.0,
+               arms=[dict(sh="near", hand=(rh[0] + 30, rh[1] + 4), bend=.1, hr=140 * .3), dict(sh="far", hand=(rh[0] + 45, rh[1] + 34), bend=-.15, hr=140 * .3)])
+        cloth_model(t, S11_L, seed=4)
+        B.CC().over(a1, lean_plane(t, 9 + 6 * st_, ax, ay + 720))
     if part in ("all", "hero"):
         shoes(hero, hx, hy + r * 5.4, r, S11_L, gap=.75)
         def chin_nb(p):
-            nb_on(p, hx, hy + r * 1.05, 150, 0, S11_L, S11_RD, "spritz", persp=(0, .2))
+            nb_on(p, hx, hy + r * 1.05, 200, 0, S11_L, S11_RD, "spritz", persp=(0, .2))
         Cm.hero(hero, hx, hy, r, 0, -12, H_(eyes="half", lid=.45, mouth="flat", brows="sad", look=(0, -.2)), S11_L, S11_RD, ink=12, bottom=5.2, w=1.1,
                 shrug=.3 + .3 * st_, face=chin_nb,
                 arms=[dict(sh="left", hand=lh, bend=-.05 * (1 - st_), hr=r * .3), dict(sh="right", hand=rh, bend=.05 * (1 - st_), hr=r * .3)])
@@ -721,6 +722,18 @@ def _s11_build(tug=False, part="all"):
         sh_[:1150] *= np.linspace(0, 1, 1150)[:, None] ** 4
         far.multiply(Mask(np.clip(sh_ * .55, 0, 1), 0, 0), (.42, .36, .5))
     rng = np.random.default_rng(11)
+    # road detail below the kerb (lead gate: the lower third was one dark field): asphalt speckle, a drain, a manhole, leaves, lane paint
+    road = rast(box_(-40, 1340, W + 40, H + 40)).full()
+    for _ in range(900):
+        x, y = rng.uniform(-20, W + 20), rng.uniform(1345, H); r_ = rng.uniform(1.5, 4)
+        far.flat(ellipse(x, y, r_, r_ * .7), "#ffffff" if rng.random() < .5 else "#14121c", alpha=rng.uniform(.06, .16), clip=road)
+    far.flat(box_(230, 1346, 400, 1392), "#2a2630"); far.ink(box_(230, 1346, 400, 1392), 4)
+    for k in range(7): far.stroke([(246 + k * 22, 1352), (246 + k * 22, 1386)], 5, 5, "#6a6476", taper=(0, 0))
+    form(far, ellipse(780, 1760, 150, 46), "#3a3644", light=S11_L, ink=5, R=20, flat=.5)
+    for k in range(-3, 4): far.stroke([(780 + k * 34 - 12, 1730), (780 + k * 34 + 12, 1790)], 3, 3, "#5a5668", alpha=.8, clip=rast(ellipse(780, 1760, 140, 40)).full(), taper=(0, 0))
+    for (x, y, a) in ((120, 1480, 20), (640, 1420, -40), (980, 1690, 60), (420, 1860, 10)):
+        q = rot_pts([(x - 22, y), (x, y - 12), (x + 22, y), (x, y + 12)], a, x, y); far.flat(poly(q), "#c8783a"); far.ink(poly(q), 2)
+    far.flat(box_(-40, 1600, 140, 1640), "#e8e4d8", alpha=.75); far.flat(box_(960, 1600, W + 40, 1640), "#e8e4d8", alpha=.75)
     for (x, y, rx, col) in ((260, 1520, 180, "#9fe0e4"), (820, 1600, 200, "#ffc0cc"), (520, 1780, 150, "#ffd8a8")):
         far.add(ellipse(x, y, rx * .8, rx * .16), col, alpha=.35, blur=14)
         far.stroke([(x - rx * .5, y), (x + rx * .5, y + 4)], 3, 2, col, alpha=.5, taper=(.3, .3))
@@ -774,11 +787,11 @@ def trio(planes, poses, L, rd, sun=0.0):
         person("complainer", planes[nm], ps["x"], ps["y"], ps["r"], ps["yaw"], ps.get("pitch", 0), H_(**ps["spec"]), L, rd, which=nm,
                standin_col={"roller": "#8e959c", "sigher": "#9a9ca2", "scroller": "#6e7352"}[nm], arms=ps.get("arms", ()), **kw)
         if sun > 0:
-            pl = planes[nm]; pl.add(Mask(np.clip(pl.a, 0, 1), 0, 0), "#ffc070", alpha=.35 * sun)
+            pl = planes[nm]; pl.add(Mask(np.clip(pl.a, 0, 1), 0, 0), "#ffc070", alpha=.14 * sun)   # warm tint only: faces keep their contrast
 
 def cafe_Lp(L, occl, win=(300, 380), cold=1.0, sun=0.0, extra=()):
     g = [(win[0], win[1], 600, (.82, .9, 1.0), .35 * cold), (win[0], win[1], 220, (.92, .96, 1), .25 * cold)] + list(extra)
-    if sun > 0: g += [(win[0], win[1], 700, (1, .78, .45), .6 * sun), (win[0], win[1], 240, (1, .92, .7), .5 * sun)]
+    if sun > 0: g += [(win[0], win[1], 700, (1, .78, .45), .3 * sun), (win[0], win[1], 240, (1, .92, .7), .25 * sun)]
     return lit(L, glows=g, haze=[(150, 900, "#c8d4dc", .08)], bloom=(.82, .25, (.9, .95, 1)), sat=.86, vig_col=(.08, .09, .12),
                motes=dict(box=(80, 200, 1000, 1000), n=25, seed=12, col="#e8eef4"))
 
@@ -796,7 +809,7 @@ def _s12_build(turn=False, part="all"):
                  roller=dict(x=520, y=690, r=124, yaw=55 if turn else -50, pitch=4, spec=stare if turn else dict(flat_, look=(-.5, 0)), kw=dict(bottom=3.9)))
     if part in ("all", "trio"): trio(P, poses, S12_L, S12_RD)
     if part in ("all", "hero"):
-        hx, hy, r = 770, 860, 215      # chest-up (lead gate); the notebook held low, below the caption band
+        hx, hy, r = 715, 860, 215      # chest-up (lead gate); the notebook held low, below the caption band
         def nb(p): nb_on(p, hx - 40, hy + 790, 250, 4, S12_L, S12_RD, "spritz", persp=(0, .3))
         Cm.hero(hero, hx, hy, r, -24, -4, H_(eyes="wide", mouth="o", brows="up", look=(-.25, 0)), S12_L, S12_RD, ink=14, bottom=5.0, w=1.15, shrug=.65, prop=nb,
                 arms=[dict(sh="left", hand=(hx - 200, hy + 860), bend=-.15, hr=r * .28), dict(sh="right", hand=(hx + 130, hy + 870), bend=.15, hr=r * .28)])
@@ -853,8 +866,9 @@ def _s13_build(show=False, part="all"):
                     arms=[dict(sh="near", hand=(640, 1030), bend=-.5, hr=152 * .3), dict(sh="far", hand=(800, 1010), bend=.5, hr=152 * .3)], kw=dict(bottom=6.5)))
     if part in ("all", "trio"): trio(P, poses, S13_L, S13_RD)
     if part in ("all", "hero"):
-        t = Plane(); Cm.hero(t, 540, 860, 225, 118, 4, H_(eyes="open", look=(.4, 0)), S13_L, S13_RD, ink=14, bottom=7.0, w=1.2)
-        B.CC().over(hero, shift_plane(t, -470, 0))      # drawn in the middle and moved to the edge (A's curls fail near the frame edge)
+        t = Plane(); Cm.hero(t, 540, 900, 230, 62, 4, H_(eyes="open", mouth="flat", brows="skeptic", look=(.7, -.1)), S13_L, S13_RD, ink=14, bottom=6.0, w=1.15)
+        face_fill(t, 540, 900, 230, k=.22)
+        B.CC().over(hero, shift_plane(t, -400, 0))      # over the shoulder: his cheek, eye and nose toward the trio (lead gate)      # drawn in the middle and moved to the edge (A's curls fail near the frame edge)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
     Lp = cafe_Lp(S13_L, occl, win=(540, 300), extra=[(560, 380, 160, (.75, .9, 1), .4 if show else .15)])
     layers = [(far, dict(blur=2.6)), (P["scroller"], dict(blur=1.0)), (P["sigher"], dict(blur=.5)), (P["roller"], {}), (front, {}), (hero, dict(blur=1.2))]
@@ -894,7 +908,7 @@ def _s14_build(sun=0.0, faces="flat", tug=0, part="all"):
     Cm = CC()
     if sun > 0:      # the gold shaft through the window across the table and the floor
         beam = poly([(-200, -100), (520, -100), (1000, 1500), (180, 1700)])
-        far.add(beam, "#ffcf80", alpha=.38 * sun, blur=30)
+        far.add(beam, "#ffcf80", alpha=.3 * sun, blur=30)
         far.add(ellipse(560, 820, 330, 260), "#ffe0a0", alpha=.35 * sun, blur=40)
     if faces == "flat":
         sp = dict(eyes="half", lid=.5, mouth="frown", brows="sad", look=(0, -.4))
@@ -915,7 +929,7 @@ def _s14_build(sun=0.0, faces="flat", tug=0, part="all"):
             Cm.notebook(p, q, S14_L, S14_RD, state="spritz", view="spread", ink=7)
         Cm.hero(hero, hx, hy, r, 0, -30, H_(eyes="open", mouth="smile" if sun > .5 else "flat", brows="up", look=(0, -.4)), S14_L, S14_RD, ink=13,
                 bottom=3.6, w=1.15, prop=nb, arms=[dict(sh="left", hand=(395, 1250), bend=-.1, hr=r * .28), dict(sh="right", hand=(690, 1250), bend=.1, hr=r * .28)])
-        if sun > 0: hero.add(Mask(np.clip(hero.a, 0, 1), 0, 0), "#ffc070", alpha=.25 * sun)
+        if sun > 0: hero.add(Mask(np.clip(hero.a, 0, 1), 0, 0), "#ffc070", alpha=.12 * sun)
         face_fill(hero, hx, hy, r)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
     Lp = cafe_Lp(S14_L, occl, win=(200, -60), sun=sun)
@@ -1005,6 +1019,23 @@ def _s15_set(far, front, L, ox, seed=15):
         pts = [(x - ox, y + 10 * math.sin(x / 260.0 + j)) for x in range(-200 + (ox // 40) * 40, ox + W + 240, 40)]
         front.stroke(pts, 2, 2, "#3e3228", alpha=.35, clip=em, taper=(0, 0))
     front.multiply(box_(-40, 1290, W + 40, 1360), (.6, .56, .58), alpha=.6, blur=14, clip=em)
+    for k in range(12):          # knots, world-fixed
+        x = (k * 233 + 90) % 2592 - ox; y = 1480 + (k * 137) % 380
+        if -60 < x < W + 60 and not any(a_ - 20 < x + ox < b_ + 20 for (a_, b_) in ((736, 776), (1492, 1532))):
+            front.multiply(ellipse(x, y, 24, 10), (.55, .48, .44), alpha=.8, blur=2, clip=em)
+            front.stroke([(x - 70, y - 16), (x - 20, y - 13), (x + 30, y - 14), (x + 80, y - 20)], 2, 2, "#3e3228", alpha=.5, clip=em)
+    front.multiply(box_(-40, 1290, W + 40, H + 40), (.72, .68, .66), alpha=1.0, clip=em * np.clip((np.arange(H)[:, None] - 1450) / 500.0, 0, 1) * np.ones((1, W)))
+    def umbrella(x, col, ang):      # a wet folded umbrella leaning on the table front, a drip pool at its tip
+        q = rot_pts([(x - 26, 1300), (x + 26, 1300), (x + 10, 1820), (x - 10, 1820)], ang, x, 1820)
+        form(front, poly(q), col, light=L, ink=6, R=14)
+        h = rot_pts([(x, 1300), (x, 1230)], ang, x, 1820); front.stroke([h[0], h[1], (h[1][0] + 40, h[1][1] - 10), (h[1][0] + 50, h[1][1] + 30)], 9, 9, "#3a2a20", taper=(0, 0))
+        front.add(ellipse(x, 1860, 90, 16), "#c8d4e0", alpha=.35, blur=4); front.stroke([(x - 60, 1860), (x + 50, 1862)], 2, 2, "#ffffff", alpha=.5)
+    for (wx, col, ang) in ((480, "#3a4a6a", -8), (1220, "#6a2a34", 7), (2330, "#2a4a44", -6)):
+        if -100 < wx - ox < W + 100: umbrella(wx - ox, col, ang)
+    bx = 1000 - ox
+    if -200 < bx < W + 200:     # a shopping bag slumped against the front
+        bag = poly([(bx - 90, 1600), (bx + 90, 1610), (bx + 110, 1860), (bx - 110, 1860)]); form(front, bag, "#b8a890", light=L, ink=6, R=20)
+        front.stroke([(bx - 50, 1605), (bx - 40, 1540), (bx + 40, 1540), (bx + 50, 1608)], 6, 6, "#4a3a2a", taper=(0, 0))
     for (x, y, h, c) in ((600, 1240, 120, "#c4c8cc"), (1360, 1228, 112, "#b8bcc0"), (1530, 1250, 106, "#c8ccd0")):
         x -= ox
         if -150 < x < W + 150:
@@ -1041,7 +1072,7 @@ def _s15_build(ox=0, sigh=False, part="all"):
             B.mug(p, hx - 205, 1206, 108, col="#c4c8cc", L=S15_L, ink=5)
         Cm.hero(hero, hx, hy + 20, r, 25, 12, spec, S15_L, S15_RD, ink=13, bottom=5.5, w=1.15, hunch=.6,
                 arms=[dict(sh="near", hand=(hx + 130, hy + 205), bend=.4, hr=r * .32, before_head=False)], prop=None)
-        Cm.scarf_roll(hero, hx, hy + 20 + r * .28, r, 25, S15_L, S15_RD, "#8e9096", ink=12)
+        Cm.scarf_roll(hero, hx, hy + 20 + r * .6, r * .92, 25, S15_L, S15_RD, "#8e9096", ink=12)
         face_fill(hero, hx, hy + 20, r)
         nb(front)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
