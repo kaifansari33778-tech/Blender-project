@@ -25,7 +25,8 @@ import numpy as np, skia
 
 W, H = 1080, 1920
 FPS = 60
-FONT_PATH = r"C:\Windows\Fonts\ARLRDBD.TTF"
+import os as _os
+FONT_PATH = r"C:\Windows\Fonts\ARLRDBD.TTF" if _os.path.exists(r"C:\Windows\Fonts\ARLRDBD.TTF") else _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..", "..", "assets", "fonts", "ARLRDBD.TTF")
 CREAM, INKC, INK = "#fbf3dc", "#0c090b", "#392d34"
 GOLD, GOLD_D, RED, PLATE, PAPER, PAPER_D = "#ffe08a", "#e9c46a", "#d0282e", "#1d1418", "#efe0b8", "#c9b184"
 GREEN = "#5fae4a"
