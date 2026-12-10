@@ -382,6 +382,29 @@ def shot39(c, f, st):
 S40_FLARE = 3925
 S40_L, S40_RD = (.2, -.2, .95), (.3, -.95, 0)
 
+def face_form(fig, hx, hy, r, lit=(.62, -.78), warm="#ffb060"):
+    """form on a big close ball face: a soft ambient tone so it is never paper white, the core shadow on the side away from the window
+    (lower left), a warm lift where the window light lands, and the window's warm rim along the lit edge (inside the head only)"""
+    disc = rast(ellipse(hx, hy, r, r)).full()
+    rgb = fig.rgb / np.clip(fig.a, 1e-4, None)[..., None]
+    skin = ((rgb.min(axis=2) > .62) & (fig.a > .9)).astype(np.uint8) * (disc > .5)
+    skin = cv2.morphologyEx(skin.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))
+    cs, _ = cv2.findContours(skin, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    skin = np.zeros_like(skin); cv2.drawContours(skin, cs, -1, 1, -1)          # the eyes and brows inside the face count as face
+    head = cv2.GaussianBlur(skin.astype(np.float32), (0, 0), 1.5) * np.clip(fig.a, 0, 1)
+    lx, ly = lit
+    fig.multiply(ellipse(hx, hy, r * 1.1, r * 1.1), "#e2d8d0", alpha=.55, clip=head)
+    fig.multiply(ellipse(hx - lx * r * .7, hy - ly * r * .62, r * 1.0, r * .95), "#8e8078", alpha=.62, blur=r * .3, clip=head)
+    fig.multiply(ellipse(hx - lx * r * .95, hy - ly * r * .85, r * .8, r * .7), "#7a6a64", alpha=.45, blur=r * .2, clip=head)
+    fig.add(ellipse(hx + lx * r * .45, hy + ly * r * .42, r * .55, r * .45), "#ffdcb0", alpha=.35, blur=r * .25, clip=head)
+    sk = head.astype(np.float32)
+    M = np.float32([[1, 0, -lx * 30], [0, 1, -ly * 30]])
+    ring = np.clip(sk - cv2.warpAffine(sk, M, (W, H)), 0, 1)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    rad = np.clip((np.hypot(xx - hx, yy - hy) / r - .78) / .12, 0, 1)       # only the outer edge of the ball (not under the hat brim)
+    ring = cv2.GaussianBlur(ring, (0, 0), 5) * head * rad
+    fig.add(Mask(ring, 0, 0), warm, alpha=.95)
+
 def _s40_build(flare=0):
     L, rd, rimc = S40_L, S40_RD, K_RIM
     bg = Plane(KIT["wall_sh"]); kitchen_wall(bg, L, seed=40)
@@ -391,6 +414,15 @@ def _s40_build(flare=0):
     else:
         sp = dict(eyes="open", lid=.24, brows="sad", mouth="flat", look=(-.15, -.1), mouth_lat=-30, tilt=-6)
     C.holder_fig(fig, hx, hy, r, -18, -10, sp, L, rd, rimc, ink=20, bottom=3.5, hunch=.4, collar_up=True)
+    face_form(fig, hx, hy, r, warm="#ffa048")
+    yy = np.arange(H, dtype=np.float32)[:, None]; xx = np.arange(W, dtype=np.float32)[None, :]
+    rgb_ = fig.rgb / np.clip(fig.a, 1e-4, None)[..., None]
+    scarf = cv2.GaussianBlur((rgb_.min(axis=2) > .35).astype(np.float32), (0, 0), 1.2) * np.clip(fig.a, 0, 1) * np.clip((yy - 1480) / 80, 0, 1)
+    ramp = (np.clip((yy - 1480) / 440, 0, 1) * .55 + np.clip((xx - 380) / 240, 0, 1) * .3) * np.ones((1, W), np.float32)
+    fig.multiply(Mask((ramp * scarf).astype(np.float32), 0, 0), "#6e6a74")      # the scarf end turning away into shadow
+    coat = np.clip(fig.a, 0, 1) * (rgb_.max(axis=2) < .55) * (rgb_.min(axis=2) < .3) * np.clip((yy - 1400) / 60, 0, 1)
+    fig.add(ellipse(900, 1600, 220, 320, rot=-20), "#8a6a50", alpha=.45, blur=90, clip=coat)           # the window light on the coat front
+    fig.stroke([(700, 1560), (780, 1700), (820, 1940)], 14, 6, "#05060a", alpha=.5, clip=coat, taper=(.6, .2), blur=6)    # a fold
     D.silhouette_rim(fig, (.3, -.95), rimc, width=20, k=.85)
     # the replay reflected small in both eyes (a tiny grey thrower, or a warm flash on the flare)
     for sg in (-1, 1):
@@ -408,7 +440,7 @@ def _s40_build(flare=0):
     return [(bg, dict(blur=8.0)), (fig, {})], Lp, fig.a.copy()
 
 def _s40_states():
-    return U.step_states("s40", _s40_build, {"still": dict(flare=0), "flare": dict(flare=1)}, deps=(_s40_build, replay_figure, pool), v=2, median=36.0, ref="still")
+    return U.step_states("s40", _s40_build, {"still": dict(flare=0), "flare": dict(flare=1)}, deps=(_s40_build, replay_figure, pool, face_form), v=3, median=36.0, ref="still")
 
 def shot40(c, f, st):
     S = _s40_states()

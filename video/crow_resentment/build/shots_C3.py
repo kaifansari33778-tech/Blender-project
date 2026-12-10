@@ -109,6 +109,9 @@ def dead_crow(ppu, view_yaw, view_pitch, head_to, rot=0.0, rd_final=(0, -1), L=(
     q = warp_plane(p, M)
     return q, dict(head=head_to, M=M, cam=cam, cr=cr)
 
+def info_km(body):
+    return body.a.copy()
+
 def crow_pt(info, P):
     """screen point of a crow-frame point after the placement"""
     x, y = info["cam"].pt(info["cr"]._W(P))
@@ -127,13 +130,30 @@ def _amask(fn):
 
 SNOW_SH, SNOW_WARM = "#8ea6c8", "#ffcf8e"
 
-def snow_mottle(p, cm, seed, k=.3, w=(.6, .8, .45), shade=SNOW_SH, lift="#ffeed8", scales=((4, 7, 40), (11, 18, 14), (26, 40, 5))):
+def snow_mottle(p, cm, seed, k=.3, w=(.6, 1.0, .7), shade=SNOW_SH, lift="#ffeed8", scales=((4, 7, 40), (11, 18, 14), (26, 40, 5))):
     """two or three octaves of soft paint variation (cold hollows / warm lifts) so no stretch of snow is one flat colour"""
     for i, (cx, cy, bl) in enumerate(scales):
         n = (_noise((H, W), (cy, cx), seed + 11 * i, bl) - .5) * 2
         kk = k * w[i]
         p.multiply(Mask(np.clip(n, 0, 1) * kk * cm, 0, 0), shade)
         p.add(Mask(np.clip(-n, 0, 1) * kk * .55 * cm, 0, 0), lift)
+
+def ridges(p, cm, box, n, r, shade=SNOW_SH, warm=SNOW_WARM, grow=0.0, h_rng=(34, 70), w_rng=(220, 480)):
+    """wind ridges in the snow, each a form: lit face toward the low sun (up-frame), a warm dawn line on the crest, a crisp cold-blue lee
+    fading down-frame. grow: how much bigger they get toward the bottom of box (perspective)"""
+    x0, y0, x1, y1 = box
+    for i in range(n):
+        u = (i + r.uniform(.15, .85)) / n
+        y = y0 + (y1 - y0) * u
+        g = 1 + grow * u
+        cx, w, h = r.uniform(x0, x1), r.uniform(*w_rng) * g, r.uniform(*h_rng) * g
+        ph, amp, tilt = r.uniform(0, 6.28), r.uniform(8, 24) * g, r.uniform(-.12, .12)
+        pts = [(x, y + amp * math.sin(ph + (x - cx) / w * 2.0) + h * .6 * ((x - cx) / w) ** 2 + tilt * (x - cx)) for x in np.linspace(cx - w, cx + w, 13)]
+        lee(p, pts, h, shade, r.uniform(.5, .7), cm)
+        p.add(_amask(lambda t: t.stroke([(x, yy - h * .35) for x, yy in pts], h * .6, h * .3, "#000000", taper=(.5, .5))), "#fffaf2", alpha=.45,
+              blur=h * .3, clip=cm)
+        p.stroke(pts, max(3, h * .13), max(1.5, h * .05), warm, alpha=.85, clip=cm, taper=(.45, .45), blur=1.5)
+        p.stroke([(x, yy - h * .06) for x, yy in pts], max(1.5, h * .05), 1, "#ffffff", alpha=.8, clip=cm, taper=(.5, .5))
 
 def snow_top(p, box=(0, 0, W, H), seed=0, far="#d4dde9", lit="#f2f1ee", shade=SNOW_SH, warm=SNOW_WARM, ripples=11, dents=(), k=.32,
              sparkle=150):
@@ -146,16 +166,7 @@ def snow_top(p, box=(0, 0, W, H), seed=0, far="#d4dde9", lit="#f2f1ee", shade=SN
                (0, y0), (0, y1))
     cm = m.full()
     snow_mottle(p, cm, seed, k=k, shade=shade)
-    for i in range(ripples):
-        y = y0 + (y1 - y0) * (i + r.uniform(.15, .85)) / ripples
-        cx, w, h = r.uniform(x0, x1), r.uniform(220, 480), r.uniform(34, 70)
-        ph, amp, tilt = r.uniform(0, 6.28), r.uniform(8, 24), r.uniform(-.12, .12)
-        pts = [(x, y + amp * math.sin(ph + (x - cx) / w * 2.0) + h * .6 * ((x - cx) / w) ** 2 + tilt * (x - cx)) for x in np.linspace(cx - w, cx + w, 13)]
-        lee(p, pts, h, shade, r.uniform(.5, .7), cm)
-        p.add(_amask(lambda t: t.stroke([(x, yy - h * .35) for x, yy in pts], h * .6, h * .3, "#000000", taper=(.5, .5))), "#fffaf2", alpha=.45,
-              blur=h * .3, clip=cm)
-        p.stroke(pts, max(3, h * .13), max(1.5, h * .05), warm, alpha=.85, clip=cm, taper=(.45, .45), blur=1.5)
-        p.stroke([(x, yy - h * .06) for x, yy in pts], max(1.5, h * .05), 1, "#ffffff", alpha=.8, clip=cm, taper=(.5, .5))
+    ridges(p, cm, box, ripples, r, shade, warm)
     for (dx, dy, rx, ry, rot) in dents:           # old prints softened by the night's snow
         a = math.radians(rot)
         p.multiply(ellipse(dx, dy, rx, ry, rot=rot), shade, alpha=.18, blur=ry * .3, clip=cm)
@@ -299,46 +310,60 @@ def post_cap_close(p, x, ytop, w, L, rd, rim, grooves=True, seed=35):
 # ============================================================================================== SHOT 31
 # high and wide over the frozen yard at dawn: hoarfrost on everything, icicles on the gutter, the crow a still black shape on its post;
 # on 'frozen' the first weak sun reaches the fence top and the crow (a thin pale-gold rim)
-S31_CAM = dict(eye=(-.4, 2.7, -1.6), target=(2.6, 2.0, 14.0), f=1050, cy=460)     # high behind the post: crow at (423, 891) ~150 px, house above
-S31_L = (-.2, -.5, .85)
+S31_CAM = dict(eye=(-.2, 1.62, -2.2), target=(7.0, 2.6, 14.0), f=560, cy=900)     # level with the post top: the house small at the left
+S31_CROW = dict(cx=700, cy=1196, ppu=112)        # the crow big at the right of the frame, its feet on the cap (anchor = its feet)
+S31_POST = (710, 1160, 330)                      # cap centre x, cap top y, cap width
 
 def _s31_cam():
     return CC.Yard.cam_at(S31_CAM["eye"], S31_CAM["target"], f=S31_CAM["f"], cy=S31_CAM["cy"])
 
 def _s31_bg():
     cam = _s31_cam()
-    bg, r = yard_plane(cam, "frozen_morning", stone="under_snow")
-    icicles(bg, cam, S31_L)
+    bg, r = yard_plane(cam, "frozen_morning", blur=2.5, stone="under_snow", skip=("post", "fence", "oak"))
+    sm = snow_mask_of(bg.rgb, r["occl"], horizon=960)
+    snow_dress(bg, sm, 310, horizon=990, k=.3, drifts=10, dents=prints_trail(330, 1010, 250, 1900, 8, size=(26, 9), seed=31, wob=22))
+    snow_mottle(bg, np.ones((H, W), np.float32), 311, k=.12)
+    snow_mottle(bg, cv2.GaussianBlur(1 - np.clip(r["occl"], 0, 1).astype(np.float32), (0, 0), 6), 312, k=.32, shade="#7a90b4", lift="#ffe8d0")
+    icicles(bg, cam, (-.2, -.5, .85))
     return bg, r
 
+def s31_crow(sun):
+    """the crow on the cap: thin, frosted, hunched against the cold, three-quarter front, its eye half shut; returns (plane, crow, cam)"""
+    cr = CC.Crow(pose="hunch", cond="frost_thin", frost=.85, eyes="half", head_yaw=14, head_pitch=14, snow_cap=0.0, seed=31)
+    cam = CC.crow_cam(32, 4, S31_CROW["cx"], S31_CROW["cy"], S31_CROW["ppu"], anchor=(0, 0, 0))
+    p = Plane()
+    rd = U_rd((S31_CROW["cx"], S31_CROW["cy"] - 300), (426, 787))
+    cr.paint(p, cam, L=(-.25, -.5, .6), rd=(rd[0], rd[1], 0), ink=9, rim=CC.RIM_GOLD if sun > .5 else CC.RIM_SILVER, rim_k=.5 + .8 * sun)
+    if sun > .5: D.silhouette_rim(p, rd, "#ffd890", width=10, k=.9)
+    # hoarfrost on every upper edge (crown, nape, shoulders, the wing tops): a thin pale crust along the top of each form
+    a = p.a
+    top = np.clip(a - np.roll(a, 9, axis=0), 0, 1) * a
+    top = cv2.GaussianBlur(top, (0, 0), 1.6)
+    fr = Plane(); fr.rgb = np.ones((H, W, 3), np.float32) * np.array([.92, .95, 1.0], np.float32) * top[..., None] * .8; fr.a = top * .8
+    over(p, fr)
+    return p, cr, cam
+
 def _s31_build(sun=0.0):
-    cam = _s31_cam()
     bg, r = _memo("s31bg", _s31_bg)
     sx, sy = r["sun"]
-    fig = Plane()
-    an = CC.Yard.crow_anchor(cam)
-    rim = CC.RIM_SILVER if sun < .5 else CC.RIM_GOLD
-    cr = CC.Crow(pose="hunch", cond="frost_thin", frost=.7, head_yaw=-10, head_pitch=6, snow_cap=0.0, seed=31)
-    rd = U_rd(an["feet"], (sx, sy))
-    cr.paint(fig, cam, L=(-.2, -.4, .9), rd=rd, ink=4.5, rim=rim, rim_k=.25 + .9 * sun, M=an["M"])
-    if sun > .5:      # the first thin sun line along the fence top (the rails catch it)
-        ln = Plane()
-        for z in (CC.FENCE_Z,):
-            for xa, xb in ((-6.0, -.3), (-.1, 1.8), (2.0, 9.0)):
-                a = cam.pt((xa, 1.07, z)); b = cam.pt((xb, 1.07, z))
-                ln.stroke([a, b], 3.0, 3.0, "#ffe0a8", alpha=.8, taper=(0, 0))
-        fig.rgb = fig.rgb + ln.rgb * (1 - fig.a[..., None]); fig.a = np.maximum(fig.a, ln.a * .8)
-    k = .25 + .45 * sun
-    Lp = dict(sun=(sx, sy), glow=[(820, 320, 700, (1, .86, .74), k, 1.4), (sx, sy, 260, (1, .92, .8), .3 * sun + .05, 1.8)],
-              haze=[(500, 1300, "#f4d8c8", .1)], bloom=(.82, .3, (1, .9, .78)), vig=.16, vig_col=(.12, .12, .16), sat=.9)
-    return [(bg, {}), (fig, {})], Lp, None
+    near = Plane()
+    px, pyt, pw = S31_POST
+    post_cap_close(near, px, pyt, pw, (.35, -.45, .65), U_rd((px, pyt), (sx, sy)), CC.RIM_GOLD, grooves=False, seed=31)
+    contact(near, px + 10, pyt + 60, 120, 18, k=.6)
+    fig, cr, cam = s31_crow(sun)
+    km = fig.a.copy()
+    over(near, fig)
+    k = .3 + .5 * sun
+    Lp = dict(sun=(sx, sy), glow=[(sx, sy, 520, (1, .84, .6), k, 1.3), (sx, sy, 140, (1, .94, .8), .2 + .5 * sun, 2.0)],
+              haze=[(700, 1150, "#f6d8c0", .14 + .08 * sun)], bloom=(.8, .3 + .2 * sun, (1, .9, .74)), vig=.18, vig_col=(.12, .12, .16), sat=.92)
+    return [(bg, {}), (near, {})], Lp, near.a.copy(), km
 
 def U_rd(a, b):
     d = np.array(b, float) - np.array(a, float); d /= (np.linalg.norm(d) + 1e-9); return (float(d[0]), float(d[1]))
 
 def _s31_states():
-    return U.step_states("s31", _s31_build, {"dawn": dict(sun=0.0), "sun": dict(sun=1.0)}, deps=(_s31_build, _s31_bg, icicles, yard_plane, _s31_cam),
-                         v=2, median=72.0, ref="sun", extra=CC_SRC, fixed=(.03, 1.45))
+    return U.step_states("s31", _s31_build, {"dawn": dict(sun=0.0), "sun": dict(sun=1.0)},
+                         deps=(_s31_build, _s31_bg, s31_crow, icicles, yard_plane, _s31_cam, post_cap_close) + SNOW_DEPS, v=3, keep=.85, median=72.0, ref="sun", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot31(c, f, st):
     S = _s31_states()
@@ -349,6 +374,8 @@ def shot31(c, f, st):
         C.put(c, S["dawn"])
         if s > .01: C.put(c, S["sun"], alpha=min(1.0, s))
         glitter(c, f, (0, 1000, W, 1920), n=50, seed=31, k=.5 + .5 * min(1, gl))
+        glitter(c, f, (560, 1160, 880, 1290), n=14, seed=311, k=.6, size=(1.5, 3.5))          # the frost on the cap
+        breath_fog(c, 492, 800, ((f - 2870) % 96) / 70.0, scale=.55, dirx=-1.0)             # a faint breath from the beak: still alive
 
 
 # ============================================================================================== SHOT 32
@@ -419,33 +446,43 @@ S33_WING = (620, 905)
 
 def _s33_bg():
     cam = CC.Yard.cam_at(S33_CAM["eye"], S33_CAM["target"], f=S33_CAM["f"])
-    return yard_plane(cam, "frozen_morning", blur=5.0, stone=None, skip=("post",))
+    bg, r = yard_plane(cam, "frozen_morning", blur=5.0, stone=None, skip=("post",))
+    snow_mottle(bg, np.ones((H, W), np.float32), 330, k=.17)
+    return bg, r
 
 def _s33_build():
     bg, r = _memo("s33bg", _s33_bg)
     sx, sy = r["sun"]
     near = Plane()
     # the snow it lies in (a soft drift rising toward the lens)
-    near.flat(spline([(-60, 1020), (200, 1000), (520, 1030), (860, 1000), (1140, 1020), (1140, 2000), (-60, 2000)], t=.5), "#e6ecf4", alpha=1.0)
-    snow_field(near, seed=33, box=(0, 1000, W, H), n=10, sparkle=90)
-    near.a = np.clip(rast(spline([(-60, 1020), (200, 1000), (520, 1030), (860, 1000), (1140, 1020), (1140, 2000), (-60, 2000)], t=.5)).full(), 0, 1)
-    near.rgb *= near.a[..., None]
+    nshape = spline([(-60, 1020), (200, 1000), (520, 1030), (860, 1000), (1140, 1020), (1140, 2000), (-60, 2000)], t=.5)
+    near.grad(nshape, [(0, "#dfe4ee"), (1, "#f0eeec")], (0, 1000), (0, 1920))
+    ncm = rast(nshape).full()
+    snow_dress(near, ncm, 33, horizon=1000, k=.3, drifts=7, dents=prints_trail(900, 1030, 1000, 1500, 4, size=(40, 14), seed=33))
     body, info = dead_crow(72, 60, 22, S33_HEAD, rot=-4, rd_final=U_rd(S33_HEAD, (sx, sy)), L=(.1, -.5, .85), rim=CC.RIM_GOLD, rim_k=.7)
-    sh = Plane(); sh.flat(ellipse(600, 1040, 380, 40), "#7a8aa4", alpha=.6, blur=14)
-    over(near, sh); over(near, body)
-    lip = Plane()       # the lip of snow in front, hiding the bottom of the body
-    lip.flat(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 2000), (-60, 2000)], t=.5), "#eef2f8")
-    lip.flat(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 1110), (-60, 1130)], t=.5), "#ffffff", alpha=.6, blur=6)
-    snow_field(lip, seed=331, box=(0, 1100, W, H), n=8, sparkle=60)
-    lm = rast(spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 2000), (-60, 2000)], t=.5)).full()
+    contact(near, 600, 1048, 380, 34, k=1.0, cm=ncm)
+    over(near, body)
+    lip = Plane()       # the lip of snow in front, hiding the bottom of the body: its lit crest catches the dawn, its face toward us cold
+    lshape = spline([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080), (1140, 2000), (-60, 2000)], t=.5)
+    lip.grad(lshape, [(0, "#b8c8de"), (.12, "#d2dcea"), (.5, "#e4e8ee"), (1, "#efedea")], (0, 1060), (0, 1920))
+    lm = rast(lshape).full()
+    snow_mottle(lip, lm, 331, k=.26)
+    ridges(lip, lm, (-100, 1160, W + 100, 1900), 8, np.random.default_rng(332), grow=1.6, h_rng=(20, 40), w_rng=(220, 420))
+    rr = np.random.default_rng(333)
+    for _ in range(120):
+        x, y = rr.uniform(0, W), rr.uniform(1100, H); q = rr.uniform(1.5, 3.5) * (y - 1000) / 900
+        lip.add(ellipse(x, y, q, q), "#ffffff", alpha=rr.uniform(.5, 1), clip=lm)
+    lip.stroke([(-60, 1100), (160, 1060), (420, 1090), (700, 1050), (1140, 1080)], 7, 4, SNOW_WARM, alpha=.85, blur=1.5, taper=(0, 0))
+    lip.stroke([(-60, 1104), (160, 1064), (420, 1094), (700, 1054), (1140, 1084)], 3, 2, "#ffffff", alpha=.8, taper=(0, 0))
     lip.rgb *= lm[..., None]; lip.a = lm
+    km = body.a * (1 - lm)
     over(near, lip)
     Lp = dict(sun=(sx, sy), glow=[(sx, sy, 520, (1, .88, .72), .4, 1.5), (720, 520, 200, (1, .78, .45), .25, 1.6)],
               haze=[(600, 1050, "#f4dcc8", .12)], bloom=(.82, .3, (1, .9, .78)), vig=.18, vig_col=(.12, .12, .16), sat=.9)
-    return [(bg, {}), (near, {})], Lp, near.a.copy()
+    return [(bg, {}), (near, {})], Lp, near.a.copy(), km
 
 def _s33_states():
-    return U.step_states("s33", _s33_build, {"body": dict()}, deps=(_s33_build, _s33_bg, dead_crow, snow_field, yard_plane), v=1, median=70.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
+    return U.step_states("s33", _s33_build, {"body": dict()}, deps=(_s33_build, _s33_bg, dead_crow, yard_plane) + SNOW_DEPS, v=2, median=70.0, ref="body", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot33(c, f, st):
     S = _s33_states()
@@ -469,17 +506,22 @@ def shot33(c, f, st):
 S34_STONE = (680, 930)
 
 def _s34_build(revealed=False):
-    bg = Plane(); snow_field(bg, seed=34)
-    body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 0, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.5)
-    sh = Plane(); sh.flat(ellipse(640, 560, 560, 110, rot=-14), "#8a9cb4", alpha=.45, blur=30)
-    over(bg, sh); over(bg, body)
+    bg = Plane(); cm = snow_top(bg, seed=34, ripples=15, k=.3, dents=prints_trail(980, 1100, 900, 1900, 4, size=(40, 24), seed=34))
+    body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 0, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.6)
+    contact(bg, 560, 600, 520, 80, rot=-14, k=.9, cm=cm)
+    over(bg, body)
     sx, sy = S34_STONE
+    contact(bg, sx + 14, sy + 40, 150, 54, k=1.0, cm=cm)
+    bg.add(ellipse(sx - 10, sy - 90, 150, 30), SNOW_WARM, alpha=.4, blur=14, clip=cm)        # the dawn catching the snow lip up-frame of it
     st_ = Plane()
-    st_.flat(ellipse(sx + 16, sy + 24, 150, 70), "#8a9cb4", alpha=.5, blur=18)
     CC.stone(st_, sx, sy, 120, (-.2, -.6, .78), (0, -1), ink=7, rot=-18, view="top", rim=CC.RIM_GOLD)
     if not revealed:        # the low mound of snow over it
-        form(st_, ellipse(sx, sy - 6, 168, 116, rot=-10), "#eef2f8", light=(-.2, -.6, .78), shade="#aab8cc", core=.1, grad=.6, ink=0, R=60)
-        st_.flat(ellipse(sx + 30, sy + 40, 150, 60, rot=-10), "#9cb0c8", alpha=.3, blur=24)
+        st_.flat(ellipse(sx, sy - 6, 210, 150, rot=-10), "#eeeff0", blur=26)
+        st_.flat(ellipse(sx, sy - 4, 172, 124, rot=-10), "#eeeff0", blur=8)
+        mm = st_.a.copy()
+        st_.multiply(ellipse(sx + 26, sy + 44, 170, 74, rot=-10), "#8ea6c8", alpha=.6, blur=30, clip=mm)
+        st_.add(ellipse(sx - 20, sy - 50, 120, 46, rot=-10), "#fff6e8", alpha=.6, blur=20, clip=mm)
+        st_.stroke([(sx - 140, sy - 60), (sx - 60, sy - 108), (sx + 40, sy - 118), (sx + 130, sy - 80)], 6, 3, SNOW_WARM, alpha=.8, blur=2, taper=(.4, .4))
         for k in range(40):
             r = np.random.default_rng(340 + k)
             st_.flat(ellipse(sx + r.uniform(-130, 130), sy + r.uniform(-90, 80), 2, 2), "#ffffff", alpha=.9)
@@ -494,10 +536,10 @@ def _s34_build(revealed=False):
     over(bg, st_)
     Lp = dict(sun=(540, -400), glow=[(540, -200, 1100, (1, .9, .78), .3, 1.6), (sx, sy, 300, (1, .9, .7), .12 if revealed else .0, 1.8)],
               haze=[], bloom=(.86, .25, (1, .94, .84)), vig=.2, vig_col=(.1, .11, .16), sat=.92)
-    return [(bg, {})], Lp, None
+    return [(bg, {})], Lp, None, info_km(body)
 
 def _s34_states():
-    return U.step_states("s34", _s34_build, {"mound": dict(), "clean": dict(revealed=True)}, deps=(_s34_build, dead_crow, snow_field), v=1,
+    return U.step_states("s34", _s34_build, {"mound": dict(), "clean": dict(revealed=True)}, deps=(_s34_build, dead_crow) + SNOW_DEPS, v=2,
                          median=74.0, ref="mound", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot34(c, f, st):
@@ -529,7 +571,11 @@ S35_CAM = dict(eye=(-.2, 2.25, -1.25), target=(3.6, 1.15, 14.0), f=1050)     # t
 
 def _s35_bg():
     cam = CC.Yard.cam_at(S35_CAM["eye"], S35_CAM["target"], f=S35_CAM["f"])
-    return yard_plane(cam, "frozen_morning", blur=6.0, stone="under_snow", skip=("post",))
+    bg, r = yard_plane(cam, "frozen_morning", blur=6.0, stone="under_snow", skip=("post",))
+    sm = snow_mask_of(bg.rgb, r["occl"], horizon=700)
+    snow_dress(bg, sm, 350, horizon=900, k=.25, drifts=8)
+    snow_mottle(bg, np.ones((H, W), np.float32), 351, k=.12)
+    return bg, r
 
 def _s35_build():
     bg, r = _memo("s35bg", _s35_bg)
@@ -538,16 +584,23 @@ def _s35_build():
     near = Plane()
     post_cap_close(near, 730, 820, 560, (-.1, -.5, .86), rd, CC.RIM_GOLD)
     eye = Plane()       # the crow's head lying in the snow at the lower left, eye closed (the same drawing as 34, nearer)
-    eye.flat(spline([(-60, 1540), (200, 1500), (380, 1580), (400, 2000), (-60, 2000)], t=.5), "#e8eef6")
+    eshape = spline([(-60, 1540), (200, 1500), (400, 1540), (560, 1620), (640, 2000), (-60, 2000)], t=.5)
+    eye.grad(eshape, [(0, "#d4dcea"), (1, "#eeeceb")], (0, 1500), (0, 1920))
+    ecm = rast(eshape).full()
+    snow_mottle(eye, ecm, 352, k=.25)
+    ridges(eye, ecm, (-60, 1560, 420, 1900), 4, np.random.default_rng(353), h_rng=(20, 34), w_rng=(120, 200))
+    eye.stroke([(-60, 1540), (200, 1500), (400, 1540), (560, 1620)], 6, 3, SNOW_WARM, alpha=.85, blur=1.5, taper=(0, .6))
     body, info = dead_crow(100, 0, 89.9, (250, 1660), flip=True, head=(0, 0, 0), rot=135, feet=False, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
+    contact(eye, 260, 1720, 150, 50, rot=-40, k=.9, cm=ecm)
     over(eye, body)
+    km = body.a.copy()
     em = eye.a.copy()
-    Lp = dict(sun=(sx, sy), glow=[(sx, sy, 620, (1, .88, .72), .4, 1.5)], haze=[(300, 900, "#f4dcc8", .1)], bloom=(.82, .3, (1, .9, .78)),
+    Lp = dict(sun=(sx, sy), glow=[(sx, sy, 620, (1, .88, .72), .4, 1.5)], haze=[(300, 1000, "#f4dcc8", .16)], bloom=(.82, .3, (1, .9, .78)),
               vig=.2, vig_col=(.12, .12, .16), sat=.92)
-    return [(bg, {}), (eye, dict(blur=2.0)), (near, {})], Lp, np.clip(near.a + em, 0, 1)
+    return [(bg, {}), (eye, dict(blur=2.0)), (near, {})], Lp, np.clip(near.a + em, 0, 1), km * (1 - near.a)
 
 def _s35_states():
-    return U.step_states("s35", _s35_build, {"cap": dict()}, deps=(_s35_build, _s35_bg, post_cap_close, dead_crow, yard_plane), v=1,
+    return U.step_states("s35", _s35_build, {"cap": dict()}, deps=(_s35_build, _s35_bg, post_cap_close, dead_crow, yard_plane) + SNOW_DEPS, v=2,
                          median=58.0, ref="cap", extra=CC_SRC, fixed=(.03, 1.45))
 
 def shot35(c, f, st):
@@ -682,22 +735,130 @@ def window_family(p, cam, lean=0.0, laugh=True):
     p.flat(poly(q), "#ffffff", alpha=.08, clip=wm)                                              # the glass
 
 # ============================================================================================== SHOT 44
+# pushed in from the stake-out (same eye, a long lens): the lit window fills half the frame width, the family at their table inside it,
+# laughing; the snowy sill and the dark snowy yard edge across the foreground
+S44_CAM = dict(eye=(.62, 2.02, -.92), target=(3.5, 1.5, 14.0), f=4400, cy=760)
+S44_INSET = .085                     # the window frame's width in world units (the glass inside it)
+
+def _s44_cam():
+    return CC.Yard.cam_at(S44_CAM["eye"], S44_CAM["target"], f=S44_CAM["f"], cy=S44_CAM["cy"])
+
+def glass_quad(cam, inset=S44_INSET):
+    x0, x1, y0, y1 = CC.WINDOW; z = CC.HOUSE_Z - .02
+    return [cam.pt((x0 + inset, y1 - inset, z)), cam.pt((x1 - inset, y1 - inset, z)), cam.pt((x1 - inset, y0 + inset, z)), cam.pt((x0 + inset, y0 + inset, z))]
+
+def interior(lean=0.0):
+    """the room behind the window as its own little picture (1080 x 787, the glass's shape): warm wall and lamp, mum, the boy and dad
+    chest-up round the table, laughing (lean 1: heads thrown back, mouths wide), the table edge with the cocoa mug"""
+    IH = 787
+    L, rd = (.5, -.45, .75), (.75, -.65)
+    p = Plane()
+    form(p, poly([(-60, -60), (1140, -60), (1140, IH + 60), (-60, IH + 60)]), "#d89a5a", light=L, shade="#6a3a20", core=-.6, grad=.6, ink=0, R=500)
+    p.add(ellipse(900, 60, 360, 260), "#ffe0a0", alpha=.55, blur=120)                                   # the lamp's pool on the wall
+    form(p, poly([(60, 120), (300, 120), (300, 300), (60, 300)]), "#8a5a3a", light=L, shade="#3a2010", core=.1, ink=6, R=10)   # a picture
+    p.flat(poly([(80, 140), (280, 140), (280, 280), (80, 280)]), "#e8c890", alpha=.9)
+    p.flat(spline([(90, 260), (150, 200), (200, 240), (270, 190), (270, 270), (90, 270)], t=.4), "#7a9a6a", alpha=.9)
+    fig = Plane()
+    sp = dict(eyes="happy", mouth="laugh" if lean > .5 else "smile", brows="up")
+    tb = -12 if lean > .5 else 0
+    C.person(fig, "mum", 170, 470 + tb, 150, 28, 4 + tb, dict(sp), L, rd, H_RIM, ink=9, bottom=6)
+    C.person(fig, "dad", 790, 450 + tb, 160, -22, 4 + tb, dict(sp), L, rd, H_RIM, ink=9, bottom=6)
+    D.silhouette_rim(fig, rd, H_RIM, width=6, k=.7)
+    over(p, fig)
+    boy = Plane()
+    CC.boy(boy, 420, 520 + tb, 140, 10, 4 + tb, CC.BSPEC(eyes="happy", mouth="laugh" if lean > .5 else "smile", brows="up"), L, rd, ink=9, bottom=6,
+           cap=False, jumper=True)
+    D.silhouette_rim(boy, rd, H_RIM, width=6, k=.7)
+    over(p, boy)
+    form(p, poly([(-60, 680), (1140, 680), (1140, IH + 60), (-60, IH + 60)]), "#9a6238", light=L, shade="#4a2614", core=-.5, grad=.7, ink=8, R=200)
+    form(p, poly([(560, 600), (650, 600), (645, 690), (565, 690)]), "#c84a3a", light=L, shade="#5a1a10", core=.1, grad=.6, ink=6, R=14)
+    form(p, ellipse(605, 600, 45, 12), "#6a3a1a", light=L, shade="#2a1208", core=.1, ink=5, R=8)
+    form(p, ellipse(860, 740, 150, 36), "#f4ece0", light=L, shade="#9a8a78", core=.1, ink=6, R=20)
+    p.rgb = np.clip(p.rgb, 0, None)
+    return p, IH
+
+def warp_into(src, IH, quad):
+    """perspective-warp a W x IH picture into a screen quad (tl, tr, br, bl), clipped to it"""
+    M = cv2.getPerspectiveTransform(np.float32([(0, 0), (W, 0), (W, IH), (0, IH)]), np.float32(quad))
+    q = Plane()
+    q.rgb = cv2.warpPerspective(src.rgb[:IH], M, (W, H), flags=cv2.INTER_AREA, borderValue=0)
+    q.a = cv2.warpPerspective(src.a[:IH], M, (W, H), flags=cv2.INTER_AREA, borderValue=0)
+    m = rast(poly(quad)).full()
+    q.rgb *= m[..., None]; q.a *= m
+    return q
+
 def _s44_bg():
-    bg, r = yard_plane(STAKE, "winter_night", stone="under_snow", feeder=True)
+    cam = _s44_cam()
+    bg, r = yard_plane(cam, "winter_night", stone="under_snow", feeder=True)
+    oc = np.clip(r["occl"], 0, 1)
+    snow_mottle(bg, np.ones((H, W), np.float32), 440, k=.24, shade="#3a5a8a", lift="#5a7ab0")
+    bg.rgb *= np.array([.86, 1.0, .98], np.float32)          # night slate-blue, never lavender: take red out of the wall and the snow
     return bg, r
 
 def _s44_build(lean=False):
+    cam = _s44_cam()
     bg, r = _memo("s44bg", _s44_bg)
-    fam = Plane(); window_family(fam, STAKE, lean=1.0 if lean else 0.0, laugh=lean)
-    over(bg, fam)
-    wx, wy = r["pts"]["window"]
-    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 260, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .6, .3), .15, 1.8)],
-              haze=[(800, 1300, "#6a7aa8", .08)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.04, .05, .1))
-    return [(bg, {})], Lp, None
+    q = glass_quad(cam)
+    room, IH = interior(1.0 if lean else 0.0)
+    over(bg, warp_into(room, IH, q))
+    (ax, ay), (bx, by), (cx_, cy_), (dx, dy_) = q
+    win = Plane()
+    # curtains drawn back to the sides (lit from behind: warm, translucent), the cross bars, the glass's cold sheen
+    for sg in (-1, 1):
+        xe = ax if sg < 0 else bx; xi = xe - sg * (bx - ax) * .17
+        cur = poly([(xe, ay), (xi, ay), (xi + sg * 30, (ay + dy_) * .5), (xe - sg * (bx - ax) * .06, dy_), (xe, dy_)])
+        win.flat(cur, "#f4d8a8", alpha=.78)
+        for k in range(4):
+            xx = xe - sg * (bx - ax) * (.03 + k * .035)
+            win.stroke([(xx, ay), (xx + sg * 8, (ay + dy_) / 2), (xx + sg * 4, dy_)], 5, 3, "#b88a58", alpha=.45, clip=rast(cur).full(), taper=(0, 0))
+    mx = (ax + bx) / 2; ym = ay + (dy_ - ay) * .3
+    for a_, b_ in (((mx, ay), (mx, dy_)), ((ax, ym), (bx, ym))):
+        win.stroke([a_, b_], 16, 16, "#e8dccb", taper=(0, 0)); win.stroke([a_, b_], 16, 16, "#3a2a24", alpha=.0, taper=(0, 0))
+    win.ink(poly([(mx - 8, ay), (mx + 8, ay), (mx + 8, dy_), (mx - 8, dy_)]), 2.5, "#3a2a24", alpha=.7)
+    win.ink(poly([(ax, ym - 8), (bx, ym - 8), (bx, ym + 8), (ax, ym + 8)]), 2.5, "#3a2a24", alpha=.7)
+    win.flat(poly([(ax + 60, ay), (ax + 160, ay), (ax + 20, dy_), (ax - 80, dy_)]), "#c8d8ff", alpha=.07, clip=rast(poly(q)).full())
+    over(bg, win)
+    # the snowy sill: a deep soft pad along the ledge, lit warm from the room above, icicles under it
+    sy = dy_ + 64
+    sill = Plane()
+    form(sill, poly([(ax - 70, sy - 30), (bx + 70, sy - 30), (bx + 82, sy + 14), (ax - 82, sy + 14)]), "#5a6488", light=(.2, -.8, .5), shade="#262c48",
+         core=.1, ink=6, R=8)
+    pad = spline([(ax - 84, sy - 26), (ax - 40, sy - 62), (ax + 200, sy - 70), (mx, sy - 76), (bx - 160, sy - 74), (bx + 40, sy - 60), (bx + 86, sy - 24),
+                  (bx + 80, sy + 6), (ax - 80, sy + 6)], t=.45)
+    pm = form(sill, pad, "#dfe6f6", light=(.1, -.9, .4), shade="#6a7aa8", core=.2, grad=.6, ink=3, R=26)
+    sill.add(ellipse(mx, sy - 64, (bx - ax) * .5, 22), "#ffc070", alpha=.55, blur=16, clip=pm.full())         # the window's warm light on the snow
+    rr = np.random.default_rng(44)
+    for x in np.sort(rr.uniform(ax - 60, bx + 60, 13)):
+        ln = rr.uniform(14, 80) ** 1.0; w_ = rr.uniform(4, 9)
+        form(sill, poly([(x - w_, sy + 10), (x + w_, sy + 10), (x + rr.uniform(-2, 2), sy + 10 + ln)]), "#d8e4fa", light=(.2, -.8, .5), shade="#6a7aa8",
+             core=.1, ink=2, R=w_)
+    over(bg, sill)
+    # the warm pool the window throws on the snow at the foot of the wall
+    gx, gy = cam.pt((3.5, 0.02, CC.HOUSE_Z - 1.4))
+    bg.add(ellipse(gx, gy, 420, 90), "#ffb060", alpha=.3, blur=60)
+    # the dark night yard edge in front: the hedge top under snow, close and soft, across the bottom of the frame
+    near = Plane()
+    tops = [(-80, 1640), (120, 1590), (300, 1622), (520, 1570), (760, 1612), (960, 1560), (1160, 1600)]
+    hed = spline(tops + [(1160, 2000), (-80, 2000)], t=.5)
+    hm = form(near, hed, "#1e2a40", light=(.3, -.7, .6), shade="#0a0e18", core=.1, grad=.5, ink=0, R=80).full()
+    snow_mottle(near, hm, 441, k=.35, shade="#05070c", lift="#3a4a6a")
+    for k in range(26):        # leaf clumps under the snow, the window's warm light catching a few tops
+        x = rr.uniform(-40, 1120); y = rr.uniform(1680, 1900)
+        near.flat(ellipse(x, y, rr.uniform(40, 90), rr.uniform(26, 50)), "#0a0e16", alpha=.5, blur=8, clip=hm)
+        near.add(ellipse(x - 10, y - 24, rr.uniform(20, 50), 10), "#5a4a40", alpha=.35, blur=6, clip=hm)
+    capl = [(x, y - 26) for x, y in tops]; capb = [(x, y + 34 + 18 * math.sin(i * 1.7)) for i, (x, y) in enumerate(tops)][::-1]
+    cap = spline(capl + capb, t=.5)
+    cm_ = form(near, cap, "#c8d2ea", light=(.1, -.9, .4), shade="#4a5a88", core=.3, grad=.7, ink=0, R=40).full()
+    snow_mottle(near, cm_, 442, k=.25)
+    near.stroke(capl, 7, 4, "#ffc890", alpha=.6, blur=2, clip=cm_, taper=(.1, .1))           # the window's warm light along the top
+    wx, wy = (ax + cx_) / 2, (ay + cy_) / 2
+    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 420, (1, .72, .38), .45, 1.4), (wx, wy, 760, (1, .66, .34), .06, 1.8)],
+              haze=[(1100, 1500, "#3a5a8a", .1)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.03, .05, .1), sat=1.1)
+    return [(bg, {}), (near, dict(blur=5.0))], Lp, np.clip(near.a, 0, 1)
 
 def _s44_states():
-    return U.step_states("s44", _s44_build, {"table": dict(), "lean": dict(lean=True)}, deps=(_s44_build, _s44_bg, window_family, window_quad, yard_plane),
-                         v=1, median=34.0, ref="table", extra=CC_SRC)
+    return U.step_states("s44", _s44_build, {"table": dict(), "lean": dict(lean=True)},
+                         deps=(_s44_build, _s44_bg, _s44_cam, glass_quad, interior, warp_into, yard_plane) + SNOW_DEPS, v=2, median=34.0, ref="table", extra=CC_SRC)
 
 def shot44(c, f, st):
     S = _s44_states()
@@ -708,9 +869,9 @@ def shot44(c, f, st):
     with U.cam(c, st):
         C.put(c, S["table"])
         if b > .01: C.put(c, S["lean"], alpha=min(1.0, b))
-        wx, wy = STAKE.pt(((CC.WINDOW[0] + CC.WINDOW[1]) / 2, (CC.WINDOW[2] + CC.WINDOW[3]) / 2, CC.HOUSE_Z))
-        pt = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1, .75, .4, max(0.0, .08 + fl)))
-        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60)); c.drawCircle(wx, wy, 150, pt)
+        wx, wy = _s44_cam().pt(((CC.WINDOW[0] + CC.WINDOW[1]) / 2, (CC.WINDOW[2] + CC.WINDOW[3]) / 2, CC.HOUSE_Z))
+        pt = skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1, .75, .4, max(0.0, .06 + fl)))
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 120)); c.drawCircle(wx, wy, 320, pt)
         U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=40, seed=44, size=(2, 5), speed=(1.0, 2.2), col=(.85, .9, 1, .7), drift=.4)
 
 
@@ -767,32 +928,86 @@ def shot45(c, f, st):
 
 
 # ============================================================================================== SHOT 46
-S46_HEAD = (90, 640, 150)          # drawn upright, then the whole figure leans 14 deg toward the house about his seat on the post
-S46_LEAN = 14.0
-S46_SEAT = (70, 1178)
+# the moral's key picture: the holder BIG on the left, sat hunched on the fence post exactly like the crow on its stake-out (collar up,
+# beanie frosted, arms wrapped round himself, breath fogging), three-quarter front so the face reads, his eyes on the warm window beyond
+S46_CAM = dict(eye=(-1.2, 1.75, -2.6), target=(1.2, 1.7, 14.0), f=1700, cy=900)
+S46_HEAD = (400, 600, 166)          # head centre and radius (px)
+S46_POST = (404, 1236, 400)          # cap centre x, cap top y, cap width
+S46_L, S46_RD = (.55, -.35, .75), (.8, -.6)       # the cold moon fill from the left-front; the window's warm rim from the right (rd)
+
+def _s46_bg():
+    cam = CC.Yard.cam_at(S46_CAM["eye"], S46_CAM["target"], f=S46_CAM["f"], cy=S46_CAM["cy"])
+    bg, r = yard_plane(cam, "winter_night", blur=3.0, stone="under_snow", feeder=True, skip=("post", "fence"))
+    snow_mottle(bg, np.ones((H, W), np.float32), 460, k=.24, shade="#3a5a8a", lift="#5a7ab0")
+    bg.rgb *= np.array([.86, 1.0, .98], np.float32)
+    # the fence running off to the left from his post: the top rail under snow and the picket tops, soft (nearer than the house)
+    fn = Plane()
+    for k in range(5):
+        x = 260 - k * 130
+        fn.flat(poly([(x - 26, 1250), (x + 26, 1250), (x + 26, 1500), (x - 26, 1500)]), "#1a2034")
+        fn.flat(poly([(x - 26, 1250), (x, 1226), (x + 26, 1250)]), "#1a2034")
+        fn.flat(ellipse(x, 1238, 30, 12), "#b8c4e0", alpha=.9)
+    fn.flat(poly([(-60, 1292), (300, 1292), (300, 1322), (-60, 1322)]), "#202842")
+    fn.flat(poly([(-60, 1286), (300, 1286), (300, 1296), (-60, 1296)]), "#c0cce6", alpha=.9)
+    fn.a *= np.clip((1520 - np.arange(H, dtype=np.float32)[:, None]) / 60, 0, 1)        # the pickets fade into the dark snow
+    fn.rgb *= np.clip((1520 - np.arange(H, dtype=np.float32)[:, None]) / 60, 0, 1)[..., None]
+    fn.rgb = cv2.GaussianBlur(fn.rgb, (0, 0), 2.0); fn.a = cv2.GaussianBlur(fn.a, (0, 0), 2.0)
+    over(bg, fn)
+    return bg, r
+
+def seated_legs(p, cx, ytop, r, L, rd, rim, snow=False):
+    """his legs as he sits on the cap: thighs coming forward over the front edge (foreshortened), knees, shins hanging down the front of
+    the post, boots with snow on the toes"""
+    TR, TR_SH = "#2a3040", "#0c0e16"
+    for sg, dx in ((-1, -.55), (1, .55)):
+        hx = cx + dx * r; ky = ytop + r * .55
+        thigh = spline([(hx - r * .5, ytop - r * .25), (hx + r * .5, ytop - r * .25), (hx + r * .56, ky), (hx, ky + r * .3), (hx - r * .56, ky)], t=.6)
+        form(p, thigh, TR, light=L, shade=TR_SH, core=.1, grad=.6, rim=rim, rim_dir=rd, rim_px=6, ink=10, R=r * .3)
+        sx = hx + sg * r * .06
+        shin = poly([(sx - r * .4, ky), (sx + r * .4, ky), (sx + r * .36, ky + r * 2.4), (sx - r * .36, ky + r * 2.4)])
+        form(p, shin, TR, light=L, shade=TR_SH, core=-.2, grad=.6, rim=rim, rim_dir=rd, rim_px=6, ink=10, R=r * .2)
+        form(p, ellipse(hx, ky, r * .5, r * .34), mix(TR, "#ffffff", .06), light=L, shade=TR_SH, core=.1, ink=8, R=r * .2)     # the knee
+        by = ky + r * 2.45
+        boot = spline([(sx - r * .44, by - r * .3), (sx + r * .44, by - r * .3), (sx + r * .52, by + r * .28), (sx + sg * r * .1, by + r * .4),
+                       (sx - r * .52, by + r * .28)], t=.6)
+        form(p, boot, "#4a3426", light=L, shade="#1a0e08", core=.1, grad=.6, rim=rim, rim_dir=rd, rim_px=5, ink=10, R=r * .15)
+        p.flat(ellipse(sx, by - r * .12, r * .4, r * .1), "#e6eefc", alpha=.85 if snow else .55, blur=2)
+        if snow:
+            form(p, ellipse(hx, ytop - r * .1, r * .42, r * .1), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=3, R=6)
 
 def _s46_build(snow=False, blink=False):
-    bg, r = _memo("s44bg", _s44_bg)
-    fam = Plane(); window_family(fam, STAKE, lean=.3, laugh=True); over(bg, fam)
+    bg, r = _memo("s46bg", _s46_bg)
+    L, rd = S46_L, S46_RD
     hx, hy, rr = S46_HEAD
+    px, pyt, pw = S46_POST
+    near = Plane()
+    post_cap_close(near, px, pyt, pw, L, rd, H_RIM, grooves=False, seed=46)
+    contact(near, px, pyt + 50, pw * .4, 22, k=.7)
+    legs = Plane(); seated_legs(legs, px, pyt + 40, rr * .6, L, rd, H_RIM, snow=snow)
     fig = Plane()
-    sp = dict(eyes="closed" if blink else "open", lid=.3, brows="sad", mouth="flat", mouth_w=.5, look=(.9, .1), mouth_lat=-30, marks=("frost",))
-    C.holder_fig(fig, hx, hy, rr, 70, 6, sp, (.4, -.3, .85), (.6, -.8), "#c8d8ff", ink=10, bottom=3.6, hunch=1.0, roll=10, frost=.8 + (.2 if snow else 0),
-                 collar_up=True, head_yaw=80)
+    sp = dict(eyes="closed" if blink else "open", lid=.35, brows="sad", mouth="flat", mouth_w=.45, look=(.85, -.05), mouth_lat=10, marks=("frost",))
+    C.holder_fig(fig, hx, hy, rr, -28, 4, sp, L, rd, H_RIM, ink=12, bottom=3.9, hunch=1.0, roll=0, frost=.9 + (.1 if snow else 0), collar_up=True,
+                 head_yaw=26)
+    # his arms wrapped round himself against the cold: each sleeve crosses the chest, the ball hand tucked under the far arm
+    for sg in (-1, 1):
+        sh = (hx + sg * rr * 1.25, hy + rr * 1.55); hand = (hx - sg * rr * .7, hy + rr * 2.55)
+        C.arm(fig, sh, hand, C.COAT, L, rd, H_RIM, rr * .3, ink=11, bend=.25 * sg)
+        form(fig, ellipse(hand[0] - sg * rr * .05, hand[1], rr * .26, rr * .24), "#3e3a44", light=L, shade="#121016", core=.1, rim=H_RIM, rim_dir=rd,
+             rim_px=4, ink=9, R=rr * .1)          # a dark woollen glove pushed under the other arm
     if snow:    # fresh snow settled on his shoulders and beanie
-        for (x, y, w_) in ((hx - rr * .9, hy + rr * 1.15, rr * .55), (hx + rr * .8, hy + rr * 1.1, rr * .6), (hx, hy - rr * .95, rr * .6)):
-            form(fig, ellipse(x, y, w_, w_ * .28), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=4, R=10)
-    M = cv2.getRotationMatrix2D(S46_SEAT, -S46_LEAN, 1.0)
-    fig = warp_plane(fig, M)
-    D.silhouette_rim(fig, (.6, -.8), "#c8d8ff", width=10, k=.8)
+        for (x, y, w_) in ((hx - rr * .95, hy + rr * 1.05, rr * .55), (hx + rr * .9, hy + rr * 1.0, rr * .6), (hx + 8, hy - rr * 1.02, rr * .62)):
+            form(fig, ellipse(x, y, w_, w_ * .26), "#eef4ff", light=(.2, -.8, .5), shade="#8a9ac0", core=.1, ink=4, R=10)
+    D.silhouette_rim(fig, rd, H_RIM, width=12, k=.85)
+    D.silhouette_rim(legs, rd, H_RIM, width=8, k=.6)
+    over(near, legs); over(near, fig)
     wx, wy = r["pts"]["window"]
-    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 260, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .6, .3), .15, 1.8)],
-              haze=[(800, 1300, "#6a7aa8", .08)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.04, .05, .1))
-    return [(bg, {}), (fig, {})], Lp, fig.a.copy()
+    Lp = dict(sun=(wx, wy), glow=[(wx, wy, 300, (1, .72, .38), .55, 1.4), (wx, wy, 700, (1, .62, .32), .1, 1.8)],
+              haze=[(900, 1300, "#3a5a8a", .1)], bloom=(.75, .4, (1, .8, .55)), vig=.24, vig_col=(.03, .05, .1), sat=1.05)
+    return [(bg, {}), (near, {})], Lp, np.clip(near.a, 0, 1)
 
 def _s46_states():
     return U.step_states("s46", _s46_build, {"a": dict(), "snow": dict(snow=True), "a_b": dict(blink=True), "snow_b": dict(snow=True, blink=True)},
-                         deps=(_s46_build, _s44_bg, window_family, yard_plane), v=1, median=34.0, ref="a", extra=CC_SRC)
+                         deps=(_s46_build, _s46_bg, seated_legs, post_cap_close, yard_plane) + SNOW_DEPS, v=2, median=34.0, ref="a", extra=CC_SRC)
 
 def shot46(c, f, st):
     S = _s46_states()
@@ -805,9 +1020,8 @@ def shot46(c, f, st):
         C.put(c, S[k0])
         if sn > .01: C.put(c, S[k1], alpha=min(1.0, sn))
         hx, hy, rr = S46_HEAD
-        M = cv2.getRotationMatrix2D(S46_SEAT, -S46_LEAN, 1.0)
-        hx, hy = M[0, 0] * hx + M[0, 1] * hy + M[0, 2], M[1, 0] * hx + M[1, 1] * hy + M[1, 2]
-        if fog: breath_fog(c, hx + rr * 1.0, hy + rr * .35, float(fog) * .8 + .1 if fog < 1 else .5, scale=.9)
+        ft = float(fog) * .8 + .1 if fog and fog < 1 else (.5 if fog else ((f - 4417) % 110) / 80.0)
+        breath_fog(c, hx + rr * .45, hy + rr * .5, ft, scale=.9)
         U.snow_fall(c, f, (-40, -40, W + 40, H + 40), n=50, seed=46, size=(2, 6), speed=(1.0, 2.4), col=(.85, .9, 1, .75), drift=.4)
 
 
@@ -855,4 +1069,4 @@ def shot47(c, f, st):
 
 SHOTS = {31: shot31, 32: shot32, 33: shot33, 34: shot34, 35: shot35, 43: shot43, 44: shot44, 45: shot45, 46: shot46, 47: shot47}
 
-SNOW_DEPS = (lee, _noise, _amask, snow_mottle, snow_top, prints_trail, snow_dress, contact, snow_mask_of)
+SNOW_DEPS = (ridges, lee, _noise, _amask, snow_mottle, snow_top, prints_trail, snow_dress, contact, snow_mask_of)
