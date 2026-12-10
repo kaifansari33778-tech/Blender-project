@@ -1,0 +1,55 @@
+# dog_farmer swap frames (Choreographer, work/choreo/make_beats_full.py). Frame = the first frame drawing B is on screen (blend >= .5); eased rows give the
+# in-between's start-arrival (lerp by blend; a thresholding reader switches at the middle). Cycles: 9 shiver from 944, 16 spin from the cut, 17 polite wag, 40 asleep stir.
+
+1: 63 bone: in_air -> landed; 66 dog: lying_34rear_plump -> lying_34rear_ears_fwd (reaction)
+2: 214 dog: lying_34F_close -> guard_freeze_34F
+3: none (held drawings; loops and the camera only)
+4: 314 farmer: halfbent_34FL_smile -> halfbent_34FL_roundeyes
+5: 464 farmer: hand_insert_34FL -> blow_34FL
+6: none (held drawings; loops and the camera only)
+7: 753 dog: thin_wet_head_34FR_road -> thin_wet_head_eye_open (eased 747-759: blend .5 on 753, at rest 759)
+8: none (held drawings; loops and the camera only)
+9: none (held drawings; loops and the camera only)
+10: 1038 farmer: ots_34rear_walk -> ots_profile_worried (eased 1032-1044: blend .5 on 1038, at rest 1044)
+11: none (held drawings; loops and the camera only)
+12: none (held drawings; loops and the camera only)
+13: 1277 dog: thin_wet_lying_bowl_34FL -> thin_wet_eat_lying (eased 1271-1283: blend .5 on 1277, at rest 1283)
+14: 1377 dog: thin_wet_head_up_34FR -> thin_collar_ears_lift (eased 1370-1384: blend .5 on 1377, at rest 1384); 1377 farmer: tie_collar_34FL_high -> kind_smile_hands_away (eased 1370-1384: blend .5 on 1377, at rest 1384)
+15: 1518 dog: mesh_face_34F_recovering -> mesh_face_ears_up (eased 1513-1523: blend .5 on 1518, at rest 1523)
+16: 1622 dog: (cycle) -> lick_skid; 1622 bowl: plain_strip -> skid
+17: none (held drawings; loops and the camera only)
+18: 1834 dog: lying_chin_paws_eyes_up -> lying_thump_once; 1837 farmer: waiter_flourish_34FL -> waiter_look_tail (reaction)
+19: 1934 dog: eat_last_34FR_floor -> nose_push_eyes_up; 1934 bowl: empty_clean -> pushed; 1960 farmer: knee_face_corner_34L -> smile_falter_return; 1968 farmer: smile_falter_return -> knee_face_corner_34L (back)
+20: 2058 farmer: supper_bread_34FR -> look_up_tin
+21: 2141 coin: in_tin -> drop_roll; 2180 farmer: tin_upside_down_34FL -> tin_peer_one_eye
+22: 2300 dog: sit_expectant_34profR -> sit_head_tilt (eased 2294-2306: blend .5 on 2300, at rest 2306); 2300 farmer: doorway_empty_hands -> doorway_hands_open (eased 2294-2306: blend .5 on 2300, at rest 2306)
+23: 2390 farmer: larder_kneel_34FL -> larder_hope_smile (eased 2384-2396: blend .5 on 2390, at rest 2396)
+24: 2503 farmer: kneel_basin_down_34FL -> plain_lift_hope_smile (eased 2490-2516: blend .5 on 2503, at rest 2516); 2503 bowl: covered -> one_bone (eased 2490-2516: blend .5 on 2503, at rest 2516); 2527 dog: sit_34F_night -> inspector_ears_flat (eased 2520-2534: blend .5 on 2527, at rest 2534)
+25: 2630 dog: ots_34rear_night -> ots_ears_flat (eased 2624-2636: blend .5 on 2630, at rest 2636)
+26: none (held drawings; loops and the camera only)
+27: 2766 bone: falling -> in_straw (contact); 2806 farmer: ots_high_reach -> ots_high_hand_back (eased 2799-2813: blend .5 on 2806, at rest 2813); 2806 dog: snap_up_34F -> backed_in_shadow (eased 2799-2813: blend .5 on 2806, at rest 2813)
+28: 2955 dog: stare_34FL_night -> stare_eyes_to_bone (eased 2949-2961: blend .5 on 2955, at rest 2961)
+29: none (held drawings; loops and the camera only)
+30: none (held drawings; loops and the camera only)
+31: none (held drawings; loops and the camera only)
+32: 3373 dog: lying_chin_paws_night -> lying_eyes_up_night (eased 3367-3379: blend .5 on 3373, at rest 3379)
+33: 3441 thought: none -> dot1 (eased 3436-3446: blend .5 on 3441, at rest 3446)
+34: 3527 thought: dots -> bubble_steak (eased 3522-3532: blend .5 on 3527, at rest 3532)
+35: 3681 bowl: bone_untouched -> down (eased 3674-3688: blend .5 on 3681, at rest 3688)
+36: 3772 son: far_phone_34FR -> look_up_curious (eased 3766-3778: blend .5 on 3772, at rest 3778)
+37: 3878 tiffin: tiers1 -> slid (eased 3871-3885: blend .5 on 3878, at rest 3885); 3885 son: table_34FR_morning1 -> phone_down_reach
+38: 3996 son: open_lid_34FL -> cheek_hands_bliss
+39: 4071 mother: counter_34FR_apron -> knife_squint; 4071 tiffin: tiers1_open -> tiers2_carrot; 4123 mother: knife_squint -> heart_soft_smile; 4123 tiffin: tiers2_carrot -> tiers3_heart
+40: 4225 mother: (cycle) -> jolt_awake_stir
+41: 4328 son: table_phone_up -> nod_glance_phone
+42: 4435 mother: counter_watch -> smile_fade
+43: 4501 son: palm_out_scroll -> palm_out_full; 4501 mother: counter_hold_tiffin -> place_in_palm; 4530 son: palm_out_full -> slide_back_no_look; 4530 tiffin_empty: yesterday -> slid_back; 4560 mother: place_in_palm -> flat_look_down
+44: 4641 mother: night_hold_empty_tier -> set_empty_on_top (eased 4634-4648: blend .5 on 4641, at rest 4648); 4641 tiffin: tiers4_full -> tiers5_top_empty (eased 4634-4648: blend .5 on 4641, at rest 4648)
+45: none (held drawings; loops and the camera only)
+46: none (held drawings; loops and the camera only)
+47: none (held drawings; loops and the camera only)
+48: 5024 son: lift_empty_tier_34FL -> tilt_empty_look (eased 5017-5031: blend .5 on 5024, at rest 5031)
+49: 5148 stack: crate_cloth -> basin_on_top (eased 5138-5158: blend .5 on 5148, at rest 5158)
+50: 5240 farmer: step_sit_34FR_bandage -> step_look_bandage (eased 5234-5246: blend .5 on 5240, at rest 5246)
+51: 5365 dog: bowl_close_34FL_dusk -> eyes_to_step (eased 5359-5371: blend .5 on 5365, at rest 5371)
+52: none (held drawings; loops and the camera only)

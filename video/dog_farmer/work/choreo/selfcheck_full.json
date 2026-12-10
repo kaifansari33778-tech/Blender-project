@@ -1,0 +1,2338 @@
+{
+ "shots": 52,
+ "missing_shots": [],
+ "beats": 62,
+ "gags": [
+  [
+   314,
+   "4",
+   "G1",
+   "warning,"
+  ],
+  [
+   464,
+   "5",
+   "G1",
+   "hand."
+  ],
+  [
+   1622,
+   "16",
+   "G2",
+   "farmer"
+  ],
+  [
+   1834,
+   "18",
+   "G3",
+   "wagged"
+  ],
+  [
+   1934,
+   "19",
+   "G3",
+   "all."
+  ],
+  [
+   1960,
+   "19",
+   "G3b",
+   ""
+  ],
+  [
+   2058,
+   "20",
+   "G4b",
+   "bad"
+  ],
+  [
+   2149,
+   "21",
+   "G4b",
+   "out."
+  ],
+  [
+   2180,
+   "21",
+   "G4b",
+   ""
+  ],
+  [
+   3996,
+   "38",
+   "G5b",
+   "gift."
+  ],
+  [
+   4071,
+   "39",
+   "G6",
+   "effort,"
+  ],
+  [
+   4123,
+   "39",
+   "G6",
+   "love,"
+  ],
+  [
+   4225,
+   "40",
+   "G6",
+   ""
+  ],
+  [
+   4328,
+   "41",
+   "G7b",
+   "gifts"
+  ],
+  [
+   4435,
+   "42",
+   "G7b",
+   "normal"
+  ],
+  [
+   4501,
+   "43",
+   "G7b",
+   "expected."
+  ],
+  [
+   4530,
+   "43",
+   "G7b",
+   ""
+  ]
+ ],
+ "gag_in_quiet_zone": [],
+ "gags_under_24f_in_one_shot": [],
+ "changes": 59,
+ "moves": 33,
+ "drawings": 195,
+ "drawings_added": [],
+ "landing_problems": [],
+ "frames_evaluated": 5699,
+ "evaluation_errors": [],
+ "blend_steps_over_0_6": [
+  [
+   "27",
+   "bone",
+   2766,
+   0.0,
+   1.0
+  ]
+ ],
+ "state_falls_back": [],
+ "light_ramps_fall_back": [],
+ "px_steps_over_8": [],
+ "edge_moves": [],
+ "edge_exempt": {
+  "2 dog": "the lead's freeze 8-12 f before the snap cut",
+  "1 bone": "in flight at the cut (the hook opens mid-action)",
+  "27 bone": "falling at the cut (the bite is the cut)",
+  "29 light": "the Director's drain from the cut (a 55 f shot)",
+  "47 son": "the eyes are drawn already moving at the cut (Director)"
+ },
+ "overshoot_in_quiet": [],
+ "swaps_in_quiet": [],
+ "fast_in_quiet": [],
+ "windups_in_quiet": [],
+ "blend_over_1_in_quiet": [],
+ "freeze_breaks": [],
+ "loops_in_freeze": [],
+ "jolt": [
+  [
+   224,
+   [
+    0.0,
+    4.0
+   ]
+  ],
+  [
+   225,
+   [
+    0.0,
+    8.0
+   ]
+  ],
+  [
+   226,
+   [
+    0.0,
+    12.0
+   ]
+  ],
+  [
+   227,
+   [
+    0.0,
+    6.14
+   ]
+  ],
+  [
+   228,
+   [
+    0.0,
+    2.59
+   ]
+  ],
+  [
+   229,
+   [
+    0.0,
+    0.77
+   ]
+  ],
+  [
+   230,
+   [
+    0.0,
+    0.1
+   ]
+  ]
+ ],
+ "beat43_breaks": [],
+ "matched_framings": {
+  "evenings 16/17/18/24": [
+   [
+    1.0,
+    540.0,
+    860.0
+   ],
+   [
+    1.0,
+    540.0,
+    860.0
+   ],
+   [
+    1.0,
+    540.0,
+    860.0
+   ],
+   [
+    1.0,
+    540.0,
+    860.0
+   ]
+  ],
+  "mornings 37/41/42/43": [
+   [
+    1.0,
+    540.0,
+    800.0
+   ],
+   [
+    1.0,
+    540.0,
+    800.0
+   ],
+   [
+    1.0,
+    540.0,
+    800.0
+   ],
+   [
+    1.0,
+    540.0,
+    800.0
+   ]
+  ],
+  "match 35 last / 36 first": [
+   [
+    1.06943,
+    420,
+    900
+   ],
+   [
+    1.06943,
+    420.0,
+    900.0
+   ]
+  ],
+  "bookend 1 / 52": [
+   [
+    1.0,
+    540.0,
+    760.0
+   ],
+   [
+    1.0,
+    540.0,
+    760.0
+   ]
+  ]
+ },
+ "match_problems": {},
+ "blinks_on_noblink_faces": [],
+ "size_keys_on_actors": [],
+ "shake_shots": [
+  "3"
+ ],
+ "blinks_badly_placed": [],
+ "breath_out_of_range": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "camera_only_over_21pct": {},
+ "accents_under_60f": [
+  [
+   "19",
+   "farmer",
+   1960,
+   1968
+  ],
+  [
+   "39",
+   "mother",
+   4071,
+   4123
+  ],
+  [
+   "39",
+   "tiffin",
+   4071,
+   4123
+  ],
+  [
+   "43",
+   "son",
+   4501,
+   4530
+  ],
+  [
+   "43",
+   "mother",
+   4501,
+   4560
+  ]
+ ],
+ "tags": {
+  "tag_parable": [
+   [
+    "1",
+    0,
+    109
+   ],
+   [
+    "2",
+    109,
+    224
+   ],
+   [
+    "3",
+    224,
+    293
+   ]
+  ],
+  "tag_fl": [
+   [
+    "35",
+    3647,
+    3714
+   ],
+   [
+    "36",
+    3714,
+    3832
+   ],
+   [
+    "37",
+    3832,
+    3927
+   ],
+   [
+    "38",
+    3927,
+    4044
+   ],
+   [
+    "39",
+    4044,
+    4188
+   ],
+   [
+    "40",
+    4188,
+    4266
+   ]
+  ],
+  "tag_lucas": [
+   [
+    "41",
+    4281,
+    4369
+   ],
+   [
+    "42",
+    4369,
+    4477
+   ],
+   [
+    "43",
+    4477,
+    4593
+   ]
+  ],
+  "tag_kt": [
+   [
+    "44",
+    4608,
+    4678
+   ],
+   [
+    "45",
+    4678,
+    4800
+   ],
+   [
+    "46",
+    4800,
+    4921
+   ]
+  ]
+ },
+ "timeline_warnings": [],
+ "shot_stats": {
+  "1": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09137,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "2": {
+   "frames": 115,
+   "still_pct": 0.0,
+   "camera_only_pct": 8.7,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09437,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "3": {
+   "frames": 69,
+   "still_pct": 0.0,
+   "camera_only_pct": 18.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.025,
+    "z1": 1.0823,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "4": {
+   "frames": 128,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.10442,
+    "z1": 1.0,
+    "about": [
+     620,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.93
+   }
+  },
+  "5": {
+   "frames": 118,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09682,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "6": {
+   "frames": 128,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.11062,
+    "z1": 1.0,
+    "about": [
+     560,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "7": {
+   "frames": 127,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10508,
+    "about": [
+     520,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "8": {
+   "frames": 73,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06089,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "9": {
+   "frames": 128,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.519,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1087,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "10": {
+   "frames": 114,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09755,
+    "about": [
+     480,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.18
+   }
+  },
+  "11": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06935,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "12": {
+   "frames": 59,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04964,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "13": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07451,
+    "about": [
+     520,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "14": {
+   "frames": 120,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09847,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "15": {
+   "frames": 104,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.08715,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "16": {
+   "frames": 99,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08495,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "17": {
+   "frames": 103,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08842,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "18": {
+   "frames": 121,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10402,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "19": {
+   "frames": 116,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09964,
+    "about": [
+     520,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "20": {
+   "frames": 111,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08916,
+    "about": [
+     600,
+     660
+    ],
+    "direction": "push",
+    "pct_per_s": 4.86
+   }
+  },
+  "21": {
+   "frames": 106,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0888,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "22": {
+   "frames": 142,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11628,
+    "about": [
+     600,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.95
+   }
+  },
+  "23": {
+   "frames": 115,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09495,
+    "about": [
+     580,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "24": {
+   "frames": 102,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08755,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "25": {
+   "frames": 117,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09641,
+    "about": [
+     600,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 4.99
+   }
+  },
+  "26": {
+   "frames": 54,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04371,
+    "about": [
+     480,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.95
+   }
+  },
+  "27": {
+   "frames": 149,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12823,
+    "about": [
+     520,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "28": {
+   "frames": 116,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09558,
+    "about": [
+     480,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 4.99
+   }
+  },
+  "29": {
+   "frames": 55,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04567,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "30": {
+   "frames": 139,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.11957,
+    "z1": 1.0,
+    "about": [
+     520,
+     860
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.2
+   }
+  },
+  "31": {
+   "frames": 125,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0999,
+    "about": [
+     560,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "32": {
+   "frames": 88,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07443,
+    "about": [
+     520,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.13
+   }
+  },
+  "33": {
+   "frames": 71,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05991,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "34": {
+   "frames": 141,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.11845,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "35": {
+   "frames": 82,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06943,
+    "about": [
+     420,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "36": {
+   "frames": 118,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06943,
+    "z1": 1.16973,
+    "about": [
+     420,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "37": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08045,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "38": {
+   "frames": 117,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09674,
+    "about": [
+     520,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "39": {
+   "frames": 144,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12051,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "40": {
+   "frames": 78,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.3,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06515,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "41": {
+   "frames": 103,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0873,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "42": {
+   "frames": 108,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09158,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "43": {
+   "frames": 116,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09843,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "44": {
+   "frames": 85,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.2,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06996,
+    "about": [
+     580,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.0
+   }
+  },
+  "45": {
+   "frames": 122,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10489,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.2
+   }
+  },
+  "46": {
+   "frames": 121,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0993,
+    "z1": 1.0,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.96
+   }
+  },
+  "47": {
+   "frames": 56,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04553,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "48": {
+   "frames": 132,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11078,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "49": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07532,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "50": {
+   "frames": 98,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.07999,
+    "z1": 1.0,
+    "about": [
+     600,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.95
+   }
+  },
+  "51": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09101,
+    "about": [
+     480,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "52": {
+   "frames": 111,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09307,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "bone",
+   "S": 64,
+   "rule": "beat",
+   "planned": 63,
+   "shown": 63,
+   "window": [
+    61,
+    65
+   ],
+   "gag": null,
+   "actor": "bone",
+   "kind": "swap",
+   "what": "the raw bone lands on the straw between the dog's front paws (end of its arc)",
+   "ok": true
+  },
+  {
+   "shot": "1",
+   "word": "bone",
+   "S": 64,
+   "rule": "react",
+   "planned": 66,
+   "shown": 66,
+   "window": [
+    64,
+    67
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "swap",
+   "what": "his ears twitch forward (3 f after the bone lands)",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 214,
+   "shown": 214,
+   "window": [
+    213,
+    215
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "swap",
+   "what": "THE FREEZE: the dog stiffens and freezes 10 f before the snap cut on 'bit' (lead: 8-12 f)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "warning,",
+   "S": 313,
+   "rule": "gag",
+   "planned": 314,
+   "shown": 314,
+   "window": [
+    313,
+    316
+   ],
+   "gag": "G1",
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "G1: the farmer's eyes go round, the smile stays (2 f swap, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "hand.",
+   "S": 463,
+   "rule": "gag",
+   "planned": 464,
+   "shown": 464,
+   "window": [
+    463,
+    466
+   ],
+   "gag": "G1",
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "G1: he blows on the bitten hand, 2 puffs on twos (brows up a notch)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "hurts.",
+   "S": 599,
+   "rule": "beat",
+   "planned": 598,
+   "shown": 598,
+   "window": [
+    596,
+    600
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the dusk starts to drain to cold blue and the first rain streaks fade in (40 f, in_out, held at 1)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "same",
+   "S": 760,
+   "rule": "beat",
+   "planned": 759,
+   "shown": 759,
+   "window": [
+    757,
+    761
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "his eye opens a crack, one catchlight (eased 12 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "lying",
+   "S": 945,
+   "rule": "beat",
+   "planned": 944,
+   "shown": 944,
+   "window": [
+    942,
+    946
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "cycle",
+   "what": "the shiver starts: thin_wet_side_top_a / _b on twos (a 4 f cycle, small)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "road.",
+   "S": 1045,
+   "rule": "beat",
+   "planned": 1044,
+   "shown": 1044,
+   "window": [
+    1042,
+    1046
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "he stops; his head turns to profile, worried (eased 12 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "bread.",
+   "S": 1284,
+   "rule": "beat",
+   "planned": 1283,
+   "shown": 1283,
+   "window": [
+    1281,
+    1285
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the dog's first bite of bread (eased 12 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "life.",
+   "S": 1385,
+   "rule": "beat",
+   "planned": 1384,
+   "shown": 1384,
+   "window": [
+    1382,
+    1386
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the knot is done: the farmer's hands leave, the dog's ears lift (both eased 14 f, same arrival)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "every",
+   "S": 1524,
+   "rule": "beat",
+   "planned": 1523,
+   "shown": 1523,
+   "window": [
+    1521,
+    1525
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the dog's ears shoot up (eased 10 f: quiet zone, no overshoot), the tail blur starts",
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "farmer",
+   "S": 1621,
+   "rule": "gag",
+   "planned": 1622,
+   "shown": 1622,
+   "window": [
+    1621,
+    1624
+   ],
+   "gag": "G2",
+   "actor": "dog",
+   "kind": "swap",
+   "what": "G2: he licks the bowl and it skids 40 px across the boards with him (3 drawings on twos)",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "wagged",
+   "S": 1833,
+   "rule": "gag",
+   "planned": 1834,
+   "shown": 1834,
+   "window": [
+    1833,
+    1836
+   ],
+   "gag": "G3",
+   "actor": "dog",
+   "kind": "swap",
+   "what": "G3: ONE tail thump (3 drawings on twos, a dust puff), then dead still",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "wagged",
+   "S": 1833,
+   "rule": "react",
+   "planned": 1837,
+   "shown": 1837,
+   "window": [
+    1835,
+    1838
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "the farmer opens his eyes, looks at the tail (10 f), then back at the dog (10 f)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "all.",
+   "S": 1933,
+   "rule": "gag",
+   "planned": 1934,
+   "shown": 1934,
+   "window": [
+    1933,
+    1936
+   ],
+   "gag": "G3",
+   "actor": "dog",
+   "kind": "swap",
+   "what": "G3: the NOSE-PUSH: the empty bowl slides 30 px toward the farmer's knee (3 drawings on twos)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1946,
+   "shown": 1946,
+   "window": [
+    1945,
+    1947
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "chan",
+   "what": "his eyes lift to the farmer: more? (eased 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1960,
+   "shown": 1960,
+   "window": [
+    1959,
+    1961
+   ],
+   "gag": "G3b",
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "the farmer's smile falters for one drawing (8 f)",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1968,
+   "shown": 1968,
+   "window": [
+    1967,
+    1969
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "and the smile returns",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "bad",
+   "S": 2057,
+   "rule": "gag",
+   "planned": 2058,
+   "shown": 2058,
+   "window": [
+    2057,
+    2060
+   ],
+   "gag": "G4b",
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "G4b: he looks from his bread up to the round tin on the shelf (eyes lead 3 f)",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "out.",
+   "S": 2148,
+   "rule": "gag",
+   "planned": 2149,
+   "shown": 2149,
+   "window": [
+    2148,
+    2151
+   ],
+   "gag": "G4b",
+   "actor": "coin",
+   "kind": "chan",
+   "what": "G4b: ONE coin hits the table (t^2 fall from the tin) and rolls a wide circle (eased 30 f), settles flat",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2180,
+   "shown": 2180,
+   "window": [
+    2179,
+    2181
+   ],
+   "gag": "G4b",
+   "actor": "farmer",
+   "kind": "swap",
+   "what": "the one-eye peer into the tin (the Director's 'out' + 35, in the P3 pause)",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "anymore,",
+   "S": 2307,
+   "rule": "beat",
+   "planned": 2306,
+   "shown": 2306,
+   "window": [
+    2304,
+    2308
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "the farmer's empty hands open a little; the dog's head tilts (both eased 12 f, same arrival)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "found",
+   "S": 2397,
+   "rule": "beat",
+   "planned": 2396,
+   "shown": 2396,
+   "window": [
+    2394,
+    2398
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "a small hopeful smile (eased 12 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "bone.",
+   "S": 2507,
+   "rule": "free",
+   "planned": 2503,
+   "shown": 2503,
+   "window": [
+    2502,
+    2504
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "half",
+   "what": "R6: the basin lifts slowly and plainly (eased 26 f, from cut + 15); blend .5 (the bone shows) on 'BONE'",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2516,
+   "shown": 2516,
+   "window": [
+    2515,
+    2517
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "the lift arrives: basin up, the small hopeful smile, one raw bone in the bowl",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2534,
+   "shown": 2534,
+   "window": [
+    2533,
+    2535
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the dog's ears flatten slowly (eased 14 f), eyes on the bone",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "smile,",
+   "S": 2637,
+   "rule": "beat",
+   "planned": 2636,
+   "shown": 2636,
+   "window": [
+    2634,
+    2638
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the dog's ears go flat and his eye hardens (eased 12 f); the smile stays",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2766,
+   "shown": 2766,
+   "window": [
+    2765,
+    2767
+   ],
+   "gag": null,
+   "actor": "bone",
+   "kind": "contact",
+   "what": "the bone lands in the straw (t^2 fall from the cut, no bounce)",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "saved",
+   "S": 2814,
+   "rule": "beat",
+   "planned": 2813,
+   "shown": 2813,
+   "window": [
+    2811,
+    2815
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "the hand is pulled back to his chest; the dog backs into the shadow (both eased 14 f, same arrival)",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 2936,
+   "shown": 2936,
+   "window": [
+    2935,
+    2937
+   ],
+   "gag": null,
+   "actor": "farmer_hand",
+   "kind": "chan",
+   "what": "the bandaged hand is out of frame top right",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "dog",
+   "S": 2962,
+   "rule": "beat",
+   "planned": 2961,
+   "shown": 2961,
+   "window": [
+    2959,
+    2963
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "the dog's eyes slide to the bone, not to the farmer (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "bread.",
+   "S": 3118,
+   "rule": "beat",
+   "planned": 3117,
+   "shown": 3117,
+   "window": [
+    3115,
+    3119
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the drain to grey begins on 'BREAD' (40 f, in_out, held)",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "meat.",
+   "S": 3277,
+   "rule": "beat",
+   "planned": 3276,
+   "shown": 3276,
+   "window": [
+    3274,
+    3278
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the drain to grey begins on 'MEAT' (40 f, in_out, held)",
+   "ok": true
+  },
+  {
+   "shot": "32",
+   "word": "thought",
+   "S": 3380,
+   "rule": "beat",
+   "planned": 3379,
+   "shown": 3379,
+   "window": [
+    3377,
+    3381
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "his eyes slide up, head still (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 3446,
+   "shown": 3446,
+   "window": [
+    3445,
+    3447
+   ],
+   "gag": null,
+   "actor": "thought",
+   "kind": "ease",
+   "what": "the first small thought dot grows off his crown (eased 10 f from cut + 16)",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "meat",
+   "S": 3533,
+   "rule": "beat",
+   "planned": 3532,
+   "shown": 3532,
+   "window": [
+    3530,
+    3534
+   ],
+   "gag": null,
+   "actor": "thought",
+   "kind": "ease",
+   "what": "the bubble blooms full: the steaming steak (eased 10 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "35",
+   "word": "call",
+   "S": 3689,
+   "rule": "beat",
+   "planned": 3688,
+   "shown": 3688,
+   "window": [
+    3686,
+    3690
+   ],
+   "gag": null,
+   "actor": "bowl",
+   "kind": "ease",
+   "what": "the bowl touches down on the cloth (eased 14 f; quiet: no settle bounce)",
+   "ok": true
+  },
+  {
+   "shot": "35",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 3657,
+   "shown": 3657,
+   "window": [
+    3656,
+    3658
+   ],
+   "gag": null,
+   "actor": "tag_fl",
+   "kind": "overlay",
+   "what": "source tag 'Frederick & Loewenstein, 1999' slides in from the left (10 f, out_cubic) from the Director's 3647",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "adaptation.",
+   "S": 3779,
+   "rule": "beat",
+   "planned": 3778,
+   "shown": 3778,
+   "window": [
+    3776,
+    3780
+   ],
+   "gag": null,
+   "actor": "camera",
+   "kind": "cam",
+   "what": "rack focus from the tiffin to the son's face (eased 14 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "adaptation.",
+   "S": 3779,
+   "rule": "beat",
+   "planned": 3778,
+   "shown": 3778,
+   "window": [
+    3776,
+    3780
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "ease",
+   "what": "the son looks up, curious (eased 12 f, same arrival as the rack)",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "every",
+   "S": 3886,
+   "rule": "beat",
+   "planned": 3885,
+   "shown": 3885,
+   "window": [
+    3883,
+    3887
+   ],
+   "gag": null,
+   "actor": "tiffin",
+   "kind": "ease",
+   "what": "the tiffin slides to him (eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "every",
+   "S": 3886,
+   "rule": "beat",
+   "planned": 3885,
+   "shown": 3885,
+   "window": [
+    3883,
+    3887
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "swap",
+   "what": "he puts the phone face down and reaches (2 f, 1.04 -> 1)",
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "gift.",
+   "S": 3995,
+   "rule": "gag",
+   "planned": 3996,
+   "shown": 3996,
+   "window": [
+    3995,
+    3998
+   ],
+   "gag": "G5b",
+   "actor": "son",
+   "kind": "swap",
+   "what": "G5b: both ball hands fly to his cheeks, eyes shut in bliss (6 f wind-up, 2 f swap, 1.06 settle)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "effort,",
+   "S": 4070,
+   "rule": "gag",
+   "planned": 4071,
+   "shown": 4071,
+   "window": [
+    4070,
+    4073
+   ],
+   "gag": "G6",
+   "actor": "mother",
+   "kind": "swap",
+   "what": "G6: tier 2, carrot flowers set on; her knife squint",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "love,",
+   "S": 4122,
+   "rule": "gag",
+   "planned": 4123,
+   "shown": 4123,
+   "window": [
+    4122,
+    4125
+   ],
+   "gag": "G6",
+   "actor": "mother",
+   "kind": "swap",
+   "what": "G6: tier 3, the heart paratha set on with both hands; soft smile",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4225,
+   "shown": 4225,
+   "window": [
+    4224,
+    4226
+   ],
+   "gag": "G6",
+   "actor": "mother",
+   "kind": "swap",
+   "what": "G6: the 2 f head-jolt awake (the Director's 'time' + 37, after the time-jump reads)",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "gifts",
+   "S": 4327,
+   "rule": "gag",
+   "planned": 4328,
+   "shown": 4328,
+   "window": [
+    4327,
+    4330
+   ],
+   "gag": "G7b",
+   "actor": "son",
+   "kind": "swap",
+   "what": "G7b: he glances up, smiles and nods once (2 f swap, 1.04; the nod dy 4 px over 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4291,
+   "shown": 4291,
+   "window": [
+    4290,
+    4292
+   ],
+   "gag": null,
+   "actor": "tag_lucas",
+   "kind": "overlay",
+   "what": "source tag 'Lucas et al., 2003' slides in from the left (10 f, out_cubic) from the Director's 4281",
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "normal",
+   "S": 4434,
+   "rule": "gag",
+   "planned": 4435,
+   "shown": 4435,
+   "window": [
+    4434,
+    4437
+   ],
+   "gag": "G7b",
+   "actor": "mother",
+   "kind": "swap",
+   "what": "G7b: her smile fades a notch (2 f, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "expected.",
+   "S": 4500,
+   "rule": "gag",
+   "planned": 4501,
+   "shown": 4501,
+   "window": [
+    4500,
+    4503
+   ],
+   "gag": "G7b",
+   "actor": "mother",
+   "kind": "swap",
+   "what": "G7b: she sets the full tiffin in his open palm (he is still scrolling)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4530,
+   "shown": 4530,
+   "window": [
+    4529,
+    4531
+   ],
+   "gag": "G7b",
+   "actor": "son",
+   "kind": "swap",
+   "what": "he slides yesterday's empty tiffin back without looking (30 px, 3 drawings: the bowl push of 19)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4560,
+   "shown": 4560,
+   "window": [
+    4559,
+    4561
+   ],
+   "gag": null,
+   "actor": "mother",
+   "kind": "swap",
+   "what": "she looks down at it: a flat small look; at rest by 4569",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "you",
+   "S": 4649,
+   "rule": "beat",
+   "planned": 4648,
+   "shown": 4648,
+   "window": [
+    4646,
+    4650
+   ],
+   "gag": null,
+   "actor": "mother",
+   "kind": "ease",
+   "what": "she sets the empty tier on top of the stack (eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4618,
+   "shown": 4618,
+   "window": [
+    4617,
+    4619
+   ],
+   "gag": null,
+   "actor": "tag_kt",
+   "kind": "overlay",
+   "what": "source tag 'Kahneman & Tversky, 1979' slides in from the left (10 f, out_cubic) from the Director's 4608",
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4720,
+   "shown": 4720,
+   "window": [
+    4719,
+    4721
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "light",
+   "what": "the four tiers' steam lifts in one breath (the Director's frame, in the gap before 'and they'); the empty one stays bare",
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "80%",
+   "S": 4823,
+   "rule": "free",
+   "planned": 4822,
+   "shown": 4822,
+   "window": [
+    4821,
+    4823
+   ],
+   "gag": null,
+   "actor": "steam",
+   "kind": "chanstart",
+   "what": "the steam curl starts rising past his face (smooth, 60 f); his eyes stay on the phone",
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4951,
+   "shown": 4951,
+   "window": [
+    4950,
+    4952
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "chan",
+   "what": "the eyes arrive up right (already moving at the cut, out_cubic)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "didn't.",
+   "S": 5032,
+   "rule": "beat",
+   "planned": 5031,
+   "shown": 5031,
+   "window": [
+    5029,
+    5033
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "ease",
+   "what": "he tilts the empty tier toward him and looks in (eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "more",
+   "S": 5159,
+   "rule": "beat",
+   "planned": 5158,
+   "shown": 5158,
+   "window": [
+    5156,
+    5160
+   ],
+   "gag": null,
+   "actor": "stack",
+   "kind": "ease",
+   "what": "the bandaged hand sets the basin on top of the stack (in from the top right, eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "50",
+   "word": "value.",
+   "S": 5247,
+   "rule": "beat",
+   "planned": 5246,
+   "shown": 5246,
+   "window": [
+    5244,
+    5248
+   ],
+   "gag": null,
+   "actor": "farmer",
+   "kind": "ease",
+   "what": "his eyes go down to the bandaged hand (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "raises",
+   "S": 5372,
+   "rule": "beat",
+   "planned": 5371,
+   "shown": 5371,
+   "window": [
+    5369,
+    5373
+   ],
+   "gag": null,
+   "actor": "dog",
+   "kind": "ease",
+   "what": "his eyes slide from the bone toward the step (eased 12 f)",
+   "ok": true
+  }
+ ]
+}
