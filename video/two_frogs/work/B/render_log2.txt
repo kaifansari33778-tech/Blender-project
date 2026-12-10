@@ -1,0 +1,124 @@
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:10:58 part 1140-1247: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:10:58 part 1140-1247: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:10:58 part 1140-1247: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:10:58 part 1140-1247: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:10:58 part 1140-1247: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:11:26 part 1140-1247: 107/107 frames, 257.0 ms/frame (shot 247.8, grade 0.0, caption 1.8, pipe+encode wait 7.2), eta 0 s
+22:11:29 part 1140-1247: done, 107 frames in 30.9 s (288.5 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01140_01247.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:11:30 part 1247-1364: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:11:30 part 1247-1364: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:11:30 part 1247-1364: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:11:30 part 1247-1364: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:11:30 part 1247-1364: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:12:11 part 1247-1364: 117/117 frames, 350.0 ms/frame (shot 343.3, grade 0.0, caption 1.1, pipe+encode wait 5.1), eta 0 s
+22:12:15 part 1247-1364: done, 117 frames in 44.5 s (380.7 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01247_01364.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:12:16 part 1364-1433: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:12:16 part 1364-1433: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:12:16 part 1364-1433: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:12:16 part 1364-1433: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:12:16 part 1364-1433: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:12:42 part 1364-1433: 69/69 frames, 387.8 ms/frame (shot 381.1, grade 0.0, caption 1.1, pipe+encode wait 5.4), eta 0 s
+22:12:46 part 1364-1433: done, 69 frames in 29.9 s (433.1 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01364_01433.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:12:46 part 1433-1520: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:12:46 part 1433-1520: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:12:46 part 1433-1520: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:12:46 part 1433-1520: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:12:46 part 1433-1520: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:13:12 part 1433-1520: 87/87 frames, 291.7 ms/frame (shot 281.2, grade 0.0, caption 1.9, pipe+encode wait 8.5), eta 0 s
+22:13:15 part 1433-1520: done, 87 frames in 29.0 s (333.4 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01433_01520.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:13:16 part 1520-1644: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:13:16 part 1520-1644: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:13:16 part 1520-1644: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:13:16 part 1520-1644: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:13:16 part 1520-1644: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:13:50 part 1520-1644: 124/124 frames, 278.4 ms/frame (shot 271.4, grade 0.0, caption 1.2, pipe+encode wait 5.7), eta 0 s
+22:13:53 part 1520-1644: done, 124 frames in 37.6 s (303.3 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01520_01644.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:13:54 part 1644-1769: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:13:54 part 1644-1769: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:13:54 part 1644-1769: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:13:54 part 1644-1769: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:13:54 part 1644-1769: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:15:11 part 1644-1769: 125/125 frames, 621.0 ms/frame (shot 612.7, grade 0.0, caption 1.5, pipe+encode wait 6.5), eta 0 s
+22:15:15 part 1644-1769: done, 125 frames in 81.4 s (651.1 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01644_01769.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:15:16 part 1769-1872: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:15:16 part 1769-1872: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:15:16 part 1769-1872: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:15:16 part 1769-1872: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:15:16 part 1769-1872: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:16:04 part 1769-1872: 103/103 frames, 469.8 ms/frame (shot 461.5, grade 0.0, caption 1.2, pipe+encode wait 6.9), eta 0 s
+22:16:07 part 1769-1872: done, 103 frames in 51.3 s (498.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01769_01872.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:16:08 part 1872-1948: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:16:08 part 1872-1948: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:16:08 part 1872-1948: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:16:08 part 1872-1948: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:16:08 part 1872-1948: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:17:01 part 1872-1948: 76/76 frames, 701.8 ms/frame (shot 693.9, grade 0.0, caption 1.5, pipe+encode wait 6.1), eta 0 s
+22:17:05 part 1872-1948: done, 76 frames in 56.7 s (745.8 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01872_01948.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:17:05 part 1948-2100: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:17:05 part 1948-2100: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:17:05 part 1948-2100: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:17:05 part 1948-2100: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:17:05 part 1948-2100: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:17:52 part 1948-2100: 152/152 frames, 306.2 ms/frame (shot 299.2, grade 0.0, caption 1.1, pipe+encode wait 5.7), eta 0 s
+22:17:54 part 1948-2100: done, 152 frames in 49.2 s (324.0 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p01948_02100.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:17:55 part 2100-2155: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:17:55 part 2100-2155: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:17:55 part 2100-2155: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:17:55 part 2100-2155: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:17:55 part 2100-2155: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:18:31 part 2100-2155: 55/55 frames, 652.0 ms/frame (shot 647.1, grade 0.0, caption 0.8, pipe+encode wait 4.0), eta 0 s
+22:18:34 part 2100-2155: done, 55 frames in 38.5 s (699.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02100_02155.mp4
+22:18:34 run: all parts finished in 457 s -> /home/user/Blender-project/video/two_frogs/build/out/parts
+22:18:34 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:18:35 part 2464-2536: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:18:35 part 2464-2536: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:18:35 part 2464-2536: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:18:35 part 2464-2536: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:18:35 part 2464-2536: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:19:01 part 2464-2536: 72/72 frames, 358.7 ms/frame (shot 351.3, grade 0.0, caption 1.1, pipe+encode wait 6.1), eta 0 s
+22:19:03 part 2464-2536: done, 72 frames in 28.0 s (389.1 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02464_02536.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:19:03 part 2536-2672: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:19:03 part 2536-2672: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:19:03 part 2536-2672: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:19:03 part 2536-2672: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:19:03 part 2536-2672: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:19:20 part 2536-2672: 136/136 frames, 119.9 ms/frame (shot 111.9, grade 0.0, caption 1.4, pipe+encode wait 6.4), eta 0 s
+22:19:22 part 2536-2672: done, 136 frames in 18.2 s (133.9 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02536_02672.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:19:22 part 2672-2751: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:19:22 part 2672-2751: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:19:22 part 2672-2751: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:19:22 part 2672-2751: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:19:22 part 2672-2751: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:19:32 part 2672-2751: 79/79 frames, 126.7 ms/frame (shot 119.0, grade 0.0, caption 1.1, pipe+encode wait 6.4), eta 0 s
+22:19:35 part 2672-2751: done, 79 frames in 12.4 s (156.6 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02672_02751.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:19:35 part 2751-2857: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:19:35 part 2751-2857: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:19:35 part 2751-2857: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:19:35 part 2751-2857: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:19:35 part 2751-2857: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:19:46 part 2751-2857: 106/106 frames, 102.1 ms/frame (shot 93.2, grade 0.0, caption 1.1, pipe+encode wait 7.6), eta 0 s
+22:19:48 part 2751-2857: done, 106 frames in 12.7 s (119.6 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02751_02857.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+22:19:48 part 2857-2970: shot list: /home/user/Blender-project/video/two_frogs/shotlist_full.json; beats: /home/user/Blender-project/video/two_frogs/beats_full.json; end card end from 4905
+22:19:48 part 2857-2970: shots_A: 14 shots ['10', '11', '22', '23', '24', '39', '4', '40', '41', '5', '6', '7', '8', '9']
+22:19:48 part 2857-2970: shots_B: 15 shots [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 25, 26, 27, 28, 29]
+22:19:48 part 2857-2970: shots_C: 18 shots [1, 2, 3, 30, 31, 32, 33, 34, 35, 36, 37, 38, 42, 43, 44, 45, 46, 47]
+22:19:48 part 2857-2970: shot end (end card, from frame 4905): no shot function, using the standard end card (scenelib.end_card)
+22:20:03 part 2857-2970: 113/113 frames, 132.6 ms/frame (shot 123.1, grade 0.0, caption 1.1, pipe+encode wait 8.2), eta 0 s
+22:20:06 part 2857-2970: done, 113 frames in 17.4 s (154.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02857_02970.mp4
+22:20:06 run: all parts finished in 92 s -> /home/user/Blender-project/video/two_frogs/build/out/parts
+22:20:06 run: PASS: every part rendered

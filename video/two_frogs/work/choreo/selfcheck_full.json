@@ -1,0 +1,1384 @@
+{
+ "shots": 47,
+ "missing_shots": [],
+ "beats": 72,
+ "tweens": 64,
+ "swaps": 24,
+ "moves": 38,
+ "drawings": 164,
+ "drawings_added": [
+  "13:crowd:row_far_nod_down",
+  "16:leaf:tumble_a",
+  "16:leaf:tumble_b",
+  "18:frog2:crouch_profileL",
+  "18:frog2:splat_peel",
+  "22:c4:lifted_b",
+  "27:crowd:heads_down",
+  "27:crowd:heads_up",
+  "29:c1:stare_down",
+  "29:c4:stare_down",
+  "29:frog2:drop_in",
+  "31:c6:double_take_f2",
+  "31:c6:hop_in",
+  "5:c6:gasping",
+  "5:c6:hop_in",
+  "6:frog1:sit_lookup_gulp",
+  "6:worm:in",
+  "7:c6:shout_round1",
+  "8:c6:hop_in",
+  "8:c6:look_down_open",
+  "9:crowd_bg:nod"
+ ],
+ "landing_problems": [],
+ "minor_gags_not_subtle": [],
+ "frames_evaluated": 5087,
+ "evaluation_errors": [],
+ "undeclared_jumps": [],
+ "blend_steps_over_0_5": [],
+ "px_steps_over_80": [
+  [
+   "14",
+   "frog1",
+   "dy",
+   1403,
+   84.0
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1404,
+   99.3
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1405,
+   114.6
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1406,
+   129.9
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1407,
+   145.1
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1408,
+   160.4
+  ],
+  [
+   "14",
+   "frog1",
+   "dy",
+   1409,
+   175.7
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2078,
+   80.9
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2079,
+   85.3
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2080,
+   89.7
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2081,
+   94.1
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2082,
+   98.4
+  ],
+  [
+   "20",
+   "frog2",
+   "dy",
+   2083,
+   102.8
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2890,
+   81.2
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2891,
+   93.8
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2892,
+   106.2
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2893,
+   118.8
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2894,
+   131.2
+  ],
+  [
+   "29",
+   "frog2",
+   "dy",
+   2895,
+   153.8
+  ]
+ ],
+ "tween_lengths_off_ladder": [],
+ "edge_moves": [
+  [
+   "4",
+   "crowd",
+   "c2.up",
+   394,
+   "starts lf 72 / 18 before the cut"
+  ],
+  [
+   "18",
+   "frog2",
+   "leap_profileL",
+   1782,
+   "starts lf 13 / 90 before the cut"
+  ],
+  [
+   "26",
+   "frog2",
+   "jump_h3",
+   2650,
+   "starts lf 114 / 22 before the cut"
+  ]
+ ],
+ "size_keys_on_actors": [],
+ "overshoot_in_quiet": [],
+ "blinks_badly_placed": [],
+ "still_runs_20f": [
+  [
+   "21",
+   2132,
+   2154,
+   23
+  ]
+ ],
+ "gags_within_15f": [
+  [
+   "5",
+   "G3",
+   445,
+   "5",
+   "G3x",
+   455
+  ]
+ ],
+ "mouth_shots": [
+  "8",
+  "9",
+  "10",
+  "11",
+  "23",
+  "32",
+  "33",
+  "43",
+  "44"
+ ],
+ "timeline_warnings": [],
+ "landings": [
+  {
+   "shot": "1",
+   "word": "hopping",
+   "S": 61,
+   "planned": 62,
+   "shown": 62,
+   "window": [
+    61,
+    64
+   ],
+   "gag": "G1",
+   "minor": true,
+   "what": "both land on the same frame (mirrored), dip 7 px",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "1",
+   "word": "forest",
+   "S": 111,
+   "planned": 110,
+   "shown": 110,
+   "window": [
+    108,
+    112
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "both launch again in sync (wind-up 7 px down over 6 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "into",
+   "S": 188,
+   "planned": 187,
+   "shown": 187,
+   "window": [
+    185,
+    189
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "both look down (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "deep",
+   "S": 231,
+   "planned": 232,
+   "shown": 232,
+   "window": [
+    231,
+    234
+   ],
+   "gag": "G2",
+   "minor": false,
+   "what": "they look at each other: frog 2 shrug-smile, frog 1 wide-eyed",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "ran",
+   "S": 363,
+   "planned": 364,
+   "shown": 364,
+   "window": [
+    363,
+    366
+   ],
+   "gag": "G3",
+   "minor": false,
+   "what": "C1's head rises over the rim (8 f out_cubic, settles 6 %); C3, C4, C5 follow 6 f apart",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "edge",
+   "S": 399,
+   "planned": 400,
+   "shown": 400,
+   "window": [
+    399,
+    402
+   ],
+   "gag": "G3",
+   "minor": false,
+   "what": "C2 pops up on C1's head on 'edge' (6 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "down.",
+   "S": 444,
+   "planned": 445,
+   "shown": 445,
+   "window": [
+    444,
+    447
+   ],
+   "gag": "G3",
+   "minor": false,
+   "what": "every pupil drops on the same frame (6 f slide)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "down.",
+   "S": 444,
+   "planned": 455,
+   "shown": 455,
+   "window": [
+    454,
+    456
+   ],
+   "gag": "G3x",
+   "minor": true,
+   "what": "C6 lands at the right end 10 f later, gasping",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "deep,",
+   "S": 514,
+   "planned": 513,
+   "shown": 513,
+   "window": [
+    511,
+    515
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "frog 1 gulps at the depth (minor)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "way",
+   "S": 556,
+   "planned": 554,
+   "shown": 554,
+   "window": [
+    553,
+    557
+   ],
+   "gag": "G4",
+   "minor": false,
+   "what": "the crane starts on 'WAY' (40 f in_out up the wall)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "deep,",
+   "S": 600,
+   "planned": 601,
+   "shown": 601,
+   "window": [
+    600,
+    603
+   ],
+   "gag": "G4",
+   "minor": false,
+   "what": "on the faces: every eye wider",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "shouting,",
+   "S": 672,
+   "planned": 673,
+   "shown": 673,
+   "window": [
+    672,
+    675
+   ],
+   "gag": "G5p",
+   "minor": true,
+   "what": "every mouth opens and every sac inflates to shout size (4 f out_cubic, 8 % settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "get",
+   "S": 755,
+   "planned": 756,
+   "shown": 756,
+   "window": [
+    755,
+    758
+   ],
+   "gag": "G5a",
+   "minor": false,
+   "what": "C1 smug lids; his sac swells slowly (bubblegum) from 'never'",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "out.",
+   "S": 760,
+   "planned": 761,
+   "shown": 761,
+   "window": [
+    760,
+    763
+   ],
+   "gag": "G5a",
+   "minor": false,
+   "what": "C2 nods hard twice (8 f down, 8 f up): the 'like'",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "Stop",
+   "S": 811,
+   "planned": 812,
+   "shown": 812,
+   "window": [
+    811,
+    814
+   ],
+   "gag": "G5b",
+   "minor": true,
+   "what": "C6 lands on the rim behind, eyes shut, mouth open",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "trying.",
+   "S": 834,
+   "planned": 835,
+   "shown": 835,
+   "window": [
+    834,
+    837
+   ],
+   "gag": "G5b",
+   "minor": true,
+   "what": "C6's eyes open: he finally looks down",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "wasting",
+   "S": 887,
+   "planned": 888,
+   "shown": 888,
+   "window": [
+    887,
+    890
+   ],
+   "gag": "G5c",
+   "minor": false,
+   "what": "C3's head tilts 20 deg, pity brows (wind-up 6 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "strength.",
+   "S": 930,
+   "planned": 931,
+   "shown": 931,
+   "window": [
+    930,
+    933
+   ],
+   "gag": "G5c",
+   "minor": false,
+   "what": "the slow blink: lids shut on 'STRENGTH' (6 down, 2 held, 6 up)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "over.",
+   "S": 996,
+   "planned": 995,
+   "shown": 995,
+   "window": [
+    993,
+    997
+   ],
+   "gag": "G5d",
+   "minor": true,
+   "what": "the slow head shake starts (2 swings, 12 f each), the long exhale empties his sac over 20 f",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "up.",
+   "S": 1068,
+   "planned": 1070,
+   "shown": 1070,
+   "window": [
+    1068,
+    1071
+   ],
+   "gag": "G5e",
+   "minor": false,
+   "what": "C4's sac balloons to the size of his head in 4 f, he rocks back",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "up.",
+   "S": 1068,
+   "planned": 1081,
+   "shown": 1081,
+   "window": [
+    1080,
+    1082
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the others nod once (start 3 f after, down 8 f later)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "looked",
+   "S": 1188,
+   "planned": 1187,
+   "shown": 1187,
+   "window": [
+    1185,
+    1189
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "frog 1 looks up at the rim (eyes lead the head by 3 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "every",
+   "S": 1298,
+   "planned": 1299,
+   "shown": 1299,
+   "window": [
+    1298,
+    1301
+   ],
+   "gag": "G6",
+   "minor": false,
+   "what": "frog 1's first nod lands with the crowd's (EV-ery): he nods along in their exact rhythm",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "every",
+   "S": 1298,
+   "planned": 1329,
+   "shown": 1329,
+   "window": [
+    1328,
+    1330
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "frog 2 looks from the crowd to frog 1 (30 f after)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "jumping.",
+   "S": 1394,
+   "planned": 1395,
+   "shown": 1395,
+   "window": [
+    1394,
+    1397
+   ],
+   "gag": "G7",
+   "minor": true,
+   "what": "at the top of the arc his legs fold (1 f swap); he drops straight down (12 f t-squared)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "mud",
+   "S": 1490,
+   "planned": 1491,
+   "shown": 1490,
+   "window": [
+    1490,
+    1493
+   ],
+   "gag": "G8",
+   "minor": false,
+   "what": "he lowers to the chin like into a hot bath (inhale wind-up 8 f, sink 14 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "closed",
+   "S": 1541,
+   "planned": 1542,
+   "shown": 1542,
+   "window": [
+    1541,
+    1544
+   ],
+   "gag": "G9",
+   "minor": true,
+   "what": "the two eye bumps sink flush with the mud, lids close (7 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "eyes.",
+   "S": 1570,
+   "planned": 1574,
+   "shown": 1574,
+   "window": [
+    1573,
+    1575
+   ],
+   "gag": "G9",
+   "minor": true,
+   "what": "the leaf lands on his head like a blanket (32 f after the eyes; 'EYES')",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "second",
+   "S": 1666,
+   "planned": 1667,
+   "shown": 1667,
+   "window": [
+    1663,
+    1667
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he looks up at the rim and smiles",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "going.",
+   "S": 1727,
+   "planned": 1728,
+   "shown": 1728,
+   "window": [
+    1727,
+    1730
+   ],
+   "gag": "G10",
+   "minor": false,
+   "what": "the foot-flag: leg out (5 f), one circle (6 f), back (5 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "jumped,",
+   "S": 1787,
+   "planned": 1786,
+   "shown": 1786,
+   "window": [
+    1784,
+    1788
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "launch from the crouch (wind-up 8 px down, 6 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "hit",
+   "S": 1826,
+   "planned": 1827,
+   "shown": 1827,
+   "window": [
+    1826,
+    1829
+   ],
+   "gag": "G11",
+   "minor": false,
+   "what": "splat: face-first starfish on the wall; 1 f 10 px bump; held 8 f still",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "down.",
+   "S": 1912,
+   "planned": 1913,
+   "shown": 1913,
+   "window": [
+    1912,
+    1915
+   ],
+   "gag": "G11b",
+   "minor": true,
+   "what": "C1 nods once, slowly ('told you'): 14 f down, 14 up",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "again,",
+   "S": 1979,
+   "planned": 1978,
+   "shown": 1978,
+   "window": [
+    1976,
+    1980
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he coils deep to jump again",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "slipped,",
+   "S": 2026,
+   "planned": 2027,
+   "shown": 2027,
+   "window": [
+    2026,
+    2029
+   ],
+   "gag": "G12",
+   "minor": false,
+   "what": "the launch foot skids in the drip, he pops up tipping backward",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "landed",
+   "S": 2058,
+   "planned": 2059,
+   "shown": 2059,
+   "window": [
+    2058,
+    2061
+   ],
+   "gag": "G12",
+   "minor": false,
+   "what": "mid-flip, belly up, legs flailing; drops out of the frame bottom (24 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "back.",
+   "S": 2102,
+   "planned": 2121,
+   "shown": 2121,
+   "window": [
+    2120,
+    2122
+   ],
+   "gag": "G12b",
+   "minor": true,
+   "what": "from his back he foot-flags at the crowd (16 f), 21 f after the cut ('BACK' is the cut)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "louder.",
+   "S": 2208,
+   "planned": 2209,
+   "shown": 2209,
+   "window": [
+    2208,
+    2211
+   ],
+   "gag": "G13",
+   "minor": false,
+   "what": "every sac balloons on the same frame (inhale wind-up 6 f, 4 f out_cubic, settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "louder.",
+   "S": 2208,
+   "planned": 2209,
+   "shown": 2209,
+   "window": [
+    2208,
+    2211
+   ],
+   "gag": "G13",
+   "minor": false,
+   "what": "C4's sac outgrows his body; he lifts 60 px over 20 f, feet paddling (4 f a drawing)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "stupid?",
+   "S": 2340,
+   "planned": 2341,
+   "shown": 2341,
+   "window": [
+    2340,
+    2343
+   ],
+   "gag": "G13b",
+   "minor": true,
+   "what": "C2 looks down at C1, waiting for the nod; C1 does not move",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "impossible!",
+   "S": 2402,
+   "planned": 2403,
+   "shown": 2403,
+   "window": [
+    2402,
+    2405
+   ],
+   "gag": "G13c",
+   "minor": true,
+   "what": "the whole rim leans in at once (8 f, settle 3 %)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "impossible!",
+   "S": 2402,
+   "planned": 2433,
+   "shown": 2433,
+   "window": [
+    2432,
+    2434
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "frog 2 looks up at them, calm (30 f later)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "stop.",
+   "S": 2502,
+   "planned": 2503,
+   "shown": 2503,
+   "window": [
+    2502,
+    2505
+   ],
+   "gag": "G14",
+   "minor": false,
+   "what": "pupils narrow to slits, brows flatten; a glint 2 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "harder,",
+   "S": 2568,
+   "planned": 2569,
+   "shown": 2569,
+   "window": [
+    2568,
+    2571
+   ],
+   "gag": "G15",
+   "minor": true,
+   "what": "jump 1: a third of the way up (swap; arrives 30 px low and rises into place, 10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "higher,",
+   "S": 2613,
+   "planned": 2614,
+   "shown": 2614,
+   "window": [
+    2613,
+    2616
+   ],
+   "gag": "G15",
+   "minor": true,
+   "what": "jump 2: half way",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "again",
+   "S": 2649,
+   "planned": 2650,
+   "shown": 2650,
+   "window": [
+    2649,
+    2652
+   ],
+   "gag": "G15",
+   "minor": true,
+   "what": "jump 3: two-thirds (on the 'a' of 'again': 'GAIN' is 11 f before the cut)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "again",
+   "S": 2713,
+   "planned": 2714,
+   "shown": 2714,
+   "window": [
+    2713,
+    2716
+   ],
+   "gag": "G15b",
+   "minor": true,
+   "what": "every head tracks his arc: up, down, UP on 'a-GAIN', down (9-10 f each); C2 4 f late",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "jump",
+   "S": 2816,
+   "planned": 2817,
+   "shown": 2817,
+   "window": [
+    2816,
+    2819
+   ],
+   "gag": "G16a",
+   "minor": false,
+   "what": "MAIN TURN: the silhouette leaves the bottom edge and crosses the sun in one slow arc (40 f in_out); 18 f wind-up; crowd loops frozen 30 f before",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "jump",
+   "S": 2816,
+   "planned": 2836,
+   "shown": 2836,
+   "window": [
+    2835,
+    2837
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "every head tilts back in sync as he crosses the disc",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "out.",
+   "S": 2894,
+   "planned": 2895,
+   "shown": 2895,
+   "window": [
+    2894,
+    2897
+   ],
+   "gag": "G16a2",
+   "minor": true,
+   "what": "he lands between them and goes dead still",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "out.",
+   "S": 2894,
+   "planned": 2906,
+   "shown": 2906,
+   "window": [
+    2905,
+    2907
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "C1 and C4's eyes drop to him, mouths hanging open (react 3 f after)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "silent.",
+   "S": 3032,
+   "planned": 3033,
+   "shown": 3033,
+   "window": [
+    3032,
+    3035
+   ],
+   "gag": "G16b",
+   "minor": false,
+   "what": "every sac deflates on the same frame (6 f in_cubic); C4 drops back onto his feet; C1's sac hangs like an empty bag",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "believe",
+   "S": 3139,
+   "planned": 3140,
+   "shown": 3140,
+   "window": [
+    3139,
+    3142
+   ],
+   "gag": "G16c",
+   "minor": false,
+   "what": "frog 2 foot-flags at C1, point-blank; C1 does not wave back",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "it.",
+   "S": 3150,
+   "planned": 3153,
+   "shown": 3153,
+   "window": [
+    3150,
+    3153
+   ],
+   "gag": "G16c",
+   "minor": true,
+   "what": "C6 (who hopped in late) looks at frog 2, then at the pit again (double take, 6 f a look)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "32",
+   "word": "that?",
+   "S": 3236,
+   "planned": 3235,
+   "shown": 3235,
+   "window": [
+    3233,
+    3237
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he leans in, brows up (12 f, no overshoot)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "hear",
+   "S": 3303,
+   "planned": 3302,
+   "shown": 3302,
+   "window": [
+    3300,
+    3304
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the crowd's heads lean in from the top and right edges (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "smiled",
+   "S": 3412,
+   "planned": 3411,
+   "shown": 3411,
+   "window": [
+    3409,
+    3413
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "a slow warm smile (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "35",
+   "word": "ears.",
+   "S": 3499,
+   "planned": 3498,
+   "shown": 3498,
+   "window": [
+    3496,
+    3500
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "his front foot rises and rests on the eardrum (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "deaf.",
+   "S": 3598,
+   "planned": 3597,
+   "shown": 3597,
+   "window": [
+    3595,
+    3599
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "a small warm head shake (2 swings, 10 f each), still smiling",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "deaf.",
+   "S": 3598,
+   "planned": 3627,
+   "shown": 3627,
+   "window": [
+    3626,
+    3628
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "behind, C3's pity turns to wonder (30 f later)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "time,",
+   "S": 3696,
+   "planned": 3695,
+   "shown": 3695,
+   "window": [
+    3693,
+    3697
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the gold shaft starts its slow sweep across the wall (40 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "cheering",
+   "S": 3782,
+   "planned": 3781,
+   "shown": 3781,
+   "window": [
+    3779,
+    3783
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "his smile widens, catch-lights grow",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "going.",
+   "S": 4011,
+   "planned": 4012,
+   "shown": 4012,
+   "window": [
+    4008,
+    4012
+   ],
+   "gag": "PAY",
+   "minor": false,
+   "what": "the gold rises a step more and the sun bloom swells behind the row (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "people",
+   "S": 4162,
+   "planned": 4161,
+   "shown": 4161,
+   "window": [
+    4159,
+    4163
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the big man leans over the rim first (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "edge",
+   "S": 4197,
+   "planned": 4196,
+   "shown": 4196,
+   "window": [
+    4194,
+    4198
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the woman and (4 f later) the grey man lean over on either side",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "deep,",
+   "S": 4322,
+   "planned": 4321,
+   "shown": 4321,
+   "window": [
+    4319,
+    4323
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he says it slowly: head heavy, eyes half shut",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "late.",
+   "S": 4426,
+   "planned": 4425,
+   "shown": 4425,
+   "window": [
+    4423,
+    4427
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the grey man's slow head shake (2 swings, 12 f), eyes shut",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "voice",
+   "S": 4518,
+   "planned": 4517,
+   "shown": 4517,
+   "window": [
+    4515,
+    4519
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "she looks away from the rim to the wall (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "ears.",
+   "S": 4582,
+   "planned": 4581,
+   "shown": 4581,
+   "window": [
+    4579,
+    4583
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "both ball hands go flat on the wall (12 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "stop",
+   "S": 4674,
+   "planned": 4673,
+   "shown": 4673,
+   "window": [
+    4671,
+    4675
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "she pulls up one hold higher (swap; the body arrives 18 px low and rises into place over 10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "wrong",
+   "S": 4725,
+   "planned": 4724,
+   "shown": 4723,
+   "window": [
+    4722,
+    4726
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the sunrise line slides down the wall onto her face (16 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "climb",
+   "S": 4842,
+   "planned": 4841,
+   "shown": 4841,
+   "window": [
+    4839,
+    4843
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "she rises chest-up out of the pit (swap; arrives 30 px low, rises into place over 12 f)",
+   "anchored": true,
+   "ok": true
+  }
+ ]
+}

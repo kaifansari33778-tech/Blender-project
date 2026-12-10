@@ -4,3 +4,21 @@ __pycache__/
 frames/
 out/work/
 out/preview_*
+
+# video renders, caches and audio (rebuilt by the code; kept out like the examples)
+video/*/build/cache*/
+video/*/build/out/
+video/*/build/CAST_READY.txt
+video/*/*.mp4
+video/*/*.wav
+video/*/*.mp3
+video/*/work/*.wav
+video/*/work/*.log
+video/*/work/critic/
+video/*/work/zs_*.png
+video/*/work/*/parts*/
+*.mp4
+video/*/work/*/*.png
+video/*/work/*/*.jpg
+video/*/work/*/*.npy
+video/*/work/*/*.npz
