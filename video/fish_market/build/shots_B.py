@@ -249,6 +249,34 @@ def catch(p, an, r):
 
 def H_(**kw): return CC().HSPEC(**kw)
 
+def cloth_model(p, L, thr=.24, rim_col=(1, .86, .82), k=1.0, seed=0):
+    """model a dark flat garment (black uniforms) painted by the cast: a light-side lift, long soft folds, a rim on the light edge.
+    Only touches dark paint inside the figure (ink lines are thin and are kept by eroding the mask)."""
+    a = p.a; st_ = p.straight(); lum = st_ @ np.float32([.3, .59, .11])
+    d = ((a > .9) & (lum < thr)).astype(np.uint8)
+    if d.sum() < 500: return
+    d = cv2.erode(d, np.ones((7, 7), np.uint8)).astype(np.float32); d = cv2.GaussianBlur(d, (0, 0), 3)
+    ys, xs = np.nonzero(d > .05); x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    lx = -1.0 if L[0] < 0 else 1.0
+    tx = (xx - x0) / max(1, x1 - x0); tx = tx if lx > 0 else 1 - tx
+    ty = (yy - y0) / max(1, y1 - y0)
+    rng = np.random.default_rng(seed)
+    ph = cv2.resize(rng.uniform(0, 6.28, (8, 3)).astype(np.float32), (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC)
+    folds = .5 + .5 * np.sin(xx / 26.0 + ph * 1.4 + yy / 300.0)
+    folds = folds ** 3
+    lift = (.10 * tx ** 1.5 + .06 * (1 - ty) + .09 * folds * (.4 + .6 * tx)) * k
+    dk = d[y0:y1, x0:x1][..., None]
+    tint = np.float32([.9, .86, 1.0])
+    st_[y0:y1, x0:x1] = st_[y0:y1, x0:x1] + dk * lift[..., None] * tint
+    # rim: where the garment ends on the light side
+    sh = int(10 * lx); M = np.float32([[1, 0, -sh], [0, 1, 0]])
+    full = (a > .5).astype(np.float32)
+    rim = np.clip(full - cv2.warpAffine(full, M, (W, H)), 0, 1) * cv2.dilate(d, np.ones((15, 15), np.uint8))
+    rim = cv2.GaussianBlur(rim, (0, 0), 2.5)[..., None]
+    st_ = st_ + rim * .55 * k * np.float32(rim_col)
+    p.rgb = np.clip(st_, 0, 1) * a[..., None]
+
 
 # ---------------------------------------------------------------------- people helpers (A's cast, read only)
 def nb_on(p, x, y, w, ang, L, rd, state, persp=(0.0, 0.0), view="cover", ink=7):
@@ -281,17 +309,18 @@ def _s5_build(step=0, peek=1.0, part="all"):
     far, front = Plane(), Plane(); B.perfume_door_set(far, front, S5_L, seed=5)
     hero = Plane(); hero.ink_k = 1.1
     asl, asr = Plane(), Plane()
-    Cm = CC(); hx, hy, r = 530, 640 + (6 if step else -4), 172
+    Cm = CC(); hx, hy, r = 540, 960 + (8 if step else -5), 236      # chest-up (lead gate): big head, the torso runs off the bottom
     if part in ("all", "hero"):
         def nb(p):
-            nb_on(p, hx - 6, hy + 395, 380, -3, S5_L, S5_RD, "drop", persp=(.03, .05))
-        Cm.hero(hero, hx, hy, r, 20, 4, H_(eyes="open", mouth="smile", brows="calm", lid=.18, look=(-.05, 0)), S5_L, S5_RD, ink=13,
-                bottom=8.0, arms=[dict(sh="far", hand=(hx - 178, hy + 545), bend=-.08, hr=r * .27), dict(sh="near", hand=(hx + 170, hy + 550), bend=.08, hr=r * .27)],
+            nb_on(p, hx - 8, hy + 700, 400, -3, S5_L, S5_RD, "drop", persp=(.03, .05))
+        Cm.hero(hero, hx, hy, r, 20, 4, H_(eyes="open", mouth="smile", brows="calm", lid=.18, look=(-.05, 0)), S5_L, S5_RD, ink=14,
+                bottom=5.0, arms=[dict(sh="far", hand=(hx - 215, hy + 820), bend=-.08, hr=r * .27), dict(sh="near", hand=(hx + 205, hy + 830), bend=.08, hr=r * .27)],
                 prop=nb, swing=(.6 if step else -.6), lean=(.02 if step else -.02), w=1.12)
         face_fill(hero, hx, hy, r)
     if part in ("all", "assist"):
         for (p, x, yaw, which) in ((asl, 100, 40, 1), (asr, 982, -40, 2)):
-            person("assistant", p, x, 560, 92, yaw, 6, H_(eyes="wide", mouth="smile", brows="up", look=(.35 if which == 1 else -.35, 0)), S5_L, S5_RD, which=which, bottom=16.0)
+            person("assistant", p, x, 600, 112, yaw, 6, H_(eyes="wide", mouth="smile", brows="up", look=(.35 if which == 1 else -.35, 0)), S5_L, S5_RD, which=which, bottom=14.0)
+            cloth_model(p, S5_L, seed=which)
     occl = np.clip(hero.a, 0, 1)
     Lp = lit(S5_L, glows=[(540, 520, 520, (1, .9, .74), .55), (540, 420, 200, (1, .97, .88), .5), (220, 640, 220, (1, .82, .72), .2), (860, 640, 220, (1, .82, .72), .2)],
              haze=[(300, 1000, "#ffe8dc", .08)], rays=dict(src=(540, 420), mask=np.clip(1 - occl, 0, 1) * (np.arange(H)[:, None] < 1150), k=.22, length=.5, tint=(1, .9, .78)),
@@ -341,11 +370,13 @@ def _s6_build(nb_state="drop", part="all"):
     if part in ("all", "assist"):
         person("assistant", a1, 60, 470, 135, 55, -4, H_(eyes="wide", mouth="laugh", brows="up", look=(.4, .1)), S6_L, S6_RD, which=1, bottom=12.0,
                arms=[dict(sh="near", hand=(300, 470), bend=-.1, hr=135 * .28, hold=_bottle_hold(-10, 70, 150, "#f3b6c2"))])
+        cloth_model(a1, (.6, -.5, .8), seed=1, k=1.2)
         def fan(p, hand):
             B.blotter_fan(p, hand[0], hand[1], 5, 170, -150, -95, L=S6_L)
         person("assistant", a2, 1020, 440, 135, -55, -4, H_(eyes="wide", mouth="smile", brows="up", look=(-.4, .1)), S6_L, S6_RD, which=2, bottom=12.0,
                arms=[dict(sh="far", hand=(980, 760), bend=.2, hr=135 * .28, hand_under=fan),
                      dict(sh="near", hand=(790, 440), bend=.1, hr=135 * .28, hold=_bottle_hold(10, 70, 150, "#e8c4e8"))])
+        cloth_model(a2, (-.6, -.5, .8), seed=2, k=1.2)
     occl = np.clip(hero.a + a1.a + a2.a, 0, 1)
     Lp = lit(S6_L, glows=[(540, 120, 420, (1, .92, .8), .5), (540, 700, 300, (1, .96, .9), .35)], haze=[(380, 900, "#ffeef0", .08)],
              motes=dict(box=(200, 200, 900, 900), n=40, seed=6, col="#fff4f4"))
@@ -390,29 +421,30 @@ S7_L = (.25, -.45, .8); S7_RD = (1, -.3, 0)
 def _s7_build(tod="day", pose="tip", part="all"):
     far, front = Plane(), Plane(); B.perfume_window_set(far, front, S7_L, tod=tod, seed=7)
     hero, a2 = Plane(), Plane(); hero.ink_k = 1.1
-    Cm = CC(); hx, hy, r = 470, 650, 182
+    Cm = CC(); hx, hy, r = 450, 960, 236      # chest-up (lead gate)
     if part in ("all", "assist"):
-        person("assistant", a2, 900, 700, 70, -30, 0, H_(eyes="happy", mouth="smile"), S7_L, S7_RD, which=2, bottom=10.0,
-               arms=[dict(sh="near", hand=(860, 820), bend=.1, hr=70 * .28, hand_under=lambda p, h: B.blotter_fan(p, h[0], h[1], 4, 90, -130, -80, L=S7_L))])
+        person("assistant", a2, 920, 760, 80, -30, 0, H_(eyes="happy", mouth="smile"), S7_L, S7_RD, which=2, bottom=10.0,
+               arms=[dict(sh="near", hand=(875, 890), bend=.1, hr=80 * .28, hand_under=lambda p, h: B.blotter_fan(p, h[0], h[1], 4, 100, -130, -80, L=S7_L))])
+        cloth_model(a2, S7_L, seed=3)
     if part in ("all", "hero"):
         if pose in ("tip", "read"):
             spec = H_(eyes="open", lid=0.0, mouth="flat", brows="calm", look=(.25, -.5)) if pose == "tip" else \
                    H_(eyes="squint", lid=0.0, mouth="o", brows="up", look=(.25, -.6))
-            def nb(p): nb_on(p, hx + 20, hy + 520, 260, 6, S7_L, S7_RD, "spritz", persp=(.3, .05))
+            def nb(p): nb_on(p, hx + 30, hy + 720, 320, 6, S7_L, S7_RD, "spritz", persp=(.3, .05))
             def tipped(p, hand):
                 tmp = Plane(); B.bottle(tmp, hand[0], hand[1] + 70, 150, col="#f6d6a0", L=S7_L, kind=0, ink=5)
                 q = B.CC().roll_plane(tmp, 150, hand[0], hand[1] + 20) if hasattr(B.CC(), "roll_plane") else tmp
                 B.CC().over(p, q)
                 p.flat(ellipse(hand[0] + 6, hand[1] - 92, 22, 9), "#fbf6ea"); p.ink(ellipse(hand[0] + 6, hand[1] - 92, 22, 9), 3)   # the blank price tag underneath
-            Cm.hero(hero, hx, hy, r, 80, -16, spec, S7_L, S7_RD, ink=13, bottom=8.5, w=1.08, prop=nb,
-                    arms=[dict(sh="far", hand=(hx - 40, hy + 560), bend=-.2, hr=r * .27, front=True),
-                          dict(sh="near", hand=(hx + 215, hy - 200), bend=.45, hr=r * .27, hold=tipped, before_head=False)])
+            Cm.hero(hero, hx, hy, r, 80, -16, spec, S7_L, S7_RD, ink=14, bottom=5.0, w=1.08, prop=nb,
+                    arms=[dict(sh="far", hand=(hx - 50, hy + 760), bend=-.2, hr=r * .27, front=True),
+                          dict(sh="near", hand=(hx + 285, hy - 250), bend=.45, hr=r * .27, hold=tipped, before_head=False)])
         else:   # the clam: arms crossed over the notebook and the wallet, lips pressed, smug-safe
             def nb(p):
-                nb_on(p, hx + 40, hy + 420, 300, 4, S7_L, S7_RD, "spritz", persp=(.3, .05))
-                p.flat(box_(hx - 30, hy + 470, hx + 120, hy + 560), "#3a2a24"); p.ink(box_(hx - 30, hy + 470, hx + 120, hy + 560), 5)   # the wallet
-            Cm.hero(hero, hx, hy, r, 70, 0, H_(eyes="half", mouth="flat", brows="smug", look=(.2, 0)), S7_L, S7_RD, ink=13, bottom=8.5, w=1.08, prop=nb, shrug=.2,
-                    arms=[dict(sh="far", hand=(hx + 150, hy + 360), bend=-.3, hr=r * .27), dict(sh="near", hand=(hx + 170, hy + 520), bend=.35, hr=r * .28)])
+                nb_on(p, hx + 50, hy + 720, 360, 4, S7_L, S7_RD, "spritz", persp=(.3, .05))
+                p.flat(box_(hx - 40, hy + 760, hx + 160, hy + 880), "#3a2a24"); p.ink(box_(hx - 40, hy + 760, hx + 160, hy + 880), 5)   # the wallet
+            Cm.hero(hero, hx, hy, r, 70, 0, H_(eyes="half", mouth="flat", brows="smug", look=(.2, 0)), S7_L, S7_RD, ink=14, bottom=5.0, w=1.08, prop=nb, shrug=.2,
+                    arms=[dict(sh="far", hand=(hx + 200, hy + 620), bend=-.3, hr=r * .27), dict(sh="near", hand=(hx + 225, hy + 800), bend=.35, hr=r * .28)])
         face_fill(hero, hx, hy, r)
     occl = np.clip(hero.a, 0, 1)
     wc = (1, .92, .78) if tod == "day" else (1, .72, .42)

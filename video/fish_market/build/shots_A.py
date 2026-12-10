@@ -616,8 +616,10 @@ def s3_mtorso(stt):
 def counter_front(p, y_top, L, seed=0, night=False):
     """the stall front: a steel rail, then aqua tiles to the bottom of the frame, wet gloss and a cold reflection"""
     rail = poly([(-10, y_top), (W + 10, y_top - 4), (W + 10, y_top + 58), (-10, y_top + 62)])
-    form(p, rail, "#c8d4da", light=L, shade="#6a7a86", core=.1, grad=.9, ink=8, R=30, spec=(.4, 10))
+    form(p, rail, "#c8d4da", light=L, shade="#6a7a86", core=.1, grad=.9, ink=5, R=30, spec=(.4, 10))
     p.stroke([(-10, y_top + 8), (W + 10, y_top + 4)], 6, 6, "#ffffff", alpha=.85, taper=(0, 0))
+    # a pale grout line under the rail: its full-width bottom ink alone scanned as a black row
+    p.stroke([(-10, y_top + 66), (W + 10, y_top + 62)], 4, 4, "#d8ecea", alpha=.9, taper=(0, 0))
     tiles(p, (-10, y_top + 62, W + 10, H + 10), 96, "#5fb8b4", seed=seed, gloss=.45)
     # the shadow under the rail: soft and started below the rail's ink (stacked on the ink it made 3 near-black full-width rows)
     p.multiply(poly([(-10, y_top + 70), (W + 10, y_top + 66), (W + 10, y_top + 170), (-10, y_top + 174)]), (.62, .68, .72), alpha=.35, blur=30)

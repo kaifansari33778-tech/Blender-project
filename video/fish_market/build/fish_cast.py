@@ -9,6 +9,19 @@ uniforms, the dog, the mustard hoodie and the kraft notebook never go brown).
 STATUS: CAST_READY = True (Artist A, 2026-12-10): the hero, the notebook, both trios, the assistants, the fishmonger, the newcomer and mum
 are usable and their API is frozen (only additions from now on). WORKSHOP_READY marks the workshop layout (below).
 
+CHANGES (newest last; every edit to this file changes its hash, so B and C re-bake their kept pictures):
+  A ~15:50 UTC  hero, notebook (6 states), person/OUTFIT (13 outfits), pinch_hand, ball; CAST_READY = True.
+  A             fishmonger hat 'paper' = a white PEAKED cap (a peakless paper cap read as a skullcap). sleeve() default w = hr * 1.0.
+  A ~15:52 UTC  Workshop() layout + WS_CAM_DEFS, WS_TOD, WS_HERO, WS_SEATS, WS_LAMPS, WS_WIN, WS_DOOR_R; WORKSHOP_READY = True.
+  A ~16:35 UTC  ONE BATCH - RE-BAKE (B request 1 + 4, lead note; C requests 1 + 2):
+                - torso(): a SHAPED torso (neck, rounded shoulders sloping out, chest, narrowing to the waist, soft hem) instead of the
+                  straight pillar; info sh_l / sh_r now at the shoulder line. Every cast member changes.
+                - sleeve(): the shoulder end is ONE shape with a round cap (no square epaulette end); the arm hangs from the shoulder.
+                - hood_back(): fuller, the hood bunched at the neck.
+                - curly_hair() / form_m mask crop clamped at the frame edge (hero at hx < ~120 crashed in D.dome): draw at the edge directly.
+                - notebook(view='back'): a plain kraft back (the ghost MY 5-YEAR PLAN is gone).
+                - OUTFIT['newcomer'] hair = 'bob' (the brief's short dark bob). Cardigan / shirt buttons stop at the hem.
+
 API (all painters draw into a depthlight Plane p; L = light direction TO the key (x right, y down, z toward the viewer); rd = 2D screen
 direction toward the BACK light = the rim side; r = head radius in px; yaw + turns the figure to screen RIGHT; pitch + tips the face DOWN):
   HSPEC(**face)   eyes open|wide|closed|happy|squint|half, lid 0..1, brows calm|angry|sad|up|raised|smug|skeptic, mouth smile|flat|frown|
@@ -404,7 +417,7 @@ def paint_hair(pl, hx, hy, r, yaw, pitch, col, fn, light, rim=RIM, rim_dir=None,
         a = m.a.copy(); qq = q.crop_of(np.zeros((H, W), np.float32)) * 0
         full = np.maximum(m.full(), q.full())
         ys, xs = np.nonzero(full > .01)
-        x0, y0 = xs.min() - 4, ys.min() - 4
+        x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)
         m = Mask(full[y0:ys.max() + 5, x0:xs.max() + 5].copy(), x0, y0)
     sh = shade or mix(col, "#1a1020", .5)
     form_m(pl, m, col, light=light, shade=sh, core=.15, grad=.8, rim=rim, rim_dir=rim_dir, rim_px=max(4, r * .05), spec=(.25, 18),
@@ -1159,7 +1172,7 @@ def curly_hair(pl, hx, hy, r, yaw, pitch, L, rd, rim=RIM, ink=12, col=HAIR, shad
             full = np.maximum(full, bm * (1 - face_zone))
     ys, xs = np.nonzero(full > .01)
     if not len(xs): return None
-    x0, y0 = xs.min() - 3, ys.min() - 3
+    x0, y0 = max(0, xs.min() - 3), max(0, ys.min() - 3)   # clamped: a negative start emptied the mask at the frame edge
     m = Mask(full[y0:ys.max() + 4, x0:xs.max() + 4].copy(), x0, y0)
     form_m(pl, m, col, light=L, shade=shade, core=.12, grad=.85, rim=rim, rim_dir=rd, rim_px=max(4, r * .055), spec=(.07, 16),
            ink=ink, R=r * .3, smooth=.35)
@@ -1309,17 +1322,24 @@ def torso(p, hx, hy, r, yaw, L, rd, col, shade, ink=13, bottom=6.5, w=1.0, lean=
     a = math.radians(yaw)
     pts_l, pts_r = [], []
     top = hy + r * (.72 - .32 * shrug)
-    for t in np.linspace(0, 1, 16):
+    # a SHAPED torso (it read as a straight pillar): neck, rounded shoulders sloping out, the chest, narrowing to the waist, a soft hem.
+    # Half-widths in head radii against the distance below the top (also in head radii).
+    D_ = (0.0, .22, .5, .85, 1.3, 2.2, 3.4, 4.4, 5.4, 9.0)
+    HW = (.5, .8, 1.1, 1.27, 1.28, 1.16, .98, .92, .98, 1.02)
+    span = (hy + r * bottom - top) / r
+    for t in np.linspace(0, 1, 28):
         y = top + (hy + r * bottom - top) * t
-        wf = r * w * (.62 + .58 * math.sin(min(1, t / .32) * math.pi / 2) + .1 * min(1, t / .8)) * (1 + .1 * shrug * (1 - t))
+        dd = t * span
+        wf = r * w * float(np.interp(dd, D_, HW)) * (1 + .1 * shrug * max(0.0, 1 - dd / 2.5))
         wd = wf * .82
         hw = math.sqrt((wf * math.cos(a)) ** 2 + (wd * math.sin(a)) ** 2)
-        off = -math.sin(a) * r * .22 * min(1, t * 3) + lean * t + hunch * r * (1 - t) * math.copysign(1, math.sin(a) if abs(math.sin(a)) > .05 else 1)
+        off = -math.sin(a) * r * .22 * min(1, dd / 1.2) + lean * t + hunch * r * (1 - t) * math.copysign(1, math.sin(a) if abs(math.sin(a)) > .05 else 1)
         pts_l.append((hx + off - hw, y)); pts_r.append((hx + off + hw, y))
-    shp = spline([(hx - math.sin(a) * r * .1, top - r * .06)] + pts_r + pts_l[::-1], t=.8)
+    shp = spline([(hx - math.sin(a) * r * .1, top - r * .06)] + pts_r + pts_l[::-1], t=.6)
     m = form(p, shp, col, light=L, shade=shade, core=.1, grad=.8, bounce=bounce, bounce_k=.3, rim=rim, rim_dir=rd, rim_px=12,
              ink=ink, ao=.5, ao_r=24, R=R or r * 1.6)
-    return m.full(), shp, dict(sh_l=pts_l[3], sh_r=pts_r[3], fx=hx + math.sin(a) * r * .33, a=a, top=top, pts_l=pts_l, pts_r=pts_r)
+    i_sh = int(np.argmin([abs(pp[1] - (top + r * .85)) for pp in pts_l]))
+    return m.full(), shp, dict(sh_l=pts_l[i_sh], sh_r=pts_r[i_sh], fx=hx + math.sin(a) * r * .33, a=a, top=top, pts_l=pts_l, pts_r=pts_r)
 
 def coat_falloff(p, bm, hx, hy, r, L, bottom=6.5, k=.35):
     """crow lesson: a coat is not flat - darken downward and away from the light, a warm lift on the lit shoulder"""
@@ -1334,7 +1354,7 @@ def hood_back(p, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, col=HOOD, shade=HOOD_SH
     """the hood bunched behind the neck (drawn BEHIND the torso for front views, OVER it for rear views)"""
     a = math.radians(yaw); s = math.sin(a); cb = math.cos(a)
     cx = hx - s * r * .55; cy = hy + r * (.92 - .25 * max(0, -cb) - .25 * shrug)
-    rx = r * (1.05 + .1 * abs(s)); ry = r * (.5 + .22 * max(0, -cb))
+    rx = r * (1.12 + .1 * abs(s)); ry = r * (.6 + .22 * max(0, -cb))   # fuller: the hood bunched at the neck
     shp = spline([(cx - rx, cy + ry * .2), (cx - rx * .7, cy - ry * .8), (cx, cy - ry * 1.05), (cx + rx * .7, cy - ry * .8), (cx + rx, cy + ry * .2),
                   (cx + rx * .6, cy + ry * .95), (cx - rx * .6, cy + ry * .95)], t=.8)
     m = form(p, shp, mix(col, "#000000", .06), light=L, shade=shade, core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=r * .45)
@@ -1423,7 +1443,8 @@ def sleeve(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, col=HOOD, shade=HOO
         fp = [(x, y) for x, y, _, _ in sp[k - 2:]]
         fore = D.taper_poly(fp, w * 1.35, w * 1.15, taper=(0, 0))
         form(p, fore, skin, light=L, shade=SKIN_SH, core=.2, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=w * .6)
-    sl = D.taper_poly(cp, w * 2.1, w * 1.75, taper=(0, 0))
+    # one shape with a ROUND shoulder cap (a square tube end read as an epaulette): the arm hangs from the shoulder
+    sl = D.path_union(D.taper_poly(cp, w * 2.1, w * 1.75, taper=(0, 0)), ellipse(cp[0][0] + (cp[1][0] - cp[0][0]) * .6, cp[0][1] + w * .45, w * 1.02, w * 1.02))
     form(p, sl, col, light=L, shade=shade, core=.12, grad=.75, rim=rim, rim_dir=rd, rim_px=7, ink=ink, R=w)
     x, y, tx, ty = sp[k - 1]; nx, ny = -ty, tx
     if roll is not None:
@@ -1676,7 +1697,11 @@ def notebook(p, quad, L, rd=None, state="clean", view="cover", ink=8, rim=RIM, t
     wlen = float(np.linalg.norm(q[1] - q[0]))
     if view == "spread": tex = notebook_spread_tex(state)
     elif view == "back":
-        tex = notebook_cover_tex("clean").copy(); tex[..., :3] = np.array(D.C(KRAFT), np.float32) * (.92 + .08 * tex[..., :1])
+        # a plain kraft back: fibres from noise, NOT from the front texture (that left a ghost MY 5-YEAR PLAN on the back)
+        tex = notebook_cover_tex("clean").copy()
+        nz = np.random.default_rng(5).random(tex.shape[:2]).astype(np.float32)
+        nz = .6 * cv2.GaussianBlur(nz, (0, 0), 1.2) + .4 * cv2.GaussianBlur(nz, (0, 0), 18) * 4 - .8
+        tex[..., :3] = np.array(D.C(KRAFT), np.float32) * (.95 + .06 * np.clip(nz, -1, 1))[..., None]
     else: tex = notebook_cover_tex(state)
     th, tw = tex.shape[:2]
     # the page block under the cover (edge thickness) + ruffled pages for sketched/full
@@ -1767,7 +1792,7 @@ OUTFIT = {
     "planner": dict(top=PAL["planner_denim"], kind="shirt", inner=None, hair="crop", hair_col="#2a1e1a", beard="#2a1e1a", marker=True, roll=.62, w=1.08),
     "maker": dict(top="#8a8e94", kind="apron", apron=PAL["maker_apron"], hat="beanie", hat_col=PAL["maker_beanie"], hair="short",
                   hair_col="#3a2a20", pencil=True, roll=None, w=1.04),
-    "newcomer": dict(top=PAL["newcomer_cardigan"], kind="cardigan", inner="#f0e6d4", hair="long", hair_col="#2a1c1a", glasses=PAL["newcomer_glasses"], w=.95),
+    "newcomer": dict(top=PAL["newcomer_cardigan"], kind="cardigan", inner="#f0e6d4", hair="bob", hair_col="#2a1c1a", glasses=PAL["newcomer_glasses"], w=.95),
     "mum": dict(top="#b86a6a", kind="cardigan", inner="#efe4d4", hair="bun", hair_col="#7a6a62", glasses="#5a3a2a", glasses_low=.45, w=1.05),
     "shopper1": dict(top="#4a6a9a", kind="jacket", inner="#e8e0d0", hair="short", hair_col="#2a2020", w=1.0),
     "shopper2": dict(top="#c86a4a", kind="jumper", hair="bob", hair_col="#3a2418", w=.95),
@@ -1846,6 +1871,7 @@ def garment(p, bm, kind, o, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, 
             form(p, edge, mix(top, "#ffffff", .06), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .5, R=r * .08, clip=bm)
         for j in range(4):
             yb = ny + r * (2.3 + j * .65)
+            if yb > hy + r * (bottom - .2): break      # never below the hem
             form(p, ellipse(fx + r * .1, yb, r * .065, r * .065), mix(top, "#000000", .3), light=L, shade="#1a1014", core=.1, ink=2, R=r * .04)
         knit(p, bm, (int(hx - 2.2 * r), int(ny), int(hx + 2.2 * r), int(hy + r * bottom)), tsh, step=max(10, int(r * .18)), a=.12)
         return
@@ -1866,6 +1892,7 @@ def garment(p, bm, kind, o, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, 
             form(p, col_, mix(top, "#ffffff", .1), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .08, clip=bm)
         p.stroke([(fx, ny + r * .3), (fx + r * .03, hy + r * bottom)], max(3, r * .04), max(3, r * .04), _sh(top, .55), alpha=.8, clip=bm, taper=(0, 0))
         for j in range(5):
+            if ny + r * (.6 + j * .7) > hy + r * (bottom - .2): break
             form(p, ellipse(fx + r * (.09 + j * .004), ny + r * (.6 + j * .7), r * .05, r * .05), "#efe8dc" if kind == "shirt" else "#c8c0b0",
                  light=L, shade="#8a8078", core=.1, ink=2, R=r * .03)
         for sg in (-1, 1) if kind == "boiler" else (1,):

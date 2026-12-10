@@ -36,3 +36,12 @@ cv2.imwrite('work/B/sheet_B.jpg', np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 88
 for f in (459, 1039, 1197, 1495): 
     if f in frames: cv2.imwrite('work/B/full_%d.jpg' % f, frames[f])
 print("tiles", len(want))
+sys.path.insert(0, '/home/user/Blender-project/video/fish_market/work/C')
+from gate import flat_gate
+worst = {}
+for f in want:
+    if f not in frames: continue
+    g, _ = flat_gate(frames[f][..., ::-1].copy())
+    sh = [k for k,(a,b) in shots.items() if a <= f < b][0]
+    worst[sh] = max(worst.get(sh, (0,0)), (round(g, 2), f))
+print("flat gate worst per shot:", worst)

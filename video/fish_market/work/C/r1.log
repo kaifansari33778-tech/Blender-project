@@ -10,3 +10,57 @@ Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf"
 16:24:22 part 1658-1734: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
 16:24:22 part 1658-1734: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
 16:24:22 part 1658-1734: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:24:34 part 1585-1658: 73/73 frames, 169.0 ms/frame (shot 156.7, grade 0.0, caption 2.1, pipe+encode wait 9.8), eta 0 s
+16:24:35 part 1658-1734: 76/76 frames, 170.9 ms/frame (shot 160.9, grade 0.2, caption 1.2, pipe+encode wait 8.5), eta 0 s
+16:24:40 part 1585-1658: done, 73 frames in 18.5 s (253.0 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p01585_01658.mp4
+16:24:41 part 1658-1734: done, 76 frames in 19.2 s (252.8 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p01658_01734.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+16:24:42 part 1734-1793: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:24:42 part 1734-1793: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:24:42 part 1734-1793: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:24:42 part 1734-1793: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:24:42 part 1734-1793: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:24:42 part 1793-1932: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:24:42 part 1793-1932: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:24:42 part 1793-1932: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:24:42 part 1793-1932: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:24:42 part 1793-1932: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:24:50 part 1734-1793: 59/59 frames, 140.1 ms/frame (shot 129.4, grade 0.0, caption 1.6, pipe+encode wait 8.9), eta 0 s
+16:24:56 part 1734-1793: done, 59 frames in 14.4 s (243.5 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p01734_01793.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+16:24:57 part 1932-2025: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:24:57 part 1932-2025: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:24:57 part 1932-2025: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:24:57 part 1932-2025: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:24:57 part 1932-2025: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:25:07 part 1793-1932: 139/139 frames, 182.0 ms/frame (shot 171.0, grade 0.0, caption 2.0, pipe+encode wait 8.9), eta 0 s
+16:25:10 part 1793-1932: done, 139 frames in 28.6 s (205.8 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p01793_01932.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+16:25:11 part 2025-2089: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:25:11 part 2025-2089: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:25:11 part 2025-2089: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:25:11 part 2025-2089: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:25:11 part 2025-2089: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:25:42 part 2025-2089: 64/64 frames, 481.7 ms/frame (shot 473.7, grade 0.0, caption 0.9, pipe+encode wait 6.8), eta 0 s
+16:25:45 part 2025-2089: done, 64 frames in 33.5 s (523.8 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p02025_02089.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+16:25:45 part 2089-2220: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:25:45 part 2089-2220: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:25:45 part 2089-2220: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:25:45 part 2089-2220: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:25:45 part 2089-2220: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:26:08 part 1932-2025: 93/93 frames, 761.2 ms/frame (shot 752.4, grade 0.0, caption 1.1, pipe+encode wait 7.4), eta 0 s
+16:26:10 part 1932-2025: done, 93 frames in 73.0 s (784.8 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p01932_02025.mp4
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+16:26:11 part 2220-2301: shot list: /home/user/Blender-project/video/fish_market/shotlist_full.json; beats: /home/user/Blender-project/video/fish_market/beats_full.json; end card end from 3189
+16:26:11 part 2220-2301: shots_A: 5 shots ['1', '2', '24', '3', '4']
+16:26:11 part 2220-2301: shots_B: 12 shots [10, 11, 12, 13, 14, 15, 30, 5, 6, 7, 8, 9]
+16:26:11 part 2220-2301: shots_C: 14 shots [16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29, 31]
+16:26:11 part 2220-2301: shot end (end card, from frame 3189): no shot function, using the standard end card (scenelib.end_card)
+16:26:38 part 2089-2220: 131/131 frames, 399.1 ms/frame (shot 390.1, grade 0.0, caption 0.8, pipe+encode wait 7.9), eta 0 s
+16:26:40 part 2089-2220: done, 131 frames in 54.6 s (416.5 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p02089_02220.mp4
+16:26:46 part 2220-2301: 81/81 frames, 434.8 ms/frame (shot 423.4, grade 0.0, caption 1.1, pipe+encode wait 10.1), eta 0 s
+16:26:49 part 2220-2301: done, 81 frames in 38.6 s (476.7 ms/frame) -> /home/user/Blender-project/video/fish_market/build/out/parts/p02220_02301.mp4
+16:26:50 run: all parts finished in 148 s -> /home/user/Blender-project/video/fish_market/build/out/parts
+16:26:50 run: PASS: every part rendered

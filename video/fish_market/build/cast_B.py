@@ -667,12 +667,30 @@ def perfume_aisle_set(far, front, L, seed=6):
     mottle(front, (-40, 1500, W + 40, H), (.86, .76, .8), k=.2, cells=(6, 4), seed=seed, clip=cm)
     return dict(floor=1500)
 
+def wallpaper(pl, box, col, seed=0, step=90, alpha=.22, clip=None):
+    """a quiet lattice wallpaper (diamonds of thin light lines, a dot at each crossing, a darker twin line): breaks a flat wall"""
+    x0, y0, x1, y1 = box
+    cm = rast(box_(x0, y0, x1, y1)).full() if clip is None else clip
+    lt, dk = mix(col, "#ffffff", .45), mix(col, "#5a2a3a", .5)
+    n = int((x1 - x0 + y1 - y0) / step) + 2
+    for i in range(-n, n):
+        bx = x0 + i * step
+        pl.stroke([(bx, y0), (bx + (y1 - y0), y1)], 2.2, 2.2, lt, alpha=alpha, clip=cm, taper=(0, 0))
+        pl.stroke([(bx + 4, y0), (bx + 4 + (y1 - y0), y1)], 1.6, 1.6, dk, alpha=alpha * .6, clip=cm, taper=(0, 0))
+        pl.stroke([(bx, y0), (bx - (y1 - y0), y1)], 2.2, 2.2, lt, alpha=alpha, clip=cm, taper=(0, 0))
+    for i in range(-n, n):
+        for j in range(0, int((y1 - y0) / step) + 2):
+            x = x0 + i * step + (j % 2) * step / 2; y = y0 + j * step / 2
+            if x0 - 10 < x < x1 + 10: pl.flat(ellipse(x, y, 4, 4), lt, alpha=alpha * 1.6, clip=cm)
+
 def perfume_window_set(far, front, L, tod="day", seed=7):
     """shot 7: the shelf by the shop window. far: the window (x 500-1080, y 140-1060) onto the street (day / evening light), a pink
     wall at the left with a gold-edged glass shelf of bottles beside him (right), the counter edge along y 1150. front: the counter."""
     P_ = PAL(); wall = P_["perfume_wall"]; gold = P_["perfume_gold"]
     far.grad(box_(-40, -40, W + 40, 1200), [(0, mix(wall, "#9a5a6a", .4)), (1, mix(wall, "#c89aa0", .25))], (0, 0), (0, 1200))
     mottle(far, (-40, 0, W + 40, 1200), (.9, .82, .86), k=.16, cells=(5, 7), seed=seed)
+    wallpaper(far, (-40, -40, 440, 1150), wall, seed=seed)
+    far.multiply(box_(-40, -40, 440, 1150), (.8, .72, .78), alpha=1.0, clip=rast(box_(-40, -40, 440, 1150)).full() * (np.linspace(1, 0, W)[None, :] ** 2))   # falloff into the corner
     wx0, wx1, wy0, wy1 = 440, 1120, 140, 1080
     gm = rast(box_(wx0, wy0, wx1, wy1)).full()
     street_through(far, gm, wx0, wy0, wx1, wy1, "eve" if tod == "eve" else "day", seed=seed + 1)
