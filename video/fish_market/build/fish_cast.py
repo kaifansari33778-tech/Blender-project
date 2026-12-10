@@ -1030,3 +1030,923 @@ PAL = dict(
 )
 WORKSHOP_CAMS = ("WS_BENCH_LOW", "WS_BENCH_HIGH", "WS_BOARD_LOW", "WS_DOOR", "WS_TOP")
 NOTEBOOK_STATES = ("clean", "drop", "spritz", "ring", "sketched", "full")
+
+
+# ============================================================================================================================
+# ====================================================================== THE FISH CAST (Artist A, 2026-12-10)
+# ============================================================================================================================
+def HSPEC(**kw):
+    """a face spec for draw_face: eyes open|wide|closed|happy|squint|half, lid 0..1, brows calm|angry|sad|up|raised|smug|skeptic,
+    mouth smile|flat|frown|open|o|grit|laugh|talk|smirk, look (x, y), marks ('blush', 'sweat', 'cheekline', 'forehead')"""
+    d = dict(eyes="open", lid=.12, brows="calm", mouth="flat", look=(0, 0))
+    d.update(kw)
+    if d["eyes"] == "half": d["eyes"] = "open"; d["lid"] = max(d.get("lid", 0), .5)
+    return d
+
+def _sph(lo, la, rad=1.0):
+    lo, la = math.radians(lo), math.radians(la)
+    return rad * math.cos(la) * math.sin(lo), rad * math.sin(la), rad * math.cos(la) * math.cos(lo)
+
+HAIR, HAIR_SH = PAL["hair"], "#120c12"
+PENCIL, PENCIL_SH = "#f0c43a", "#a87a14"
+
+def pencil_2d(pl, a, b, w, L, rd=None, ink=6, rim=RIM, body=PENCIL, body_sh=PENCIL_SH, eraser="#ec8c90"):
+    """a pencil (or a marker with body/eraser colours) from the point end a to the back end b (screen points), width w"""
+    a, b = np.array(a, float), np.array(b, float); d = b - a; Ln = np.linalg.norm(d) + 1e-9; t = d / Ln; n = np.array([-t[1], t[0]])
+    def P(u, s): q = a + t * Ln * u + n * w * .5 * s; return (float(q[0]), float(q[1]))
+    graphite = poly([P(0, 0), P(.05, .32), P(.05, -.32)])
+    wood = poly([P(.05, .32), P(.15, 1), P(.15, -1), P(.05, -.32)])
+    bod = poly([P(.15, 1), P(.86, 1), P(.86, -1), P(.15, -1)])
+    ferr = poly([P(.86, 1.04), P(.92, 1.04), P(.92, -1.04), P(.86, -1.04)])
+    eras = spline([P(.92, 1.0), P(.985, .9), P(1.0, 0), P(.985, -.9), P(.92, -1.0)], t=.6)
+    whole = D.path_union(graphite, wood, bod, ferr, eras)
+    pl.flat(wood, "#efcf9e"); pl.flat(graphite, "#3a3436")
+    form(pl, bod, body, light=L, shade=body_sh, core=.05, grad=.6, rim=rim, rim_dir=rd, rim_px=3, ink=0, R=w * .5, smooth=.3)
+    form(pl, ferr, "#c8c6bc", light=L, shade="#6e6c68", core=.1, ink=0, R=w * .3)
+    form(pl, eras, eraser, light=L, shade=mix(eraser, "#000000", .4), core=.1, ink=0, R=w * .3)
+    pl.ink(whole, ink, INK_W)
+
+def marker_2d(pl, a, b, w, L, rd=None, ink=6, rim=RIM, col="#2a4a9a"):
+    """a whiteboard marker: a fat white barrel with a coloured cap at the back end b and a coloured tip at a"""
+    a, b = np.array(a, float), np.array(b, float); d = b - a; Ln = np.linalg.norm(d) + 1e-9; t = d / Ln; n = np.array([-t[1], t[0]])
+    def P(u, s): q = a + t * Ln * u + n * w * .5 * s; return (float(q[0]), float(q[1]))
+    tip = poly([P(0, .3), P(.08, .55), P(.08, -.55), P(0, -.3)])
+    bod = spline([P(.08, 1), P(.7, 1), P(.7, -1), P(.08, -1)], t=.2)
+    cap = spline([P(.68, 1.08), P(1, 1.0), P(1.02, 0), P(1, -1.0), P(.68, -1.08)], t=.5)
+    pl.flat(tip, col)
+    form(pl, bod, "#f2f0ea", light=L, shade="#9a96a0", core=.05, rim=rim, rim_dir=rd, rim_px=3, ink=0, R=w * .5)
+    form(pl, cap, col, light=L, shade=mix(col, "#000000", .5), core=.08, ink=0, R=w * .5)
+    pl.ink(D.path_union(tip, bod, cap), ink, INK_W)
+
+
+# ---------------------------------------------------------------- curly hair on the ball (turns with the head)
+def _curly_fn(front=36, temple=18, side=2, back=-46):
+    def fn(lo, la):
+        a = np.abs(lo)
+        hl = np.where(a < 45, front - (front - temple) * (a / 45) ** 2,
+             np.where(a < 105, temple + (side - temple) * (a - 45) / 60, side + (back - side) * np.clip((a - 105) / 60, 0, 1)))
+        hl = hl - 5 * np.clip(np.sin(np.radians(lo) * 11), 0, 1)        # a bumpy curl edge along the hairline
+        return D.smoothstep(-1.2, 1.2, la - hl)
+    return fn
+
+def _curl_pts(front=36, temple=18, side=2, back=-46, seed=7, dense=1.0):
+    """(lon, lat) of curl bumps: along the hairline (a messy front) and over the top"""
+    pts = []
+    for lo in np.arange(-180, 180, 17 / dense):
+        a = abs(lo)
+        hl = (front - (front - temple) * (a / 45) ** 2) if a < 45 else (temple + (side - temple) * (a - 45) / 60 if a < 105 else side + (back - side) * min(1, (a - 105) / 60))
+        pts.append((lo, hl + 6))
+    r_ = np.random.default_rng(seed)
+    for la in (40, 56, 72):
+        for lo in np.arange(-180, 180, (22 if la < 60 else 34) / dense):
+            pts.append((lo + r_.uniform(-6, 6), la + r_.uniform(-4, 4)))
+    for la in (-28, -6, 16):           # the back of the head: curls all over (a rear view is never a smooth dark cap)
+        for lo in np.arange(100, 262, 20 / dense):
+            lo2 = ((lo + 180) % 360) - 180
+            if la < back + 8 + 30 * max(0, 1 - abs(abs(lo2) - 180) / 80) * 0: continue
+            pts.append((lo2 + r_.uniform(-6, 6), la + r_.uniform(-4, 4)))
+    pts.append((0, 88))
+    return pts
+
+def curly_hair(pl, hx, hy, r, yaw, pitch, L, rd, rim=RIM, ink=12, col=HAIR, shade=HAIR_SH, vol=1.06, bump=.16, seed=7,
+               front=36, temple=18, side=2, back=-46, behind=False):
+    """short dark curly hair: the cap volume + round curl bumps (on the ball, so it turns) breaking the outline, crisp shadow shape,
+    a warm light streak, C-shaped curl ticks. behind=True: only the bumps behind the head (call BEFORE the head for a full rim)."""
+    g = sphere_grid(hx, hy, r, yaw, pitch, vol, pad=int(r * .4))
+    base = region_mask(g, _curly_fn(front, temple, side, back))
+    full = base.full() if not behind else np.zeros((H, W), np.float32)
+    shapes = []
+    for lo, la in _curl_pts(front, temple, side, back, seed):
+        x, y, z = on_ball(hx, hy, r * (vol + .02), lo, la, yaw, pitch)
+        if behind:
+            if z > -.05: continue
+        else:
+            if z < -.12: continue
+        rr = r * bump * (1 + .25 * math.sin(lo * 1.7 + la))
+        shapes.append(ellipse(x, y, rr, rr * .92))
+    if shapes:
+        bm = rast(D.path_union(*shapes)).full()
+        if behind:
+            hd = rast(ellipse(hx, hy, r * .99, r * .99)).full()
+            full = np.clip(bm - hd, 0, 1)
+        else:
+            # bumps only where they sit on the hair (not on the face): keep a bump pixel if it is outside the ball or the ball there is hair
+            hd = rast(ellipse(hx, hy, r * .985, r * .985)).full()
+            face_zone = hd * (1 - base.full())
+            full = np.maximum(full, bm * (1 - face_zone))
+    ys, xs = np.nonzero(full > .01)
+    if not len(xs): return None
+    x0, y0 = xs.min() - 3, ys.min() - 3
+    m = Mask(full[y0:ys.max() + 4, x0:xs.max() + 4].copy(), x0, y0)
+    form_m(pl, m, col, light=L, shade=shade, core=.12, grad=.85, rim=rim, rim_dir=rd, rim_px=max(4, r * .055), spec=(.07, 16),
+           ink=ink, R=r * .3, smooth=.35)
+    mm = m.full(); r_ = np.random.default_rng(seed + 1)
+    for lo, la in _curl_pts(front, temple, side, back, seed + 3, dense=1.4):
+        x, y, z = on_ball(hx, hy, r * (vol + .02), lo + r_.uniform(-5, 5), la + r_.uniform(-3, 3), yaw, pitch)
+        if not behind and z < .05: continue
+        cr = r * .075
+        a0 = r_.uniform(0, 6.28)
+        pts = [(x + cr * math.cos(a0 + k * .9), y + cr * math.sin(a0 + k * .9)) for k in range(5)]
+        pl.stroke(pts, max(1.5, r * .022), 1, mix(col, "#000000", .6), alpha=.75, clip=mm, taper=(.2, .5))
+        pl.stroke([(px - cr * .25, py - cr * .35) for px, py in pts[:3]], max(1.5, r * .02), 1, mix(col, "#ffd8b0", .45), alpha=.45, clip=mm, taper=(.3, .5))
+    return m
+
+
+# ---------------------------------------------------------------- generic hair styles for the rest of the cast
+HAIRSTYLES = dict(
+    short=dict(front=38, temple=14, side=8, back=-46),
+    crop=dict(front=42, temple=22, side=12, back=-40),
+    bob=dict(front=30, temple=10, side=-58, back=-62),
+    bun=dict(front=34, temple=12, side=4, back=-36),
+    pony=dict(front=36, temple=14, side=6, back=-38),
+    long=dict(front=30, temple=8, side=-60, back=-70),
+)
+
+def _region_fn(front, temple, side, back, wave=0.0):
+    def fn(lo, la):
+        a = np.abs(lo)
+        hl = np.where(a < 45, front - (front - temple) * (a / 45) ** 2,
+             np.where(a < 100, temple + (side - temple) * np.clip((a - 45) / 35, 0, 1), side + (back - side) * np.clip((a - 100) / 60, 0, 1)))
+        if wave: hl = hl + wave * np.sin(np.radians(lo) * 9)
+        return D.smoothstep(-1.2, 1.2, la - hl)
+    return fn
+
+def hair_back(pl, hx, hy, r, yaw, pitch, style, col, L, rd, rim=RIM, ink=12):
+    """the parts of a hairstyle that sit BEHIND the head (draw before the head): bun, ponytail, the long fall, the bob's back volume"""
+    sh = mix(col, "#120a14", .5)
+    out = None
+    if style == "bun":
+        x, y, z = on_ball(hx, hy, r * 1.05, 180, 46, yaw, pitch)
+        if z < .2:
+            out = form(pl, ellipse(x, y - r * .1, r * .38, r * .34), col, light=L, shade=sh, core=.12, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=r * .3)
+    elif style == "pony":
+        x, y, z = on_ball(hx, hy, r * 1.04, 180, 20, yaw, pitch)
+        sg = -1 if yaw > 0 else 1
+        if z < .3:
+            tail = D.taper_poly([(x, y), (x + sg * r * .35, y + r * .5), (x + sg * r * .25, y + r * 1.25)], r * .42, r * .1, taper=(0, .9))
+            out = form(pl, tail, col, light=L, shade=sh, core=.12, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=r * .2)
+    elif style in ("long", "bob"):
+        ln = 1.55 if style == "long" else .95
+        w0 = r * (1.06 if style == "bob" else 1.1)
+        shp = spline([(hx - w0, hy - r * .2), (hx - w0 * 1.04, hy + r * ln * .6), (hx - w0 * .9, hy + r * ln), (hx + w0 * .9, hy + r * ln),
+                      (hx + w0 * 1.04, hy + r * ln * .6), (hx + w0, hy - r * .2), (hx, hy - r * 1.05)], t=.8)
+        out = form(pl, shp, mix(col, "#000000", .1), light=L, shade=sh, core=.12, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=r * .5)
+    return out
+
+def hair_front(pl, hx, hy, r, yaw, pitch, style, col, L, rd, rim=RIM, ink=12, seed=3):
+    hs = HAIRSTYLES[style]
+    m = paint_hair(pl, hx, hy, r, yaw, pitch, col, _region_fn(hs["front"], hs["temple"], hs["side"], hs["back"], wave=1.5 if style != "crop" else 0),
+                   L, rim=rim, rim_dir=rd, ink=ink * .8, vol=1.07 if style != "bob" else 1.1, locks=7, seed=seed, shade=mix(col, "#120a14", .5))
+    if style == "bun":
+        x, y, z = on_ball(hx, hy, r * 1.05, 180, 46, yaw, pitch)
+        if z >= .2:
+            form(pl, ellipse(x, y - r * .1, r * .38, r * .34), col, light=L, shade=mix(col, "#120a14", .5), core=.12, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=r * .3)
+    return m
+
+def glasses(pl, hx, hy, r, yaw, pitch, col="#3a2a24", L=(-.3, -.5, .7), low=0.0, ink=None, rx=.19, ry=.15):
+    """round-ish frames over the eyes (low > 0 sits them down the nose: reading glasses). Draw after the face."""
+    hm = rast(ellipse(hx, hy, r * 1.0, r * 1.0)).full()
+    lw = max(3, r * .04) if ink is None else ink
+    pts = []
+    for sg in (-1, 1):
+        x, y, z = on_ball(hx, hy, r * 1.02, sg * 26, -2 - low * 14, yaw, pitch)
+        if z < .15: pts.append(None); continue
+        e = ellipse(x, y, r * rx * max(.3, z), r * ry, rot=0)
+        pl.flat(e, "#dfeef2", alpha=.22)
+        pl.stroke([(x - r * rx * .5 * z, y - r * ry * .4), (x - r * rx * .1 * z, y - r * ry * .7)], max(2, r * .03), 1, "#ffffff", alpha=.6, taper=(.2, .2))
+        pl.ink(e, lw, col)
+        pts.append((x, y, z))
+    if pts[0] and pts[1]:
+        a, b = pts[0], pts[1]
+        pl.stroke([(a[0] + r * rx * a[2], a[1] - r * .02), ((a[0] + b[0]) / 2, a[1] - r * .06), (b[0] - r * rx * b[2], b[1] - r * .02)], lw * .8, lw * .8, col, taper=(0, 0))
+    for i, sg in enumerate((-1, 1)):    # the arm toward the ear on the turned side
+        if pts[i] is None: continue
+        x, y, z = pts[i]
+        ex = on_ball(hx, hy, r * 1.01, sg * 92, 2, yaw, pitch)
+        if ex[2] > -.1 and abs(ex[0] - x) > r * .15:
+            pl.stroke([(x + math.copysign(r * rx * z, ex[0] - x), y - r * .03), ex[:2]], lw * .8, lw * .7, col, taper=(0, .2))
+
+def goggles(pl, hx, hy, r, yaw, pitch, L, rd, rim=RIM, ink=10, frame="#d8742a", strap="#2a2a30", lat=44, front=True):
+    """safety goggles pushed UP on the forehead: an elastic strap round the head and two lenses in a moulded frame above the brows.
+    front=False draws only the strap's far half (call before the hair for a back view)."""
+    g = sphere_grid(hx, hy, r, yaw, pitch, 1.08, pad=6)
+    band = region_mask(g, lambda lo, la: D.smoothstep(lat - 1, lat + 1, la + 3 * np.cos(np.radians(lo))) * (1 - D.smoothstep(lat + 9, lat + 11, la + 3 * np.cos(np.radians(lo)))))
+    form_m(pl, band, strap, light=L, shade="#121216", core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .05)
+    x, y, z = on_ball(hx, hy, r * 1.12, 0, lat + 8, yaw, pitch)
+    if z < -.1: return
+    pts_o, pts_i = [], []
+    for lo in np.linspace(-46, 46, 13):
+        pts_o.append(on_ball(hx, hy, r * 1.14, lo, lat + 20 - 4 * (abs(lo) / 46) ** 2, yaw, pitch))
+        pts_i.append(on_ball(hx, hy, r * 1.14, lo, lat - 3 + 3 * (abs(lo) / 46) ** 2, yaw, pitch))
+    vis = [p for p in pts_o + pts_i if p[2] > -.15]
+    if len(vis) < 6: return
+    shp = spline([p[:2] for p in pts_o if p[2] > -.15] + [p[:2] for p in pts_i[::-1] if p[2] > -.15], t=.5)
+    form(pl, shp, frame, light=L, shade=mix(frame, "#2a0a00", .55), core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=4, ink=ink, R=r * .1, spec=(.2, 14))
+    for sg in (-1, 1):
+        cx_, cy_, cz = on_ball(hx, hy, r * 1.16, sg * 22, lat + 8, yaw, pitch)
+        if cz < .1: continue
+        lens = ellipse(cx_, cy_, r * .17 * max(.35, cz), r * .12)
+        form(pl, lens, "#9fd0dc", light=L, shade="#3a6a7a", core=.1, grad=.9, ink=ink * .6, R=r * .08)
+        pl.stroke([(cx_ - r * .09 * cz, cy_ - r * .03), (cx_ + r * .02 * cz, cy_ - r * .08)], max(2, r * .03), 1.5, "#ffffff", alpha=.85, taper=(.2, .2))
+
+
+# ---------------------------------------------------------------- THE HERO
+HOOD, HOOD_SH, HOOD_DK = PAL["hoodie"], PAL["hoodie_sh"], "#5a3e10"
+
+def hero_head(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, look="plain", face=None):
+    """the hero's head at any yaw/pitch: white ball, short dark CURLY hair (messy at the front, curls break the outline), ears, face.
+    look='builder': safety goggles pushed up on the forehead and a pencil behind the RIGHT ear (head X = -1). face(p, g) draws over
+    the face (a hand pinching the nose, a held cover). Returns anchors: crown, nose (face centre), chin, ear_r, ear_l."""
+    builder = look == "builder"
+    pa = head_pt(hx, hy, r, -1.05, .05, .44, yaw, pitch); pb = head_pt(hx, hy, r, -.98, .46, -.62, yaw, pitch)
+    pm = head_pt(hx, hy, r, -1.08, .24, 0, yaw, pitch)
+    pen_front = pm[2] > -.18
+    if builder and not pen_front:
+        pencil_2d(p, pa[:2], pb[:2], r * .12, L, rd, ink=ink * .5, rim=rim)
+    curly_hair(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .8, behind=True)
+    head(p, hx, hy, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=spec, face=False)
+    curly_hair(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .8)
+    # the hair throws a crisp shadow down the forehead
+    shm = region_mask(sphere_grid(hx, hy, r, yaw, pitch, 1.0), lambda lo, la: D.smoothstep(24, 30, la) * (np.abs(lo) < 70))
+    p.multiply(shm, (.72, .64, .72), alpha=.55, blur=2)
+    if builder:
+        goggles(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .8)
+    if builder and pen_front:
+        pencil_2d(p, pa[:2], pb[:2], r * .12, L, rd, ink=ink * .5, rim=rim)
+    draw_face(p, hx, hy, r, yaw, pitch, spec, ink)
+    if face: face(p)
+    nose = on_ball(hx, hy, r, 0, -16, yaw, pitch); chin = on_ball(hx, hy, r, 0, -62, yaw, pitch)
+    return dict(crown=head_pt(hx, hy, r, 0, 1, 0, yaw, pitch)[:2], nose=nose[:2], chin=chin[:2], mouth=on_ball(hx, hy, r, 0, -32, yaw, pitch)[:2],
+                ear_r=on_ball(hx, hy, r, -96, -6, yaw, pitch)[:2], ear_l=on_ball(hx, hy, r, 96, -6, yaw, pitch)[:2])
+
+def torso(p, hx, hy, r, yaw, L, rd, col, shade, ink=13, bottom=6.5, w=1.0, lean=0.0, rim=RIM, R=None, bounce="#5a6a7a", shrug=0.0,
+          hunch=0.0):
+    """the pear torso under a head at yaw, runs off the frame for chest-up (bottom in head radii). shrug 0..1 lifts the shoulders to
+    the ears; hunch leans the top forward (toward the yaw side). Returns (full mask, path, info)."""
+    a = math.radians(yaw)
+    pts_l, pts_r = [], []
+    top = hy + r * (.72 - .32 * shrug)
+    for t in np.linspace(0, 1, 16):
+        y = top + (hy + r * bottom - top) * t
+        wf = r * w * (.62 + .58 * math.sin(min(1, t / .32) * math.pi / 2) + .1 * min(1, t / .8)) * (1 + .1 * shrug * (1 - t))
+        wd = wf * .82
+        hw = math.sqrt((wf * math.cos(a)) ** 2 + (wd * math.sin(a)) ** 2)
+        off = -math.sin(a) * r * .22 * min(1, t * 3) + lean * t + hunch * r * (1 - t) * math.copysign(1, math.sin(a) if abs(math.sin(a)) > .05 else 1)
+        pts_l.append((hx + off - hw, y)); pts_r.append((hx + off + hw, y))
+    shp = spline([(hx - math.sin(a) * r * .1, top - r * .06)] + pts_r + pts_l[::-1], t=.8)
+    m = form(p, shp, col, light=L, shade=shade, core=.1, grad=.8, bounce=bounce, bounce_k=.3, rim=rim, rim_dir=rd, rim_px=12,
+             ink=ink, ao=.5, ao_r=24, R=R or r * 1.6)
+    return m.full(), shp, dict(sh_l=pts_l[3], sh_r=pts_r[3], fx=hx + math.sin(a) * r * .33, a=a, top=top, pts_l=pts_l, pts_r=pts_r)
+
+def coat_falloff(p, bm, hx, hy, r, L, bottom=6.5, k=.35):
+    """crow lesson: a coat is not flat - darken downward and away from the light, a warm lift on the lit shoulder"""
+    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    t = np.clip((yy * H - hy - r * 1.5) / (r * (bottom - 1.5)), 0, 1)
+    m = (bm * t * k).astype(np.float32)
+    p.multiply(Mask(m, 0, 0), (.62, .56, .66))
+    sx = hx - math.copysign(r * .8, L[0] if abs(L[0]) > .05 else -1)
+    p.add(ellipse(hx + (r * .7 if L[0] > 0 else -r * .7), hy + r * 1.5, r * .9, r * .55), (.22, .14, .05), alpha=.6, blur=r * .3, clip=bm)
+
+def hood_back(p, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, col=HOOD, shade=HOOD_SH, shrug=0.0):
+    """the hood bunched behind the neck (drawn BEHIND the torso for front views, OVER it for rear views)"""
+    a = math.radians(yaw); s = math.sin(a); cb = math.cos(a)
+    cx = hx - s * r * .55; cy = hy + r * (.92 - .25 * max(0, -cb) - .25 * shrug)
+    rx = r * (1.05 + .1 * abs(s)); ry = r * (.5 + .22 * max(0, -cb))
+    shp = spline([(cx - rx, cy + ry * .2), (cx - rx * .7, cy - ry * .8), (cx, cy - ry * 1.05), (cx + rx * .7, cy - ry * .8), (cx + rx, cy + ry * .2),
+                  (cx + rx * .6, cy + ry * .95), (cx - rx * .6, cy + ry * .95)], t=.8)
+    m = form(p, shp, mix(col, "#000000", .06), light=L, shade=shade, core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=r * .45)
+    if cb < .2:
+        mm = m.full()
+        p.stroke([(cx - rx * .75, cy - ry * .45), (cx, cy - ry * .75), (cx + rx * .75, cy - ry * .45)], ink * .6, ink * .6, INK_W, clip=mm)
+        p.stroke([(cx - rx * .7, cy - ry * .3), (cx, cy - ry * .55), (cx + rx * .7, cy - ry * .3)], r * .12, r * .12, shade, alpha=.6, clip=mm, blur=3)
+    return m
+
+def hoodie_front(p, bm, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, pocket=True, earbuds=True, strap=True, shrug=0.0, swing=0.0):
+    """the hero's hoodie: the crossed hood edges at the neck with the WHITE TEE showing, cream drawstrings, the wired EARBUDS hanging round
+    the neck (white wire, two buds), the BACKPACK STRAP over his right shoulder (screen left at yaw 0), kangaroo pocket, folds, mottle"""
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    fx = hx + s * r * .42
+    ny = hy + r * (.84 - .3 * shrug)
+    if cb > -.25:
+        k = max(.25, cb)
+        # the white tee in the neck opening
+        tee = spline([(fx - r * .5 * k, ny), (fx + r * .5 * k, ny), (fx + r * .2 * k, ny + r * .42), (fx - r * .2 * k, ny + r * .42)], t=.6)
+        form(p, tee, PAL["tee"], light=L, shade="#b8aea4", core=.1, ink=ink * .5, R=r * .2, clip=bm)
+        nl = (fx - r * .62 * k, ny - r * .02); nr = (fx + r * .62 * k, ny - r * .02)
+        cross = (fx, ny + r * .5)
+        for e in ((nl, cross), (nr, cross)):
+            band = D.taper_poly([e[0], ((e[0][0] + e[1][0]) / 2, (e[0][1] + e[1][1]) / 2 + r * .05), e[1]], r * .24, r * .2, taper=(.1, .3))
+            form(p, band, mix(HOOD, "#ffffff", .06), light=L, shade=HOOD_SH, core=.1, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .6, R=r * .1, clip=bm)
+        for sg in (-1, 1):   # drawstrings
+            if cb < .35 and sg * s < 0: continue
+            ex_ = fx + sg * r * .2 * k; ey = ny + r * .3
+            ln = r * (.95 + .12 * sg)
+            end = (ex_ + sg * r * .05 + swing * r * .25, ey + ln)
+            pts = [(ex_, ey), (ex_ + sg * r * .02 + swing * r * .1, ey + ln * .5), end]
+            p.stroke(pts, r * .07 + 2, r * .065 + 2, INK_W, taper=(0, 0), clip=bm)
+            p.stroke(pts, r * .05, r * .045, "#efe6d2", taper=(0, 0), clip=bm)
+            tip = D.taper_poly([end, (end[0] + swing * r * .04, end[1] + r * .14)], r * .08, r * .07, taper=(0, 0))
+            form(p, tip, "#c8c2b4", light=L, shade="#6e6a64", core=.1, ink=3, R=r * .03)
+        if earbuds:   # the wire comes from behind the neck on both sides, down the chest, two white buds
+            for sg in (-1, 1):
+                if cb < .3 and sg * s < 0: continue
+                x0_ = fx + sg * r * .78 * k; y0_ = ny - r * .05
+                bx = fx + sg * r * (.5 + .05 * sg) * k; by = ny + r * (1.25 + .15 * sg)
+                pts = [(x0_, y0_), (x0_ + sg * r * .02, (y0_ + by) / 2), (bx, by - r * .12)]
+                p.stroke(pts, r * .045 + 2, r * .04 + 2, INK_W, taper=(0, 0), clip=bm)
+                p.stroke(pts, r * .03, r * .028, "#f4f2ee", taper=(0, 0), clip=bm)
+                bud = ellipse(bx, by, r * .085, r * .11)
+                form(p, bud, "#f6f4f0", light=L, shade="#a8a4a8", core=.1, ink=max(2, ink * .35), R=r * .06, spec=(.3, 14))
+    if pocket and cb > .1:
+        py0 = hy + r * 3.15; pw = r * 1.05 * max(.4, cb)
+        pk = spline([(fx - pw, py0 + r * .1), (fx + pw, py0 + r * .1), (fx + pw * 1.12, py0 + r * 1.05), (fx - pw * 1.12, py0 + r * 1.05)], t=.25)
+        form(p, pk, mix(HOOD, "#000000", .04), light=L, shade=HOOD_SH, core=.08, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .55, R=r * .3, clip=bm)
+        for sg in (-1, 1):
+            p.stroke([(fx + sg * pw * .98, py0 + r * .15), (fx + sg * pw * 1.1, py0 + r * .95)], r * .07, r * .07, HOOD_DK, alpha=.6, clip=bm)
+    if strap:   # backpack strap over his RIGHT shoulder (head X -1 side: screen left at yaw 0)
+        shx = hx - r * 1.0 * max(.35, abs(cb)) * (1 if cb >= 0 else -1) - s * r * .25
+        if not (cb < 0 and s > .5):
+            sy0 = hy + r * (.9 - .3 * shrug)
+            sgx = 1 if cb >= 0 else -1
+            pts = [(shx + sgx * r * .42, sy0 - r * .08), (shx + sgx * r * .36, sy0 + r * .9), (shx + sgx * r * .22, sy0 + r * 1.75), (shx - sgx * r * .05, sy0 + r * 2.3)]
+            band = D.taper_poly(pts, r * .36, r * .3, taper=(0, .15))
+            sm = form(p, band, "#34343c", light=L, shade="#16161c", core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .7, R=r * .12, clip=bm)
+            smf = sm.full()
+            p.stroke([(x + r * .12, y) for x, y in pts], 2, 2, "#8a8a98", alpha=.5, clip=smf, taper=(0, 0))
+            p.stroke([(x - r * .12, y) for x, y in pts], 2, 2, "#8a8a98", alpha=.5, clip=smf, taper=(0, 0))
+            by = sy0 + r * 1.25; bx = shx + sgx * r * .33
+            form(p, poly([(bx - r * .2, by - r * .1), (bx + r * .2, by - r * .1), (bx + r * .21, by + r * .12), (bx - r * .21, by + r * .12)]),
+                 "#22222a", light=L, shade="#0a0a0e", core=.1, ink=ink * .5, R=r * .05, spec=(.25, 10))
+    folds(p, bm, [[(hx - r * .95, hy + r * 1.9), (hx - r * .55, hy + r * 2.5)], [(hx + r * .9, hy + r * 2.1), (hx + r * .55, hy + r * 2.7)],
+                  [(hx - r * .6, hy + r * 4.6), (hx - r * .2, hy + r * 5.0)], [(hx + r * .3, hy + r * 4.4), (hx + r * .8, hy + r * 4.9)]],
+          w=r * .2, dark="#2a1800", lit="#fff0b0", a=.4, blur=r * .06, light2=(-L[0], -L[1]))
+    mottle(p, bm, (int(hx - 2 * r), int(hy), int(hx + 2 * r), int(hy + r * bottom)), HOOD_DK, n=9, r=(r * .3, r * .8), a=.16, seed=int(abs(yaw)) + 3)
+
+def sleeve(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, col=HOOD, shade=HOOD_SH, rim=RIM, cuff=True, hold=None, dark=0.0,
+           roll=None, skin=SKIN, hand_under=None, glove=None, rib=True):
+    """a sleeve as ONE tube from the shoulder + rib cuff + the round ball hand (no digits). roll=0.4..0.7: rolled up there (a fat roll
+    band, bare white forearm after it). hold(p, hand): a prop drawn after the ball so it sinks into the grip; hand_under(p, hand) before
+    the ball (a prop the hand closes over). glove: a colour for a gloved hand (the fishmonger's rubber glove)."""
+    sh, hand = np.array(sh, float), np.array(hand, float)
+    col = mix(col, "#000000", dark); shade = mix(shade, "#000000", dark)
+    d = hand - sh; Ln = np.linalg.norm(d); nrm = np.array([-d[1], d[0]]) / (Ln + 1e-9)
+    el = sh + d * .5 + nrm * Ln * bend
+    w = w or hr * 1.15
+    sp = D.sample_spline([tuple(sh), tuple(el), tuple(hand)], 30)
+    end = roll if roll is not None else max(.3, 1 - (hr * .9) / max(Ln, 1))
+    k = max(3, int(len(sp) * end))
+    cp = [(x, y) for x, y, _, _ in sp[:k]]
+    if roll is not None:
+        fp = [(x, y) for x, y, _, _ in sp[k - 2:]]
+        fore = D.taper_poly(fp, w * 1.35, w * 1.15, taper=(0, 0))
+        form(p, fore, skin, light=L, shade=SKIN_SH, core=.2, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=w * .6)
+    sl = D.taper_poly(cp, w * 2.1, w * 1.75, taper=(0, 0))
+    form(p, sl, col, light=L, shade=shade, core=.12, grad=.75, rim=rim, rim_dir=rd, rim_px=7, ink=ink, R=w)
+    x, y, tx, ty = sp[k - 1]; nx, ny = -ty, tx
+    if roll is not None:
+        band = D.taper_poly([(x - nx * w * 1.05 - tx * w * .2, y - ny * w * 1.05 - ty * w * .2), (x + tx * w * .1, y + ty * w * .1),
+                             (x + nx * w * 1.05 - tx * w * .2, y + ny * w * 1.05 - ty * w * .2)], w * .8, w * .8, taper=(.1, .1))
+        form(p, band, mix(col, "#ffffff", .1), light=L, shade=shade, core=.12, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .8, R=w * .3)
+        p.stroke([(x - nx * w * .8, y - ny * w * .8), (x + nx * w * .8, y + ny * w * .8)], ink * .4, ink * .4, INK_W, alpha=.7)
+    elif cuff:
+        cb_ = D.taper_poly([(x - tx * w * .5, y - ty * w * .5), (x, y)], w * 1.8, w * 1.75, taper=(0, 0))
+        form(p, cb_, mix(col, "#000000", .12), light=L, shade=mix(shade, "#000000", .2), core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .7, R=w * .4)
+        if rib:
+            cm = rast(cb_).full()
+            for j in range(-3, 4):
+                q = (x - tx * w * .25 + nx * w * .24 * j, y - ty * w * .25 + ny * w * .24 * j)
+                p.stroke([(q[0] - tx * w * .2, q[1] - ty * w * .2), (q[0] + tx * w * .2, q[1] + ty * w * .2)], 2.2, 2.2, shade, alpha=.6, clip=cm, taper=(0, 0))
+        # the sleeve mouth the hand comes out of
+        p.flat(ellipse(x + tx * w * .05, y + ty * w * .05, w * .75, w * .3, rot=math.degrees(math.atan2(ny, nx))), "#1a1014", alpha=.55)
+    if hand_under: hand_under(p, tuple(hand))
+    ball = ellipse(hand[0], hand[1], hr, hr * .97)
+    if glove:
+        form(p, ball, glove, light=L, shade=mix(glove, "#000000", .45), core=.15, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=hr, spec=(.25, 14))
+    else:
+        form(p, ball, skin, light=L, shade=SKIN_SH, core=.2, grad=.7, bounce="#dcb49a", bounce_k=.4, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
+    if hold: hold(p, tuple(hand))
+    if bend and abs(bend) > .05:
+        x2, y2, tx2, ty2 = sp[len(sp) // 2]; nx2, ny2 = -ty2, tx2; sg = 1 if bend > 0 else -1
+        bx, by = x2 + nx2 * w * .95 * sg, y2 + ny2 * w * .95 * sg
+        p.stroke([(bx, by), (bx - nx2 * sg * w * .55 - tx2 * w * .3, by - ny2 * sg * w * .55 - ty2 * w * .3)], ink * .5, 1, INK_W, alpha=.85, taper=(0, .6))
+    return tuple(el)
+
+def _anchors(hx, hy, r, yaw, shrug=0.0):
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    shy = hy + r * (1.35 - .35 * shrug)
+    sg = math.copysign(1, s) if abs(s) > .02 else 1
+    return dict(near=(hx + sg * r * 1.05 * max(.35, abs(cb)) + s * r * .1, shy), far=(hx - sg * r * 1.05 * max(.35, abs(cb)) - s * r * .35, shy),
+                left=(hx - r * 1.12 * max(.4, abs(cb)) - s * r * .2, shy), right=(hx + r * 1.12 * max(.4, abs(cb)) - s * r * .2, shy))
+
+def hero(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, bottom=6.5, arms=(), look="plain", w=1.0, lean=0.0, head=True,
+         shrug=0.0, hunch=0.0, earbuds=True, strap=True, pocket=True, swing=0.0, head_dx=0.0, head_dy=0.0, face=None, before_torso=None,
+         prop=None):
+    """THE HERO chest-up (or to `bottom` head radii) at yaw/pitch (yaw + turns him to screen RIGHT, pitch + tips the face down).
+    look 'plain' (mustard hoodie, earbuds, strap) | 'builder' (+ goggles up, pencil behind the ear, sleeves rolled: pass roll=.55 on arms
+    or leave it to the look). arms: list of dict(sh='near'|'far'|'left'|'right'|(x, y), hand=(x, y), bend, hr, hold=fn(p, hand),
+    hand_under=fn, front=True, before_head=True, roll). shrug 0..1 lifts the shoulders. face(p): drawn over the face (a hand at the nose).
+    Returns anchors (near/far/left/right shoulders, bm torso mask, crown, nose, chin, mouth, ears)."""
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    anchors = _anchors(hx, hy, r, yaw, shrug)
+    def do_arm(ar):
+        shp = ar.get("sh", "near"); shp = anchors[shp] if isinstance(shp, str) else shp
+        roll = ar.get("roll", .55 if look == "builder" else None)
+        sleeve(p, shp, ar["hand"], L, rd, ar.get("hr", r * .3), ink=ink, w=ar.get("w"), bend=ar.get("bend", .18), rim=rim,
+               hold=ar.get("hold"), hand_under=ar.get("hand_under"), dark=ar.get("dark", 0.0), roll=roll)
+    if before_torso: before_torso(p)
+    for ar in arms:
+        if not ar.get("front", True): do_arm(ar)
+    if cb > -.2: hood_back(p, hx, hy, r, yaw, L, rd, ink, rim, shrug=shrug)
+    bm, shp, info = torso(p, hx, hy, r, yaw, L, rd, HOOD, HOOD_SH, ink, bottom, w, lean, rim, shrug=shrug, hunch=hunch, bounce="#7a6a5a")
+    coat_falloff(p, bm, hx, hy, r, L, bottom, k=.3)
+    hoodie_front(p, bm, hx, hy, r, yaw, L, rd, ink, rim=rim, bottom=bottom, pocket=pocket, earbuds=earbuds, strap=strap, shrug=shrug, swing=swing)
+    if cb <= -.2: hood_back(p, hx, hy, r, yaw, L, rd, ink, rim, shrug=shrug)
+    p.multiply(ellipse(hx + s * r * .1, hy + r * (.95 - .3 * shrug), r * .75, r * .3), (.55, .5, .58), alpha=.6, blur=r * .08, clip=bm)
+    if prop: prop(p)
+    for ar in arms:
+        if ar.get("front", True) and ar.get("before_head", True): do_arm(ar)
+    out = dict(bm=bm, torso=shp, **anchors)
+    if head:
+        out.update(hero_head(p, hx + head_dx, hy + head_dy, r, yaw, pitch, spec, L, rd, ink=ink, rim=rim, look=look, face=face))
+    for ar in arms:
+        if ar.get("front", True) and not ar.get("before_head", True): do_arm(ar)
+    return out
+
+
+# ---------------------------------------------------------------- THE NOTEBOOK
+NB_ASPECT = .8            # height / width: a landscape kraft notebook, so MY 5-YEAR PLAN can be big on a chest-high cover
+NB_TEX_W = 1000
+KRAFT, KRAFT_SH = PAL["notebook"], PAL["notebook_sh"]
+_NB_TEX = {}
+
+def _c4(hexcol, a=1.0):
+    c = D.C(hexcol); return skia.Color4f(float(c[0]), float(c[1]), float(c[2]), a)
+
+def _nb_level(state):
+    return NOTEBOOK_STATES.index(state) if state in NOTEBOOK_STATES else 0
+
+def notebook_cover_tex(state="clean"):
+    """the cover as an RGBA float texture (NB_TEX_W wide, landscape), every mark of the states up to `state` (marks only ever add)"""
+    if state in _NB_TEX: return _NB_TEX[state]
+    lv = _nb_level(state)
+    TW, TH = NB_TEX_W, int(NB_TEX_W * NB_ASPECT)
+    sf = skia.Surface(TW, TH); c = sf.getCanvas(); c.clear(_c4(KRAFT))
+    rng = np.random.default_rng(11)
+    pt = skia.Paint(AntiAlias=True)
+    # kraft fibres and mottle (never one flat colour)
+    for _ in range(90):
+        x, y, rr = rng.uniform(0, TW), rng.uniform(0, TH), rng.uniform(40, 160)
+        pt.setColor(_c4("#8a6a3e" if rng.random() < .5 else "#d8b27a", rng.uniform(.05, .12)))
+        pt.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, rr * .5)); c.drawCircle(x, y, rr, pt)
+    pt = skia.Paint(AntiAlias=True)
+    for _ in range(420):
+        x, y = rng.uniform(0, TW), rng.uniform(0, TH); a = rng.uniform(0, math.pi); ln = rng.uniform(6, 22)
+        pt.setColor(_c4("#6a4a26" if rng.random() < .6 else "#f0d0a0", rng.uniform(.15, .35))); pt.setStrokeWidth(rng.uniform(1, 2.2))
+        c.drawLine(x, y, x + ln * math.cos(a), y + ln * math.sin(a), pt)
+    # the hand-lettered title: dark brown marker, narrow, a touch uneven
+    import doodle
+    tf = doodle.face("ariblk.ttf")
+    def word(txt, cy, cap, rot, sx=.62):
+        f = skia.Font(tf, cap / .72)
+        w = f.measureText(txt) * sx
+        c.save(); c.translate(TW * .46, cy); c.rotate(rot); c.scale(sx, 1)
+        x = -w / 2 / sx
+        for i, ch in enumerate(txt):
+            jy = float(rng.uniform(-cap * .03, cap * .03)); jr = float(rng.uniform(-2.5, 2.5))
+            gw = f.measureText(ch)
+            c.save(); c.translate(x + gw / 2, jy); c.rotate(jr)
+            c.drawString(ch, -gw / 2, cap / 2, f, skia.Paint(AntiAlias=True, Color=_c4("#2a1a12", .93)))
+            c.restore(); x += gw
+        c.restore()
+    word("MY 5-YEAR", TH * .33, TW * .15, -2.0)
+    word("PLAN", TH * .6, TW * .2, -1.0, sx=.7)
+    pt = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=TW * .012, StrokeCap=skia.Paint.kRound_Cap, Color=_c4("#2a1a12", .85))
+    pth = skia.Path(); pth.moveTo(TW * .25, TH * .76); pth.quadTo(TW * .46, TH * .735, TW * .68, TH * .755); c.drawPath(pth, pt)   # the underline
+    # the black elastic band near the right edge (drawn later than the marks it holds)
+    def elastic():
+        ex = TW * .87
+        c.drawRect(skia.Rect.MakeXYWH(ex, 0, TW * .045, TH), skia.Paint(AntiAlias=True, Color=_c4(PAL["elastic"])))
+        c.drawRect(skia.Rect.MakeXYWH(ex + TW * .008, 0, TW * .008, TH), skia.Paint(AntiAlias=True, Color=_c4("#5a5866", .6)))
+    if lv >= 1:   # the fish-water drop dead centre: a darker wet blot with a ring edge, a splash of satellites, a glint
+        cx, cy, R = TW * .47, TH * .5, TW * .085
+        blot = skia.Path()
+        for k in range(26):
+            a = k / 26 * 2 * math.pi; rr = R * (1 + .12 * math.sin(a * 5) + .06 * math.sin(a * 9))
+            (blot.moveTo if k == 0 else blot.lineTo)(cx + rr * math.cos(a), cy + rr * math.sin(a) * .9)
+        blot.close()
+        c.drawPath(blot, skia.Paint(AntiAlias=True, Color=_c4("#6a4c2a", .55)))
+        c.drawPath(blot, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=TW * .008, Color=_c4("#4a3018", .6)))
+        for k in range(7):
+            a = rng.uniform(0, 2 * math.pi); d = R * rng.uniform(1.3, 1.9)
+            c.drawCircle(cx + d * math.cos(a), cy + d * math.sin(a) * .9, R * rng.uniform(.08, .18), skia.Paint(AntiAlias=True, Color=_c4("#6a4c2a", .5)))
+        c.drawOval(skia.Rect.MakeXYWH(cx - R * .55, cy - R * .6, R * .45, R * .22), skia.Paint(AntiAlias=True, Color=_c4("#fff8ec", .55)))
+    if lv >= 2:   # the pink spritz speckle over the top-left corner
+        for _ in range(260):
+            a = rng.uniform(0, 2 * math.pi); d = abs(rng.normal(0, TW * .16))
+            x, y = TW * .12 + d * math.cos(a), TH * .14 + d * math.sin(a) * .8
+            c.drawCircle(x, y, rng.uniform(2, 7), skia.Paint(AntiAlias=True, Color=_c4("#d86a8e", rng.uniform(.25, .6))))
+        p2 = skia.Paint(AntiAlias=True, Color=_c4("#e8909e", .22)); p2.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 50))
+        c.drawCircle(TW * .14, TH * .16, TW * .16, p2)
+    if lv >= 3:   # the brown mug ring, lower left, a little broken
+        pr = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=TW * .016, Color=_c4(PAL["mug_ring"], .7))
+        c.drawArc(skia.Rect.MakeXYWH(TW * .05, TH * .58, TW * .3, TW * .3), 200, 290, False, pr)
+        pr.setStrokeWidth(TW * .006); pr.setColor(_c4(PAL["mug_ring"], .45))
+        c.drawArc(skia.Rect.MakeXYWH(TW * .065, TH * .595, TW * .27, TW * .27), 120, 200, False, pr)
+    elastic()
+    if lv >= 2:   # the blotter strip tucked under the elastic, sticking out of the top
+        c.save(); c.rotate(4, TW * .89, TH * .3)
+        c.drawRect(skia.Rect.MakeXYWH(TW * .855, -TH * .2, TW * .07, TH * .55), skia.Paint(AntiAlias=True, Color=_c4(PAL["blotter"])))
+        c.drawRect(skia.Rect.MakeXYWH(TW * .855, -TH * .2, TW * .07, TH * .55), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color=_c4("#a89a8a")))
+        c.drawRect(skia.Rect.MakeXYWH(TW * .855, TH * .2, TW * .07, TH * .1), skia.Paint(AntiAlias=True, Color=_c4("#e89aa8", .35)))
+        c.restore()
+        c.drawRect(skia.Rect.MakeXYWH(TW * .87, TH * .12, TW * .045, TH * .1), skia.Paint(AntiAlias=True, Color=_c4(PAL["elastic"])))   # elastic over it
+    # worn edges
+    pe = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=TW * .02, Color=_c4("#6a4a2a", .35))
+    pe.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 8)); c.drawRect(skia.Rect.MakeWH(TW, TH), pe)
+    a = sf.toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32) / 255
+    _NB_TEX[state] = a
+    return a
+
+def _sketch_page(c, x0, y0, w, h, rng, kind, ink="#2a3a6a"):
+    """lines-only page content: ruled lines, then diagrams (boxes, arrows, a wheel, a circled box), scribbled 'words' as wavy lines"""
+    pl = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2, Color=_c4("#9ab4c8", .6))
+    for k in range(1, 14):
+        y = y0 + h * k / 14; c.drawLine(x0 + w * .04, y, x0 + w * .96, y, pl)
+    pk = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w * .012, StrokeCap=skia.Paint.kRound_Cap,
+                    StrokeJoin=skia.Paint.kRound_Join, Color=_c4(ink, .85))
+    def scrib(x, y, ln):
+        pth = skia.Path(); pth.moveTo(x, y)
+        for k in range(int(ln / 14)):
+            pth.lineTo(x + k * 14 + 7, y - 5 - rng.uniform(0, 4)); pth.lineTo(x + k * 14 + 14, y + rng.uniform(-1, 2))
+        c.drawPath(pth, pk)
+    if kind == "full2":      # the left page in R5: his old plan crossed through, a robot doodle, a sticky note, a cardboard sketch
+        for k in range(2, 8, 2):
+            scrib(x0 + w * .1, y0 + h * k / 14, w * rng.uniform(.3, .6))
+            c.drawLine(x0 + w * .08, y0 + h * k / 14 - 4, x0 + w * .7, y0 + h * k / 14 - 8, pk)
+        pr = skia.Paint(pk); pr.setColor(_c4("#b8402a", .85))
+        c.drawRect(skia.Rect.MakeXYWH(x0 + w * .52, y0 + h * .55, w * .3, h * .2), pr)
+        for dx in (.58, .76): c.drawCircle(x0 + w * dx, y0 + h * .78, w * .04, pr)
+        c.drawLine(x0 + w * .67, y0 + h * .55, x0 + w * .67, y0 + h * .47, pr); c.drawCircle(x0 + w * .67, y0 + h * .45, w * .015, pr)
+        c.drawRect(skia.Rect.MakeXYWH(x0 + w * .08, y0 + h * .6, w * .28, w * .24), skia.Paint(AntiAlias=True, Color=_c4("#f6e27a", .95)))
+        pp = skia.Paint(pk); pp.setColor(_c4("#5a5a5a", .8))
+        for k in range(3): c.drawLine(x0 + w * .11, y0 + h * .66 + k * w * .05, x0 + w * .32, y0 + h * .66 + k * w * .05, pp)
+    if kind == "plan":       # his own neat plan: scribbled lines in rows, ticks
+        for k in range(2, 12, 2):
+            scrib(x0 + w * .1, y0 + h * k / 14, w * rng.uniform(.4, .75))
+    if kind in ("diagram", "full"):
+        bx = [(x0 + w * .12, y0 + h * .2), (x0 + w * .55, y0 + h * .2), (x0 + w * .33, y0 + h * .6)]
+        for (x, y) in bx: c.drawRect(skia.Rect.MakeXYWH(x, y, w * .3, h * .18), pk)
+        for (a, b) in ((0, 2), (1, 2)):
+            ax, ay = bx[a][0] + w * .15, bx[a][1] + h * .18; bx_, by_ = bx[b][0] + w * .15, bx[b][1]
+            c.drawLine(ax, ay, bx_, by_, pk)
+            ang = math.atan2(by_ - ay, bx_ - ax)
+            for s in (-1, 1):
+                c.drawLine(bx_, by_, bx_ - 18 * math.cos(ang + s * .5), by_ - 18 * math.sin(ang + s * .5), pk)
+        for (x, y) in bx: scrib(x + w * .04, y + h * .1, w * .2)
+    if kind == "full":       # other hands: a wheel doodle in red, a big circle in green, notes in pencil
+        pr = skia.Paint(pk); pr.setColor(_c4("#b8402a", .85))
+        c.drawCircle(x0 + w * .78, y0 + h * .78, w * .1, pr); c.drawCircle(x0 + w * .78, y0 + h * .78, w * .02, pr)
+        pg = skia.Paint(pk); pg.setColor(_c4("#2a7a4a", .85)); pg.setStrokeWidth(w * .016)
+        c.drawOval(skia.Rect.MakeXYWH(x0 + w * .28, y0 + h * .55, w * .4, h * .3), pg)
+        pp = skia.Paint(pk); pp.setColor(_c4("#5a5a5a", .8))
+        for k in range(3): c.drawLine(x0 + w * .08, y0 + h * (.86 + k * .04), x0 + w * .45, y0 + h * (.86 + k * .04), pp)
+
+def notebook_spread_tex(state="sketched"):
+    """the open notebook: two pages side by side (NB_TEX_W * 2 wide). clean/drop/spritz/ring: his own neat plan; sketched: the planner's
+    diagram on the right page; full: every page in several hands + the stains ghosting through (R5)"""
+    key = "spread_" + state
+    if key in _NB_TEX: return _NB_TEX[key]
+    lv = _nb_level(state)
+    TW, TH = NB_TEX_W * 2, int(NB_TEX_W * NB_ASPECT)
+    sf = skia.Surface(TW, TH); c = sf.getCanvas(); c.clear(_c4("#f4ecdc"))
+    rng = np.random.default_rng(5)
+    _sketch_page(c, 0, 0, TW / 2, TH, rng, "full2" if lv >= 5 else "plan")
+    _sketch_page(c, TW / 2, 0, TW / 2, TH, rng, "full" if lv >= 5 else ("diagram" if lv >= 4 else "plan"), ink="#2a3a6a" if lv < 4 else "#1a2a7a")
+    if lv >= 1:
+        c.drawCircle(TW * .24, TH * .5, TW * .03, skia.Paint(AntiAlias=True, Color=_c4("#c8b48a", .35)))
+    if lv >= 3:
+        c.drawArc(skia.Rect.MakeXYWH(TW * .03, TH * .6, TW * .14, TW * .14), 200, 280, False,
+                  skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=10, Color=_c4(PAL["mug_ring"], .3)))
+    g = skia.Paint(AntiAlias=True, Color=_c4("#5a4a3a", .35)); g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 26))
+    c.drawRect(skia.Rect.MakeXYWH(TW / 2 - 18, -40, 36, TH + 80), g)
+    a = sf.toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32) / 255
+    _NB_TEX[key] = a
+    return a
+
+def nb_quad(x, y, w, ang=0.0, persp=(0.0, 0.0), aspect=NB_ASPECT, spread=False):
+    """the 4 screen corners (TL, TR, BR, BL) of a notebook centred at (x, y), w wide, turned ang degrees (clockwise), with a simple
+    perspective: persp[0] > 0 makes the RIGHT edge shorter (turned away), persp[1] > 0 makes the TOP edge shorter (tipped back)"""
+    hw = w / 2 * (2 if spread else 1); hh = w * aspect / 2
+    kx, ky = persp
+    pts = [(-hw * (1 - ky), -hh * (1 + kx)), (hw * (1 - ky), -hh * (1 - kx)), (hw * (1 + ky), hh * (1 - kx)), (-hw * (1 + ky), hh * (1 + kx))]
+    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a)
+    return [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in pts]
+
+def notebook(p, quad, L, rd=None, state="clean", view="cover", ink=8, rim=RIM, thick=None, light_k=1.0, gloss=0.0):
+    """THE NOTEBOOK into Plane p. quad: 4 screen corners TL, TR, BR, BL of the cover (nb_quad(...) helps) - any perspective.
+    view 'cover' (closed, the cover with every mark of `state`), 'spread' (open: quad is the whole two-page spread), 'back' (the plain
+    back cover). thick: (dx, dy) screen vector of the page-block edge seen under the cover (None: about 5 % of the width, down-right).
+    state in NOTEBOOK_STATES: clean, drop, spritz, ring, sketched (+ ruffled pages, a sheet sticking out), full (+ coloured tabs).
+    Returns the full-frame alpha of the notebook (for keep_mix)."""
+    q = np.array(quad, np.float32)
+    lv = _nb_level(state)
+    wlen = float(np.linalg.norm(q[1] - q[0]))
+    if view == "spread": tex = notebook_spread_tex(state)
+    elif view == "back":
+        tex = notebook_cover_tex("clean").copy(); tex[..., :3] = np.array(D.C(KRAFT), np.float32) * (.92 + .08 * tex[..., :1])
+    else: tex = notebook_cover_tex(state)
+    th, tw = tex.shape[:2]
+    # the page block under the cover (edge thickness) + ruffled pages for sketched/full
+    if view != "spread":
+        tv = np.array(thick if thick is not None else (wlen * .025, wlen * .05), np.float32)
+        if lv >= 4: tv = tv * 1.5
+        blk = [tuple(q[0] + tv * .2), tuple(q[1] + tv), tuple(q[2] + tv), tuple(q[3] + tv)]
+        pb = poly([tuple(q[0]), tuple(q[1]), blk[1], blk[2], blk[3], tuple(q[3])])
+        form(p, pb, "#efe6d4", light=L, shade="#a89a88", core=.1, ink=ink, R=wlen * .02)
+        pm_ = rast(pb).full()
+        for k in range(1, 5):
+            t = k / 5.0
+            p.stroke([tuple(q[1] + tv * t), tuple(q[2] + tv * t), tuple(q[3] + tv * t)], 1.5, 1.5, "#b8a890", alpha=.7, clip=pm_, taper=(0, 0))
+        if lv >= 4:   # a loose sketch sheet sticking out of the bottom edge, and (full) coloured tabs on the top edge
+            m0 = q[3] * .55 + q[2] * .45 + tv
+            d = (q[2] - q[3]) / (np.linalg.norm(q[2] - q[3]) + 1e-9); n = np.array([-d[1], d[0]]) * -1
+            sheet = poly([tuple(m0), tuple(m0 + d * wlen * .28), tuple(m0 + d * wlen * .3 + n * -wlen * .07), tuple(m0 + n * -wlen * .06)])
+            form(p, sheet, "#f6f2e8", light=L, shade="#b8b0a4", core=.1, ink=ink * .7, R=wlen * .02)
+            if lv >= 5:
+                for k, col in enumerate(("#e85a5a", "#5ab0e8", "#f0c040")):
+                    t0 = .2 + k * .22
+                    a0 = q[0] * (1 - t0) + q[1] * t0; a1 = q[0] * (1 - t0 - .08) + q[1] * (t0 + .08)
+                    up = (q[0] - q[3]) / (np.linalg.norm(q[0] - q[3]) + 1e-9) * wlen * .07
+                    form(p, poly([tuple(a0), tuple(a1), tuple(a1 + up), tuple(a0 + up)]), col, light=L, shade=mix(col, "#000000", .4), core=.1, ink=ink * .6, R=wlen * .01)
+    src = np.array([(0, 0), (tw, 0), (tw, th), (0, th)], np.float32)
+    x0, y0 = np.floor(q.min(0)).astype(int) - 4; x1, y1 = np.ceil(q.max(0)).astype(int) + 4
+    x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W), min(y1, H)
+    if x1 <= x0 or y1 <= y0: return np.zeros((H, W), np.float32)
+    M = cv2.getPerspectiveTransform(src, q - np.array([x0, y0], np.float32))
+    warped = cv2.warpPerspective(tex, M, (x1 - x0, y1 - y0), flags=cv2.INTER_AREA if wlen < tw * .6 else cv2.INTER_LINEAR, borderValue=0)
+    shp = poly([tuple(v) for v in q])
+    m = rast(shp, pad=4)
+    a = m.full()[y0:y1, x0:x1]
+    rgb = warped[..., :3]
+    # soft form light across the cover (lighter toward the key), a darker far edge, the rim on the edge toward the back light
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    cxq, cyq = q.mean(0)
+    Lx, Ly = L[0], L[1]
+    t = ((xx - cxq) * Lx + (yy - cyq) * Ly) / (wlen * .7 + 1e-6)
+    shade = (1 + .14 * np.clip(t, -1, 1) * light_k)[..., None]
+    rgb = rgb * shade
+    if gloss:
+        rgb = rgb + gloss * np.exp(-((xx - cxq + wlen * .2) ** 2 + (yy - cyq + wlen * .15) ** 2) / (wlen * .25) ** 2)[..., None] * .5
+    if rd is not None:
+        dd = cv2.distanceTransform((a > .5).astype(np.uint8), cv2.DIST_L2, 5)
+        side = np.clip(((xx - cxq) * rd[0] + (yy - cyq) * rd[1]) / (wlen * .5), 0, 1)
+        band = np.exp(-(np.maximum(0, dd - ink * .5) / max(2, wlen * .012)) ** 2) * side
+        rgb = rgb + (np.array(D.C(rim), np.float32) - rgb) * band[..., None] * .8
+    full_rgb = np.zeros((H, W, 3), np.float32); full_rgb[y0:y1, x0:x1] = np.clip(rgb, 0, 1)
+    full_a = np.zeros((H, W), np.float32); full_a[y0:y1, x0:x1] = a
+    p.over_box(Mask(full_a[y0:y1, x0:x1], x0, y0), full_rgb[y0:y1, x0:x1], full_a[y0:y1, x0:x1])
+    p.ink(shp, ink, INK_W)
+    if view == "spread":   # the gutter crease line
+        p.stroke([tuple((q[0] + q[1]) / 2), tuple((q[3] + q[2]) / 2)], ink * .5, ink * .5, INK_W, alpha=.6, taper=(0, 0))
+    return full_a
+
+def notebook_edge(p, a, b, thick, L, rd=None, state="clean", ink=7, rim=RIM):
+    """the closed notebook seen edge-on (pinned under an arm, held flat in profile): a kraft slab from screen point a to b, `thick` px,
+    with the page edges and the black elastic showing"""
+    a, b = np.array(a, float), np.array(b, float); d = b - a; Ln = np.linalg.norm(d) + 1e-9; t = d / Ln; n = np.array([-t[1], t[0]])
+    tk = thick * (1.4 if _nb_level(state) >= 4 else 1.0)
+    def P(u, s): q_ = a + t * Ln * u + n * tk * s; return (float(q_[0]), float(q_[1]))
+    slab = poly([P(0, -.5), P(1, -.5), P(1, .5), P(0, .5)])
+    form(p, slab, "#efe6d4", light=L, shade="#a89a88", core=.1, ink=0, R=tk * .4)
+    for s in (-.5, .5):
+        p.stroke([P(0, s * .82), P(1, s * .82)], tk * .2, tk * .2, KRAFT, taper=(0, 0))
+    for k in range(1, 4):
+        p.stroke([P(.02, -.3 + k * .15), P(.98, -.3 + k * .15)], 1.2, 1.2, "#b8a890", alpha=.7, taper=(0, 0))
+    p.flat(poly([P(.86, -.55), P(.9, -.55), P(.9, .55), P(.86, .55)]), PAL["elastic"])
+    p.ink(slab, ink, INK_W)
+
+
+# ---------------------------------------------------------------- THE REST OF THE CAST: one person builder + an outfit per character
+ball_head = head
+def _sh(col, k=.5): return mix(col, "#140c18", k)
+
+OUTFIT = {
+    # who: top colour, garment kind, sleeve roll, hair style/colour, hat, extras
+    "fishmonger": dict(top="#dfe6ea", kind="apron", apron=PAL["fishmonger_apron"], roll=.5, hair="short", hair_col="#3a2a22", hat="paper",
+                       beard="#3a2a22", w=1.12),
+    "assistant1": dict(top=PAL["assistant_uniform"], kind="uniform", scarf_knot=PAL["assistant_scarf"], hair="bun", hair_col="#2a1a18", w=.95),
+    "assistant2": dict(top=PAL["assistant_uniform"], kind="uniform", scarf_knot=PAL["assistant_scarf"], hair="bob", hair_col="#a8743a", w=.95),
+    "roller": dict(top=PAL["roller_cardigan"], kind="cardigan", inner="#d8d2c8", hair="bob", hair_col="#6a4a32", scarf="#7a5a6a", w=1.0),
+    "sigher": dict(top="#9a9ca2", kind="jumper", hat="beanie", hat_col=PAL["sigher_beanie"], hair="crop", hair_col="#4a3a30", beard="#5a4a3e",
+                   w=1.22),
+    "scroller": dict(top=PAL["scroller_jacket"], kind="jacket", inner="#c8c0b0", hair="crop", hair_col="#1e1a1c", hood=True, w=1.05),
+    "tinkerer": dict(top=PAL["tinkerer_shirt"], kind="boiler", roll=.5, hair="pony", hair_col="#5a2a1e", goggles=True, w=.98),
+    "planner": dict(top=PAL["planner_denim"], kind="shirt", inner=None, hair="crop", hair_col="#2a1e1a", beard="#2a1e1a", marker=True, roll=.62, w=1.08),
+    "maker": dict(top="#8a8e94", kind="apron", apron=PAL["maker_apron"], hat="beanie", hat_col=PAL["maker_beanie"], hair="short",
+                  hair_col="#3a2a20", pencil=True, roll=None, w=1.04),
+    "newcomer": dict(top=PAL["newcomer_cardigan"], kind="cardigan", inner="#f0e6d4", hair="long", hair_col="#2a1c1a", glasses=PAL["newcomer_glasses"], w=.95),
+    "mum": dict(top="#b86a6a", kind="cardigan", inner="#efe4d4", hair="bun", hair_col="#7a6a62", glasses="#5a3a2a", glasses_low=1.0, w=1.05),
+    "shopper1": dict(top="#4a6a9a", kind="jacket", inner="#e8e0d0", hair="short", hair_col="#2a2020", w=1.0),
+    "shopper2": dict(top="#c86a4a", kind="jumper", hair="bob", hair_col="#3a2418", w=.95),
+}
+
+def paper_cap(pl, hx, hy, r, yaw, pitch, L, rd, rim=RIM, ink=12, col=PAL["fishmonger_cap"]):
+    """the fishmonger's white paper cap: a boat-shaped fold sitting on the crown (crest along the head's front-back line)"""
+    g = sphere_grid(hx, hy, r, yaw, pitch, 1.08)
+    crown = region_mask(g, lambda lo, la: D.smoothstep(40, 44, la + 4 * np.cos(np.radians(lo) * 2)))
+    form_m(pl, crown, col, light=L, shade="#a8b0b8", core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=max(4, r * .05), ink=ink, R=r * .25)
+    pts = [on_ball(hx, hy, r * 1.08, lo, 46, yaw, pitch) for lo in range(-180, 181, 12)]
+    tops = [on_ball(hx, hy, r * 1.3, lo, 72 - 14 * abs(math.cos(math.radians(lo))), yaw, pitch) for lo in (90, -90)]
+    ridge = [on_ball(hx, hy, r * 1.08, 0, 46, yaw, pitch), tops[0], on_ball(hx, hy, r * 1.08, 180, 46, yaw, pitch), tops[1]]
+    shp = spline([q[:2] for q in ridge], t=.35)
+    form(pl, shp, col, light=L, shade="#a8b0b8", core=.12, grad=.8, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .8, R=r * .1)
+    band = [on_ball(hx, hy, r * 1.09, lo, 44, yaw, pitch) for lo in range(-80, 81, 10)]
+    vis = [q[:2] for q in band if q[2] > .05]
+    if len(vis) > 2: pl.stroke(vis, max(3, r * .05), max(3, r * .05), "#2f7f86", alpha=.85, taper=(0, 0))
+    sh = region_mask(sphere_grid(hx, hy, r, yaw, pitch, 1.0), lambda lo, la: D.smoothstep(32, 40, la) * (np.abs(lo) < 80))
+    pl.multiply(sh, (.66, .6, .66), alpha=.6, blur=2)
+
+def garment(p, bm, kind, o, hx, hy, r, yaw, L, rd, ink=13, rim=RIM, bottom=6.5, shrug=0.0):
+    """the front of a top, clipped to the torso mask bm: apron | uniform | cardigan | jumper | jacket | shirt | boiler | tee"""
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    fx = hx + s * r * .42; k = max(.25, cb)
+    ny = hy + r * (.84 - .3 * shrug)
+    top = o["top"]; tsh = _sh(top)
+    if cb < -.25:   # seen from behind: a centre seam, the collar line
+        p.stroke([(hx - s * r * .2, ny + r * .2), (hx - s * r * .2, hy + r * bottom)], 3, 3, tsh, alpha=.4, clip=bm, taper=(0, 0))
+        return
+    if kind in ("tee", "apron", "jumper"):
+        neck = spline([(fx - r * .45 * k, ny), (fx + r * .45 * k, ny), (fx + r * .3 * k, ny + r * .28), (fx - r * .3 * k, ny + r * .28)], t=.7)
+        form(p, neck, mix(top, "#ffffff", .1), light=L, shade=tsh, core=.1, ink=ink * .5, R=r * .12, clip=bm)
+        if kind == "jumper":
+            rib = D.taper_poly([(fx - r * .55 * k, ny + r * .02), (fx, ny + r * .32), (fx + r * .55 * k, ny + r * .02)], r * .2, r * .2, taper=(0, 0))
+            form(p, rib, mix(top, "#000000", .08), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .08, clip=bm)
+            knit(p, bm, (int(hx - 2.2 * r), int(ny + r * .3), int(hx + 2.2 * r), int(hy + r * bottom)), tsh, step=max(10, int(r * .16)), a=.18)
+    if kind == "apron":
+        ap = o["apron"]; aps = _sh(ap, .45)
+        y0 = ny + r * .55; w0 = r * .5 * k; w1 = r * 1.05 * max(.5, k)
+        bib = spline([(fx - w0, y0), (fx + w0, y0), (fx + w0 * 1.05, y0 + r * 1.0), (fx + w1, y0 + r * 1.35), (fx + w1 * 1.05, hy + r * bottom),
+                      (fx - w1 * 1.05, hy + r * bottom), (fx - w1, y0 + r * 1.35), (fx - w0 * 1.05, y0 + r * 1.0)], t=.25)
+        m = form(p, bib, ap, light=L, shade=aps, core=.1, grad=.85, rim=rim, rim_dir=rd, rim_px=8, ink=ink * .8, R=r * .6, clip=bm,
+                 spec=(.12, 12) if o.get("hat") == "paper" else None)
+        mm = m.full()
+        for sg in (-1, 1):   # the neck strap
+            p.stroke([(fx + sg * w0 * .8, y0 + r * .05), (fx + sg * r * .45 * k, ny + r * .05)], r * .1, r * .1, aps, clip=bm, taper=(0, 0))
+        pk = spline([(fx - r * .4 * k, y0 + r * 1.55), (fx + r * .4 * k, y0 + r * 1.55), (fx + r * .42 * k, y0 + r * 2.15), (fx - r * .42 * k, y0 + r * 2.15)], t=.2)
+        form(p, pk, mix(ap, "#000000", .06), light=L, shade=aps, core=.1, ink=ink * .5, R=r * .2, clip=mm)
+        p.stroke([(fx + r * .1 * k, y0 + r * 1.4), (fx + r * .12 * k, y0 + r * 1.62)], r * .05, r * .05, "#e8c040", clip=mm)   # a pencil in the pocket
+        if o.get("hat") == "paper":   # wet rubber: long glints
+            p.stroke([(fx - w1 * .55, y0 + r * 1.6), (fx - w1 * .45, hy + r * bottom * .9)], r * .08, r * .03, "#e8fbff", alpha=.45, clip=mm, blur=3)
+            p.stroke([(fx + w1 * .45, y0 + r * 1.9), (fx + w1 * .55, hy + r * bottom * .85)], r * .05, r * .02, "#e8fbff", alpha=.35, clip=mm, blur=3)
+        return
+    if kind == "uniform":
+        for sg in (-1, 1):
+            lap = poly([(fx + sg * r * .5 * k, ny - r * .02), (fx + sg * r * .06, ny + r * 1.05), (fx + sg * r * .5 * k, ny + r * .7), (fx + sg * r * .75 * k, ny + r * .25)])
+            form(p, lap, mix(top, "#ffffff", .08), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .1, clip=bm)
+        knot = o["scarf_knot"]
+        kx, ky = fx, ny + r * .35
+        form(p, ellipse(kx, ky, r * .2, r * .16), knot, light=L, shade=_sh(knot, .4), core=.1, ink=ink * .6, R=r * .1)
+        for sg in (-1, 1):
+            tail = D.taper_poly([(kx, ky + r * .05), (kx + sg * r * .2, ky + r * .45), (kx + sg * r * .14, ky + r * .75)], r * .22, r * .12, taper=(0, .2))
+            form(p, tail, knot, light=L, shade=_sh(knot, .4), core=.1, ink=ink * .6, R=r * .08)
+        for j in range(3):
+            form(p, ellipse(fx + r * .02, ny + r * (1.4 + j * .6), r * .06, r * .06), "#d8c8a0", light=L, shade="#8a7a50", core=.1, ink=2, R=r * .04)
+        return
+    if kind == "cardigan":
+        inner = o.get("inner", "#e8e0d0")
+        v = spline([(fx - r * .42 * k, ny), (fx + r * .42 * k, ny), (fx + r * .2 * k, ny + r * 2.0), (fx, ny + r * 2.3), (fx - r * .2 * k, ny + r * 2.0)], t=.3)
+        form(p, v, inner, light=L, shade=_sh(inner, .35), core=.1, ink=ink * .6, R=r * .3, clip=bm)
+        for sg in (-1, 1):
+            edge = D.taper_poly([(fx + sg * r * .42 * k, ny), (fx + sg * r * .22 * k, ny + r * 2.0), (fx + sg * r * .1, hy + r * bottom)], r * .2, r * .22, taper=(0, 0))
+            form(p, edge, mix(top, "#ffffff", .06), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .5, R=r * .08, clip=bm)
+        for j in range(4):
+            yb = ny + r * (2.3 + j * .65)
+            form(p, ellipse(fx + r * .1, yb, r * .065, r * .065), mix(top, "#000000", .3), light=L, shade="#1a1014", core=.1, ink=2, R=r * .04)
+        knit(p, bm, (int(hx - 2.2 * r), int(ny), int(hx + 2.2 * r), int(hy + r * bottom)), tsh, step=max(10, int(r * .18)), a=.12)
+        return
+    if kind in ("jacket",):
+        inner = o.get("inner", "#e8e0d0")
+        neck = spline([(fx - r * .4 * k, ny), (fx + r * .4 * k, ny), (fx + r * .2 * k, ny + r * .5), (fx - r * .2 * k, ny + r * .5)], t=.6)
+        form(p, neck, inner, light=L, shade=_sh(inner, .35), core=.1, ink=ink * .5, R=r * .12, clip=bm)
+        for sg in (-1, 1):
+            col_ = poly([(fx + sg * r * .4 * k, ny - r * .1), (fx + sg * r * .62 * k, ny - r * .05), (fx + sg * r * .38 * k, ny + r * .7), (fx + sg * r * .12, ny + r * .55)])
+            form(p, col_, mix(top, "#ffffff", .06), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .1, clip=bm)
+        p.stroke([(fx + r * .04, ny + r * .55), (fx + r * .08, hy + r * bottom)], max(3, r * .035), max(3, r * .035), _sh(top, .65), clip=bm, taper=(0, 0))
+        for sg in (-1, 1):
+            p.stroke([(fx + sg * r * .5 * k, hy + r * 3.0), (fx + sg * r * .62 * k, hy + r * 3.9)], r * .05, r * .05, _sh(top, .6), alpha=.8, clip=bm)
+        return
+    if kind in ("shirt", "boiler"):
+        for sg in (-1, 1):   # collar points
+            col_ = poly([(fx + sg * r * .05, ny + r * .12), (fx + sg * r * .5 * k, ny - r * .08), (fx + sg * r * .36 * k, ny + r * .55)])
+            form(p, col_, mix(top, "#ffffff", .1), light=L, shade=tsh, core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .08, clip=bm)
+        p.stroke([(fx, ny + r * .3), (fx + r * .03, hy + r * bottom)], max(3, r * .04), max(3, r * .04), _sh(top, .55), alpha=.8, clip=bm, taper=(0, 0))
+        for j in range(5):
+            form(p, ellipse(fx + r * (.09 + j * .004), ny + r * (.6 + j * .7), r * .05, r * .05), "#efe8dc" if kind == "shirt" else "#c8c0b0",
+                 light=L, shade="#8a8078", core=.1, ink=2, R=r * .03)
+        for sg in (-1, 1) if kind == "boiler" else (1,):
+            px_ = fx + sg * r * .55 * k
+            pk = poly([(px_ - r * .25 * k, ny + r * 1.0), (px_ + r * .25 * k, ny + r * 1.0), (px_ + r * .25 * k, ny + r * 1.55), (px_ - r * .25 * k, ny + r * 1.55)])
+            form(p, pk, mix(top, "#000000", .05), light=L, shade=tsh, core=.1, ink=ink * .5, R=r * .1, clip=bm)
+            flap = poly([(px_ - r * .27 * k, ny + r * .95), (px_ + r * .27 * k, ny + r * .95), (px_ + r * .27 * k, ny + r * 1.15), (px_, ny + r * 1.22), (px_ - r * .27 * k, ny + r * 1.15)])
+            form(p, flap, mix(top, "#ffffff", .05), light=L, shade=tsh, core=.1, ink=ink * .5, R=r * .06, clip=bm)
+        if kind == "shirt":   # denim: twill streaks
+            rng = np.random.default_rng(3)
+            for _ in range(40):
+                x = rng.uniform(hx - 2 * r, hx + 2 * r); y = rng.uniform(ny, hy + r * bottom)
+                p.stroke([(x, y), (x + r * .25, y + r * .25)], 2, 2, "#8aa8c8", alpha=.18, clip=bm, taper=(0, 0))
+        return
+
+def scarf_roll(p, hx, hy, r, yaw, L, rd, col, ink=12, rim=RIM, up=0.0):
+    """a scarf wound round the neck up to the chin (draw AFTER the head so it covers the chin): three fat rolls + a hanging end"""
+    a = math.radians(yaw); s = math.sin(a)
+    cx = hx + s * r * .2
+    sh = _sh(col, .45)
+    for j, (yy, ww) in enumerate(((.95, 1.0), (.72, .92), (.5 - up * .15, .8))):
+        e = ellipse(cx, hy + r * yy, r * ww, r * .2, rot=-4 + j * 4)
+        form(p, e, mix(col, "#ffffff", .04 * j), light=L, shade=sh, core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .7, R=r * .16)
+    end = D.taper_poly([(cx + r * .45, hy + r * .95), (cx + r * .55, hy + r * 1.6), (cx + r * .5, hy + r * 2.3)], r * .34, r * .3, taper=(0, 0))
+    form(p, end, col, light=L, shade=sh, core=.1, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .7, R=r * .15)
+    for k in range(4):
+        p.stroke([(cx + r * (.36 + k * .06), hy + r * 2.3), (cx + r * (.37 + k * .06), hy + r * 2.45)], 3, 3, sh, taper=(0, 0))
+
+def person(p, who, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, bottom=6.5, arms=(), w=None, lean=0.0, head=True, shrug=0.0,
+           hunch=0.0, face=None, prop=None, before_torso=None, scarf=None, hat=True, outfit=None):
+    """any cast member but the hero, chest-up: who in OUTFIT (fishmonger, assistant1, assistant2, roller, sigher, scroller, tinkerer,
+    planner, maker, newcomer, mum, shopper1, shopper2). Same arms / face / prop hooks as hero(). scarf: a colour to wind a scarf up to
+    the chin (the roller always has hers). Returns anchors (shoulders, bm, crown, nose, chin, mouth, ears)."""
+    o = dict(OUTFIT[who]); o.update(outfit or {})
+    top = o["top"]; tsh = _sh(top)
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    w = w or o.get("w", 1.0)
+    anchors = _anchors(hx, hy, r * w, yaw, shrug); anchors = {k: (hx + (v[0] - hx), v[1]) for k, v in anchors.items()}
+    def do_arm(ar):
+        shp = ar.get("sh", "near"); shp = anchors[shp] if isinstance(shp, str) else shp
+        sleeve(p, shp, ar["hand"], L, rd, ar.get("hr", r * .3), ink=ink, w=ar.get("w"), bend=ar.get("bend", .18), rim=rim, col=top, shade=tsh,
+               hold=ar.get("hold"), hand_under=ar.get("hand_under"), dark=ar.get("dark", 0.0), roll=ar.get("roll", o.get("roll")),
+               rib=o["kind"] in ("jumper", "cardigan", "jacket"))
+    style = o.get("hair")
+    if before_torso: before_torso(p)
+    if style in ("long", "bob", "pony") and head: hair_back(p, hx, hy, r, yaw, pitch, style, o["hair_col"], L, rd, rim, ink * .8)
+    for ar in arms:
+        if not ar.get("front", True): do_arm(ar)
+    if o.get("hood") and cb > -.2: hood_back(p, hx, hy, r, yaw, L, rd, ink, rim, col=top, shade=tsh)
+    bm, shp, info = torso(p, hx, hy, r, yaw, L, rd, top, tsh, ink, bottom, w, lean, rim, shrug=shrug, hunch=hunch)
+    coat_falloff(p, bm, hx, hy, r, L, bottom, k=.3)
+    garment(p, bm, o["kind"], o, hx, hy, r, yaw, L, rd, ink, rim, bottom, shrug)
+    folds(p, bm, [[(hx - r * .95, hy + r * 1.9), (hx - r * .55, hy + r * 2.5)], [(hx + r * .9, hy + r * 2.1), (hx + r * .55, hy + r * 2.7)],
+                  [(hx - r * .6, hy + r * 4.6), (hx - r * .2, hy + r * 5.0)]], w=r * .2, dark="#000000", lit="#ffffff", a=.25, blur=r * .06,
+          light2=(-L[0], -L[1]))
+    mottle(p, bm, (int(hx - 2 * r), int(hy), int(hx + 2 * r), int(hy + r * bottom)), _sh(top, .7), n=8, r=(r * .3, r * .8), a=.12, seed=len(who))
+    if o.get("hood") and cb <= -.2: hood_back(p, hx, hy, r, yaw, L, rd, ink, rim, col=top, shade=tsh)
+    p.multiply(ellipse(hx + s * r * .1, hy + r * (.95 - .3 * shrug), r * .75, r * .3), (.55, .5, .58), alpha=.6, blur=r * .08, clip=bm)
+    if prop: prop(p)
+    for ar in arms:
+        if ar.get("front", True) and ar.get("before_head", True): do_arm(ar)
+    out = dict(bm=bm, torso=shp, **anchors)
+    if head:
+        hc = o["hair_col"]
+        if style == "bun": hair_back(p, hx, hy, r, yaw, pitch, "bun", hc, L, rd, rim, ink * .8)
+        pa = head_pt(hx, hy, r, -1.05, .05, .44, yaw, pitch); pb = head_pt(hx, hy, r, -.98, .46, -.62, yaw, pitch)
+        tool_front = head_pt(hx, hy, r, -1.08, .24, 0, yaw, pitch)[2] > -.18
+        def tool():
+            if o.get("pencil"): pencil_2d(p, pa[:2], pb[:2], r * .12, L, rd, ink=ink * .5, rim=rim)
+            if o.get("marker"): marker_2d(p, pa[:2], pb[:2], r * .16, L, rd, ink=ink * .5, rim=rim)
+        if not tool_front: tool()
+        ball_head(p, hx, hy, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=spec, face=False)
+        hatk = o.get("hat") if hat else None
+        if style and hatk != "beanie": hair_front(p, hx, hy, r, yaw, pitch, style, hc, L, rd, rim, ink, seed=len(who))
+        elif style: hair_front(p, hx, hy, r, yaw, pitch, "crop", hc, L, rd, rim, ink, seed=len(who))
+        if o.get("beard"): short_beard(p, hx, hy, r, yaw, pitch, o["beard"], L, rim=rim, rim_dir=rd, ink=ink * .7, top=-44, moustache=True)
+        if hatk == "beanie": beanie(p, hx, hy, r, yaw, pitch, o["hat_col"], L, rim=rim, rim_dir=rd, ink=ink * .9, cuff_lo=24, cuff_hi=42)
+        if hatk == "paper": paper_cap(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .9)
+        if o.get("goggles"): goggles(p, hx, hy, r, yaw, pitch, L, rd, rim=rim, ink=ink * .8)
+        if tool_front: tool()
+        draw_face(p, hx, hy, r, yaw, pitch, spec, ink)
+        if o.get("glasses"): glasses(p, hx, hy, r, yaw, pitch, o["glasses"], L, low=o.get("glasses_low", 0.0))
+        sc = scarf or o.get("scarf")
+        if sc: scarf_roll(p, hx, hy, r, yaw, L, rd, sc, ink, rim)
+        if face: face(p)
+        out.update(crown=head_pt(hx, hy, r, 0, 1, 0, yaw, pitch)[:2], nose=on_ball(hx, hy, r, 0, -16, yaw, pitch)[:2],
+                   chin=on_ball(hx, hy, r, 0, -62, yaw, pitch)[:2], mouth=on_ball(hx, hy, r, 0, -32, yaw, pitch)[:2],
+                   ear_r=on_ball(hx, hy, r, -96, -6, yaw, pitch)[:2], ear_l=on_ball(hx, hy, r, 96, -6, yaw, pitch)[:2])
+    for ar in arms:
+        if ar.get("front", True) and not ar.get("before_head", True): do_arm(ar)
+    return out
+
+def fishmonger(p, hx, hy, r, yaw, pitch, spec, L, rd, **kw): return person(p, "fishmonger", hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+def assistant(p, hx, hy, r, yaw, pitch, spec, L, rd, which=1, **kw): return person(p, "assistant%d" % which, hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+def complainer(p, hx, hy, r, yaw, pitch, spec, L, rd, which="roller", **kw): return person(p, which, hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+def builder(p, hx, hy, r, yaw, pitch, spec, L, rd, which="tinkerer", **kw): return person(p, which, hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+def newcomer(p, hx, hy, r, yaw, pitch, spec, L, rd, **kw): return person(p, "newcomer", hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+def mum(p, hx, hy, r, yaw, pitch, spec, L, rd, **kw): return person(p, "mum", hx, hy, r, yaw, pitch, spec, L, rd, **kw)
+
+def pinch_hand(p, nose, r, L, rd, ink=12, side=1, rim=RIM):
+    """the ball hand pinching the nose (draw as face=lambda p: pinch_hand(p, a['nose'] ...) - after the face): the ball over the nose point,
+    a small knuckle bump, two pressure ticks"""
+    x, y = nose
+    hr = r * .3
+    ball = ellipse(x + side * hr * .25, y + hr * .1, hr, hr * .95)
+    form(p, ball, SKIN, light=L, shade=SKIN_SH, core=.2, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
+    p.stroke([(x - side * hr * .6, y - hr * .2), (x - side * hr * .2, y + hr * .3)], ink * .45, 1, INK_W, alpha=.8, taper=(0, .6))
+    for k in (-1, 1):
+        p.stroke([(x - side * hr * 1.25, y + k * hr * .35), (x - side * hr * 1.55, y + k * hr * .55)], ink * .4, ink * .3, INK_W, alpha=.8)
