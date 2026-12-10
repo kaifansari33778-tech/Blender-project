@@ -80,36 +80,54 @@ def band_shadow(p, y0=1230, y1=1500, k=.55, col=(.32, .36, .55)):
     p.multiply(poly([(-40, y0), (1120, y0), (1120, y1), (-40, y1)]), col, alpha=k, blur=60)
 
 
-# ================================================================================ 24: the one bone (EVENING_LOCK, night_moon)
-FARM24 = (790, 600, 140)          # = A's FARM16: the locked evening composition
-BOWL24 = (470, 1000, 250)
+# ================================================================================ 24: the one bone (EVENING_LOCK pushed in, night_moon)
+def zoomed(r, z, cx, cy, blur=2.0):
+    """A's plate pushed in by z about (cx, cy) - a chest-up shot in the same yard; the light rig moved with it"""
+    M = np.float32([[z, 0, cx - z * cx + (W / 2 - cx)], [0, z, cy - z * cy + (H / 2 - cy) * 0]])
+    img = cv2.warpAffine(np.clip(r["img"], 0, 1).astype(np.float32), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    if blur: img = cv2.GaussianBlur(img, (0, 0), blur)
+    tp = lambda x, y: (float(M[0, 0] * x + M[0, 2]), float(M[1, 1] * y + M[1, 2]))
+    L = {}
+    for k_, v in r["L"].items():
+        if k_ in ("core", "glow"): L[k_] = [tp(g[0], g[1]) + (g[2] * z,) + tuple(g[3:]) for g in v]
+        elif k_ == "haze": L[k_] = [tp(g[0], g[1]) + tuple(g[2:]) for g in v]
+        else: L[k_] = v
+    return dict(img=img, L=L, lamp_xy=tp(*r["lamp_xy"]))
+
+MOON = (930, 160, 1100, (.55, .66, 1.0), .16)       # the cool key: moonlight from high right
 
 def s24_build(pose="covered"):
-    r = yard("EVENING_LOCK", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
-    bg = bg_of(r); floor_detail(bg, 1060, 24, n=2200, k=1.3); band_shadow(bg, k=.4)
+    r = zoomed(yard("EVENING_LOCK", "night_moon", lamp=LAMP_K), 1.75, 720, 560); lamp = r["lamp_xy"]
+    bg = bg_of(r); night_wash(bg, (-100, -100, 1180, 2020), a=.18, seed=240, n=30)
     dp = Plane(); pr = Plane(); fp = Plane()
     inspect = pose == "inspect"
-    DC.dog(dp, 300, 840, 74, yaw=-32, pitch=8, L=LF, rd=rdir(300, 840, lamp), body="fed15", pose="sit", ears="back" if inspect else "normal",
-           eyes="half" if inspect else "open", pips="one" if inspect else "flat", look=(.7, .4), tail="ground")
-    bx, by, bw = BOWL24
-    DC.contact(pr, bx, by + bw * .32, bw * .6, 22, alpha=.7, blur=10)
-    DC.cloth(pr, bx, by + 30, bw * 1.25, el=.3, L=LF, rd=(.2, -1))
-    DC.bowl(pr, bx, by, bw, el=.36, state="bone", L=LF, rd=(.2, -1))
-    hx, hy, r_ = FARM24
+    hx, hy, r_ = 600, 560, 205                       # chest-up: the head ~38 % of the width, the vest runs off the bottom
+    bx, by, bw = 520, 1130, 360                      # the bowl with the one bone, big, lower-middle, above the caption band
     if pose == "covered":
-        DC.basin(pr, bx, by + 6, bw * 1.12, lift=0.0, L=LF, rd=(.2, -1))
-        arms = [dict(sh="near", hand=(bx + 60, by - 96), hr=46, bend=-.25), dict(sh="far", hand=(bx + 150, by - 20), hr=46, bend=.15, front=False)]
-        spec = HS(mouth="flat", eyes="open", look=(-.7, .5), lid=.2); brows = "soft"
+        bx_, by_ = bx, by + 6
+        def hold_basin(q, h): pass
+        arms = [dict(sh="near", hand=(bx - 175, by - 30), hr=58, bend=-.25), dict(sh="far", hand=(bx + 185, by - 30), hr=58, bend=.2)]
+        spec = HS(mouth="flat", eyes="open", look=(-.4, .8), lid=.25); brows = "soft"
     else:
-        cx, cy = 720, 960           # the plain lift: the basin held at his chest, no flourish
-        def hold_basin(q, h): DC.basin(q, cx, cy, 290, lift=0.0, tilt=0, L=LF, rd=(-.3, -1))
-        arms = [dict(sh="far", hand=(cx + 150, cy - 40), hr=46, bend=.2, hand_under=hold_basin), dict(sh="near", hand=(cx - 150, cy - 40), hr=46, bend=-.2)]
-        spec = HS(mouth="smile", mouth_w=.6, eyes="open", look=(-.7, .55), lid=.15); brows = "worried"
-    DC.farmer(fp, hx, hy, r_, -26, 10, spec, LF, (-.4, -1), scarf="torn", bottom=3.9, legs="kneel", ground=1270, hunch=.35, brows=brows, arms=arms)
-    layers = [(bg, {}), (dp, {}), (pr, {}), (fp, {})]
-    return layers, Lof(r, .9), occl(dp, fp), np.maximum(dp.a, fp.a)
+        cx, cy = 600, 905                            # the plain lift: the basin raised to his chest, level, no flourish
+        def hold_basin(q, h): DC.basin(q, cx, cy, 380, lift=0.0, tilt=0, L=LF, rd=(-.3, -1))
+        arms = [dict(sh="far", hand=(cx + 195, cy - 30), hr=58, bend=.2, hand_under=hold_basin), dict(sh="near", hand=(cx - 195, cy - 30), hr=58, bend=-.2)]
+        spec = HS(mouth="smile", mouth_w=.45, eyes="open", look=(-.4, .85), lid=.15); brows = "worried"
+    DC.farmer(fp, hx, hy, r_, -14, 16, spec, LF, (.5, -1), scarf="torn", bottom=6.5, hunch=.3, brows=brows, arms=arms)
+    # the dog at the left edge, looking up at the bowl
+    DC.dog(dp, 120, 1010, 92, yaw=-35, pitch=8, L=LF, rd=(.6, -.8), body="fed15", pose="sit", ears="back" if inspect else "normal",
+           eyes="half" if inspect else "open", pips="one" if inspect else "flat", look=(.8, .3), tail="ground")
+    top = DC.crate(pr, bx, by + 70, 640, h=900, el=.12, L=LF, rd=(.5, -1))["top"]
+    DC.cloth(pr, bx, top[1] - 4, 560, el=.12, L=LF, rd=(.5, -1))
+    DC.contact(pr, bx, by + bw * .3, bw * .6, 20, alpha=.7, blur=10)
+    DC.bowl(pr, bx, by, bw, el=.36, state="bone", L=LF, rd=(.5, -1))
+    if pose == "covered": DC.basin(pr, bx, by + 6, bw * 1.1, lift=0.0, L=LF, rd=(.5, -1))
+    for q in (fp, pr, dp):                           # moonlight is the key on everything; the lamp is a rim from behind-left
+        q.add(ellipse(900, 300, 900, 1100), "#8ea4dc", alpha=.16, blur=160, clip=q.a)
+    layers = [(bg, {}), (fp, {}), (dp, {}), (pr, {})]
+    return layers, Lof(r, .35, extra=(MOON,)), occl(dp, fp, pr), np.maximum(dp.a, fp.a)
 
-def _s24(): return ystates("z24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift")
+def _s24(): return ystates("z24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift", v=3)
 
 def shot24(c, f, st):
     S = _s24()

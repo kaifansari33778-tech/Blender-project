@@ -16,7 +16,7 @@ import dog_cast as DC
 from dog_cast import D, Plane, form, ellipse, spline, poly, rast, mix, INK_W, W, H, LIN, HSPEC, PAL
 import scenelib as SL
 
-KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A3")   # bump on every edit of a constant a kept picture reads
+KP = DC.Keeper(os.path.join(HERE, "cache_A"), "A4")   # bump on every edit of a constant a kept picture reads
 RIM = DC.RIM
 LF = (-.35, -.45, .82)          # the figures' key: a soft front fill (the lamp/sky behind gives the rim)
 
@@ -124,6 +124,20 @@ def yard(cam, tod, **kw):
 def run_plane(y):
     p = Plane(); p.rgb[:] = y["run_rgb"]; p.a[:] = y["run_a"]; return p
 
+def zcam(name, k, zx, zy):
+    """a yard camera pushed in: the same eye and target, focal x k, and the picture scaled about the screen point (zx, zy), so what sat at
+    p now sits at Z + k (p - Z). Returns (eye, target, f, cx, cy) for yard()."""
+    e, t, f = DC.Farmyard.CAMS[name]
+    return (tuple(map(float, e)), tuple(map(float, t)), float(f * k), float(zx + k * (540 - zx)), float(zy + k * (960 - zy)))
+
+def chest_up(hy, r): return (1990 - hy) / r     # the body runs off the frame bottom: no knees, no boots
+
+def consts_key():
+    """a hash of every UPPER-CASE constant defined so far in this module (tuples, dicts, numbers, strings)"""
+    g = globals()
+    items = sorted((k, repr(v)) for k, v in g.items() if k.isupper() and isinstance(v, (tuple, list, dict, int, float, str)))
+    return hashlib.sha1(repr(items).encode()).hexdigest()[:12]
+
 class Shot:
     """bg(): raw float rgb full frame. layers: name -> fn(state) -> list of Planes. L: light-pass dict (or fn). ref: {layer: state} the
     reference picture the ONE grade is measured on (clamped). keep: {layer: k} mixes the painted colours back in inside the layer's mask."""
@@ -132,8 +146,9 @@ class Shot:
         self.restore = restore or {}; self.keep = keep or {}; self.fixed = fixed; self.toe = toe
         self._bg = None; self._prm = None; self._occl = None
         self.src = DC._deep_src(bg) + "".join(DC._deep_src(f) for f in layers.values()) + (DC._deep_src(L) if callable(L) else repr(L))[:4000]
+        self.src += consts_key()    # the module's constants (cameras, placements) a kept picture reads: an edit to one re-bakes
     def raw_bg(self):
-        if self._bg is None: self._bg = arr_cache("bg%s" % self.n, self.bgfn, hashlib.sha1(DC._deep_src(self.bgfn).encode()).hexdigest())
+        if self._bg is None: self._bg = arr_cache("bg%s" % self.n, self.bgfn, hashlib.sha1(DC._deep_src(self.bgfn).encode()).hexdigest(), consts_key())
         return self._bg
     def occl(self):
         if self.occlfn is None: return None
@@ -267,10 +282,11 @@ def dust_puff(c, x, y, k, s=60, col=(.78, .64, .46)):
 
 # ====================================================================== SHOT 1: KEN_IN_LOW, dusk_violet. The bone lands; he ate well.
 CAM1 = "KEN_IN_LOW"; TOD1 = "dusk_violet"
-FARM1 = (690, 560, 135)
-DOG1 = dict(x=300, y=880, s=104, yaw=-140, pitch=6)
-HAND1 = (420, 610)
-STACK1 = (1010, 1232, 300)
+CAM1Z = zcam(CAM1, 1.45, 544, -20)    # pushed in: the gate, step and lamp above him, the farmer chest-up
+FARM1 = (770, 1050, 200)
+DOG1 = dict(x=240, y=1170, s=160, yaw=-140, pitch=6)
+HAND1 = (500, 760)
+STACK1 = (1000, 1790, 420)
 
 def s1_dog_draw(p, ears="normal", eyes="open", tail=0.0, an=False):
     return DC.dog(p, DOG1["x"], DOG1["y"], DOG1["s"], yaw=DOG1["yaw"], pitch=DOG1["pitch"], L=LF, rd=(.45, -1), body="fed15", collar="strip",
@@ -282,15 +298,15 @@ def s1_anch():
         pw = a["paws"]; ps = [pw[k] for k in (0, 1) if k in pw]
         mid = (float(np.mean([q_[0] for q_ in ps])), float(np.mean([q_[1] for q_ in ps]))) if ps else (420.0, 1000.0)
         return dict(paws=[list(map(float, q_)) for q_ in ps], land=mid)
-    return KP.json("s1_anch", mk)
+    return KP.json("s1_anch", mk, repr(DOG1))
 
 Y1KW = dict(gate=1.0)
 def s1_bg():
-    y = yard(CAM1, TOD1, **Y1KW)
+    y = yard(CAM1Z, TOD1, **Y1KW)
     return y["img"]
 
 def s1_L():
-    y = yard(CAM1, TOD1, **Y1KW); L = dict(y["L"])
+    y = yard(CAM1Z, TOD1, **Y1KW); L = dict(y["L"])
     L["haze"] = list(L.get("haze", [])) + [[1380, 1920, [.16, .12, .18], .3]]
     L["vig"] = .2
     return L
@@ -299,12 +315,11 @@ def s1_farmer(stt):
     blinked = stt
     p = Plane()
     hx, hy, r = FARM1
-    DC.farmer(p, hx, hy, r, -18, 8, HSPEC(mouth="smile", eyes="closed" if blinked else "open", look=(-.45, .35)), LF, rd_to((hx, hy), yard(CAM1, TOD1, **Y1KW)["lamp"]),
-              scarf="torn", bottom=3.9, legs="kneel", ground=1265, hunch=.3, brows="soft",
-              arms=[dict(sh="near", hand=HAND1, hr=46, bend=-.12), dict(sh="far", hand=(hx + 150, hy + 420), hr=46, bend=.1, front=False)])
+    DC.farmer(p, hx, hy, r, -18, 8, HSPEC(mouth="smile", eyes="closed" if blinked else "open", look=(-.45, .35)), LF, rd_to((hx, hy), yard(CAM1Z, TOD1, **Y1KW)["lamp"]),
+              scarf="torn", bottom=chest_up(hy, r), hunch=.3, brows="soft",
+              arms=[dict(sh="near", hand=HAND1, hr=62, bend=-.12), dict(sh="far", hand=(hx + 200, hy + 600), hr=62, bend=.1, front=False)])
     return [p]
 
-def s1_fence(stt): return [run_plane(yard(CAM1, TOD1, **Y1KW))]
 
 def s1_dog(stt):
     ears, blinked, tail = stt
@@ -313,11 +328,11 @@ def s1_dog(stt):
 def s1_bone(stt):
     p = Plane()
     if stt == "air":
-        DC.bone(p, 540, 700, 150, ang=-30, L=LF, rd=(.4, -1), ink=5)
+        DC.bone(p, 540, 700, 200, ang=-30, L=LF, rd=(.4, -1), ink=5)
     else:
         lx, ly = s1_anch()["land"]
-        DC.contact(p, lx, ly + 18, 80, 16, alpha=.7, blur=8)
-        DC.bone(p, lx, ly, 150, ang=-8, L=LF, rd=(.4, -1), ink=5)
+        DC.contact(p, lx, ly + 24, 110, 20, alpha=.7, blur=8)
+        DC.bone(p, lx, ly, 200, ang=-8, L=LF, rd=(.4, -1), ink=5)
     return [p]
 
 def s1_stack(stt):
@@ -333,7 +348,7 @@ def bone_flight(arc):
     lx, ly = s1_anch()["land"]
     x0, y0 = HAND1[0] - 10, HAND1[1] + 10
     t = max(0.0, min(1.0, arc))
-    x = lerp(x0, lx, t); y = lerp(y0, ly, t) - 4 * 190 * t * (1 - t)
+    x = lerp(x0, lx, t); y = lerp(y0, ly, t) - 4 * 260 * t * (1 - t)
     return x - 540, y - 700, -30 + 200 * t
 
 def shot1(c, f, st):
@@ -348,7 +363,7 @@ def shot1(c, f, st):
     if b != "landed":
         dx, dy, rot = bone_flight(arc); items.append(("bone", "air", dict(dx=dx, dy=dy, rot=rot, about=(540, 700))))
     def after(c):
-        y = yard(CAM1, TOD1, **Y1KW); lamp_flicker(c, st, y["lamp"]); motes(c, f, (560, 260, 980, 720), drift=1.0)
+        y = yard(CAM1Z, TOD1, **Y1KW); lmx, lmy = y["lamp"]; lamp_flicker(c, st, y["lamp"]); motes(c, f, (lmx - 260, lmy - 200, lmx + 260, lmy + 300), drift=1.0)
     frame(c, st, S1, items, after)
     tag(c, st, "A parable")
 
@@ -402,19 +417,27 @@ def shot2(c, f, st):
 
 # ====================================================================== SHOT 3: SNAP_PROFILE. BIT.
 CAM3 = "SNAP_PROFILE"; TOD3 = "dusk_violet"
-DOG3 = dict(x=430, y=770, s=200)
-FARM3 = (880, 250, 150)
+DOG3 = dict(x=430, y=770, s=210)
+FARM3 = (830, 1075, 195)
+BITE3 = (545, 850)          # the clamp: the ball hand in the jaws, near the frame centre
+HR3 = 66
+JAW3 = .42
 
-def s3_dog_draw(p, in_mouth=None):
-    return DC.dog(p, DOG3["x"], DOG3["y"], DOG3["s"], yaw=-90, pitch=4, L=LF, rd=(.55, -1), body="fed15", pose="snap", mouth="bite", jaw=.62,
+def s3_dog_draw(p, in_mouth=None, at=None):
+    x, y = at if at else s3_at()
+    return DC.dog(p, x, y, DOG3["s"], yaw=-90, pitch=4, L=LF, rd=(.55, -1), body="fed15", pose="snap", mouth="bite", jaw=JAW3,
                   ears="back", eyes="open", pips="hard", look=(.7, 0), head_pitch=-4, tail="mid", in_mouth=in_mouth)
 
-def s3_anch():
+def s3_at():
+    """where the dog must stand so the middle of his bite lands on BITE3"""
     def mk():
-        p = Plane(); a = s3_dog_draw(p)
+        p = Plane(); a = s3_dog_draw(p, at=(DOG3["x"], DOG3["y"]))
         n, ch_ = a["nose"], a["chin"]
-        return dict(hand=[float(n[0] - DOG3["s"] * .55), float((n[1] + ch_[1]) / 2 + DOG3["s"] * .05)])
-    return KP.json("s3_anch", mk)
+        hx_, hy_ = n[0] - DOG3["s"] * .5, (n[1] + ch_[1]) / 2 + DOG3["s"] * .02
+        return [float(DOG3["x"] + BITE3[0] - hx_), float(DOG3["y"] + BITE3[1] - hy_)]
+    return KP.json("s3_at", mk, repr(DOG3), repr(BITE3), JAW3)
+
+def s3_anch(): return dict(hand=list(BITE3))
 
 def s3_bg():
     y = yard(CAM3, TOD3, skip=("north_e", "north_w", "gate"))
@@ -434,23 +457,37 @@ def s3_L():
 
 def s3_farmer(stt):
     p = Plane(); hx, hy, r = FARM3
-    hxy = tuple(s3_anch()["hand"])
-    DC.farmer(p, hx, hy, r, -34, 16, HSPEC(mouth="smile", eyes="wide", look=(-.7, .5)), LF, (.5, -1), scarf="torn", bottom=3.9, legs="stand", ground=hy + r * 7.6, hunch=.35,
-              brows="up", arms=[dict(sh="near", hand=hxy, hr=58, bend=-.15, front=True, roll=.42)])
+    DC.farmer(p, hx, hy, r, -30, 6, HSPEC(mouth="open", eyes="wide", lid=0.0, look=(-.85, -.25)), LF, (.5, -1), scarf="torn",
+              bottom=chest_up(hy, r), hunch=.2, brows="up", sleeves="down",
+              arms=[dict(sh="near", hand=BITE3, hr=HR3, bend=-.22, front=True)])
     return [p]
 
 def s3_dog(stt):
     p = Plane()
-    hx_, hy_ = s3_anch()["hand"]
     def bite(q_):
-        DC.ball(q_, hx_, hy_, 58, LF, (.5, -1), ink=10)
+        DC.ball(q_, BITE3[0], BITE3[1], HR3, LF, (.5, -1), ink=10)
     s3_dog_draw(p, in_mouth=bite)
     return [p]
 
-S3 = Shot(3, s3_bg, dict(farmer=s3_farmer, dog=s3_dog), s3_L, dict(farmer=0, dog=0), median=36, keep=dict(dog=.84, farmer=.6), toe=(.44, 5.5, .028))
+def s3_teeth(stt):
+    """the clamp made legible: small teeth over the ball hand, the upper row biting down, the lower row up, a dark seam where they sink"""
+    p = Plane(); x, y, r = BITE3[0], BITE3[1], HR3
+    m = rast(ellipse(x, y, r * 1.02, r * 1.02)).full()
+    for row, n_, sgn in ((-.5, 4, 1), (.56, 3, -1)):
+        yy = y + row * r
+        p.stroke([(x - r * .8, yy + sgn * 3), (x + r * .8, yy + sgn * 3)], 6, 6, "#5a2a2a", alpha=.55, clip=m, blur=2)
+        for i_ in range(n_):
+            tx = x + (i_ - (n_ - 1) / 2) * r * .36
+            tp = [(tx - r * .11, yy - sgn * r * .02), (tx + r * .11, yy - sgn * r * .02), (tx, yy + sgn * r * .26)]
+            p.flat(poly(tp), "#f6f1e6")
+            p.ink(poly(tp), 3, INK_W, alpha=.85)
+    return [p]
+
+S3 = Shot(3, s3_bg, dict(farmer=s3_farmer, dog=s3_dog, teeth=s3_teeth), s3_L, dict(farmer=0, dog=0, teeth=0), median=36, keep=dict(dog=.84, farmer=.6), toe=(.44, 5.5, .028))
 
 def shot3(c, f, st):
-    items = [("farmer", 0, dict(dy=ch(st, "farmer", "dy", 0.0))), ("dog", 0, dict(dy=ch(st, "dog", "dy", 0.0)))]
+    dd = ch(st, "dog", "dy", 0.0)
+    items = [("farmer", 0, dict(dy=ch(st, "farmer", "dy", 0.0))), ("dog", 0, dict(dy=dd)), ("teeth", 0, dict(dy=dd))]
     frame(c, st, S3, items)
     tag(c, st, "A parable")
 
