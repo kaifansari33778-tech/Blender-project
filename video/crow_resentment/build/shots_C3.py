@@ -57,14 +57,14 @@ def rot_dir(v, deg):
     return (v[0] * c - v[1] * s, v[0] * s + v[1] * c)
 
 def dead_crow(ppu, view_yaw, view_pitch, head_to, rot=0.0, rd_final=(0, -1), L=(-.3, -.5, .8), rim=CC.RIM_GOLD, rim_k=1.0, frost=.45,
-              feet=True, ink=None, splay=0.0, head=(0.0, 0.0, 0.0), flip=False):
+              feet=True, ink=None, splay=0.0, head=(0.0, 0.0, 0.0), flip=False, own_legs=False):
     """the crow lying dead on its side (eyes closed, beak a little open, the feet curled), painted at the camera's centre, then turned
     clockwise by rot and moved so its head lands on head_to. Returns (plane, info)"""
     p = Plane()
     rd0 = rot_dir(rd_final, -rot)
     if flip: rd0 = (rd0[0], -rd0[1])          # lying on the other side: the profile mirrored top to bottom (belly and curled feet up)
     cr = CC.Crow(pose="lying", cond="dead", frost=frost, beak=.12, head_yaw=head[0], head_pitch=head[1], head_roll=head[2])
-    cr.legs_on = False
+    if own_legs: cr.legs_on = False        # A's 'lying' (2026-12-10b) draws its own curled toes: keep them
     cam = CC.crow_cam(view_yaw, view_pitch, 540, 960, ppu, anchor=(-2.6, 0, 0))
     cr.paint(p, cam, L=L, rd=rd0, ink=ink or max(5, ppu * .09), rim=rim, rim_k=rim_k, M=((0, 0, 0), 0.0, 1.0, 90))
     hx, hy = cam.pt(cr._W(cr.hc))
@@ -91,7 +91,7 @@ def dead_crow(ppu, view_yaw, view_pitch, head_to, rot=0.0, rd_final=(0, -1), L=(
                       clip=fm.full(), taper=(0, .6))
         wp.rgb = wp.rgb * (1 - p.a[..., None]); wp.a = wp.a * (1 - p.a)
         p.rgb = p.rgb + wp.rgb; p.a = p.a + wp.a
-    if feet:      # the feet curled up against the belly (never stiff legs in the air)
+    if feet and own_legs:      # the feet curled up against the belly (never stiff legs in the air)
         for sg, ph in ((1, 0.0), (-1, .5)):
             fx, fy = cam.pt(cr._W((.42 * sg, 1.0, .45)))
             r0 = ppu * .38
@@ -290,7 +290,7 @@ def _s32_build():
     L = S32_L
     bg = Plane(); snow_field(bg, seed=32)
     _picket_tops(bg, L)
-    body, info = dead_crow(92, 0, 89.9, (380, 640), rot=0, flip=True, head=(0, 45, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.9)
+    body, info = dead_crow(92, 0, 89.9, (380, 640), rot=-15, flip=True, head=(0, 0, 0), rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_SILVER, rim_k=.9)
     # the shallow dent in the snow around it, and the contact shadow
     mid = ((380 + 720) / 2, (640 + 1020) / 2)
     bg.flat(ellipse(mid[0] + 10, mid[1] + 14, 330, 130, rot=48), "#9fb2c8", alpha=.45, blur=40)
@@ -380,7 +380,7 @@ S34_STONE = (680, 930)
 
 def _s34_build(revealed=False):
     bg = Plane(); snow_field(bg, seed=34)
-    body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 45, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.5)
+    body, info = dead_crow(96, 0, 89.9, (250, 600), flip=True, head=(0, 0, 0), rot=-59, rd_final=(0, -1), L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.5)
     sh = Plane(); sh.flat(ellipse(640, 560, 560, 110, rot=-14), "#8a9cb4", alpha=.45, blur=30)
     over(bg, sh); over(bg, body)
     sx, sy = S34_STONE
@@ -449,7 +449,7 @@ def _s35_build():
     post_cap_close(near, 730, 820, 560, (-.1, -.5, .86), rd, CC.RIM_GOLD)
     eye = Plane()       # the crow's head lying in the snow at the lower left, eye closed (the same drawing as 34, nearer)
     eye.flat(spline([(-60, 1540), (200, 1500), (380, 1580), (400, 2000), (-60, 2000)], t=.5), "#e8eef6")
-    body, info = dead_crow(100, 0, 89.9, (250, 1660), flip=True, head=(0, 45, 0), rot=135, feet=False, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
+    body, info = dead_crow(100, 0, 89.9, (250, 1660), flip=True, head=(0, 0, 0), rot=135, feet=False, rd_final=rd, L=(-.3, -.6, .75), rim=CC.RIM_GOLD, rim_k=.6)
     over(eye, body)
     em = eye.a.copy()
     Lp = dict(sun=(sx, sy), glow=[(sx, sy, 620, (1, .88, .72), .4, 1.5)], haze=[(300, 900, "#f4dcc8", .1)], bloom=(.82, .3, (1, .9, .78)),

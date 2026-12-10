@@ -226,6 +226,16 @@ def crow(pl, pose, cond, view_yaw, view_pitch, fx, fy, ppu, L, rd, rim=None, anc
     cr.paint(pl, cam, L=L, rd=rd, ink=ink, rim=rim or Cm.RIM_GOLD, rim_k=rim_k, rim_px=rim_px, detail=detail)
     return cr
 
+def eye_light(pl, cr, warm="#ffc070"):
+    """the eye must read inside the black: a clean catchlight on the eye A painted, and a warm rim along the brow above it"""
+    e = getattr(cr, "eye_xy", None); r = getattr(cr, "eye_r", None)
+    if e is None or not r: return
+    ex, ey = e
+    pl.add(ellipse(ex, ey, r * 1.9, r * 1.6), warm, alpha=.18, blur=r * .8, clip=pl.a)
+    pl.stroke([(ex - r * 1.5, ey - r * 1.05), (ex - r * .2, ey - r * 1.55), (ex + r * 1.4, ey - r * 1.2)], max(3, r * .28), max(2, r * .14), warm, alpha=.85, clip=pl.a, taper=(.3, .4))
+    pl.flat(ellipse(ex + r * .3, ey - r * .32, r * .3, r * .28), "#ffffff", alpha=.95)
+    pl.flat(ellipse(ex - r * .25, ey + r * .3, r * .12, r * .12), "#ffffff", alpha=.6)
+
 def crow_pt(cr, X, Y, Z, rad=1.0):
     """screen point of a head-frame point of a painted crow (e.g. the crown top: 0, 1, 0)"""
     return cr.cam.pt(cr._W(cr.hpt(X, Y, Z, rad)))
@@ -333,7 +343,7 @@ def _r3_build(cap=15, tilt=0.0, lockon=False, burst=0.0, cap_off=0.0, standin=Fa
     else:
         cr = crow(bird, pose, "puffed", R3["yaw"], R3["pitch"] - (6 if lockon else 0), R3["fx"], R3["fy"], R3["ppu"] * (1.08 if lockon else 1.0), L, rd, rim=rim, ink=12, **pk, **kw)
         top = crow_pt(cr, 0, 1.0, -.05); hr = crow_head_r(cr)
-        bird.rgb[:] = bird.rgb  # (keep)
+        eye_light(bird, cr)
     capp = Plane(); capp.ink_k = 1.15
     if cap > 0 and not lockon and not nocrow:
         B.snow_cap(capp, top[0], top[1] + 6, hr * 1.15, cap, tilt=tilt, L=L, rim=rim, rim_dir=rd, ink=8, seed=int(cap))
@@ -358,7 +368,7 @@ def _r3_states(cap):
         jobs += [(dict(cap=cap, tilt=-6), {"cap_l": ("cap", None)}),
                  (dict(cap=cap, lockon=True, burst=0.0), {"lock0": ("crow", None)}),
                  (dict(cap=cap, lockon=True, burst=1.0), {"epic": "full"})]
-    return bake_shot("r3_%d" % cap, _r3_build, jobs, R3_MED, deps=(_r3_states,), v=1)
+    return bake_shot("r3_%d" % cap, _r3_build, jobs, R3_MED, deps=(_r3_states, eye_light), v=2)
 
 DRIFT.update({"22": (.0, -.5), "23": (.0, -.5)})
 def _r3_shot(c, f, st, cap):
@@ -412,11 +422,13 @@ def shot24(c, f, st):
             sl = chan(st, "crow", "cap.slide", None)
             g = ease_in(min(1.0, max(0.0, (f - f_snap - 2) / 10.0))) if sl is None else float(sl)
             t = f - f_snap
-            if g < 1.0 or t < 30:
-                # slides off the crown to screen left, tipping, then drops out of frame
-                fall = max(0.0, t - 12) ** 2 * 1.2 if g >= .999 else 0.0
-                c.save(); c.translate(-260 * g - max(0, t - 12) * 8 * (g >= .999), 60 * g * g + fall)
-                B.put_rot(c, S["cap"], -70 * g - max(0, t - 12) * 6 * (g >= .999), capx, capy); c.restore()
+            if t < 28:       # the knocked cap breaks: a few clumps and powder falling off the crown to screen left (never a wedge)
+                rng = np.random.default_rng(24)
+                for k in range(16):
+                    vx = rng.uniform(-9, -2); vy = rng.uniform(-7, 0); r = rng.uniform(5, 16) * (1 if k < 6 else .5)
+                    x = capx + rng.uniform(-30, 30) + vx * t * (.4 + .6 * g); y = capy + rng.uniform(-10, 10) + vy * t + .9 * t * t
+                    a = max(0.0, 1 - t / 28.0) * .95
+                    c.drawCircle(x, y, r, skia.Paint(Color4f=skia.Color4f(.96, .97, 1, a), AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.5 if k < 6 else 3)))
         flake_layers(c, f, col=(.92, .95, 1.0), seed=24, wind=.25 if on else .15)
 
 
@@ -786,8 +798,15 @@ def yard_dress(pl, cam, season, k=1.0, seed=0, fence=True, post=True, ground_y=N
     a = (m * .55 * k)[..., None]
     pl.rgb[:] = pl.rgb * (1 - a + a * np.array(col, np.float32))
     gy = int(ground_y if ground_y is not None else 0)
-    B.mottle(pl, (0, gy, W, H), (.86, .88, .96) if win or season == "winter_night" else (.86, .8, .74), k=.24 * k, cells=(7, 9), seed=seed)
-    B.mottle(pl, (0, gy, W, H), (.9, .9, .96) if win or season == "winter_night" else (.92, .86, .8), k=.16 * k, cells=(18, 24), seed=seed + 1)
+    nk_ = 1.7 if season == "winter_night" else (1.3 if win else 1.0)
+    B.mottle(pl, (0, gy, W, H), (.86, .88, .96) if win or season == "winter_night" else (.86, .8, .74), k=.32 * k * nk_, cells=(7, 9), seed=seed)
+    B.mottle(pl, (0, gy, W, H), (.9, .9, .96) if win or season == "winter_night" else (.92, .86, .8), k=.22 * k * nk_, cells=(18, 24), seed=seed + 1)
+    if win or season == "winter_night":      # soft wind ridges in the snow: a lit crest over a blue trough, across the lawn
+        rng = np.random.default_rng(seed + 5)
+        for _ in range(9):
+            x0 = rng.uniform(-200, W); y0 = rng.uniform(max(gy, 0) + 80, H); w_ = rng.uniform(260, 600); h_ = rng.uniform(16, 34)
+            pl.multiply(ellipse(x0, y0 + h_ * .6, w_, h_), (.72, .76, .92), alpha=.55 * k, blur=10)
+            pl.add(ellipse(x0, y0 - h_ * .2, w_ * .9, h_ * .45), "#ffffff", alpha=.35 * k, blur=6)
     yy = np.arange(H, dtype=np.float32)[:, None]
     t = np.clip((yy - max(gy, H * .55)) / (H - max(gy, H * .55)), 0, 1) ** 1.4      # the near ground falls into shade toward the lens
     near = np.array((.62, .62, .8) if win or season == "winter_night" else (.66, .56, .56), np.float32)
@@ -849,11 +868,11 @@ S13 = dict(eye=(.05, 1.98, .2), tgt=(1.15, 1.0, 14.0), f=1000, cx=660, cy=760)
 def s13_cam(): return ycam(S13["eye"], S13["tgt"], S13["f"], S13["cx"], S13["cy"])
 S13_L = (.45, -.55, .55); S13_RD = (.75, -.65, 0)
 S13_CROW = {
-    "stakeout_landing": dict(pose="perch", cond="sleek", head_yaw=55, head_pitch=-4, crest=.2, brow="flat"),
-    "stakeout_hunch": dict(pose="hunch", cond="hunched", head_yaw=62, head_pitch=6, crest=.1, brow="flat"),
-    "stakeout_lockon": dict(pose="lockon", cond="sleek", head_yaw=70, head_roll=-16, head_pitch=-2, crest=1.0, brow="glare"),
-    "frozen": dict(pose="hunch", cond="hunched", head_yaw=62, head_pitch=6, crest=.1, brow="flat"),
-    "stakeout_lockon_frost": dict(pose="lockon", cond="frost_thin", head_yaw=70, head_roll=-16, head_pitch=-2, crest=1.0, brow="glare", catch=.6),
+    "stakeout_landing": dict(heading=75, pose="perch", cond="sleek", head_yaw=10, head_pitch=-4, crest=.2, brow="flat"),
+    "stakeout_hunch": dict(heading=75, pose="hunch", cond="hunched", head_yaw=15, head_pitch=4, crest=.1, brow="flat"),
+    "stakeout_lockon": dict(heading=75, pose="lockon", cond="sleek", head_yaw=8, head_roll=-16, head_pitch=-2, crest=1.0, brow="glare"),
+    "frozen": dict(heading=75, pose="hunch", cond="hunched", head_yaw=15, head_pitch=4, crest=.1, brow="flat"),
+    "stakeout_lockon_frost": dict(heading=75, pose="lockon", cond="thin", frost=.15, head_yaw=8, head_roll=-16, head_pitch=-2, crest=1.0, brow="glare", catch=.8),
 }
 
 def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, part="all", night_k=0.0, snail=None):
@@ -872,8 +891,8 @@ def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, 
            handle_down=handle, ink=3, rim=None)
     if night_k > 0:       # 15's night: the dusk picture under a blue night, the window warm, the door dark
         nk = night_k
-        far.rgb[:] = far.rgb * (1 - nk + nk * np.array((.3, .36, .6), np.float32))
-        door_p.rgb[:] = door_p.rgb * (1 - nk + nk * np.array((.34, .38, .6), np.float32))
+        far.rgb[:] = far.rgb * (1 - nk + nk * np.array((.46, .5, .76), np.float32))
+        door_p.rgb[:] = door_p.rgb * (1 - nk + nk * np.array((.48, .5, .74), np.float32))
         far.add(ellipse(win[0], win[1], 120, 90), "#ffb060", alpha=.9 * nk, blur=10)
         far.add(ellipse(win[0], win[1], 70, 55), "#fff0c0", alpha=.8 * nk, blur=6)
         far.add(ellipse(win[0], win[1] + 160, 260, 120), "#ffb060", alpha=.35 * nk, blur=50)
@@ -887,11 +906,11 @@ def _s13_build(season="autumn", tod=None, drawing="stakeout_hunch", handle=0.0, 
         kw = dict(S13_CROW[drawing])
         cr, an = yard_crow(bird, cam, S13_L, S13_RD, rim, ink=11, rim_k=1.15, rim_px=9, **kw)
         if night_k > 0:
-            bird.rgb[:] = bird.rgb * (1 - .45 * night_k)
+            bird.rgb[:] = bird.rgb * (1 - .2 * night_k)
     sn = Plane(); sn.ink_k = 1.0
     if snail is not None:     # a snail sprite (drawn level, turned when placed)
-        Cm.snail(sn, 540, 1800, 24, S13_L, rd=S13_RD, ink=4, rim=rim, facing=1, stretch=snail, eyes=1.0)
-        if night_k > 0: sn.rgb[:] = sn.rgb * (1 - .55 * night_k)
+        Cm.snail(sn, 540, 1800, 36, S13_L, rd=S13_RD, ink=5, rim=rim, facing=1, stretch=snail, eyes=1.0)
+        if night_k > 0: sn.rgb[:] = sn.rgb * (1 - .25 * night_k)
     occl = np.clip(far.a * (R["occl"] if R.get("occl") is not None else 1) + bird.a, 0, 1)
     nightish = season == "winter_night"
     extra = []
@@ -911,7 +930,7 @@ def _s13_states():
             (dict(drawing="stakeout_landing", part="crow"), {"landing": ("crow", None)}),
             (dict(drawing="stakeout_lockon", part="crow"), {"lockon": ("crow", None)}),
             (dict(part="none", handle=1.0), {"door1": ("door", None)})]
-    return bake_shot("s13", _s13_build, jobs, S13_MED, deps=(_s13_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=1)
+    return bake_shot("s13", _s13_build, jobs, S13_MED, deps=(_s13_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=3)
 
 def door_handle_glint(c, f, f_turn, x, y):
     """a small brass glint when the lever turns (the read at this size)"""
@@ -967,7 +986,7 @@ def _s15_states():
         jobs.append((dict(part="none", **kw), {"plate_" + nm: "full"}))
         jobs.append((dict(part="none", snail=0.0, **kw), {"snail0_" + nm: ("snail", None)}))
         jobs.append((dict(part="none", snail=1.0, **kw), {"snail1_" + nm: ("snail", None)}))
-    return bake_shot("s15", _s13_build, jobs, S13_MED, deps=(_s15_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=1)
+    return bake_shot("s15", _s13_build, jobs, S13_MED, deps=(_s15_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=3)
 
 def _day_mix(days):
     """frac(days): 0 noon, .25 dusk, .5 midnight, .75 dawn -> [(state, weight)]"""
@@ -975,8 +994,8 @@ def _day_mix(days):
     names = [n for n, _ in S15_TOD]
     return [(names[i], 1 - t), (names[(i + 1) % 4], t)]
 
-S15_POST = [(250, 1900), (262, 1330)]     # the snail's climb up the post face (screen, bottom -> top)
-S15_TAIL = [(228, 1360), (60, 1505)]      # then across the hanging tail toward the frame edge
+S15_POST = [(265, 1900), (275, 1460)]     # the snail's climb up the post face (screen, bottom -> top)
+S15_TAIL = [(200, 1320), (40, 1400)]      # then across the hanging tail toward the frame edge
 DRIFT.update({"15": (.45, -.2)})
 def shot15(c, f, st):
     S = _s15_states()
@@ -1010,7 +1029,7 @@ def shot15(c, f, st):
 def _s30_states():
     jobs = [(dict(season="winter_night", drawing="stakeout_lockon_frost"), {"full": "full", "crow": ("crow", None), "door": ("door", None)}),
             (dict(season="winter_night", part="none"), {"plate": "full"})]
-    return bake_shot("s30", _s13_build, jobs, 64.0, deps=(_s30_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=1)
+    return bake_shot("s30", _s13_build, jobs, 64.0, deps=(_s30_states, yard_far, yard_dress, door_quad, yard_crow, yard_Lp, s13_cam), v=3)
 
 DRIFT.update({"30": (.4, -.3)})
 def shot30(c, f, st):
@@ -1101,9 +1120,9 @@ def shot14(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 17 (the yard whitens) and 21 (tiny, high, steel)
-S17 = dict(eye=(0.6, 2.6, -0.6), tgt=(0.5, 1.9, 7.0), f=1000, cx=700, cy=760)
+S17 = dict(eye=(.3, 2.3, -.4), tgt=(.9, .9, 10.0), f=1050, cx=720, cy=760)
 def s17_cam(): return ycam(S17["eye"], S17["tgt"], S17["f"], S17["cx"], S17["cy"])
-def _s17_build(season="late_autumn", stone="visible", part="all", cap=False, cam_=None, tod=None, branches=False):
+def _s17_build(season="late_autumn", stone="visible", part="all", cap=False, cam_=None, tod=None, branches=False, heading=75.0, hyaw=15.0):
     cam = cam_ or s17_cam(); Cm = CC()
     L = (.45, -.55, .55); rd = (.4, -1, 0)
     far, R = yard_far(cam, season, stone=stone, tod=tod)
@@ -1112,8 +1131,8 @@ def _s17_build(season="late_autumn", stone="visible", part="all", cap=False, cam
     rim = Cm.RIM_SILVER if win else Cm.RIM_GOLD
     bird = Plane(); bird.ink_k = 1.0
     if part in ("all", "crow"):
-        cr, an = yard_crow(bird, cam, L, rd, rim, ink=7, rim_k=1.2, rim_px=5, pose="hunch", cond="puffed" if win else "hunched",
-                           head_yaw=48, head_pitch=6, crest=.1, brow="flat")
+        cr, an = yard_crow(bird, cam, L, rd, rim, ink=9, rim_k=1.2, rim_px=6, heading=heading, pose="hunch", cond="puffed" if win else "hunched",
+                           head_yaw=hyaw, head_pitch=4, crest=.1, brow="flat", catch=1.0)
         if cap:
             t = crow_pt(cr, 0, 1.0, -.05)
             B.snow_cap(bird, t[0], t[1] + 2, crow_head_r(cr) * 1.1, crow_head_r(cr) * .55, L=L, rim=rim, rim_dir=rd, ink=3, seed=17)
@@ -1134,7 +1153,7 @@ def _s17_states():
             (dict(part="none", season="winter", stone="under_snow"), {"winter": "full"}),
             (dict(part="crow", season="winter", stone="under_snow"), {"crow1": ("crow", None)}),
             (dict(part="crow", season="winter", stone="under_snow", cap=True), {"crow2": ("crow", None)})]
-    return bake_shot("s17", _s17_build, jobs, 76.0, deps=(_s17_states, yard_far, yard_dress, yard_crow, yard_Lp, s17_cam), v=2)
+    return bake_shot("s17", _s17_build, jobs, 76.0, deps=(_s17_states, yard_far, yard_dress, yard_crow, yard_Lp, s17_cam), v=3)
 
 DRIFT.update({"17": (.45, -.25)})
 def shot17(c, f, st):
@@ -1156,11 +1175,11 @@ def shot17(c, f, st):
         c.restore()
         flake_layers(c, f, col=(.93, .95, 1.0), k=.4 + .8 * snow, seed=17)
 
-S21 = dict(eye=(1.4, 5.6, -4.2), tgt=(0.4, 1.0, 6.0), f=1500, cx=600, cy=900)
+S21 = dict(eye=(-1.0, 2.4, 0.0), tgt=(1.4, 1.2, 14.0), f=1000, cx=300, cy=710)
 def s21_cam(): return ycam(S21["eye"], S21["tgt"], S21["f"], S21["cx"], S21["cy"])
 def _s21_states():
-    jobs = [(dict(season="winter", stone="under_snow", cam_=s21_cam(), tod="overcast", branches=True), {"full": "full"})]
-    return bake_shot("s21", _s17_build, jobs, 66.0, deps=(_s21_states, yard_far, yard_dress, yard_crow, yard_Lp, s21_cam), v=1)
+    jobs = [(dict(season="winter", stone="under_snow", cam_=s21_cam(), tod="overcast", branches=True, heading=-100.0, hyaw=20.0), {"full": "full"})]
+    return bake_shot("s21", _s17_build, jobs, 76.0, deps=(_s21_states, yard_far, yard_dress, yard_crow, yard_Lp, s21_cam), v=2)
 
 DRIFT.update({"21": (-.45, -.3)})
 def shot21(c, f, st):
@@ -1172,7 +1191,7 @@ def shot21(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 27: night from across the lane (A's LANE_NIGHT, our side of the lane)
-def s27_cam(): return ycam((3.2, 1.6, -9.5), (1.2, 2.0, 14.0), 1500, 700, 900)
+def s27_cam(): return ycam((.7, 1.55, -.6), (1.0, 2.3, 14.0), 800, 840, 960)
 def _s27b_build(flick=0.0, part="all"):
     cam = s27_cam(); Cm = CC()
     L = (.45, -.55, .55); rd = (.3, -1, 0); rim = Cm.RIM_SILVER
@@ -1184,13 +1203,11 @@ def _s27b_build(flick=0.0, part="all"):
     B.stars(far, (300, 0, W, 300), n=40, seed=271)
     mid = Plane(); mid.ink_k = .8
     # the lane and our verge in the foreground: moonlit snow with drifts, dead stalks
-    B.snow_field(mid, 1240, L=L, far="#5e6e98", lit="#8698c0", shade="#3e4c78", seed=272, drifts=4, bottom=H + 40, sparkle=False)
-    B.weeds(mid, (-20, 1560, W + 20, 1950), n=14, seed=27, col="#3a3448", h=(40, 90))
     glow = Plane()
     glow.add(ellipse(win[0], win[1], 90, 70), "#ffb060", alpha=1.0, blur=14)
     bird = Plane()
     if part == "all":
-        yard_crow(bird, cam, L, rd, rim, ink=3, rim_k=1.4, rim_px=3, scale=1.25, pose="hunch", cond="frost_thin", head_yaw=40, crest=0.0)
+        yard_crow(bird, cam, L, rd, rim, ink=8, rim_k=1.3, rim_px=6, heading=75, pose="hunch", cond="thin", frost=.15, head_yaw=15, crest=0.0, catch=.8)
     occl = np.clip((R["occl"] if R.get("occl") is not None else 0) + mid.a, 0, 1)
     Lp = dict(sun=(float(win[0]), float(win[1])), glow=[(win[0], win[1], 260, (1, .66, .32), .6), (win[0], win[1], 90, (1, .85, .55), .5),
                                                           (120, 300, 420, (.75, .85, 1.0), .3), (200, 300, 1100, (.45, .55, .85), .25, 1.2)],
@@ -1200,7 +1217,7 @@ def _s27b_build(flick=0.0, part="all"):
 
 def _s27_states():
     jobs = [(dict(), {"full": "full"})]
-    return bake_shot("s27", _s27b_build, jobs, 62.0, deps=(_s27_states, yard_far, yard_dress, yard_crow, s27_cam), v=1)
+    return bake_shot("s27", _s27b_build, jobs, 62.0, deps=(_s27_states, yard_far, yard_dress, yard_crow, s27_cam), v=2)
 
 DRIFT.update({"27": (.45, -.25)})
 def shot27(c, f, st):
@@ -1297,81 +1314,95 @@ def shot18(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 19: the nest box under the eaves, sparrows stuffing it; the crow tiny, far
-S19 = dict(box=(600, 700), bw=330, bh=420, hole=(600, 640), hr=52)
-def nest_box(pl, x, y, w, h, L, rim, rd, ink=8, hole_r=50, snow=26):
-    """a wooden nest box on the wall: pitched lid with snow, front board with grain, a round black hole, a small perch peg"""
+S19 = dict(box=(600, 860), bw=560, bh=700, hole=(600, 760), hr=88)
+def nest_box(pl, x, y, w, h, L, rim, rd, ink=8, hole_r=50, snow=40):
+    """a wooden nest box on the wall: pitched lid with snow, front board with grain, a round black hole, a perch stick at the left"""
     wood = "#a8784a"
-    body = poly([(x - w / 2, y - h / 2 + 40), (x + w / 2, y - h / 2 + 40), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)])
-    m = form(pl, body, wood, light=L, shade="#5a3a22", core=.15, grad=.6, rim=rim, rim_dir=rd, rim_px=6, ink=ink, R=30)
-    B.wood_grain(pl, m.full(), (x - w / 2, y - h / 2 + 40, x + w / 2, y + h / 2), col="#6a4428", n=8, seed=19)
-    lid = poly([(x - w / 2 - 30, y - h / 2 + 50), (x + w / 2 + 30, y - h / 2 + 50), (x + w / 2 + 20, y - h / 2), (x - w / 2 - 20, y - h / 2)])
-    form(pl, lid, "#8a5e38", light=L, shade="#4a3020", core=.2, rim=rim, rim_dir=rd, rim_px=6, ink=ink, R=16)
-    sp = B.spline([(x - w / 2 - 34, y - h / 2 + 6), (x - w / 4, y - h / 2 - snow), (x + w / 4, y - h / 2 - snow * 1.1), (x + w / 2 + 34, y - h / 2 + 4),
-                   (x + w / 2 + 20, y - h / 2 + 12), (x - w / 2 - 20, y - h / 2 + 14)], t=.8)
-    form(pl, sp, "#eef2f8", light=L, shade="#9fb2cc", core=-.1, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .7, R=snow)
+    body = poly([(x - w / 2, y - h / 2 + 60), (x + w / 2, y - h / 2 + 60), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)])
+    m = form(pl, body, wood, light=L, shade="#5a3a22", core=.15, grad=.6, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=40)
+    B.wood_grain(pl, m.full(), (x - w / 2, y - h / 2 + 60, x + w / 2, y + h / 2), col="#6a4428", n=10, seed=19)
+    for k in range(1, 4):      # the front's board joints
+        xx = x - w / 2 + w * k / 4
+        pl.stroke([(xx, y - h / 2 + 64), (xx, y + h / 2 - 4)], 3, 3, "#4a2e18", alpha=.6, clip=m.full(), taper=(0, 0))
+    lid = poly([(x - w / 2 - 46, y - h / 2 + 74), (x + w / 2 + 46, y - h / 2 + 74), (x + w / 2 + 30, y - h / 2), (x - w / 2 - 30, y - h / 2)])
+    form(pl, lid, "#8a5e38", light=L, shade="#4a3020", core=.2, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=22)
+    sp = B.spline([(x - w / 2 - 50, y - h / 2 + 8), (x - w / 4, y - h / 2 - snow), (x + w / 4, y - h / 2 - snow * 1.1), (x + w / 2 + 50, y - h / 2 + 6),
+                   (x + w / 2 + 30, y - h / 2 + 16), (x - w / 2 - 30, y - h / 2 + 18)], t=.8)
+    form(pl, sp, "#eef2f8", light=L, shade="#9fb2cc", core=-.1, rim=rim, rim_dir=rd, rim_px=6, ink=ink * .7, R=snow)
     hx, hy = S19["hole"]
-    form(pl, ellipse(hx, hy, hole_r + 10, hole_r + 10), mix(wood, "#3a2414", .35), light=L, shade="#3a2414", ink=ink * .6, R=8)
+    form(pl, ellipse(hx, hy, hole_r + 16, hole_r + 16), mix(wood, "#3a2414", .35), light=L, shade="#3a2414", ink=ink * .6, R=12)
     pl.flat(ellipse(hx, hy, hole_r, hole_r), "#140c0a"); pl.ink(ellipse(hx, hy, hole_r, hole_r), ink * .6)
-    peg = poly([(hx - 230, hy + hole_r + 68), (hx - 30, hy + hole_r + 68), (hx - 30, hy + hole_r + 80), (hx - 190, hy + hole_r + 80)])
-    form(pl, peg, "#7a5232", light=L, shade="#3a2414", ink=ink * .6, R=4)
+    peg = poly([(hx - 400, hy + hole_r + 112), (hx - 60, hy + hole_r + 112), (hx - 60, hy + hole_r + 132), (hx - 400, hy + hole_r + 132)])
+    form(pl, peg, "#7a5232", light=L, shade="#3a2414", ink=ink * .6, R=6)
     return m
 
+def shrub(pl, x0, x1, top, L, rim, rd, seed=0):
+    """a snowy evergreen shrub along the foot of the wall: dark lumps, each with a snow cap and a few bright leaf tips"""
+    rng = np.random.default_rng(seed)
+    for i in range(int((x1 - x0) / 120) + 2):
+        cx = x0 + i * 120 + rng.uniform(-30, 30); cy = top + rng.uniform(40, 160); r = rng.uniform(110, 170)
+        m = form(pl, ellipse(cx, cy + r * .5, r, r * .9), "#2e4a36", light=L, shade="#142218", core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=6, ink=7, R=r * .5)
+        for _ in range(10):
+            a = rng.uniform(0, 6.28); d = rng.uniform(.2, .8) * r
+            pl.stroke([(cx + math.cos(a) * d, cy + r * .5 + math.sin(a) * d * .8), (cx + math.cos(a) * d + 16, cy + r * .5 + math.sin(a) * d * .8 - 10)],
+                      7, 3, "#4e7a52", alpha=.7, clip=m.full())
+        cap = B.spline([(cx - r * .85, cy + r * .1), (cx - r * .3, cy - r * .42), (cx + r * .35, cy - r * .4), (cx + r * .85, cy + r * .1), (cx, cy + r * .02)], t=.8)
+        form(pl, cap, "#eef2f8", light=L, shade="#9fb2cc", core=-.1, rim=rim, rim_dir=rd, rim_px=5, ink=5, R=30)
+
 def _s19_build(part="all", push=0.0, pop=False, bob=0):
-    """looking along the house wall under the snowy eaves: the nest box big at the upper middle; three house sparrows (A's): one on
-    the lid, one on the peg pushing a white feather into the hole (push 0..1), the third's head popping out of the hole (pop).
-    Below, far off down the white yard: the fence and the crow's post with the crow tiny and dark, still watching."""
+    """close on the nest box under the snowy eaves: three house sparrows (A's) big enough to read: one on the lid, one on the perch
+    stick pushing a white feather into the hole (push 0..1), the third's head popping out of the hole (pop). Below: a snowy shrub along
+    the wall and, in the gap at the left, far down the white yard, the crow on its post, still watching."""
     L = (.35, -.55, .55); rd = (.6, -1, 0); Cm = CC(); rim = "#fff2dc"
-    far = Plane(); far.ink_k = .5; mid = Plane(); mid.ink_k = .9; birds = Plane(); birds.ink_k = 1.0; pop_p = Plane()
-    B.vgrad(far, [(0, "#5c84ac"), (.5, "#a9c2d6"), (1, "#e8e0d0")], 0, 1300)
-    B.mottle(far, (0, 0, W, 1300), (.86, .9, .97), k=.15, cells=(5, 7), seed=19)
-    # the yard far below and beyond: soft white with the fence line and the post (the crow tiny on it)
-    B.snow_field(far, 1240, L=L, far="#b2c4d6", lit="#e4ecf2", shade="#8ea8c6", seed=191, drifts=5, bottom=H + 40, sparkle=False)
-    for i, px in enumerate(range(20, W, 70)):
-        B.post(far, px, 1380 + (i % 2) * 3, 22, 1480, L=L, rim=rim, rim_dir=rd, snow=5, seed=190 + i, ink=3)
-    B.rail(far, 1410, -20, W + 20, 9, L=L, rim=rim, rim_dir=rd, snow=4, seed=192, ink=2)
-    B.post(far, 300, 1345, 30, 1500, L=L, rim=rim, rim_dir=rd, snow=0, seed=193, ink=3)
+    far = Plane(); far.ink_k = .5; mid = Plane(); mid.ink_k = .9; birds = Plane(); birds.ink_k = 1.0; pop_p = Plane(); fr = Plane()
+    B.vgrad(far, [(0, "#5c84ac"), (.5, "#a9c2d6"), (1, "#e8e0d0")], 0, H)
+    B.snow_field(far, 1330, L=L, far="#b2c4d6", lit="#e4ecf2", shade="#8ea8c6", seed=191, drifts=5, bottom=H + 40, sparkle=False)
+    for i, px in enumerate(range(20, 600, 90)):
+        B.post(far, px, 1470 + (i % 2) * 3, 24, 1580, L=L, rim=rim, rim_dir=rd, snow=5, seed=190 + i, ink=3)
+    B.rail(far, 1500, -20, 620, 26, L=L, rim=rim, rim_dir=rd, snow=4, seed=192, ink=2)
+    B.post(far, 260, 1440, 40, 1620, L=L, rim=rim, rim_dir=rd, snow=0, seed=193, ink=3)
     fc = Plane()
     if part in ("all", "crow"):
-        crow(fc, "hunch", "puffed", 150, 10, 300, 1346, 20, L, rd, rim=rim, ink=3, rim_k=1.3, rim_px=3, head_yaw=40)
-    B.bare_branches(far, (W + 30, 1120), 200, 420, 16, depth=5, col="#3a3440", seed=194, snow=1.0)
-    # the wall and the eaves (we look up along the wall: the soffit at the top, clapboards receding)
-    wall = poly([(-60, 0), (W + 60, 0), (W + 60, 1060), (-60, 1180)])
+        crow(fc, "hunch", "puffed", 150, 10, 260, 1441, 26, L, rd, rim=rim, ink=3, rim_k=1.3, rim_px=3, head_yaw=40)
+    wall = poly([(-60, 0), (W + 60, 0), (W + 60, 1330), (-60, 1300)])
     wm = form(mid, wall, "#c8b8a0", light=L, shade="#6e6474", core=-.4, grad=.5, ink=6, R=60, flat=.5)
     cm = wm.full()
-    for k in range(16):
-        y = 230 + k * 62 + k * k * 1.2
+    for k in range(20):
+        y = 220 + k * 62
         mid.stroke([(-60, y + 8), (W + 60, y - 6)], 4, 4, "#7a6a64", alpha=.55, clip=cm, taper=(0, 0))
-    mid.multiply(B.poly([(-60, 1000), (W + 60, 900), (W + 60, 1060), (-60, 1180)]), (.7, .72, .85), alpha=.8, blur=20, clip=cm)
-    sof = poly([(-60, 0), (W + 60, 0), (W + 60, 190), (-60, 240)])
+    B.mottle(mid, (0, 0, W, 1330), (.9, .88, .92), k=.14, cells=(6, 9), seed=19)
+    # a window opening in the wall at the lower left: the yard far beyond (cut by its frame)
+    gap = poly([(40, 1310), (560, 1310), (560, 1700), (40, 1700)])
+    hole = rast(gap).full(); mid.rgb *= (1 - hole)[..., None]; mid.a *= (1 - hole)
+    sof = poly([(-60, 0), (W + 60, 0), (W + 60, 150), (-60, 190)])
     form(mid, sof, "#e8e2d4", light=(.2, .6, .6), shade="#9a90a0", core=.1, ink=6, R=20)
-    gut = B.spline([(-60, 240), (W + 60, 190), (W + 60, 150), (-60, 196)], closed=True, t=.3)
+    gut = B.spline([(-60, 190), (W + 60, 150), (W + 60, 110), (-60, 150)], closed=True, t=.3)
     form(mid, gut, "#4a4658", light=L, shade="#1e1c28", ink=6, R=10)
     for i in range(9):      # icicles under the gutter
-        x0 = 60 + i * 120 + (i % 3) * 13; y0 = 240 - x0 * 50 / 1200; ln = 40 + (i * 37) % 70
+        x0 = 60 + i * 120 + (i % 3) * 13; y0 = 190 - x0 * 40 / 1200; ln = 40 + (i * 37) % 70
         form(mid, poly([(x0 - 9, y0), (x0 + 9, y0), (x0 + 1, y0 + ln)]), "#dff0ff", light=L, shade="#8eb0d8", ink=3, R=4, alpha=.9)
-    nest_box(mid, S19["box"][0], S19["box"][1], S19["bw"], S19["bh"], L, rim, rd, ink=8, hole_r=S19["hr"])
+    nest_box(mid, S19["box"][0], S19["box"][1], S19["bw"], S19["bh"], L, rim, rd, ink=9, hole_r=S19["hr"])
+    shrub(fr, 520, W + 120, 1330, L, rim, rd, seed=19)
+    shrub(fr, -120, 140, 1560, L, rim, rd, seed=20)
     hx, hy = S19["hole"]; bw, bh = S19["bw"], S19["bh"]
     if part in ("all", "birds"):
-        by = -4 if bob else 0
-        # one on the lid, looking down at the work
-        bird_at(birds, "sparrow", hx + 70, S19["box"][1] - bh / 2 - 4 + by, 38, 30, -4, L, rd, rim, ink=5, pose="perch", cond="puffed",
+        by = -6 if bob else 0
+        bird_at(birds, "sparrow", hx + 130, S19["box"][1] - bh / 2 - 6 + by, 56, 30, -4, L, rd, rim, ink=7, pose="perch", cond="puffed",
                 head_yaw=-30, head_pitch=24, catch=1.0)
-        # one on the peg with the feather, pushing it into the hole
-        bird_at(birds, "sparrow", hx - 175 + 40 * push, hy + S19["hr"] + 70 + by, 38, -75, 4, L, rd, rim, ink=5, pose="perch", cond="sleek",
+        bird_at(birds, "sparrow", hx - 300 + 70 * push, hy + S19["hr"] + 114 + by, 66, -75, 4, L, rd, rim, ink=7, pose="perch", cond="sleek",
                 head_yaw=10, head_pitch=-10 + 18 * push, hold=None if pop else "feather", catch=1.0)
-        if pop:    # the third pops its head out of the hole (painted, then cut by the hole)
+        if pop:
             tmp = Plane()
-            b3 = bird_at(tmp, "sparrow", hx, hy + 150, 38, 0, -2, L, rd, rim, ink=5, pose="perch", cond="puffed", head_yaw=0, head_pitch=-4, catch=1.0, hold="feather")
-            hole = rast(ellipse(hx, hy + 8, S19["hr"] * 1.05, S19["hr"] * 1.12)).full()
+            bird_at(tmp, "sparrow", hx, hy + 260, 66, 0, -2, L, rd, rim, ink=7, pose="perch", cond="puffed", head_yaw=0, head_pitch=-4, catch=1.0, hold="feather")
+            hm = rast(ellipse(hx, hy + 8, S19["hr"] * 1.05, S19["hr"] * 1.12)).full()
             top = np.zeros((H, W), np.float32); top[:int(hy - 10)] = 1
-            keep = np.clip(hole + top * (rast(ellipse(hx, hy - 40, S19["hr"] * 1.4, S19["hr"] * 1.4)).full()), 0, 1)
+            keep = np.clip(hm + top * (rast(ellipse(hx, hy - 60, S19["hr"] * 1.4, S19["hr"] * 1.4)).full()), 0, 1)
             pop_p.rgb[:] = tmp.rgb * keep[..., None]; pop_p.a[:] = tmp.a * keep
-    occl = np.clip(mid.a + birds.a + pop_p.a, 0, 1)
-    Lp = dict(sun=(980, 1100), glow=[(980, 1100, 520, (1, .9, .72), .45), (980, 1100, 150, (1, .97, .85), .45)],
-              rays=dict(mask=(1 - occl) * (np.arange(H)[:, None] > 1000), k=.25, length=.4, tint=(1, .92, .76), src=(980, 1100)),
-              haze=[(1150, 1500, "#e0e8f0", .14)], bloom=(.82, .3, (1, .94, .82)), vig=.14, vig_col=(.08, .08, .14), sat=1.0,
-              sat_masks=[(birds.a + pop_p.a, .35)])
-    layers = [(far, dict(blur=4.0, haze=.18, haze_col="#d0dce8")), (fc, dict(blur=.8, haze=.08, haze_col="#d0dce8")), (mid, {}), (birds, {}), (pop_p, {})]
+    occl = np.clip(mid.a + birds.a + pop_p.a + fr.a, 0, 1)
+    Lp = dict(sun=(980, 1100), glow=[(980, 1100, 520, (1, .9, .72), .35), (300, 1400, 300, (1, .95, .85), .3)],
+              haze=[(1300, 1700, "#e0e8f0", .10)], bloom=(.82, .3, (1, .94, .82)), vig=.14, vig_col=(.08, .08, .14), sat=1.0,
+              sat_masks=[(birds.a + pop_p.a, .35)], keep=[(birds, .45), (pop_p, .45)])
+    layers = [(far, dict(blur=3.0, haze=.15, haze_col="#d0dce8")), (fc, dict(blur=.6)), (mid, {}), (fr, {}), (birds, {}), (pop_p, {})]
     return layers, Lp, occl, dict(far=far, mid=mid, birds=birds, pop=pop_p)
 
 S19_PUSH = [0.0, .5, 1.0]
@@ -1381,7 +1412,7 @@ def _s19_states():
         jobs.append((dict(part="birds", push=p), {"birds%d" % i: ("birds", None)}))
         jobs.append((dict(part="birds", push=p, bob=1), {"birdsb%d" % i: ("birds", None)}))
     jobs.append((dict(part="birds", push=1.0, pop=True), {"birds_pop": ("birds", None), "pop": ("pop", None)}))
-    return bake_shot("s19", _s19_build, jobs, 74.0, deps=(_s19_states, nest_box, bird_at), v=2)
+    return bake_shot("s19", _s19_build, jobs, 74.0, deps=(_s19_states, nest_box, shrub, bird_at), v=4)
 
 DRIFT.update({"19": (-.3, -.45)})
 def shot19(c, f, st):
@@ -1397,7 +1428,7 @@ def shot19(c, f, st):
             t = f - swap_frame(st, "sparrows", "stuff_pop", 1872)
             B.put(c, S["birds_pop"])
             s = 1.0 + .12 * math.sin(math.pi * min(1, t / 4.0)) if t < 4 else 1.0
-            hx, hy = S19["hole"]; c.save(); c.translate(hx, hy + 40); c.scale(s, s); c.translate(-hx, -hy - 40); B.put(c, S["pop"]); c.restore()
+            hx, hy = S19["hole"]; c.save(); c.translate(hx, hy + 60); c.scale(s, s); c.translate(-hx, -hy - 60); B.put(c, S["pop"]); c.restore()
         else:
             i = int(round(min(1, max(0, push)) * 2))
             B.put(c, S[("birdsb%d" if bob else "birds%d") % i])
@@ -1405,7 +1436,7 @@ def shot19(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 20: from below the crow's chin; the roost streams over
-S20 = dict(fx=430, fy=1560, ppu=120, yaw=-40, pitch=-22)
+S20 = dict(fx=470, fy=1560, ppu=120, yaw=-40, pitch=-16)
 def _s20_build(part="all", cyc=0, caller=False, size=1.0):
     """worm's-eye: the puffed crow from below at the lower left, unmoved, beak level to the right; a steel winter sky with bare
     twigs; the roost (A's flying crows) streams across to the upper right. part 'flock': one flying crow at (540, 960)."""
@@ -1421,10 +1452,10 @@ def _s20_build(part="all", cyc=0, caller=False, size=1.0):
         mid.multiply(B.poly([(270, S20["fy"] + 40), (600, S20["fy"] + 40), (600, H + 80), (270, H + 80)]), (.6, .6, .72), alpha=.6)
     if part in ("all", "crow"):
         crow(bird, "hunch", "puffed", S20["yaw"], S20["pitch"], S20["fx"], S20["fy"], S20["ppu"], L, rd, rim=rim, ink=12, rim_k=1.1,
-             head_yaw=-50, head_pitch=-6, crest=.2, brow="glare", catch=1.0)
+             head_yaw=60, head_pitch=-6, crest=.2, brow="glare", catch=1.0)
     if part == "flock":
         wing = (0.0, .55, 1.0)[cyc]
-        Cm.roost_crow(pose="fly", wing=wing, beak=1.0 if caller else 0.0, seed=cyc).paint(fl, Cm.crow_cam(-80, -40, 540, 960, 26 * size, anchor=(0, 3, 0)),
+        Cm.roost_crow(pose="fly", wing=wing, beak=1.0 if caller else 0.0, seed=cyc).paint(fl, Cm.crow_cam(-90, -60, 540, 960, 40 * size, anchor=(0, 3, 0)),
                                                                                     L=L, rd=rd, ink=5, rim=rim, rim_k=1.2, rim_px=4)
     occl = np.clip(mid.a + bird.a + fl.a, 0, 1)
     Lp = dict(sun=(900, 1500), glow=[(900, 1500, 600, (1, .9, .74), .4), (900, 1500, 160, (1, .97, .85), .4)],
@@ -1439,9 +1470,9 @@ def _s20_states():
         jobs.append((dict(part="flock", cyc=i), {"fly%d" % i: ("flock", None)}))
         jobs.append((dict(part="flock", cyc=i, caller=True, size=1.7), {"call%d" % i: ("flock", None)}))
         jobs.append((dict(part="flock", cyc=i, size=1.7), {"big%d" % i: ("flock", None)}))
-    return bake_shot("s20", _s20_build, jobs, 74.0, deps=(_s20_states,), v=1)
+    return bake_shot("s20", _s20_build, jobs, 74.0, deps=(_s20_states,), v=2)
 
-S20_FLOCK = [(-.05 * i + (i % 3) * .03, (i * 53) % 170 - 85, .55 + .5 * ((i * 7) % 5) / 4.0) for i in range(17)]
+S20_FLOCK = [(-.07 * i + (i % 3) * .03, (i * 53) % 200 - 100, .6 + .4 * ((i * 7) % 5) / 4.0) for i in range(12)]
 DRIFT.update({"20": (.35, -.4)})
 def shot20(c, f, st):
     S = _s20_states()
@@ -1470,7 +1501,7 @@ def shot20(c, f, st):
 
 
 # ---------------------------------------------------------------------- SHOT 25: over the crow's shoulder to the window: the boy hangs the feeder
-S25 = dict(win=(560, 760), ww=380, wh=440, feeder=(900, 860), head=(150, 1130))
+S25 = dict(win=(420, 700), ww=360, wh=420, feeder=(830, 900), head=(150, 1150), fs=360)
 def _s25_build(part="all", boy=True, eyes="happy", shut=False, birds=None, peck=0):
     """the house wall in winter sun, the window open with the boy (A's, mustard jumper, no cap) leaning out to hang the feeder on
     its bracket at the right, smiling; shut: the window closed, the boy gone, the room light warm. birds: None | 'in' (k 0..1 baked
@@ -1488,8 +1519,8 @@ def _s25_build(part="all", boy=True, eyes="happy", shut=False, birds=None, peck=
         B.mottle(far, (0, 0, W, H), (.9, .88, .92), k=.15, cells=(6, 9), seed=25)
         far.add(ellipse(wx, wy + 300, 420, 320), "#ffcf90", alpha=.25, blur=90)
         # the bracket for the feeder
-        far.stroke([(fx + 90, fy - 170), (fx, fy - 170)], 12, 12, "#3a3440", taper=(0, 0))
-        far.stroke([(fx + 90, fy - 170), (fx + 90, fy - 90), (fx + 40, fy - 170)], 8, 8, "#3a3440", taper=(0, 0))
+        far.stroke([(fx + 160, fy - 300), (fx, fy - 300)], 16, 16, "#3a3440", taper=(0, 0))
+        far.stroke([(fx + 160, fy - 300), (fx + 160, fy - 160), (fx + 70, fy - 300)], 11, 11, "#3a3440", taper=(0, 0))
     def room_fn(pl, clip):
         pl.add(ellipse(wx - 60, wy - 60, ww * .45, wh * .4), "#fff0c8", alpha=.5, blur=40, clip=clip)
     gm = B.window_lit(far if part in ("all", "plate") else Plane(), wx, wy, ww, wh, L=L, lit=1.0, snow=18, ink=8, room=room_fn,
@@ -1499,28 +1530,29 @@ def _s25_build(part="all", boy=True, eyes="happy", shut=False, birds=None, peck=
         tmp = Plane()
         hx, hy, r = wx - 30, wy - 70, 86
         Cm.boy(tmp, hx, hy, r, 34, -4, Cm.BSPEC(eyes=eyes, mouth="smile", brows="up", look=(.6, -.1)), L, rd, ink=10, rim=rim, jumper=True, cap=False,
-               arms=[dict(sh="right", hand=(fx - 50, fy - 150), bend=.2, front=True, hr=r * .3)])
+               arms=[dict(sh="right", hand=(fx - 40, fy - 250), bend=.2, front=True, hr=r * .3)])
         # the boy is inside the window except his arm reaching out: keep the window opening + the arm's path out to the feeder
-        reach = rast(poly([(wx, wy - 120), (fx + 10, fy - 250), (fx + 10, fy - 60), (wx + ww / 2, wy + 140)])).full()
+        reach = rast(poly([(wx, wy - 120), (fx + 20, fy - 330), (fx + 20, fy - 170), (wx + ww / 2, wy + 140)])).full()
         keep = np.clip(gm + reach, 0, 1)
         bp.rgb[:] = tmp.rgb * keep[..., None]; bp.a[:] = tmp.a * keep
     if part in ("all", "feeder", "plate", "boy"):
-        B.feeder(fp, fx, fy, 200, L=L, rim=rim, rim_dir=rd, ink=7, seeds=True, snow=10, hook=True)
+        B.feeder(fp, fx, fy - 120, S25["fs"], L=L, rim=rim, rim_dir=rd, ink=8, seeds=True, snow=14, hook=True)
     if birds == "eat":
-        jy = fy + 46
-        bird_at(brd, "jay", fx - 72, jy, 30, 50 + 30 * peck, -6, L, rd, rim, ink=5, pose="perch", crest=.3, head_pitch=10 + 40 * peck, head_yaw=20, catch=1.0)
-        for i, (dx, yaw) in enumerate(((10, -40), (60, -70), (-20, 70))):
+        jy = fy - 120 + .23 * S25["fs"]
+        bird_at(brd, "jay", fx - 125, jy, 56, 50 + 30 * peck, -6, L, rd, rim, ink=7, pose="perch", crest=.3, head_pitch=10 + 40 * peck, head_yaw=20, catch=1.0)
+        for i, (dx, yaw) in enumerate(((20, -40), (110, -70), (-35, 70))):
             pk = peck if i != 1 else 1 - peck
-            bird_at(brd, "sparrow", fx + dx, jy + 2, 15, yaw, -4, L, rd, rim, ink=3, pose="perch", cond="puffed", head_pitch=8 + 45 * pk, catch=1.0)
+            bird_at(brd, "sparrow", fx + dx, jy + 3, 28, yaw, -4, L, rd, rim, ink=5, pose="perch", cond="puffed", head_pitch=8 + 45 * pk, catch=1.0)
     elif birds == "fly":
-        bird_at(brd, "jay", 540, 960, 30, 60, -25, L, rd, rim, ink=5, pose="fly", wing=.8, crest=.3)
+        bird_at(brd, "jay", 540, 960, 56, 60, -25, L, rd, rim, ink=7, pose="fly", wing=.8, crest=.3)
     elif birds == "flys":
-        bird_at(brd, "sparrow", 540, 960, 15, 60, -25, L, rd, rim, ink=3, pose="fly", wing=.8)
+        bird_at(brd, "sparrow", 540, 960, 28, 60, -25, L, rd, rim, ink=5, pose="fly", wing=.8)
     if part in ("all", "crow"):
         c0 = Cm.Crow(pose="lockon", cond="puffed")
         cc = Cm.crow_cam(-118, 6, S25["head"][0], S25["head"][1], 235, anchor=tuple(c0.hc))
         cr = Cm.Crow(pose="lockon", cond="puffed", head_yaw=-14, head_roll=14, head_pitch=-6, crest=1.0, brow="glare", catch=1.0)
-        cr.paint(bird, cc, L=(.5, -.5, .55), rd=(.5, -1, 0), ink=14, rim=Cm.RIM_SILVER, rim_k=1.2, rim_px=14)
+        cr.paint(bird, cc, L=(.5, -.5, .55), rd=(.6, -1, 0), ink=14, rim=Cm.RIM_GOLD, rim_k=1.5, rim_px=18)
+        eye_light(bird, cr)
     occl = np.clip(bp.a + fp.a + brd.a + bird.a, 0, 1)
     Lp = dict(sun=(980, 120), glow=[(980, 120, 600, (1, .9, .74), .4), (wx, wy, 300, (1, .74, .4), .25 if shut else .15)],
               haze=[(0, 500, "#f0e4d0", .08)], bloom=(.82, .3, (1, .9, .78)), vig=.15, vig_col=(.08, .07, .1), sat=1.0,
@@ -1537,7 +1569,7 @@ def _s25_states():
             (dict(part="none", birds="flys"), {"sp_fly": ("birds", None)}),
             (dict(part="none", birds="eat", peck=0), {"eat0": ("birds", None)}),
             (dict(part="none", birds="eat", peck=1), {"eat1": ("birds", None)})]
-    return bake_shot("s25", _s25_build, jobs, 86.0, deps=(_s25_states, bird_at), v=1)
+    return bake_shot("s25", _s25_build, jobs, 86.0, deps=(_s25_states, bird_at, eye_light), v=2)
 
 DRIFT.update({"25": (.3, -.45)})
 def shot25(c, f, st):
@@ -1563,7 +1595,7 @@ def shot25(c, f, st):
         if br == "feeder_eating":
             if fly < .999:
                 for k, (sx, sy, nm) in enumerate(((1250, 300, "jay_fly"), (1200, 120, "sp_fly"), (1300, 600, "sp_fly"), (1150, 500, "sp_fly"))):
-                    tx, ty = fx - 70 + k * 30, fy + 20
+                    tx, ty = fx - 110 + k * 50, fy - 60
                     u = min(1.0, max(0.0, fly * 1.2 - k * .07))
                     x = sx + (tx - sx) * u; y = sy + (ty - sy) * u - 80 * math.sin(math.pi * u)
                     c.save(); c.translate(x - 540, y - 960); B.put(c, S[nm]); c.restore()

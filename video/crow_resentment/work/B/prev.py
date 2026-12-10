@@ -35,6 +35,7 @@ if __name__ == "__main__":
         k, v = x.split("="); kw[k] = eval(v)
     t = time.time()
     layers, Lp, occl, planes = getattr(S, name)(**kw)
+    if "keep" not in Lp and "crow" in planes: Lp["keep"] = [(planes["crow"], .75)]
     img, prm = B.finish(layers, Lp, None, median=med, occl=occl, warm=.2)
     rgb8 = B.D.to8(img)
     print("build+finish %.1f s, grade" % (time.time() - t), prm)

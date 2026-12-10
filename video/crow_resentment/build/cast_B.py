@@ -202,6 +202,9 @@ def finish(layers, L, prm=None, median=34.0, occl=None, warm=.5):
     img = light_pass(img, L, occl)
     if prm is None: prm = grade_params(img, median)
     img = warm_darks(grade_fixed(img, prm), warm)
+    for (pl_, k) in L.get("keep", ()):              # A's crow fix: mix the painted colours back inside the crow after the grade
+        a_ = np.clip(pl_.a, 0, 1)[..., None] * k
+        img = img * (1 - a_) + np.clip(pl_.straight(), 0, 1) * a_
     for (m, k) in L.get("sat_masks", ()):          # restore saturation inside a character's outline (the cat's ginger)
         lum = D.lum(img)[..., None]; img = np.clip(lum + (img - lum) * (1 + k * m[..., None]), 0, 1)
     img = D.soften(img, .3, 1.0)
@@ -235,6 +238,7 @@ def bake(builder, jobs, front=None, median=34.0, warm=.5):
     out = {}; prm = None; front = front or {}
     for kw, ex in jobs:
         layers, Lp, occl, planes = builder(**kw)
+        if "keep" not in Lp and "crow" in planes: Lp["keep"] = [(planes["crow"], .75)]
         img, prm2 = finish(layers, Lp, prm, median=median, occl=occl, warm=warm)
         if prm is None: prm = prm2
         for name, spec in ex.items():
