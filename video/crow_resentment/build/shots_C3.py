@@ -776,12 +776,12 @@ def interior(lean=0.0):
     fig = Plane()
     sp = dict(eyes="happy", mouth="laugh" if lean > .5 else "smile", brows="up")
     tb = -12 if lean > .5 else 0
-    C.person(fig, "mum", 170, 470 + tb, 150, 28, 4 + tb, dict(sp), L, rd, H_RIM, ink=9, bottom=6)
-    C.person(fig, "dad", 790, 450 + tb, 160, -22, 4 + tb, dict(sp), L, rd, H_RIM, ink=9, bottom=6)
+    C.person(fig, "mum", 225, 440 + tb, 200, 28, 4 + tb, dict(sp), L, rd, H_RIM, ink=11, bottom=6)
+    C.person(fig, "dad", 830, 420 + tb, 215, -22, 4 + tb, dict(sp), L, rd, H_RIM, ink=11, bottom=6)
     D.silhouette_rim(fig, rd, H_RIM, width=6, k=.7)
     over(p, fig)
     boy = Plane()
-    CC.boy(boy, 420, 520 + tb, 140, 10, 4 + tb, CC.BSPEC(eyes="happy", mouth="laugh" if lean > .5 else "smile", brows="up"), L, rd, ink=9, bottom=6,
+    CC.boy(boy, 445, 505 + tb, 185, 10, 4 + tb, CC.BSPEC(eyes="happy", mouth="laugh" if lean > .5 else "smile", brows="up"), L, rd, ink=9, bottom=6,
            cap=False, jumper=True)
     D.silhouette_rim(boy, rd, H_RIM, width=6, k=.7)
     over(p, boy)
@@ -822,11 +822,11 @@ def _s44_build(lean=False):
     for sg in (-1, 1):
         xe = ax if sg < 0 else bx; xi = xe - sg * (bx - ax) * .17
         cur = poly([(xe, ay), (xi, ay), (xi + sg * 30, (ay + dy_) * .5), (xe - sg * (bx - ax) * .06, dy_), (xe, dy_)])
-        win.flat(cur, "#f4d8a8", alpha=.78)
+        win.flat(cur, "#f4d8a8", alpha=.6)
         for k in range(4):
             xx = xe - sg * (bx - ax) * (.03 + k * .035)
             win.stroke([(xx, ay), (xx + sg * 8, (ay + dy_) / 2), (xx + sg * 4, dy_)], 5, 3, "#b88a58", alpha=.45, clip=rast(cur).full(), taper=(0, 0))
-    mx = (ax + bx) / 2; ym = ay + (dy_ - ay) * .3
+    mx = (ax + bx) / 2; ym = ay + (dy_ - ay) * .17
     for a_, b_ in (((mx, ay), (mx, dy_)), ((ax, ym), (bx, ym))):
         win.stroke([a_, b_], 16, 16, "#e8dccb", taper=(0, 0)); win.stroke([a_, b_], 16, 16, "#3a2a24", alpha=.0, taper=(0, 0))
     win.ink(poly([(mx - 8, ay), (mx + 8, ay), (mx + 8, dy_), (mx - 8, dy_)]), 2.5, "#3a2a24", alpha=.7)
@@ -873,7 +873,7 @@ def _s44_build(lean=False):
 
 def _s44_states():
     return U.step_states("s44", _s44_build, {"table": dict(), "lean": dict(lean=True)},
-                         deps=(_s44_build, _s44_bg, _s44_cam, glass_quad, interior, warp_into, yard_plane) + SNOW_DEPS, v=2, median=34.0, ref="table", extra=CC_SRC)
+                         deps=(_s44_build, _s44_bg, _s44_cam, glass_quad, interior, warp_into, yard_plane) + SNOW_DEPS, v=3, median=34.0, ref="table", extra=CC_SRC)
 
 def shot44(c, f, st):
     S = _s44_states()
@@ -896,6 +896,13 @@ S45_L, S45_RD = (.45, -.4, .8), (-.7, -.7)
 def _s45_build(boy_open=True, fam_open=True):
     L, rd = S45_L, S45_RD
     bg = Plane(); warm_wall(bg, L, seed=45)
+    xx_ = np.arange(W, dtype=np.float32)[None, :]; yy0 = np.arange(H, dtype=np.float32)[:, None]
+    bg.multiply(Mask((np.clip((xx_ - 640) / 440, 0, 1) * .5 * np.clip((yy0 - 300) / 300, 0, 1)).astype(np.float32), 0, 0), (.55, .38, .26))  # away from the window light
+    form(bg, poly([(860, 700), (1040, 700), (1040, 940), (860, 940)]), "#7a4a2a", light=L, shade="#3a1a0a", core=.1, ink=8, R=10)      # a framed drawing
+    bg.flat(poly([(880, 720), (1020, 720), (1020, 920), (880, 920)]), "#f0e4cc", alpha=.95)
+    bg.stroke([(900, 880), (940, 800), (980, 860), (1000, 760)], 6, 4, "#c84a3a", alpha=.9, taper=(.2, .2))                          # (the boy's)
+    bg.flat(ellipse(960, 760, 26, 26), "#e8b030", alpha=.9)
+    snow_mottle(bg, np.ones((H, W), np.float32), 451, k=.16, shade="#7a4a2a", lift="#ffd8a0")
     frosted_window(bg, 120, 180, 960, 600, L, fence=False)
     # the feeder outside with two sparrows
     form(bg, poly([(600, 300), (700, 300), (690, 380), (610, 380)]), "#c8a060", light=L, shade="#5a3a10", core=.1, ink=5, R=8)
@@ -915,7 +922,31 @@ def _s45_build(boy_open=True, fam_open=True):
            jumper=True, arms=[dict(sh="left", hand=(620, 1140), bend=.2), dict(sh="right", hand=(800, 1150), bend=-.2)])
     tab = Plane()
     form(tab, poly([(-60, 1180), (1140, 1180), (1140, 1980), (-60, 1980)]), "#9a6238", light=L, shade="#4a2614", core=-.5, grad=.7, ink=10, R=400)
+    for k in range(8):     # the planks running toward us, the lamp falling off toward the bottom of the frame
+        y = 1200 + k * k * 12 + k * 20
+        tab.stroke([(-60, y), (1140, y + 6)], 3 + k * .5, 3 + k * .5, "#4a2614", alpha=.4, taper=(0, 0))
+    for x in (160, 420, 900):
+        tab.stroke([(x, 1185), (x - 60 + (x - 540) * .3, 1990)], 3, 2, "#5a3018", alpha=.3, taper=(0, 0))
+    yy_ = np.arange(H, dtype=np.float32)[:, None]
+    tab.multiply(Mask((np.clip((yy_ - 1250) / 700, 0, 1) * .55 * tab.a).astype(np.float32), 0, 0), (.45, .3, .22))
+    tab.add(ellipse(300, 1260, 420, 90), "#ffd8a0", alpha=.35, blur=60, clip=tab.a.copy())          # the lamp's pool on the near table
+    # the family's things on the table: mum's and dad's mugs with steam, a plate of biscuits, crumbs, a spoon
+    for (mx, my, col) in ((150, 1240, "#5f8a86"), (420, 1215, "#e6c48a")):
+        tab.multiply(ellipse(mx + 10, my + 66, 80, 18), (.4, .26, .18), alpha=.6, blur=8)
+        form(tab, poly([(mx - 62, my - 50), (mx + 62, my - 50), (mx + 56, my + 64), (mx - 56, my + 64)]), col, light=L, shade=mix(col, "#000000", .6),
+             core=.1, grad=.6, ink=8, R=16)
+        form(tab, ellipse(mx, my - 50, 62, 15), "#6a3a1a", light=L, shade="#2a1208", core=.1, ink=6, R=8)
+        for j in range(2):
+            tab.stroke([(mx - 14 + j * 26, my - 70), (mx - 24 + j * 26, my - 120), (mx - 8 + j * 26, my - 170)], 5, 2, "#fff0dc", alpha=.3, taper=(0, .8))
+    tab.multiply(ellipse(290, 1690, 220, 50), (.4, .26, .18), alpha=.6, blur=12)
     form(tab, ellipse(280, 1660, 200, 60), "#f4ece0", light=L, shade="#9a8a78", core=.1, ink=7, R=30)          # a plate
+    for (bx, by) in ((220, 1650), (300, 1640), (350, 1670), (250, 1680)):
+        form(tab, ellipse(bx, by, 46, 18), "#d8a050", light=L, shade="#7a4a18", core=.1, ink=5, R=10)         # biscuits
+    rr_ = np.random.default_rng(45)
+    for _ in range(26):
+        tab.flat(ellipse(rr_.uniform(80, 1000), rr_.uniform(1300, 1850), 4, 3), "#e8c080", alpha=.8)
+    form(tab, poly([(600, 1500), (980, 1440), (986, 1458), (606, 1520)]), "#c8c4c0", light=L, shade="#6a6460", spec=(.6, 10), ink=5, R=6)     # a spoon
+    form(tab, ellipse(1000, 1446, 40, 22, -8), "#d8d4d0", light=L, shade="#6a6460", spec=(.6, 10), ink=5, R=10)
     mug = Plane()
     form(mug, poly([(640, 1010), (780, 1010), (772, 1180), (648, 1180)]), "#c84a3a", light=L, shade="#5a1a10", core=.1, grad=.6, ink=9, R=20)
     form(mug, ellipse(710, 1010, 70, 18), "#6a3a1a", light=L, shade="#2a1208", core=.1, ink=7, R=10)              # the cocoa
@@ -931,7 +962,7 @@ def _s45_build(boy_open=True, fam_open=True):
 
 def _s45_states():
     g = {"b%d_f%d" % (bo, fo): dict(boy_open=bool(bo), fam_open=bool(fo)) for bo in (0, 1) for fo in (0, 1)}
-    return U.step_states("s45", _s45_build, g, deps=(_s45_build, frosted_window, warm_wall), v=1, median=40.0, ref="b1_f1", extra=CC_SRC)
+    return U.step_states("s45", _s45_build, g, deps=(_s45_build, frosted_window, warm_wall), v=2, median=40.0, ref="b1_f1", extra=CC_SRC)
 
 def shot45(c, f, st):
     S = _s45_states()
@@ -1061,6 +1092,9 @@ def _s47_build():
     look = (.85, -.05)
     sp = dict(eyes="open", lid=.28, brows="sad", mouth="flat", mouth_w=.5, look=look, mouth_lat=-30)
     C.holder_fig(fig, hx, hy, rr, -30, -8, sp, (.4, -.3, .85), (.7, -.7), "#c8d8ff", ink=15, bottom=4.0, hunch=.9, frost=1.0, collar_up=True)
+    import shots_C as SC
+    SC.face_form(fig, hx, hy, rr, lit=(.75, -.6), warm="#ffb870")
+    SC.coat_falloff(fig, hx, hy, rr, warm="#a07a58")
     # the warm window reflected small in each eye (the rhyme of the boy in the crow's eye)
     for sg in (-1, 1):
         ex, ey, ez = K.on_ball(hx, hy, rr, sg * 26, -2, -30, -8)
@@ -1075,7 +1109,7 @@ def _s47_build():
     return [(bg, {}), (fig, {})], Lp, fig.a.copy()
 
 def _s47_states():
-    return U.step_states("s47", _s47_build, {"a": dict()}, deps=(_s47_build, _s47_bg, yard_plane), v=1, median=34.0, ref="a", extra=CC_SRC)
+    return U.step_states("s47", _s47_build, {"a": dict()}, deps=(_s47_build, _s47_bg, yard_plane), v=2, median=34.0, ref="a", extra=CC_SRC + "ff2")
 
 def shot47(c, f, st):
     S = _s47_states()

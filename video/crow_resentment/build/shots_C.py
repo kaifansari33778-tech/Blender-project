@@ -220,6 +220,12 @@ def _s37_place():
     kitchen_wall(bg, L, seed=37)
     night_window(bg, 40, 170, 760, 1080, L, seed=37, reflect=True)
     form(bg, poly([(0, 1080), (820, 1080), (840, 1130), (-20, 1130)]), "#6a5038", light=L, shade="#2a1a0e", core=.1, ink=8, R=10)     # sill
+    low = rast(poly([(-60, 1130), (1140, 1130), (1140, 1990), (-60, 1990)])).full()
+    bg.multiply(ellipse(380, 1140, 520, 90), (.45, .36, .3), alpha=.75, blur=40, clip=low)                    # the sill's shadow on the wall
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    bg.multiply(Mask((np.clip((yy - 1130) / 800, 0, 1) * .5 * low).astype(np.float32), 0, 0), (.5, .4, .34))   # the lamp falling off downward
+    import shots_C3 as S3
+    S3.snow_mottle(bg, low, 371, k=.18, shade="#5a3a24", lift="#c8945a")
     return bg
 
 def _s37_build(phase="follow"):
@@ -246,7 +252,7 @@ def _s37_build(phase="follow"):
               haze=[(0, 900, "#ffb070", .04)], bloom=(.8, .35, (1, .8, .58)), vig=.22, vig_col=(.08, .06, .05))
     return layers + [(rp, dict(blur=2.0)), (gp, dict(blur=1.2)), (near, dict(blur=2.4))], Lp, occl
 
-def _s37_states():
+def _s37_states():  # place v2
     return U.step_states("s37", _s37_build, {k: dict(phase=k) for k in ("follow", "windup")}, deps=(_s37_build, _s37_place, replay_figure, night_window, pool, _memo),
                          v=3, median=32.0, ref="follow")
 
@@ -287,6 +293,8 @@ def _s38_build(k=-1, blink=False):
     look = (.6 - 1.5 * t, -.25 + .3 * math.sin(t * math.pi))
     sp = dict(eyes="closed" if blink else "open", lid=.3, brows="sad", mouth="flat", mouth_w=.6, look=look, mouth_lat=-30, tilt=-8)
     C.holder_fig(fig, hx, hy, r, -26, -8, sp, L, rd, rimc, ink=14, bottom=6.5, hunch=.5, collar_up=True)
+    face_form(fig, hx, hy, r, lit=(.55, -.83))
+    coat_falloff(fig, hx, hy, r)
     D.silhouette_rim(fig, (.35, -.95), rimc, width=14, k=.85)
     if k >= 0:      # the cold light band across the face (screen-space), only on the figure
         bx = 1050 - 1100 * t
@@ -301,7 +309,7 @@ def _s38_build(k=-1, blink=False):
 
 def _s38_states():
     g = {"none": dict(k=-1), "none_b": dict(k=-1, blink=True)}; g.update({"b%d" % k: dict(k=k) for k in range(S38_N)})
-    return U.step_states("s38", _s38_build, g, deps=(_s38_build, _s38_place, hanging_lamp, pool, _memo), v=3, median=33.0, ref="none")
+    return U.step_states("s38", _s38_build, g, deps=(_s38_build, _s38_place, hanging_lamp, pool, _memo, face_form, coat_falloff), v=4, median=33.0, ref="none")
 
 def shot38(c, f, st):
     S = _s38_states(); key = "none"
@@ -388,6 +396,16 @@ def shot39(c, f, st):
 # extreme close on his eyes from just below: the replay reflected in both; on 'brand' it flares warm and he flinches
 S40_FLARE = 3925
 S40_L, S40_RD = (.2, -.2, .95), (.3, -.95, 0)
+
+def coat_falloff(fig, hx, hy, r, side=-1, warm="#8a6a50"):
+    """light falling off down and across a big coat: a core shadow on the side away from the light, darker toward the frame bottom,
+    a warm lift high on the lit shoulder (only on the dark coat pixels)"""
+    rgb = fig.rgb / np.clip(fig.a, 1e-4, None)[..., None]
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    coat = (np.clip(fig.a, 0, 1) * (rgb.max(axis=2) < .55) * (rgb.min(axis=2) < .3) * np.clip((yy - hy - r * .8) / 60, 0, 1)).astype(np.float32)
+    fig.multiply(ellipse(hx + side * r * 1.0, hy + r * 3.2, r * 1.1, r * 2.6), (.5, .5, .56), alpha=.6, blur=r * .5, clip=coat)
+    fig.multiply(Mask((np.clip((yy - hy - r * 2.5) / (r * 4), 0, 1) * .45 * np.ones((1, W), np.float32)), 0, 0), (.45, .42, .45), clip=coat)
+    fig.add(ellipse(hx - side * r * .9, hy + r * 1.7, r * .8, r * .9), warm, alpha=.35, blur=r * .4, clip=coat)
 
 def face_form(fig, hx, hy, r, lit=(.62, -.78), warm="#ffb060"):
     """form on a big close ball face: a soft ambient tone so it is never paper white, the core shadow on the side away from the window
@@ -504,11 +522,15 @@ def _s41_build(tod="night"):
     stone(fig, 540, 1080, 100, (.1, -.2, .95), (0, -1, 0))
     for sg in (-1, 1):
         C.ball_hand(fig, 560 + sg * 180, 1100, 50, (.1, -.2, .95), (0, -1, 0), rimc, ink=8)
+    face_form(fig, 560, 690, 190, lit=(0, -1))
+    pool(room, 560, 440, 560, far=.35)                 # the room dark away from the lamp
     win = poly([(170, 380), (910, 380), (910, 1180), (170, 1180)]); wm = rast(win).full()
     inside = Plane(); inside.rgb = (room.rgb * (1 - fig.a[..., None]) + fig.rgb) * wm[..., None]; inside.a = wm.copy()
     if day:
         inside.rgb *= .55
         inside.add(win, "#c8d4e4", alpha=.35, clip=wm)     # grey sky reflected in the glass
+    for (gx, gw, ga) in ((260, 90, .07), (420, 40, .05), (760, 130, .06)):      # the glass: soft diagonal sheens of the sky
+        inside.add(poly([(gx, 380), (gx + gw, 380), (gx + gw - 260, 1180), (gx - 260, 1180)]), "#b8c8e4", alpha=ga * (2 if day else 1), blur=18, clip=wm)
     frame = Plane()
     for (a, b) in (((170, 380), (910, 380)), ((170, 1180), (910, 1180)), ((170, 380), (170, 1180)), ((910, 380), (910, 1180)), ((170, 450), (910, 450))):       # a transom above his head, no bar through his face
         frame.stroke([a, b], 28, 28, "#e8e0d0" if day else "#5e5a56", taper=(0, 0))
@@ -530,8 +552,8 @@ def _s41_build(tod="night"):
     return [(wall, dict(blur=.6)), (inside, {}), (frame, {})], Lp, None
 
 def _s41_states():
-    return U.step_states("s41", _s41_build, {"night": dict(tod="night"), "day": dict(tod="day")}, deps=(_s41_build, kitchen_wall, table_top, hanging_lamp),
-                         v=2, median=30.0, ref="night")
+    return U.step_states("s41", _s41_build, {"night": dict(tod="night"), "day": dict(tod="day")}, deps=(_s41_build, kitchen_wall, table_top, hanging_lamp, face_form, pool),
+                         v=3, median=30.0, ref="night")
 
 def shot41(c, f, st):
     S = _s41_states()
