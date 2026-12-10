@@ -313,3 +313,15 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **Minor gags vs main gags:** list every gag landing (including cuts that are gags) and check minor-to-main distance >= 24 f; a minor gag that falls too close moves to an earlier stressed word in the same line (19: 'finally' -> 'brain').
 - Light ramps (bulbs) at 3-4 f out_cubic jump 58 % in one frame; in_out over 4 f keeps every step under 0.5. Clone/figure appearances: alpha + a small rise, in_out, never a size pop.
 - The reference strips in `work/` are still not on disk; the peak beats were checked from per-frame timeline dumps against 05-reference-motion-measured.md.
+
+## 25. Two Frogs (2026-12-10): lessons
+- Generator: `video/two_frogs/work/choreo/make_beats_full.py` (copied from genius_habits; stress.py, bands.py -> lo60/hi60, vow.py prints both bands per word for the hand read). Writes beats_full.json, a stand-alone `beats.md` (drawing ids per shot per artist, NEW marked; how to read every channel) and selfcheck_full.json.
+- **Two tools for two sizes of change:** `tw()` (eased in-between drawing -> drawing_b) for faces, glances, nods, sacs, leans; `swap()` (1-frame drawing change with a dy wind-up and a dy settle, position only) for hops, landings, splats, skids, flips, climbs. Falls and arcs move one rigid drawing (t-squared dy, per-frame Bezier dx/dy, or a 0-1 `arc` progress channel keyed every frame).
+- **A swap without a dy key lets dy drift**: the linear interpolation runs from the last settle key to the next arc key. Key dy on the frame before every swap that starts travel.
+- **"Rises into place" settles are out_cubic**, not in_out (in_out sits low for 3-4 frames after the swap and reads late).
+- **A mock-epic arc that starts in_out sits still after the launch.** Key 0.4 out_cubic + 0.6 in_out per frame: a push off the edge, slow over the middle, easing onto the target on the cut.
+- **4-frame blends must be in_out** (out_cubic jumps 58 % in one frame); a 4 f sac channel may stay out_cubic (a balloon is meant to bang).
+- **Crowd shout = a `jaw` loop + a `sac` pulse**; a stall or a freeze before a beat = the loop ending on a zero (jaw held half open), never the shot's `freeze` window (it also stops the hero's breath).
+- **Nods in sync across actors**: give the crowd's blend loop a phase so one down lands on the stressed vowel, and start the follower's loop 8 f before it from a zero.
+- **Twin autoblinks**: two actors with the same busy frames get the same blink frame; offset the second (first = 0.62 of the shot instead of 0.4).
+- The reference strips in `work/` are still not on disk; the peak beats were checked on per-frame timeline dumps against 05-reference-motion-measured.md.
