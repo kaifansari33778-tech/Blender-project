@@ -8,7 +8,7 @@ Drawings are picked from the beats: st["actors"][id]["drawing"] -> "drawing_b" a
 beat frames as the fallback; eased moves are drawn by the blend (ladder()).
 
 Preview:  python3 build/shots_B.py still <shot> [<local frame> ...]   -> work/B/s<shot>_<lf>.png (no caption)"""
-import sys, os, math, json
+import sys, os, math, json, hashlib
 import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
@@ -230,7 +230,8 @@ def bake_shot(name, builder, jobs, median, deps=(), v=1, warm=.25, front=None, w
     def make():
         return B.bake(builder, jobs, front=front, median=median, warm=warm, fixed=fixed)
     pv = "pv" if os.environ.get("B_PREVIEW") else ""
-    return B.kept(name, make, deps=tuple(deps) + (builder, bake_shot), v=v, pv=pv)
+    cast_src = hashlib.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fish_cast.py"), "rb").read()).hexdigest()[:10]
+    return B.kept(name, make, deps=tuple(deps) + (builder, bake_shot), v=v, pv=pv, cast=cast_src)     # A's cast edits re-bake the shot
 
 def lit(L, glows=(), haze=(), rays=None, bloom=(.8, .3, (1, .86, .66)), vig=.16, sat=.97, motes=None, vig_col=(.1, .07, .1)):
     Lp = dict(glow=list(glows), haze=list(haze), bloom=bloom, vig=vig, sat=sat, vig_col=vig_col)
@@ -443,7 +444,7 @@ def _s7_build(tod="day", pose="tip", part="all"):
             def nb(p):
                 nb_on(p, hx + 50, hy + 720, 360, 4, S7_L, S7_RD, "spritz", persp=(.3, .05))
                 p.flat(box_(hx - 40, hy + 760, hx + 160, hy + 880), "#3a2a24"); p.ink(box_(hx - 40, hy + 760, hx + 160, hy + 880), 5)   # the wallet
-            Cm.hero(hero, hx, hy, r, 70, 0, H_(eyes="half", mouth="flat", brows="smug", look=(.2, 0)), S7_L, S7_RD, ink=14, bottom=5.0, w=1.08, prop=nb, shrug=.2,
+            Cm.hero(hero, hx, hy, r, 26, 2, H_(eyes="half", mouth="flat", brows="smug", look=(.25, 0)), S7_L, S7_RD, ink=14, bottom=5.0, w=1.12, prop=nb, shrug=.2,
                     arms=[dict(sh="far", hand=(hx + 200, hy + 620), bend=-.3, hr=r * .27), dict(sh="near", hand=(hx + 225, hy + 800), bend=.35, hr=r * .28)])
         face_fill(hero, hx, hy, r)
     occl = np.clip(hero.a, 0, 1)
@@ -568,7 +569,8 @@ S9_POSES = {"close_34R": (34, 0, dict(eyes="open", mouth="flat", brows="calm", l
 def _s9_build(pose="close_34R", part="all"):
     far, soft = Plane(), Plane(); B.office_close_set(far, None or Plane(), S9_L, seed=9)
     for y in range(0, 760, 34):      # venetian blinds over the bright windows (lead gate: the glass was one flat field)
-        far.stroke([(-40, y), (W + 40, y + 6)], 5, 5, "#7a9aa0", alpha=.22, taper=(0, 0)); far.stroke([(-40, y + 6), (W + 40, y + 12)], 2, 2, "#ffffff", alpha=.3, taper=(0, 0))
+        far.stroke([(-40, y), (W + 40, y + 6)], 9, 9, "#6a8a92", alpha=.45, taper=(0, 0)); far.stroke([(-40, y + 9), (W + 40, y + 15)], 3, 3, "#ffffff", alpha=.5, taper=(0, 0))
+    far.multiply(box_(-40, -40, W + 40, 760), (.86, .9, .92), alpha=1.0, clip=np.clip(np.abs(np.arange(W)[None, :] - 545) / 540.0, 0, 1) * np.ones((H, 1)))
     hero = Plane(); hero.ink_k = 1.15
     Cm = CC(); hx, hy, r = 545, 960, 245      # chest-up (lead gate)
     bliss = H_(eyes="closed", mouth="o", brows="up", look=(0, -.3))      # sniffing: eyes shut, nose up, a little "o"
@@ -870,7 +872,7 @@ def _s13_build(show=False, part="all"):
     if part in ("all", "hero"):
         t = Plane(); Cm.hero(t, 540, 900, 230, 62, 4, H_(eyes="open", mouth="flat", brows="skeptic", look=(.7, -.1)), S13_L, S13_RD, ink=14, bottom=6.0, w=1.15)
         face_fill(t, 540, 900, 230, k=.22)
-        B.CC().over(hero, shift_plane(t, -400, 0))      # over the shoulder: his cheek, eye and nose toward the trio (lead gate)      # drawn in the middle and moved to the edge (A's curls fail near the frame edge)
+        B.CC().over(hero, shift_plane(t, -300, 0))      # over the shoulder: his cheek, eye and nose toward the trio (lead gate)      # drawn in the middle and moved to the edge (A's curls fail near the frame edge)
     occl = np.clip(hero.a + P["roller"].a + P["sigher"].a + P["scroller"].a, 0, 1)
     Lp = cafe_Lp(S13_L, occl, win=(540, 300), extra=[(560, 380, 160, (.75, .9, 1), .4 if show else .15)])
     layers = [(far, dict(blur=2.6)), (P["scroller"], dict(blur=1.0)), (P["sigher"], dict(blur=.5)), (P["roller"], {}), (front, {}), (hero, dict(blur=1.2))]
