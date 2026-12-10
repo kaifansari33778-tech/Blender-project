@@ -1,0 +1,13 @@
+{
+"8": "to (to night): runs into 'night'; clean clip ('tonight') only from +0.08 s; up to 1-2 frames uncertain",
+"21": "you. (with you): the th of 'with' runs in; 'Yeah' from +0.04; about 1 frame uncertain",
+"46": "either: linked after the z of 'choose'; z hiss to ~14.43 (v1), dip, voicing from ~14.50; set at the first clean clip (+0.13 - 10 ms); may be 2-3 frames early against the vowel",
+"50": "chose: 'room' m tail heard as 'and' until +0.10; ch noise visible from ~16.27 (v1); set at +0.13 - 10 ms; about 1 frame uncertain",
+"51": "it (chose it): linked after the z; between +0.04 and +0.06; the caption word is short",
+"58": "a (are a room): reduced, never heard alone; aligner time kept; the caption word is short",
+"106": "you. (forces you): the z of 'forces' runs into it; never a clean clip; set at +0.07 - 10 ms; up to 2 frames uncertain",
+"134": "you (teach you): the ch of 'teach' runs into it; set between 'Choose' (+0.06) and 'Do' (+0.08); about 1 frame uncertain",
+"141": "company,: the front-cut test passes only at +0.13 (the k release is heard as 'in/and'); kept at the k burst on the spectrogram",
+"149": "UNLEARN: all aligners put it 100 ms early inside 'Follow'; set by hand at the clear dip-and-onset on the spectrogram",
+"153": "this.: the th is weak (first 30 ms under -40 dB); may be 1 frame early"
+}

@@ -4,7 +4,7 @@
 "w": "Stand",
 "s": 1,
 "t0": 0.0,
-"src": "acoustic onset (end of the silent run)",
+"src": "set by hand on the spectrogram",
 "fa": -0.3,
 "asr": [
 0.0,
@@ -12,7 +12,8 @@
 ],
 "dis": 0.3,
 "t1": 0.34,
-"raw_t0": 0.0
+"raw_t0": 0.0,
+"t0_v1": 0.0
 },
 {
 "i": 2,
@@ -27,7 +28,8 @@
 ],
 "dis": 0.0,
 "t1": 0.52,
-"raw_t0": 0.34
+"raw_t0": 0.34,
+"t0_v1": 0.34
 },
 {
 "i": 3,
@@ -42,7 +44,8 @@
 ],
 "dis": 0.02,
 "t1": 0.66,
-"raw_t0": 0.52
+"raw_t0": 0.52,
+"t0_v1": 0.52
 },
 {
 "i": 4,
@@ -57,7 +60,8 @@
 ],
 "dis": 0.02,
 "t1": 0.86,
-"raw_t0": 0.66
+"raw_t0": 0.66,
+"t0_v1": 0.66
 },
 {
 "i": 5,
@@ -72,7 +76,8 @@
 ],
 "dis": 0.02,
 "t1": 1.22,
-"raw_t0": 0.86
+"raw_t0": 0.86,
+"t0_v1": 0.86
 },
 {
 "i": 6,
@@ -87,7 +92,8 @@
 ],
 "dis": 0.04,
 "t1": 1.48,
-"raw_t0": 1.22
+"raw_t0": 1.22,
+"t0_v1": 1.22
 },
 {
 "i": 7,
@@ -101,15 +107,16 @@
 1.5
 ],
 "dis": 0.02,
-"t1": 1.82,
-"raw_t0": 1.48
+"t1": 1.89,
+"raw_t0": 1.48,
+"t0_v1": 1.48
 },
 {
 "i": 8,
 "w": "to",
 "s": 1,
-"t0": 1.82,
-"src": "forced alignment (small.en, chunked)",
+"t0": 1.89,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 1.82,
 "asr": [
 1.86,
@@ -117,7 +124,8 @@
 ],
 "dis": 0.04,
 "t1": 2.1,
-"raw_t0": 1.82
+"raw_t0": 1.82,
+"t0_v1": 1.89
 },
 {
 "i": 9,
@@ -132,13 +140,14 @@
 ],
 "dis": 0.0,
 "t1": 2.58,
-"raw_t0": 2.1
+"raw_t0": 2.1,
+"t0_v1": 2.1
 },
 {
 "i": 10,
 "w": "Don't",
 "s": 2,
-"t0": 2.856,
+"t0": 3.101,
 "src": "acoustic onset (end of the silent run)",
 "fa": 2.536,
 "asr": [
@@ -146,14 +155,15 @@
 2.8
 ],
 "dis": 0.264,
-"t1": 3.156,
-"raw_t0": 2.856
+"t1": 3.401,
+"raw_t0": 2.856,
+"t0_v1": 2.856
 },
 {
 "i": 11,
 "w": "touch",
 "s": 2,
-"t0": 3.156,
+"t0": 3.401,
 "src": "forced alignment (small.en, chunked)",
 "fa": 3.156,
 "asr": [
@@ -161,29 +171,31 @@
 3.12
 ],
 "dis": 0.036,
-"t1": 3.316,
-"raw_t0": 3.156
+"t1": 3.611,
+"raw_t0": 3.156,
+"t0_v1": 3.156
 },
 {
 "i": 12,
 "w": "a",
 "s": 2,
-"t0": 3.316,
-"src": "forced alignment (small.en, chunked)",
+"t0": 3.611,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 3.316,
 "asr": [
 3.32,
 3.32
 ],
 "dis": 0.004,
-"t1": 3.476,
-"raw_t0": 3.316
+"t1": 3.721,
+"raw_t0": 3.316,
+"t0_v1": 3.366
 },
 {
 "i": 13,
 "w": "thing.",
 "s": 2,
-"t0": 3.476,
+"t0": 3.721,
 "src": "forced alignment (small.en, chunked)",
 "fa": 3.476,
 "asr": [
@@ -191,14 +203,15 @@
 3.52
 ],
 "dis": 0.044,
-"t1": 3.99,
-"raw_t0": 3.476
+"t1": 4.24,
+"raw_t0": 3.476,
+"t0_v1": 3.476
 },
 {
 "i": 14,
 "w": "You'll",
 "s": 3,
-"t0": 4.332,
+"t0": 4.792,
 "src": "acoustic onset (end of the silent run)",
 "fa": 4.012,
 "asr": [
@@ -206,14 +219,15 @@
 4.26
 ],
 "dis": 0.248,
-"t1": 4.552,
-"raw_t0": 4.332
+"t1": 5.012,
+"raw_t0": 4.332,
+"t0_v1": 4.332
 },
 {
 "i": 15,
 "w": "still",
 "s": 3,
-"t0": 4.552,
+"t0": 5.012,
 "src": "forced alignment (small.en, chunked)",
 "fa": 4.552,
 "asr": [
@@ -221,14 +235,15 @@
 4.48
 ],
 "dis": 0.072,
-"t1": 4.784,
-"raw_t0": 4.552
+"t1": 5.244,
+"raw_t0": 4.552,
+"t0_v1": 4.552
 },
 {
 "i": 16,
 "w": "take",
 "s": 3,
-"t0": 4.784,
+"t0": 5.244,
 "src": "aligner, then moved to the acoustic onset after a dip (+72 ms)",
 "fa": 4.712,
 "asr": [
@@ -236,14 +251,15 @@
 4.72
 ],
 "dis": 0.008,
-"t1": 4.959,
-"raw_t0": 4.712
+"t1": 5.419,
+"raw_t0": 4.712,
+"t0_v1": 4.784
 },
 {
 "i": 17,
 "w": "the",
 "s": 3,
-"t0": 4.959,
+"t0": 5.419,
 "src": "aligner, then moved to the acoustic onset after a dip (+47 ms)",
 "fa": 4.912,
 "asr": [
@@ -251,14 +267,15 @@
 4.92
 ],
 "dis": 0.008,
-"t1": 5.072,
-"raw_t0": 4.912
+"t1": 5.532,
+"raw_t0": 4.912,
+"t0_v1": 4.959
 },
 {
 "i": 18,
 "w": "stink",
 "s": 3,
-"t0": 5.072,
+"t0": 5.532,
 "src": "forced alignment (small.en, chunked)",
 "fa": 5.072,
 "asr": [
@@ -266,29 +283,31 @@
 5.08
 ],
 "dis": 0.008,
-"t1": 5.332,
-"raw_t0": 5.072
+"t1": 5.862,
+"raw_t0": 5.072,
+"t0_v1": 5.072
 },
 {
 "i": 19,
 "w": "home",
 "s": 3,
-"t0": 5.332,
-"src": "forced alignment (small.en, chunked)",
+"t0": 5.862,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 5.332,
 "asr": [
 5.32,
 5.32
 ],
 "dis": 0.012,
-"t1": 5.572,
-"raw_t0": 5.332
+"t1": 6.032,
+"raw_t0": 5.332,
+"t0_v1": 5.402
 },
 {
 "i": 20,
 "w": "with",
 "s": 3,
-"t0": 5.572,
+"t0": 6.032,
 "src": "forced alignment (small.en, chunked)",
 "fa": 5.572,
 "asr": [
@@ -296,29 +315,31 @@
 5.56
 ],
 "dis": 0.012,
-"t1": 5.742,
-"raw_t0": 5.572
+"t1": 6.232,
+"raw_t0": 5.572,
+"t0_v1": 5.572
 },
 {
 "i": 21,
 "w": "you.",
 "s": 3,
-"t0": 5.742,
-"src": "aligner, then moved to the acoustic onset after a dip (-10 ms)",
+"t0": 6.232,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 5.752,
 "asr": [
 5.76,
 5.76
 ],
 "dis": 0.008,
-"t1": 6.01,
-"raw_t0": 5.752
+"t1": 6.47,
+"raw_t0": 5.752,
+"t0_v1": 5.772
 },
 {
 "i": 22,
 "w": "Now",
 "s": 4,
-"t0": 6.582,
+"t0": 7.207,
 "src": "acoustic onset (end of the silent run)",
 "fa": 6.262,
 "asr": [
@@ -326,29 +347,31 @@
 6.5
 ],
 "dis": 0.238,
-"t1": 6.742,
-"raw_t0": 6.582
+"t1": 7.397,
+"raw_t0": 6.582,
+"t0_v1": 6.582
 },
 {
 "i": 23,
 "w": "do",
 "s": 4,
-"t0": 6.742,
-"src": "forced alignment (small.en, chunked)",
+"t0": 7.397,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 6.742,
 "asr": [
 6.76,
 6.76
 ],
 "dis": 0.018,
-"t1": 6.902,
-"raw_t0": 6.742
+"t1": 7.527,
+"raw_t0": 6.742,
+"t0_v1": 6.772
 },
 {
 "i": 24,
 "w": "the",
 "s": 4,
-"t0": 6.902,
+"t0": 7.527,
 "src": "forced alignment (small.en, chunked)",
 "fa": 6.902,
 "asr": [
@@ -356,14 +379,15 @@
 6.9
 ],
 "dis": 0.002,
-"t1": 7.082,
-"raw_t0": 6.902
+"t1": 7.707,
+"raw_t0": 6.902,
+"t0_v1": 6.902
 },
 {
 "i": 25,
 "w": "same",
 "s": 4,
-"t0": 7.082,
+"t0": 7.707,
 "src": "forced alignment (small.en, chunked)",
 "fa": 7.082,
 "asr": [
@@ -371,29 +395,31 @@
 7.1
 ],
 "dis": 0.018,
-"t1": 7.302,
-"raw_t0": 7.082
+"t1": 7.937,
+"raw_t0": 7.082,
+"t0_v1": 7.082
 },
 {
 "i": 26,
 "w": "in",
 "s": 4,
-"t0": 7.302,
-"src": "forced alignment (small.en, chunked)",
+"t0": 7.937,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 7.302,
 "asr": [
 7.32,
 7.32
 ],
 "dis": 0.018,
-"t1": 7.542,
-"raw_t0": 7.302
+"t1": 8.167,
+"raw_t0": 7.302,
+"t0_v1": 7.312
 },
 {
 "i": 27,
 "w": "a",
 "s": 4,
-"t0": 7.542,
+"t0": 8.167,
 "src": "forced alignment (small.en, chunked)",
 "fa": 7.542,
 "asr": [
@@ -401,14 +427,15 @@
 7.54
 ],
 "dis": 0.002,
-"t1": 7.642,
-"raw_t0": 7.542
+"t1": 8.267,
+"raw_t0": 7.542,
+"t0_v1": 7.542
 },
 {
 "i": 28,
 "w": "perfume",
 "s": 4,
-"t0": 7.642,
+"t0": 8.267,
 "src": "forced alignment (small.en, chunked)",
 "fa": 7.642,
 "asr": [
@@ -416,29 +443,31 @@
 7.66
 ],
 "dis": 0.018,
-"t1": 8.002,
-"raw_t0": 7.642
+"t1": 8.697,
+"raw_t0": 7.642,
+"t0_v1": 7.642
 },
 {
 "i": 29,
 "w": "shop.",
 "s": 4,
-"t0": 8.002,
-"src": "forced alignment (small.en, chunked)",
+"t0": 8.697,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 8.002,
 "asr": [
 8.02,
 8.02
 ],
 "dis": 0.018,
-"t1": 8.56,
-"raw_t0": 8.002
+"t1": 9.18,
+"raw_t0": 8.002,
+"t0_v1": 8.072
 },
 {
 "i": 30,
 "w": "Keep",
 "s": 5,
-"t0": 8.908,
+"t0": 9.533,
 "src": "acoustic onset (end of the silent run)",
 "fa": 8.588,
 "asr": [
@@ -446,14 +475,15 @@
 8.86
 ],
 "dis": 0.272,
-"t1": 9.105,
-"raw_t0": 8.908
+"t1": 9.73,
+"raw_t0": 8.908,
+"t0_v1": 8.908
 },
 {
 "i": 31,
 "w": "your",
 "s": 5,
-"t0": 9.105,
+"t0": 9.73,
 "src": "aligner, then moved to the acoustic onset after a dip (+17 ms)",
 "fa": 9.088,
 "asr": [
@@ -461,14 +491,15 @@
 9.08
 ],
 "dis": 0.008,
-"t1": 9.228,
-"raw_t0": 9.088
+"t1": 9.853,
+"raw_t0": 9.088,
+"t0_v1": 9.105
 },
 {
 "i": 32,
 "w": "wallet",
 "s": 5,
-"t0": 9.228,
+"t0": 9.853,
 "src": "forced alignment (small.en, chunked)",
 "fa": 9.228,
 "asr": [
@@ -476,14 +507,15 @@
 9.26
 ],
 "dis": 0.032,
-"t1": 9.642,
-"raw_t0": 9.228
+"t1": 10.267,
+"raw_t0": 9.228,
+"t0_v1": 9.228
 },
 {
 "i": 33,
 "w": "closed",
 "s": 5,
-"t0": 9.642,
+"t0": 10.267,
 "src": "aligner, then moved to the acoustic onset after a dip (+54 ms)",
 "fa": 9.588,
 "asr": [
@@ -491,14 +523,15 @@
 9.58
 ],
 "dis": 0.008,
-"t1": 10.028,
-"raw_t0": 9.588
+"t1": 10.653,
+"raw_t0": 9.588,
+"t0_v1": 9.642
 },
 {
 "i": 34,
 "w": "all",
 "s": 5,
-"t0": 10.028,
+"t0": 10.653,
 "src": "forced alignment (small.en, chunked)",
 "fa": 10.028,
 "asr": [
@@ -506,29 +539,31 @@
 10.02
 ],
 "dis": 0.008,
-"t1": 10.408,
-"raw_t0": 10.028
+"t1": 11.043,
+"raw_t0": 10.028,
+"t0_v1": 10.028
 },
 {
 "i": 35,
 "w": "day.",
 "s": 5,
-"t0": 10.408,
-"src": "forced alignment (small.en, chunked)",
+"t0": 11.043,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 10.408,
 "asr": [
 10.4,
 10.4
 ],
 "dis": 0.008,
-"t1": 10.84,
-"raw_t0": 10.408
+"t1": 11.46,
+"raw_t0": 10.408,
+"t0_v1": 10.418
 },
 {
 "i": 36,
 "w": "People",
 "s": 6,
-"t0": 11.229,
+"t0": 12.024,
 "src": "acoustic onset (end of the silent run)",
 "fa": 10.909,
 "asr": [
@@ -536,14 +571,15 @@
 11.26
 ],
 "dis": 0.351,
-"t1": 11.429,
-"raw_t0": 11.229
+"t1": 12.224,
+"raw_t0": 11.229,
+"t0_v1": 11.229
 },
 {
 "i": 37,
 "w": "will",
 "s": 6,
-"t0": 11.429,
+"t0": 12.224,
 "src": "forced alignment (small.en, chunked)",
 "fa": 11.429,
 "asr": [
@@ -551,14 +587,15 @@
 11.42
 ],
 "dis": 0.009,
-"t1": 11.609,
-"raw_t0": 11.429
+"t1": 12.404,
+"raw_t0": 11.429,
+"t0_v1": 11.429
 },
 {
 "i": 38,
 "w": "still",
 "s": 6,
-"t0": 11.609,
+"t0": 12.404,
 "src": "forced alignment (small.en, chunked)",
 "fa": 11.609,
 "asr": [
@@ -566,14 +603,15 @@
 11.6
 ],
 "dis": 0.009,
-"t1": 11.889,
-"raw_t0": 11.609
+"t1": 12.684,
+"raw_t0": 11.609,
+"t0_v1": 11.609
 },
 {
 "i": 39,
 "w": "ask",
 "s": 6,
-"t0": 11.889,
+"t0": 12.684,
 "src": "forced alignment (small.en, chunked)",
 "fa": 11.889,
 "asr": [
@@ -581,14 +619,15 @@
 11.88
 ],
 "dis": 0.009,
-"t1": 12.211,
-"raw_t0": 11.889
+"t1": 13.006,
+"raw_t0": 11.889,
+"t0_v1": 11.889
 },
 {
 "i": 40,
 "w": "what",
 "s": 6,
-"t0": 12.211,
+"t0": 13.006,
 "src": "aligner, then moved to the acoustic onset after a dip (+62 ms)",
 "fa": 12.149,
 "asr": [
@@ -596,14 +635,15 @@
 12.16
 ],
 "dis": 0.011,
-"t1": 12.349,
-"raw_t0": 12.149
+"t1": 13.144,
+"raw_t0": 12.149,
+"t0_v1": 12.211
 },
 {
 "i": 41,
 "w": "you're",
 "s": 6,
-"t0": 12.349,
+"t0": 13.144,
 "src": "forced alignment (small.en, chunked)",
 "fa": 12.349,
 "asr": [
@@ -611,14 +651,15 @@
 12.34
 ],
 "dis": 0.009,
-"t1": 12.529,
-"raw_t0": 12.349
+"t1": 13.324,
+"raw_t0": 12.349,
+"t0_v1": 12.349
 },
 {
 "i": 42,
 "w": "wearing.",
 "s": 6,
-"t0": 12.529,
+"t0": 13.324,
 "src": "forced alignment (small.en, chunked)",
 "fa": 12.529,
 "asr": [
@@ -626,14 +667,15 @@
 12.5
 ],
 "dis": 0.029,
-"t1": 13.01,
-"raw_t0": 12.529
+"t1": 13.81,
+"raw_t0": 12.529,
+"t0_v1": 12.529
 },
 {
 "i": 43,
 "w": "You",
 "s": 7,
-"t0": 13.556,
+"t0": 14.486,
 "src": "acoustic onset (end of the silent run)",
 "fa": 13.236,
 "asr": [
@@ -641,29 +683,31 @@
 13.44
 ],
 "dis": 0.204,
-"t1": 13.676,
-"raw_t0": 13.556
+"t1": 14.616,
+"raw_t0": 13.556,
+"t0_v1": 13.556
 },
 {
 "i": 44,
 "w": "didn't",
 "s": 7,
-"t0": 13.676,
-"src": "forced alignment (small.en, chunked)",
+"t0": 14.616,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 13.676,
 "asr": [
 13.68,
 13.68
 ],
 "dis": 0.004,
-"t1": 14.076,
-"raw_t0": 13.676
+"t1": 15.006,
+"raw_t0": 13.676,
+"t0_v1": 13.686
 },
 {
 "i": 45,
 "w": "choose",
 "s": 7,
-"t0": 14.076,
+"t0": 15.006,
 "src": "forced alignment (small.en, chunked)",
 "fa": 14.076,
 "asr": [
@@ -671,44 +715,47 @@
 14.0
 ],
 "dis": 0.076,
-"t1": 14.316,
-"raw_t0": 14.076
+"t1": 15.366,
+"raw_t0": 14.076,
+"t0_v1": 14.076
 },
 {
 "i": 46,
 "w": "either",
 "s": 7,
-"t0": 14.316,
-"src": "forced alignment (small.en, chunked)",
+"t0": 15.366,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 14.316,
 "asr": [
 14.36,
 14.36
 ],
 "dis": 0.044,
-"t1": 14.756,
-"raw_t0": 14.316
+"t1": 15.716,
+"raw_t0": 14.316,
+"t0_v1": 14.436
 },
 {
 "i": 47,
 "w": "smell.",
 "s": 7,
-"t0": 14.756,
-"src": "forced alignment (small.en, chunked)",
+"t0": 15.716,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 14.756,
 "asr": [
 14.76,
 14.76
 ],
 "dis": 0.004,
-"t1": 15.34,
-"raw_t0": 14.756
+"t1": 16.27,
+"raw_t0": 14.756,
+"t0_v1": 14.786
 },
 {
 "i": 48,
 "w": "The",
 "s": 8,
-"t0": 15.697,
+"t0": 16.627,
 "src": "acoustic onset (end of the silent run)",
 "fa": 15.377,
 "asr": [
@@ -716,59 +763,63 @@
 15.68
 ],
 "dis": 0.303,
-"t1": 15.777,
-"raw_t0": 15.697
+"t1": 16.737,
+"raw_t0": 15.697,
+"t0_v1": 15.697
 },
 {
 "i": 49,
 "w": "room",
 "s": 8,
-"t0": 15.777,
-"src": "forced alignment (small.en, chunked)",
+"t0": 16.737,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 15.777,
 "asr": [
 15.8,
 15.8
 ],
 "dis": 0.023,
-"t1": 16.137,
-"raw_t0": 15.777
+"t1": 17.187,
+"raw_t0": 15.777,
+"t0_v1": 15.807
 },
 {
 "i": 50,
 "w": "chose",
 "s": 8,
-"t0": 16.137,
-"src": "forced alignment (small.en, chunked)",
+"t0": 17.187,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 16.137,
 "asr": [
 16.14,
 16.14
 ],
 "dis": 0.003,
-"t1": 16.457,
-"raw_t0": 16.137
+"t1": 17.417,
+"raw_t0": 16.137,
+"t0_v1": 16.257
 },
 {
 "i": 51,
 "w": "it",
 "s": 8,
-"t0": 16.457,
-"src": "forced alignment (small.en, chunked)",
+"t0": 17.417,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 16.457,
 "asr": [
 16.46,
 16.46
 ],
 "dis": 0.003,
-"t1": 16.657,
-"raw_t0": 16.457
+"t1": 17.587,
+"raw_t0": 16.457,
+"t0_v1": 16.487
 },
 {
 "i": 52,
 "w": "for",
 "s": 8,
-"t0": 16.657,
+"t0": 17.587,
 "src": "forced alignment (small.en, chunked)",
 "fa": 16.657,
 "asr": [
@@ -776,29 +827,31 @@
 16.66
 ],
 "dis": 0.003,
-"t1": 16.877,
-"raw_t0": 16.657
+"t1": 17.837,
+"raw_t0": 16.657,
+"t0_v1": 16.657
 },
 {
 "i": 53,
 "w": "you.",
 "s": 8,
-"t0": 16.877,
-"src": "forced alignment (small.en, chunked)",
+"t0": 17.837,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 16.877,
 "asr": [
 16.86,
 16.86
 ],
 "dis": 0.017,
-"t1": 17.17,
-"raw_t0": 16.877
+"t1": 18.1,
+"raw_t0": 16.877,
+"t0_v1": 16.907
 },
 {
 "i": 54,
 "w": "And",
 "s": 9,
-"t0": 17.849,
+"t0": 18.809,
 "src": "acoustic onset (end of the silent run)",
 "fa": 17.529,
 "asr": [
@@ -806,14 +859,15 @@
 17.7
 ],
 "dis": 0.171,
-"t1": 17.949,
-"raw_t0": 17.849
+"t1": 18.909,
+"raw_t0": 17.849,
+"t0_v1": 17.849
 },
 {
 "i": 55,
 "w": "your",
 "s": 9,
-"t0": 17.949,
+"t0": 18.909,
 "src": "forced alignment (small.en, chunked)",
 "fa": 17.949,
 "asr": [
@@ -821,14 +875,15 @@
 17.96
 ],
 "dis": 0.011,
-"t1": 18.069,
-"raw_t0": 17.949
+"t1": 19.029,
+"raw_t0": 17.949,
+"t0_v1": 17.949
 },
 {
 "i": 56,
 "w": "friends",
 "s": 9,
-"t0": 18.069,
+"t0": 19.029,
 "src": "forced alignment (small.en, chunked)",
 "fa": 18.069,
 "asr": [
@@ -836,14 +891,15 @@
 18.08
 ],
 "dis": 0.011,
-"t1": 18.449,
-"raw_t0": 18.069
+"t1": 19.409,
+"raw_t0": 18.069,
+"t0_v1": 18.069
 },
 {
 "i": 57,
 "w": "are",
 "s": 9,
-"t0": 18.449,
+"t0": 19.409,
 "src": "forced alignment (small.en, chunked)",
 "fa": 18.449,
 "asr": [
@@ -851,14 +907,15 @@
 18.48
 ],
 "dis": 0.031,
-"t1": 18.849,
-"raw_t0": 18.449
+"t1": 19.809,
+"raw_t0": 18.449,
+"t0_v1": 18.449
 },
 {
 "i": 58,
 "w": "a",
 "s": 9,
-"t0": 18.849,
+"t0": 19.809,
 "src": "forced alignment (small.en, chunked)",
 "fa": 18.849,
 "asr": [
@@ -866,14 +923,15 @@
 18.84
 ],
 "dis": 0.009,
-"t1": 18.969,
-"raw_t0": 18.849
+"t1": 19.929,
+"raw_t0": 18.849,
+"t0_v1": 18.849
 },
 {
 "i": 59,
 "w": "room",
 "s": 9,
-"t0": 18.969,
+"t0": 19.929,
 "src": "forced alignment (small.en, chunked)",
 "fa": 18.969,
 "asr": [
@@ -881,14 +939,15 @@
 18.98
 ],
 "dis": 0.011,
-"t1": 19.149,
-"raw_t0": 18.969
+"t1": 20.109,
+"raw_t0": 18.969,
+"t0_v1": 18.969
 },
 {
 "i": 60,
 "w": "too.",
 "s": 9,
-"t0": 19.149,
+"t0": 20.109,
 "src": "forced alignment (small.en, chunked)",
 "fa": 19.149,
 "asr": [
@@ -896,14 +955,15 @@
 19.16
 ],
 "dis": 0.011,
-"t1": 19.61,
-"raw_t0": 19.149
+"t1": 20.57,
+"raw_t0": 19.149,
+"t0_v1": 19.149
 },
 {
 "i": 61,
 "w": "Sit",
 "s": 10,
-"t0": 20.151,
+"t0": 21.111,
 "src": "acoustic onset (end of the silent run)",
 "fa": 19.831,
 "asr": [
@@ -911,14 +971,15 @@
 20.16
 ],
 "dis": 0.329,
-"t1": 20.351,
-"raw_t0": 20.151
+"t1": 21.311,
+"raw_t0": 20.151,
+"t0_v1": 20.151
 },
 {
 "i": 62,
 "w": "with",
 "s": 10,
-"t0": 20.351,
+"t0": 21.311,
 "src": "forced alignment (small.en, chunked)",
 "fa": 20.351,
 "asr": [
@@ -926,14 +987,15 @@
 20.36
 ],
 "dis": 0.009,
-"t1": 20.511,
-"raw_t0": 20.351
+"t1": 21.471,
+"raw_t0": 20.351,
+"t0_v1": 20.351
 },
 {
 "i": 63,
 "w": "three",
 "s": 10,
-"t0": 20.511,
+"t0": 21.471,
 "src": "forced alignment (small.en, chunked)",
 "fa": 20.511,
 "asr": [
@@ -941,14 +1003,15 @@
 20.54
 ],
 "dis": 0.029,
-"t1": 20.923,
-"raw_t0": 20.511
+"t1": 21.883,
+"raw_t0": 20.511,
+"t0_v1": 20.511
 },
 {
 "i": 64,
 "w": "people",
 "s": 10,
-"t0": 20.923,
+"t0": 21.883,
 "src": "aligner, then moved to the acoustic onset after a dip (+72 ms)",
 "fa": 20.851,
 "asr": [
@@ -956,14 +1019,15 @@
 20.88
 ],
 "dis": 0.029,
-"t1": 21.191,
-"raw_t0": 20.851
+"t1": 22.151,
+"raw_t0": 20.851,
+"t0_v1": 20.923
 },
 {
 "i": 65,
 "w": "who",
 "s": 10,
-"t0": 21.191,
+"t0": 22.151,
 "src": "forced alignment (small.en, chunked)",
 "fa": 21.191,
 "asr": [
@@ -971,14 +1035,15 @@
 21.18
 ],
 "dis": 0.011,
-"t1": 21.416,
-"raw_t0": 21.191
+"t1": 22.376,
+"raw_t0": 21.191,
+"t0_v1": 21.191
 },
 {
 "i": 66,
 "w": "complain",
 "s": 10,
-"t0": 21.416,
+"t0": 22.376,
 "src": "aligner, then moved to the acoustic onset after a dip (+25 ms)",
 "fa": 21.391,
 "asr": [
@@ -986,29 +1051,31 @@
 21.4
 ],
 "dis": 0.009,
-"t1": 21.871,
-"raw_t0": 21.391
+"t1": 22.901,
+"raw_t0": 21.391,
+"t0_v1": 21.416
 },
 {
 "i": 67,
 "w": "all",
 "s": 10,
-"t0": 21.871,
-"src": "forced alignment (small.en, chunked)",
+"t0": 22.901,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 21.871,
 "asr": [
 21.88,
 21.88
 ],
 "dis": 0.009,
-"t1": 22.291,
-"raw_t0": 21.871
+"t1": 23.251,
+"raw_t0": 21.871,
+"t0_v1": 21.941
 },
 {
 "i": 68,
 "w": "day.",
 "s": 10,
-"t0": 22.291,
+"t0": 23.251,
 "src": "forced alignment (small.en, chunked)",
 "fa": 22.291,
 "asr": [
@@ -1016,14 +1083,15 @@
 22.3
 ],
 "dis": 0.009,
-"t1": 22.8,
-"raw_t0": 22.291
+"t1": 23.76,
+"raw_t0": 22.291,
+"t0_v1": 22.291
 },
 {
 "i": 69,
 "w": "And",
 "s": 11,
-"t0": 22.984,
+"t0": 24.274,
 "src": "acoustic onset (end of the silent run)",
 "fa": 22.664,
 "asr": [
@@ -1031,14 +1099,15 @@
 22.68
 ],
 "dis": 0.016,
-"t1": 23.124,
-"raw_t0": 22.984
+"t1": 24.414,
+"raw_t0": 22.984,
+"t0_v1": 22.984
 },
 {
 "i": 70,
 "w": "soon",
 "s": 11,
-"t0": 23.124,
+"t0": 24.414,
 "src": "forced alignment (small.en, chunked)",
 "fa": 23.124,
 "asr": [
@@ -1046,14 +1115,15 @@
 23.08
 ],
 "dis": 0.044,
-"t1": 23.384,
-"raw_t0": 23.124
+"t1": 24.674,
+"raw_t0": 23.124,
+"t0_v1": 23.124
 },
 {
 "i": 71,
 "w": "there",
 "s": 11,
-"t0": 23.384,
+"t0": 24.674,
 "src": "forced alignment (small.en, chunked)",
 "fa": 23.384,
 "asr": [
@@ -1061,14 +1131,15 @@
 23.4
 ],
 "dis": 0.016,
-"t1": 23.62,
-"raw_t0": 23.384
+"t1": 24.844,
+"raw_t0": 23.384,
+"t0_v1": 23.384
 },
 {
 "i": 72,
 "w": "are",
 "s": 11,
-"t0": 23.864,
+"t0": 25.154,
 "src": "forced alignment (small.en, chunked)",
 "fa": 23.864,
 "asr": [
@@ -1076,14 +1147,15 @@
 23.84
 ],
 "dis": 0.024,
-"t1": 23.984,
-"raw_t0": 23.864
+"t1": 25.274,
+"raw_t0": 23.864,
+"t0_v1": 23.864
 },
 {
 "i": 73,
 "w": "four.",
 "s": 11,
-"t0": 23.984,
+"t0": 25.274,
 "src": "forced alignment (small.en, chunked)",
 "fa": 23.984,
 "asr": [
@@ -1091,14 +1163,15 @@
 23.98
 ],
 "dis": 0.004,
-"t1": 24.44,
-"raw_t0": 23.984
+"t1": 25.73,
+"raw_t0": 23.984,
+"t0_v1": 23.984
 },
 {
 "i": 74,
 "w": "Sit",
 "s": 12,
-"t0": 25.09,
+"t0": 26.43,
 "src": "acoustic onset (end of the silent run)",
 "fa": 24.77,
 "asr": [
@@ -1106,14 +1179,15 @@
 25.0
 ],
 "dis": 0.23,
-"t1": 25.305,
-"raw_t0": 25.09
+"t1": 26.645,
+"raw_t0": 25.09,
+"t0_v1": 25.09
 },
 {
 "i": 75,
 "w": "with",
 "s": 12,
-"t0": 25.305,
+"t0": 26.645,
 "src": "aligner, then moved to the acoustic onset after a dip (+35 ms)",
 "fa": 25.27,
 "asr": [
@@ -1121,14 +1195,15 @@
 25.28
 ],
 "dis": 0.01,
-"t1": 25.45,
-"raw_t0": 25.27
+"t1": 26.79,
+"raw_t0": 25.27,
+"t0_v1": 25.305
 },
 {
 "i": 76,
 "w": "three",
 "s": 12,
-"t0": 25.45,
+"t0": 26.79,
 "src": "forced alignment (small.en, chunked)",
 "fa": 25.45,
 "asr": [
@@ -1136,14 +1211,15 @@
 25.46
 ],
 "dis": 0.01,
-"t1": 25.794,
-"raw_t0": 25.45
+"t1": 27.134,
+"raw_t0": 25.45,
+"t0_v1": 25.45
 },
 {
 "i": 77,
 "w": "people",
 "s": 12,
-"t0": 25.794,
+"t0": 27.134,
 "src": "aligner, then moved to the acoustic onset after a dip (+64 ms)",
 "fa": 25.73,
 "asr": [
@@ -1151,14 +1227,15 @@
 25.74
 ],
 "dis": 0.01,
-"t1": 26.03,
-"raw_t0": 25.73
+"t1": 27.37,
+"raw_t0": 25.73,
+"t0_v1": 25.794
 },
 {
 "i": 78,
 "w": "who",
 "s": 12,
-"t0": 26.03,
+"t0": 27.37,
 "src": "forced alignment (small.en, chunked)",
 "fa": 26.03,
 "asr": [
@@ -1166,14 +1243,15 @@
 26.02
 ],
 "dis": 0.01,
-"t1": 26.21,
-"raw_t0": 26.03
+"t1": 27.55,
+"raw_t0": 26.03,
+"t0_v1": 26.03
 },
 {
 "i": 79,
 "w": "are",
 "s": 12,
-"t0": 26.21,
+"t0": 27.55,
 "src": "forced alignment (small.en, chunked)",
 "fa": 26.21,
 "asr": [
@@ -1181,14 +1259,15 @@
 26.22
 ],
 "dis": 0.01,
-"t1": 26.31,
-"raw_t0": 26.21
+"t1": 27.65,
+"raw_t0": 26.21,
+"t0_v1": 26.21
 },
 {
 "i": 80,
 "w": "building",
 "s": 12,
-"t0": 26.31,
+"t0": 27.65,
 "src": "forced alignment (small.en, chunked)",
 "fa": 26.31,
 "asr": [
@@ -1196,14 +1275,15 @@
 26.32
 ],
 "dis": 0.01,
-"t1": 26.63,
-"raw_t0": 26.31
+"t1": 27.97,
+"raw_t0": 26.31,
+"t0_v1": 26.31
 },
 {
 "i": 81,
 "w": "something.",
 "s": 12,
-"t0": 26.63,
+"t0": 27.97,
 "src": "forced alignment (small.en, chunked)",
 "fa": 26.63,
 "asr": [
@@ -1211,29 +1291,31 @@
 26.66
 ],
 "dis": 0.05,
-"t1": 27.552,
-"raw_t0": 26.63
+"t1": 28.8,
+"raw_t0": 26.63,
+"t0_v1": 26.63
 },
 {
 "i": 82,
 "w": "And",
 "s": 13,
-"t0": 27.552,
-"src": "acoustic onset (end of the silent run)",
+"t0": 28.912,
+"src": "set by hand on the spectrogram",
 "fa": 27.232,
 "asr": [
 27.48,
 27.48
 ],
 "dis": 0.248,
-"t1": 27.672,
-"raw_t0": 27.552
+"t1": 29.012,
+"raw_t0": 27.552,
+"t0_v1": 27.572
 },
 {
 "i": 83,
 "w": "one",
 "s": 13,
-"t0": 27.672,
+"t0": 29.012,
 "src": "forced alignment (small.en, chunked)",
 "fa": 27.672,
 "asr": [
@@ -1241,14 +1323,15 @@
 27.68
 ],
 "dis": 0.008,
-"t1": 27.872,
-"raw_t0": 27.672
+"t1": 29.212,
+"raw_t0": 27.672,
+"t0_v1": 27.672
 },
 {
 "i": 84,
 "w": "day",
 "s": 13,
-"t0": 27.872,
+"t0": 29.212,
 "src": "forced alignment (small.en, chunked)",
 "fa": 27.872,
 "asr": [
@@ -1256,14 +1339,15 @@
 27.88
 ],
 "dis": 0.008,
-"t1": 28.172,
-"raw_t0": 27.872
+"t1": 29.512,
+"raw_t0": 27.872,
+"t0_v1": 27.872
 },
 {
 "i": 85,
 "w": "you",
 "s": 13,
-"t0": 28.172,
+"t0": 29.512,
 "src": "forced alignment (small.en, chunked)",
 "fa": 28.172,
 "asr": [
@@ -1271,14 +1355,15 @@
 28.36
 ],
 "dis": 0.188,
-"t1": 28.562,
-"raw_t0": 28.172
+"t1": 29.662,
+"raw_t0": 28.172,
+"t0_v1": 28.172
 },
 {
 "i": 86,
 "w": "catch",
 "s": 13,
-"t0": 28.562,
+"t0": 29.902,
 "src": "aligner, then moved to the acoustic onset after a dip (+30 ms)",
 "fa": 28.532,
 "asr": [
@@ -1286,59 +1371,63 @@
 28.54
 ],
 "dis": 0.008,
-"t1": 28.732,
-"raw_t0": 28.532
+"t1": 30.082,
+"raw_t0": 28.532,
+"t0_v1": 28.562
 },
 {
 "i": 87,
 "w": "yourself",
 "s": 13,
-"t0": 28.732,
-"src": "forced alignment (small.en, chunked)",
+"t0": 30.082,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 28.732,
 "asr": [
 28.74,
 28.74
 ],
 "dis": 0.008,
-"t1": 29.252,
-"raw_t0": 28.732
+"t1": 30.662,
+"raw_t0": 28.732,
+"t0_v1": 28.742
 },
 {
 "i": 88,
 "w": "building",
 "s": 13,
-"t0": 29.252,
-"src": "forced alignment (small.en, chunked)",
+"t0": 30.662,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 29.252,
 "asr": [
 29.26,
 29.26
 ],
 "dis": 0.008,
-"t1": 29.632,
-"raw_t0": 29.252
+"t1": 31.002,
+"raw_t0": 29.252,
+"t0_v1": 29.322
 },
 {
 "i": 89,
 "w": "too.",
 "s": 13,
-"t0": 29.632,
-"src": "forced alignment (small.en, chunked)",
+"t0": 31.002,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 29.632,
 "asr": [
 29.62,
 29.64
 ],
 "dis": 0.012,
-"t1": 30.19,
-"raw_t0": 29.632
+"t1": 31.53,
+"raw_t0": 29.632,
+"t0_v1": 29.662
 },
 {
 "i": 90,
 "w": "You",
 "s": 14,
-"t0": 30.73,
+"t0": 32.22,
 "src": "acoustic onset (end of the silent run)",
 "fa": 30.41,
 "asr": [
@@ -1346,14 +1435,15 @@
 30.7
 ],
 "dis": 0.29,
-"t1": 30.876,
-"raw_t0": 30.73
+"t1": 32.366,
+"raw_t0": 30.73,
+"t0_v1": 30.73
 },
 {
 "i": 91,
 "w": "pick",
 "s": 14,
-"t0": 30.876,
+"t0": 32.366,
 "src": "aligner, then moved to the acoustic onset after a dip (+46 ms)",
 "fa": 30.83,
 "asr": [
@@ -1361,29 +1451,31 @@
 30.84
 ],
 "dis": 0.01,
-"t1": 31.01,
-"raw_t0": 30.83
+"t1": 32.53,
+"raw_t0": 30.83,
+"t0_v1": 30.876
 },
 {
 "i": 92,
 "w": "up",
 "s": 14,
-"t0": 31.01,
-"src": "forced alignment (small.en, chunked)",
+"t0": 32.53,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 31.01,
 "asr": [
 31.0,
 31.0
 ],
 "dis": 0.01,
-"t1": 31.162,
-"raw_t0": 31.01
+"t1": 32.652,
+"raw_t0": 31.01,
+"t0_v1": 31.04
 },
 {
 "i": 93,
 "w": "how",
 "s": 14,
-"t0": 31.162,
+"t0": 32.652,
 "src": "aligner, then moved to the acoustic onset after a dip (+12 ms)",
 "fa": 31.15,
 "asr": [
@@ -1391,14 +1483,15 @@
 31.14
 ],
 "dis": 0.01,
-"t1": 31.35,
-"raw_t0": 31.15
+"t1": 32.84,
+"raw_t0": 31.15,
+"t0_v1": 31.162
 },
 {
 "i": 94,
 "w": "they",
 "s": 14,
-"t0": 31.35,
+"t0": 32.84,
 "src": "forced alignment (small.en, chunked)",
 "fa": 31.35,
 "asr": [
@@ -1406,14 +1499,15 @@
 31.34
 ],
 "dis": 0.01,
-"t1": 31.529,
-"raw_t0": 31.35
+"t1": 33.019,
+"raw_t0": 31.35,
+"t0_v1": 31.35
 },
 {
 "i": 95,
 "w": "talk,",
 "s": 14,
-"t0": 31.529,
+"t0": 33.019,
 "src": "aligner, then moved to the acoustic onset after a dip (+19 ms)",
 "fa": 31.51,
 "asr": [
@@ -1421,14 +1515,15 @@
 31.5
 ],
 "dis": 0.01,
-"t1": 32.1,
-"raw_t0": 31.51
+"t1": 33.59,
+"raw_t0": 31.51,
+"t0_v1": 31.529
 },
 {
 "i": 96,
 "w": "how",
 "s": 14,
-"t0": 32.269,
+"t0": 33.759,
 "src": "acoustic onset (end of the silent run)",
 "fa": 31.949,
 "asr": [
@@ -1436,14 +1531,15 @@
 32.2
 ],
 "dis": 0.291,
-"t1": 32.389,
-"raw_t0": 32.269
+"t1": 33.879,
+"raw_t0": 32.269,
+"t0_v1": 32.269
 },
 {
 "i": 97,
 "w": "they",
 "s": 14,
-"t0": 32.389,
+"t0": 33.879,
 "src": "forced alignment (small.en, chunked)",
 "fa": 32.389,
 "asr": [
@@ -1451,14 +1547,15 @@
 32.38
 ],
 "dis": 0.009,
-"t1": 32.529,
-"raw_t0": 32.389
+"t1": 34.019,
+"raw_t0": 32.389,
+"t0_v1": 32.389
 },
 {
 "i": 98,
 "w": "work,",
 "s": 14,
-"t0": 32.529,
+"t0": 34.019,
 "src": "forced alignment (small.en, chunked)",
 "fa": 32.529,
 "asr": [
@@ -1466,14 +1563,15 @@
 32.52
 ],
 "dis": 0.011,
-"t1": 33.341,
-"raw_t0": 32.529
+"t1": 34.629,
+"raw_t0": 32.529,
+"t0_v1": 32.529
 },
 {
 "i": 99,
 "w": "what",
 "s": 14,
-"t0": 33.341,
+"t0": 34.831,
 "src": "acoustic onset (end of the silent run)",
 "fa": 33.021,
 "asr": [
@@ -1481,14 +1579,15 @@
 33.22
 ],
 "dis": 0.199,
-"t1": 33.51,
-"raw_t0": 33.341
+"t1": 35.0,
+"raw_t0": 33.341,
+"t0_v1": 33.341
 },
 {
 "i": 100,
 "w": "they",
 "s": 14,
-"t0": 33.51,
+"t0": 35.0,
 "src": "aligner, then moved to the acoustic onset after a dip (+69 ms)",
 "fa": 33.441,
 "asr": [
@@ -1496,14 +1595,15 @@
 33.44
 ],
 "dis": 0.001,
-"t1": 33.621,
-"raw_t0": 33.441
+"t1": 35.111,
+"raw_t0": 33.441,
+"t0_v1": 33.51
 },
 {
 "i": 101,
 "w": "believe",
 "s": 14,
-"t0": 33.621,
+"t0": 35.111,
 "src": "forced alignment (small.en, chunked)",
 "fa": 33.621,
 "asr": [
@@ -1511,29 +1611,31 @@
 33.64
 ],
 "dis": 0.019,
-"t1": 34.001,
-"raw_t0": 33.621
+"t1": 35.501,
+"raw_t0": 33.621,
+"t0_v1": 33.621
 },
 {
 "i": 102,
 "w": "is",
 "s": 14,
-"t0": 34.001,
-"src": "forced alignment (small.en, chunked)",
+"t0": 35.501,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 34.001,
 "asr": [
 34.0,
 34.02
 ],
 "dis": 0.019,
-"t1": 34.33,
-"raw_t0": 34.001
+"t1": 35.82,
+"raw_t0": 34.001,
+"t0_v1": 34.011
 },
 {
 "i": 103,
 "w": "possible.",
 "s": 14,
-"t0": 34.33,
+"t0": 35.82,
 "src": "aligner, then moved to the acoustic onset after a dip (+29 ms)",
 "fa": 34.301,
 "asr": [
@@ -1541,14 +1643,15 @@
 34.28
 ],
 "dis": 0.021,
-"t1": 34.99,
-"raw_t0": 34.301
+"t1": 36.48,
+"raw_t0": 34.301,
+"t0_v1": 34.33
 },
 {
 "i": 104,
 "w": "Nobody",
 "s": 15,
-"t0": 35.533,
+"t0": 37.023,
 "src": "acoustic onset (end of the silent run)",
 "fa": 35.213,
 "asr": [
@@ -1556,44 +1659,47 @@
 35.54
 ],
 "dis": 0.327,
-"t1": 35.733,
-"raw_t0": 35.533
+"t1": 37.273,
+"raw_t0": 35.533,
+"t0_v1": 35.533
 },
 {
 "i": 105,
 "w": "forces",
 "s": 15,
-"t0": 35.733,
-"src": "forced alignment (small.en, chunked)",
+"t0": 37.273,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 35.733,
 "asr": [
 35.74,
 35.74
 ],
 "dis": 0.007,
-"t1": 36.133,
-"raw_t0": 35.733
+"t1": 37.683,
+"raw_t0": 35.733,
+"t0_v1": 35.783
 },
 {
 "i": 106,
 "w": "you.",
 "s": 15,
-"t0": 36.133,
-"src": "forced alignment (small.en, chunked)",
+"t0": 37.683,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 36.133,
 "asr": [
 36.12,
 36.12
 ],
 "dis": 0.013,
-"t1": 36.53,
-"raw_t0": 36.133
+"t1": 38.02,
+"raw_t0": 36.133,
+"t0_v1": 36.193
 },
 {
 "i": 107,
 "w": "It",
 "s": 16,
-"t0": 36.872,
+"t0": 38.362,
 "src": "acoustic onset (end of the silent run)",
 "fa": 36.552,
 "asr": [
@@ -1601,14 +1707,15 @@
 36.82
 ],
 "dis": 0.288,
-"t1": 36.987,
-"raw_t0": 36.872
+"t1": 38.477,
+"raw_t0": 36.872,
+"t0_v1": 36.872
 },
 {
 "i": 108,
 "w": "just",
 "s": 16,
-"t0": 36.987,
+"t0": 38.477,
 "src": "aligner, then moved to the acoustic onset after a dip (-5 ms)",
 "fa": 36.992,
 "asr": [
@@ -1616,14 +1723,15 @@
 36.98
 ],
 "dis": 0.012,
-"t1": 37.192,
-"raw_t0": 36.992
+"t1": 38.682,
+"raw_t0": 36.992,
+"t0_v1": 36.987
 },
 {
 "i": 109,
 "w": "sticks.",
 "s": 16,
-"t0": 37.192,
+"t0": 38.682,
 "src": "forced alignment (small.en, chunked)",
 "fa": 37.192,
 "asr": [
@@ -1631,14 +1739,15 @@
 37.16
 ],
 "dis": 0.032,
-"t1": 38.04,
-"raw_t0": 37.192
+"t1": 39.53,
+"raw_t0": 37.192,
+"t0_v1": 37.192
 },
 {
 "i": 110,
 "w": "So",
 "s": 17,
-"t0": 38.654,
+"t0": 40.694,
 "src": "acoustic onset (end of the silent run)",
 "fa": 38.334,
 "asr": [
@@ -1646,14 +1755,15 @@
 38.56
 ],
 "dis": 0.226,
-"t1": 38.794,
-"raw_t0": 38.654
+"t1": 40.834,
+"raw_t0": 38.654,
+"t0_v1": 38.654
 },
 {
 "i": 111,
 "w": "before",
 "s": 17,
-"t0": 38.794,
+"t0": 40.834,
 "src": "forced alignment (small.en, chunked)",
 "fa": 38.794,
 "asr": [
@@ -1661,29 +1771,31 @@
 38.8
 ],
 "dis": 0.006,
-"t1": 39.094,
-"raw_t0": 38.794
+"t1": 41.164,
+"raw_t0": 38.794,
+"t0_v1": 38.794
 },
 {
 "i": 112,
 "w": "you",
 "s": 17,
-"t0": 39.094,
-"src": "forced alignment (small.en, chunked)",
+"t0": 41.164,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 39.094,
 "asr": [
 39.08,
 39.08
 ],
 "dis": 0.014,
-"t1": 39.274,
-"raw_t0": 39.094
+"t1": 41.314,
+"raw_t0": 39.094,
+"t0_v1": 39.124
 },
 {
 "i": 113,
 "w": "plan",
 "s": 17,
-"t0": 39.274,
+"t0": 41.314,
 "src": "forced alignment (small.en, chunked)",
 "fa": 39.274,
 "asr": [
@@ -1691,29 +1803,31 @@
 39.28
 ],
 "dis": 0.006,
-"t1": 39.534,
-"raw_t0": 39.274
+"t1": 41.644,
+"raw_t0": 39.274,
+"t0_v1": 39.274
 },
 {
 "i": 114,
 "w": "your",
 "s": 17,
-"t0": 39.534,
-"src": "forced alignment (small.en, chunked)",
+"t0": 41.644,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 39.534,
 "asr": [
 39.54,
 39.54
 ],
 "dis": 0.006,
-"t1": 39.714,
-"raw_t0": 39.534
+"t1": 41.754,
+"raw_t0": 39.534,
+"t0_v1": 39.604
 },
 {
 "i": 115,
 "w": "next",
 "s": 17,
-"t0": 39.714,
+"t0": 41.754,
 "src": "forced alignment (small.en, chunked)",
 "fa": 39.714,
 "asr": [
@@ -1721,14 +1835,15 @@
 39.72
 ],
 "dis": 0.006,
-"t1": 39.994,
-"raw_t0": 39.714
+"t1": 42.034,
+"raw_t0": 39.714,
+"t0_v1": 39.714
 },
 {
 "i": 116,
 "w": "five",
 "s": 17,
-"t0": 39.994,
+"t0": 42.034,
 "src": "forced alignment (small.en, chunked)",
 "fa": 39.994,
 "asr": [
@@ -1736,29 +1851,31 @@
 40.0
 ],
 "dis": 0.006,
-"t1": 40.274,
-"raw_t0": 39.994
+"t1": 42.344,
+"raw_t0": 39.994,
+"t0_v1": 39.994
 },
 {
 "i": 117,
 "w": "years,",
 "s": 17,
-"t0": 40.274,
-"src": "forced alignment (small.en, chunked)",
+"t0": 42.344,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 40.274,
 "asr": [
 40.28,
 40.28
 ],
 "dis": 0.006,
-"t1": 41.059,
-"raw_t0": 40.274
+"t1": 42.934,
+"raw_t0": 40.274,
+"t0_v1": 40.304
 },
 {
 "i": 118,
 "w": "look",
 "s": 17,
-"t0": 41.059,
+"t0": 43.099,
 "src": "acoustic onset (end of the silent run)",
 "fa": 40.739,
 "asr": [
@@ -1766,29 +1883,31 @@
 41.08
 ],
 "dis": 0.341,
-"t1": 41.179,
-"raw_t0": 41.059
+"t1": 43.229,
+"raw_t0": 41.059,
+"t0_v1": 41.059
 },
 {
 "i": 119,
 "w": "at",
 "s": 17,
-"t0": 41.179,
-"src": "forced alignment (small.en, chunked)",
+"t0": 43.229,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 41.179,
 "asr": [
 41.18,
 41.18
 ],
 "dis": 0.001,
-"t1": 41.299,
-"raw_t0": 41.179
+"t1": 43.339,
+"raw_t0": 41.179,
+"t0_v1": 41.189
 },
 {
 "i": 120,
 "w": "who's",
 "s": 17,
-"t0": 41.299,
+"t0": 43.339,
 "src": "forced alignment (small.en, chunked)",
 "fa": 41.299,
 "asr": [
@@ -1796,14 +1915,15 @@
 41.3
 ],
 "dis": 0.001,
-"t1": 41.559,
-"raw_t0": 41.299
+"t1": 43.599,
+"raw_t0": 41.299,
+"t0_v1": 41.299
 },
 {
 "i": 121,
 "w": "sitting",
 "s": 17,
-"t0": 41.559,
+"t0": 43.599,
 "src": "forced alignment (small.en, chunked)",
 "fa": 41.559,
 "asr": [
@@ -1811,14 +1931,15 @@
 41.56
 ],
 "dis": 0.001,
-"t1": 41.739,
-"raw_t0": 41.559
+"t1": 43.779,
+"raw_t0": 41.559,
+"t0_v1": 41.559
 },
 {
 "i": 122,
 "w": "next",
 "s": 17,
-"t0": 41.739,
+"t0": 43.779,
 "src": "forced alignment (small.en, chunked)",
 "fa": 41.739,
 "asr": [
@@ -1826,29 +1947,31 @@
 41.74
 ],
 "dis": 0.001,
-"t1": 42.019,
-"raw_t0": 41.739
+"t1": 44.069,
+"raw_t0": 41.739,
+"t0_v1": 41.739
 },
 {
 "i": 123,
 "w": "to",
 "s": 17,
-"t0": 42.019,
-"src": "forced alignment (small.en, chunked)",
+"t0": 44.069,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 42.019,
 "asr": [
 42.0,
 42.0
 ],
 "dis": 0.019,
-"t1": 42.239,
-"raw_t0": 42.019
+"t1": 44.279,
+"raw_t0": 42.019,
+"t0_v1": 42.029
 },
 {
 "i": 124,
 "w": "you.",
 "s": 17,
-"t0": 42.239,
+"t0": 44.279,
 "src": "forced alignment (small.en, chunked)",
 "fa": 42.239,
 "asr": [
@@ -1856,14 +1979,15 @@
 42.22
 ],
 "dis": 0.019,
-"t1": 42.44,
-"raw_t0": 42.239
+"t1": 44.48,
+"raw_t0": 42.239,
+"t0_v1": 42.239
 },
 {
 "i": 125,
 "w": "They're",
 "s": 18,
-"t0": 42.865,
+"t0": 44.905,
 "src": "acoustic onset (end of the silent run)",
 "fa": 42.545,
 "asr": [
@@ -1871,14 +1995,15 @@
 42.84
 ],
 "dis": 0.295,
-"t1": 43.065,
-"raw_t0": 42.865
+"t1": 45.105,
+"raw_t0": 42.865,
+"t0_v1": 42.865
 },
 {
 "i": 126,
 "w": "already",
 "s": 18,
-"t0": 43.065,
+"t0": 45.105,
 "src": "forced alignment (small.en, chunked)",
 "fa": 43.065,
 "asr": [
@@ -1886,44 +2011,47 @@
 43.02
 ],
 "dis": 0.045,
-"t1": 43.425,
-"raw_t0": 43.065
+"t1": 45.535,
+"raw_t0": 43.065,
+"t0_v1": 43.065
 },
 {
 "i": 127,
 "w": "writing",
 "s": 18,
-"t0": 43.425,
-"src": "forced alignment (small.en, chunked)",
+"t0": 45.535,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 43.425,
 "asr": [
 43.44,
 43.44
 ],
 "dis": 0.015,
-"t1": 43.845,
-"raw_t0": 43.425
+"t1": 45.955,
+"raw_t0": 43.425,
+"t0_v1": 43.495
 },
 {
 "i": 128,
 "w": "it.",
 "s": 18,
-"t0": 43.845,
-"src": "forced alignment (small.en, chunked)",
+"t0": 45.955,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 43.845,
 "asr": [
 43.8,
 43.82
 ],
 "dis": 0.045,
-"t1": 44.11,
-"raw_t0": 43.845
+"t1": 46.15,
+"raw_t0": 43.845,
+"t0_v1": 43.915
 },
 {
 "i": 129,
 "w": "Pick",
 "s": 19,
-"t0": 44.525,
+"t0": 46.565,
 "src": "acoustic onset (end of the silent run)",
 "fa": 44.205,
 "asr": [
@@ -1931,14 +2059,15 @@
 44.56
 ],
 "dis": 0.355,
-"t1": 44.693,
-"raw_t0": 44.525
+"t1": 46.733,
+"raw_t0": 44.525,
+"t0_v1": 44.525
 },
 {
 "i": 130,
 "w": "the",
 "s": 19,
-"t0": 44.693,
+"t0": 46.733,
 "src": "aligner, then moved to the acoustic onset after a dip (+28 ms)",
 "fa": 44.665,
 "asr": [
@@ -1946,14 +2075,15 @@
 44.66
 ],
 "dis": 0.005,
-"t1": 44.865,
-"raw_t0": 44.665
+"t1": 46.905,
+"raw_t0": 44.665,
+"t0_v1": 44.693
 },
 {
 "i": 131,
 "w": "ones",
 "s": 19,
-"t0": 44.865,
+"t0": 46.905,
 "src": "forced alignment (small.en, chunked)",
 "fa": 44.865,
 "asr": [
@@ -1961,14 +2091,15 @@
 44.88
 ],
 "dis": 0.015,
-"t1": 45.085,
-"raw_t0": 44.865
+"t1": 47.125,
+"raw_t0": 44.865,
+"t0_v1": 44.865
 },
 {
 "i": 132,
 "w": "who",
 "s": 19,
-"t0": 45.085,
+"t0": 47.125,
 "src": "forced alignment (small.en, chunked)",
 "fa": 45.085,
 "asr": [
@@ -1976,14 +2107,15 @@
 45.1
 ],
 "dis": 0.015,
-"t1": 45.38,
-"raw_t0": 45.085
+"t1": 47.42,
+"raw_t0": 45.085,
+"t0_v1": 45.085
 },
 {
 "i": 133,
 "w": "teach",
 "s": 19,
-"t0": 45.38,
+"t0": 47.42,
 "src": "aligner, then moved to the acoustic onset after a dip (+35 ms)",
 "fa": 45.345,
 "asr": [
@@ -1991,29 +2123,31 @@
 45.34
 ],
 "dis": 0.025,
-"t1": 45.605,
-"raw_t0": 45.345
+"t1": 47.705,
+"raw_t0": 45.345,
+"t0_v1": 45.38
 },
 {
 "i": 134,
 "w": "you",
 "s": 19,
-"t0": 45.605,
-"src": "forced alignment (small.en, chunked)",
+"t0": 47.705,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 45.605,
 "asr": [
 45.6,
 45.6
 ],
 "dis": 0.005,
-"t1": 45.825,
-"raw_t0": 45.605
+"t1": 47.865,
+"raw_t0": 45.605,
+"t0_v1": 45.665
 },
 {
 "i": 135,
 "w": "something.",
 "s": 19,
-"t0": 45.825,
+"t0": 47.865,
 "src": "forced alignment (small.en, chunked)",
 "fa": 45.825,
 "asr": [
@@ -2021,14 +2155,15 @@
 45.82
 ],
 "dis": 0.015,
-"t1": 46.31,
-"raw_t0": 45.825
+"t1": 48.35,
+"raw_t0": 45.825,
+"t0_v1": 45.825
 },
 {
 "i": 136,
 "w": "Because",
 "s": 20,
-"t0": 46.687,
+"t0": 48.727,
 "src": "acoustic onset (end of the silent run)",
 "fa": 46.367,
 "asr": [
@@ -2036,14 +2171,15 @@
 46.52
 ],
 "dis": 0.173,
-"t1": 46.867,
-"raw_t0": 46.687
+"t1": 48.907,
+"raw_t0": 46.687,
+"t0_v1": 46.687
 },
 {
 "i": 137,
 "w": "you're",
 "s": 20,
-"t0": 46.867,
+"t0": 48.907,
 "src": "forced alignment (small.en, chunked)",
 "fa": 46.867,
 "asr": [
@@ -2051,14 +2187,15 @@
 46.88
 ],
 "dis": 0.013,
-"t1": 47.087,
-"raw_t0": 46.867
+"t1": 49.127,
+"raw_t0": 46.867,
+"t0_v1": 46.867
 },
 {
 "i": 138,
 "w": "not",
 "s": 20,
-"t0": 47.087,
+"t0": 49.127,
 "src": "forced alignment (small.en, chunked)",
 "fa": 47.087,
 "asr": [
@@ -2066,29 +2203,31 @@
 47.08
 ],
 "dis": 0.007,
-"t1": 47.187,
-"raw_t0": 47.087
+"t1": 49.237,
+"raw_t0": 47.087,
+"t0_v1": 47.087
 },
 {
 "i": 139,
 "w": "only",
 "s": 20,
-"t0": 47.187,
-"src": "forced alignment (small.en, chunked)",
+"t0": 49.237,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 47.187,
 "asr": [
 47.2,
 47.2
 ],
 "dis": 0.013,
-"t1": 47.536,
-"raw_t0": 47.187
+"t1": 49.576,
+"raw_t0": 47.187,
+"t0_v1": 47.197
 },
 {
 "i": 140,
 "w": "picking",
 "s": 20,
-"t0": 47.536,
+"t0": 49.576,
 "src": "aligner, then moved to the acoustic onset after a dip (+69 ms)",
 "fa": 47.467,
 "asr": [
@@ -2096,14 +2235,15 @@
 47.46
 ],
 "dis": 0.013,
-"t1": 47.684,
-"raw_t0": 47.467
+"t1": 49.724,
+"raw_t0": 47.467,
+"t0_v1": 47.536
 },
 {
 "i": 141,
 "w": "company,",
 "s": 20,
-"t0": 47.684,
+"t0": 49.724,
 "src": "aligner, then moved to the acoustic onset after a dip (-23 ms)",
 "fa": 47.707,
 "asr": [
@@ -2111,14 +2251,15 @@
 47.72
 ],
 "dis": 0.033,
-"t1": 48.39,
-"raw_t0": 47.707
+"t1": 50.43,
+"raw_t0": 47.707,
+"t0_v1": 47.684
 },
 {
 "i": 142,
 "w": "you're",
 "s": 20,
-"t0": 48.766,
+"t0": 50.806,
 "src": "acoustic onset (end of the silent run)",
 "fa": 48.446,
 "asr": [
@@ -2126,14 +2267,15 @@
 48.76
 ],
 "dis": 0.314,
-"t1": 48.962,
-"raw_t0": 48.766
+"t1": 51.002,
+"raw_t0": 48.766,
+"t0_v1": 48.766
 },
 {
 "i": 143,
 "w": "picking",
 "s": 20,
-"t0": 48.962,
+"t0": 51.002,
 "src": "aligner, then moved to the acoustic onset after a dip (+16 ms)",
 "fa": 48.946,
 "asr": [
@@ -2141,14 +2283,15 @@
 48.98
 ],
 "dis": 0.034,
-"t1": 49.186,
-"raw_t0": 48.946
+"t1": 51.226,
+"raw_t0": 48.946,
+"t0_v1": 48.962
 },
 {
 "i": 144,
 "w": "who",
 "s": 20,
-"t0": 49.186,
+"t0": 51.226,
 "src": "forced alignment (small.en, chunked)",
 "fa": 49.186,
 "asr": [
@@ -2156,14 +2299,15 @@
 49.22
 ],
 "dis": 0.034,
-"t1": 49.566,
-"raw_t0": 49.186
+"t1": 51.606,
+"raw_t0": 49.186,
+"t0_v1": 49.186
 },
 {
 "i": 145,
 "w": "you",
 "s": 20,
-"t0": 49.566,
+"t0": 51.606,
 "src": "forced alignment (small.en, chunked)",
 "fa": 49.566,
 "asr": [
@@ -2171,14 +2315,15 @@
 49.56
 ],
 "dis": 0.006,
-"t1": 49.84,
-"raw_t0": 49.566
+"t1": 51.88,
+"raw_t0": 49.566,
+"t0_v1": 49.566
 },
 {
 "i": 146,
 "w": "turn",
 "s": 20,
-"t0": 49.84,
+"t0": 51.88,
 "src": "aligner, then moved to the acoustic onset after a dip (+54 ms)",
 "fa": 49.786,
 "asr": [
@@ -2186,14 +2331,15 @@
 49.82
 ],
 "dis": 0.034,
-"t1": 50.066,
-"raw_t0": 49.786
+"t1": 52.106,
+"raw_t0": 49.786,
+"t0_v1": 49.84
 },
 {
 "i": 147,
 "w": "into.",
 "s": 20,
-"t0": 50.066,
+"t0": 52.106,
 "src": "forced alignment (small.en, chunked)",
 "fa": 50.066,
 "asr": [
@@ -2201,14 +2347,15 @@
 50.06
 ],
 "dis": 0.006,
-"t1": 50.58,
-"raw_t0": 50.066
+"t1": 52.62,
+"raw_t0": 50.066,
+"t0_v1": 50.066
 },
 {
 "i": 148,
 "w": "Follow",
 "s": 21,
-"t0": 51.131,
+"t0": 53.171,
 "src": "acoustic onset (end of the silent run)",
 "fa": 50.811,
 "asr": [
@@ -2216,29 +2363,31 @@
 51.06
 ],
 "dis": 0.329,
-"t1": 51.491,
-"raw_t0": 51.131
+"t1": 53.635,
+"raw_t0": 51.131,
+"t0_v1": 51.131
 },
 {
 "i": 149,
 "w": "UNLEARN",
 "s": 21,
-"t0": 51.491,
-"src": "forced alignment (small.en, chunked)",
+"t0": 53.635,
+"src": "set by hand on the spectrogram",
 "fa": 51.491,
 "asr": [
 51.66,
 51.48
 ],
 "dis": 0.169,
-"t1": 52.191,
-"raw_t0": 51.491
+"t1": 54.231,
+"raw_t0": 51.491,
+"t0_v1": 51.595
 },
 {
 "i": 150,
 "w": "for",
 "s": 21,
-"t0": 52.191,
+"t0": 54.231,
 "src": "forced alignment (small.en, chunked)",
 "fa": 52.191,
 "asr": [
@@ -2246,14 +2395,15 @@
 52.06
 ],
 "dis": 0.131,
-"t1": 52.391,
-"raw_t0": 52.191
+"t1": 54.431,
+"raw_t0": 52.191,
+"t0_v1": 52.191
 },
 {
 "i": 151,
 "w": "more",
 "s": 21,
-"t0": 52.391,
+"t0": 54.431,
 "src": "forced alignment (small.en, chunked)",
 "fa": 52.391,
 "asr": [
@@ -2261,29 +2411,31 @@
 52.4
 ],
 "dis": 0.009,
-"t1": 52.571,
-"raw_t0": 52.391
+"t1": 54.641,
+"raw_t0": 52.391,
+"t0_v1": 52.391
 },
 {
 "i": 152,
 "w": "like",
 "s": 21,
-"t0": 52.571,
-"src": "forced alignment (small.en, chunked)",
+"t0": 54.641,
+"src": "front-cut test (first clean clip - 10 ms), onset refined",
 "fa": 52.571,
 "asr": [
 52.58,
 52.58
 ],
 "dis": 0.009,
-"t1": 52.84,
-"raw_t0": 52.571
+"t1": 54.88,
+"raw_t0": 52.571,
+"t0_v1": 52.601
 },
 {
 "i": 153,
 "w": "this.",
 "s": 21,
-"t0": 52.84,
+"t0": 54.88,
 "src": "aligner, then moved to the acoustic onset after a dip (+9 ms)",
 "fa": 52.831,
 "asr": [
@@ -2291,7 +2443,8 @@
 52.84
 ],
 "dis": 0.009,
-"t1": 53.3,
-"raw_t0": 52.831
+"t1": 55.34,
+"raw_t0": 52.831,
+"t0_v1": 52.84
 }
 ]

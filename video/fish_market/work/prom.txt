@@ -1,0 +1,153 @@
+  1 s1  Stand         1.62   -9.2 dB   200 Hz 0.34 s *
+  2 s1  in            3.12   -8.3 dB   241 Hz 0.18 s *
+  3 s1  a            -1.99   -9.9 dB   157 Hz 0.14 s 
+  4 s1  fish         -0.45   -8.6 dB   131 Hz 0.20 s 
+  5 s1  market        0.61   -9.1 dB   158 Hz 0.36 s 
+  6 s1  from         -1.96  -10.3 dB   155 Hz 0.26 s 
+  7 s1  morning       1.36   -8.8 dB   157 Hz 0.41 s 
+  8 s1  to           -2.42   -9.7 dB   119 Hz 0.21 s 
+  9 s1  night.        0.08  -10.1 dB   163 Hz 0.48 s 
+ 10 s2  Don't         0.51  -11.9 dB   142 Hz 0.30 s 
+ 11 s2  touch         0.02   -8.9 dB   116 Hz 0.21 s 
+ 12 s2  a            -2.07  -13.0 dB  None Hz 0.11 s 
+ 13 s2  thing.        1.54  -10.3 dB  None Hz 0.52 s *
+ 14 s3  You'll       -1.02  -11.6 dB    96 Hz 0.22 s 
+ 15 s3  still         1.93   -9.4 dB   157 Hz 0.23 s *
+ 16 s3  take          0.11  -10.6 dB  None Hz 0.17 s 
+ 17 s3  the          -1.41  -13.0 dB  None Hz 0.11 s 
+ 18 s3  stink         2.53  -10.3 dB   148 Hz 0.33 s *
+ 19 s3  home         -1.41  -11.8 dB   103 Hz 0.17 s 
+ 20 s3  with          1.44  -10.9 dB   167 Hz 0.20 s 
+ 21 s3  you.         -2.16  -19.8 dB  None Hz 0.24 s 
+ 22 s4  Now           1.99   -7.4 dB   214 Hz 0.19 s *
+ 23 s4  do            1.34   -9.0 dB   242 Hz 0.13 s 
+ 24 s4  the           0.80   -8.4 dB   193 Hz 0.18 s 
+ 25 s4  same         -1.61  -10.5 dB   131 Hz 0.23 s 
+ 26 s4  in           -1.76  -10.4 dB   123 Hz 0.23 s 
+ 27 s4  a            -2.77  -12.9 dB  None Hz 0.10 s 
+ 28 s4  perfume       2.01   -7.9 dB   172 Hz 0.43 s *
+ 29 s4  shop.         0.01  -10.3 dB   135 Hz 0.48 s 
+ 30 s5  Keep          1.22   -8.2 dB   178 Hz 0.20 s 
+ 31 s5  your          0.35   -8.9 dB   190 Hz 0.12 s 
+ 32 s5  wallet        0.20  -10.3 dB   148 Hz 0.41 s 
+ 33 s5  closed       -1.47  -10.9 dB    86 Hz 0.39 s 
+ 34 s5  all           0.88  -11.5 dB   260 Hz 0.39 s 
+ 35 s5  day.         -1.18  -10.7 dB    85 Hz 0.42 s 
+ 36 s6  People        2.93   -8.3 dB   242 Hz 0.20 s *
+ 37 s6  will         -1.49  -10.0 dB   104 Hz 0.18 s 
+ 38 s6  still         2.00   -8.5 dB   182 Hz 0.28 s *
+ 39 s6  ask          -0.88  -11.3 dB  None Hz 0.32 s 
+ 40 s6  what         -1.78   -9.7 dB    90 Hz 0.14 s 
+ 41 s6  you're       -1.56  -11.2 dB   155 Hz 0.18 s 
+ 42 s6  wearing.      0.77  -10.3 dB   137 Hz 0.49 s 
+ 43 s7  You           0.17   -8.5 dB   198 Hz 0.13 s 
+ 44 s7  didn't        2.39   -8.6 dB   250 Hz 0.39 s *
+ 45 s7  choose        0.36   -8.8 dB   158 Hz 0.36 s 
+ 46 s7  either       -3.04  -11.6 dB   105 Hz 0.35 s 
+ 47 s7  smell.        0.12   -9.2 dB   105 Hz 0.55 s 
+ 48 s8  The          -1.29  -10.7 dB    95 Hz 0.11 s 
+ 49 s8  room          3.84   -9.7 dB   158 Hz 0.45 s *
+ 50 s8  chose        -1.34  -11.5 dB    85 Hz 0.23 s 
+ 51 s8  it           -0.31  -11.0 dB  None Hz 0.17 s 
+ 52 s8  for           1.06  -10.2 dB   126 Hz 0.25 s 
+ 53 s8  you.         -1.97  -14.4 dB  None Hz 0.26 s 
+ 54 s9  And           1.09  -10.1 dB   168 Hz 0.10 s 
+ 55 s9  your         -2.51  -11.4 dB    83 Hz 0.12 s 
+ 56 s9  friends       0.96   -9.4 dB    99 Hz 0.38 s 
+ 57 s9  are           0.12  -11.1 dB   117 Hz 0.40 s 
+ 58 s9  a            -3.00  -12.8 dB   108 Hz 0.12 s 
+ 59 s9  room         -0.54  -10.7 dB   119 Hz 0.18 s 
+ 60 s9  too.          3.88   -9.3 dB   179 Hz 0.46 s *
+ 61 s10 Sit           1.28   -8.6 dB   232 Hz 0.20 s 
+ 62 s10 with          2.62   -8.1 dB   286 Hz 0.16 s *
+ 63 s10 three         0.62   -8.8 dB   143 Hz 0.41 s 
+ 64 s10 people       -0.77   -8.9 dB   112 Hz 0.27 s 
+ 65 s10 who          -2.28   -9.8 dB   104 Hz 0.23 s 
+ 66 s10 complain      1.01   -9.3 dB   163 Hz 0.53 s 
+ 67 s10 all          -2.40  -10.8 dB   133 Hz 0.35 s 
+ 68 s10 day.         -0.08   -9.6 dB   126 Hz 0.51 s 
+ 69 s11 And          -0.79  -11.0 dB  None Hz 0.14 s 
+ 70 s11 soon         -0.09  -10.2 dB   134 Hz 0.26 s 
+ 71 s11 there         0.66   -9.8 dB   180 Hz 0.24 s 
+ 72 s11 are          -3.56  -13.1 dB   103 Hz 0.12 s 
+ 73 s11 four.         3.76   -9.6 dB   320 Hz 0.46 s *
+ 74 s12 Sit           1.30   -8.1 dB   157 Hz 0.21 s 
+ 75 s12 with         -0.25   -9.0 dB   136 Hz 0.14 s 
+ 76 s12 three        -0.03   -9.0 dB   127 Hz 0.34 s 
+ 77 s12 people       -0.37   -8.5 dB   113 Hz 0.24 s 
+ 78 s12 who          -2.49  -10.4 dB    99 Hz 0.18 s 
+ 79 s12 are          -2.91  -12.6 dB  None Hz 0.10 s 
+ 80 s12 building      2.31   -8.8 dB   193 Hz 0.32 s *
+ 81 s12 something.    2.45   -9.4 dB   158 Hz 0.94 s *
+ 82 s13 And          -1.87   -8.7 dB    80 Hz 0.10 s 
+ 83 s13 one           0.15   -9.8 dB   199 Hz 0.20 s 
+ 84 s13 day           2.30   -8.7 dB   204 Hz 0.30 s *
+ 85 s13 you           0.90   -8.9 dB   146 Hz 0.39 s 
+ 86 s13 catch        -0.34   -9.7 dB   182 Hz 0.18 s 
+ 87 s13 yourself      1.17   -9.9 dB   183 Hz 0.58 s 
+ 88 s13 building     -2.15  -10.6 dB   137 Hz 0.34 s 
+ 89 s13 too.         -0.17  -10.2 dB   154 Hz 0.53 s 
+ 90 s14 You           0.71   -7.5 dB   128 Hz 0.15 s 
+ 91 s14 pick          1.53   -7.6 dB   195 Hz 0.16 s *
+ 92 s14 up            0.34   -8.9 dB   200 Hz 0.12 s 
+ 93 s14 how          -1.75  -10.6 dB   128 Hz 0.19 s 
+ 94 s14 they         -2.20  -11.0 dB   121 Hz 0.18 s 
+ 95 s14 talk,         2.23  -10.5 dB   340 Hz 0.57 s *
+ 96 s14 how          -1.77   -9.9 dB    98 Hz 0.12 s 
+ 97 s14 they         -1.60  -10.0 dB   110 Hz 0.14 s 
+ 98 s14 work,         0.44  -10.2 dB   118 Hz 0.81 s 
+ 99 s14 what         -0.09   -8.9 dB   153 Hz 0.17 s 
+100 s14 they          0.84   -8.0 dB   177 Hz 0.11 s 
+101 s14 believe       0.00   -9.3 dB   131 Hz 0.39 s 
+102 s14 is            2.08  -10.0 dB   357 Hz 0.32 s *
+103 s14 possible.    -0.76  -11.4 dB   144 Hz 0.66 s 
+104 s15 Nobody        0.99   -8.6 dB   296 Hz 0.25 s 
+105 s15 forces        0.36   -9.5 dB   206 Hz 0.41 s 
+106 s15 you.         -1.35  -14.4 dB  None Hz 0.34 s 
+107 s16 It            0.19  -10.0 dB  None Hz 0.12 s 
+108 s16 just         -2.81  -10.6 dB   142 Hz 0.20 s 
+109 s16 sticks.       2.62  -10.0 dB   182 Hz 0.85 s *
+110 s17 So           -0.22   -9.1 dB   144 Hz 0.14 s 
+111 s17 before        0.62   -8.6 dB   132 Hz 0.33 s 
+112 s17 you           1.36   -8.9 dB   228 Hz 0.15 s 
+113 s17 plan          0.12   -9.6 dB   126 Hz 0.33 s 
+114 s17 your         -1.92  -11.4 dB   107 Hz 0.11 s 
+115 s17 next          0.52  -10.3 dB   178 Hz 0.28 s 
+116 s17 five         -1.87  -12.7 dB    88 Hz 0.31 s 
+117 s17 years,        1.85  -11.6 dB  None Hz 0.76 s *
+118 s17 look          0.43   -8.2 dB   165 Hz 0.13 s 
+119 s17 at            2.32   -8.4 dB   281 Hz 0.11 s *
+120 s17 who's         2.07   -8.4 dB   229 Hz 0.26 s *
+121 s17 sitting      -0.25   -9.4 dB   141 Hz 0.18 s 
+122 s17 next         -0.94  -10.6 dB   100 Hz 0.29 s 
+123 s17 to           -0.69  -11.8 dB  None Hz 0.21 s 
+124 s17 you.         -3.39  -18.6 dB  None Hz 0.20 s 
+125 s18 They're       1.11  -11.0 dB   132 Hz 0.20 s 
+126 s18 already       1.31  -10.5 dB   116 Hz 0.43 s 
+127 s18 writing       0.03  -10.9 dB   102 Hz 0.42 s 
+128 s18 it.          -2.45  -22.6 dB  None Hz 0.20 s 
+129 s19 Pick          1.95   -7.7 dB   193 Hz 0.17 s *
+130 s19 the           1.80   -8.2 dB   199 Hz 0.17 s *
+131 s19 ones         -1.19  -10.7 dB   134 Hz 0.22 s 
+132 s19 who          -0.74   -9.8 dB   108 Hz 0.29 s 
+133 s19 teach        -0.28   -8.9 dB   102 Hz 0.28 s 
+134 s19 you          -1.66  -11.2 dB  None Hz 0.16 s 
+135 s19 something.    0.12  -11.7 dB  None Hz 0.48 s 
+136 s20 Because       0.66   -8.2 dB   121 Hz 0.18 s 
+137 s20 you're        2.32   -9.3 dB   211 Hz 0.22 s *
+138 s20 not          -2.85  -11.1 dB   125 Hz 0.11 s 
+139 s20 only          1.30   -9.4 dB   167 Hz 0.34 s 
+140 s20 picking      -1.41  -10.4 dB  None Hz 0.15 s 
+141 s20 company,      2.57   -9.7 dB   167 Hz 0.71 s *
+142 s20 you're        0.44   -9.2 dB   151 Hz 0.20 s 
+143 s20 picking       0.80   -8.8 dB   144 Hz 0.22 s 
+144 s20 who           0.89   -9.3 dB   142 Hz 0.38 s 
+145 s20 you          -1.12   -9.4 dB    98 Hz 0.27 s 
+146 s20 turn         -3.40  -11.1 dB    91 Hz 0.23 s 
+147 s20 into.        -0.22  -10.8 dB   142 Hz 0.51 s 
+148 s21 Follow        2.60   -8.8 dB   195 Hz 0.46 s *
+149 s21 UNLEARN       1.16   -9.7 dB   139 Hz 0.60 s 
+150 s21 for           0.05  -11.1 dB   186 Hz 0.20 s 
+151 s21 more         -1.48   -9.8 dB   111 Hz 0.21 s 
+152 s21 like         -2.60  -15.3 dB  None Hz 0.24 s 
+153 s21 this.         0.26  -11.4 dB  None Hz 0.46 s 

@@ -42,22 +42,23 @@
   ]
  ],
  "voice": [
-  "- Voice **v1 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched; decoded once to work/voice_48k.wav (48 kHz mono).",
+  "- Voice **v2 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched; decoded once to work/voice_48k.wav (48 kHz mono). v1 (four Editor beats, 53.77 s) is kept as work/narration_v1.wav; the word times were measured on v1 and moved to v2 by the exact insert map (work/v1to2.py; cross-correlation at six points: 0 samples lag).",
   "- Raw recording: 52.689 s, -15.1 LUFS (as two-channel), true peak -0.9 dBTP, loudness range 3.5 LU; pauses are gated to digital silence or a -84 to -95 dB floor: no noise reduction needed.",
-  "- Chain (work/clean_chain.txt): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +6 dB, limiter -3 dB -> clean.wav; four room-tone inserts (work/tighten.py) -> tight.wav; second gentle compressor 2.5:1 from -26 dB, +9.8 dB, limiter -3.2 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear** (work/loud.py). No speed change. Cross-correlation tight.wav vs narration.wav: 0 samples lag.",
-  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -2.1 dBTP, loudness range 2.3 LU**.",
-  "- No pause was shortened: the recorded pauses (0.22 to 0.67 s) are already unequal and in proportion, and the lead asked for 52-56 s. Each join below is a 10 ms crossfade into the quietest 60 ms of room tone of that same pause (-89 to -100 dB); no word, syllable or breath was cut. The tail is padded with silence to 0.5 s after the last sound."
+  "- Chain (work/clean_chain.txt): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +6 dB, limiter -3 dB -> clean.wav; ten room-tone inserts (work/tighten.py) -> tight.wav; second gentle compressor 2.5:1 from -26 dB, +9.8 dB, limiter -3.2 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear** (work/loud.py). No speed change.",
+  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -2.1 dBTP, loudness range 2.4 LU**.",
+  "- No pause was shortened and nothing was cut. The Memer's requests P1-P9 (video/fish_market/meme_plan.md section 7) are taken with each sentence gap capped at 0.80 s so the whole runs 55.8 s (the lead's 54-56 s); P10 is the lead's 1.2 s beat after 'sticks.'; P11 (+0.4 s after 'this.') is not taken: the end card is already on from 'Follow' and the file ends 0.5 s after the last sound (no dead tail). Each join is a 10 ms crossfade into a repeated 60 ms of room tone from the quietest point of that same pause; no word, syllable or breath was cut."
  ],
  "method": [
   "- Text = the approved script (21 sentences, 153 words); both small.en transcripts of the locked file (with and without a prompt) match it word for word (one stray 'you.' before 'Follow' in the no-prompt pass, ignored).",
   "- Chunked forced alignment (small.en, faster-whisper find_alignment) between the 24 named pauses (work/chunks_auto.py, chunks.json); the first word of each chunk starts at the end of its silent run.",
-  "- Onsets snapped to the energy rise after a dip (work/snap.py); word ends from fix_ends.py (-50 dB for 80 ms).",
+  "- Onsets snapped to the energy rise after a dip (work/snap.py); word ends from fix_ends.py (-50 dB for 80 ms), then end_trim.py pulls an end back out of any silence over 80 ms under -45 dB.",
   "- Front-cut test on every word 2-153 (lesson 29, work/frontstep.py, step_a.json): the clip is cut at the start + 0, 20, 40 ... 160 ms; the first clip that opens on the word sets the start (minus 10 ms). Then a spectrogram check (work/specs/) of the words flagged by the breath/quiet scan (work/scan.py): 33 closed, 82 And, 107 It, 148 Follow, 149 UNLEARN, 153 this.",
-  "- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early."
+  "- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early.",
+  "- All of the above was measured on voice v1 (narration_v1.wav), then every time was moved to v2 by the insert map (work/v1to2.py, exact: inserts sit only in gaps); word ends were re-measured on v2."
  ],
  "listen": [
-  "- The four inserted beats (after 'for you.', 'four.', 'building too.', 'sticks.'): do they sound like natural breaths, or like held silence? The room tone there is near digital silence, so a dead-air feel is the risk.",
-  "- Any click or thump at the four joins (10 ms crossfades in room tone).",
+  "- The ten inserted pauses (table above), most of all the 1.2 s beat after 'sticks.' and P2 after 'thing.' (inserted before a breath, in -70 dB tail, not room tone) and P7 after 'day.' (-76 dB): natural, or held dead air?",
+  "- Any click or thump at the ten joins (10 ms crossfades).",
   "- Sibilance on 'stink', 'still', 'sticks', 'sitting' after the de-esser and two compressors: harsh or lisping?",
   "- Overall tone after +16 dB of compression and gain: pumping, or breaths too loud in the pauses?",
   "- 'UNLEARN' in the call to action: the timing puts it at the clear break after 'Follow'; confirm the caption lands on it.",

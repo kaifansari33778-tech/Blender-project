@@ -8,16 +8,19 @@ NOSNAP=re.compile(r"^(\"?[aeiouAEIOU]|st|sp|sk)",re.I)
 try: MAN=json.load(open("manual.json"))
 except Exception: MAN={}
 n=0
+EXACT={1,82,149}   # fish_market: hand-set on the spectrogram, no re-snap (82's click at 27.555 pulled it back)
 LASTS={ws[-1] for ws in json.load(open("chunks.json"))["ch_words"]}
 for k,w in enumerate(W):
     w["raw_t0"]=w["t0"]
     if str(w["i"]) in MAN: 
-        e=MAN[str(w["i"])]; a=max(0,int((e-0.03)*1000)); b=int((e+0.03)*1000); m=a+int(np.argmin(env[a:b]))
+        e=MAN[str(w["i"])]
+        if w["i"] in EXACT: w["t0"]=round(e,3); w["src"]="set by hand on the spectrogram"; continue
+        a=max(0,int((e-0.03)*1000)); b=int((e+0.03)*1000); m=a+int(np.argmin(env[a:b]))
         if env[m]<=-42 and env[m:m+60].max()-env[m]>=18:
             j=m
             while j<m+60 and env[j]<env[m]+12: j+=1
             if abs(j/1000-e)<=0.035: e=j/1000
-        w["t0"]=round(e,3); w["src"]="set by hand on the spectrogram"; continue
+        w["t0"]=round(e,3); w["src"]="front-cut test (first clean clip - 10 ms), onset refined"; continue
     if w["src"].startswith("acoustic"): continue
     if NOSNAP.match(w["w"].strip('"')): continue
     e=w["t0"]; a=int((e-0.03)*1000); b=int((e+0.07)*1000)
