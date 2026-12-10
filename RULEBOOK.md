@@ -952,3 +952,12 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Camera tilts can run off the drawn set and leave black bands: over-scan or scale-tilt, and run a black-rows scan before reporting.
 - Every shot needs a face (person or animal); one palette for a shared room across all artists.
 - Whole style + agents packed as skill `unlearn-depthlight-team` (zip in project root); rebuild it after a video changes the pipeline.
+
+## crow_resentment (2026-12-10) - lessons
+- First video built on Linux (cloud): fonts resolve through agents/artist/kit/doodle.py to the project's fonts/ stand-ins (Montserrat Black for ariblk/ARLRDBD, Liberation for arial); faster-whisper needs Hugging Face hosts allowed and HF_HUB_DISABLE_XET=1.
+- A fable with a sincere moral: 12 acted gags, all before the tonal turn ("Every day it got thinner"); a 1.2 s beat after "revenge" marks the turn; the death is a cut to a new drawing. Loudness range 3.2 LU comes from that beat - accepted.
+- A warm grade turns a black bird brown: mix the painted colours back inside the animal's mask after the grade (`keep=` .7-.85), only where nothing covers it (else feet paint over snow).
+- Backlit animals from behind read as faceless silhouettes: turn the head to profile/3-4 and add a front-side fill, eye catchlight and brow rim.
+- Snow and night skies fail the flat gate easily: wind ridges with lit face + cold lee shadow, mottle, contact shadows; gate the rendered part, not the preview.
+- Day/night time-lapses can flash: keep the night above ~45% of day brightness (fit in linear light).
+- Container restarts kill background agents: commit every 20 min, and resume agents with "continue where you left off".
