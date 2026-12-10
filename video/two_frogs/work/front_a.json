@@ -1,0 +1,1088 @@
+{
+"2": {
+"+0.00": [
+"exact",
+"Frogs were ho-"
+],
+"-0.03": [
+"exact",
+"Frogs were hot."
+]
+},
+"3": {
+"+0.00": [
+"exact",
+"We're hopping through the"
+],
+"-0.03": [
+"exact",
+"We're hopping through the"
+]
+},
+"4": {
+"+0.00": [
+"exact",
+"Hopping through the fork."
+],
+"-0.03": [
+"frag",
+"or hopping through the forest."
+]
+},
+"5": {
+"+0.00": [
+"exact",
+"through the forest."
+],
+"-0.03": [
+"exact",
+"through the forest."
+]
+},
+"6": {
+"+0.00": [
+"exact",
+"The forest."
+],
+"-0.03": [
+"frag",
+"through the forest."
+]
+},
+"7": {
+"+0.00": [
+"exact",
+"Forest."
+],
+"-0.03": [
+"exact",
+"Forest."
+]
+},
+"8": {
+"+0.00": [
+"exact",
+"and fell into it."
+],
+"-0.03": [
+"exact",
+"and fell into it."
+]
+},
+"9": {
+"+0.00": [
+"exact",
+"fell into it."
+],
+"-0.03": [
+"frag",
+"and fell into it."
+]
+},
+"10": {
+"+0.00": [
+"frag",
+"all into a deep..."
+],
+"+0.03": [
+"exact",
+"into a deep"
+]
+},
+"11": {
+"+0.00": [
+"frag",
+"to a deep pit."
+],
+"+0.03": [
+"exact",
+"A deep pit."
+]
+},
+"12": {
+"+0.00": [
+"exact",
+"Deep Pit."
+],
+"-0.03": [
+"exact",
+"Deep Pit."
+]
+},
+"13": {
+"+0.00": [
+"frag",
+"The Pit."
+],
+"+0.03": [
+"exact",
+"Pit."
+]
+},
+"14": {
+"+0.00": [
+"exact",
+"The other frogs ran"
+],
+"-0.03": [
+"exact",
+"The other frogs ran"
+]
+},
+"15": {
+"+0.00": [
+"frag",
+"The other frogs rent."
+],
+"+0.03": [
+"exact",
+"other frogs ran to"
+]
+},
+"16": {
+"+0.00": [
+"exact",
+"frogs ran to the"
+],
+"-0.03": [
+"exact",
+"Frogs ran to the."
+]
+},
+"17": {
+"+0.00": [
+"exact",
+"ran to the edge"
+],
+"-0.03": [
+"exact",
+"ran to the edge."
+]
+},
+"18": {
+"+0.00": [
+"miss",
+"into the edge and look"
+]
+},
+"19": {
+"+0.00": [
+"exact",
+"the edge and look down."
+],
+"-0.03": [
+"frag",
+"to the edge and look down."
+]
+},
+"20": {
+"+0.00": [
+"exact",
+"edge and look down."
+],
+"-0.03": [
+"frag",
+"the edge and look down."
+]
+},
+"21": {
+"+0.00": [
+"exact",
+"and look down."
+],
+"-0.03": [
+"exact",
+"and look down."
+]
+},
+"22": {
+"+0.00": [
+"exact",
+"Look down."
+],
+"-0.03": [
+"exact",
+"Look down."
+]
+},
+"23": {
+"+0.00": [
+"exact",
+"Down."
+],
+"-0.03": [
+"exact",
+"Down."
+]
+},
+"24": {
+"+0.00": [
+"exact",
+"It was deep."
+],
+"-0.03": [
+"exact",
+"It was deep."
+]
+},
+"25": {
+"+0.00": [
+"exact",
+"was deep."
+],
+"-0.03": [
+"frag",
+"It was deep."
+]
+},
+"26": {
+"+0.00": [
+"frag",
+"It's deep."
+],
+"+0.03": [
+"exact",
+"Deep."
+]
+},
+"27": {
+"+0.00": [
+"exact",
+"Way too deep."
+],
+"-0.03": [
+"exact",
+"Way too deep."
+]
+},
+"28": {
+"+0.00": [
+"frag",
+"Be too deep."
+],
+"+0.03": [
+"frag",
+"Be too deep."
+],
+"+0.06": [
+"frag",
+"Be too deep."
+],
+"+0.09": [
+"frag",
+"Be too deep."
+],
+"+0.12": [
+"exact",
+"Too deep."
+]
+},
+"29": {
+"+0.00": [
+"exact",
+"Deep."
+],
+"-0.03": [
+"exact",
+"Deep."
+]
+},
+"30": {
+"+0.00": [
+"exact",
+"And they started shouting."
+],
+"-0.03": [
+"exact",
+"And they started shouting."
+]
+},
+"31": {
+"+0.00": [
+"exact",
+"They started shouting."
+],
+"-0.03": [
+"frag",
+"and they started shouting."
+]
+},
+"32": {
+"+0.00": [
+"exact",
+"started shouting."
+],
+"-0.03": [
+"frag",
+"He started shouting."
+]
+},
+"33": {
+"+0.00": [
+"exact",
+"shouting."
+],
+"-0.03": [
+"frag",
+"It's shouting."
+]
+},
+"34": {
+"+0.00": [
+"exact",
+"You'll never get out!"
+],
+"-0.03": [
+"exact",
+"You'll never get out"
+]
+},
+"35": {
+"+0.00": [
+"exact",
+"Never get out!"
+],
+"-0.03": [
+"exact",
+"Never get out!"
+]
+},
+"36": {
+"+0.00": [
+"miss",
+"Forget Out!"
+]
+},
+"37": {
+"+0.00": [
+"exact",
+"Out!"
+],
+"-0.03": [
+"frag",
+"Get out!"
+]
+},
+"38": {
+"+0.00": [
+"exact",
+"Stop trying!"
+],
+"-0.03": [
+"exact",
+"Stop trying!"
+]
+},
+"39": {
+"+0.00": [
+"exact",
+"trying your"
+],
+"-0.03": [
+"exact",
+"trying your"
+]
+},
+"40": {
+"+0.00": [
+"exact",
+"you're wasting your"
+],
+"-0.03": [
+"exact",
+"you're wasting your"
+]
+},
+"41": {
+"+0.00": [
+"exact",
+"Wasting your strength!"
+],
+"-0.03": [
+"exact",
+"Wasting your strength!"
+]
+},
+"42": {
+"+0.00": [
+"frag",
+"In your strength!"
+],
+"+0.03": [
+"exact",
+"your strength!"
+]
+},
+"43": {
+"+0.00": [
+"exact",
+"Strength!"
+],
+"-0.03": [
+"exact",
+"strength!"
+]
+},
+"44": {
+"+0.00": [
+"exact",
+"It's over."
+],
+"-0.03": [
+"exact",
+"It's over."
+]
+},
+"45": {
+"+0.00": [
+"exact",
+"Over, just-"
+],
+"-0.03": [
+"frag",
+"It's over, just"
+]
+},
+"46": {
+"+0.00": [
+"frag",
+"or just give up"
+],
+"+0.03": [
+"exact",
+"Just give up."
+]
+},
+"47": {
+"+0.00": [
+"frag",
+"Just give up."
+],
+"+0.03": [
+"frag",
+"to give up."
+],
+"+0.06": [
+"exact",
+"Give up!"
+]
+},
+"48": {
+"+0.00": [
+"miss",
+"WOOP!"
+]
+},
+"49": {
+"+0.00": [
+"exact",
+"The first frog looked"
+],
+"-0.03": [
+"exact",
+"The first frog looked"
+]
+},
+"50": {
+"+0.00": [
+"exact",
+"first frog looked"
+],
+"-0.03": [
+"exact",
+"first frog looked"
+]
+},
+"51": {
+"+0.00": [
+"miss",
+"Trogg looked up at the"
+]
+},
+"52": {
+"+0.00": [
+"exact",
+"looked up at them."
+],
+"-0.03": [
+"exact",
+"looked up at them."
+]
+},
+"53": {
+"+0.00": [
+"miss",
+"Duppet them."
+]
+},
+"54": {
+"+0.00": [
+"miss",
+"with them."
+]
+},
+"55": {
+"+0.00": [
+"exact",
+"them."
+],
+"-0.03": [
+"exact",
+"them."
+]
+},
+"56": {
+"+0.00": [
+"exact",
+"and believed everything."
+],
+"-0.03": [
+"exact",
+"and believed everything."
+]
+},
+"57": {
+"+0.00": [
+"frag",
+"I believed every"
+],
+"+0.03": [
+"exact",
+"Believed every-"
+]
+},
+"58": {
+"+0.00": [
+"exact",
+"every word."
+],
+"-0.03": [
+"exact",
+"every word."
+]
+},
+"59": {
+"+0.00": [
+"frag",
+"Your word."
+],
+"+0.03": [
+"frag",
+"The Word."
+],
+"+0.06": [
+"exact",
+"Word."
+]
+},
+"60": {
+"+0.00": [
+"exact",
+"He stopped jumping."
+],
+"-0.03": [
+"exact",
+"He stopped jumping."
+]
+},
+"61": {
+"+0.00": [
+"exact",
+"Stop jumping."
+],
+"-0.03": [
+"frag",
+"He stopped jumping."
+]
+},
+"62": {
+"+0.00": [
+"exact",
+"Jumping."
+],
+"-0.03": [
+"exact",
+"Jumping."
+]
+},
+"63": {
+"+0.00": [
+"exact",
+"He sat down in the mud"
+],
+"-0.03": [
+"exact",
+"He sat down in the mud"
+]
+},
+"64": {
+"+0.00": [
+"exact",
+"sat down in the mud"
+],
+"-0.03": [
+"frag",
+"He sat down in the mud."
+]
+},
+"65": {
+"+0.00": [
+"exact",
+"down in the mud."
+],
+"-0.03": [
+"exact",
+"down in the mud."
+]
+},
+"66": {
+"+0.00": [
+"exact",
+"in the mud."
+],
+"-0.03": [
+"frag",
+"Out in the mud."
+]
+},
+"67": {
+"+0.00": [
+"exact",
+"The Mud."
+],
+"-0.03": [
+"exact",
+"The Mud."
+]
+},
+"68": {
+"+0.00": [
+"exact",
+"MUD"
+],
+"-0.03": [
+"exact",
+"MUD"
+]
+},
+"69": {
+"+0.00": [
+"miss",
+"Any closed design."
+]
+},
+"70": {
+"+0.00": [
+"exact",
+"He closed his eyes."
+],
+"-0.03": [
+"exact",
+"He closed his eyes."
+]
+},
+"71": {
+"+0.00": [
+"exact",
+"closed his eyes."
+],
+"-0.03": [
+"exact",
+"closed his eyes."
+]
+},
+"72": {
+"+0.00": [
+"miss",
+"desires."
+]
+},
+"73": {
+"+0.00": [
+"miss",
+"Dies."
+]
+},
+"74": {
+"+0.00": [
+"exact",
+"But the second frog..."
+],
+"-0.03": [
+"exact",
+"But the second frog"
+]
+},
+"75": {
+"+0.00": [
+"exact",
+"The second frog"
+],
+"-0.03": [
+"exact",
+"The second frog"
+]
+},
+"76": {
+"+0.00": [
+"miss",
+"2nd frog kept"
+]
+},
+"77": {
+"+0.00": [
+"exact",
+"Frog kept going."
+],
+"-0.03": [
+"frag",
+"The frog kept going."
+]
+},
+"78": {
+"+0.00": [
+"frag",
+"and kept going."
+],
+"+0.03": [
+"exact",
+"Kept going."
+]
+},
+"79": {
+"+0.00": [
+"exact",
+"Going."
+],
+"-0.03": [
+"exact",
+"Going."
+]
+},
+"80": {
+"+0.00": [
+"exact",
+"He jumped."
+],
+"-0.03": [
+"exact",
+"He jumped."
+]
+},
+"81": {
+"+0.00": [
+"exact",
+"JUMPED"
+],
+"-0.03": [
+"exact",
+"JUMPED"
+]
+},
+"82": {
+"+0.00": [
+"exact",
+"Hit the wall."
+],
+"-0.03": [
+"exact",
+"Hit the wall."
+]
+},
+"83": {
+"+0.00": [
+"exact",
+"The wall fell"
+],
+"-0.03": [
+"exact",
+"The wall fell."
+]
+},
+"84": {
+"+0.00": [
+"exact",
+"Wall fell back"
+],
+"-0.03": [
+"exact",
+"Wall fell down."
+]
+},
+"85": {
+"+0.00": [
+"exact",
+"fell back down."
+],
+"-0.03": [
+"exact",
+"Fell back down."
+]
+},
+"86": {
+"+0.00": [
+"frag",
+"All back down."
+],
+"+0.03": [
+"frag",
+"Pull back down."
+],
+"+0.06": [
+"exact",
+"Back down."
+]
+},
+"87": {
+"+0.00": [
+"exact",
+"Down."
+],
+"-0.03": [
+"exact",
+"Down."
+]
+},
+"88": {
+"+0.00": [
+"exact",
+"He jumped again."
+],
+"-0.03": [
+"exact",
+"He jumped again."
+]
+},
+"89": {
+"+0.00": [
+"exact",
+"jumped again"
+],
+"-0.03": [
+"exact",
+"jumped again"
+]
+},
+"90": {
+"+0.00": [
+"exact",
+"again sli-"
+],
+"-0.03": [
+"exact",
+"again."
+]
+},
+"91": {
+"+0.00": [
+"exact",
+"Slipped."
+],
+"-0.03": [
+"frag",
+"and slipped."
+]
+},
+"92": {
+"+0.00": [
+"exact",
+"landed on his"
+],
+"-0.03": [
+"exact",
+"landed on his"
+]
+},
+"93": {
+"+0.00": [
+"frag",
+"It on his back"
+],
+"+0.03": [
+"frag",
+"It on his back"
+],
+"+0.06": [
+"frag",
+"and on his back."
+],
+"+0.09": [
+"miss",
+"Don is back."
+],
+"+0.12": [
+"exact",
+"on his back."
+]
+},
+"94": {
+"+0.00": [
+"miss",
+"is back."
+]
+},
+"95": {
+"+0.00": [
+"exact",
+"Back."
+],
+"-0.03": [
+"exact",
+"Back."
+]
+},
+"96": {
+"+0.00": [
+"exact",
+"The crowd got la-"
+],
+"-0.03": [
+"exact",
+"The crowd got lo-"
+]
+},
+"97": {
+"+0.00": [
+"exact",
+"Crowd got loud."
+],
+"-0.03": [
+"exact",
+"Crowd got loud."
+]
+},
+"98": {
+"+0.00": [
+"frag",
+"but got louder."
+],
+"+0.03": [
+"frag",
+"but got louder."
+],
+"+0.06": [
+"exact",
+"Got louder"
+]
+},
+"99": {
+"+0.00": [
+"exact",
+"Louder."
+],
+"-0.03": [
+"exact",
+"Louder."
+]
+},
+"100": {
+"+0.00": [
+"exact",
+"Stop! Are you-"
+],
+"-0.03": [
+"exact",
+"stop are you"
+]
+},
+"101": {
+"+0.00": [
+"frag",
+"Stop! Are you stu-"
+],
+"+0.03": [
+"exact",
+"Are you stu-"
+]
+},
+"102": {
+"+0.00": [
+"frag",
+"Are you stupid?"
+],
+"+0.03": [
+"exact",
+"You stupid?"
+]
+},
+"103": {
+"+0.00": [
+"exact",
+"Stupid? It's-"
+],
+"-0.03": [
+"frag",
+"You stupid?"
+]
+},
+"104": {
+"+0.00": [
+"exact",
+"It's impossible"
+],
+"-0.03": [
+"exact",
+"It's impossible"
+]
+},
+"105": {
+"+0.00": [
+"exact",
+"Impossible!"
+],
+"-0.03": [
+"exact",
+"Impossible!"
+]
+},
+"106": {
+"+0.00": [
+"exact",
+"He didn't stop."
+],
+"-0.03": [
+"exact",
+"He didn't stop."
+]
+},
+"107": {
+"+0.00": [
+"exact",
+"didn't stop."
+],
+"-0.03": [
+"exact",
+"Didn't stop."
+]
+},
+"108": {
+"+0.00": [
+"exact",
+"Stop."
+],
+"-0.03": [
+"exact",
+"Stop."
+]
+},
+"109": {
+"+0.00": [
+"exact",
+"He jumped harder."
+],
+"-0.03": [
+"exact",
+"He jumped harder."
+]
+},
+"110": {
+"+0.00": [
+"exact",
+"jumped harder."
+],
+"-0.03": [
+"frag",
+"He jumped harder."
+]
+}
+}

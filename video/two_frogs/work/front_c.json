@@ -1,0 +1,336 @@
+{
+"18": {
+"+0.00": [
+"miss",
+"into the edge and look"
+],
+"+0.03": [
+"miss",
+"into the edge and look"
+],
+"+0.06": [
+"exact",
+"to the edge and looked"
+]
+},
+"36": {
+"+0.00": [
+"miss",
+"Forget Out!"
+],
+"+0.03": [
+"miss",
+"Forget out!"
+],
+"+0.06": [
+"miss",
+"Forget out!"
+],
+"+0.09": [
+"exact",
+"Get out!"
+]
+},
+"48": {
+"+0.00": [
+"miss",
+"V.O.P."
+],
+"+0.03": [
+"exact",
+"up"
+]
+},
+"51": {
+"+0.00": [
+"miss",
+"Trogg looked up at the"
+],
+"+0.03": [
+"exact",
+"Frog looked up at them."
+]
+},
+"53": {
+"+0.00": [
+"miss",
+"Duppet them."
+],
+"+0.03": [
+"miss",
+"Duppet them."
+],
+"+0.06": [
+"miss",
+"Stop at them."
+],
+"+0.09": [
+"exact",
+"Up at them."
+]
+},
+"54": {
+"+0.00": [
+"miss",
+"with them."
+],
+"+0.03": [
+"miss",
+"with them."
+],
+"+0.06": [
+"miss",
+"with them."
+],
+"+0.09": [
+"miss",
+"them."
+],
+"+0.12": [
+"miss",
+"them."
+],
+"+0.15": [
+"miss",
+"them."
+],
+"+0.18": [
+"miss",
+"them."
+],
+"+0.21": [
+"miss",
+""
+]
+},
+"69": {
+"+0.00": [
+"miss",
+"Any closed design."
+],
+"+0.03": [
+"miss",
+"He closed his eyes."
+],
+"+0.06": [
+"miss",
+"He closed his eyes."
+],
+"+0.09": [
+"miss",
+"He closed his eyes."
+],
+"+0.12": [
+"miss",
+"He closed his eyes."
+],
+"+0.15": [
+"miss",
+"closed his eyes."
+],
+"+0.18": [
+"miss",
+"closed his eyes."
+],
+"+0.21": [
+"miss",
+"closed his eyes."
+]
+},
+"72": {
+"+0.00": [
+"miss",
+"desires."
+],
+"+0.03": [
+"miss",
+"desires."
+],
+"+0.06": [
+"exact",
+"his eyes."
+]
+},
+"73": {
+"+0.00": [
+"miss",
+"Dies."
+],
+"+0.03": [
+"miss",
+"Dies."
+],
+"+0.06": [
+"miss",
+"Nice."
+],
+"+0.09": [
+"exact",
+"Eyes."
+]
+},
+"126": {
+"+0.00": [
+"miss",
+"It was once silent."
+],
+"+0.03": [
+"miss",
+"It was once silent."
+],
+"+0.06": [
+"frag",
+"It went silent."
+],
+"+0.09": [
+"frag",
+"It went silent."
+],
+"+0.12": [
+"exact",
+"went silent."
+]
+},
+"147": {
+"+0.00": [
+"miss",
+"into his ears."
+],
+"+0.03": [
+"miss",
+"into his ears."
+],
+"+0.06": [
+"miss",
+"into his ears."
+],
+"+0.09": [
+"exact",
+"to his ears."
+]
+},
+"148": {
+"+0.00": [
+"miss",
+"Wizziers"
+],
+"+0.03": [
+"exact",
+"his ears."
+]
+},
+"149": {
+"+0.00": [
+"miss",
+"Deers."
+],
+"+0.03": [
+"miss",
+"Cheers."
+],
+"+0.06": [
+"miss",
+"Cheers."
+],
+"+0.09": [
+"miss",
+"Cheers."
+],
+"+0.12": [
+"miss",
+"Cheers."
+],
+"+0.15": [
+"miss",
+"Cheers."
+],
+"+0.18": [
+"miss",
+"Peace."
+],
+"+0.21": [
+"miss",
+"Peace."
+]
+},
+"162": {
+"+0.00": [
+"miss",
+"Brem."
+],
+"+0.03": [
+"miss",
+""
+],
+"+0.06": [
+"miss",
+""
+],
+"+0.09": [
+"miss",
+""
+],
+"+0.12": [
+"miss",
+""
+],
+"+0.15": [
+"miss",
+""
+],
+"+0.18": [
+"miss",
+"you"
+],
+"+0.21": [
+"miss",
+"you"
+]
+},
+"165": {
+"+0.00": [
+"miss",
+"Vup?"
+],
+"+0.03": [
+"miss",
+"Wup?"
+],
+"+0.06": [
+"miss",
+"Bup?"
+],
+"+0.09": [
+"miss",
+"Bup?"
+],
+"+0.12": [
+"exact",
+"Up?"
+]
+},
+"183": {
+"+0.00": [
+"miss",
+"Knew it's too deep"
+],
+"+0.03": [
+"miss",
+"knew it's too deep."
+],
+"+0.06": [
+"exact",
+"You it's too deep."
+]
+},
+"196": {
+"+0.00": [
+"miss",
+"for years."
+],
+"+0.03": [
+"exact",
+"years."
+]
+}
+}

@@ -1,0 +1,210 @@
+{
+"lufs": "-14.0 LUFS integrated, true peak -1.8 dBTP, loudness range 3.6 LU (target under 3: the acting itself swings, crowd shouts at about -11 LUFS short-term against the quiet give-up and 'went silent' lines at about -20; two gentle compressors took it from 6.1 to 3.6; more would flatten the performance, so I stopped there)",
+"sections": [
+[
+"The fall",
+1,
+1
+],
+[
+"The crowd shouts down",
+2,
+7
+],
+[
+"Frog 1 gives up",
+8,
+10
+],
+[
+"Frog 2 keeps jumping",
+11,
+13
+],
+[
+"The crowd gets louder",
+14,
+17
+],
+[
+"He gets out",
+18,
+19
+],
+[
+"Silence and the question",
+20,
+23
+],
+[
+"The reveal: he was deaf",
+24,
+27
+],
+[
+"Moral",
+28,
+30
+],
+[
+"Call to action (end card)",
+31,
+31
+]
+],
+"stress": {
+"1": [
+12,
+2,
+9,
+13
+],
+"2": [
+23,
+17,
+20
+],
+"3": [
+28,
+26,
+33,
+35,
+37
+],
+"4": [
+38
+],
+"5": [
+41,
+43
+],
+"6": [
+45
+],
+"7": [
+47,
+48
+],
+"8": [
+57,
+50,
+58
+],
+"9": [
+61
+],
+"10": [
+71,
+64,
+68,
+73
+],
+"11": [
+76,
+78,
+79
+],
+"12": [
+82,
+81,
+84,
+85
+],
+"13": [
+91,
+90,
+95
+],
+"14": [
+99,
+97
+],
+"15": [
+100
+],
+"16": [
+103
+],
+"17": [
+105
+],
+"18": [
+107,
+108
+],
+"19": [
+123,
+111,
+112,
+118
+],
+"20": [
+127
+],
+"21": [
+128,
+130
+],
+"22": [
+132,
+136
+],
+"23": [
+139
+],
+"24": [
+149,
+144,
+146
+],
+"25": [
+152
+],
+"26": [
+160,
+155,
+157
+],
+"27": [
+169,
+164,
+170
+],
+"28": [
+173,
+178,
+186,
+188,
+190
+],
+"29": [
+191,
+193,
+196
+],
+"30": [
+210,
+200,
+204
+],
+"31": [
+213,
+212
+]
+},
+"method": [
+"- Text: the approved story as recorded (script.txt). On the raw file medium.en (and the rough transcript) heard \"in the mud\", small.en and small heard \"in mud\"; a clip test on the cleaned file hears \"The mud\", and on the locked file all three recognisers match all 218 words, \"the\" included. medium.en once heard \"stop Keep listening\" on the raw file; on the locked file all three hear \"stop listening\". The narrator says \"UNLEARN\" (all three recognisers).",
+"- Starts: the three recognisers' forced alignment per chunk (chunks cut at 50 named silent runs (51 chunks) on the locked file, work/chunks.json), median of three; the first word of every chunk on its acoustic onset; then an onset snap after a dip (work/snap.py).",
+"- Front-cut test on every word (work/front2.py, front3.py, small.en): 43 words moved 20 to 200 ms later where the clip still opened on the previous word's tail; each set 10 ms before the first clean cut.",
+"- By hand on zoom spectrograms and short clip tests: pit (the aligners had it on the p release of \"deep\", 10 frames early), down, over, up, at, to, ears, for, him, always (4 frames late before), edge (work/zs_*.png).",
+"- Ends: first 80 ms under -50 dB after the word (work/fix_ends.py). Checks: starts strictly rising; no start in quiet; no silence over 100 ms inside a word; no word shorter than 60 ms.",
+"- Frames: frame = floor((t0 - 0.008 s) x 60), so a word is never late."
+],
+"listen": [
+"- The whole voice once on a phone speaker and once on earbuds: tone after the de-ess and the two gentle compressors (nothing should sound squashed or lispy).",
+"- The seven lengthened beats (room tone repeated): after \"deep pit\", \"just give up\", \"closed his eyes\", \"and he was out\", \"pointed to his ears\", \"he was deaf\", \"keep going\". Listen for a hum, a hiss change or a click where the tone starts and stops.",
+"- The join after \"in the mud\" (before \"and he closed\") sits at -66 dB, louder than the others (a breath tail): listen for a click or a cut breath there.",
+"- Whether \"After 'keep going.'\" (1.15 s) and \"and he was out.\" (0.95 s) feel like held breaths or like dead air; both are over the usual 0.9 s limit on purpose, for the pictures.",
+"- The crowd lines (\"Stop trying ... It's over. Just give up\", \"Stop! Are you stupid? It's impossible!\") were left as recorded: check they still run together like a crowd."
+]
+}

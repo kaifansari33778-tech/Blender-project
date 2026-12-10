@@ -42,3 +42,10 @@ Add what worked and what failed after every job. Newest at the bottom.
 - The user suggested a tally; crab_pulls already uses scratched tally marks as its running format, so the repeat rule moved it to a 5-bulb fairy-light counter whose last return becomes a "charging" battery. Lesson: check the gag log before accepting a suggested running format, and offer the suggestion as the alternative.
 - Payoff built from a silent co-star (the cat) mirroring each habit with a true cat behaviour; risk: background mirrors must be drawn big (25%+ width) or the payoff fails.
 - Fact flags matter for listicles: the messy-desk study (Vohs 2013) failed a 2019 replication; the night-owl study also says under 7 h sleep hurts, so never draw "no sleep = smart".
+
+## 2026-12-10: two_frogs meme plan (video/two_frogs/meme_plan.md)
+- Planned from transcript_rough.txt while the Editor made frames: every gag keyed to its WORD, rough seconds only.
+- Worked: the hero's running gag came from a true animal behaviour (foot-flagging frogs wave because calls are hard to hear near waterfalls). A true detail that re-reads after a reveal beats an invented one.
+- Worked: a "like" with no UI (the crowd's synchronized nod) lets a comment section be acted with no chat screen; it then pays off on a side character (frog 1 nods along).
+- Learned: on a story with a disability reveal, list the banned gag shapes up front (smile-and-nod, cupped ear, muffled sound, "huh?" face) so no earlier gag mocks it in hindsight.
+- Learned: a callback payoff should reuse the exact earlier frame and re-light it; redrawing the composition loses the read.

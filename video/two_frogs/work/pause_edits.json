@@ -1,0 +1,512 @@
+{
+ "head_trim_s": 0.06964583333333334,
+ "pauses": [
+  {
+   "raw_t": 2.405,
+   "kind": "clause",
+   "between": "forest | and",
+   "was": 0.4,
+   "now": 0.26,
+   "op": "shortened",
+   "join_db": -72.6,
+   "src_s": 2.609,
+   "joins_s_in_tight": [
+    2.534
+   ]
+  },
+  {
+   "raw_t": 4.79,
+   "kind": "BEAT (asked by the lead)",
+   "between": "pit. | The",
+   "was": 0.715,
+   "now": 0.8,
+   "op": "lengthened",
+   "join_db": -88.6,
+   "src_s": 5.434,
+   "joins_s_in_tight": [
+    5.229,
+    5.304
+   ]
+  },
+  {
+   "raw_t": 7.89,
+   "kind": "sentence",
+   "between": "down. | It",
+   "was": 0.53,
+   "now": 0.34,
+   "op": "shortened",
+   "join_db": -85.5,
+   "src_s": 8.151,
+   "joins_s_in_tight": [
+    8.021
+   ]
+  },
+  {
+   "raw_t": 9.2,
+   "kind": "clause",
+   "between": "deep, | way",
+   "was": 0.425,
+   "now": 0.26,
+   "op": "shortened",
+   "join_db": -71.5,
+   "src_s": 9.359,
+   "joins_s_in_tight": [
+    9.039
+   ]
+  },
+  {
+   "raw_t": 10.745,
+   "kind": "clause",
+   "between": "deep, | and",
+   "was": 0.465,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -74.3,
+   "src_s": 10.809,
+   "joins_s_in_tight": [
+    10.324
+   ]
+  },
+  {
+   "raw_t": 12.305,
+   "kind": "clause, before the shouted line",
+   "between": "shouting, | you'll",
+   "was": 0.405,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -82.6,
+   "src_s": 12.55,
+   "joins_s_in_tight": [
+    11.84
+   ]
+  },
+  {
+   "raw_t": 13.925,
+   "kind": "sentence inside the shouting, kept",
+   "between": "out. | Stop",
+   "was": 0.245,
+   "now": 0.245,
+   "op": "kept"
+  },
+  {
+   "raw_t": 16.815,
+   "kind": "sentence inside the shouting, kept",
+   "between": "strength. | It's",
+   "was": 0.275,
+   "now": 0.275,
+   "op": "kept"
+  },
+  {
+   "raw_t": 19.035,
+   "kind": "BEAT (asked by the lead)",
+   "between": "up. | The",
+   "was": 0.66,
+   "now": 0.8,
+   "op": "lengthened",
+   "join_db": -91.6,
+   "src_s": 19.624,
+   "joins_s_in_tight": [
+    18.819,
+    18.949
+   ]
+  },
+  {
+   "raw_t": 21.23,
+   "kind": "clause",
+   "between": "them | and",
+   "was": 0.495,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -75.8,
+   "src_s": 21.4,
+   "joins_s_in_tight": [
+    20.725
+   ]
+  },
+  {
+   "raw_t": 23.325,
+   "kind": "sentence",
+   "between": "word. | He",
+   "was": 0.625,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -85.7,
+   "src_s": 23.613,
+   "joins_s_in_tight": [
+    22.683
+   ]
+  },
+  {
+   "raw_t": 24.77,
+   "kind": "sentence",
+   "between": "jumping. | He",
+   "was": 0.53,
+   "now": 0.32,
+   "op": "shortened",
+   "join_db": -81.1,
+   "src_s": 25.027,
+   "joins_s_in_tight": [
+    23.832
+   ]
+  },
+  {
+   "raw_t": 26.495,
+   "kind": "clause",
+   "between": "mud | and",
+   "was": 0.47,
+   "now": 0.26,
+   "op": "shortened",
+   "join_db": -65.0,
+   "src_s": 26.57,
+   "joins_s_in_tight": [
+    25.165
+   ]
+  },
+  {
+   "raw_t": 28.185,
+   "kind": "BEAT (asked by the lead), the turn",
+   "between": "eyes. | But",
+   "was": 0.745,
+   "now": 0.85,
+   "op": "lengthened",
+   "join_db": -90.8,
+   "src_s": 28.836,
+   "joins_s_in_tight": [
+    27.231,
+    27.326
+   ]
+  },
+  {
+   "raw_t": 30.675,
+   "kind": "sentence",
+   "between": "going. | He",
+   "was": 0.445,
+   "now": 0.34,
+   "op": "shortened",
+   "join_db": -85.5,
+   "src_s": 30.925,
+   "joins_s_in_tight": [
+    29.415
+   ]
+  },
+  {
+   "raw_t": 31.785,
+   "kind": "clause",
+   "between": "jumped, | hit",
+   "was": 0.27,
+   "now": 0.22,
+   "op": "shortened",
+   "join_db": -70.6,
+   "src_s": 31.871,
+   "joins_s_in_tight": [
+    30.256
+   ]
+  },
+  {
+   "raw_t": 33.845,
+   "kind": "sentence",
+   "between": "down. | He",
+   "was": 0.395,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -81.1,
+   "src_s": 34.067,
+   "joins_s_in_tight": [
+    32.402
+   ]
+  },
+  {
+   "raw_t": 37.125,
+   "kind": "sentence, to the crowd; kept whole for the Memer (+0.21 s over the tightened 0.36)",
+   "between": "back. | The",
+   "was": 0.57,
+   "now": 0.57,
+   "op": "kept"
+  },
+  {
+   "raw_t": 39.085,
+   "kind": "sentence, kept",
+   "between": "louder. | Stop!",
+   "was": 0.295,
+   "now": 0.295,
+   "op": "kept"
+  },
+  {
+   "raw_t": 42.43,
+   "kind": "sentence before the reversal",
+   "between": "impossible! | He",
+   "was": 0.5,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -86.8,
+   "src_s": 42.773,
+   "joins_s_in_tight": [
+    41.013
+   ]
+  },
+  {
+   "raw_t": 43.835,
+   "kind": "sentence",
+   "between": "stop. | He",
+   "was": 0.4,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -83.3,
+   "src_s": 44.079,
+   "joins_s_in_tight": [
+    42.219
+   ]
+  },
+  {
+   "raw_t": 49.165,
+   "kind": "suspense beat",
+   "between": "jump | and",
+   "was": 0.545,
+   "now": 0.42,
+   "op": "shortened",
+   "join_db": -86.5,
+   "src_s": 49.517,
+   "joins_s_in_tight": [
+    47.557
+   ]
+  },
+  {
+   "raw_t": 50.65,
+   "kind": "BEAT (asked by the lead)",
+   "between": "out. | The",
+   "was": 0.805,
+   "now": 0.95,
+   "op": "lengthened",
+   "join_db": -88.8,
+   "src_s": 51.384,
+   "joins_s_in_tight": [
+    49.309,
+    49.444
+   ]
+  },
+  {
+   "raw_t": 52.87,
+   "kind": "beat after 'silent'",
+   "between": "silent. | Nobody",
+   "was": 0.55,
+   "now": 0.46,
+   "op": "shortened",
+   "join_db": -86.5,
+   "src_s": 53.219,
+   "joins_s_in_tight": [
+    51.279
+   ]
+  },
+  {
+   "raw_t": 54.715,
+   "kind": "sentence",
+   "between": "it. | How",
+   "was": 0.555,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -86.0,
+   "src_s": 55.001,
+   "joins_s_in_tight": [
+    52.971
+   ]
+  },
+  {
+   "raw_t": 56.475,
+   "kind": "after a question",
+   "between": "that? | Didn't",
+   "was": 0.395,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -84.1,
+   "src_s": 56.718,
+   "joins_s_in_tight": [
+    54.493
+   ]
+  },
+  {
+   "raw_t": 57.885,
+   "kind": "after a question, into the reveal",
+   "between": "us? | The",
+   "was": 0.575,
+   "now": 0.42,
+   "op": "shortened",
+   "join_db": -87.0,
+   "src_s": 58.225,
+   "joins_s_in_tight": [
+    55.905
+   ]
+  },
+  {
+   "raw_t": 59.74,
+   "kind": "clause",
+   "between": "smiled | and",
+   "was": 0.34,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -83.1,
+   "src_s": 59.926,
+   "joins_s_in_tight": [
+    57.451
+   ]
+  },
+  {
+   "raw_t": 61.315,
+   "kind": "BEAT (asked by the lead)",
+   "between": "ears. | He",
+   "was": 0.58,
+   "now": 0.75,
+   "op": "lengthened",
+   "join_db": -87.1,
+   "src_s": 61.823,
+   "joins_s_in_tight": [
+    59.258,
+    59.418
+   ]
+  },
+  {
+   "raw_t": 62.77,
+   "kind": "BEAT (asked by the lead), sincere",
+   "between": "deaf. | All",
+   "was": 0.61,
+   "now": 0.66,
+   "op": "lengthened",
+   "join_db": -88.4,
+   "src_s": 63.273,
+   "joins_s_in_tight": [
+    60.878,
+    60.918
+   ]
+  },
+  {
+   "raw_t": 66.07,
+   "kind": "sentence",
+   "between": "him. | Every",
+   "was": 0.485,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -86.9,
+   "src_s": 66.378,
+   "joins_s_in_tight": [
+    64.023
+   ]
+  },
+  {
+   "raw_t": 67.705,
+   "kind": "clause",
+   "between": "up, | he",
+   "was": 0.28,
+   "now": 0.22,
+   "op": "shortened",
+   "join_db": -70.7,
+   "src_s": 67.873,
+   "joins_s_in_tight": [
+    65.393
+   ]
+  },
+  {
+   "raw_t": 69.725,
+   "kind": "BEAT (asked by the lead), into the moral",
+   "between": "going. | There",
+   "was": 0.785,
+   "now": 1.15,
+   "op": "lengthened",
+   "join_db": -90.7,
+   "src_s": 70.436,
+   "joins_s_in_tight": [
+    67.906,
+    68.261
+   ]
+  },
+  {
+   "raw_t": 72.935,
+   "kind": "clause",
+   "between": "pit, | telling",
+   "was": 0.36,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -75.8,
+   "src_s": 73.123,
+   "joins_s_in_tight": [
+    70.948
+   ]
+  },
+  {
+   "raw_t": 74.645,
+   "kind": "list clause",
+   "between": "deep, | too",
+   "was": 0.31,
+   "now": 0.26,
+   "op": "shortened",
+   "join_db": -76.0,
+   "src_s": 74.853,
+   "joins_s_in_tight": [
+    72.558
+   ]
+  },
+  {
+   "raw_t": 75.635,
+   "kind": "list clause",
+   "between": "hard, | too",
+   "was": 0.26,
+   "now": 0.23,
+   "op": "shortened",
+   "join_db": -73.2,
+   "src_s": 75.716,
+   "joins_s_in_tight": [
+    73.371
+   ]
+  },
+  {
+   "raw_t": 76.515,
+   "kind": "sentence",
+   "between": "late. | Not",
+   "was": 0.51,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -85.7,
+   "src_s": 76.864,
+   "joins_s_in_tight": [
+    74.489
+   ]
+  },
+  {
+   "raw_t": 79.305,
+   "kind": "sentence",
+   "between": "ears. | The",
+   "was": 0.54,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -85.4,
+   "src_s": 79.644,
+   "joins_s_in_tight": [
+    77.159
+   ]
+  },
+  {
+   "raw_t": 82.025,
+   "kind": "clause before the payoff",
+   "between": "ones | is",
+   "was": 0.295,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -77.6,
+   "src_s": 82.2,
+   "joins_s_in_tight": [
+    79.575
+   ]
+  },
+  {
+   "raw_t": 83.94,
+   "kind": "before the call to action",
+   "between": "out. | Follow",
+   "was": 0.77,
+   "now": 0.5,
+   "op": "shortened",
+   "join_db": -87.4,
+   "src_s": 84.346,
+   "joins_s_in_tight": [
+    81.666
+   ]
+  }
+ ]
+}

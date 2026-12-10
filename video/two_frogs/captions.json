@@ -1,0 +1,3125 @@
+{
+ "fps": 60,
+ "total_frames": 5087,
+ "audio": "narration.wav",
+ "frame_rule": "frame = floor((t0 - 0.008 s) * 60); a word shows from its frame; the phrase clears on 'out', the same frame the next phrase's first word shows",
+ "style": {
+  "case": "capitals",
+  "cap_height_px": 42,
+  "fill": "white",
+  "red": "#f0262c (kit red)",
+  "outline_px": 6,
+  "centre_x": 540,
+  "line1_top_y": 1321,
+  "line_pitch_px": 68,
+  "pop_frames_scale": [
+   0.8,
+   1.1,
+   1.03,
+   1.0
+  ],
+  "enlarged_scale": 1.5,
+  "font": "ARLRDBD.TTF (kit CAPTION_FONT)",
+  "width_note": "est_width_px measured with the kit caption font at 42 px capital height, word gap = space x 0.9 + 12 px (Emu War); limit 800"
+ },
+ "phrases": [
+  {
+   "n": 1,
+   "sentence": 1,
+   "in": 0,
+   "out": 40,
+   "text": "TWO FROGS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TWO FROGS",
+     "scale": 1.0,
+     "est_width_px": 384,
+     "words": [
+      {
+       "i": 1,
+       "text": "TWO",
+       "frame": 0,
+       "t0": 0.012,
+       "red": false
+      },
+      {
+       "i": 2,
+       "text": "FROGS",
+       "frame": 11,
+       "t0": 0.2,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "sentence": 1,
+   "in": 40,
+   "out": 76,
+   "text": "WERE HOPPING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WERE HOPPING",
+     "scale": 1.0,
+     "est_width_px": 484,
+     "words": [
+      {
+       "i": 3,
+       "text": "WERE",
+       "frame": 40,
+       "t0": 0.68,
+       "red": false
+      },
+      {
+       "i": 4,
+       "text": "HOPPING",
+       "frame": 57,
+       "t0": 0.96,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "sentence": 1,
+   "in": 76,
+   "out": 155,
+   "text": "THROUGH THE FOREST",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THROUGH THE FOREST",
+     "scale": 1.0,
+     "est_width_px": 706,
+     "words": [
+      {
+       "i": 5,
+       "text": "THROUGH",
+       "frame": 76,
+       "t0": 1.28,
+       "red": false
+      },
+      {
+       "i": 6,
+       "text": "THE",
+       "frame": 95,
+       "t0": 1.6,
+       "red": false
+      },
+      {
+       "i": 7,
+       "text": "FOREST",
+       "frame": 103,
+       "t0": 1.74,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "sentence": 1,
+   "in": 155,
+   "out": 187,
+   "text": "AND FELL",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND FELL",
+     "scale": 1.0,
+     "est_width_px": 303,
+     "words": [
+      {
+       "i": 8,
+       "text": "AND",
+       "frame": 155,
+       "t0": 2.592,
+       "red": false
+      },
+      {
+       "i": 9,
+       "text": "FELL",
+       "frame": 162,
+       "t0": 2.712,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "sentence": 1,
+   "in": 187,
+   "out": 322,
+   "text": "INTO A DEEP PIT",
+   "n_words": 4,
+   "emphasis": [
+    "DEEP red"
+   ],
+   "lines": [
+    {
+     "text": "INTO A DEEP PIT",
+     "scale": 1.0,
+     "est_width_px": 521,
+     "words": [
+      {
+       "i": 10,
+       "text": "INTO",
+       "frame": 187,
+       "t0": 3.132,
+       "red": false
+      },
+      {
+       "i": 11,
+       "text": "A",
+       "frame": 211,
+       "t0": 3.532,
+       "red": false
+      },
+      {
+       "i": 12,
+       "text": "DEEP",
+       "frame": 228,
+       "t0": 3.816,
+       "red": true
+      },
+      {
+       "i": 13,
+       "text": "PIT",
+       "frame": 252,
+       "t0": 4.22,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "sentence": 2,
+   "in": 322,
+   "out": 357,
+   "text": "THE OTHER FROGS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE OTHER FROGS",
+     "scale": 1.0,
+     "est_width_px": 581,
+     "words": [
+      {
+       "i": 14,
+       "text": "THE",
+       "frame": 322,
+       "t0": 5.378,
+       "red": false
+      },
+      {
+       "i": 15,
+       "text": "OTHER",
+       "frame": 328,
+       "t0": 5.478,
+       "red": false
+      },
+      {
+       "i": 16,
+       "text": "FROGS",
+       "frame": 337,
+       "t0": 5.638,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "sentence": 2,
+   "in": 357,
+   "out": 412,
+   "text": "RAN TO THE EDGE",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "RAN TO THE EDGE",
+     "scale": 1.0,
+     "est_width_px": 572,
+     "words": [
+      {
+       "i": 17,
+       "text": "RAN",
+       "frame": 357,
+       "t0": 5.958,
+       "red": false
+      },
+      {
+       "i": 18,
+       "text": "TO",
+       "frame": 382,
+       "t0": 6.388,
+       "red": false
+      },
+      {
+       "i": 19,
+       "text": "THE",
+       "frame": 390,
+       "t0": 6.518,
+       "red": false
+      },
+      {
+       "i": 20,
+       "text": "EDGE",
+       "frame": 399,
+       "t0": 6.658,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "sentence": 2,
+   "in": 412,
+   "out": 485,
+   "text": "AND LOOKED DOWN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND LOOKED DOWN",
+     "scale": 1.0,
+     "est_width_px": 637,
+     "words": [
+      {
+       "i": 21,
+       "text": "AND",
+       "frame": 412,
+       "t0": 6.878,
+       "red": false
+      },
+      {
+       "i": 22,
+       "text": "LOOKED",
+       "frame": 425,
+       "t0": 7.098,
+       "red": false
+      },
+      {
+       "i": 23,
+       "text": "DOWN",
+       "frame": 441,
+       "t0": 7.362,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "sentence": 3,
+   "in": 485,
+   "out": 548,
+   "text": "IT WAS DEEP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT WAS DEEP",
+     "scale": 1.0,
+     "est_width_px": 412,
+     "words": [
+      {
+       "i": 24,
+       "text": "IT",
+       "frame": 485,
+       "t0": 8.101,
+       "red": false
+      },
+      {
+       "i": 25,
+       "text": "WAS",
+       "frame": 491,
+       "t0": 8.201,
+       "red": false
+      },
+      {
+       "i": 26,
+       "text": "DEEP",
+       "frame": 502,
+       "t0": 8.381,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "sentence": 3,
+   "in": 548,
+   "out": 629,
+   "text": "WAY TOO DEEP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WAY TOO DEEP",
+     "scale": 1.0,
+     "est_width_px": 481,
+     "words": [
+      {
+       "i": 27,
+       "text": "WAY",
+       "frame": 548,
+       "t0": 9.143,
+       "red": false
+      },
+      {
+       "i": 28,
+       "text": "TOO",
+       "frame": 578,
+       "t0": 9.653,
+       "red": false
+      },
+      {
+       "i": 29,
+       "text": "DEEP",
+       "frame": 596,
+       "t0": 9.949,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "sentence": 3,
+   "in": 629,
+   "out": 713,
+   "text": "AND THEY / STARTED SHOUTING",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND THEY",
+     "scale": 1.0,
+     "est_width_px": 322,
+     "words": [
+      {
+       "i": 30,
+       "text": "AND",
+       "frame": 629,
+       "t0": 10.505,
+       "red": false
+      },
+      {
+       "i": 31,
+       "text": "THEY",
+       "frame": 634,
+       "t0": 10.585,
+       "red": false
+      }
+     ]
+    },
+    {
+     "text": "STARTED SHOUTING",
+     "scale": 1.0,
+     "est_width_px": 617,
+     "words": [
+      {
+       "i": 32,
+       "text": "STARTED",
+       "frame": 640,
+       "t0": 10.685,
+       "red": false
+      },
+      {
+       "i": 33,
+       "text": "SHOUTING",
+       "frame": 659,
+       "t0": 11.005,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "sentence": 3,
+   "in": 713,
+   "out": 747,
+   "text": "YOU'LL NEVER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU'LL NEVER",
+     "scale": 1.0,
+     "est_width_px": 438,
+     "words": [
+      {
+       "i": 34,
+       "text": "YOU'LL",
+       "frame": 713,
+       "t0": 11.901,
+       "red": false
+      },
+      {
+       "i": 35,
+       "text": "NEVER",
+       "frame": 725,
+       "t0": 12.101,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "sentence": 3,
+   "in": 747,
+   "out": 800,
+   "text": "GET OUT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GET OUT",
+     "scale": 1.0,
+     "est_width_px": 277,
+     "words": [
+      {
+       "i": 36,
+       "text": "GET",
+       "frame": 747,
+       "t0": 12.461,
+       "red": false
+      },
+      {
+       "i": 37,
+       "text": "OUT",
+       "frame": 759,
+       "t0": 12.661,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "sentence": 4,
+   "in": 800,
+   "out": 855,
+   "text": "STOP TRYING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STOP TRYING",
+     "scale": 1.0,
+     "est_width_px": 411,
+     "words": [
+      {
+       "i": 38,
+       "text": "STOP",
+       "frame": 800,
+       "t0": 13.351,
+       "red": false
+      },
+      {
+       "i": 39,
+       "text": "TRYING",
+       "frame": 824,
+       "t0": 13.75,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "sentence": 5,
+   "in": 855,
+   "out": 902,
+   "text": "YOU'RE WASTING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU'RE WASTING",
+     "scale": 1.0,
+     "est_width_px": 532,
+     "words": [
+      {
+       "i": 40,
+       "text": "YOU'RE",
+       "frame": 855,
+       "t0": 14.271,
+       "red": false
+      },
+      {
+       "i": 41,
+       "text": "WASTING",
+       "frame": 885,
+       "t0": 14.771,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "sentence": 5,
+   "in": 902,
+   "out": 976,
+   "text": "YOUR STRENGTH",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOUR STRENGTH",
+     "scale": 1.0,
+     "est_width_px": 517,
+     "words": [
+      {
+       "i": 42,
+       "text": "YOUR",
+       "frame": 902,
+       "t0": 15.051,
+       "red": false
+      },
+      {
+       "i": 43,
+       "text": "STRENGTH",
+       "frame": 916,
+       "t0": 15.291,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "sentence": 6,
+   "in": 976,
+   "out": 1019,
+   "text": "IT'S OVER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT'S OVER",
+     "scale": 1.0,
+     "est_width_px": 305,
+     "words": [
+      {
+       "i": 44,
+       "text": "IT'S",
+       "frame": 976,
+       "t0": 16.277,
+       "red": false
+      },
+      {
+       "i": 45,
+       "text": "OVER",
+       "frame": 994,
+       "t0": 16.583,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "sentence": 7,
+   "in": 1019,
+   "out": 1140,
+   "text": "JUST GIVE UP",
+   "n_words": 3,
+   "emphasis": [
+    "GIVE red",
+    "UP red",
+    "JUST GIVE UP enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "JUST GIVE UP",
+     "scale": 1.5,
+     "est_width_px": 625,
+     "words": [
+      {
+       "i": 46,
+       "text": "JUST",
+       "frame": 1019,
+       "t0": 16.997,
+       "red": false
+      },
+      {
+       "i": 47,
+       "text": "GIVE",
+       "frame": 1051,
+       "t0": 17.527,
+       "red": true
+      },
+      {
+       "i": 48,
+       "text": "UP",
+       "frame": 1064,
+       "t0": 17.757,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "sentence": 8,
+   "in": 1140,
+   "out": 1181,
+   "text": "THE FIRST FROG",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FIRST FROG",
+     "scale": 1.0,
+     "est_width_px": 506,
+     "words": [
+      {
+       "i": 49,
+       "text": "THE",
+       "frame": 1140,
+       "t0": 19.023,
+       "red": false
+      },
+      {
+       "i": 50,
+       "text": "FIRST",
+       "frame": 1145,
+       "t0": 19.103,
+       "red": false
+      },
+      {
+       "i": 51,
+       "text": "FROG",
+       "frame": 1164,
+       "t0": 19.417,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "sentence": 8,
+   "in": 1181,
+   "out": 1212,
+   "text": "LOOKED UP",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LOOKED UP",
+     "scale": 1.0,
+     "est_width_px": 361,
+     "words": [
+      {
+       "i": 52,
+       "text": "LOOKED",
+       "frame": 1181,
+       "t0": 19.703,
+       "red": false
+      },
+      {
+       "i": 53,
+       "text": "UP",
+       "frame": 1201,
+       "t0": 20.034,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "sentence": 8,
+   "in": 1212,
+   "out": 1247,
+   "text": "AT THEM",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AT THEM",
+     "scale": 1.0,
+     "est_width_px": 280,
+     "words": [
+      {
+       "i": 54,
+       "text": "AT",
+       "frame": 1212,
+       "t0": 20.212,
+       "red": false
+      },
+      {
+       "i": 55,
+       "text": "THEM",
+       "frame": 1220,
+       "t0": 20.353,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "sentence": 8,
+   "in": 1247,
+   "out": 1293,
+   "text": "AND BELIEVED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND BELIEVED",
+     "scale": 1.0,
+     "est_width_px": 452,
+     "words": [
+      {
+       "i": 56,
+       "text": "AND",
+       "frame": 1247,
+       "t0": 20.8,
+       "red": false
+      },
+      {
+       "i": 57,
+       "text": "BELIEVED",
+       "frame": 1255,
+       "t0": 20.94,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "sentence": 8,
+   "in": 1293,
+   "out": 1364,
+   "text": "EVERY WORD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY WORD",
+     "scale": 1.0,
+     "est_width_px": 421,
+     "words": [
+      {
+       "i": 58,
+       "text": "EVERY",
+       "frame": 1293,
+       "t0": 21.568,
+       "red": false
+      },
+      {
+       "i": 59,
+       "text": "WORD",
+       "frame": 1317,
+       "t0": 21.97,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "sentence": 9,
+   "in": 1364,
+   "out": 1389,
+   "text": "HE STOPPED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE STOPPED",
+     "scale": 1.0,
+     "est_width_px": 391,
+     "words": [
+      {
+       "i": 60,
+       "text": "HE",
+       "frame": 1364,
+       "t0": 22.757,
+       "red": false
+      },
+      {
+       "i": 61,
+       "text": "STOPPED",
+       "frame": 1368,
+       "t0": 22.817,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "sentence": 9,
+   "in": 1389,
+   "out": 1433,
+   "text": "JUMPING",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "JUMPING",
+     "scale": 1.0,
+     "est_width_px": 268,
+     "words": [
+      {
+       "i": 62,
+       "text": "JUMPING",
+       "frame": 1389,
+       "t0": 23.162,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "sentence": 10,
+   "in": 1433,
+   "out": 1471,
+   "text": "HE SAT DOWN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE SAT DOWN",
+     "scale": 1.0,
+     "est_width_px": 455,
+     "words": [
+      {
+       "i": 63,
+       "text": "HE",
+       "frame": 1433,
+       "t0": 23.897,
+       "red": false
+      },
+      {
+       "i": 64,
+       "text": "SAT",
+       "frame": 1436,
+       "t0": 23.957,
+       "red": false
+      },
+      {
+       "i": 65,
+       "text": "DOWN",
+       "frame": 1460,
+       "t0": 24.342,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "sentence": 10,
+   "in": 1471,
+   "out": 1520,
+   "text": "IN THE MUD",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IN THE MUD",
+     "scale": 1.0,
+     "est_width_px": 380,
+     "words": [
+      {
+       "i": 66,
+       "text": "IN",
+       "frame": 1471,
+       "t0": 24.537,
+       "red": false
+      },
+      {
+       "i": 67,
+       "text": "THE",
+       "frame": 1480,
+       "t0": 24.677,
+       "red": false
+      },
+      {
+       "i": 68,
+       "text": "MUD",
+       "frame": 1484,
+       "t0": 24.757,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "sentence": 10,
+   "in": 1520,
+   "out": 1558,
+   "text": "AND HE CLOSED",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND HE CLOSED",
+     "scale": 1.0,
+     "est_width_px": 510,
+     "words": [
+      {
+       "i": 69,
+       "text": "AND",
+       "frame": 1520,
+       "t0": 25.352,
+       "red": false
+      },
+      {
+       "i": 70,
+       "text": "HE",
+       "frame": 1525,
+       "t0": 25.432,
+       "red": false
+      },
+      {
+       "i": 71,
+       "text": "CLOSED",
+       "frame": 1532,
+       "t0": 25.551,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "sentence": 10,
+   "in": 1558,
+   "out": 1644,
+   "text": "HIS EYES",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIS EYES",
+     "scale": 1.0,
+     "est_width_px": 282,
+     "words": [
+      {
+       "i": 72,
+       "text": "HIS",
+       "frame": 1558,
+       "t0": 25.99,
+       "red": false
+      },
+      {
+       "i": 73,
+       "text": "EYES",
+       "frame": 1569,
+       "t0": 26.172,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "sentence": 11,
+   "in": 1644,
+   "out": 1699,
+   "text": "BUT THE SECOND FROG",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BUT THE SECOND FROG",
+     "scale": 1.0,
+     "est_width_px": 734,
+     "words": [
+      {
+       "i": 74,
+       "text": "BUT",
+       "frame": 1644,
+       "t0": 27.421,
+       "red": false
+      },
+      {
+       "i": 75,
+       "text": "THE",
+       "frame": 1651,
+       "t0": 27.532,
+       "red": false
+      },
+      {
+       "i": 76,
+       "text": "SECOND",
+       "frame": 1659,
+       "t0": 27.661,
+       "red": false
+      },
+      {
+       "i": 77,
+       "text": "FROG",
+       "frame": 1678,
+       "t0": 27.981,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "sentence": 11,
+   "in": 1699,
+   "out": 1769,
+   "text": "KEPT GOING",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "KEPT GOING",
+     "scale": 1.0,
+     "est_width_px": 379,
+     "words": [
+      {
+       "i": 78,
+       "text": "KEPT",
+       "frame": 1699,
+       "t0": 28.341,
+       "red": false
+      },
+      {
+       "i": 79,
+       "text": "GOING",
+       "frame": 1720,
+       "t0": 28.691,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "sentence": 12,
+   "in": 1769,
+   "out": 1823,
+   "text": "HE JUMPED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE JUMPED",
+     "scale": 1.0,
+     "est_width_px": 351,
+     "words": [
+      {
+       "i": 80,
+       "text": "HE",
+       "frame": 1769,
+       "t0": 29.507,
+       "red": false
+      },
+      {
+       "i": 81,
+       "text": "JUMPED",
+       "frame": 1777,
+       "t0": 29.627,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "sentence": 12,
+   "in": 1823,
+   "out": 1872,
+   "text": "HIT THE WALL",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIT THE WALL",
+     "scale": 1.0,
+     "est_width_px": 451,
+     "words": [
+      {
+       "i": 82,
+       "text": "HIT",
+       "frame": 1823,
+       "t0": 30.393,
+       "red": false
+      },
+      {
+       "i": 83,
+       "text": "THE",
+       "frame": 1833,
+       "t0": 30.563,
+       "red": false
+      },
+      {
+       "i": 84,
+       "text": "WALL",
+       "frame": 1838,
+       "t0": 30.653,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "sentence": 12,
+   "in": 1872,
+   "out": 1948,
+   "text": "FELL BACK DOWN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FELL BACK DOWN",
+     "scale": 1.0,
+     "est_width_px": 559,
+     "words": [
+      {
+       "i": 85,
+       "text": "FELL",
+       "frame": 1872,
+       "t0": 31.209,
+       "red": false
+      },
+      {
+       "i": 86,
+       "text": "BACK",
+       "frame": 1890,
+       "t0": 31.523,
+       "red": false
+      },
+      {
+       "i": 87,
+       "text": "DOWN",
+       "frame": 1909,
+       "t0": 31.825,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 35,
+   "sentence": 13,
+   "in": 1948,
+   "out": 2010,
+   "text": "HE JUMPED AGAIN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE JUMPED AGAIN",
+     "scale": 1.0,
+     "est_width_px": 568,
+     "words": [
+      {
+       "i": 88,
+       "text": "HE",
+       "frame": 1948,
+       "t0": 32.483,
+       "red": false
+      },
+      {
+       "i": 89,
+       "text": "JUMPED",
+       "frame": 1953,
+       "t0": 32.563,
+       "red": false
+      },
+      {
+       "i": 90,
+       "text": "AGAIN",
+       "frame": 1967,
+       "t0": 32.803,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "sentence": 13,
+   "in": 2010,
+   "out": 2056,
+   "text": "SLIPPED",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "SLIPPED",
+     "scale": 1.0,
+     "est_width_px": 255,
+     "words": [
+      {
+       "i": 91,
+       "text": "SLIPPED",
+       "frame": 2010,
+       "t0": 33.521,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "sentence": 13,
+   "in": 2056,
+   "out": 2155,
+   "text": "LANDED ON HIS BACK",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "LANDED ON HIS BACK",
+     "scale": 1.0,
+     "est_width_px": 686,
+     "words": [
+      {
+       "i": 92,
+       "text": "LANDED",
+       "frame": 2056,
+       "t0": 34.29,
+       "red": false
+      },
+      {
+       "i": 93,
+       "text": "ON",
+       "frame": 2079,
+       "t0": 34.673,
+       "red": false
+      },
+      {
+       "i": 94,
+       "text": "HIS",
+       "frame": 2088,
+       "t0": 34.81,
+       "red": false
+      },
+      {
+       "i": 95,
+       "text": "BACK",
+       "frame": 2100,
+       "t0": 35.011,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 38,
+   "sentence": 14,
+   "in": 2155,
+   "out": 2185,
+   "text": "THE CROWD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE CROWD",
+     "scale": 1.0,
+     "est_width_px": 388,
+     "words": [
+      {
+       "i": 96,
+       "text": "THE",
+       "frame": 2155,
+       "t0": 35.926,
+       "red": false
+      },
+      {
+       "i": 97,
+       "text": "CROWD",
+       "frame": 2161,
+       "t0": 36.037,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 39,
+   "sentence": 14,
+   "in": 2185,
+   "out": 2256,
+   "text": "GOT LOUDER",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "GOT LOUDER",
+     "scale": 1.0,
+     "est_width_px": 401,
+     "words": [
+      {
+       "i": 98,
+       "text": "GOT",
+       "frame": 2185,
+       "t0": 36.436,
+       "red": false
+      },
+      {
+       "i": 99,
+       "text": "LOUDER",
+       "frame": 2203,
+       "t0": 36.729,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "sentence": 15,
+   "in": 2256,
+   "out": 2288,
+   "text": "STOP!",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STOP!",
+     "scale": 1.0,
+     "est_width_px": 181,
+     "words": [
+      {
+       "i": 100,
+       "text": "STOP!",
+       "frame": 2256,
+       "t0": 37.622,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 41,
+   "sentence": 16,
+   "in": 2288,
+   "out": 2375,
+   "text": "ARE YOU STUPID?",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ARE YOU STUPID?",
+     "scale": 1.0,
+     "est_width_px": 549,
+     "words": [
+      {
+       "i": 101,
+       "text": "ARE",
+       "frame": 2288,
+       "t0": 38.142,
+       "red": false
+      },
+      {
+       "i": 102,
+       "text": "YOU",
+       "frame": 2313,
+       "t0": 38.562,
+       "red": false
+      },
+      {
+       "i": 103,
+       "text": "STUPID?",
+       "frame": 2321,
+       "t0": 38.701,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 42,
+   "sentence": 17,
+   "in": 2375,
+   "out": 2464,
+   "text": "IT'S IMPOSSIBLE!",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT'S IMPOSSIBLE!",
+     "scale": 1.0,
+     "est_width_px": 510,
+     "words": [
+      {
+       "i": 104,
+       "text": "IT'S",
+       "frame": 2375,
+       "t0": 39.604,
+       "red": false
+      },
+      {
+       "i": 105,
+       "text": "IMPOSSIBLE!",
+       "frame": 2387,
+       "t0": 39.804,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 43,
+   "sentence": 18,
+   "in": 2464,
+   "out": 2536,
+   "text": "HE DIDN'T STOP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE DIDN'T STOP",
+     "scale": 1.0,
+     "est_width_px": 501,
+     "words": [
+      {
+       "i": 106,
+       "text": "HE",
+       "frame": 2464,
+       "t0": 41.076,
+       "red": false
+      },
+      {
+       "i": 107,
+       "text": "DIDN'T",
+       "frame": 2477,
+       "t0": 41.294,
+       "red": false
+      },
+      {
+       "i": 108,
+       "text": "STOP",
+       "frame": 2498,
+       "t0": 41.656,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 44,
+   "sentence": 19,
+   "in": 2536,
+   "out": 2604,
+   "text": "HE JUMPED HARDER",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE JUMPED HARDER",
+     "scale": 1.0,
+     "est_width_px": 627,
+     "words": [
+      {
+       "i": 109,
+       "text": "HE",
+       "frame": 2536,
+       "t0": 42.277,
+       "red": false
+      },
+      {
+       "i": 110,
+       "text": "JUMPED",
+       "frame": 2542,
+       "t0": 42.377,
+       "red": false
+      },
+      {
+       "i": 111,
+       "text": "HARDER",
+       "frame": 2556,
+       "t0": 42.622,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 45,
+   "sentence": 19,
+   "in": 2604,
+   "out": 2627,
+   "text": "HIGHER",
+   "n_words": 1,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HIGHER",
+     "scale": 1.0,
+     "est_width_px": 236,
+     "words": [
+      {
+       "i": 112,
+       "text": "HIGHER",
+       "frame": 2604,
+       "t0": 43.421,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 46,
+   "sentence": 19,
+   "in": 2627,
+   "out": 2751,
+   "text": "AGAIN AND AGAIN",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AGAIN AND AGAIN",
+     "scale": 1.0,
+     "est_width_px": 576,
+     "words": [
+      {
+       "i": 113,
+       "text": "AGAIN",
+       "frame": 2627,
+       "t0": 43.797,
+       "red": false
+      },
+      {
+       "i": 114,
+       "text": "AND",
+       "frame": 2672,
+       "t0": 44.553,
+       "red": false
+      },
+      {
+       "i": 115,
+       "text": "AGAIN",
+       "frame": 2699,
+       "t0": 44.993,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 47,
+   "sentence": 19,
+   "in": 2751,
+   "out": 2857,
+   "text": "UNTIL ONE LAST JUMP",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "UNTIL ONE LAST JUMP",
+     "scale": 1.0,
+     "est_width_px": 691,
+     "words": [
+      {
+       "i": 116,
+       "text": "UNTIL",
+       "frame": 2751,
+       "t0": 45.86,
+       "red": false
+      },
+      {
+       "i": 117,
+       "text": "ONE",
+       "frame": 2766,
+       "t0": 46.12,
+       "red": false
+      },
+      {
+       "i": 118,
+       "text": "LAST",
+       "frame": 2789,
+       "t0": 46.497,
+       "red": false
+      },
+      {
+       "i": 119,
+       "text": "JUMP",
+       "frame": 2811,
+       "t0": 46.871,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "sentence": 19,
+   "in": 2857,
+   "out": 2970,
+   "text": "AND HE WAS OUT",
+   "n_words": 4,
+   "emphasis": [
+    "OUT red"
+   ],
+   "lines": [
+    {
+     "text": "AND HE WAS OUT",
+     "scale": 1.0,
+     "est_width_px": 570,
+     "words": [
+      {
+       "i": 120,
+       "text": "AND",
+       "frame": 2857,
+       "t0": 47.629,
+       "red": false
+      },
+      {
+       "i": 121,
+       "text": "HE",
+       "frame": 2863,
+       "t0": 47.729,
+       "red": false
+      },
+      {
+       "i": 122,
+       "text": "WAS",
+       "frame": 2875,
+       "t0": 47.929,
+       "red": false
+      },
+      {
+       "i": 123,
+       "text": "OUT",
+       "frame": 2884,
+       "t0": 48.089,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 49,
+   "sentence": 20,
+   "in": 2970,
+   "out": 3006,
+   "text": "THE FROGS",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FROGS",
+     "scale": 1.0,
+     "est_width_px": 353,
+     "words": [
+      {
+       "i": 124,
+       "text": "THE",
+       "frame": 2970,
+       "t0": 49.519,
+       "red": false
+      },
+      {
+       "i": 125,
+       "text": "FROGS",
+       "frame": 2975,
+       "t0": 49.599,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "sentence": 20,
+   "in": 3006,
+   "out": 3083,
+   "text": "WENT SILENT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "WENT SILENT",
+     "scale": 1.0,
+     "est_width_px": 420,
+     "words": [
+      {
+       "i": 126,
+       "text": "WENT",
+       "frame": 3006,
+       "t0": 50.109,
+       "red": false
+      },
+      {
+       "i": 127,
+       "text": "SILENT",
+       "frame": 3019,
+       "t0": 50.339,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "sentence": 21,
+   "in": 3083,
+   "out": 3122,
+   "text": "NOBODY COULD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NOBODY COULD",
+     "scale": 1.0,
+     "est_width_px": 498,
+     "words": [
+      {
+       "i": 128,
+       "text": "NOBODY",
+       "frame": 3083,
+       "t0": 51.394,
+       "red": false
+      },
+      {
+       "i": 129,
+       "text": "COULD",
+       "frame": 3112,
+       "t0": 51.884,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 52,
+   "sentence": 21,
+   "in": 3122,
+   "out": 3182,
+   "text": "BELIEVE IT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BELIEVE IT",
+     "scale": 1.0,
+     "est_width_px": 329,
+     "words": [
+      {
+       "i": 130,
+       "text": "BELIEVE",
+       "frame": 3122,
+       "t0": 52.054,
+       "red": false
+      },
+      {
+       "i": 131,
+       "text": "IT",
+       "frame": 3150,
+       "t0": 52.524,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 53,
+   "sentence": 22,
+   "in": 3182,
+   "out": 3218,
+   "text": "HOW DID YOU",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HOW DID YOU",
+     "scale": 1.0,
+     "est_width_px": 449,
+     "words": [
+      {
+       "i": 132,
+       "text": "HOW",
+       "frame": 3182,
+       "t0": 53.045,
+       "red": false
+      },
+      {
+       "i": 133,
+       "text": "DID",
+       "frame": 3195,
+       "t0": 53.265,
+       "red": false
+      },
+      {
+       "i": 134,
+       "text": "YOU",
+       "frame": 3203,
+       "t0": 53.405,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 54,
+   "sentence": 22,
+   "in": 3218,
+   "out": 3272,
+   "text": "DO THAT?",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DO THAT?",
+     "scale": 1.0,
+     "est_width_px": 314,
+     "words": [
+      {
+       "i": 135,
+       "text": "DO",
+       "frame": 3218,
+       "t0": 53.65,
+       "red": false
+      },
+      {
+       "i": 136,
+       "text": "THAT?",
+       "frame": 3232,
+       "t0": 53.875,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 55,
+   "sentence": 23,
+   "in": 3272,
+   "out": 3293,
+   "text": "DIDN'T YOU",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DIDN'T YOU",
+     "scale": 1.0,
+     "est_width_px": 362,
+     "words": [
+      {
+       "i": 137,
+       "text": "DIDN'T",
+       "frame": 3272,
+       "t0": 54.555,
+       "red": false
+      },
+      {
+       "i": 138,
+       "text": "YOU",
+       "frame": 3288,
+       "t0": 54.815,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 56,
+   "sentence": 23,
+   "in": 3293,
+   "out": 3358,
+   "text": "HEAR US?",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HEAR US?",
+     "scale": 1.0,
+     "est_width_px": 308,
+     "words": [
+      {
+       "i": 139,
+       "text": "HEAR",
+       "frame": 3293,
+       "t0": 54.895,
+       "red": false
+      },
+      {
+       "i": 140,
+       "text": "US?",
+       "frame": 3313,
+       "t0": 55.235,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 57,
+   "sentence": 24,
+   "in": 3358,
+   "out": 3382,
+   "text": "THE FROG",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE FROG",
+     "scale": 1.0,
+     "est_width_px": 316,
+     "words": [
+      {
+       "i": 141,
+       "text": "THE",
+       "frame": 3358,
+       "t0": 55.989,
+       "red": false
+      },
+      {
+       "i": 142,
+       "text": "FROG",
+       "frame": 3363,
+       "t0": 56.069,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 58,
+   "sentence": 24,
+   "in": 3382,
+   "out": 3450,
+   "text": "JUST SMILED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "JUST SMILED",
+     "scale": 1.0,
+     "est_width_px": 393,
+     "words": [
+      {
+       "i": 143,
+       "text": "JUST",
+       "frame": 3382,
+       "t0": 56.389,
+       "red": false
+      },
+      {
+       "i": 144,
+       "text": "SMILED",
+       "frame": 3399,
+       "t0": 56.669,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 59,
+   "sentence": 24,
+   "in": 3450,
+   "out": 3479,
+   "text": "AND POINTED",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AND POINTED",
+     "scale": 1.0,
+     "est_width_px": 431,
+     "words": [
+      {
+       "i": 145,
+       "text": "AND",
+       "frame": 3450,
+       "t0": 57.51,
+       "red": false
+      },
+      {
+       "i": 146,
+       "text": "POINTED",
+       "frame": 3459,
+       "t0": 57.672,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 60,
+   "sentence": 24,
+   "in": 3479,
+   "out": 3569,
+   "text": "TO HIS EARS",
+   "n_words": 3,
+   "emphasis": [
+    "EARS red"
+   ],
+   "lines": [
+    {
+     "text": "TO HIS EARS",
+     "scale": 1.0,
+     "est_width_px": 399,
+     "words": [
+      {
+       "i": 147,
+       "text": "TO",
+       "frame": 3479,
+       "t0": 58.0,
+       "red": false
+      },
+      {
+       "i": 148,
+       "text": "HIS",
+       "frame": 3490,
+       "t0": 58.19,
+       "red": false
+      },
+      {
+       "i": 149,
+       "text": "EARS",
+       "frame": 3496,
+       "t0": 58.28,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 61,
+   "sentence": 25,
+   "in": 3569,
+   "out": 3661,
+   "text": "HE WAS DEAF",
+   "n_words": 3,
+   "emphasis": [
+    "DEAF red",
+    "HE WAS DEAF enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "HE WAS DEAF",
+     "scale": 1.5,
+     "est_width_px": 657,
+     "words": [
+      {
+       "i": 150,
+       "text": "HE",
+       "frame": 3569,
+       "t0": 59.494,
+       "red": false
+      },
+      {
+       "i": 151,
+       "text": "WAS",
+       "frame": 3577,
+       "t0": 59.634,
+       "red": false
+      },
+      {
+       "i": 152,
+       "text": "DEAF",
+       "frame": 3596,
+       "t0": 59.948,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 62,
+   "sentence": 26,
+   "in": 3661,
+   "out": 3707,
+   "text": "ALL THAT TIME",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "ALL THAT TIME",
+     "scale": 1.0,
+     "est_width_px": 471,
+     "words": [
+      {
+       "i": 153,
+       "text": "ALL",
+       "frame": 3661,
+       "t0": 61.025,
+       "red": false
+      },
+      {
+       "i": 154,
+       "text": "THAT",
+       "frame": 3673,
+       "t0": 61.225,
+       "red": false
+      },
+      {
+       "i": 155,
+       "text": "TIME",
+       "frame": 3688,
+       "t0": 61.487,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 63,
+   "sentence": 26,
+   "in": 3707,
+   "out": 3755,
+   "text": "HE THOUGHT",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE THOUGHT",
+     "scale": 1.0,
+     "est_width_px": 413,
+     "words": [
+      {
+       "i": 156,
+       "text": "HE",
+       "frame": 3707,
+       "t0": 61.805,
+       "red": false
+      },
+      {
+       "i": 157,
+       "text": "THOUGHT",
+       "frame": 3735,
+       "t0": 62.265,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "sentence": 26,
+   "in": 3755,
+   "out": 3803,
+   "text": "THEY WERE CHEERING",
+   "n_words": 3,
+   "emphasis": [
+    "CHEERING red"
+   ],
+   "lines": [
+    {
+     "text": "THEY WERE CHEERING",
+     "scale": 1.0,
+     "est_width_px": 692,
+     "words": [
+      {
+       "i": 158,
+       "text": "THEY",
+       "frame": 3755,
+       "t0": 62.594,
+       "red": false
+      },
+      {
+       "i": 159,
+       "text": "WERE",
+       "frame": 3761,
+       "t0": 62.705,
+       "red": false
+      },
+      {
+       "i": 160,
+       "text": "CHEERING",
+       "frame": 3771,
+       "t0": 62.859,
+       "red": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 65,
+   "sentence": 26,
+   "in": 3803,
+   "out": 3844,
+   "text": "FOR HIM",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR HIM",
+     "scale": 1.0,
+     "est_width_px": 269,
+     "words": [
+      {
+       "i": 161,
+       "text": "FOR",
+       "frame": 3803,
+       "t0": 63.4,
+       "red": false
+      },
+      {
+       "i": 162,
+       "text": "HIM",
+       "frame": 3811,
+       "t0": 63.525,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 66,
+   "sentence": 27,
+   "in": 3844,
+   "out": 3926,
+   "text": "EVERY GIVE UP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "EVERY GIVE UP",
+     "scale": 1.0,
+     "est_width_px": 471,
+     "words": [
+      {
+       "i": 163,
+       "text": "EVERY",
+       "frame": 3844,
+       "t0": 64.081,
+       "red": false
+      },
+      {
+       "i": 164,
+       "text": "GIVE",
+       "frame": 3864,
+       "t0": 64.421,
+       "red": false
+      },
+      {
+       "i": 165,
+       "text": "UP",
+       "frame": 3896,
+       "t0": 64.951,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 67,
+   "sentence": 27,
+   "in": 3926,
+   "out": 3985,
+   "text": "HE HEARD AS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "HE HEARD AS",
+     "scale": 1.0,
+     "est_width_px": 432,
+     "words": [
+      {
+       "i": 166,
+       "text": "HE",
+       "frame": 3926,
+       "t0": 65.446,
+       "red": false
+      },
+      {
+       "i": 167,
+       "text": "HEARD",
+       "frame": 3939,
+       "t0": 65.666,
+       "red": false
+      },
+      {
+       "i": 168,
+       "text": "AS",
+       "frame": 3957,
+       "t0": 65.966,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 68,
+   "sentence": 27,
+   "in": 3985,
+   "out": 4056,
+   "text": "KEEP GOING",
+   "n_words": 2,
+   "emphasis": [
+    "KEEP GOING enlarged 1.5x"
+   ],
+   "lines": [
+    {
+     "text": "KEEP GOING",
+     "scale": 1.5,
+     "est_width_px": 562,
+     "words": [
+      {
+       "i": 169,
+       "text": "KEEP",
+       "frame": 3985,
+       "t0": 66.437,
+       "red": false
+      },
+      {
+       "i": 170,
+       "text": "GOING",
+       "frame": 4008,
+       "t0": 66.823,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 69,
+   "sentence": 28,
+   "in": 4099,
+   "out": 4139,
+   "text": "THERE WILL ALWAYS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THERE WILL ALWAYS",
+     "scale": 1.0,
+     "est_width_px": 649,
+     "words": [
+      {
+       "i": 171,
+       "text": "THERE",
+       "frame": 4099,
+       "t0": 68.338,
+       "red": false
+      },
+      {
+       "i": 172,
+       "text": "WILL",
+       "frame": 4107,
+       "t0": 68.468,
+       "red": false
+      },
+      {
+       "i": 173,
+       "text": "ALWAYS",
+       "frame": 4118,
+       "t0": 68.655,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 70,
+   "sentence": 28,
+   "in": 4139,
+   "out": 4173,
+   "text": "BE PEOPLE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "BE PEOPLE",
+     "scale": 1.0,
+     "est_width_px": 339,
+     "words": [
+      {
+       "i": 174,
+       "text": "BE",
+       "frame": 4139,
+       "t0": 68.998,
+       "red": false
+      },
+      {
+       "i": 175,
+       "text": "PEOPLE",
+       "frame": 4156,
+       "t0": 69.285,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 71,
+   "sentence": 28,
+   "in": 4173,
+   "out": 4205,
+   "text": "AT THE EDGE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "AT THE EDGE",
+     "scale": 1.0,
+     "est_width_px": 414,
+     "words": [
+      {
+       "i": 176,
+       "text": "AT",
+       "frame": 4173,
+       "t0": 69.558,
+       "red": false
+      },
+      {
+       "i": 177,
+       "text": "THE",
+       "frame": 4184,
+       "t0": 69.75,
+       "red": false
+      },
+      {
+       "i": 178,
+       "text": "EDGE",
+       "frame": 4194,
+       "t0": 69.917,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 72,
+   "sentence": 28,
+   "in": 4205,
+   "out": 4259,
+   "text": "OF YOUR PIT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "OF YOUR PIT",
+     "scale": 1.0,
+     "est_width_px": 399,
+     "words": [
+      {
+       "i": 179,
+       "text": "OF",
+       "frame": 4205,
+       "t0": 70.098,
+       "red": false
+      },
+      {
+       "i": 180,
+       "text": "YOUR",
+       "frame": 4216,
+       "t0": 70.278,
+       "red": false
+      },
+      {
+       "i": 181,
+       "text": "PIT",
+       "frame": 4226,
+       "t0": 70.451,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 73,
+   "sentence": 28,
+   "in": 4259,
+   "out": 4288,
+   "text": "TELLING YOU",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TELLING YOU",
+     "scale": 1.0,
+     "est_width_px": 402,
+     "words": [
+      {
+       "i": 182,
+       "text": "TELLING",
+       "frame": 4259,
+       "t0": 71.003,
+       "red": false
+      },
+      {
+       "i": 183,
+       "text": "YOU",
+       "frame": 4279,
+       "t0": 71.333,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 74,
+   "sentence": 28,
+   "in": 4288,
+   "out": 4356,
+   "text": "IT'S TOO DEEP",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IT'S TOO DEEP",
+     "scale": 1.0,
+     "est_width_px": 449,
+     "words": [
+      {
+       "i": 184,
+       "text": "IT'S",
+       "frame": 4288,
+       "t0": 71.483,
+       "red": false
+      },
+      {
+       "i": 185,
+       "text": "TOO",
+       "frame": 4303,
+       "t0": 71.738,
+       "red": false
+      },
+      {
+       "i": 186,
+       "text": "DEEP",
+       "frame": 4313,
+       "t0": 71.903,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 75,
+   "sentence": 28,
+   "in": 4356,
+   "out": 4410,
+   "text": "TOO HARD",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TOO HARD",
+     "scale": 1.0,
+     "est_width_px": 337,
+     "words": [
+      {
+       "i": 187,
+       "text": "TOO",
+       "frame": 4356,
+       "t0": 72.616,
+       "red": false
+      },
+      {
+       "i": 188,
+       "text": "HARD",
+       "frame": 4367,
+       "t0": 72.796,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 76,
+   "sentence": 28,
+   "in": 4410,
+   "out": 4472,
+   "text": "TOO LATE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TOO LATE",
+     "scale": 1.0,
+     "est_width_px": 307,
+     "words": [
+      {
+       "i": 189,
+       "text": "TOO",
+       "frame": 4410,
+       "t0": 73.519,
+       "red": false
+      },
+      {
+       "i": 190,
+       "text": "LATE",
+       "frame": 4421,
+       "t0": 73.699,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 77,
+   "sentence": 29,
+   "in": 4472,
+   "out": 4536,
+   "text": "NOT EVERY VOICE",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "NOT EVERY VOICE",
+     "scale": 1.0,
+     "est_width_px": 555,
+     "words": [
+      {
+       "i": 191,
+       "text": "NOT",
+       "frame": 4472,
+       "t0": 74.542,
+       "red": false
+      },
+      {
+       "i": 192,
+       "text": "EVERY",
+       "frame": 4493,
+       "t0": 74.893,
+       "red": false
+      },
+      {
+       "i": 193,
+       "text": "VOICE",
+       "frame": 4511,
+       "t0": 75.202,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 78,
+   "sentence": 29,
+   "in": 4536,
+   "out": 4632,
+   "text": "DESERVES YOUR EARS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "DESERVES YOUR EARS",
+     "scale": 1.0,
+     "est_width_px": 687,
+     "words": [
+      {
+       "i": 194,
+       "text": "DESERVES",
+       "frame": 4536,
+       "t0": 75.613,
+       "red": false
+      },
+      {
+       "i": 195,
+       "text": "YOUR",
+       "frame": 4559,
+       "t0": 75.992,
+       "red": false
+      },
+      {
+       "i": 196,
+       "text": "EARS",
+       "frame": 4578,
+       "t0": 76.32,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 79,
+   "sentence": 30,
+   "in": 4632,
+   "out": 4652,
+   "text": "THE DAY",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "THE DAY",
+     "scale": 1.0,
+     "est_width_px": 274,
+     "words": [
+      {
+       "i": 197,
+       "text": "THE",
+       "frame": 4632,
+       "t0": 77.222,
+       "red": false
+      },
+      {
+       "i": 198,
+       "text": "DAY",
+       "frame": 4638,
+       "t0": 77.322,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 80,
+   "sentence": 30,
+   "in": 4652,
+   "out": 4701,
+   "text": "YOU STOP LISTENING",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU STOP LISTENING",
+     "scale": 1.0,
+     "est_width_px": 648,
+     "words": [
+      {
+       "i": 199,
+       "text": "YOU",
+       "frame": 4652,
+       "t0": 77.542,
+       "red": false
+      },
+      {
+       "i": 200,
+       "text": "STOP",
+       "frame": 4664,
+       "t0": 77.742,
+       "red": false
+      },
+      {
+       "i": 201,
+       "text": "LISTENING",
+       "frame": 4683,
+       "t0": 78.064,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 81,
+   "sentence": 30,
+   "in": 4701,
+   "out": 4778,
+   "text": "TO THE WRONG ONES",
+   "n_words": 4,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "TO THE WRONG ONES",
+     "scale": 1.0,
+     "est_width_px": 687,
+     "words": [
+      {
+       "i": 202,
+       "text": "TO",
+       "frame": 4701,
+       "t0": 78.362,
+       "red": false
+      },
+      {
+       "i": 203,
+       "text": "THE",
+       "frame": 4714,
+       "t0": 78.582,
+       "red": false
+      },
+      {
+       "i": 204,
+       "text": "WRONG",
+       "frame": 4722,
+       "t0": 78.722,
+       "red": false
+      },
+      {
+       "i": 205,
+       "text": "ONES",
+       "frame": 4736,
+       "t0": 78.942,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 82,
+   "sentence": 30,
+   "in": 4778,
+   "out": 4812,
+   "text": "IS THE DAY",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "IS THE DAY",
+     "scale": 1.0,
+     "est_width_px": 355,
+     "words": [
+      {
+       "i": 206,
+       "text": "IS",
+       "frame": 4778,
+       "t0": 79.644,
+       "red": false
+      },
+      {
+       "i": 207,
+       "text": "THE",
+       "frame": 4784,
+       "t0": 79.744,
+       "red": false
+      },
+      {
+       "i": 208,
+       "text": "DAY",
+       "frame": 4793,
+       "t0": 79.904,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 83,
+   "sentence": 30,
+   "in": 4812,
+   "out": 4905,
+   "text": "YOU CLIMB OUT",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "YOU CLIMB OUT",
+     "scale": 1.0,
+     "est_width_px": 494,
+     "words": [
+      {
+       "i": 209,
+       "text": "YOU",
+       "frame": 4812,
+       "t0": 80.224,
+       "red": false
+      },
+      {
+       "i": 210,
+       "text": "CLIMB",
+       "frame": 4832,
+       "t0": 80.551,
+       "red": false
+      },
+      {
+       "i": 211,
+       "text": "OUT",
+       "frame": 4854,
+       "t0": 80.914,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 84,
+   "sentence": 31,
+   "in": 4905,
+   "out": 4967,
+   "text": "FOLLOW UNLEARN",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOLLOW UNLEARN",
+     "scale": 1.0,
+     "est_width_px": 572,
+     "words": [
+      {
+       "i": 212,
+       "text": "FOLLOW",
+       "frame": 4905,
+       "t0": 81.764,
+       "red": false
+      },
+      {
+       "i": 213,
+       "text": "UNLEARN",
+       "frame": 4925,
+       "t0": 82.104,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 85,
+   "sentence": 31,
+   "in": 4967,
+   "out": 4991,
+   "text": "FOR MORE",
+   "n_words": 2,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "FOR MORE",
+     "scale": 1.0,
+     "est_width_px": 328,
+     "words": [
+      {
+       "i": 214,
+       "text": "FOR",
+       "frame": 4967,
+       "t0": 82.801,
+       "red": false
+      },
+      {
+       "i": 215,
+       "text": "MORE",
+       "frame": 4977,
+       "t0": 82.964,
+       "red": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 86,
+   "sentence": 31,
+   "in": 4991,
+   "out": 5087,
+   "text": "STORIES LIKE THIS",
+   "n_words": 3,
+   "emphasis": [],
+   "lines": [
+    {
+     "text": "STORIES LIKE THIS",
+     "scale": 1.0,
+     "est_width_px": 571,
+     "words": [
+      {
+       "i": 216,
+       "text": "STORIES",
+       "frame": 4991,
+       "t0": 83.204,
+       "red": false
+      },
+      {
+       "i": 217,
+       "text": "LIKE",
+       "frame": 5018,
+       "t0": 83.644,
+       "red": false
+      },
+      {
+       "i": 218,
+       "text": "THIS",
+       "frame": 5032,
+       "t0": 83.886,
+       "red": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -394,3 +394,11 @@ The user pointed to Circle Toon History as the model for the 3D videos. For any 
 - **Truth on pictures, not only words:** a time card is a claim too (3:07 AM reads 'no sleep'; 1:07 AM reads 'late'); the generator fails a clock past 2 AM when the fact sheet says 'never no sleep = smart'.
 - **Jokes +1 frame:** joke beats anchor at word frame + 1 (lead rule); a joke on a number word right after the cut breaks the 15 f window, so put the number on the cut and the joke on the next stressed word, or fold the title into the habit shot (4).
 - **Split by world and balance on NEW items** (A 37 / B 36 / C 26 here, A also owns the shared models); move a whole stretch (14-16 with the head-room 17) so a match cut has one owner.
+
+## Learned on two_frogs (2026-12-10)
+- **A story in one container needs a clock you can see:** here the sun's height over the pit's rim line (`state.sun`), falling shot by shot and sitting exactly on the rim line at the main turn (the silhouette crosses it), then a separate dawn clock rising in the moral. The generator fails either clock going back and fails if the main turn is not at sun 0.
+- **"Never a back-of-head view" removes over-the-shoulder shots:** say the miss and replace them with depth pairs (near and far, high and low) and edge entrances; the generator scans `seen`, `view` and `cam` for back-of-head / over-the-shoulder wording.
+- **A pit story runs low:** about half the shots look up. It is the honest view; spread it across kinds (worm's-eye, long lens, mud level, fern height) and never let two neighbours share a named camera.
+- **A callback frame has one owner and one drawing:** the heckle frame (11) is rendered once as a layered kept image and re-baked cold (39) and gold (41) by the same artist; the flip is a hard cut on the stressed word. Put the payoff frames with the artist who owns the crowd, and count model work (`CAST_NEW`) in the balance.
+- **Short clauses vs the 0.8 s floor:** a 0.72 s line ("It's over.") joins the next word ("Just") rather than squeezing; put the big beat on the stressed vowel of the following word when the 15 f window after a cut forbids the word itself.
+- Build copy for Linux: fonts only through `doodle.FONTS` / `doodle.face()`; stub shot modules import a placeholder from a non-`shots*` helper so the renderer runs end to end before any art exists.

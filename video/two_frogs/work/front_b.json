@@ -1,0 +1,1110 @@
+{
+"111": {
+"+0.00": [
+"frag",
+"It's harder."
+],
+"+0.03": [
+"exact",
+"...harder, h-"
+]
+},
+"112": {
+"+0.00": [
+"exact",
+"Higher!"
+],
+"-0.03": [
+"frag",
+"or higher"
+]
+},
+"113": {
+"+0.00": [
+"frag",
+"here again."
+],
+"+0.03": [
+"exact",
+"again"
+]
+},
+"114": {
+"+0.00": [
+"exact",
+"And again!"
+],
+"-0.03": [
+"exact",
+"And again!"
+]
+},
+"115": {
+"+0.00": [
+"exact",
+"again until-"
+],
+"-0.03": [
+"frag",
+"And again, unti-"
+]
+},
+"116": {
+"+0.00": [
+"exact",
+"until one"
+],
+"-0.03": [
+"exact",
+"until one"
+]
+},
+"117": {
+"+0.00": [
+"exact",
+"one last jump"
+],
+"-0.03": [
+"frag",
+"The one last jump"
+]
+},
+"118": {
+"+0.00": [
+"frag",
+"One last jump."
+],
+"+0.03": [
+"exact",
+"Last jump"
+]
+},
+"119": {
+"+0.00": [
+"exact",
+"Jump!"
+],
+"-0.03": [
+"exact",
+"Jump!"
+]
+},
+"120": {
+"+0.00": [
+"exact",
+"And he was out."
+],
+"-0.03": [
+"exact",
+"And he was out."
+]
+},
+"121": {
+"+0.00": [
+"exact",
+"He was out."
+],
+"-0.03": [
+"exact",
+"He was out."
+]
+},
+"122": {
+"+0.00": [
+"frag",
+"It was out."
+],
+"+0.03": [
+"exact",
+"was out."
+]
+},
+"123": {
+"+0.00": [
+"exact",
+"Out."
+],
+"-0.03": [
+"frag",
+"is out."
+]
+},
+"124": {
+"+0.00": [
+"exact",
+"The frogs once..."
+],
+"-0.03": [
+"exact",
+"The frogs went..."
+]
+},
+"125": {
+"+0.00": [
+"exact",
+"Frogs went silent."
+],
+"-0.03": [
+"exact",
+"Frogs went south."
+]
+},
+"126": {
+"+0.00": [
+"miss",
+"It was once silent."
+]
+},
+"127": {
+"+0.00": [
+"exact",
+"Silent."
+],
+"-0.03": [
+"frag",
+"It's silent."
+]
+},
+"128": {
+"+0.00": [
+"exact",
+"Nobody could believe"
+],
+"-0.03": [
+"exact",
+"Nobody could believe."
+]
+},
+"129": {
+"+0.00": [
+"frag",
+"But he could believe it."
+],
+"+0.03": [
+"frag",
+"They could believe it."
+],
+"+0.06": [
+"frag",
+"He could believe it."
+],
+"+0.09": [
+"frag",
+"He could believe it."
+],
+"+0.12": [
+"exact",
+"could believe it."
+]
+},
+"130": {
+"+0.00": [
+"exact",
+"Believe it!"
+],
+"-0.03": [
+"exact",
+"Believe it!"
+]
+},
+"131": {
+"+0.00": [
+"frag",
+"Give it!"
+],
+"+0.03": [
+"miss",
+"That."
+],
+"+0.06": [
+"miss",
+"That."
+],
+"+0.09": [
+"miss",
+"Bit."
+],
+"+0.12": [
+"exact",
+"it."
+]
+},
+"132": {
+"+0.00": [
+"exact",
+"How did you do that?"
+],
+"-0.03": [
+"exact",
+"How did you do that?"
+]
+},
+"133": {
+"+0.00": [
+"frag",
+"How did you do that?"
+],
+"+0.03": [
+"exact",
+"Did you do that?"
+]
+},
+"134": {
+"+0.00": [
+"frag",
+"Did you do that?"
+],
+"+0.03": [
+"exact",
+"You do that!"
+]
+},
+"135": {
+"+0.00": [
+"exact",
+"Do that!"
+],
+"-0.03": [
+"exact",
+"Do that!"
+]
+},
+"136": {
+"+0.00": [
+"frag",
+"Do that!"
+],
+"+0.03": [
+"frag",
+"Do that."
+],
+"+0.06": [
+"exact",
+"That."
+]
+},
+"137": {
+"+0.00": [
+"exact",
+"Didn't you hear us?"
+],
+"-0.03": [
+"exact",
+"Didn't you hear us?"
+]
+},
+"138": {
+"+0.00": [
+"frag",
+"Do you hear us?"
+],
+"+0.03": [
+"exact",
+"You hear us?"
+]
+},
+"139": {
+"+0.00": [
+"exact",
+"Hear us?"
+],
+"-0.03": [
+"exact",
+"Hear us?"
+]
+},
+"140": {
+"+0.00": [
+"frag",
+"for us?"
+],
+"+0.03": [
+"miss",
+"Bruss?"
+],
+"+0.06": [
+"miss",
+"Russ?"
+],
+"+0.09": [
+"exact",
+"Us?"
+]
+},
+"141": {
+"+0.00": [
+"exact",
+"The frog just smiled."
+],
+"-0.03": [
+"exact",
+"The frog just smiled."
+]
+},
+"142": {
+"+0.00": [
+"exact",
+"Frog just smiled."
+],
+"-0.03": [
+"exact",
+"Frog just smiled."
+]
+},
+"143": {
+"+0.00": [
+"exact",
+"Just smiled."
+],
+"-0.03": [
+"frag",
+"Bug just smiled"
+]
+},
+"144": {
+"+0.00": [
+"exact",
+"Smiled."
+],
+"-0.03": [
+"exact",
+"Smiled."
+]
+},
+"145": {
+"+0.00": [
+"exact",
+"and pointed to his ear."
+],
+"-0.03": [
+"exact",
+"and pointed to his ear."
+]
+},
+"146": {
+"+0.00": [
+"exact",
+"pointed to his ears."
+],
+"-0.03": [
+"exact",
+"pointed to his ears."
+]
+},
+"147": {
+"+0.00": [
+"miss",
+"into his ears."
+]
+},
+"148": {
+"+0.00": [
+"miss",
+"Wizziers"
+]
+},
+"149": {
+"+0.00": [
+"miss",
+"Deers."
+]
+},
+"150": {
+"+0.00": [
+"exact",
+"He was deaf."
+],
+"-0.03": [
+"exact",
+"He was deaf."
+]
+},
+"151": {
+"+0.00": [
+"exact",
+"was deaf."
+],
+"-0.03": [
+"frag",
+"He was deaf."
+]
+},
+"152": {
+"+0.00": [
+"exact",
+"Deaf"
+],
+"-0.03": [
+"exact",
+"Deaf"
+]
+},
+"153": {
+"+0.00": [
+"exact",
+"All that time."
+],
+"-0.03": [
+"exact",
+"All that time."
+]
+},
+"154": {
+"+0.00": [
+"frag",
+"all that time he"
+],
+"+0.03": [
+"exact",
+"that time he"
+]
+},
+"155": {
+"+0.00": [
+"exact",
+"time he thought"
+],
+"-0.03": [
+"exact",
+"time he thought"
+]
+},
+"156": {
+"+0.00": [
+"exact",
+"He thought they were"
+],
+"-0.03": [
+"frag",
+"and he thought they were"
+]
+},
+"157": {
+"+0.00": [
+"frag",
+"He thought they were cheering."
+],
+"+0.03": [
+"exact",
+"thought they were cheering"
+]
+},
+"158": {
+"+0.00": [
+"exact",
+"They were cheering for it."
+],
+"-0.03": [
+"exact",
+"They were cheering for it."
+]
+},
+"159": {
+"+0.00": [
+"exact",
+"We're cheering for him."
+],
+"-0.03": [
+"exact",
+"We're cheering for him."
+]
+},
+"160": {
+"+0.00": [
+"exact",
+"Cheering for him!"
+],
+"-0.03": [
+"exact",
+"Cheering for him!"
+]
+},
+"161": {
+"+0.00": [
+"frag",
+"Bring for him."
+],
+"+0.03": [
+"frag",
+"Bring for him."
+],
+"+0.06": [
+"exact",
+"for him."
+]
+},
+"162": {
+"+0.00": [
+"miss",
+"All right."
+]
+},
+"163": {
+"+0.00": [
+"exact",
+"Every give up?"
+],
+"-0.03": [
+"exact",
+"Every give up."
+]
+},
+"164": {
+"+0.00": [
+"exact",
+"Give up?"
+],
+"-0.03": [
+"exact",
+"Give up?"
+]
+},
+"165": {
+"+0.00": [
+"miss",
+"Vup?"
+]
+},
+"166": {
+"+0.00": [
+"exact",
+"He heard as"
+],
+"-0.03": [
+"exact",
+"He heard as"
+]
+},
+"167": {
+"+0.00": [
+"frag",
+"We heard as key"
+],
+"+0.03": [
+"exact",
+"Heard as keep"
+]
+},
+"168": {
+"+0.00": [
+"exact",
+"as keep going."
+],
+"-0.03": [
+"exact",
+"as keep going."
+]
+},
+"169": {
+"+0.00": [
+"exact",
+"Keep going."
+],
+"-0.03": [
+"exact",
+"Keep going."
+]
+},
+"170": {
+"+0.00": [
+"exact",
+"Going."
+],
+"-0.03": [
+"exact",
+"going."
+]
+},
+"171": {
+"+0.00": [
+"exact",
+"There will always be peace."
+],
+"-0.03": [
+"exact",
+"There will always be peace."
+]
+},
+"172": {
+"+0.00": [
+"frag",
+"There will always be peace."
+],
+"+0.03": [
+"frag",
+"There will always be peace."
+],
+"+0.06": [
+"exact",
+"will always be people."
+]
+},
+"173": {
+"+0.00": [
+"exact",
+"Always be people."
+],
+"-0.03": [
+"exact",
+"Always be people."
+]
+},
+"174": {
+"+0.00": [
+"exact",
+"Be people at the end"
+],
+"-0.03": [
+"frag",
+"Please be people at the end."
+]
+},
+"175": {
+"+0.00": [
+"exact",
+"people at the edge of"
+],
+"-0.03": [
+"exact",
+"people at the edge of"
+]
+},
+"176": {
+"+0.00": [
+"exact",
+"at the edge of your pit."
+],
+"-0.03": [
+"frag",
+"Bull at the edge of your..."
+]
+},
+"177": {
+"+0.00": [
+"exact",
+"The edge of your pit."
+],
+"-0.03": [
+"exact",
+"the edge of your pit."
+]
+},
+"178": {
+"+0.00": [
+"exact",
+"Edge of your pit."
+],
+"-0.03": [
+"exact",
+"Edge of your pit."
+]
+},
+"179": {
+"+0.00": [
+"exact",
+"of your pit."
+],
+"-0.03": [
+"exact",
+"of your pit."
+]
+},
+"180": {
+"+0.00": [
+"exact",
+"Your Pit."
+],
+"-0.03": [
+"exact",
+"Your Pit."
+]
+},
+"181": {
+"+0.00": [
+"exact",
+"Pit."
+],
+"-0.03": [
+"exact",
+"Pit."
+]
+},
+"182": {
+"+0.00": [
+"exact",
+"telling you it's too-"
+],
+"-0.03": [
+"exact",
+"telling you it's too"
+]
+},
+"183": {
+"+0.00": [
+"miss",
+"Knew it's too deep"
+]
+},
+"184": {
+"+0.00": [
+"exact",
+"It's too deep."
+],
+"-0.03": [
+"exact",
+"It's too deep."
+]
+},
+"185": {
+"+0.00": [
+"exact",
+"Too deep."
+],
+"-0.03": [
+"exact",
+"Too deep."
+]
+},
+"186": {
+"+0.00": [
+"exact",
+"Deep."
+],
+"-0.03": [
+"exact",
+"Deep."
+]
+},
+"187": {
+"+0.00": [
+"exact",
+"Too hard."
+],
+"-0.03": [
+"exact",
+"Too hard."
+]
+},
+"188": {
+"+0.00": [
+"exact",
+"Hard."
+],
+"-0.03": [
+"exact",
+"hard."
+]
+},
+"189": {
+"+0.00": [
+"exact",
+"Too late."
+],
+"-0.03": [
+"exact",
+"Too late."
+]
+},
+"190": {
+"+0.00": [
+"exact",
+"Late"
+],
+"-0.03": [
+"exact",
+"Late."
+]
+},
+"191": {
+"+0.00": [
+"exact",
+"Not every voice."
+],
+"-0.03": [
+"exact",
+"Not every voice"
+]
+},
+"192": {
+"+0.00": [
+"exact",
+"Every voice does."
+],
+"-0.03": [
+"frag",
+"not every voice does"
+]
+},
+"193": {
+"+0.00": [
+"frag",
+"Your voice deserves you"
+],
+"+0.03": [
+"exact",
+"Voice deserves you"
+]
+},
+"194": {
+"+0.00": [
+"exact",
+"deserves your ear."
+],
+"-0.03": [
+"exact",
+"deserves your ear."
+]
+},
+"195": {
+"+0.00": [
+"frag",
+"Herbs your ears."
+],
+"+0.03": [
+"frag",
+"proves your ears."
+],
+"+0.06": [
+"exact",
+"your ears."
+]
+},
+"196": {
+"+0.00": [
+"miss",
+"for years."
+]
+},
+"197": {
+"+0.00": [
+"exact",
+"The day you stop listening."
+],
+"-0.03": [
+"exact",
+"The day you stop listening."
+]
+},
+"198": {
+"+0.00": [
+"exact",
+"Day you stop listening."
+],
+"-0.03": [
+"exact",
+"Day you stop listening."
+]
+},
+"199": {
+"+0.00": [
+"exact",
+"You stop listening to me."
+],
+"-0.03": [
+"exact",
+"You stop listening to."
+]
+},
+"200": {
+"+0.00": [
+"frag",
+"you stop listening to the"
+],
+"+0.03": [
+"exact",
+"stop listening to the"
+]
+},
+"201": {
+"+0.00": [
+"exact",
+"listening to the wrong."
+],
+"-0.03": [
+"exact",
+"listening to the wrong."
+]
+},
+"202": {
+"+0.00": [
+"exact",
+"to the wrong ones?"
+],
+"-0.03": [
+"exact",
+"to the wrong ones?"
+]
+},
+"203": {
+"+0.00": [
+"exact",
+"The wrong ones?"
+],
+"-0.03": [
+"exact",
+"The wrong ones?"
+]
+},
+"204": {
+"+0.00": [
+"exact",
+"Wrong ones?"
+],
+"-0.03": [
+"exact",
+"Wrong ones?"
+]
+},
+"205": {
+"+0.00": [
+"exact",
+"Once."
+],
+"-0.03": [
+"frag",
+"...long ones?"
+]
+},
+"206": {
+"+0.00": [
+"exact",
+"is the day you cl-"
+],
+"-0.03": [
+"exact",
+"is the day you cl-"
+]
+},
+"207": {
+"+0.00": [
+"exact",
+"the day you cl-"
+],
+"-0.03": [
+"frag",
+"is the day you cl-"
+]
+},
+"208": {
+"+0.00": [
+"exact",
+"Day you climb"
+],
+"-0.03": [
+"frag",
+"the day you climb"
+]
+},
+"209": {
+"+0.00": [
+"exact",
+"You climb out."
+],
+"-0.03": [
+"exact",
+"You climb out."
+]
+},
+"210": {
+"+0.00": [
+"exact",
+"Climb out!"
+],
+"-0.03": [
+"exact",
+"Climb out."
+]
+},
+"211": {
+"+0.00": [
+"frag",
+"I'm out."
+],
+"+0.03": [
+"miss",
+"Mount."
+],
+"+0.06": [
+"exact",
+"Out."
+]
+},
+"212": {
+"+0.00": [
+"exact",
+"Follow UNLEARN"
+],
+"-0.03": [
+"exact",
+"Follow UNLEARN"
+]
+},
+"213": {
+"+0.00": [
+"exact",
+"UNLEARN FOR MORE"
+],
+"-0.03": [
+"frag",
+"So UNLEARN for more"
+]
+},
+"214": {
+"+0.00": [
+"exact",
+"for more stories like"
+],
+"-0.03": [
+"exact",
+"for more stories like"
+]
+},
+"215": {
+"+0.00": [
+"exact",
+"More stories like this."
+],
+"-0.03": [
+"frag",
+"for more stories like this."
+]
+},
+"216": {
+"+0.00": [
+"frag",
+"for stories like this."
+],
+"+0.03": [
+"exact",
+"stories like this."
+]
+},
+"217": {
+"+0.00": [
+"frag",
+"is like this."
+],
+"+0.03": [
+"frag",
+"Just like this."
+],
+"+0.06": [
+"frag",
+"Just like this."
+],
+"+0.09": [
+"exact",
+"Like this."
+]
+},
+"218": {
+"+0.00": [
+"exact",
+"This."
+],
+"-0.03": [
+"exact",
+"This."
+]
+}
+}
