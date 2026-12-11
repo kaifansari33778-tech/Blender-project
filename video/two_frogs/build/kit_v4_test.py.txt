@@ -1,0 +1,37 @@
+import sys, time, math; sys.path.insert(0,"/home/user/Blender-project/video/two_frogs/build")
+import skia, numpy as np, cv2, kit_v4 as KV
+outs=[]
+def snap(S): return S.makeImageSnapshot().toarray()[..., :3].copy()
+t=time.time()
+# 1 floor view
+KV.set_time(12); cm=KV.cam_floor(); pl=KV.pit_plate(cm, 12)
+S=skia.Surface(1080,1920); c=S.getCanvas(); pl.draw_back(c)
+KV.on_floor(c, cm, -1.05, .7, "frog1", KV.face_of("tired"), turn=24)
+KV.on_floor(c, cm, .95, .2, "frog2", KV.face_of("determined", look=(-.15,.7)), turn=-20)
+pl.draw_front(c); outs.append(snap(S)); print("floor", time.time()-t); t=time.time()
+# 2 lookup + crowd
+cm=KV.cam_lookup(); pl=KV.pit_plate(cm, 9)
+S=skia.Surface(1080,1920); c=S.getCanvas(); pl.draw_back(c)
+mem=[dict(kind=k, x=x, face=KV.face_of(f, look=(0,-.9)), sac=sc, up=u) for k,x,f,sc,u in (("c5",205,"pity",0,1),("c3",370,"cheer",0,1),("c1",540,"shout",1.2,1),("c4",710,"jeer",0,.5),("c6",875,"smug",0,1))]
+KV.crowd(c, pl, mem)
+KV.draw(c, 560, 2260, 620, "frog2", yaw=-22, pitch=-16, face=KV.face_of("look_up", look=(-.1,1.0)))
+outs.append(snap(S)); print("lookup", time.time()-t); t=time.time()
+# 3 topdown
+cm=KV.cam_topdown(); pl=KV.pit_plate(cm, 6)
+S=skia.Surface(1080,1920); c=S.getCanvas(); pl.draw_back(c)
+KV.on_floor(c, cm, -.75, -.2, "frog1", "hopeless"); KV.on_floor(c, cm, .75, -.4, "frog2", KV.face_of("look_up", look=(0,.9)))
+for th,k,f in ((0.35,"c3","jeer"),(-.6,"c1","shout"),(1.1,"c4","jeer"),(2.4,"c6","smug"),(-2.0,"c5","pity")):
+    KV.on_rim_outside(c, cm, th, k, KV.face_of(f), sac=1.0 if k=="c1" else 0)
+pl.draw_front(c); outs.append(snap(S)); print("top", time.time()-t); t=time.time()
+# 4 rim from outside
+cm=KV.cam_rim_outside(); pl=KV.pit_plate(cm, 11, sun_xy=(560,520))
+S=skia.Surface(1080,1920); c=S.getCanvas(); pl.draw_back(c)
+for th,k,f in ((-.5,"c3","shout"),(-.2,"c5","weary"),(0.05,"c1","shout"),(.3,"c4","shout"),(.55,"c6","shout")):
+    KV.on_rim_outside(c, cm, th, k, KV.face_of(f), sac=1.0)
+pl.draw_front(c); outs.append(snap(S)); print("outside", time.time()-t); t=time.time()
+# 5 forest floor
+S=skia.Surface(1080,1920); c=S.getCanvas(); KV.forest_floor(c, 13, pit_at=(560,1300,520))
+KV.draw(c, 400, 1500, 260, "frog2", yaw=-25, pitch=8, face="calm_smile"); KV.draw(c, 760, 1420, 220, "frog1", yaw=30, pitch=8, face="tired")
+outs.append(snap(S)); print("forest", time.time()-t)
+for i,o in enumerate(outs): cv2.imwrite("kit_%d.png"%i, o)
+cv2.imwrite("kit_all.jpg", cv2.resize(np.concatenate(outs,1),(2700,960)))

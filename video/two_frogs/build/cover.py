@@ -1,56 +1,49 @@
-"""two_frogs Shorts cover v3 (cel look), 1080x1920 -> video/two_frogs/cover.png and sheets/cover_small.png.
+"""two_frogs Shorts cover v4 (the approved v4 kit: drawn frogs, ray-cast pit), 1080x1920 -> video/two_frogs/cover.png and sheets/cover_small.png.
 Golden sky; C1 the bullfrog big on the rim at the top, sac up, shouting DOWN; frog 2 below him in the pit, calm, smiling, face 500+ px,
 overlapping C1's rim. Title low and right in yellow: NOT EVERY VOICE / COUNTS (COUNTS bigger, a red hand-drawn underline).
 The bottom-left corner (the view count) is kept clear of text and faces. No people. python3 build/cover.py"""
 import os, sys, math
 import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import frogs_cast as F
-from frogs_cast import W, H
-import shots_A as A
-import doodle
+import kit_v4 as KV
+from kit_v4 import W, H, D, R
+sys.path.insert(1, os.path.join(HERE, "..", "..", "..", "agents", "artist", "kit")); import doodle
 
 OUT = os.path.join(HERE, "..", "cover.png")
 SMALL = os.path.join(HERE, "..", "sheets", "cover_small.png")
-PK = 9                      # the golden-hour palette
-LIP = 860
-C1 = (390, 430, 560)        # head point x, y, head size
-F2 = (650, 1050, 600)
-
-def back():
-    F.CEL_LIGHT[0] = (.5, -1.0)
-    return F.cel_draw(lambda c: F.rim_below_cel(c, lip_y=LIP, part="back", sun=(640, 300, 62),
-                                                 clouds=((210, 150, .7), (860, 110, .5), (560, 520, .42)), P=F.pal(PK)))
-
-def front():
-    """the lip over C1's feet, the pit wall behind frog 2 (roots, stones), the pit floor he sits on"""
-    F.CEL_LIGHT[0] = (.5, -1.0)
-    def draw(c):
-        F.rim_below_cel(c, lip_y=LIP, part="front", P=F.pal(PK), seed=31)
-        A.wall_fill(c, LIP + 40, seed=31, bottom=1480)
-        fl = F._smooth([(-40, 1530), (300, 1500), (640, 1515), (W + 40, 1495), (W + 40, H + 40), (-40, H + 40)], True, k=.15)
-        c.drawPath(fl, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(points=[(0, 1500), (0, H)], colors=[F._col("#8a7462"), F._col("#6a5a58")])))
-        c.drawPath(fl, F._stroke(F.CEL_INK, 5.5))
-        F.soil_marks(c, fl, 0, 1500, W, H, "#8a7462", n=110, seed=5, s=1.3)
-        for i, (x, y) in enumerate(((160, 1600), (930, 1840), (520, 1880))): F.stone_cel(c, x, y, 34, 20, col="#9a8e86", seed=60 + i)
-        F.pebbles(c, 250, 1700, 4, 1.4, seed=3); F.pebbles(c, 880, 1640, 4, 1.3, seed=4)
-        F.root_cel(c, [(-30, 900), (60, 1080), (30, 1280), (100, 1450)], w=24, seed=3)
-        F.fern_cel(c, (1120, 1460), (880, 1200), w=110, col="#3f8a34", seed=4, lw=5.5)
-        F.contact(c, F2[0] + 10, 1520, 330, 42, .5)
-    return F.cel_draw(draw)
-
-def c1():
-    x, y, hp = C1
-    return A.frog_layer("c1", x, y, hp, "shout", (("open", 0), ("look", (.45, -.9)), ("down", .25)), vy=-16, vp=-8, head=(0, 16, 0), sac=1.25,
-                        pk=PK, mouth=("shout", 1.0, 1.05))[0]
-
-def f2():
-    x, y, hp = F2
-    return A.frog_layer("frog2", x, y, hp, "bright", (("look", (-.45, .85)), ("corners", .9), ("grin", .25), ("lid", .12)), vy=6, vp=10,
-                        head=(0, -4, 0), pk=PK)[0]
+SUN = 9                     # the golden hour of shot 11
 
 def picture():
-    return F.cel_layers([back(), c1(), front(), f2()])
+    """the v4 pit from inside, looking up at the far rim (the rim-row language of 11): C1 big on the rim, sac up, shouting down;
+    frog 2 below in the shaft, calm and smiling, his face 500+ px, overlapping the wall under C1"""
+    KV.set_time(SUN)
+    cm = KV.cam((0, D - 3.6, -2.6), (0, D + .06, R - .3), 1300, cy=760)
+    pl = KV.pit_plate(cm, SUN, sun_xy=(790, 300), clouds=((200, 190, 260, 91), (900, 150, 200, 92)), bridge=False, tag="cover")
+    S = skia.Surface(W, H); c = S.getCanvas()
+    pl.draw_back(c)
+    KV.crowd(c, pl, [dict(kind="c5", x=40, face=KV.face_of("shout", lid=1.0, open=.7), sac=.8, k=1.0),
+                     dict(kind="c6", x=1040, face=KV.face_of("shout", look=(0, -.8), open=.8), sac=.8, k=1.0),
+                     dict(kind="c1", x=400, s=360, face=KV.face_of("shout", look=(.4, -.9), open=1.0, tilt=30), sac=1.25, pitch=-10, yaw=10)])
+    # the pit floor he sits on: inked mud, a warm pool of the light from the opening, pebbles, his contact shadow
+    fl = skia.Path(); fl.moveTo(-20, 1430)
+    for x in np.linspace(-20, W + 20, 30): fl.lineTo(x, 1430 + 22 * math.sin(x * .009 + 1) - 10 * math.sin(x * .023))
+    fl.lineTo(W + 20, H + 20); fl.lineTo(-20, H + 20); fl.close()
+    c.drawPath(fl, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, 1420), (0, H)], [skia.Color(122, 84, 66), skia.Color(58, 42, 50)])))
+    c.drawPath(fl, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((600, 1480), 520, [skia.Color(255, 190, 110, 120), skia.Color(255, 190, 110, 0)])))
+    c.drawPath(fl, KV.stroke("#2a1d1f", 6))
+    for i, (x, y, r) in enumerate(((170, 1560, 30), (960, 1520, 24), (330, 1820, 22), (860, 1880, 34))): KV.V5.stone(c, x, y, r, 70 + i)
+    c.drawOval(skia.Rect.MakeLTRB(600 - 380, 1500 - 40, 600 + 380, 1500 + 46), KV.fill("#1c1218", 150))
+    sp = KV.draw(c, 600, 1500, 460, "frog2", yaw=-14, pitch=-8, face=KV.face_of("calm_smile", look=(-.4, .5), lid=0.0, low=.08, tilt=-12, mouth="smile", open=0, corners=2.6))
+    # the warm smile read at phone size: the wide mouth line curls up at both corners into cheek creases, a soft blush
+    inf = sp.at(600, 1500); hr = inf["head_r"]
+    mx, my = sp.info["mouth"][0] + 600, sp.info["mouth"][1] + 1500
+    for sd in (-1, 1):
+        x0 = mx + sd * hr * .92; y0 = my + hr * .03
+        c.drawOval(skia.Rect.MakeXYWH(x0 - sd * hr * .3 - hr * .14, y0 - hr * .2, hr * .28, hr * .12), KV.fill("#ff8a7a", 110))
+        p = skia.Path(); p.moveTo(x0 - sd * hr * .22, y0 + hr * .05); p.quadTo(x0, y0 + hr * .06, x0 + sd * hr * .06, y0 - hr * .14)
+        c.drawPath(p, KV.stroke("#2a1d1f", 10))
+    a = S.makeImageSnapshot().toarray()[..., :3].astype(np.float32) / 255.0
+    return a[..., ::-1]                                   # BGR -> RGB float
 
 def title(img):
     surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(skia.ColorTRANSPARENT)

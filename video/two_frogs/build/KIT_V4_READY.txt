@@ -1,0 +1,2 @@
+kit_v4 ready 2026-12-11T20:06:02+00:00
+build/kit_v4.py, build/frog2d.py, build/pit_v6.py, build/pit_v5.py; API in build/KIT_V4.md
