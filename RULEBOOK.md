@@ -964,3 +964,10 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Contact shadows must come from the feet, or frogs float 30-40 px above the ground.
 - Loudness range stayed 3.6 LU (target < 3) on purpose: the crowd shouts versus the quiet give-up lines. Flagged to the user rather than flattened.
 - Lead mistake: two SendMessage notes went to the wrong artist (agent ids mixed up). Map each id to its role in writing before sending gate notes.
+
+## two_frogs v3 (2026-12-11) - lessons
+- The user rejected the v2 look (haze, glow, small "bean" figures). The house look is thick warm ink on every shape, flat cel colour with one core shadow, sharp, an outlined golden sky, detailed sets, big chest-up overlapping figures. Run a look gate (lookdev a-d) before any redraw.
+- Cache keys must include the layout constants, or a layout edit silently serves the old picture.
+- From a low lens, a frog with its head pitched up shows its chin: keep the head level and let the eyes look up.
+- No wall-only frames on a crane: a face must be in frame every frame.
+- A human moral after an animal fable is fine for this user (they confirmed it), so don't recast it to animals unasked.

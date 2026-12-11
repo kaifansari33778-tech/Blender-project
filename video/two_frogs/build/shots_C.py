@@ -1,27 +1,32 @@
-"""shots_C.py - Artist C: two_frogs shots 1-3 (the fall in the forest), 30-38 (the rim after the escape, the reveal, the memory),
-42-47 (the moral with people at dawn). The end card is the renderer default (scenelib.end_card).
+"""shots_C.py v3 - Artist C: two_frogs shots 1-3 (the fall in the forest), 30-38 (the rim after the escape, the reveal, the memory),
+42-47 (the moral with people at dawn), redrawn in the APPROVED HOUSE LOOK (video/two_frogs/LOOK_FIX.md, lookdev/a..d):
+thick warm ink on every shape, flat cel colour with one soft gradient and one core shadow, SHARP (no blur, no haze, no glow over
+figures), outlined clouds, illustrated sets. The cel set kit and the restyled frogs are Artist A's (build/frogs_cast.py, read only);
+people are doodle.person + figure_light, chest-up and big.
 
-Every drawing (state) of a shot is painted once with depthlight Planes (cast_C; the frogs from frogs_cast, Artist A, read only),
-finished with the light pass and the shot's ONE fixed grade (measured on its first job), kept in build/cache_C/. Per frame a shot
-only places kept images inside the camera (scenelib.camera). Swaps follow beats_full.json: drawing -> drawing_b with blend
-(blend >= .5: drawing_b is on screen); without a beats entry, the shot list's beat frames.
-Order per shot: plate -> moving sprites -> near figures."""
-import sys, os, math, json
+Every drawing (state) of a shot is drawn once (cel layers composed back to front) and kept in build/cache_C/. Per frame a shot only
+places kept images inside the camera (scenelib.camera + a slow drift). Swaps follow beats_full.json: drawing -> drawing_b with
+blend (blend >= .5: drawing_b is on screen); without a beats entry, the shot list's beat frames. The v2 file is work/C/shots_C_v2.py."""
+import sys, os, math, json, random
 import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
 import cast_C as C
-from cast_C import K, D, Plane, form, ellipse, spline, poly, rast, mix, INK, Mask
+import frogs_cast as F
+from frogs_cast import Plane
+import doodle
+from doodle import person, arm as darm, creases, collar, buttons, flat_cap, fillet
 
 W, H = 1080, 1920
+INKC = F.CEL_INK
 
-# ---------------------------------------------------------------------------------------------- helpers
+# ---------------------------------------------------------------------------------------------- timeline helpers
 import contextlib
 DRIFT_R, DRIFT_P = 12.0, 120.0      # a slow circular drift (0.63 px a frame, constant): held states must not read as still frames
 
 @contextlib.contextmanager
 def cam(c, st, drift=True, r=DRIFT_R):
-    """scenelib.camera plus the drift: the picture over-scanned 3 % and moved on a 12 px circle (lesson MOT-B1)"""
+    """scenelib.camera plus the drift: the picture over-scanned and moved on a circle (held states never freeze)"""
     import scenelib as L
     with L.camera(c, st):
         if drift:
@@ -33,22 +38,14 @@ def cam(c, st, drift=True, r=DRIFT_R):
         finally:
             if drift: c.restore()
 
-def beat_frame(st, n, default):
-    try:
-        b = st["shot"].get("beats", [])
-        return int(b[n]["frame"]) if n < len(b) else default
-    except Exception:
-        return default
-
 def cur(st, actor):
-    """the drawing on screen for an actor: drawing_b once blend >= .5 (genius lesson), else drawing"""
+    """the drawing on screen for an actor: drawing_b once blend >= .5, else drawing"""
     a = (st.get("actors") or {}).get(actor) or {}
     d, db = a.get("drawing"), a.get("drawing_b")
     if db and float(a.get("blend") or 0.0) >= .5: return str(db)
     return None if d is None else str(d)
 
 def blend_to(st, actor, name):
-    """0..1: how far the actor has blended to drawing `name` (1 once it is the current drawing); None when not named"""
     a = (st.get("actors") or {}).get(actor) or {}
     d, db = str(a.get("drawing") or ""), str(a.get("drawing_b") or "")
     bl = max(0.0, min(1.0, float(a.get("blend") or 0.0)))
@@ -58,8 +55,6 @@ def blend_to(st, actor, name):
     return None
 
 def swapped(st, actor, name, frame, f, others=()):
-    """True while `name` (or a drawing in `others`) is the drawing on screen (beats: drawing_b once blend >= .5);
-    the shot-list frame when the beats do not cover this actor"""
     d = cur(st, actor)
     if st.get("beats") and d is not None: return d == name or d in others
     return f >= frame
@@ -69,854 +64,323 @@ def chan(st, actor, ch, default=None):
     v = a.get(ch); return default if v is None else float(v)
 
 def blink_on(st, actor):
-    a = (st.get("actors") or {}).get(actor) or {}
-    return bool(a.get("blink"))
+    return bool(((st.get("actors") or {}).get(actor) or {}).get("blink"))
 
 def ease_io(t):
     t = min(1.0, max(0.0, t)); return t * t * (3 - 2 * t)
-def ease_out(t):
-    t = min(1.0, max(0.0, t)); return 1 - (1 - t) ** 3
 def ease_in(t):
     t = min(1.0, max(0.0, t)); return t * t
-def prog(f, start, n, fn=ease_io):
-    return fn((f - start) / float(n))
-def breath(f, amp=3.0, period=90.0, ph=0.0):
-    return amp * math.sin(2 * math.pi * (f / period) + ph)
-def blink_at(f, starts, n=3):
-    return any(s <= f < s + n for s in starts)
+def prog(f, start, n, fn=ease_io): return fn((f - start) / float(n))
+def breath(f, amp=3.0, period=90.0, ph=0.0): return amp * math.sin(2 * math.pi * (f / period) + ph)
+def blink_at(f, starts, n=3): return any(s <= f < s + n for s in starts)
 
-def sprite_states(name, builder, jobs, deps, v=1, median=34.0):
-    """jobs: [(kwargs, {name: 'full' | plane_tag})]: one finished picture per job; sprites cut from it by the plane's alpha.
-    The grade is measured on the FIRST job and fixed for the rest (one grade per shot). builder returns
-    (layers, light, occl, planes[, sat_alpha])."""
+# ---------------------------------------------------------------------------------------------- the cel kit (mine, on A's)
+def compose(items):
+    """back to front over transparent: (rgb, a) pairs or Planes -> straight rgb, alpha"""
+    pre = np.zeros((H, W, 3), np.float32); al = np.zeros((H, W), np.float32)
+    for it in items:
+        if it is None: continue
+        if hasattr(it, "rgb"): rgb, a = it.rgb, np.clip(it.a, 0, 1)
+        else: rgb, a = it
+        pre = pre * (1 - a[..., None]) + rgb * a[..., None]; al = al * (1 - a) + a
+    return pre / np.maximum(al, 1e-4)[..., None], al
+
+def cel_states(name, builder, jobs, deps, v=1):
+    """jobs: [(kwargs, {state_name: part_tag})]. builder(**kw) -> {part_tag: [layers]}. A part tagged 'full' (or any part that
+    covers the frame) is kept opaque; any other is cut to a sprite by its alpha. One drawing per state, kept on disk."""
     def make():
-        out = {}; prm = None
+        out = {}
         for kw, ex in jobs:
-            res = builder(**kw); ly, Lp, oc, planes = res[:4]; sa = res[4] if len(res) > 4 else None
-            img, p2 = C.finish2(ly, Lp, prm, median=median, occl=oc, sat_a=sa)
-            if prm is None: prm = p2
-            for nm, spec in ex.items():
-                if spec == "full": out[nm] = C.rgba8(img)
-                else: out[nm] = C.sprite_of(img, planes[spec].a, pad=3)
+            parts = builder(**kw)
+            for nm, tag in ex.items():
+                rgb, a = compose(parts[tag])
+                out[nm] = C.rgba8(rgb) if tag in ("full", "back") else C.sprite_of(rgb, a, pad=3)
         return out
     return C.kept(name, make, deps=deps, v=v)
 
-_MEMO = {}
-def _memo(k, fn):
-    if k not in _MEMO: _MEMO[k] = fn()
-    return _MEMO[k]
+def draw(fn): return F.cel_draw(fn)
+def lit(layer, light=None, rim="#ffc878", ink_px=7, rim_px=5, grad=.24):
+    return F.figure_light(layer[0], layer[1], light=light, rim_col=rim, rim_px=rim_px, ink_px=ink_px, grad=grad)
 
-def motes(c, f, box, n=26, seed=0, col=(1, .93, .8), r=2.6, speed=.35, alpha=.55):
-    """dust drifting in the light, drawn live per frame (holds must live)"""
-    r_ = np.random.default_rng(seed); x0, y0, x1, y1 = box
-    p = skia.Paint(AntiAlias=True, Color=skia.Color4f(col[0], col[1], col[2], alpha), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.2))
-    for _ in range(n):
-        x, y = r_.uniform(x0, x1), r_.uniform(y0, y1); ph = r_.uniform(0, 6.28); sp = r_.uniform(.5, 1.5) * speed
-        xx = x + math.sin(f * .02 * sp + ph) * 30 + f * sp * .3; yy = y - f * sp * .5 + math.cos(f * .017 + ph) * 12
-        xx = x0 + (xx - x0) % (x1 - x0); yy = y0 + (yy - y0) % (y1 - y0)
-        c.drawCircle(xx, yy, r * r_.uniform(.6, 1.3), p)
+def set_light(x, y):
+    F.CEL_LIGHT[0] = (x, y); doodle.LIGHT[0] = (x, y)
 
+KEY = (-.35, .5, .8)             # the key light in a staged frog's frame (approved lookdev)
+RIM = "#ffc878"
 
-def cool_tint(p, y0, col, k=1.0):
-    """the dawn's blue-violet ambient on clothes below y0 (faces stay white): multiply, ramping in over 200 px"""
-    ramp = np.clip((np.arange(H, dtype=np.float32) - y0) / 200.0, 0, 1)[:, None, None] * k
-    c = np.array(col, np.float32)
-    p.rgb = p.rgb * (1 - ramp + ramp * c)
+def staged_cam(kind, vy, vp, x, y, head_px, anchor=(0, 1.9, 1.0)):
+    """a frog_cam putting the head point at (x, y) with the head about head_px wide (A's staging)"""
+    sc = F.SPECIES[kind]["scale"]
+    return F.frog_cam(vy, vp, x, y, head_px / (2.44 * sc), anchor=np.array(anchor) * sc)
 
-# ============================================================================================== SHOT 42
-# worm's-eye from the pit floor beside the climber: three faces lean over the rim of her pit at dawn
-S42_RIM = (540, 500, 420, 340)
-S42_L, S42_RD, S42_RIM_C = (0, -.55, .8), (0, -1, 0), "#e8ecff"
-# who: (head x, y, r, roll, yaw, pitch, entering-from vector)
-S42_POS = dict(man=(556, 330, 140, 0, 4, -14), woman=(300, 440, 124, -42, 18, -12), grey=(800, 452, 122, 44, -16, -12))
-S42_MAN, S42_PAIR = 4157, 4195
-
-def _s42_person(p, who, face="certain"):
-    x, y, r, roll, yaw, pitch = S42_POS[who]
-    L, rd, rimc = S42_L, S42_RD, S42_RIM_C
-    q = Plane()
-    sp = dict(man=dict(eyes="open", lid=.42, brows="calm", mouth="flat", look=(0, .55), mouth_lat=-32),
-              woman=dict(eyes="open", lid=.25, brows="sad", mouth="flat", look=(.1, .6), mouth_lat=-32),
-              grey=dict(eyes="open", lid=.45, brows="calm", mouth="flat", look=(-.1, .6), mouth_lat=-32))[who]
-    # shoulders behind the head (the body lies on the grass beyond the rim: only the shoulder line shows past the lip)
-    col, shd = C.CLOTH[who]
-    form(q, ellipse(x, y - r * 1.05, r * 1.55, r * .75), col, light=L, shade=shd, core=.1, grad=.8, rim=rimc, rim_dir=rd, rim_px=10, ink=11, R=120)
-    if who == "grey":
-        form(q, spline([(x - r * .8, y - r * .5), (x, y - r * .2), (x + r * .8, y - r * .5), (x + r * .6, y - r * .9), (x - r * .6, y - r * .9)], t=.7),
-             C.SCARF, light=L, shade=C.SCARF_SH, core=.1, ink=8, R=30)
-    C.HEADS[who](q, x, y, r, yaw, pitch, sp, L, rd, ink=12, rimc=rimc)
-    # both ball hands on the lip beside the head, the sleeves running back over the edge
-    for sg in (-1, 1):
-        hx_, hy_ = x + sg * r * 1.32, y - r * .05
-        K.arm(q, (x + sg * r * 1.55, y - r * 1.25), (hx_, hy_), col, L, r * .3, rim=rimc, rim_dir=rd, ink=11, bend=.1 * sg)
-    D.silhouette_rim(q, (0, -1), rimc, width=9, k=.6)
-    C.rolled(q, x, y, roll)
-    p.rgb = q.rgb + p.rgb * (1 - q.a[..., None]); p.a = q.a + p.a * (1 - q.a)
-    return q
-
-def _s42_climber(p, eyes="open"):
-    L, rd, rimc = (.35, -.7, .6), (0, -1, 0), "#dfe6ff"
-    x, y, r = 770, 1050, 196
-    sp = dict(eyes=eyes, lid=.34, brows="sad", mouth="flat", look=(-.25, -.85), mouth_lat=-30, mouth_w=.8)
-    C.dressed(p, "climber", x, y, r, -32, -16, sp, L, rd, rimc, ink=13, bottom=6.5)
-    D.silhouette_rim(p, (0, -1), rimc, width=12, k=.55)
-    cool_tint(p, y + r * .8, (.5, .56, .82))
-
-def _s42_build(who=("man", "woman", "grey"), wall_on=True, climber=True, eyes="open"):
-    sky, ppl, wall, cl = Plane(), Plane(), Plane(), Plane()
-    cx, cy, rx, ry = S42_RIM
-    planes = {}
-    out = C.pit_from_floor(sky, wall, cx, cy, rx, ry, S42_L, S42_RD, S42_RIM_C, seed=42)
-    for w in who: planes[w] = _s42_person(ppl, w)
-    if climber: _s42_climber(cl, eyes)
-    planes.update(wall=wall, cl=cl, ppl=ppl)
-    layers = [(sky, {})]
-    layers.append((ppl, dict(blur=.6)))
-    if wall_on: layers.append((wall, {}))
-    if climber: layers.append((cl, {}))
-    occl = np.clip(ppl.a + wall.a, 0, 1)
-    Lp = dict(sun=(cx, cy - 200), glow=[(cx, cy - 160, 420, (1, .88, .8), .22, 1.6)],
-              rays=dict(mask=(1 - wall.a) * (1 - ppl.a), k=.25, length=.5, src=(cx, cy - 120), tint=(1, .92, .86)),
-              haze=[(150, 900, "#d8d0e8", .07)], bloom=(.8, .3, (1, .92, .9)), vig=.16, vig_col=(.1, .09, .14), sat=.9)
-    return layers, Lp, occl, planes, ppl.a
-
-def _s42_states():
-    jobs = [(dict(), {"full": "full"}),
-            (dict(who=(), climber=False, wall_on=False), {"sky": "full"}),
-            (dict(climber=False, wall_on=False), {"man": "man", "woman": "woman", "grey": "grey"}),
-            (dict(who=(), climber=False), {"wall": "wall"}),
-            (dict(who=()), {"cl": "cl"}),
-            (dict(who=(), eyes="closed"), {"cl_blink": "cl"})]
-    return sprite_states("s42", _s42_build, jobs, deps=(_s42_build, _s42_person, _s42_climber, C.pit_from_floor, C.dressed, C.climber_head), v=1)
-
-S42_LEAN = dict(man=4149, woman=4184, grey=4188)      # beats.md: the lean-overs (the timeline holds 'lean' stepped: eased here)
-
-def _enter(st, f, actor, frame, n=12):
-    """0..1 lean-over progress over the beats' window (12 f), eased"""
-    return prog(f, S42_LEAN.get(actor, frame) if st.get("beats") else frame, n)
-
-def shot42(c, f, st):
-    S = _s42_states(); cx, cy = S42_RIM[:2]
-    with cam(c, st):
-        C.put(c, S["sky"])
-        for who, fr in (("man", S42_MAN), ("woman", S42_PAIR), ("grey", S42_PAIR)):
-            t = _enter(st, f, who, fr)
-            if t <= 0: continue
-            x, y = S42_POS[who][:2]; d = math.hypot(x - cx, y - cy) or 1
-            k = (1 - t) * S42_POS[who][2] * 2.6
-            C.put(c, S[who], dx=(x - cx) / d * k, dy=(y - cy) / d * k + (0 if who != "man" else 0))
-        C.put(c, S["wall"])
-        bl = blink_on(st, "climber") or (not st.get("beats") and blink_at(f, (4130, 4228)))
-        C.put(c, S["cl_blink" if bl else "cl"], dy=breath(f, 2.5, 110))
-    motes(c, f, (200, 200, 880, 800), n=18, seed=42, col=(1, .97, .95), alpha=.4)
-
-
-# ============================================================================================== SHOT 43
-# low close from just below the rim: the big man lies at the edge, chin on his crossed forearms; 'too deep', slowly
-S43_SAY = 4314
-S43_L, S43_RD, S43_RIMC = (.2, -.45, .85), (0, -1, 0), "#eef0ff"
-
-def _s43_build(mouth="flat", lid=.55, eyes="open", brows="calm"):
-    L, rd, rimc = S43_L, S43_RD, S43_RIMC
-    sky, fig, wall = Plane(), Plane(), Plane()
-    C.dawn_sky(sky, poly([(-60, -60), (1140, -60), (1140, 1200), (-60, 1200)]), (0, 0), (0, 1100), seed=43)
-    sky.flat(ellipse(540, 980, 700, 260), "#fff0e0", alpha=.35, blur=90)
-    # far rim of the pit across, soft, behind him (grass bank + far trees as a low violet band)
-    sky.flat(poly([(-60, 930), (1140, 900), (1140, 1200), (-60, 1200)]), "#7a7890", alpha=.9, blur=6)
-    for k in range(9):
-        x = -40 + k * 140
-        sky.flat(ellipse(x, 900 - (k % 3) * 18, 110, 70), "#8a86a0", alpha=.85, blur=5)
-    hx, hy, r = 520, 680, 272
-    # the shoulders: a wide hump behind the head (his body lies on the grass, going away from us)
-    form(fig, spline([(hx - r * 1.75, hy + r * 1.1), (hx - r * 1.5, hy + r * .2), (hx - r * .8, hy - r * .25), (hx + r * .8, hy - r * .25),
-                      (hx + r * 1.55, hy + r * .2), (hx + r * 1.8, hy + r * 1.1)], t=.8), C.MAN_KNIT, light=L, shade=C.MAN_KNIT_SH, core=.08, grad=.8,
-         rim=rimc, rim_dir=rd, rim_px=12, ink=13, R=200)
-    hm = rast(spline([(hx - r * 1.75, hy + r * 1.1), (hx - r * 1.5, hy + r * .2), (hx - r * .8, hy - r * .25), (hx + r * .8, hy - r * .25),
-                      (hx + r * 1.55, hy + r * .2), (hx + r * 1.8, hy + r * 1.1)], t=.8)).full()
-    K.knit(fig, hm, (int(hx - 2 * r), int(hy - r * .3), int(hx + 2 * r), int(hy + r * 1.2)), C.MAN_KNIT_SH, step=40, a=.35)
-    sp = dict(eyes=eyes, lid=lid, brows=brows, mouth=mouth, look=(-.15, .75), mouth_lat=-34, mouth_w=1.0)
-    C.man_head(fig, hx, hy, r, 22, -6, sp, L, rd, ink=14, rimc=rimc, jowls=False, cap=True)
-    # crossed forearms under the chin, IN FRONT of it: two fat sleeve tubes in a shallow X, a ball hand resting on each
-    ay = hy + r * .98
-    fig.multiply(ellipse(hx + 10, ay - 30, r * .85, r * .22), (.62, .56, .62), alpha=.7, blur=16)
-    arms = [((hx - r * 1.7, ay + 80), (hx + r * 1.05, ay + 10)), ((hx + r * 1.7, ay + 70), (hx - r * 1.05, ay + 20))]
-    for (a0, a1) in arms:
-        tube = D.taper_poly([a0, ((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2 - 10), a1], r * .55, r * .46, taper=(0, .3))
-        m_ = form(fig, tube, C.MAN_KNIT, light=L, shade=C.MAN_KNIT_SH, core=.1, grad=.8, rim=rimc, rim_dir=rd, rim_px=8, ink=13, R=60).full()
-        K.knit(fig, m_, (int(min(a0[0], a1[0])), int(ay - 60), int(max(a0[0], a1[0])), int(ay + 140)), C.MAN_KNIT_SH, step=34, a=.3)
-        C.ball_hand(fig, a1[0] + (22 if a1[0] > hx else -22), a1[1] - 8, r * .26, L, rd, rimc, ink=12)
-    D.silhouette_rim(fig, (0, -1), rimc, width=12, k=.6)
-    # the rim: grass lip and the earth wall falling below
-    lip = [(x, 1015 + 18 * math.sin(x / 90) + 10 * math.sin(x / 37)) for x in np.linspace(-60, 1140, 30)]
-    wm = C.earth_wall(wall, (-60, 1000, 1140, 1980), seed=43, scale=1.1, top_col="#8a7a60", bot_col="#3a3c58")
-    lipm = rast(poly(lip + [(1140, 1980), (-60, 1980)])).full()
-    wall.a *= lipm; wall.rgb *= lipm[..., None]
-    wall.stroke(lip, 34, 34, "#4e6640", taper=(0, 0))
-    C.grass_fringe(wall, lip, L, rd, rimc, h=50, n=110, seed=43, col="#5a7048")
-    wall.ink(poly(lip + [(1140, 1980), (-60, 1980)]), 6, (.16, .14, .2), alpha=.6)
-    occl = np.clip(fig.a + wall.a, 0, 1)
-    Lp = dict(sun=(540, 900), glow=[(540, 940, 520, (1, .88, .8), .3, 1.5)],
-              rays=dict(mask=(1 - occl), k=.2, length=.4, src=(540, 940), tint=(1, .9, .82)),
-              haze=[(700, 1100, "#e0d4e4", .08)], bloom=(.8, .3, (1, .92, .9)), vig=.18, vig_col=(.1, .09, .14), sat=.9, gmax=1.25)
-    return [(sky, dict(blur=2)), (fig, {}), (wall, {})], Lp, occl, dict(fig=fig), fig.a
-
-def _s43_states():
-    jobs = [(dict(), {"rest": "full"}), (dict(eyes="closed"), {"blink": "full"}), (dict(mouth="o", lid=.6), {"say_o": "full"}),
-            (dict(mouth="talk", lid=.62), {"say_t": "full"}), (dict(mouth="smirk", lid=.68, brows="smug"), {"after": "full"})]
-    return sprite_states("s43", _s43_build, jobs, deps=(_s43_build, C.man_head, C.flat_cap, C.earth_wall), v=4, median=40)
-
-S43_DEEP = 4322         # 'DEEP': the head heavier, the smug, bored smirk from here on
-
-def shot43(c, f, st):
-    S = _s43_states()
-    m = ((st.get("actors") or {}).get("man") or {}).get("mouth")
-    if not st.get("beats"): m = "talk" if (4265 <= f < 4330 and (f // 8) % 2 == 0) else None
-    late = f >= S43_DEEP
-    if m in ("talk", "open"): key = "say_t"
-    elif m == "o": key = "say_o"
-    else: key = "after" if late else "rest"
-    if blink_on(st, "man") and key == "rest": key = "blink"
-    with cam(c, st):
-        C.put(c, S[key])
-    motes(c, f, (80, 200, 1000, 900), n=16, seed=43, col=(1, .97, .95), alpha=.35)
-
-
-# ============================================================================================== SHOT 44
-# eye level along the rim in depth: the woman near (pity tilt), the grey man further along (eyes shut, the slow shake)
-S44_SHAKE = 4422
-S44_L, S44_RD, S44_RIMC = (.25, -.45, .85), (.2, -1, 0), "#eef0ff"
-
-def _s44_place():
-    bg = Plane()
-    C.dawn_sky(bg, poly([(-60, -60), (1140, -60), (1140, 1100), (-60, 1100)]), (0, 0), (0, 960), seed=44)
-    bg.flat(ellipse(760, 880, 640, 200), "#fff0e0", alpha=.4, blur=80)
-    for k in range(12):        # the far tree line, low and violet
-        x = -60 + k * 105
-        bg.flat(ellipse(x, 860 - (k * 37 % 3) * 22, 95, 110), "#8e88a6", alpha=.9, blur=4)
-    gr = poly([(-60, 900), (1140, 880), (1140, 1980), (-60, 1980)])
-    gm = bg.grad(gr, [(0, "#8a9478"), (.3, "#6a7a58"), (1, "#3a4a38")], (0, 880), (0, 1900)).full()
-    r_ = np.random.default_rng(44)
-    for _ in range(500):
-        x, y = r_.uniform(-40, 1120), r_.uniform(900, 1950); h = 6 + (y - 880) * .06
-        bg.stroke([(x, y), (x + r_.uniform(-4, 4), y - h)], 2 + h * .08, 1, mix("#3a4a30", "#a8b888", r_.uniform(0, .7)), alpha=.8, clip=gm, taper=(0, .9))
-    # the pit's mouth: a dark opening in the grass, lower right, its far wall lit pale at the top
-    mouth = spline([(380, 1120), (700, 1040), (1100, 1050), (1200, 1250), (1200, 1700), (900, 1750), (560, 1560), (360, 1300)], t=.8)
-    bg.grad(mouth, [(0, "#7a7088"), (.25, "#4e4c68"), (1, "#2e3048")], (0, 1040), (0, 1700))
-    mm = rast(mouth).full()
-    C.earth_tex(bg, mm, (360, 1040, 1200, 1300), seed=44, scale=.8, strata=[[(380, 1100 + k * 40), (1150, 1070 + k * 40)] for k in range(5)], roots=6, stones=20, cool=.5)
-    bg.multiply(poly([(300, 1250), (1200, 1250), (1200, 1800), (300, 1800)]), (.6, .6, .75), alpha=.8, blur=60, clip=mm)
-    C.grass_fringe(bg, [(380, 1120), (700, 1040), (1100, 1050)], None, None, None, h=40, n=60, seed=45, col="#4e6640")
-    bg.ink(mouth, 6, (.16, .14, .2), alpha=.7)
-    return bg
-
-def _s44_build(grey_yaw=-26, grey_eyes="closed"):
-    L, rd, rimc = S44_L, S44_RD, S44_RIMC
-    bg = _memo("s44bg", _s44_place)
-    far, near = Plane(), Plane()
-    # the grey man further along the rim (right), standing at the far edge of the mouth: chest-up above the grass bank
-    gx, gy, gr = 790, 650, 126
-    C.dressed(far, "grey", gx, gy, gr, grey_yaw, 4, dict(eyes=grey_eyes, lid=.5, brows="sad", mouth="flat", mouth_lat=-32), L, rd, rimc, ink=10, bottom=3.4)
-    D.silhouette_rim(far, (.2, -1), rimc, width=8, k=.55)
-    bank = poly([(560, 1060), (1140, 1040), (1140, 1200), (560, 1200)])
-    far.a *= (1 - rast(spline([(540, 1180), (700, 1032), (1100, 1044), (1180, 1180)], closed=True, t=.6)).full() * 0)
-    # the woman near left, kneeling at the edge: head tilted in pity, looking down into the pit, one ball hand at her chest
-    wx, wy, wr = 330, 760, 200
-    q = Plane()
-    C.dressed(q, "woman", wx, wy, wr, 26, 10, dict(eyes="open", lid=.3, brows="sad", mouth="frown", look=(.35, .7), mouth_lat=-32, mouth_w=.7), L, rd, rimc, ink=13, bottom=6.5, head=False)
-    hq = Plane()
-    C.woman_head(hq, wx, wy, wr, 26, 10, dict(eyes="open", lid=.3, brows="sad", mouth="frown", look=(.35, .7), mouth_lat=-32, mouth_w=.7), L, rd, ink=13, rimc=rimc)
-    C.rolled(hq, wx, wy + wr * .8, 16)
-    q.rgb = hq.rgb + q.rgb * (1 - hq.a[..., None]); q.a = hq.a + q.a * (1 - hq.a)
-    cool_tint(q, wy + wr * 1.6, (.72, .74, .9))
-    D.silhouette_rim(q, (.2, -1), rimc, width=11, k=.6)
-    near.rgb, near.a = q.rgb, q.a
-    occl = np.clip(far.a + near.a, 0, 1)
-    Lp = dict(sun=(760, 860), glow=[(760, 860, 520, (1, .86, .76), .32, 1.5)],
-              rays=dict(mask=(1 - occl) * (np.arange(H)[:, None] < 900), k=.22, length=.45, src=(760, 860), tint=(1, .9, .8)),
-              haze=[(700, 1000, "#e8d8e4", .1)], bloom=(.8, .3, (1, .92, .9)), vig=.18, vig_col=(.1, .09, .14), sat=.9, gmax=1.3)
-    return [(bg, dict(blur=1.5)), (far, dict(blur=1.2)), (near, {})], Lp, occl, dict(far=far, near=near), np.clip(near.a + far.a, 0, 1)
-
-def _s44_states():
-    jobs = [(dict(), {"full": "full"}), (dict(grey_yaw=-46), {"gl": "far"}), (dict(grey_yaw=-6), {"gr": "far"}), (dict(grey_yaw=-26), {"gm": "far"}),
-            (dict(grey_eyes="open"), {"go": "far"})]
-    return sprite_states("s44", _s44_build, jobs, deps=(_s44_build, _s44_place, C.dressed, C.woman_head, C.grey_head), v=1, median=46)
-
-def shot44(c, f, st):
-    S = _s44_states()
-    shake = swapped(st, "grey", "shake_head", S44_SHAKE, f)
-    with cam(c, st):
-        C.put(c, S["full"])
-        if shake:
-            yw = chan(st, "grey", "head.yaw", None)
-            if yw is None:
-                k = (f - S44_SHAKE) // 12; yw = (-1, 1, -1, 0)[k] if 0 <= k < 4 else 0
-            C.put(c, S["gl" if yw < -.4 else "gr" if yw > .4 else "gm"])
-    motes(c, f, (500, 300, 1040, 950), n=14, seed=44, col=(1, .97, .95), alpha=.35)
-
-
-# ============================================================================================== SHOT 45
-# low profile close at the wall: she looks away from the voices at the rim, down to the wall, and puts both hands on it
-S45_EYES, S45_HANDS = 4512, 4579
-S45_L, S45_RD, S45_RIMC = (-.35, -.5, .75), (.1, -1, 0), "#ffd8a8"
-
-def _s45_place(mouths=0):
-    bg = Plane()
-    C.dawn_sky(bg, poly([(-60, -60), (1140, -60), (1140, 420), (-60, 420)]), (0, 0), (0, 400), seed=45, warm=.6)
-    bg.flat(ellipse(200, 380, 500, 120), "#ffe0b0", alpha=.55, blur=60)
-    # the three at the rim, soft shapes against the sky (mouths moving), over the far lip
-    C.soft_heads(bg, [("man", 470, 270, 74, ("talk", "flat")[mouths]), ("woman", 640, 300, 64, ("flat", "talk")[mouths]), ("grey", 800, 290, 62, ("talk", "flat")[mouths])],
-                 (0, -.3, .9), (0, -1, 0), "#ffe8c8")
-    # the far wall behind her (across the pit), cool, receding
-    far = poly([(-60, 360), (1140, 330), (1140, 1980), (-60, 1980)])
-    wm = C.earth_wall(bg, (-60, 340, 1140, 1980), seed=451, scale=1.0, top_col="#8a7a66", bot_col="#2e3050")
-    lip = [(x, 360 - 30 * (x / 1080) + 8 * math.sin(x / 45)) for x in np.linspace(-60, 1140, 26)]
-    bg.stroke(lip, 22, 22, "#4e6640", taper=(0, 0))
-    C.grass_fringe(bg, lip, None, None, None, h=30, n=80, seed=452, col="#4e6640")
-    # the first line of sunrise along the top of the far wall
-    bg.add(poly([(-60, 380), (1140, 350), (1140, 470), (-60, 520)]), "#ffb860", alpha=.55, blur=30)
-    return bg
-
-def _s45_build(pose="up", mouths=0):
-    L, rd, rimc = S45_L, S45_RD, S45_RIMC
-    bg = _place_cache("s45bg%d" % mouths, lambda: _s45_place(mouths))
-    wall, fig = Plane(), Plane()
-    # the near wall she faces, on the left: a big earth face running toward the lens, its edge a soft diagonal
-    edge = [(440, -60), (470, 600), (450, 1200), (400, 1980)]
-    C.earth_wall(wall, (-60, -60, 520, 1980), seed=453, scale=1.7, top_col="#a08660", bot_col="#3a3650", n=7)
-    em = rast(poly(edge + [(-60, 1980), (-60, -60)])).full()
-    wall.a *= em; wall.rgb *= em[..., None]
-    wall.add(poly([(-60, -60), (400, -60), (380, 300), (-60, 360)]), "#ffb060", alpha=.5, blur=40)       # sunrise line on its top
-    wall.stroke(edge, 14, 10, "#ffc888", alpha=.8, taper=(0, 0))
-    wall.ink(spline(edge, closed=False), 8, (.16, .14, .2), alpha=.8)
-    bg.multiply(poly([(e[0], e[1]) for e in edge] + [(e[0] + 160, e[1]) for e in edge[::-1]]), (.55, .52, .62), alpha=.7, blur=40) if False else None
-    # a CLEAR PROFILE facing the wall: one eye, and the mouth drawn on the face's front edge (it reads at phone size); chest-up,
-    # the coat broken into shapes by her arms and the pack strap; in the hands pose both palms press on the wall's edge
-    hx, hy, r = 740, 720, 228
-    if pose == "up":
-        yaw, pitch, look, brows, mouth = -66, -22, (-.2, -.9), "sad", "flat"
-    else:
-        yaw, pitch, look, brows, mouth = -70, 4, (-.9, .1), "calm", "flat"
-    sp = dict(eyes="open", lid=.28 if pose == "up" else .32, brows=brows, mouth=mouth, look=look, mouth_lat=-26, mouth_lon=12, mouth_w=1.5,
-              tilt=6 if pose != "up" else 0)
-    hands = ((408, 860), (392, 1040))
-    if pose == "hands":     # the far arm (behind her chest) to the upper palm
-        K.arm(fig, (hx - r * .35, hy + r * 1.25), hands[0], C.JACKET, L, r * .26, rim=rimc, rim_dir=rd, ink=12, bend=.1)
-        C.ball_hand(fig, hands[0][0], hands[0][1], r * .27, L, rd, rimc, ink=12)
-    C.dressed(fig, "climber", hx, hy, r, yaw, pitch, sp, L, rd, rimc, ink=14, bottom=6.5)
-    # the pack strap over the near shoulder, diagonal across the coat
-    fig.stroke([(hx + r * .55, hy + r * 1.05), (hx + r * .2, hy + r * 1.9), (hx - r * .15, hy + r * 3.2), (hx - r * .25, hy + r * 4.6)],
-               r * .17, r * .15, "#3a3030", alpha=1.0, taper=(0, 0))
-    fig.stroke([(hx + r * .55, hy + r * 1.05), (hx + r * .2, hy + r * 1.9), (hx - r * .15, hy + r * 3.2), (hx - r * .25, hy + r * 4.6)],
-               r * .03, r * .03, "#ffc890", alpha=.6, taper=(0, 0))
-    if pose == "hands":     # the near arm across the coat to the lower palm
-        K.arm(fig, (hx - r * .2, hy + r * 1.6), hands[1], C.JACKET, L, r * .28, rim=rimc, rim_dir=rd, ink=12, bend=-.15)
-        C.ball_hand(fig, hands[1][0], hands[1][1], r * .29, L, rd, rimc, ink=12)
-        for (x, y) in hands:          # where the palms press: the earth darkens round them, crumbs fall
-            wall.multiply(ellipse(x - 20, y + 14, 80, 84), (.45, .4, .5), alpha=.65, blur=14)
-            for k_ in range(4):
-                wall.flat(ellipse(x - 30 + 18 * k_, y + 90 + 22 * (k_ % 2), 6, 5), "#6a5440", alpha=.9)
-    else:                   # the near arm bent across the coat, the hand at the strap
-        K.arm(fig, (hx - r * .25, hy + r * 1.5), (hx - r * .1, hy + r * 3.0), C.JACKET, L, r * .28, rim=rimc, rim_dir=rd, ink=12, bend=.35)
-        C.ball_hand(fig, hx - r * .1, hy + r * 3.0, r * .29, L, rd, rimc, ink=12)
-    D.silhouette_rim(fig, (-.2, -1), rimc, width=12, k=.7)
-    cool_tint(fig, hy + r * 1.0, (.62, .66, .86), k=.8)
-    occl = np.clip(fig.a + wall.a, 0, 1)
-    Lp = dict(sun=(150, 380), glow=[(180, 380, 520, (1, .78, .5), .4, 1.5)],
-              rays=dict(mask=(1 - occl) * (np.arange(H)[:, None] < 420), k=.3, length=.5, src=(150, 380), tint=(1, .82, .6)),
-              haze=[(300, 700, "#e8d0d0", .08)], bloom=(.8, .3, (1, .9, .8)), vig=.18, vig_col=(.1, .09, .14), sat=.9, gmax=1.4)
-    return [(bg, dict(blur=2.5)), (wall, {}), (fig, {})], Lp, occl, dict(fig=fig, wall=wall), None
-
-_PL = {}
-def _place_cache(k, fn):
-    if k not in _PL: _PL[k] = fn()
-    return _PL[k]
-
-def _s45_states():
-    jobs = [(dict(pose="up"), {"up": "full"}), (dict(pose="up", mouths=1), {"up_m": "full"}), (dict(pose="wall"), {"wall": "full"}),
-            (dict(pose="wall", mouths=1), {"wall_m": "full"}), (dict(pose="hands"), {"hands": "full"}), (dict(pose="hands", mouths=1), {"hands_m": "full"})]
-    return sprite_states("s45", _s45_build, jobs, deps=(_s45_build, _s45_place, C.dressed, C.climber_head, C.soft_heads, C.earth_wall), v=2, median=38)
-
-def shot45(c, f, st):
-    S = _s45_states()
-    key = "up"
-    if swapped(st, "climber", "eyes_to_wall", S45_EYES, f, others=("hands_on_wall",)): key = "wall"
-    if swapped(st, "climber", "hands_on_wall", S45_HANDS, f): key = "hands"
-    if (f // 8) % 2 and key != "hands": key += "_m"
-    elif key == "hands" and (f // 8) % 2 and f < S45_HANDS + 24: key += "_m"
-    with cam(c, st):
-        C.put(c, S[key])
-    motes(c, f, (380, 200, 1040, 900), n=20, seed=45, col=(1, .9, .75), alpha=.45)
-
-
-# ============================================================================================== SHOT 46
-# high from the rim, down the wall: she climbs toward us; the sunrise line slides down the wall onto her face
-S46_CLIMB, S46_LINE = 4665, 4723
-S46_L, S46_RD, S46_RIMC = (0, -.6, .8), (0, -1, 0), "#ffd8a8"
-
-def _root(p, pts, w, L, col="#6a4426", ink=(.16, .1, .08)):
-    """a root running across the wall: a tapered woody band with a light top edge and an ink outline"""
-    shp = D.taper_poly(D_pts(pts), w * 1.0, w * .55, taper=(0, .3))
-    form(p, shp, col, light=L, shade=mix(col, "#1a0e08", .55), core=.15, grad=.7, ink=5, R=w * .5)
-    p.stroke(pts, max(2, w * .16), max(1, w * .08), mix(col, "#ffd8a8", .45), alpha=.7)
-
-def D_pts(pts): return [(x, y) for x, y, _, _ in D.sample_spline(pts, 24)]
-
-# the two climbing holds: (gripping hand, reaching hand, raised knee foot, low foot) -- she moves up one step between them
-S46_POSE = {1: dict(dy=0, grip=(240, 760), reach=(830, 300), knee=(930, 1090), kfoot=(860, 1330), low=(470, 1640)),
-            2: dict(dy=-60, grip=(850, 680), reach=(250, 270), knee=(160, 1030), kfoot=(250, 1280), low=(640, 1600))}
-
-def _s46_build(hold=1, lit=False):
-    """high from the rim, looking straight down the wall: she climbs TOWARD us -- head and hands big (near the lens), the body
-    foreshortened below, one hand gripping a root (the root passes over its fingers), the other reaching for the next hold, one
-    knee up on a stone, the other leg stretched down; her body flat to the wall (its shadow on the earth beside her)"""
-    L, rd, rimc = S46_L, S46_RD, S46_RIMC
-    wall, fig, top, holds = Plane(), Plane(), Plane(), Plane()
-    C.earth_wall(wall, (-60, -60, 1140, 1980), seed=46, scale=1.3, top_col="#a08a66", bot_col="#4a4a62", n=12)
-    # looking down: the wall falls away to the floor (strata compress, the floor a soft cool pool), lit warm near the rim
-    wall.multiply(poly([(-60, 1620), (1140, 1620), (1140, 1980), (-60, 1980)]), (.72, .72, .84), alpha=.45, blur=120)
-    P = S46_POSE[hold]
-    dy = P["dy"]
-    hx, hy, r = 560, 800 + dy, 172
-    gx, gy = P["grip"]; rx, ry = P["reach"]
-    # roots and stones: the grip root, the next hold above the reaching hand, the knee's stone, the low foot's root
-    _root(wall, [(gx - 230, gy + 60), (gx - 60, gy + 12), (gx + 80, gy - 6), (gx + 220, gy + 30)], 30, L)
-    nx_ = rx + (40 if rx > 540 else -40)
-    _root(wall, [(nx_ - 200, ry - 120), (nx_ - 40, ry - 80), (nx_ + 120, ry - 96), (nx_ + 260, ry - 60)], 28, L)
-    for (x, y, rr) in ((P["kfoot"][0], P["kfoot"][1] + 40, 60), (P["low"][0], P["low"][1] + 30, 52), (150, 980, 40), (930, 860, 34)):
-        wall.flat(ellipse(x + 6, y + 14, rr, rr * .5), "#1e1a20", alpha=.55, blur=6)
-        form(wall, ellipse(x, y, rr, rr * .55), "#b0a080", light=L, shade="#4a4450", core=.12, ink=4, R=rr * .5)
-    jeans = C.D.C("#3e4462")
-    sp = dict(eyes="open", lid=.16, brows="angry" if hold == 2 else "calm", mouth="grit" if hold == 2 else "flat", look=(0, -.75),
-              mouth_lat=-20, tilt=6 if hold == 1 else -6)
-    hip = (hx + (20 if hold == 1 else -20), hy + r * 2.55)
-    # legs first (furthest from the lens): small and narrow, the knee leg folded up beside the body, the other stretched down
-    kx, ky = P["knee"]; fx, fy = P["kfoot"]; lx, ly = P["low"]
-    ks = 1 if kx > hx else -1
-    K.arm(fig, (hip[0] + ks * r * .45, hip[1] - r * .1), (kx, ky), jeans, L, r * .3, rim=rimc, rim_dir=rd, ink=10, bend=.12 * ks, hand_col="#3e4462")
-    K.arm(fig, (kx, ky), (fx, fy), jeans, L, r * .26, rim=rimc, rim_dir=rd, ink=10, bend=-.1 * ks, hand_col="#3e4462")
-    C.shoe(fig, fx, fy + r * .1, r * .62, 70 * ks, L, rd, rimc, ink=9)
-    K.arm(fig, (hip[0] - ks * r * .4, hip[1]), (lx, ly), jeans, L, r * .28, rim=rimc, rim_dir=rd, ink=10, bend=.06 * ks, hand_col="#3e4462")
-    C.shoe(fig, lx, ly + r * .12, r * .58, -10 * ks, L, rd, rimc, ink=9)
-    # the body: seen from above, short (foreshortened) under the big head
-    C.dressed(fig, "climber", hx, hy, r, 8 * ks, 26, sp, L, rd, rimc, ink=13, bottom=2.7, head=False)
-    # arms: the gripping arm bent hard at the elbow (pulling), the reaching arm long and diagonal toward the next root
-    gs = -1 if gx < hx else 1
-    K.arm(fig, (hx + gs * r * .95, hy + r * 1.3), (gx, gy), C.JACKET, L, r * .33, rim=rimc, rim_dir=rd, ink=12, bend=-.3 * gs)
-    C.ball_hand(fig, gx, gy, r * .36, L, rd, rimc, ink=12)
-    K.arm(fig, (hx - gs * r * .95, hy + r * 1.25), (rx, ry), C.JACKET, L, r * .34, rim=rimc, rim_dir=rd, ink=12, bend=-.08 * gs)
-    C.ball_hand(fig, rx, ry, r * .38, L, rd, rimc, ink=12)
-    C.climber_head(fig, hx, hy, r, 8 * ks, 26, sp, L, rd, ink=13, rimc=rimc)
-    D.silhouette_rim(fig, (0, -1), rimc, width=10, k=.5)
-    # the grip: the root passes OVER the fingers (a short band across the top of the ball), finger creases under it
-    _root(holds, [(gx - 70, gy - 4), (gx, gy - 18), (gx + 70, gy - 10)], 26, L)
-    for k_ in (-1, 0, 1):
-        holds.stroke([(gx + k_ * r * .13, gy + r * .02), (gx + k_ * r * .13 + 2, gy + r * .2)], 4, 2, (.25, .2, .2), alpha=.8)
-    # body flat to the wall: its shadow on the earth, thrown down and a little right by the high light
-    shm = cv2.GaussianBlur(np.roll(np.roll(fig.a, 26, 0), 16, 1), (0, 0), 14)
-    wall.rgb *= (1 - shm[..., None] * .5 * (1 - np.array([.42, .42, .62], np.float32)))
-    # the grass lip at the top (near the lens) and the long dawn shadows of the three across the top of the wall
-    lip = [(x, 120 + 12 * math.sin(x / 70)) for x in np.linspace(-60, 1140, 28)]
-    top.flat(poly(lip[::-1] + [(-60, -60), (1140, -60)]), "#5a6e48")
-    C.grass_fringe(top, lip, None, None, None, h=70, n=110, seed=461, col="#4e6640", out=(0, 1))
-    for (x, w_) in ((200, 110), (540, 130), (880, 100)):
-        wall.multiply(spline([(x - w_ * .5, 110), (x + w_ * .5, 110), (x + w_ * .45, 230), (x + w_ * .7, 300), (x, 380), (x - w_ * .7, 300), (x - w_ * .45, 230)], t=.8),
-                      (.5, .5, .68), alpha=.7, blur=10)
-    cool_tint(fig, hy + r * 2.0, (.72, .74, .9), k=.6)
-    yy = np.arange(H, dtype=np.float32)[:, None]
-    edge = 1000 if lit else 330
-    t = np.clip((edge - yy) / (160.0 if lit else 120.0), 0, 1)[..., None]
-    for pl in (wall, fig, holds):
-        pl.rgb = pl.rgb * (1 + t * np.array([.35, .12, -.12], np.float32))
-    occl = np.clip(fig.a + wall.a, 0, 1)
-    Lp = dict(sun=(540, -200), glow=[(540, 0, 700, (1, .78, .5), .3 if lit else .18, 1.5)],
-              haze=[(1500, 1980, "#4a4c6a", .12)], bloom=(.8, .3, (1, .9, .8)), vig=.18, vig_col=(.1, .09, .14), sat=.9, gmax=1.4, cap=.97)
-    return [(wall, {}), (fig, {}), (holds, {}), (top, dict(blur=5))], Lp, occl, dict(fig=fig), None
-
-def _s46_states():
-    jobs = [(dict(hold=1), {"h1": "full"}), (dict(hold=2), {"h2": "full"}), (dict(hold=2, lit=True), {"h2_lit": "full"})]
-    return sprite_states("s46", _s46_build, jobs, deps=(_s46_build, _root, C.dressed, C.climber_head, C.earth_wall, C.shoe), v=2, median=38)
-
-def shot46(c, f, st):
-    S = _s46_states()
-    up = swapped(st, "climber", "climb_2", S46_CLIMB, f)
-    base = S["h2" if up else "h1"]
-    li = (st.get("light") or {}).get("sunline")
-    t = float(li) if (li is not None and st.get("beats")) else prog(f, S46_LINE, 16)
-    with cam(c, st):
-        C.put(c, base)
-        if t > 0 and up:
-            y = -60 + t * 1060           # the warm line slides down: the lit picture shows above it, feathered
-            c.save(); c.clipRect(skia.Rect(0, -100, W, y)); C.put(c, S["h2_lit"]); c.restore()
-            for k in range(8):
-                c.save(); c.clipRect(skia.Rect(0, y + k * 10, W, y + k * 10 + 10)); C.put(c, S["h2_lit"], alpha=1 - (k + 1) / 9.0); c.restore()
-    motes(c, f, (80, 200, 1000, 1000), n=18, seed=46, col=(1, .9, .75), alpha=.4)
-
-
-# ============================================================================================== frogs (Artist A's model, read only)
-try:
-    import frogs_cast as A
-except Exception as e:      # the shots that need frogs fail loudly at bake time, not at import
-    A = None
-
-def frog(kind, pose="sit", face="calm", vy=0, vp=0, cx=540, cy=960, ppu=150, head=(0, 0, 0), sac=0.0, sac_empty=False, joints=None,
-         Lw=(-.3, .5, -.8), fill=(0, .25, 1.0), fill_k=.75, rim=None, tint=None, face_kw=None, glow=None, seed=0, info_out=None, cm=None, M=None, fr_out=None):
-    """one frog painted through A's model for this shot's camera; returns its Plane"""
-    fr = A.Frog(kind, pose=pose, head=head, face=A.FACE(face, **(face_kw or {})), sac=sac, sac_empty=sac_empty, joints=joints, seed=seed)
-    cm = cm or A.frog_cam(vy, vp, cx, cy, ppu)
-    kw = dict(Lw=Lw, fill=fill, fill_k=fill_k)
-    if rim: kw["rim"] = rim
-    if tint: kw["tint"] = tint
-    if glow: kw["glow"] = glow
-    pl, info = A.frog_plane(fr, cm, M=M, **kw)
-    if info_out is not None: info_out.update(info or {})
-    if fr_out is not None: fr_out.extend([fr, cm])
+def frog(kind, vy, vp, x, y, hp, face, pose="sit", head=(0, 0, 0), sac=0.0, rim=RIM, rim_k=1.4, key=KEY, fill_k=.5, **kw):
+    """a restyled frog of A's, staged: its Plane, with .info (eyes, eye_r, head, mouth, hpx) and .fo = [Frog, cam]"""
+    cm = staged_cam(kind, vy, vp, x, y, hp)
+    fr = F.Frog(kind, pose, head=head, face=face, sac=sac, **kw)
+    pl = Plane(); pl.frog = True
+    info = fr.paint(pl, cm, ((0, 0, 0), np.eye(3), fr.P["scale"]), Lw=key, fill_k=fill_k, rim=rim, rim_k=rim_k, glow=("#ffd8a0", .15))
+    pl.info = info or {}; pl.fo = [fr, cm]
     return pl
 
-def flat_drum(pl, fr, cm, ring=.32, keep_toe=True):
-    """repaint the near tympanum as what a frog's eardrum really is: a FLAT round disc flush with the skin, the skin's own colour
-    (the lit skin around it), a faint thin ring, no highlight, no inner ring, no dark mask -- A draws it as a ringed shiny drum,
-    which in a big close-up reads as a snail shell. If the head's outline would cut the disc, the disc slides toward the eye until
-    it sits whole on the skin (a cartoon liberty: a half disc on the silhouette reads as a lens or a leaf). Orange toe pixels stay
-    on top, so the toe touches it."""
+def FACE(name, **kw): return F.FACE(name, **kw)
+
+def feet_shadows(c, fo, k=.42, body=.32, down=.35):
+    """contact shadows cast from the model (lesson v2): every toe pad group resting on the ground gets a dark oval under it,
+    projected through the frog's own camera, plus a soft footprint under the body; a lifted hand casts none"""
+    fr, cm = fo
+    pads = [(q["grp"], np.asarray(q["c"], float)) for q in fr.prims if q.get("part") == "pad"]
+    if not pads: return
+    gy = min(p[1] for _, p in pads)
+    P = lambda x, z: cm.pt(fr.Wp((x, gy, z)))
+    xs = [p[0] for _, p in pads]; zs = [p[2] for _, p in pads]
+    cx_, cz_ = (max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2
+    rx_, rz_ = (max(xs) - min(xs)) / 2 * .8 + .2, (max(zs) - min(zs)) / 2 * .8 + .2
+    pts = np.array([P(cx_ + rx_ * math.cos(t), cz_ + rz_ * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
+    (x0, y0), (x1, y1) = pts.min(0), pts.max(0)
+    F.contact(c, (x0 + x1) / 2, (y0 + y1) / 2 + (y1 - y0) * down * .4, (x1 - x0) / 2, max(8, (y1 - y0) / 2), body)
+    for grp in dict.fromkeys(g for g, _ in pads):
+        cs = [p for g, p in pads if g == grp]
+        if min(p[1] for p in cs) > gy + .25: continue
+        q = np.array([P(p[0], p[2]) for p in cs])
+        (a0, b0), (a1, b1) = q.min(0), q.max(0)
+        rx = max(14, (a1 - a0) / 2 * 1.35); ry = max(7, (b1 - b0) / 2 * 1.35, rx * .22)
+        F.contact(c, (a0 + a1) / 2, (b0 + b1) / 2 + ry * down, rx, ry, k)
+
+def shadows_of(*frogs, k=.42, body=.32):
+    return draw(lambda c: [feet_shadows(c, f.fo, k=k, body=body) for f in frogs if f is not None])
+
+def flat_drum(pl, ring=.55):
+    """the near tympanum as a frog's real eardrum (lesson v2): a FLAT disc of the lit skin's own colour flush with the head, one thin
+    ink ring, no highlight, no inner ring; slid toward the eye if the outline would cut it; the toe (orange) stays on top"""
+    fr, cm = pl.fo
     best = None
     for s_, c, nrm in fr.tymp:
         cw = fr.Wp(c); nw = fr.Rw @ nrm
-        d = float(A.unit(nw) @ A.unit(cm.e - cw))
+        d = float(F.unit(nw) @ F.unit(cm.e - cw))
         if best is None or d > best[0]: best = (d, s_, c, nrm)
     _, s_, c, nrm = best
-    r = .27 * fr.P["tymp"]; u1, u2 = A._perp(A.unit(nrm))
+    r = .27 * fr.P["tymp"]; u1, u2 = F._perp(F.unit(nrm))
     pts0 = np.array([cm.pt(fr.Wp(c + (u1 * math.cos(t) + u2 * math.sin(t)) * r)) for t in np.linspace(0, 2 * math.pi, 48, endpoint=False)])
-    ctr0 = np.array(cm.pt(fr.Wp(c))); rr = float(np.mean(np.hypot(*(pts0 - ctr0).T)))
+    ctr0 = pts0.mean(0); rr = float(np.mean(np.hypot(*(pts0 - ctr0).T)))
     eye = [cm.pt(fr.Wp(ec)) for ss, ec in fr.eyes if ss == s_]
-    tow = A.unit(np.array(eye[0]) - ctr0) if eye else np.array([0.0, 1.0])
-    rgb = pl.rgb / np.maximum(pl.a, 1e-4)[..., None]
+    tow = F.unit(np.array(eye[0]) - ctr0) if eye else np.array([0.0, 1.0])
+    rgb = pl.rgb.copy()
     orange = (rgb[..., 0] > .55) & (rgb[..., 0] - rgb[..., 2] > .3) & (rgb[..., 1] < rgb[..., 0] * .85)
-    body = (pl.a > .9) | orange
-    body = cv2.erode(body.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) | orange
+    body = cv2.erode(((pl.a > .9) | orange).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(bool) | orange
+    def disc(p): m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(p * 4).astype(np.int32)], 1, cv2.LINE_8, shift=2); return m.astype(bool)
     sh = 0.0
     for sh in np.linspace(0, 1.4 * rr, 15):
-        d_ = rast(poly([tuple(p) for p in pts0 + tow * sh])).full() > .5
+        d_ = disc(pts0 + tow * sh)
         if (d_ & ~body).sum() <= .01 * d_.sum(): break
-    pts = pts0 + tow * sh
-    # the skin colour: lit skin in a ring around the (moved) disc
-    ann = np.clip(rast(poly([tuple(p) for p in ctr0 + tow * sh + (pts0 - ctr0) * 1.6])).full()
-                  - rast(poly([tuple(p) for p in ctr0 + tow * sh + (pts0 - ctr0) * 1.15])).full(), 0, 1)
-    sel = (ann > .5) & (pl.a > .95) & ~orange & (rgb.max(-1) > .2)
+    pts = pts0 + tow * sh; ctr = ctr0 + tow * sh
+    ann = disc(ctr + (pts0 - ctr0) * 1.6) & ~disc(ctr + (pts0 - ctr0) * 1.15)
+    lum = rgb.mean(-1)
+    sel = ann & (pl.a > .95) & ~orange & (lum > .25)
     if sel.sum() > 20:
-        px = rgb[sel]; lum = px.mean(-1); skin = np.median(px[lum >= np.percentile(lum, 55)], 0)
-    else: skin = np.array(D.C(fr.P["back"]), np.float32)
-    # cover A's drum (and its brown mask ring) and the moved disc with the skin colour
-    cover = np.maximum(rast(poly([tuple(p) for p in ctr0 + (pts0 - ctr0) * 1.18])).full(), rast(poly([tuple(p) for p in pts])).full())
-    m = cover * body            # never over the silhouette's own ink outline
-    if keep_toe: m = m * ~cv2.dilate(orange.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
-    m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.2)
-    pl.rgb = pl.rgb * (1 - m[..., None]) + (skin * pl.a[..., None]) * m[..., None]
-    # a faint thin ring, and the faintest shade on its lower edge (flush, not raised: no highlight)
+        px = rgb[sel]; l2 = px.mean(-1); skin = np.median(px[l2 >= np.percentile(l2, 50)], 0)
+    else: skin = np.array(C.D.C(fr.P["back"]), np.float32)
+    cover = (disc(ctr0 + (pts0 - ctr0) * 1.22) | disc(pts)) & body
+    cover &= ~cv2.dilate(orange.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool)
+    m = cv2.GaussianBlur(cover.astype(np.float32), (0, 0), .8)
+    pl.rgb = pl.rgb * (1 - m[..., None]) + skin[None, None] * m[..., None]
     rim = np.zeros((H, W), np.float32)
-    cv2.polylines(rim, [np.round(pts * 4).astype(np.int32)], True, 1.0, max(2, int(rr * .06)), cv2.LINE_AA, shift=2)
-    rim = rim * body
-    if keep_toe: rim = rim * ~orange
-    dark = (skin * .62).astype(np.float32)
-    pl.rgb = pl.rgb * (1 - rim[..., None] * ring) + dark * pl.a[..., None] * rim[..., None] * ring
-    return tuple(ctr0 + tow * sh), rr
+    cv2.polylines(rim, [np.round(pts * 4).astype(np.int32)], True, 1.0, max(3, int(rr * .07)), cv2.LINE_AA, shift=2)
+    rim = rim * body * ~orange
+    ink = np.array(C.D.C(INKC), np.float32)
+    pl.rgb = pl.rgb * (1 - rim[..., None] * ring) + ink * rim[..., None] * ring
+    return tuple(ctr), rr
 
-def over(dst, src):
-    dst.rgb = src.rgb + dst.rgb * (1 - src.a[..., None]); dst.a = src.a + dst.a * (1 - src.a); return dst
-
-def contact(p, x, y, rx, ry, a=.6):
-    p.multiply(ellipse(x, y, rx, ry), (.32, .26, .3), alpha=a, blur=ry * .8)
-
-def grounded(bg, planes, a=.62, col=(.3, .24, .3), min_area=400):
-    """a COPY of the cached place with a contact shadow tucked under the lowest opaque pixels (the feet) of every figure blob in
-    `planes` -- never multiply into the cached bg itself (that piles up across jobs), and never guess the feet position by hand"""
-    g = bg.copy()
-    for pl in planes:
-        m = (pl.a > .5).astype(np.uint8)
-        n, lab, stats, _ = cv2.connectedComponentsWithStats(m, 8)
-        for i in range(1, n):
-            x, y, w, h, area = stats[i]
-            if area < min_area or y + h >= H - 2: continue
-            yb = y + h - 1
-            band = lab[max(y, yb - max(4, int(h * .1))):yb + 1] == i
-            xs = np.where(band.any(0))[0]
-            x0, x1 = xs.min(), xs.max()
-            cx, rx = (x0 + x1) / 2, (x1 - x0) / 2 * 1.2 + 8
-            ry = max(5.0, rx * .16)
-            g.multiply(ellipse(cx, yb - ry * .35, rx, ry), col, alpha=a * .75, blur=ry * .7)
-            g.multiply(ellipse(cx, yb - ry * .2, rx * .7, ry * .45), col, alpha=a * .8, blur=ry * .3)
-    return g
-
-def frog_shadow(g, fo, a=.85, col=(.22, .17, .22), body=1.0, foot_tol=.25):
-    """contact shadows for one painted frog (fo = [Frog, cam] from frog(fr_out=...)) cast straight down onto ITS ground plane:
-    a soft footprint under the body and a tighter dark pad under every foot AND hand whose toe pads rest on the ground (A's toe
-    'pad' prims, grouped by limb), each projected through the same camera -- so every foot touches its shadow, near feet low on
-    the screen and far feet higher. A lifted hand casts none. The back light throws them a little toward us (down-screen)."""
-    fr, cm = fo
-    pads = [(q["grp"], np.asarray(q["c"], float)) for q in fr.prims if q.get("part") == "pad"]
-    if not pads: return g
-    gy = min(c[1] for _, c in pads)
-    P = lambda x, z: cm.pt(fr.Wp((x, gy, z)))
-    if body:
-        xs = [c[0] for _, c in pads]; zs = [c[2] for _, c in pads]
-        cx_, cz_ = (max(xs) + min(xs)) / 2, (max(zs) + min(zs)) / 2
-        rx_, rz_ = (max(xs) - min(xs)) / 2 * .75 + .2, (max(zs) - min(zs)) / 2 * .75 + .2
-        pts = [P(cx_ + rx_ * math.cos(t), cz_ + rz_ * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)]
-        ry = max(6.0, (max(p[1] for p in pts) - min(p[1] for p in pts)) * .25)
-        g.multiply(poly([(x, y + ry * .8) for x, y in pts]), col, alpha=a * .7 * body, blur=ry)
-    for grp in dict.fromkeys(gp for gp, _ in pads):
-        cs = [c for gp, c in pads if gp == grp]
-        if min(c[1] for c in cs) > gy + foot_tol: continue          # lifted: no contact
-        pts = [P(c[0], c[2]) for c in cs]
-        hull = cv2.convexHull(np.float32(pts)).reshape(-1, 2)
-        ctr = hull.mean(0); hull = ctr + (hull - ctr) * 1.55
-        sz = max(7.0, float(np.ptp(hull[:, 1])) * .3 + 4)
-        g.multiply(poly([(x, y + sz * .9) for x, y in hull]), col, alpha=min(1.0, a * 1.1), blur=sz * 1.2)
-        g.multiply(poly([tuple(p) for p in ctr + (hull - ctr) * .8]), col, alpha=min(1.0, a * 1.2), blur=sz * .5)
-    return g
-
-def afterglow_place(seed=30, horizon=760, sun_x=760, ground=None, warm=1.0):
-    """the rim at afterglow (30-36): peach-lilac sky, the far forest edge violet, the mossy ledge in front"""
-    bg = Plane()
-    bg.grad(poly([(-60, -60), (1140, -60), (1140, 1300), (-60, 1300)]), C.AFTER_SKY, (0, 0), (0, horizon + 80))
-    bg.flat(ellipse(sun_x, horizon - 20, 420, 200), "#ffe2b8", alpha=.6 * warm, blur=80)
-    C.tree_line(bg, horizon, seed=seed, col="#86749a", h=(140, 300), alpha=.9, blur=4)
-    C.tree_line(bg, horizon + 40, seed=seed + 1, col="#6a5a7e", h=(90, 200), alpha=.95, blur=2)
-    top = ground or [(x, horizon + 70 + 16 * math.sin(x / 120 + seed)) for x in np.linspace(-60, 1140, 20)]
-    # D3: the ground in the lower third is LIT (the warm afterglow pooling on the moss), not a dark brown field of litter
-    m = C.moss_ground(bg, top, seed=seed, base=("#a8a46c", "#7e8a58", "#5e6a4c"), litter=12)
-    bg.add(ellipse(sun_x * .6 + 220, horizon + 520, 760, 300), "#ffd8b0", alpha=.32 * warm, blur=120, clip=m)
-    bg.add(ellipse(540, 1700, 900, 260), "#f0c8a8", alpha=.16 * warm, blur=110, clip=m)
-    return bg
-
-
-# ============================================================================================== SHOTS 34-36: the reveal (sincere, warm)
-S34_SMILE, S35_FOOT, S36_SHAKE = 3400, 3497, 3597
-ROSE_LW = (.25, .45, -.85)          # the rose-gold glow behind him (world dir TO the light: behind the frog, a little left)
-ROSE_RIM = "#ffc8a0"
-
-def _rose_light(cx, cy, r=560, k=.5, occl=None):
-    return dict(sun=(cx, cy), glow=[(cx, cy, r, (1, .78, .62), k, 1.4)], haze=[(500, 1000, "#f0c0b0", .07)],
-                bloom=(.78, .35, (1, .84, .72)), vig=.18, vig_col=(.12, .08, .08), sat=.92, gmax=1.5)
-
-WARM_KW = dict(lid=.2, corners=2.2, grin=.2, brow=-12, brow_dy=.06, look=(0, -.1))
-
-def happy_eyes(pl, info, r, k=1.0, ink=INK, lift=.38):
-    """the soft eyes of a sincere smile: the cheek pushes UP into each eye from below (a skin-coloured crescent covering the lower
-    part of the eye, its top edge inked as an upward curve), so each eye becomes a smiling crescent at phone size, plus a faint
-    warm flush. r = the eye's radius in px."""
-    a8 = pl.a > .9
-    for (ex, ey) in info.get("eyes", []):
-        sx, sy = int(np.clip(ex, 0, W - 1)), int(np.clip(ey + r * .95, 0, H - 1))
-        win = (pl.rgb / np.maximum(pl.a, 1e-4)[..., None])[sy - 6:sy + 7, sx - 6:sx + 7].reshape(-1, 3)
-        skin = tuple(float(v) for v in np.median(win, 0))
-        cy = ey - r * (lift - .23) + r * .62        # info's eye point sits low in the eye: the cheek's top edge lands just under the pupil
-        cheek = ellipse(ex, cy, r * 1.25, r * .62)
-        # only cover the EYE itself (gold iris, dark pupil, white catch-light) near this eye: the skin around it keeps its shading
-        rgb = pl.rgb / np.maximum(pl.a, 1e-4)[..., None]
+def happy_eyes(pl, r=None, k=1.0, lift=.38):
+    """the soft eyes of a sincere smile (lesson v2): the cheek pushes up into each eye (a skin crescent over the lower eye, clipped to the
+    eye's own pixels, its top edge an upward ink arc) and a faint flush"""
+    info = pl.info; rgb = pl.rgb; a8 = pl.a > .9
+    for (ex, ey), er in zip(info.get("eyes", []), info.get("eye_r", [])):
+        rr = r or er * 1.05
+        y0, y1 = int(max(0, ey + rr * 1.1)), int(min(H, ey + rr * 1.9)); x0, x1 = int(max(0, ex - rr)), int(min(W, ex + rr))
+        pat = rgb[y0:y1, x0:x1].reshape(-1, 3); ok = (pat.max(-1) > .3) & (pat[:, 1] > pat[:, 0]) & (pat[:, 1] > pat[:, 2])
+        skin = np.median(pat[ok], 0) if ok.sum() > 20 else np.array((.35, .75, .3), np.float32)
+        cy = ey + rr * (.62 + .23 - lift)
         yy, xx = np.mgrid[0:H, 0:W]
-        near = (xx - ex) ** 2 + ((yy - ey) * 1.2) ** 2 < (r * 1.35) ** 2
-        gold = (rgb[..., 0] > .55) & (rgb[..., 1] > .38) & (rgb[..., 2] < .4) & (rgb[..., 0] - rgb[..., 2] > .35)
-        dark = rgb.max(-1) < .12
-        white = rgb.min(-1) > .85
-        eye = ((gold | dark | white) & near & a8).astype(np.uint8)
-        eye = cv2.dilate(eye, np.ones((7, 7), np.uint8)).astype(np.float32)
-        pl.flat(cheek, skin, clip=cv2.GaussianBlur(eye, (0, 0), 1.2))
-        top = [(ex + r * 1.2 * math.cos(t), cy - r * .62 * math.sin(t)) for t in np.linspace(math.radians(15), math.radians(165), 16)]
-        pl.stroke(top, max(3.0, r * .1) * k, max(2.0, r * .05), ink, alpha=.9, taper=(.35, .35))
-        pl.flat(ellipse(ex, cy + r * .75, r * .75, r * .3), "#ff9a7a", alpha=.2 * k, blur=r * .3)
+        near = (xx - ex) ** 2 + ((yy - ey) * 1.1) ** 2 < (rr * 1.35) ** 2
+        gold = (rgb[..., 0] > .55) & (rgb[..., 1] > .38) & (rgb[..., 2] < .45) & (rgb[..., 0] - rgb[..., 2] > .3)
+        dark = rgb.max(-1) < .16; white = rgb.min(-1) > .85
+        eye = cv2.dilate(((gold | dark | white) & near & a8).astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+        ch = np.zeros((H, W), np.float32); cv2.ellipse(ch, (int(ex), int(cy)), (int(rr * 1.25), int(rr * .62)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+        m = ch * eye
+        pl.rgb = pl.rgb * (1 - m[..., None]) + skin[None, None] * m[..., None]
+        arc = np.zeros((H, W), np.float32)
+        cv2.ellipse(arc, (int(ex), int(cy)), (int(rr * 1.2), int(rr * .62)), 0, 200, 340, 1.0, max(4, int(rr * .14)), cv2.LINE_AA)
+        arc *= a8
+        ink = np.array(C.D.C(INKC), np.float32)
+        pl.rgb = pl.rgb * (1 - arc[..., None]) + ink * arc[..., None]
+    return pl
 
-def _s34_build(face="calm", blink=False):
-    bg = _place_cache("s34bg", lambda: afterglow_place(34, horizon=820, sun_x=470))
-    fc = "closed" if blink else face
-    info, fo = {}, []
-    f2 = frog("frog2", "sit", fc, vy=-12, vp=6, cx=540, cy=1080, ppu=262, Lw=ROSE_LW, rim=ROSE_RIM, fill_k=.8,
-              face_kw=WARM_KW if face == "warm" and not blink else None, info_out=info, fr_out=fo)
-    if face == "warm" and not blink: happy_eyes(f2, info, 120)
-    g = frog_shadow(bg.copy(), fo)
-    occl = f2.a
-    Lp = _rose_light(430, 600)
-    Lp["rays"] = dict(mask=(1 - occl) * (np.arange(H)[:, None] < 900), k=.25, length=.45, src=(430, 600), tint=(1, .8, .66))
-    return [(g, dict(blur=4)), (f2, {})], Lp, occl, dict(f2=f2), f2.a
+# ---------------------------------------------------------------------------------------------- skies of the story (the sun sinks shot by shot)
+def sky_gold(**kw): return F.gold(**kw)
+def sky_dusk(t=0.0, **kw):
+    """after sunset: t 0 = rose afterglow at the horizon, t 1 = violet-blue dusk; outlined clouds lit pink from below"""
+    top = F._mixh("#5a5a9a", "#34407a", t); mid = F._mixh("#a07ab0", "#6a64a4", t); bot = F._mixh("#f4a8a0", "#c890b0", t)
+    d = dict(top=top, mid=mid, bottom=bot, sun=None, cloud_col=F._mixh("#a08ab8", "#7c78b0", t), cloud_under=F._mixh("#6c5a92", "#4c4a84", t),
+             cloud_lit=F._mixh("#ffc0a8", "#e8a8c0", t))
+    d.update(kw); return d
+def sky_dawn(t=0.0, **kw):
+    """first light: t 0 = pale cool dawn, t 1 = the sunrise gold"""
+    top = F._mixh("#7e92c8", "#8c74a8", t); mid = F._mixh("#c8b8d8", "#f0a0a0", t); bot = F._mixh("#ffd8c0", "#ffcc88", t)
+    d = dict(top=top, mid=mid, bottom=bot, sun_col="#fff2d8", cloud_col=F._mixh("#e8e0f0", "#b088b0", t), cloud_under=F._mixh("#a8a0c8", "#7a5a8c", t),
+             cloud_lit=F._mixh("#fff0e0", "#ffd0a0", t))
+    d.update(kw); return d
 
-def _s34_states():
-    jobs = [(dict(face="calm"), {"calm": "full"}), (dict(face="warm"), {"warm": "full"}), (dict(face="calm", blink=True), {"blink": "full"})]
-    return sprite_states("s34", _s34_build, jobs, deps=(_s34_build, afterglow_place, frog, frog_shadow, happy_eyes), v=2, median=40)
+def sky(c, preset, horizon, sun=None, clouds=(), glow=None):
+    p = dict(preset); p.pop("sun", None)
+    F.sky_cel(c, horizon=horizon, sun=sun, clouds=clouds, **p)
+    if glow: F.sun_glow(c, *glow)
 
-def shot34(c, f, st):
-    S = _s34_states()
-    key = "warm" if swapped(st, "frog2", "smile_warm", S34_SMILE, f) else "calm"
-    if key == "calm" and (blink_on(st, "frog2") or (not st.get("beats") and blink_at(f, (3375,)))): key = "blink"
-    with cam(c, st, r=20):
-        C.put(c, S[key], dy=breath(f, 2.0, 80))
-    motes(c, f, (80, 250, 1000, 1000), n=22, seed=34, col=(1, .88, .76), alpha=.5)
+# ---------------------------------------------------------------------------------------------- set pieces (illustrated, inked)
+def meadow(c, y, near="#5a8a34", far="#9cb060", seed=1, tufts=16, stones=5, x0=-60, x1=W + 60, marks=True):
+    """a mossy-grass ground from y down: gradient, drawn marks, tufts, outlined stones (never a leaf-litter carpet)"""
+    p = skia.Path().addRect(skia.Rect.MakeLTRB(x0, y, x1, H + 40))
+    c.drawPath(p, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(points=[(0, y), (0, H)], colors=[F._col(far), F._col(near)])))
+    if marks: F.soil_marks(c, p, x0, y + 10, x1, H, F._mixh(near, far, .5), n=int((x1 - x0) / 7), seed=seed, s=1.2)
+    c.drawLine(x0, y, x1, y, F._stroke(INKC, F.SET_W))
+    F.grass_band(c, y + 10, x0=x0, x1=x1, s=.8, col=F._mixh(near, "#8ac050", .3), seed=seed + 3, step=60)
+    r = random.Random(seed)
+    for i in range(tufts):
+        yy = y + 60 + (H - y - 80) * r.random() ** 1.2; s = .7 + 1.0 * (yy - y) / (H - y)
+        F.tuft_cel(c, r.uniform(x0 + 40, x1 - 40), yy, s, F._mixh(near, "#7ac048", .5), seed=seed * 31 + i, n=5)
+    for i in range(stones):
+        yy = y + 80 + (H - y - 120) * r.random(); s = .6 + .9 * (yy - y) / (H - y)
+        F.stone_cel(c, r.uniform(x0 + 60, x1 - 60), yy, 30 * s, 20 * s, col="#a89c94", seed=seed * 7 + i)
 
-def _s35_build(foot="lift", eye_kw=None):
-    bg = _place_cache("s35bg", lambda: afterglow_place(35, horizon=900, sun_x=760))
-    # near profile facing left, turned a little to us; the front toe rising to the flat round eardrum behind the eye
-    j = {"lift": {"armL": dict(el=(1.45, .9, .9), wr=(1.2, 1.2, .35), hdir=(-.05, 1.0, .1))},
-         "touch": {"armL": dict(el=(1.5, .95, .7), wr=(1.22, 1.45, .0), hdir=(-.05, 1.0, .3))}}[foot]
-    face = "smile" if foot == "lift" else "warm"
-    fo = []
-    fkw = dict(lid=.18, look=(.3, .1), corners=2.2, grin=.16) if foot == "touch" else dict(lid=.1, look=(.3, .15), corners=1.4)
-    f2 = frog("frog2", "sit", face, vy=68, vp=16, cx=480, cy=940, ppu=212, head=(0, -16, 0), joints=j, Lw=ROSE_LW, rim=ROSE_RIM, fill_k=.8,
-              face_kw=eye_kw or fkw, fr_out=fo)
-    flat_drum(f2, fo[0], fo[1])
-    g = frog_shadow(bg.copy(), fo)
-    Lp = _rose_light(860, 520)
-    Lp["rays"] = dict(mask=(1 - f2.a) * (np.arange(H)[:, None] < 980), k=.25, length=.45, src=(860, 520), tint=(1, .8, .66))
-    return [(g, dict(blur=5)), (f2, {})], Lp, f2.a, dict(f2=f2), f2.a
+def far_land(c, y, hills="#b08aa0", trees="#8a7a8a", seed=3, hill_y=None):
+    F.hills_cel(c, hill_y or y - 90, hills, amp=80, seed=seed, step=260, w=4)
+    F.treeline_cel(c, y, col=trees, seed=seed + 1, lw=4.5, h=(80, 160))
 
-def _s35_states():
-    jobs = [(dict(foot="lift"), {"lift": "full"}), (dict(foot="touch"), {"touch": "full"})]
-    return sprite_states("s35", _s35_build, jobs, deps=(_s35_build, afterglow_place, frog, flat_drum, frog_shadow), v=2, median=40)
+def bank(c, pts, col="#7aa048", shade="#4e7a38", seed=5, tufts=True, base=None):
+    """a grassy bank: a closed outlined shape whose TOP edge is pts (left to right), rim-lit lip, tufts along it.
+    base=y makes it a mound sitting ON the meadow (its foot hidden by a row of tufts), never a slab with a straight cut edge"""
+    yb = H + 60 if base is None else base
+    p = F._smooth(list(pts) + [(pts[-1][0], yb), (pts[0][0], yb)], True, k=.14)
+    lo = F._moved(p, 0, 70)
+    F.inked(c, p, col, F.SET_W, shade=lo, shade_col=shade, soft=3.0)
+    for i, (x, y) in enumerate(pts[1:-1]):
+        F.tuft_cel(c, x, y + 8, 1.0, "#7ab848", seed=seed * 13 + i, n=5)
+    if base is not None:
+        for i, x in enumerate(np.linspace(pts[0][0] + 10, pts[-1][0], 9)):
+            F.tuft_cel(c, x, base + 6, 1.1, "#5aa83e", seed=seed * 7 + i, n=6)
 
-def shot35(c, f, st):
-    S = _s35_states()
-    key = "touch" if swapped(st, "frog2", "foot_to_tympanum", S35_FOOT, f) else "lift"
-    with cam(c, st):
-        C.put(c, S[key], dy=breath(f, 2.0, 84))
-    motes(c, f, (80, 250, 1000, 1000), n=22, seed=35, col=(1, .88, .76), alpha=.5)
+# ---------------------------------------------------------------------------------------------- people (doodle + figure_light)
+def headband(color="#f08a2a"):
+    """the climber's band, worn HIGH on the hair (lesson v3: doodle.fillet sits on the brows and reads as a blindfold)"""
+    from doodle import inter, smooth, oval, shade_of
+    def f(g, yaw=0, back=False):
+        g.part(inter(smooth([(-130, -112), (0, -92), (130, -112), (130, -98), (0, -77), (-130, -98)], k=.16), oval(0, 0, 106, 103)),
+               doodle.C(color), shade_of(color, .7), amount=5, soft=.8)
+    return f
+CLIMBER = dict(hair="bun", hair_col="brown", hat=headband("#f08a2a"))
+CL_BODY = dict(build="slim", robe=False, cloth="#3f9a4a", clothing=[creases, collar("#e4dcc8")])
+MAN = dict(hair="bald_sides", hair_col="black", hat=flat_cap, stubble=True)
+MAN_BODY = dict(build="wide", robe=False, cloth="#7a6a40", clothing=[creases])
+WOMAN = dict(hair="bun", hair_col="brown")
+WOMAN_BODY = dict(build="slim", robe=False, cloth="#c8dc8a", clothing=[creases, buttons(3, 150, 56)])
+GREY = dict(hair="short", hair_col="grey", moustache="grey", marks=("wrinkles_soft",))
+GREY_BODY = dict(build="mid", robe=False, cloth="#8a8e9c", clothing=[creases, collar("#d8d8d8")])
 
-def _s36_bank():
-    """a grassy bank rising behind frog 2 on the right: the ground C3 stands on (top near y 660 at x 820), its lip caught by the glow"""
-    p = Plane()
-    top = [(x, 700 - 62 * math.exp(-((x - 840) / 260.0) ** 2) + 7 * math.sin(x / 41.0)) for x in np.linspace(-60, 1140, 40)]
-    m = p.grad(poly(top + [(1140, 900), (-60, 900)]), [(0, "#a0a062"), (.35, "#727a4a"), (1, "#68704a")], (0, 630), (0, 900)).full()
-    r_ = np.random.default_rng(36)
-    for _ in range(50):
-        x, y = r_.uniform(-40, 1120), r_.uniform(650, 860)
-        p.flat(ellipse(x, y, r_.uniform(30, 70), r_.uniform(8, 18)), mix("#5a6a3a", "#c8c080", r_.uniform(0, .6)), alpha=.45, blur=4, clip=m)
-    p.stroke(top, 5, 5, "#ffd0b0", alpha=.55)
-    C.grass_fringe(p, top, (-.3, -.6, .7), (0, -1, 0), "#ffd0b0", h=30, n=150, col="#5a6a34", seed=361)
-    p.rgb = cv2.GaussianBlur(p.rgb, (0, 0), 1.0); p.a = cv2.GaussianBlur(p.a, (0, 0), 1.0)
-    fade = np.clip((900 - np.arange(H, dtype=np.float32)) / 140.0, 0, 1)[:, None]
-    p.a *= fade; p.rgb *= fade[..., None]
-    return p
+def who(base, **kw): d = dict(base); d.update(kw); return d
 
-def _s36_build(hy=0, c3="pity", only=None):
-    bg = _place_cache("s36bg", lambda: afterglow_place(36, horizon=700, sun_x=620))
-    bank = _place_cache("s36bank", _s36_bank)
-    sh = Plane()
-    fo3 = []
-    back = frog("c3", "sit", c3, vy=24, vp=8, cx=820, cy=566, ppu=72, Lw=ROSE_LW, rim="#fff0c0", head=(0, 0, 16 if c3 == "pity" else 0),
-                face_kw=dict(look=(-.3, -.3)), fr_out=fo3)
-    sh.rgb[:] = 1; sh.a[:] = 0
-    m = Plane(); m.rgb[:] = 1; m.a[:] = 1
-    frog_shadow(m, fo3)                              # his shadow on the bank: a multiply plane over the bank, alpha = darkening
-    dk = 1 - m.rgb.mean(-1)
-    sh.rgb = np.zeros((H, W, 3), np.float32) + np.array([.22, .17, .22], np.float32)[None, None] * dk[..., None]
-    sh.a = dk * (bank.a > .5)
-    sh.rgb *= (bank.a > .5)[..., None]
-    fo2 = []
-    f2 = frog("frog2", "lookup", "warm", vy=30, vp=24, cx=470, cy=860, ppu=170, head=(hy, -14, 0), Lw=ROSE_LW, rim=ROSE_RIM, fill_k=.85,
-              face_kw=dict(look=(0, .4), lid=.2, corners=1.8, grin=.1), fr_out=fo2)
-    g = frog_shadow(bg.copy(), fo2)
-    occl = np.clip(f2.a + back.a, 0, 1)
-    Lp = _rose_light(600, 520)
-    Lp["haze"] = [(500, 1000, "#f0c0b0", .03)]
-    return [(g, dict(blur=5)), (bank, {}), (sh, {}), (back, {}), (f2, {})], Lp, occl, dict(f2=f2, back=back), f2.a
-
-def _s36_states():
-    jobs = [(dict(), {"rest": "full"}),
-            (dict(c3="curious"), {"won": "full"}), (dict(hy=-14, c3="curious"), {"won_sl": "full"}), (dict(hy=14, c3="curious"), {"won_sr": "full"}),
-            (dict(hy=-14), {"rest_sl": "full"}), (dict(hy=14), {"rest_sr": "full"})]
-    return sprite_states("s36", _s36_build, jobs, deps=(_s36_build, _s36_bank, afterglow_place, frog, frog_shadow), v=3, median=40)
-
-def shot36(c, f, st):
-    S = _s36_states()
-    on = swapped(st, "frog2", "head_shake_warm", S36_SHAKE, f)
-    yw = chan(st, "frog2", "head.yaw", None)
-    if yw is None:
-        k = (f - S36_SHAKE) // 10; yw = {0: -1, 1: 1, 2: -1}.get(k, 0) if on else 0
-    won = swapped(st, "c3", "wonder", S36_SHAKE + 20, f)
-    key = ("won" if won else "rest") + ("_sl" if yw < -.4 else "_sr" if yw > .4 else "")
-    with cam(c, st):
-        C.put(c, S[key], dy=breath(f, 2.0, 84))
-    motes(c, f, (80, 250, 1000, 1000), n=22, seed=36, col=(1, .88, .76), alpha=.5)
+def figure(fn, ink_px=9, rim_px=6, rim="#ffd8a8", grad=.24, light=None):
+    return lit(draw(fn), light=light, rim=rim, ink_px=ink_px, rim_px=rim_px, grad=grad)
 
 
-# ============================================================================================== SHOTS 30-33: the rim after the escape (afterglow)
-S30_DEF, S31_FLAG, S31_C6, S32_LEAN, S33_LEAN = 3020, 3123, 3151, 3233, 3294
-AFTER_LW = (.4, .4, -.85)           # the afterglow behind the row (west, low)
-AFTER_RIM = "#ffd0b0"
+# ============================================================================================== SHOTS 30-36: the rim after the escape, the sun has set
+# the story sun sinks shot by shot: 30 the last rose afterglow at the horizon -> 36 violet-blue dusk
+DUSK_RIM = "#ffc0a8"
+S30_DEF, S31_C6, S32_LEAN, S33_LEAN = 3020, 3151, 3233, 3294
+S34_SMILE, S35_FOOT, S36_SHAKE = 3400, 3497, 3597
 
-def _soft(pl, sig):
-    pl.rgb = cv2.GaussianBlur(pl.rgb, (0, 0), sig); pl.a = cv2.GaussianBlur(pl.a, (0, 0), sig); return pl
+def rim_place(c, t, horizon, seed, clouds, glow=None, ground=("#4f8a3c", "#8aa868"), tufts=16, stones=5):
+    """the rim at dusk: sky (outlined clouds), the far hills and treeline, the mossy-grass ledge with tufts and stones"""
+    set_light(.15, -1.0)
+    sky(c, sky_dusk(t), horizon + 40, clouds=clouds, glow=glow)
+    far_land(c, horizon, hills=F._mixh("#a88aa8", "#7c74a4", t), trees=F._mixh("#56706a", "#4a5a70", t), seed=seed)
+    meadow(c, horizon + 30, near=ground[0], far=ground[1], seed=seed, tufts=tufts, stones=stones)
 
+def rim_front(seed=1, left=True, right=True, band=True):
+    """the near foreground over everything (frame-edge leaf sprays, a near grass band): depth by overlap, never by blur"""
+    def fn(c):
+        if left: F.leaves_cel(c, -40, 1980, 1.5, -58, "#2f6a2c", n=5, seed=seed)
+        if right: F.leaves_cel(c, 1120, 1990, 1.4, -126, "#3a7a30", n=5, seed=seed + 4)
+        if band: F.grass_band(c, 1910, s=1.7, col="#4f9a3a", seed=seed + 9, step=60)
+    return draw(fn)
+
+def pit_mouth(c, cx, cy, rx, ry, seed=7):
+    """the pit's mouth seen from the rim: an outlined hole with strata bands down its far wall, cool and deep but never black"""
+    hole = F._smooth([(cx + rx * math.cos(a) * (1 + .05 * math.sin(3 * a + seed)), cy + ry * math.sin(a)) for a in np.linspace(0, 6.283, 25)[:-1]], True, k=.17)
+    c.save(); c.clipPath(hole, doAntiAlias=True)
+    bands = ["#9a7458", "#86685c", "#706070", "#5a5a78", "#4a5272"]
+    for i, col in enumerate(bands):
+        y0 = cy - ry + i * ry * .42
+        p = F._smooth([(cx - rx * 1.2, y0)] + [(cx + rx * (-1 + 2 * k / 8), y0 + 12 * math.sin(k * 1.3 + i)) for k in range(9)] + [(cx + rx * 1.2, y0), (cx + rx * 1.2, cy + ry * 2), (cx - rx * 1.2, cy + ry * 2)], True, k=.12)
+        F.inked(c, p, col, 3.5, grad=0)
+    r = random.Random(seed)
+    for i in range(5):
+        x0 = cx + r.uniform(-.7, .7) * rx; y0 = cy - ry * .9
+        F.root_cel(c, [(x0, y0), (x0 + r.uniform(-20, 20), y0 + 50), (x0 + r.uniform(-30, 30), y0 + 110)], w=8, seed=i, lw=3.5, twigs=1)
+    c.restore()
+    c.drawPath(hole, F._stroke(INKC, F.SET_W + 1))
+    lip = [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in np.linspace(math.pi * 1.05, math.pi * 1.95, 9)]
+    for i, (x, y) in enumerate(lip): F.tuft_cel(c, x, y + 6, 1.0, "#6ab040", seed=seed * 5 + i, n=5)
+
+# ---------------------------------------------------------------- 30: the row deflates on the same frame
 def _s30_build(deflated=False):
-    bg = _place_cache("s30bg2", lambda: afterglow_place(30, horizon=520, sun_x=820))     # low horizon: the ledge runs up behind them
-    g = bg.copy()
-    row = Plane()
-    # the row recedes up-left along the ledge behind C1, all in profile facing right, every sac ballooned (then limp): opaque and
-    # sharp (a soft, see-through back row reads as ghosts), each one standing on its own shadow
-    for kind, x, y, ppu, sc in (("c5", 160, 600, 34, .2), ("c3", 300, 615, 40, .25), ("c4", 430, 640, 50, 1.9 if not deflated else 0.0)):
-        lift = 30 if (kind == "c4" and not deflated) else 0
-        fo = []
-        q = frog(kind, "sit", "deflated" if deflated else "blank", vy=-80, vp=4, cx=x, cy=y - lift, ppu=ppu, sac=sc if not deflated else 0.0,
-                 Lw=AFTER_LW, rim=AFTER_RIM, head=(-18, 0, 0), fr_out=fo)
-        frog_shadow(g, [fo[0], A.frog_cam(-80, 4, x, y, ppu)], a=.75 if not lift else .45)
-        over(row, q)
-    fo1, fo2 = [], []
-    c1 = frog("c1", "lounge", "deflated" if deflated else "blank", vy=-34, vp=4, cx=560, cy=830, ppu=112, sac=0.0 if deflated else 1.0,
-              sac_empty=deflated, Lw=AFTER_LW, rim=AFTER_RIM, head=(-20, 0, 0), fr_out=fo1)
-    c2 = frog("c2", "sit", "speak" if deflated else "blank", vy=-30, vp=4, cx=330, cy=600, ppu=90, Lw=AFTER_LW, rim=AFTER_RIM,
-              face_kw=dict(open=.5) if deflated else None, head=(-15, 0, 0), fr_out=fo2)
-    frog_shadow(g, fo2); frog_shadow(g, fo1)
-    over(c1, c2)
-    occl = np.clip(row.a + c1.a, 0, 1)
-    Lp = dict(sun=(820, 480), glow=[(820, 480, 560, (1, .8, .68), .4, 1.4)], haze=[(380, 620, "#f0c8c0", .04)],
-              rays=dict(mask=(1 - occl) * (np.arange(H)[:, None] < 600), k=.22, length=.45, src=(820, 480), tint=(1, .82, .7)),
-              bloom=(.8, .3, (1, .86, .76)), vig=.18, vig_col=(.12, .08, .1), sat=.9, gmax=1.5)
-    return [(g, dict(blur=4)), (row, {}), (c1, {})], Lp, occl, dict(c1=c1, row=row), np.clip(row.a + c1.a, 0, 1)
+    bg = draw(lambda c: rim_place(c, 0.0, 600, 30, [(230, 260, .8), (820, 190, .6)], glow=(860, 640, 46, "#ffd8b8", .8)))
+    row = []
+    spec = (("c5", 150, 470, 118, -8), ("c3", 290, 490, 140, 0), ("c4", 440, 500, 190, 0))
+    for kind, x, y, hp, _ in spec:
+        lift = 26 if (kind == "c4" and not deflated) else 0
+        face = FACE("deflated") if deflated else FACE("blank", look=(.4, 0))
+        q = frog(kind, 62, 6, x, y - lift, hp, face, sac=0.0 if deflated else (1.25 if kind == "c4" else .8), rim=DUSK_RIM)
+        row.append(q)
+    c1 = frog("c1", 48, 4, 520, 720, 400, FACE("deflated") if deflated else FACE("blank", look=(.5, 0), lid=.35),
+              sac=0.0 if deflated else 1.0, sac_empty=deflated, rim=DUSK_RIM)
+    hx, hy = c1.info["head"]
+    c2 = frog("c2", 40, 4, hx - 10, hy - 150, 150, FACE("speak", open=.5) if deflated else FACE("blank", look=(.4, 0)), rim=DUSK_RIM)
+    sh = shadows_of(*row, c1)
+    return {"full": [bg, sh] + row + [c1, c2, rim_front(30)]}
 
 def _s30_states():
-    return sprite_states("s30", _s30_build, [(dict(), {"ball": "full"}), (dict(deflated=True), {"def": "full"})],
-                         deps=(_s30_build, afterglow_place, frog, frog_shadow), v=2, median=40)
+    return cel_states("s30v3", _s30_build, [(dict(), {"ball": "full"}), (dict(deflated=True), {"def": "full"})],
+                      deps=(_s30_build, rim_front, rim_place, meadow, far_land, frog, feet_shadows, sky_dusk), v=1)
 
 def shot30(c, f, st):
     S = _s30_states()
     d = swapped(st, "crowd", "deflate", S30_DEF, f) or swapped(st, "c1", "empty_bag", S30_DEF, f)
     with cam(c, st, r=20):
         C.put(c, S["def" if d else "ball"], dy=0 if d else breath(f, 1.5, 70))
-    motes(c, f, (80, 250, 1000, 950), n=20, seed=30, col=(1, .88, .76), alpha=.45)
 
+# ---------------------------------------------------------------- 31: nobody waves back; the latecomer's double take
+S31_F2 = (700, 960, 470)
 def _s31_build(c6=None):
-    """frog 2 sits there, content (no wave: D1); C1 behind him gasping, opaque; the latecomer C6 lands on the ledge and does a
-    double take (into the pit, then at frog 2) -- big enough and sharp enough to read as a frog"""
-    bg = _place_cache("s31bg2", lambda: afterglow_place(131, horizon=560, sun_x=300))
-    g = bg.copy()
-    back, near, c6p = Plane(), Plane(), Plane()
-    fo1 = []
-    c1 = frog("c1", "lounge", "gasp", vy=-35, vp=6, cx=290, cy=790, ppu=66, sac_empty=True, Lw=AFTER_LW, rim=AFTER_RIM, face_kw=dict(open=.4),
-              fr_out=fo1)
-    frog_shadow(g, fo1)
-    if c6 is not None:
-        fo6 = []
-        if c6 == "hop":
-            q = frog("c6", "leap", "wide", vy=-60, vp=6, cx=870, cy=590, ppu=84, Lw=AFTER_LW, rim=AFTER_RIM)
-        else:
-            hy, fc, kw = {"pit": ((-14, 28, 0), "wide", dict(look=(0, -.8))), "frog": ((44, 4, 0), "wide", dict(look=(.7, 0), open=.35))}[c6]
-            q = frog("c6", "sit", fc, vy=-20, vp=6, cx=870, cy=590, ppu=84, Lw=AFTER_LW, rim=AFTER_RIM, head=hy, face_kw=kw, fr_out=fo6)
-            frog_shadow(g, fo6)
-        over(c6p, q)
-        if c6 != "hop": over(back, c6p)
-    over(back, c1)
-    fo2 = []
-    f2 = frog("frog2", "sit", "smile", vy=30, vp=-6, cx=540, cy=1000, ppu=150, Lw=AFTER_LW, rim=AFTER_RIM,
-              fill_k=.85, head=(-22, 0, 0), face_kw=dict(lid=.25, corners=1.8, grin=.1), fr_out=fo2)
-    frog_shadow(g, fo2)
-    over(near, f2)
-    occl = np.clip(back.a + near.a + c6p.a, 0, 1)
-    Lp = dict(sun=(300, 500), glow=[(300, 500, 520, (1, .8, .68), .38, 1.4)], haze=[(400, 700, "#f0c8c0", .03)],
-              bloom=(.8, .3, (1, .86, .76)), vig=.18, vig_col=(.12, .08, .1), sat=.9, gmax=1.5)
-    layers = [(g, dict(blur=4)), (back, {}), (near, {})]
-    if c6 == "hop": layers.append((c6p, {}))
-    return layers, Lp, occl, dict(near=near, back=back, c6p=c6p), near.a
+    bg = draw(lambda c: (rim_place(c, .25, 560, 31, [(260, 240, .75), (780, 150, .5)], glow=(160, 600, 40, "#ffd0c0", .55)),
+                         pit_mouth(c, 250, 1640, 430, 190, seed=31)))
+    c1 = frog("c1", 38, 6, 250, 760, 300, FACE("gasp", open=.4, look=(.5, 0)), sac_empty=True, rim=DUSK_RIM)
+    x, y, hp = S31_F2
+    f2 = frog("frog2", -30, 6, x, y, hp, FACE("smile", lid=.22, corners=1.8, grin=.12, look=(-.4, 0)), rim=DUSK_RIM)
+    parts = {}
+    q = None
+    if c6 == "hop":
+        q = frog("c6", -50, 6, 480, 560, 170, FACE("wide"), pose="leap", rim=DUSK_RIM)
+        parts["c6"] = [q]
+    elif c6 is not None:
+        hd, fc = {"pit": ((-10, 26, 0), FACE("wide", look=(0, -.9))), "frog": ((40, 4, 0), FACE("wide", look=(.8, 0), open=.3))}[c6]
+        q = frog("c6", -10, 6, 480, 560, 170, fc, head=hd, rim=DUSK_RIM)
+    sh = shadows_of(c1, f2, q if c6 not in (None, "hop") else None)
+    parts["full"] = [bg, sh, c1] + ([q] if (q is not None and c6 != "hop") else []) + [f2, rim_front(31, left=False)]
+    return parts
 
 def _s31_states():
-    jobs = [(dict(), {"rest": "full"}), (dict(c6="hop"), {"c6hop": "c6p"}),
+    jobs = [(dict(), {"rest": "full"}), (dict(c6="hop"), {"c6hop": "c6"}),
             (dict(c6="pit"), {"rest_pit": "full"}), (dict(c6="frog"), {"rest_frog": "full"})]
-    return sprite_states("s31", _s31_build, jobs, deps=(_s31_build, afterglow_place, frog, frog_shadow), v=4, median=40)
+    return cel_states("s31v3", _s31_build, jobs, deps=(_s31_build, rim_front, rim_place, pit_mouth, meadow, frog, feet_shadows), v=1)
 
 def shot31(c, f, st):
     S = _s31_states()
@@ -928,211 +392,295 @@ def shot31(c, f, st):
             C.put(c, S["c6hop"], dx=float(a6.get("dx") or -320), dy=float(a6.get("dy") or -80))
         else:
             C.put(c, S["rest_frog" if d6 == "double_take_f2" else "rest_pit"], dy=breath(f, 1.5, 80))
-    motes(c, f, (80, 250, 1000, 950), n=20, seed=31, col=(1, .88, .76), alpha=.45)
 
+# ---------------------------------------------------------------- 32: the top comment just asks
 def _s32_build(lean=False, blink=False):
-    bg = _place_cache("s32bg", lambda: afterglow_place(32, horizon=640, sun_x=260))
-    face = "closed" if blink else ("curious" if lean else "blank")
-    fo = []
-    c1 = frog("c1", "lounge", face, vy=-30, vp=18, cx=490 + (30 if lean else 0), cy=820 + (10 if lean else 0), ppu=100, sac_empty=True,
-              Lw=AFTER_LW, rim=AFTER_RIM, head=(-12, 8 if lean else 0, 0), face_kw=dict(lid=0.0, open=.2) if not blink else None, fr_out=fo)
-    bg = frog_shadow(bg.copy(), fo)
-    Lp = dict(sun=(260, 560), glow=[(260, 560, 560, (1, .78, .7), .38, 1.4)], haze=[(450, 760, "#e8c0d0", .1)],
-              rays=dict(mask=(1 - c1.a) * (np.arange(H)[:, None] < 720), k=.22, length=.45, src=(260, 560), tint=(1, .82, .76)),
-              bloom=(.8, .3, (1, .86, .8)), vig=.18, vig_col=(.12, .08, .1), sat=.9, gmax=1.5)
-    return [(bg, dict(blur=4)), (c1, {})], Lp, c1.a, dict(c1=c1), c1.a
+    bg = draw(lambda c: rim_place(c, .4, 640, 32, [(300, 230, .8), (860, 330, .5)]))
+    face = FACE("closed") if blink else FACE("curious", lid=0.0, open=.2, look=(.5, .1), brow=-18)
+    c1 = frog("c1", -34, 14, 480 + (30 if lean else 0), 760 + (12 if lean else 0), 560, face, head=(-10, 8 if lean else 0, 0),
+              sac_empty=True, rim=DUSK_RIM)
+    return {"full": [bg, shadows_of(c1), c1, rim_front(32)]}
 
 def _s32_states():
-    return sprite_states("s32", _s32_build, [(dict(), {"rest": "full"}), (dict(lean=True), {"lean": "full"}), (dict(blink=True), {"blink": "full"})],
-                         deps=(_s32_build, afterglow_place, frog, frog_shadow), v=2, median=40)
+    return cel_states("s32v3", _s32_build, [(dict(), {"rest": "full"}), (dict(lean=True), {"lean": "full"}), (dict(blink=True), {"blink": "full"})],
+                      deps=(_s32_build, rim_front, rim_place, meadow, frog, feet_shadows), v=1)
 
 def shot32(c, f, st):
     S = _s32_states()
-    key = "lean" if swapped(st, "c1", "lean_curious", S32_LEAN, f) else "rest"
-    if key == "rest" and (blink_on(st, "c1") or (not st.get("beats") and blink_at(f, (3205,)))): key = "blink"
+    lean = swapped(st, "c1", "lean_in", S32_LEAN, f)
+    key = "lean" if lean else "rest"
+    if not lean and blink_on(st, "c1"): key = "blink"
     with cam(c, st, r=20):
-        C.put(c, S[key], dy=breath(f, 1.5, 90))
-    motes(c, f, (80, 250, 1000, 950), n=20, seed=32, col=(1, .88, .76), alpha=.45)
+        C.put(c, S[key])
 
-S33_BANK = 470          # the top of the mossy bank behind him: the crowd sits on it and leans over its edge
-
-def _s33_bank():
-    p = Plane()
-    top = [(x, S33_BANK + 26 * math.sin(x / 150.0 + .6) + 10 * math.sin(x / 47.0)) for x in np.linspace(-60, 1140, 34)]
-    m = p.grad(poly(top + [(1140, 760), (-60, 760)]), [(0, "#9a9a5a"), (.3, "#6a7244"), (1, "#56603e")], (0, S33_BANK), (0, 760)).full()
-    r_ = np.random.default_rng(33)
-    for _ in range(60):
-        x, y = r_.uniform(-40, 1120), r_.uniform(S33_BANK + 10, 690)
-        p.flat(ellipse(x, y, r_.uniform(30, 70), r_.uniform(10, 20)), mix("#5a6a3a", "#c8c080", r_.uniform(0, .6)), alpha=.5, blur=4, clip=m)
-    p.stroke(top, 5, 5, "#ffd0b0", alpha=.55)
-    C.grass_fringe(p, top, (-.3, -.6, .7), (0, -1, 0), "#ffd0b0", h=34, n=170, col="#5a6a34", seed=331)
-    p.rgb = cv2.GaussianBlur(p.rgb, (0, 0), 1.2); p.a = cv2.GaussianBlur(p.a, (0, 0), 1.2)
-    fade = np.clip((760 - np.arange(H, dtype=np.float32)) / 140.0, 0, 1)[:, None]          # the bank melts into the near ground
-    p.a *= fade; p.rgb *= fade[..., None]
-    return p
-
-def _s33_build(crowd=True, part="all", blink=False):
-    bg = _place_cache("s33bg", lambda: afterglow_place(33, horizon=560, sun_x=540))
-    bank = _place_cache("s33bank", _s33_bank)
-    top = Plane()
-    if crowd:      # on the bank behind him, leaning over its edge, seen from below, curious; their contact shadows on the moss
-        for kind, x, y, ppu, vy in (("c3", 220, 410, 84, 24), ("c1", 560, 395, 74, 0), ("c4", 880, 345, 160, -24)):
-            q = frog(kind, "lean" if kind != "c1" else "lounge", "curious", vy=vy, vp=-12, cx=x, cy=y, ppu=ppu, Lw=AFTER_LW, rim=AFTER_RIM,
-                     head=(0, 18, 0), sac_empty=(kind == "c1"))
-            over(top, _soft(q, .8))
-        q = frog("c2", "sit", "curious", vy=0, vp=-12, cx=600, cy=228, ppu=74, Lw=AFTER_LW, rim=AFTER_RIM, head=(0, 18, 0))
-        over(top, _soft(q, .8))
-    fo = []
-    f2 = frog("frog2", "sit", "closed" if blink else "calm_up", vy=24, vp=2, cx=500, cy=850, ppu=165, Lw=AFTER_LW, rim=AFTER_RIM, fill_k=.85,
-              head=(0, -6, 0), fr_out=fo)
-    bg = frog_shadow(bg.copy(), fo)
-    sh = Plane()                     # the crowd's contact shadows on the bank (only with the crowd)
-    if crowd:
-        for x, w in ((235, 130), (560, 180), (860, 95)): contact(sh, x, S33_BANK + 48, w, 20, a=.7)
-    occl = np.clip(top.a + f2.a, 0, 1)
-    Lp = dict(sun=(540, 300), glow=[(540, 300, 560, (1, .8, .72), .3, 1.4)], haze=[(250, 560, "#e8c0d0", .08)],
-              bloom=(.8, .3, (1, .86, .8)), vig=.18, vig_col=(.12, .08, .1), sat=.9, gmax=1.5)
-    if part == "f2":
-        return [(bg, dict(blur=4)), (bank, {}), (f2, {})], Lp, occl, dict(f2=f2), f2.a
-    return [(bg, dict(blur=4)), (top, {}), (bank, {}), (sh, {}), (f2, {})], Lp, occl, dict(top=top, f2=f2, bank=bank), np.clip(f2.a + top.a, 0, 1)
+# ---------------------------------------------------------------- 33: the faces lean in over the bank; he looks up, calm
+S33_BANK = 520
+def _s33_build(blink=False):
+    t = .5
+    back = draw(lambda c: (set_light(.15, -1.0), sky(c, sky_dusk(t), 700, clouds=[(260, 200, .7), (820, 120, .5)])))
+    crowd = []
+    for kind, x, y, hp, vy in (("c3", 190, 420, 230, 22), ("c4", 950, 470, 250, -26), ("c1", 560, 400, 280, 0)):
+        crowd.append(frog(kind, vy, -14, x, y, hp, FACE("curious", look=(0, -.6), lid=0), head=(0, 20, 0), sac_empty=(kind == "c1"), rim=DUSK_RIM))
+    hx, hy = crowd[-1].info["head"]
+    crowd.append(frog("c2", 0, -14, hx, hy - 120, 120, FACE("curious", look=(0, -.6)), head=(0, 20, 0), rim=DUSK_RIM))
+    top = [(-60, S33_BANK + 10)] + [(x, S33_BANK + 18 * math.sin(x / 130 + .6)) for x in range(0, W + 1, 120)] + [(W + 60, S33_BANK + 10)]
+    def front(c):
+        set_light(.15, -1.0)
+        bank(c, top, col="#6a9a48", shade="#4a7440", seed=33)
+        meadow(c, 1000, near="#4f8a3c", far="#7aa060", seed=33, tufts=12, stones=4)
+    fr = draw(front)
+    f2 = frog("frog2", -24, 2, 500, 860, 520, FACE("closed") if blink else FACE("calm_up", look=(0, .9), lid=.1, corners=.8), head=(0, -6, 0), rim=DUSK_RIM)
+    return {"back": [back], "crowd": crowd, "front": [fr, shadows_of(f2), f2, rim_front(33)]}
 
 def _s33_states():
-    return sprite_states("s33", _s33_build, [(dict(), {"full": "full"}), (dict(crowd=False), {"plate": "full", "bank": "bank", "f2": "f2"}),
-                                             (dict(), {"top": "top", "bankc": "bank"}), (dict(crowd=False, blink=True), {"f2b": "f2"})],
-                         deps=(_s33_build, _s33_bank, afterglow_place, frog, frog_shadow), v=3, median=40)
+    jobs = [(dict(), {"back": "back", "crowd": "crowd", "front": "front"}), (dict(blink=True), {"front_b": "front"})]
+    return cel_states("s33v3", _s33_build, jobs, deps=(_s33_build, rim_front, bank, meadow, frog, feet_shadows, sky_dusk), v=2)
 
 def shot33(c, f, st):
     S = _s33_states()
-    t = prog(f, 3290 if st.get("beats") else S33_LEAN, 12)          # beats: the faces lean in 3290-3302 (rise over the bank's edge)
+    t = prog(f, 3290 if st.get("beats") else S33_LEAN, 12)
     shut = blink_on(st, "frog2") or (not st.get("beats") and blink_at(f, (3306,)))
     with cam(c, st):
-        C.put(c, S["plate"])
-        if t > 0:
-            C.put(c, S["top"], dy=(1 - t) * 300)
-            C.put(c, S["bankc"] if t > .95 else S["bank"])
-        if shut or t > 0: C.put(c, S["f2b" if shut else "f2"])
-    motes(c, f, (80, 400, 1000, 950), n=18, seed=33, col=(1, .88, .76), alpha=.45)
+        C.put(c, S["back"])
+        if t > 0: C.put(c, S["crowd"], dy=(1 - t) * 330)
+        C.put(c, S["front_b" if shut else "front"], dy=breath(f, 1.5, 90) * 0)
+
+# ---------------------------------------------------------------- 34: he just smiles, slow and warm
+WARM = dict(lid=.2, corners=2.2, grin=.2, brow=-12, look=(0, -.1))
+def _s34_build(face="calm", blink=False):
+    bg = draw(lambda c: rim_place(c, .55, 900, 34, [(220, 260, .7), (860, 180, .55)], glow=(540, 760, 60, "#ffc8b0", .9)))
+    fc = FACE("closed") if blink else (FACE("warm", **WARM) if face == "warm" else FACE("calm", look=(0, .1), lid=.2))
+    f2 = frog("frog2", -12, 6, 540, 820, 600, fc, rim="#ffd0b8")
+    if face == "warm" and not blink: happy_eyes(f2)
+    return {"full": [bg, shadows_of(f2), f2, rim_front(34)]}
+
+def _s34_states():
+    jobs = [(dict(face="calm"), {"calm": "full"}), (dict(face="warm"), {"warm": "full"}), (dict(face="calm", blink=True), {"blink": "full"})]
+    return cel_states("s34v3", _s34_build, jobs, deps=(_s34_build, rim_front, rim_place, frog, feet_shadows, happy_eyes), v=1)
+
+def shot34(c, f, st):
+    S = _s34_states()
+    key = "warm" if swapped(st, "frog2", "smile_warm", S34_SMILE, f) else "calm"
+    if key == "calm" and (blink_on(st, "frog2") or (not st.get("beats") and blink_at(f, (3375,)))): key = "blink"
+    with cam(c, st, r=20):
+        C.put(c, S[key], dy=breath(f, 2.0, 80))
+
+# ---------------------------------------------------------------- 35: the toe rests on the round, flat eardrum
+def _s35_build(foot="lift"):
+    bg = draw(lambda c: rim_place(c, .65, 940, 35, [(240, 300, .7), (840, 200, .5)], glow=(860, 820, 50, "#ffc8b0", .8)))
+    j = {"lift": {"armL": dict(el=(1.45, .9, .9), wr=(1.2, 1.2, .35), hdir=(-.05, 1.0, .1))},
+         "touch": {"armL": dict(el=(1.5, .95, .7), wr=(1.22, 1.45, .0), hdir=(-.05, 1.0, .3))}}[foot]
+    fc = FACE("warm", lid=.18, look=(.3, .1), corners=2.2, grin=.16) if foot == "touch" else FACE("smile", lid=.1, look=(.3, .15), corners=1.4)
+    f2 = frog("frog2", 64, 14, 500, 800, 600, fc, head=(0, -16, 0), joints=j, rim="#ffd0b8")
+    flat_drum(f2)
+    return {"full": [bg, shadows_of(f2), f2, rim_front(35, right=False)]}
+
+def _s35_states():
+    return cel_states("s35v3", _s35_build, [(dict(foot="lift"), {"lift": "full"}), (dict(foot="touch"), {"touch": "full"})],
+                      deps=(_s35_build, rim_front, rim_place, frog, feet_shadows, flat_drum), v=1)
+
+def shot35(c, f, st):
+    S = _s35_states()
+    key = "touch" if swapped(st, "frog2", "foot_to_tympanum", S35_FOOT, f) else "lift"
+    with cam(c, st):
+        C.put(c, S[key], dy=breath(f, 2.0, 84))
+
+# ---------------------------------------------------------------- 36: he was deaf - the small warm shake; C3's pity turns to wonder
+def _s36_build(hy=0, c3="pity"):
+    def place(c):
+        rim_place(c, .8, 720, 36, [(250, 230, .7), (800, 150, .5)], glow=(620, 680, 44, "#f0b8c0", .7))
+        bank(c, [(560, 770), (680, 690), (820, 660), (960, 670), (1140, 700)], col="#74a454", shade="#5a8a48", seed=36, base=800)
+    bg = draw(place)
+    back = frog("c3", 24, 6, 830, 560, 170, FACE("pity", look=(-.3, -.3)) if c3 == "pity" else FACE("curious", look=(-.3, -.3), brow=-20),
+                head=(0, 0, 16 if c3 == "pity" else 0), rim="#fff0d0")
+    f2 = frog("frog2", 26, 20, 460, 860, 540, FACE("warm", look=(0, .5), lid=.2, corners=2.0, grin=.14), head=(hy, -14, 0), rim="#ffd0b8")
+    return {"full": [bg, shadows_of(back), back, shadows_of(f2), f2, rim_front(36)]}
+
+def _s36_states():
+    jobs = [(dict(), {"rest": "full"}),
+            (dict(c3="curious"), {"won": "full"}), (dict(hy=-14, c3="curious"), {"won_sl": "full"}), (dict(hy=14, c3="curious"), {"won_sr": "full"}),
+            (dict(hy=-14), {"rest_sl": "full"}), (dict(hy=14), {"rest_sr": "full"})]
+    return cel_states("s36v3", _s36_build, jobs, deps=(_s36_build, rim_front, rim_place, bank, frog, feet_shadows), v=1)
+
+def shot36(c, f, st):
+    S = _s36_states()
+    on = swapped(st, "frog2", "head_shake_warm", S36_SHAKE, f)
+    yw = chan(st, "frog2", "head.yaw", None)
+    if yw is None:
+        k = (f - S36_SHAKE) // 10; yw = {0: -1, 1: 1, 2: -1}.get(k, 0) if on else 0
+    won = swapped(st, "c3", "wonder", S36_SHAKE + 20, f)
+    key = ("won" if won else "rest") + ("_sl" if yw < -.4 else "_sr" if yw > .4 else "")
+    with cam(c, st):
+        C.put(c, S[key], dy=breath(f, 2.0, 84))
 
 
-# ============================================================================================== SHOTS 37-38: the memory (gold, quiet)
+# ============================================================================================== SHOT 37: the memory from the pit floor (gold)
+# the row on the rim shouting down (only the jaws move), frog 2 big at the lower right smiling up; a sharp gold shaft slides across the wall
 S37_BLINK, S38_SMILE = 3698, 3769
-MEM_SUN = 13                                  # the gold of the memory (A's story clock: 14 = full gold)
+S37_GEO = dict(cx=540, cy=330, rx=540, ry=215, floor_y=1480, sky=F.GOLD_SKY, sun=(830, 250, 40),
+               clouds=[(300, 210, .5), (640, 330, .32)], puddle=None)
 
-def _pit():
-    return _memo("pit", lambda: A.Pit())
+def ell_mask(cx, cy, rx, ry):
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+    return np.clip((1.0 - d) * min(rx, ry) * .5 + .5, 0, 1)
 
-def _aim(eye, P, sx, sy, f, up=(0, 1, 0)):
-    """the A.Cam at eye that puts world point P at screen (sx, sy)"""
-    tgt = np.array(P, float)
-    for _ in range(60):
-        cm = A.Cam(eye, tuple(tgt), f=f, up=up)
-        x, y = cm.pt(P); dd = cm.depth(tgt)
-        if abs(x - sx) < .1 and abs(y - sy) < .1: break
-        tgt = tgt + cm.r * (x - sx) / f * dd - cm.u * (y - sy) / f * dd
-    return cm
+def rot_plane(pl, ang, cx, cy):
+    M = cv2.getRotationMatrix2D((float(cx), float(cy)), ang, 1.0)
+    pl.rgb = cv2.warpAffine(pl.rgb, M, (W, H), flags=cv2.INTER_LINEAR)
+    pl.a = cv2.warpAffine(pl.a.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR)
+    return pl, M
 
-def _s37_cam():
-    return _aim((5.0, -44.5, 0.0), _pit().rim_pt(180, 1.0, 1.0), 540, 360, 2750.0)
+def rim_crowd(geo, spots, vp=-4, clip=.985):
+    """frogs leaning in over the near rim of the opening, upright in the sky disc, feet behind the lip (A's lookdev c)"""
+    cx, cy, rx, ry = geo["cx"], geo["cy"], geo["rx"], geo["ry"]
+    em = ell_mask(cx, cy, rx * clip, ry * clip)
+    out = []
+    for k, ang, hp, face, sac, vy in spots:
+        a = math.radians(ang); bx = cx + rx * math.cos(a); by = cy + ry * math.sin(a)
+        pl = frog(k, vy, vp, bx, by - hp * 1.0, hp, face, sac=sac)
+        pl, M = rot_plane(pl, (ang - 90) * .3, bx, by)
+        tr = lambda p: (M[0, 0] * p[0] + M[0, 1] * p[1] + M[0, 2], M[1, 0] * p[0] + M[1, 1] * p[1] + M[1, 2])
+        for key in ("mouth", "head"):
+            if key in pl.info: pl.info[key] = tr(pl.info[key])
+        pl.info["eyes"] = [tr(e) for e in pl.info.get("eyes", [])]
+        pl.a = pl.a * em
+        out.append(pl)
+    return out
 
-def _s37_place():
-    cm = _s37_cam(); P = _pit()
-    r = P.render(cm, MEM_SUN)
-    bg = Plane(); bg.rgb[:] = r["img"]; bg.a[:] = 1
-    P.lip(bg, cm, MEM_SUN, 110, 250, n=900)
-    return bg
+def shout_mouth(c, x, y, w, h, corners=.22, ink=INKC, lw=7):
+    """A's clear shouting mouth: arched top lip with the corners down, a deep bowl, dark throat, pink tongue"""
+    L = (x - w / 2, y + h * corners); R = (x + w / 2, y + h * corners)
+    m = skia.Path(); m.moveTo(*L)
+    m.cubicTo(x - w * .22, y - h * .2, x + w * .22, y - h * .2, *R)
+    m.cubicTo(x + w * .4, y + h * .95, x + w * .2, y + h * 1.0, x, y + h * 1.0)
+    m.cubicTo(x - w * .2, y + h * 1.0, x - w * .4, y + h * .95, *L); m.close()
+    c.drawPath(m, F._fill("#5a1a26"))
+    c.save(); c.clipPath(m, doAntiAlias=True)
+    c.drawOval(skia.Rect.MakeLTRB(x - w * .32, y + h * .55, x + w * .3, y + h * 1.25), F._fill("#e66a7a"))
+    c.drawPath(m, F._stroke("#2a0c14", lw * 2.2))
+    c.restore()
+    c.drawPath(m, F._stroke(ink, lw))
 
-def _s37_row(jaw=.75):
-    """the row on the west rim as he saw it: mouths wide, sacs up, back-lit (silent: only the jaws move)"""
-    cm = _s37_cam(); P = _pit(); row = Plane(); row.frog = True
-    Lw = A.sun_dir(MEM_SUN); rim = A.sky_pal(MEM_SUN)["rim"]; glow = (A.sky_pal(MEM_SUN)["near"], .6)
-    spec = [("c3", 0, .78), ("c5", 1, .8), ("c1", 2, .72), ("c4", 3, 1.0), ("c6", 4, .95)]
-    for kind, i, sc in sorted(spec, key=lambda s_: -abs(s_[1] - 2)):
-        phi = A.crowd_phi(i, step=14.0)
-        kw = {"open": jaw}
-        if kind == "c5": kw["lid"] = 1.0
-        fr = A.Frog(kind, "lounge" if kind == "c1" else "lean", head=(0, 30, 0), face=A.FACE("shout", look=(0, -.8), **kw),
-                    sac=.55 if kind != "c4" else 1.0, seed=i)
-        M = _pit().crowd_spot(phi, .9 * A.SPECIES[kind]["scale"] * sc, 58, sc)
-        fr.paint(row, cm, (M[0], M[1], A.SPECIES[kind]["scale"] * sc), Lw=Lw, fill_k=.9, rim=rim, glow=glow)
-        if kind == "c1":       # C2 rides on C1's head
-            O, Rm, s_ = M[0], M[1], A.SPECIES["c1"]["scale"] * sc
-            fr2 = A.Frog("c2", "sit", head=(0, 22, 0), face=A.FACE("shout", open=jaw, look=(0, -.8)), sac=.5)
-            top = np.array(O) + Rm @ (fr.hp((0, 2.42, .85)) * s_)
-            fr2.paint(row, cm, (tuple(top), Rm, A.SPECIES["c2"]["scale"]), Lw=Lw, fill_k=.9, rim=rim, glow=glow)
-    return row
+def sad_brows(c, info, col=INKC):
+    E = sorted(zip(info["eyes"], info["eye_r"]), key=lambda e: e[0][0]); r = max(e[1] for e in E)
+    for (ex, ey), s in ((E[0][0], -1), (E[1][0], 1)):
+        inner = (ex - s * r * .7, ey - r * 1.3); outer = (ex + s * r * .9, ey - r * .85)
+        p = skia.Path(); p.moveTo(*outer); p.quadTo((inner[0] + outer[0]) / 2, (inner[1] + outer[1]) / 2 - r * .15, *inner)
+        c.drawPath(p, F._stroke(col, max(5, r * .26)))
 
-def _s37_build(frog_on=True, jaw=.75, blink=False):
-    bg = _place_cache("s37bg", _s37_place)
-    row = _s37_row(jaw)
-    layers = [(bg, {}), (row, {})]
-    f2 = Plane()
-    if frog_on:
-        f2 = frog("frog2", "sit", "closed" if blink else "smile", vy=18, vp=-3, cx=560, cy=1010, ppu=170, head=(0, -6, 0),
-                  Lw=(.5, .6, -.6), rim="#ffe0a0", fill_k=.9, face_kw=None if blink else dict(lid=.18, corners=.9, look=(0, .35)))
-        layers.append((f2, {}))
-    occl = np.clip(row.a + f2.a, 0, 1)
-    Lp = dict(sun=(540, 120), glow=[(540, 40, 460, (1, .86, .58), .3, 1.5), (540, 0, 140, (1, .96, .82), .4, 2.0)],
-              haze=[(420, 900, "#f4d6a0", .1)], bloom=(.82, .26, (1, .86, .6)), vig=.2, vig_col=(.12, .09, .06), sat=1.0, gmax=1.6)
-    Lp["rays"] = dict(mask=(1 - occl) * (np.arange(H)[:, None] < 360), k=.2, length=.5, src=(540, 120), tint=(1, .86, .6))
-    return layers, Lp, occl, dict(f2=f2, row=row), np.clip(f2.a + row.a, 0, 1)
+def _s37_build(jaw=.55, blink=False):
+    set_light(.5, -1.0)
+    g = S37_GEO
+    bg = draw(lambda c: F.pit_up_cel(c, **g))
+    jeer = lambda o, lx=0: FACE("shout", look=(lx, -1), open=o, corners=.95, lid=.3, tilt=10)
+    spots = [("c3", 140, 150, FACE("shout", look=(0, -1), open=jaw * .6, down=.3), 0, 22),
+             ("c4", 40, 140, jeer(jaw), 0, -22),
+             ("c5", 124, 165, FACE("shout", look=(0, -1), open=jaw * .7, lid=1.0), 0, 16),
+             ("c6", 58, 160, jeer(jaw * .9), 0, -16),
+             ("c2", 78, 150, jeer(jaw), .5, -10),
+             ("c1", 104, 200, FACE("shout", look=(0, -1), open=0, lid=.1), .7, 8)]
+    crowd = rim_crowd(g, spots)
+    i1 = crowd[-1].info
+    em = ell_mask(g["cx"], g["cy"], g["rx"] * .985, g["ry"] * .985)
+    mk = draw(lambda c: shout_mouth(c, i1["mouth"][0], i1["mouth"][1] - i1["hpx"] * .03, i1["hpx"] * .78, i1["hpx"] * .4 * (jaw / .55),
+                                    corners=.45, lw=max(4, i1["hpx"] * .024)))
+    mk = (mk[0], mk[1] * em)
+    lip = draw(lambda c: F.pit_up_cel(c, part="lip", **{k: g[k] for k in ("cx", "cy", "rx", "ry")}))
+    def front(c):
+        F.root_cel(c, [(-30, 700), (60, 860), (40, 1080), (110, 1300)], w=26, seed=3)
+        F.root_cel(c, [(1110, 820), (1010, 990), (1040, 1200)], w=22, seed=5)
+        F.pebbles(c, 120, 1820, 5, 1.8, col="#8a7e7a", seed=8); F.pebbles(c, 960, 1860, 4, 1.6, col="#8a7e7a", seed=9)
+        F.puddle_cel(c, 160, 1700, 110, 22, sky="#a8c4dc")         # small, blue, away from the feet (lesson: a peach puddle reads as a pill)
+    hero = frog("frog2", -14, 8, 600, 1250, 620, FACE("closed") if blink else FACE("bright", look=(-.1, .95), lid=.12, corners=.9, grin=.15))
+    sh = draw(lambda c: F.contact(c, 610, 1790, 400, 50, .5))
+    return {"plate": [bg] + crowd + [mk, lip], "hero": [sh, hero, draw(front)]}
 
 def _s37_states():
-    jobs = [(dict(), {"full": "full", "f2": "f2"}), (dict(frog_on=False), {"plate": "full"}), (dict(jaw=.4), {"rowB": "row"}),
-            (dict(blink=True), {"f2b": "f2"})]
-    return sprite_states("s37", _s37_build, jobs, deps=(_s37_build, _s37_row, _s37_place, _s37_cam, frog), v=3, median=40)
+    jobs = [(dict(), {"pA": "plate", "hero": "hero"}), (dict(jaw=.25), {"pB": "plate"}), (dict(blink=True), {"hero_b": "hero"})]
+    def make():
+        out = {}
+        for kw, ex in jobs:
+            parts = _s37_build(**kw)
+            for nm, tag in ex.items():
+                rgb, a = compose(parts[tag])
+                out[nm] = C.rgba8(rgb) if tag == "plate" else C.sprite_of(rgb, a, pad=3)
+        return out
+    return C.kept("s37v3", make, deps=(_s37_build, rim_crowd, shout_mouth, frog, ell_mask), v=1)
 
-def _shaft(c, t, f):
-    """the gold shaft sliding across the wall behind him (live: st['light']['shaft'] 0..1)"""
-    if t <= 0: return
-    x = -260 + 1300 * t
-    path = skia.Path(); path.moveTo(x - 90, -40); path.lineTo(x + 140, -40); path.lineTo(x - 80, H * .78); path.lineTo(x - 420, H * .78); path.close()
-    a = .32 * math.sin(math.pi * min(1, max(0, t))) ** .6
-    p = skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kScreen, Color=skia.Color4f(1, .84, .5, a),
-                   MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60))
-    c.drawPath(path, p)
+def shaft37(c, t):
+    """the gold shaft sliding across the wall behind him: a SHARP-edged flat band of warm light on the wall only (never over the sky,
+    the row or the frog); live from st['light']['shaft'] 0..1"""
+    if t <= 0 or t >= 1: return
+    g = S37_GEO
+    x = -300 + 1500 * t
+    band = skia.Path(); band.moveTo(x - 60, 300); band.lineTo(x + 170, 300); band.lineTo(x - 40, 1700); band.lineTo(x - 300, 1700); band.close()
+    a = .30 * math.sin(math.pi * t) ** .5
+    c.save()
+    c.clipPath(skia.Path().addOval(skia.Rect.MakeLTRB(g["cx"] - g["rx"], g["cy"] - g["ry"], g["cx"] + g["rx"], g["cy"] + g["ry"])), skia.ClipOp.kDifference, True)
+    c.drawPath(band, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kScreen, Color=skia.Color4f(1, .82, .48, a)))
+    c.drawPath(band, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=4, Color=skia.Color4f(1, .9, .62, a * 1.4)))
+    c.restore()
 
 def shot37(c, f, st):
     S = _s37_states()
-    jaw_b = (f // 16) % 2 == 1
     li = (st.get("light") or {}).get("shaft")
     t = float(li) if li is not None else prog(f, 3695, 40)
     shut = blink_on(st, "frog2") or (not st.get("beats") and blink_at(f, (S37_BLINK,)))
     with cam(c, st):
-        C.put(c, S["plate"])
-        if jaw_b: C.put(c, S["rowB"])
-        _shaft(c, t, f)
-        C.put(c, S["f2b" if shut else "f2"], dy=breath(f, 1.5, 100))
-    motes(c, f, (80, 120, 1000, 1000), n=26, seed=37, col=(1, .9, .66), alpha=.5)
+        C.put(c, S["pB" if (f // 10) % 2 else "pA"])
+        shaft37(c, t)
+        C.put(c, S["hero_b" if shut else "hero"], dy=breath(f, 1.5, 100))
 
-# ---------------------------------------------------------------- 38: high from the rim, his face shining up
-def _s38_place():
-    P = _pit()
-    cm = _aim((1.5, -33.0, 3.0), (0.0, -46.0, 0.0), 540, 1000, 1500.0, up=(0, 0, -1))
-    r = P.render(cm, MEM_SUN)
-    bg = Plane(); bg.rgb[:] = r["img"]; bg.a[:] = 1
-    bg.flat(ellipse(560, 880, 520, 620), "#ffd890", alpha=.35, blur=160)       # the gold pool he sits in
-    return bg
+
+# ============================================================================================== SHOT 38: from the rim, straight down on him: the shine
+def pit_floor_down(c, seed=38):
+    """looking straight down into the pit: the floor a mid-tone damp earth (never near-black) with a puddle, stones and pebbles; the
+    walls' feet as inked strata rings at the frame edges; the sun's gold patch a flat cel light shape"""
+    set_light(.3, -1.0)
+    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), F._fill("#6e6270"))
+    rings = ["#5a5a74", "#6a6070", "#7a6a64", "#8a7460", "#9a7e5e"]
+    for i, col in enumerate(rings):        # outer (nearest the lens: the wall's top) to inner (the wall's foot)
+        k = 1.0 - i * .1
+        p = F._smooth([(540 + 760 * k * math.cos(a) * (1 + .04 * math.sin(5 * a + i)), 960 + 1180 * k * math.sin(a) * (1 + .03 * math.sin(7 * a + i)))
+                       for a in np.linspace(0, 6.283, 41)[:-1]], True, k=.17)
+        F.inked(c, p, rings[-1 - i] if i else rings[0], F.SET_W)
+        F.soil_marks(c, p, 0, 0, W, H, rings[-1 - i], n=40, seed=seed + i, s=1.0)
+    fl = F._smooth([(540 + 470 * math.cos(a) * (1 + .05 * math.sin(4 * a)), 940 + 690 * math.sin(a) * (1 + .04 * math.sin(6 * a)))
+                    for a in np.linspace(0, 6.283, 33)[:-1]], True, k=.17)
+    c.save(); c.clipPath(fl, doAntiAlias=True)
+    c.drawPath(fl, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial((540, 900), 700, [F._col("#a08a6c"), F._col("#7a6c6c")], [0, 1])))
+    F.soil_marks(c, fl, 0, 0, W, H, "#8a7462", n=180, seed=seed, s=1.3)
+    c.drawOval(skia.Rect.MakeLTRB(160, 420, 940, 1420), F._fill("#d8b47c", 120))           # the sun's patch: a flat lighter shape
+    c.restore()
+    c.drawPath(fl, F._stroke(INKC, F.SET_W))
+    F.puddle_cel(c, 840, 1440, 120, 46, sky="#a8c4dc")
+    for i, (x, y, r) in enumerate(((230, 1460, 46), (880, 560, 40), (300, 520, 32), (700, 1560, 30), (160, 1000, 36), (930, 1060, 34))):
+        F.stone_cel(c, x, y, r, r * .7, col="#a89c94", seed=seed + i)
+    F.pebbles(c, 420, 1500, 5, 1.4, seed=3); F.pebbles(c, 760, 440, 4, 1.3, seed=4)
+    F.root_cel(c, [(-30, 300), (120, 380), (200, 520)], w=22, seed=6)
+    F.root_cel(c, [(1110, 1500), (980, 1560), (900, 1700)], w=20, seed=7)
 
 def _s38_build(face="smile", shine=0.0, blink=False):
-    bg = _place_cache("s38bg", _s38_place)
-    info, fo = {}, []
-    fkw = dict(look=(0, .35), lid=.2 if face == "smile" else .12, corners=.9 if face == "smile" else 1.0)
-    if face == "bright": fkw.update(open=.18, brow=-10)
-    f2 = frog("frog2", "lookup", "closed" if blink else face, vy=-24, vp=36, cx=540, cy=860, ppu=200, head=(0, -26, 0),
-              Lw=(.3, .8, .2), rim="#ffe6a8", fill_k=.95, face_kw=None if blink else fkw, info_out=info, fr_out=fo)
-    bg = frog_shadow(bg.copy(), fo, a=.8)
-    if shine > 0 and not blink:            # the catch-lights growing (the beats' shine)
-        for (ex, ey) in info.get("eyes", []):
-            f2.flat(ellipse(ex - 14, ey - 16, 7 + 9 * shine, 7 + 9 * shine), "#ffffff", alpha=.95)
-            f2.flat(ellipse(ex + 10, ey + 8, 3 + 4 * shine, 3 + 4 * shine), "#fff6e0", alpha=.8)
-    Lp = dict(sun=(540, 300), glow=[(540, 700, 640, (1, .86, .58), .45, 1.5)], haze=[(200, 600, "#f4d6a0", .08)],
-              bloom=(.74, .38, (1, .86, .6)), vig=.24, vig_col=(.1, .08, .06), sat=.96, gmax=1.6)
-    return [(bg, dict(blur=3)), (f2, {})], Lp, f2.a, dict(f2=f2), f2.a
+    bg = draw(pit_floor_down)
+    fkw = dict(look=(0, .35), lid=.2 if face == "smile" else .1, corners=1.0 if face == "smile" else 1.1, grin=.12)
+    if face == "bright": fkw.update(brow=-10)
+    f2 = frog("frog2", -24, 36, 540, 880, 560, FACE("closed") if blink else FACE(face if face != "smile" else "bright", **fkw),
+              pose="lookup", head=(0, -26, 0), rim="#ffe6a8")
+    sh = shadows_of(f2)
+    marks = None
+    if shine > 0 and not blink:
+        def cl(c):
+            for (ex, ey), er in zip(f2.info.get("eyes", []), f2.info.get("eye_r", [])):
+                c.drawCircle(ex - er * .28, ey - er * .32, er * (.16 + .14 * shine), F._fill("#ffffff"))
+                c.drawCircle(ex + er * .22, ey + er * .14, er * (.06 + .06 * shine), F._fill("#fff6e0"))
+        marks = draw(cl)
+    return {"full": [bg, sh, f2, marks]}
 
 def _s38_states():
     jobs = [(dict(), {"rest": "full"}), (dict(face="bright", shine=.5), {"s1": "full"}), (dict(face="bright", shine=1.0), {"s2": "full"}),
             (dict(face="bright", shine=1.0, blink=True), {"blink": "full"})]
-    return sprite_states("s38", _s38_build, jobs, deps=(_s38_build, _s38_place, frog, frog_shadow), v=2, median=40)
+    return cel_states("s38v3", _s38_build, jobs, deps=(_s38_build, pit_floor_down, frog, feet_shadows), v=1)
 
 def shot38(c, f, st):
     S = _s38_states()
@@ -1144,82 +692,96 @@ def shot38(c, f, st):
     if blink_on(st, "frog2") or (not st.get("beats") and blink_at(f, (3794,))): key = "blink"
     with cam(c, st):
         C.put(c, S[key], dy=breath(f, 1.5, 96))
-    motes(c, f, (80, 300, 1000, 1500), n=24, seed=38, col=(1, .9, .66), alpha=.5)
 
 
-# ============================================================================================== SHOT 1: low tracking at fern height, golden hour
-S1_SUN = (260, 330)
-S1_HOR = 850
-S1_HOLE = (1000, 1760, 935, 1165)          # the pit's mouth in WORLD x: its near lip reaches the frogs as the camera tracks
-S1_LW = (-.55, .55, -.62)                   # the low sun behind them, upper left
-S1_RIM = "#ffd890"
-S1_POS = dict(frog2=(665, 830, 150), frog1=(335, 715, 96))
+# ============================================================================================== SHOT 1: the golden forest, hopping toward the pit (lookdev a)
+S1_HOR = 1000
+S1_HOLE = (1460, 1260, 360, 105)        # the pit's mouth in WORLD x (cx, cy, rx, ry): it slides in from the right as the camera tracks
+S1_POS = dict(frog2=(650, 800, 380, 1120), frog1=(360, 1080, 430, 1430))     # head x, head y, head px, ground y (at rest)
 
-def _s1_light(glow=True):
-    L = dict(sun=S1_SUN, haze=[(300, 1000, "#ffd8a0", .12)], bloom=(.78, .32, (1, .86, .6)), vig=.16, vig_col=(.12, .08, .06), sat=.98, gmax=1.6)
-    if glow: L["glow"] = [(S1_SUN[0], S1_SUN[1], 560, (1, .84, .56), .5, 1.5), (S1_SUN[0], S1_SUN[1], 170, (1, .97, .85), .7, 2.2)]
-    else: L["vig"] = 0.0
-    return L
-
-def _s1_frog(kind, pose, blink=False, fall=False):
-    x, y, ppu = S1_POS[kind]
-    if kind == "frog2": face, fkw = "bright", dict(lid=.25, corners=.8)
-    else: face, fkw = "smile", dict(lid=.55, corners=.5)
-    if blink: face, fkw = "closed", None
-    vy = -26 if pose == "leap" else -40
-    return frog(kind, pose, face, vy=vy, vp=-4, cx=x, cy=y, ppu=ppu, Lw=S1_LW, rim="#ffe6b0" if kind == "frog1" else S1_RIM,
-                fill_k=1.0 if kind == "frog1" else .85, face_kw=fkw,
-                head=(0, -4, 0) if pose == "leap" else (0, 0, 0))
-
-def _s1_build(part="full", pose="leap", blink=None, ox=0.0):
-    back = _place_cache("s1back", lambda: _s1_back())
-    if part == "plate":
-        g = _place_cache("s1g", lambda: _s1_tile(0.0))
-        Lp = _s1_light(True)
-        Lp["rays"] = dict(mask=(np.arange(H)[:, None] < 860).astype(np.float32) * np.ones((1, W), np.float32), k=.35, length=.55, src=S1_SUN, tint=(1, .86, .6))
-        return [(back, {}), (g, {})], Lp, None, {}
-    if part in ("tileA", "tileB"):
-        g = Plane(); C.forest_floor(g, ox=0.0 if part == "tileA" else 1080.0, horizon=S1_HOR, hole=S1_HOLE)
-        return [(g, {})], _s1_light(False), g.a, dict(g=g)
-    if part in ("fernA", "fernB"):
-        fp = Plane(); off = 0 if part == "fernA" else 1080
-        for i, (wx, h, s_) in enumerate(((-30, 360, 1), (130, 260, 2), (1240, 320, 3), (1420, 380, 4), (1900, 300, 5), (2120, 340, 6))):
-            sx = wx - off
-            if -300 < sx < 1380:
-                C.fern(fp, (sx, 1990), (sx + (60 if wx < 600 else -60), 1990 - h - 300), w=120, col="#3e5424", seed=s_, alpha=1.0, blur=6)
-        return [(fp, {})], _s1_light(False), fp.a, dict(fp=fp)
-    g = _place_cache("s1g", lambda: _s1_tile(0.0))
-    layers = [(back, {}), (g, {})]
-    planes = {}
-    f1 = _s1_frog("frog1", pose, blink == "frog1"); f2 = _s1_frog("frog2", pose, blink == "frog2")
-    layers += [(f1, {}), (f2, {})]; planes.update(f1=f1, f2=f2)
-    occl = np.clip(f1.a + f2.a, 0, 1)
-    Lp = _s1_light(True)
-    Lp["rays"] = dict(mask=(1 - occl) * (np.arange(H)[:, None] < 860), k=.35, length=.55, src=S1_SUN, tint=(1, .86, .6))
-    if part == "frogs":          # the frogs' own pictures: the sun's haze and glow stay BEHIND them (no ghost, frog 1 opaque)
-        Lp = dict(_s1_light(False), haze=[], bloom=(.86, .2, (1, .86, .6)), vig=0.0)
-    return layers, Lp, occl, planes, occl
-
-def _s1_back():
-    p = Plane(); C.forest_back(p, horizon=S1_HOR, sun=S1_SUN); return p
+def _s1_back(c):
+    set_light(.6, -.8)
+    F.sky_cel(c, horizon=S1_HOR - 20, sun=(860, 700, 48), clouds=[(230, 220, .8), (780, 140, .55), (560, 430, .45)], **F.gold())
+    F.sun_glow(c, 860, 700, 48)
+    F.hills_cel(c, 840, "#b08aa0", amp=90, seed=3, step=260, w=4)
+    F.treeline_cel(c, 920, col="#8a8a78", seed=4, lw=4.5, h=(90, 170))
 
 def _s1_tile(ox):
-    g = Plane(); C.forest_floor(g, ox=ox, horizon=S1_HOR, hole=S1_HOLE); return g
+    """the world from x = ox to ox + 1080: far trunks, the floor (moss and grass, not litter), the log, mushrooms, tufts, the pit's
+    mouth, the big near trunks and canopies at the frame edges"""
+    def fn(c):
+        set_light(.6, -.8)
+        for wx, w_, cl in ((170, 60, "#a88a7a"), (930, 70, "#a88a7a"), (640, 46, "#b0907a"), (1380, 64, "#a88a7a"), (1820, 54, "#b0907a")):
+            if -200 < wx - ox < W + 200: F.trunk_cel(c, wx - ox, S1_HOR + 10, -40, w_, col=cl, seed=int(wx), lw=4.5)
+        F.ground_cel(c, S1_HOR, near="#5a8a34", far="#a0b060", patches=0, seed=1 + int(ox))
+        F.soil_marks(c, skia.Path().addRect(skia.Rect.MakeLTRB(0, S1_HOR, W, H)), 0, S1_HOR + 10, W, H, "#7a9a44", n=160, seed=4 + int(ox), s=1.3)
+        F.grass_band(c, S1_HOR + 12, s=.8, col="#6a9a40", seed=3 + int(ox), step=60)
+        hx, hy, rx, ry = S1_HOLE
+        if -rx - 100 < hx - ox < W + rx + 100: pit_mouth(c, hx - ox, hy, rx, ry, seed=11)
+        if -400 < 560 - ox < W + 400: F.log_cel(c, 330 - ox, 1170, 800 - ox, 1135, r=56)
+        for x, y, s_, cap in ((820, 1160, .9, "#d8483a"), (880, 1172, .6, "#e8a03c"), (180, 1230, .75, "#d8483a"), (230, 1250, .5, "#e8a03c"),
+                              (1900, 1130, .8, "#d8483a"), (1950, 1150, .55, "#e8a03c")):
+            if -100 < x - ox < W + 100: F.mushroom_cel(c, x - ox, y, s_, cap=cap)
+        r = random.Random(7)
+        for i in range(30):
+            x = r.uniform(0, 2160); y = 1290 + r.random() * 560; s_ = 1.0 + (y - 1290) / 600
+            if abs(x - hx) < rx + 60 and abs(y - hy) < ry + 60: continue
+            if -60 < x - ox < W + 60: F.tuft_cel(c, x - ox, y, s_, "#5aa83e", seed=i + 2, n=5)
+        for x, y, n, s_ in ((900, 1330, 4, 1.4), (150, 1520, 3, 1.3), (1250, 1600, 4, 1.4), (2000, 1450, 3, 1.3)):
+            if -100 < x - ox < W + 100: F.pebbles(c, x - ox, y, n, s_, seed=x)
+        for wx, yb, w_ in ((30, 1300, 170), (1060, 1220, 140), (2050, 1260, 160)):
+            if -300 < wx - ox < W + 300: F.trunk_cel(c, wx - ox, yb, -60, w_, col="#7a5440", seed=wx)
+        for wx, y, s_, col in ((990, -10, 2.1, "#3f7a34"), (70, -40, 2.0, "#468036"), (2000, -30, 2.0, "#3f7a34")):
+            if -500 < wx - ox < W + 500: F.canopy_cel(c, wx - ox, y, s_, col, seed=wx)
+    return draw(fn)
+
+def _s1_front(ox):
+    def fn(c):
+        for wx, kind in ((-30, "L"), (1110, "R"), (1900, "L"), (2700, "R")):
+            x = wx - ox
+            if not -400 < x < W + 400: continue
+            if kind == "L":
+                F.leaves_cel(c, x, 1960, 1.6, -60, "#2f6a2c", n=6, seed=wx % 7 + 2)
+                F.fern_cel(c, (x - 10, 1700), (x + 330, 1500), w=110, col="#3f8a34", seed=2, lw=5.5)
+            else: F.leaves_cel(c, x, 1980, 1.5, -125, "#3a7a30", n=6, seed=5)
+        F.grass_band(c, 1905, s=1.8, col="#4f9a3a", seed=9 + int(ox), step=60)
+    return draw(fn)
+
+def _s1_frog(kind, pose, blink=False):
+    x, y, hp, gy = S1_POS[kind]
+    if kind == "frog2":
+        face = FACE("closed") if blink else FACE("bright", look=(1, .1), corners=.9, grin=.12)
+        return frog("frog2", -40, 12, x, y - (60 if pose == "leap" else 0), hp, face, pose=pose)
+    face = FACE("closed") if blink else FACE("calm", look=(1, .15), lid=.05, corners=.7, brow=-6)
+    return frog("frog1", -50, 12, x, y - (60 if pose == "leap" else 0), hp, face, pose=pose)
+
+def _s1_build(part="frogs", pose="sit", blink=False, ox=0):
+    if part == "back": return {"full": [draw(_s1_back)]}
+    if part == "tile": return {"t": [_s1_tile(ox)]}
+    if part == "front": return {"t": [_s1_front(ox)]}
+    f2p = "leap" if pose == "leap" else "sit"; f1p = "leap" if pose == "leap" else "lockin"
+    return {"f2": [_s1_frog("frog2", f2p, blink == "frog2")], "f1": [_s1_frog("frog1", f1p, blink == "frog1")]}
 
 def _s1_states():
-    jobs = [(dict(), {"full": "full"}), (dict(part="plate"), {"plate": "full"}), (dict(part="frogs"), {"f2_hop": "f2", "f1_hop": "f1"}),
-            (dict(part="frogs", pose="sit"), {"f2_land": "f2", "f1_land": "f1"}),
-            (dict(part="frogs", pose="sit", blink="frog2"), {"f2_blink": "f2"}), (dict(part="frogs", pose="sit", blink="frog1"), {"f1_blink": "f1"}),
-            (dict(part="tileA"), {"tileA": "g"}), (dict(part="tileB"), {"tileB": "g"}),
-            (dict(part="fernA"), {"fernA": "fp"}), (dict(part="fernB"), {"fernB": "fp"})]
-    return sprite_states("s1", _s1_build, jobs, deps=(_s1_build, _s1_frog, _s1_back, _s1_tile, _s1_light, C.forest_floor, C.forest_back, frog),
-                         v=2, median=40)
+    jobs = [(dict(part="back"), {"back": "full"}), (dict(part="tile", ox=0), {"tileA": "t"}), (dict(part="tile", ox=1080), {"tileB": "t"}),
+            (dict(part="front", ox=0), {"frontA": "t"}), (dict(part="front", ox=1080), {"frontB": "t"}),
+            (dict(pose="leap"), {"f2_hop": "f2", "f1_hop": "f1"}), (dict(pose="sit"), {"f2_land": "f2", "f1_land": "f1"}),
+            (dict(pose="sit", blink="frog2"), {"f2_blink": "f2"}), (dict(pose="sit", blink="frog1"), {"f1_blink": "f1"})]
+    def make():
+        out = {}
+        for kw, ex in jobs:
+            parts = _s1_build(**kw)
+            for nm, tag in ex.items():
+                rgb, a = compose(parts[tag])
+                out[nm] = C.rgba8(rgb) if tag == "full" else C.sprite_of(rgb, a, pad=3)
+        return out
+    return C.kept("s1v3", make, deps=(_s1_build, _s1_back, _s1_tile, _s1_front, _s1_frog, pit_mouth, frog), v=1)
 
-def _shadow_sprite(rx, ry, a=.5):
+def _contact_sprite(rx, ry, k=.5):
     def mk():
-        q = Plane(); q.flat(ellipse(540, 960, rx, ry), (.22, .16, .12), alpha=a, blur=ry * .7)
-        return {"sh": C.sprite_of(np.clip(q.rgb, 0, 1), q.a, pad=3)}
-    return C.kept("shadow_%d_%d_%d" % (rx, ry, int(a * 100)), mk, v=1)["sh"]
+        rgb, a = draw(lambda c: F.contact(c, 540, 960, rx, ry, k))
+        return {"sh": C.sprite_of(rgb, a, pad=3)}
+    return C.kept("contactv3_%d_%d_%d" % (rx, ry, int(k * 100)), mk, v=1)["sh"]
 
 def _nocam_pan(st):
     """the camera without pan_x (shot 1 tracks by sliding its own layers)"""
@@ -1231,109 +793,99 @@ def shot1(c, f, st):
     s2, px = _nocam_pan(st)
     if not st.get("beats"): px = 0.0
     with cam(c, s2):
-        C.put(c, S["plate"])                                       # back + the floor at pan 0, no frogs (the tiles cover the floor)
+        C.put(c, S["back"])
         C.put(c, S["tileA"], dx=-px); C.put(c, S["tileB"], dx=1080 - px)
-        for kind, sk, ox in (("frog1", "f1", 335), ("frog2", "f2", 665)):
+        for kind, sk in (("frog2", "f2"), ("frog1", "f1")):
             a = (st.get("actors") or {}).get(kind) or {}
             d = cur(st, kind) or ("land_34R" if 58 <= f < 104 else "hop_34R")
             dy = float(a.get("dy") or 0.0)
             land = d.startswith("land")
             key = sk + ("_land" if land else "_hop")
             if land and blink_on(st, kind): key = sk + "_blink"
-            gy = 1085 if kind == "frog2" else 885; w = 210 if kind == "frog2" else 140
-            shs = _shadow_sprite(w, int(w * .16), .55)
-            k_ = max(.25, 1 - abs(dy) / 220.0)
-            C.put(c, shs, dx=ox - 540, dy=gy - 960, alpha=k_)
+            x, y, hp, gy = S1_POS[kind]
+            k_ = max(.25, 1 - abs(dy) / 260.0)
+            C.put(c, _contact_sprite(int(hp * .72), int(hp * .09), .5), dx=x + 10 - 540, dy=gy - 960, alpha=k_)
             C.put(c, S[key], dy=dy)
-        C.put(c, S["fernA"], dx=-1.6 * px); C.put(c, S["fernB"], dx=1080 - 1.6 * px)
-    motes(c, f, (60, 200, 1020, 900), n=26, seed=1, col=(1, .9, .66), alpha=.5)
+        C.put(c, S["frontA"], dx=-1.6 * px); C.put(c, S["frontB"], dx=1080 - 1.6 * px)
 
 
-# ============================================================================================== SHOT 2: hang-time over the black (side view at the lip)
-S2_SUN = (230, 380)
-S2_LW = (-.6, .5, -.6)
+# ============================================================================================== SHOT 2: hang-time over the pit (side view at the lip)
 S2_LEAF = (880, 470)
 
-def _s2_place():
-    p = Plane(); C.forest_back(p, horizon=660, sun=S2_SUN, seed=2)
-    # the far rim of the pit: a moss band, then the mouth falls away into black-umber
-    p.flat(poly([(-60, 650), (1140, 650), (1140, 700), (-60, 700)]), "#8a8a44", blur=3)
-    C.grass_fringe(p, [(-60, 664), (540, 656), (1140, 664)], (-.4, -.6, .7), (0, -1, 0), "#ffd890", h=24, n=170, col="#6a7a34", seed=2)
-    p.grad(poly([(-60, 694), (1140, 694), (1140, 2000), (-60, 2000)]), [(0, "#7a5630"), (.08, "#2a1c12"), (.3, "#0c0806"), (1, "#050304")], (0, 694), (0, 1500))
-    r_ = np.random.default_rng(2)
-    for k in range(16):        # roots and strata on the far wall, barely lit
-        y = 710 + r_.uniform(0, 200); x = r_.uniform(0, 1080)
-        p.stroke([(x, y), (x + r_.uniform(-80, 80), y + r_.uniform(40, 160))], 5, 1, "#4a3420", alpha=.5)
-    # the far wall below them: damp strata catching a little light, roots hanging in tendrils, the cool depth at the bottom
-    for k in range(12):
-        y = 760 + k * 95 + r_.uniform(-20, 20); a_ = max(.08, .35 - k * .025)
-        pts = [(x, y + 14 * math.sin(x / 130.0 + k) + 6 * math.sin(x / 41.0)) for x in np.linspace(330, 1140, 18)]
-        p.stroke(pts, 10 - k * .4, 6, "#5a4028", alpha=a_)
-        p.stroke([(x, y_ - 5) for x, y_ in pts], 2, 2, "#c89a68", alpha=a_ * .7)
-    for k in range(18):
-        x = r_.uniform(380, 1080); y0 = r_.uniform(700, 1100); ln = r_.uniform(160, 460); sw = r_.uniform(10, 30)
-        pts = [(x + sw * math.sin(t * 5 + k), y0 + t * ln) for t in np.linspace(0, 1, 10)]
-        p.stroke(pts, r_.uniform(6, 12), 2, "#4a3220", alpha=.9, taper=(0, .9))
-        p.stroke([(x_ - 2, y_) for x_, y_ in pts[:6]], 1.6, 1, "#d8a870", alpha=.45, taper=(0, .9))
-    for k in range(40):
-        x, y = r_.uniform(360, 1080), r_.uniform(760, 1600); rr = r_.uniform(5, 14)
-        form(p, ellipse(x, y, rr, rr * .7), "#4a3c30", light=(-.4, -.6, .7), shade="#1e1610", core=.1, ink=2, R=rr * .4)
-        if r_.random() < .25: p.flat(ellipse(x - rr * .3, y - rr * .3, rr * .2, rr * .14), "#ffe0b0", alpha=.35)        # a damp glint
-    p.flat(poly([(-60, 1500), (1140, 1500), (1140, 2000), (-60, 2000)]), "#26305a", alpha=.32, blur=160)                 # the cool depth
-    # the near lip at the left: the moss top and the cut earth face, falling away
-    lip = [(-60, 1010), (200, 1005), (300, 1015), (342, 1050), (350, 1300), (330, 1700), (310, 2000), (-60, 2000)]
-    p.grad(poly(lip), [(0, "#7a5a34"), (.15, "#3a2a1a"), (1, "#120c08")], (0, 1010), (0, 1600))
-    p.grad(poly([(-60, 980), (200, 972), (320, 990), (350, 1030), (342, 1060), (-60, 1050)]), [(0, "#b8a858"), (1, "#5a6a2c")], (0, 970), (0, 1060))
-    C.grass_fringe(p, [(-60, 985), (200, 978), (310, 992), (345, 1025)], (-.4, -.6, .7), (0, -1, 0), "#ffd890", h=46, n=90, col="#5a6a2c", seed=5)
-    p.stroke([(342, 1050), (350, 1300), (330, 1700)], 3, 2, "#ffcf8a", alpha=.35)
-    return p
+def _s2_place(c):
+    """side view across the pit: gold sky, the far rim (treeline, moss lip with tufts), the far wall falling in inked strata bands
+    with roots and stones (warm at the top, teal-violet lower, never black); the near lip and its cut earth face at the left"""
+    set_light(-.6, -.8)
+    F.sky_cel(c, horizon=640, sun=(230, 380, 46), clouds=[(700, 160, .7), (300, 120, .45)], **F.gold())
+    F.sun_glow(c, 230, 380, 46)
+    F.hills_cel(c, 560, "#b08aa0", amp=70, seed=21, step=240, w=4)
+    F.treeline_cel(c, 630, col="#8a8a78", seed=22, lw=4.5, h=(70, 140))
+    lip = [(-60, 660), (300, 650), (700, 656), (1140, 648)]
+    bands = F.PIT_BANDS
+    for i, col in enumerate(bands):
+        y0 = 690 + i * 170
+        p = F._smooth([(-60, y0 + 10 * math.sin(i))] + [(x, y0 + 14 * math.sin(x / 120 + i)) for x in np.linspace(60, 1020, 8)] + [(1140, y0), (1140, H + 60), (-60, H + 60)], True, k=.12)
+        F.inked(c, p, col, F.SET_W, shade=F._moved(p, 0, 120), shade_col=F._shade(col, .82), soft=2.0)
+        F.soil_marks(c, p, 0, y0, W, y0 + 170, F._shade(col, .9), n=50, seed=20 + i, s=1.0)
+    r = random.Random(2)
+    for i in range(9):
+        x = r.uniform(380, 1060); y0 = 700 + r.uniform(0, 160)
+        F.root_cel(c, [(x, y0), (x + r.uniform(-40, 40), y0 + 120), (x + r.uniform(-60, 60), y0 + 260)], w=12, seed=i, lw=4, twigs=2)
+    for i in range(14):
+        F.stone_cel(c, r.uniform(380, 1060), r.uniform(900, 1800), r.uniform(18, 34), None, col="#a89c94", seed=i)
+    top = F._smooth(lip + [(1140, 700), (-60, 700)], True, k=.15)
+    F.inked(c, top, "#6aa040", F.SET_W)
+    for i, x in enumerate(np.linspace(-20, 1100, 16)): F.tuft_cel(c, x, 662, .9, "#5aa83e", seed=200 + i, n=5)
+    near = F._smooth([(-60, 1310), (140, 1302), (220, 1312), (262, 1350), (272, 1560), (250, 1800), (236, H + 60), (-60, H + 60)], True, k=.14)
+    F.inked(c, near, "#9a7458", F.SET_W + 1, shade=F._moved(near, 40, 0), shade_col="#7a5c4c", soft=2.0)
+    F.soil_marks(c, near, -60, 1310, 272, H, "#7a5c4c", n=40, seed=8, s=1.2)
+    turf = F._smooth([(-60, 1275), (140, 1268), (240, 1285), (272, 1330), (260, 1360), (-60, 1352)], True, k=.15)
+    F.inked(c, turf, "#6aa040", F.SET_W)
+    for i, x in enumerate(np.linspace(-20, 250, 5)): F.tuft_cel(c, x, 1285 + (x > 200) * 20, 1.2, "#5aa83e", seed=300 + i, n=6)
+    F.root_cel(c, [(250, 1380), (310, 1480), (290, 1620)], w=18, seed=4)
 
 def _leap_legs():
-    """hang-time legs that read as FROG legs: hips back, knees bent out to the sides, the webbed feet trailing"""
     j = {}
-    for k, sg, dy in (("L", 1, .9), ("R", -1, -.7)):          # one leg trailing high, the other low: two legs, not one cone
+    for k, sg, dy in (("L", 1, .9), ("R", -1, -.7)):
         j[k] = dict(knee=(sg * 1.7, 1.3 + dy * .5, -2.1), ankle=(sg * 1.3, 1.1 + dy, -3.1), foot=(sg * 1.7, 1.0 + dy * 1.3, -4.0),
                     fdir=(sg * .5, dy * .3, -1.0), spread=1.4)
     return j
 
 def _s2_frog(kind, st_):
-    """st_: rest / down / turn (frog 2's shrug-smile, frog 1's wide eyes at him). Opaque, front-filled, pupils always showing."""
     if kind == "frog2":
-        face, fkw, head = {"rest": ("calm", dict(lid=.2), (0, 0, 0)), "down": ("wide", dict(lid=0, look=(0, -.55), open=0), (0, 10, 0)),
-                           "turn": ("smile", dict(lid=.2, corners=.9, look=(-.55, .35)), (-10, -4, 4))}[st_]
-        return frog("frog2", "leap", face, vy=-40, vp=8, cx=650, cy=800, ppu=112, head=head, joints=_leap_legs(), Lw=(-.2, .6, .75),
-                    rim="#ffd890", fill_k=1.0, face_kw=fkw)
-    face, fkw, head = {"rest": ("calm", dict(lid=.4), (0, 0, 0)), "down": ("wide", dict(lid=0, look=(0, -.55), open=0), (0, 10, 0)),
-                       "turn": ("wide", dict(look=(.6, -.3)), (10, 6, 0))}[st_]
-    return frog("frog1", "leap", face, vy=-36, vp=8, cx=420, cy=600, ppu=90, head=head, joints=_leap_legs(), Lw=(-.2, .6, .75),
-                rim="#ffe6b0", fill_k=1.0, face_kw=fkw)
+        face, head = {"rest": (FACE("calm", lid=.2, look=(1, 0)), (0, 0, 0)), "down": (FACE("wide", lid=0, look=(0, -.6), open=0), (0, 10, 0)),
+                      "turn": (FACE("smile", lid=.2, corners=.9, look=(-.6, .3), grin=.1), (-10, -4, 4))}[st_]
+        return frog("frog2", -40, 8, 680, 960, 400, face, pose="leap", head=head, joints=_leap_legs())
+    face, head = {"rest": (FACE("calm", lid=.08, look=(1, 0)), (0, 0, 0)), "down": (FACE("wide", lid=0, look=(0, -.6), open=0), (0, 10, 0)),
+                  "turn": (FACE("wide", look=(.6, -.3)), (10, 6, 0))}[st_]
+    return frog("frog1", -36, 8, 420, 620, 360, face, pose="leap", head=head, joints=_leap_legs())
 
-def _s2_build(f2="rest", f1="rest", leaf=False, part="full"):
-    bg = _place_cache("s2bg", _s2_place)
-    if leaf:
-        lp = Plane(); C.oak_leaf(lp, 590, 960, 1.5, -30)
-        return [(lp, {})], dict(sun=S2_SUN, haze=[], vig=0.0, sat=1.0), lp.a, dict(lp=lp)
-    b1 = _s2_frog("frog1", f1); b2 = _s2_frog("frog2", f2)
-    occl = np.clip(b1.a + b2.a, 0, 1)
-    Lp = dict(sun=S2_SUN, glow=[(S2_SUN[0], S2_SUN[1], 520, (1, .84, .56), .32, 1.5), (S2_SUN[0], S2_SUN[1], 160, (1, .97, .85), .5, 2.2)],
-              haze=[(300, 700, "#ffd8a0", .06)], bloom=(.82, .28, (1, .86, .6)), vig=.18, vig_col=(.1, .07, .05), sat=1.0, gmin=.8, gmax=1.0)
-    Lp["rays"] = dict(mask=(1 - occl) * (np.arange(H)[:, None] < 900), k=.3, length=.5, src=S2_SUN, tint=(1, .86, .6))
-    if part == "plate":
-        Lp["rays"] = dict(Lp["rays"], mask=(np.arange(H)[:, None] < 900) * np.ones((1, W), np.float32))
-        return [(bg, {})], Lp, None, {}
-    if part == "frogs":          # the frogs' own pictures: no haze or glow over them (frog 1 opaque, not a ghost)
-        Lp = dict(sun=S2_SUN, haze=[], bloom=(.86, .2, (1, .86, .6)), vig=0.0, sat=1.0)
-    return [(bg, {}), (b1, {}), (b2, {})], Lp, occl, dict(f1=b1, f2=b2), occl
+def _leaf(c, x, y, s=1.0, ang=-30):
+    """one oak leaf: an inked lobed blade, a lighter half, a midrib"""
+    c.save(); c.translate(x, y); c.rotate(ang); c.scale(s, s)
+    pts = []
+    for t in np.linspace(0, 1, 13):
+        w = 34 * math.sin(math.pi * t) * (1 + .22 * math.sin(t * 6 * math.pi))
+        pts.append((-70 + 140 * t, -w))
+    pts += [(70 - 140 * t, 34 * math.sin(math.pi * (1 - t)) * (1 + .22 * math.sin((1 - t) * 6 * math.pi))) for t in np.linspace(0, 1, 13)[1:-1]]
+    p = F._smooth(pts, True, k=.18)
+    F.inked(c, p, "#e8a03c", 4.5, shade=skia.Path().addRect(skia.Rect.MakeLTRB(-90, 0, 90, 60)), shade_col="#c8742a", soft=1.0)
+    c.drawLine(-80, 0, 66, 0, F._stroke("#8a4a1c", 3.5))
+    c.restore()
+
+def _s2_build(f2="rest", f1="rest", part="frogs"):
+    if part == "plate": return {"full": [draw(_s2_place)]}
+    if part == "leaf": return {"t": [draw(lambda c: _leaf(c, 540, 960, 1.4))]}
+    return {"f2": [_s2_frog("frog2", f2)], "f1": [_s2_frog("frog1", f1)]}
 
 def _s2_states():
-    jobs = [(dict(), {"full": "full"}), (dict(part="plate"), {"plate": "full"}), (dict(part="frogs"), {"f2_rest": "f2", "f1_rest": "f1"}),
-            (dict(f2="down", f1="down", part="frogs"), {"f2_down": "f2", "f1_down": "f1"}),
-            (dict(f2="turn", f1="turn", part="frogs"), {"f2_turn": "f2", "f1_turn": "f1"}), (dict(leaf=True), {"leaf": "lp"})]
-    return sprite_states("s2", _s2_build, jobs, deps=(_s2_build, _s2_frog, _leap_legs, _s2_place, C.oak_leaf, C.forest_back, frog), v=3, median=38)
+    jobs = [(dict(part="plate"), {"plate": "full"}), (dict(), {"f2_rest": "f2", "f1_rest": "f1"}),
+            (dict(f2="down", f1="down"), {"f2_down": "f2", "f1_down": "f1"}), (dict(f2="turn", f1="turn"), {"f2_turn": "f2", "f1_turn": "f1"}),
+            (dict(part="leaf"), {"leaf": "t"})]
+    return cel_states("s2v3", _s2_build, jobs, deps=(_s2_build, _s2_place, _s2_frog, _leap_legs, _leaf, frog), v=1)
 
 def _leaf_put(c, item, x, y, rot, s=1.0):
-    img, (x0, y0) = item
-    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.translate(-590, -960); C.put(c, item); c.restore()
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.translate(-540, -960); C.put(c, item); c.restore()
 
 def shot2(c, f, st):
     S = _s2_states()
@@ -1345,159 +897,518 @@ def shot2(c, f, st):
         return sk + "_rest"
     with cam(c, st):
         C.put(c, S["plate"])
-        C.put(c, S[key("frog1", "f1")]); C.put(c, S[key("frog2", "f2")])
+        C.put(c, S[key("frog1", "f1")], dy=breath(f, 4, 70)); C.put(c, S[key("frog2", "f2")], dy=breath(f, 4, 70, 1.3))
         t = f - 155
         _leaf_put(c, S["leaf"], S2_LEAF[0] + 14 * math.sin(t * .06), S2_LEAF[1] + t * .45, -30 + 16 * math.sin(t * .05))
-    motes(c, f, (60, 200, 1020, 900), n=22, seed=2, col=(1, .9, .66), alpha=.5)
 
 
-# ============================================================================================== SHOT 3: top-down into the pit mouth
-S3_C = (540, 900)            # the ring's centre on screen (the vanishing point of the fall)
+# ============================================================================================== SHOT 3: straight down into the pit, they fall away
+S3_C = (540, 900)
 
-def _s3_place():
-    P = _pit()
-    cm = A.Cam((0.4, 30.0, 0.6), (0.0, -46.0, 0.0), up=(0, 0, -1), f=1500.0, cx=540, cy=900)
-    r = P.render(cm, 12)
-    bg = Plane(); bg.rgb[:] = r["img"]; bg.a[:] = 1
-    P.lip(bg, cm, 12, 0, 360, n=1400)
-    bg.flat(ellipse(540, 900, 300, 300), "#080606", alpha=.8, blur=110)          # the well goes dark: the floor is not seen yet
-    r_ = np.random.default_rng(3)
-    for k in range(16):       # fern tips leaning in over the rim
-        a = r_.uniform(0, 2 * math.pi); R0 = 760
-        bx, by = 540 + R0 * math.cos(a), 900 + R0 * math.sin(a) * 1.05
-        tx, ty = 540 + 520 * math.cos(a + r_.uniform(-.2, .2)), 900 + 520 * math.sin(a) * 1.05
-        C.fern(bg, (bx, by), (tx, ty), w=70, col=mix("#5a7a30", "#c0b060", r_.uniform(0, .5)), seed=k, alpha=.95, blur=1.5)
-    return bg
+def _s3_place(c):
+    """top-down into the pit: concentric inked strata rings (warm at the rim to teal-violet deep, the centre a mid-tone violet, never
+    black), roots and stones on the wall, the moss rim with ferns and tufts at the frame edge"""
+    set_light(-.6, -.8)
+    cx, cy = S3_C
+    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), F._fill("#6aa040"))
+    F.soil_marks(c, skia.Path().addRect(skia.Rect.MakeLTRB(0, 0, W, H)), 0, 0, W, H, "#5a9038", n=160, seed=3, s=1.4)
+    bands = list(F.PIT_BANDS) + ["#3f4c62"]
+    for i, col in enumerate(bands):
+        k = 1.0 - i / len(bands) * .92
+        rx, ry = 620 * k, 760 * k
+        p = F._smooth([(cx + rx * math.cos(a) * (1 + .05 * math.sin(5 * a + i)), cy + ry * math.sin(a) * (1 + .04 * math.sin(7 * a + i * 2)))
+                       for a in np.linspace(0, 6.283, 41)[:-1]], True, k=.17)
+        F.inked(c, p, col, F.SET_W if i < 6 else 3.5)
+        if i < 6: F.soil_marks(c, p, cx - rx, cy - ry, cx + rx, cy + ry, F._shade(col, .9), n=30, seed=30 + i, s=1.0)
+    r = random.Random(3)
+    for i in range(10):
+        a = r.uniform(0, 6.283); R0, R1 = .95, .62
+        F.root_cel(c, [(cx + 620 * R0 * math.cos(a), cy + 760 * R0 * math.sin(a)), (cx + 620 * .78 * math.cos(a + .08), cy + 760 * .78 * math.sin(a + .08)),
+                       (cx + 620 * R1 * math.cos(a + .02), cy + 760 * R1 * math.sin(a + .02))], w=14, seed=i, lw=4, twigs=1)
+    for i in range(14):
+        a = r.uniform(0, 6.283); k = r.uniform(.45, .9)
+        F.stone_cel(c, cx + 620 * k * math.cos(a), cy + 760 * k * math.sin(a), 26 * k, 18 * k, col="#a89c94", seed=i)
+    for i in range(16):
+        a = i / 16 * 6.283 + .2
+        bx, by = cx + 760 * math.cos(a), cy + 980 * math.sin(a); tx, ty = cx + 560 * math.cos(a + .1), cy + 720 * math.sin(a + .1)
+        F.fern_cel(c, (bx, by), (tx, ty), w=70, col=F._mixh("#3f8a34", "#7ab848", (i % 3) / 3), seed=i, lw=4.5)
+    for i in range(18):
+        a = i / 18 * 6.283
+        F.tuft_cel(c, cx + 640 * math.cos(a), cy + 790 * math.sin(a), 1.2, "#5aa83e", seed=400 + i, n=6)
 
-def _s3_build(part="all"):
-    bg = _place_cache("s3bg", _s3_place)
-    if part == "plate":
-        return [(bg, {})], _s3_L(), None, {}
-    Lw = (-.6, .7, -.3)
-    f2 = frog("frog2", "splat", "wide", vy=0, vp=62, cx=670, cy=690, ppu=118, head=(0, -30, 0), Lw=Lw, rim="#ffd890", fill_k=.95,
-              face_kw=dict(look=(0, .5), corners=.4, open=.25))
-    f1 = frog("frog1", "splat", "gasp", vy=18, vp=62, cx=360, cy=960, ppu=104, head=(0, -30, 0), Lw=Lw, rim="#ffd890", fill_k=.95,
-              face_kw=dict(look=(0, .5)))
-    lp = Plane(); C.oak_leaf(lp, 590, 960, 1.1, -20, light=(-.4, -.6, .7))
-    occl = np.clip(f1.a + f2.a, 0, 1)
-    return [(bg, {}), (f1, {}), (f2, {}), (lp, {})], _s3_L(), occl, dict(f1=f1, f2=f2, lp=lp), occl
-
-def _s3_L():
-    return dict(sun=(200, -100), glow=[(300, 120, 700, (1, .86, .58), .35, 1.5)], haze=[(0, 500, "#ffd8a0", .06)],
-                bloom=(.82, .28, (1, .86, .6)), vig=.22, vig_col=(.06, .05, .08), sat=1.0, gmin=.8, gmax=1.2)
+def _s3_build(part="frogs"):
+    if part == "plate": return {"full": [draw(_s3_place)]}
+    f2 = frog("frog2", 0, 62, 700, 600, 300, FACE("wide", look=(0, .5), corners=.4, open=.25), pose="splat", head=(0, -30, 0))
+    f1 = frog("frog1", 18, 62, 330, 1200, 280, FACE("gasp", look=(0, .5)), pose="splat", head=(0, -30, 0))
+    return {"f2": [f2], "f1": [f1], "leaf": [draw(lambda c: _leaf(c, 540, 960, 1.0))]}
 
 def _s3_states():
-    return sprite_states("s3", _s3_build, [(dict(), {"full": "full", "f1": "f1", "f2": "f2", "leaf": "lp"}), (dict(part="plate"), {"plate": "full"})],
-                         deps=(_s3_build, _s3_place, _s3_L, C.oak_leaf, frog), v=2, median=34)
-
-def _s3_plate():
-    """the plate without the frogs and the leaf: the full picture with their pixels covered by the pit around them is not
-    needed: they are inside the dark well, so the plate is the full picture under the sprites drawn at depth 0 (they cover it)"""
-    return None
+    return cel_states("s3v3", _s3_build, [(dict(part="plate"), {"plate": "full"}), (dict(), {"f1": "f1", "f2": "f2", "leaf": "leaf"})],
+                      deps=(_s3_build, _s3_place, _leaf, frog), v=1)
 
 def shot3(c, f, st):
     S = _s3_states()
     with cam(c, st, drift=False):
         C.put(c, S["plate"])
-        for kind, sk, x0, y0, x1, y1, lag in (("frog1", "f1", 360, 960, 480, 940, 6), ("frog2", "f2", 670, 690, 590, 850, 0)):
+        for kind, sk, x0, y0, x1, y1, lag in (("frog1", "f1", 330, 1200, 470, 980, 6), ("frog2", "f2", 700, 600, 590, 840, 0)):
             d = chan(st, kind, "depth", None)
             if d is None: d = ease_in((f - 252 - lag) / 70.0)
             d = max(0.0, min(1.0, d))
-            s_ = 1.0 - .4 * d
-            C.put_scaled(c, S[sk], s_, x0, y0, dx=(x1 - x0) * d, dy=(y1 - y0) * d)
+            C.put_scaled(c, S[sk], 1.0 - .55 * d, x0, y0, dx=(x1 - x0) * d, dy=(y1 - y0) * d)
         t = f - 252; dl = ease_in(t / 90.0)
         ang = t * 6.0; rr = 110 * (1 - .5 * dl)
         lx, ly = 830 - 200 * dl + rr * math.cos(math.radians(ang)), 400 + 380 * dl + rr * .6 * math.sin(math.radians(ang))
-        c.save(); c.translate(lx, ly); c.rotate(ang * 1.2); c.scale(1 - .35 * dl, 1 - .35 * dl); c.translate(-590, -960); C.put(c, S["leaf"]); c.restore()
+        c.save(); c.translate(lx, ly); c.rotate(ang * 1.2); c.scale(1 - .35 * dl, 1 - .35 * dl); c.translate(-540, -960); C.put(c, S["leaf"]); c.restore()
 
 
-# ============================================================================================== SHOT 47: she climbs out into the sunrise (frame 1's camera)
-S47_SUN = (260, 330)
-S47_LIP = 1170
-S47_L, S47_RD, S47_RIMC = (-.5, -.45, .75), (-.6, -.8, 0), "#ffd8a0"
+# ============================================================================================== SHOTS 42-47: the moral, people, dawn -> sunrise
+DAWN_SKY = ("#8a9ad0", "#d8b8d8", "#ffe0c8")
+DAWN_CLOUD = ("#c8c0e0", "#9a90c0", "#fff0e0")
+S42_GEO = dict(cx=540, cy=340, rx=540, ry=225, floor_y=1500, sky=DAWN_SKY, sun=None, clouds=[(330, 200, .5), (800, 150, .4)], cloud=DAWN_CLOUD, puddle=None)
+S42_PPL = dict(man=(545, 96, 1.02), woman=(290, 140, .92), grey=(800, 42, .9))      # head x, rim angle, scale
+S42_LEAN = dict(man=4149, woman=4184, grey=4188)
 
-def _s47_back():
-    p = Plane(); C.forest_back(p, horizon=820, sun=S47_SUN, sky=C.SUNRISE_SKY, seed=47, trunk_col="#6a5a7a", far_col="#c8a0a0")
-    # the far rim's moss, then the pit's mouth falling dark behind her (blue-violet below, the sunrise on its far lip)
-    g = Plane(); C.forest_floor(g, ox=300, horizon=820, near=1200, palette=("#d0b878", "#8a8a48", "#4a5030"), litter=10)
-    p.rgb = g.rgb + p.rgb * (1 - g.a[..., None]); p.a = np.maximum(p.a, g.a)
-    p.grad(spline([(-60, 965), (300, 935), (780, 935), (1140, 965), (1140, 1240), (-60, 1240)], t=.5),
-           [(0, "#a07858"), (.18, "#3a3048"), (1, "#141224")], (0, 935), (0, 1180))
-    p.stroke([(-60, 965), (300, 935), (780, 935), (1140, 965)], 4, 4, "#ffd8a0", alpha=.6)
-    return p
+def _s42_person(who, op):
+    x, ang, sc = S42_PPL[who]
+    g = S42_GEO
+    a = math.radians(ang); by = g["cy"] + g["ry"] * math.sin(a)
+    hd = dict(man=who_(MAN, yaw=4, pitch=-14, eyes="down", brows="flat", mouth="smirk"),
+              woman=who_(WOMAN, yaw=18, pitch=-12, eyes="down", brows="sad", mouth="frown"),
+              grey=who_(GREY, yaw=-16, pitch=-12, eyes="half", brows="flat", mouth="flat"))[who]
+    bd = dict(man=MAN_BODY, woman=WOMAN_BODY, grey=GREY_BODY)[who]
+    def fn(c):
+        c.save(); c.clipPath(op, doAntiAlias=True)
+        person(c, x, by - 150 * sc, sc, rot=-(ang - 90) * .3, head=hd, body=bd,
+               arms=[dict(pts=darm(-1, (-150, 230), (-175, 150)), hand="open"), dict(pts=darm(1, (150, 230), (175, 150)), hand="open")])
+        c.restore()
+    return lit(draw(fn), light=(0, -1), rim="#fff0e0", ink_px=6, rim_px=4)
 
-def _s47_front():
-    """the near rim at the lens: moss from the lip to the bottom of the frame, grass along the lip"""
-    p = Plane()
-    lip = [(x, S47_LIP + 10 * math.sin(x / 90.0)) for x in np.linspace(-60, 1140, 30)]
-    m = p.grad(poly(lip + [(1140, 2000), (-60, 2000)]), [(0, "#a8a058"), (.2, "#6a7a38"), (1, "#2a3420")], (0, S47_LIP), (0, 1900)).full()
-    r_ = np.random.default_rng(47)
-    for _ in range(140):
-        x, y = r_.uniform(-40, 1120), S47_LIP + (1900 - S47_LIP) * r_.uniform(0, 1) ** 1.3; s_ = .4 + (y - S47_LIP) / 700
-        p.flat(ellipse(x, y, 60 * s_, 18 * s_), mix("#6a7a38", "#d8d088", r_.uniform(0, .6)), alpha=.5, blur=4 * s_, clip=m)
-    for _ in range(8):
-        x, y = r_.uniform(-40, 1120), S47_LIP + 30 + (1900 - S47_LIP) * r_.uniform(0, 1) ** 1.2; s_ = .5 + (y - S47_LIP) / 600
-        col = mix("#b8743a", "#e8b050", r_.uniform(0, 1))
-        form(p, ellipse(x, y, 22 * s_, 8 * s_, r_.uniform(0, 180)), col, light=(-.4, -.6, .7), shade=mix(col, "#3a2010", .55), core=.1, ink=1.6 * s_, R=5 * s_, clip=m)
-    C.grass_fringe(p, lip, (-.4, -.6, .7), (0, -1, 0), "#ffd890", h=30, n=150, col="#6a7a34", seed=471)
-    for k, (x, h) in enumerate(((-20, 520), (1110, 480))):          # soft fern fronds at the edges (frame 1's)
-        C.fern(p, (x, 1990), (x + (90 if x < 500 else -90), 1990 - h), w=120, col="#3e5424", seed=k + 40, blur=6)
-    return p
+def who_(base, **kw): d = dict(base); d.update(kw); return d
 
-def _s47_climber(p, up=False, fore=None):
-    """p: the body behind the near lip; fore: the forearms and ball hands resting ON the lip (drawn over the near moss)"""
-    fore = fore if fore is not None else p
-    L, rd, rimc = S47_L, S47_RD, S47_RIMC
-    hx, hy, r = (470, 700, 172) if up else (470, 930, 172)
-    sp = (dict(eyes="open", lid=.3, brows="up", mouth="smile", look=(-.15, -.2), mouth_lat=-30, tilt=-4) if up else
-          dict(eyes="open", lid=.12, brows="up", mouth="o", look=(-.3, -.45), mouth_lat=-30, mouth_w=.6))
-    C.dressed(p, "climber", hx, hy, r, 14, 4 if up else -6, sp, L, rd, rimc, ink=13, bottom=4.2 if up else 3.0, head=False)
-    hands = ((170, S47_LIP + 20), (760, S47_LIP + 26)) if up else ((250, S47_LIP + 40), (700, S47_LIP + 46))
-    for sg, (hxx, hyy) in zip((-1, 1), hands):
-        sh = (hx + sg * r * 1.05, hy + r * 1.35)
-        el = (hx + sg * r * 1.45, S47_LIP + 10) if not up else None
-        if el is not None:      # elbows on the rim: forearm flat along the lip
-            K.arm(fore, el, (hxx, hyy), C.JACKET, L, r * .3, rim=rimc, rim_dir=rd, ink=12, bend=0)
+def _s42_climber(blink=False):
+    def fn(c):
+        person(c, 700, 1080, 2.05, head_rot=-3, head=who_(CLIMBER, yaw=-10, pitch=-14, eyes="closed" if blink else "up", brows="sad", mouth="frown"),
+               body=CL_BODY, arms=[dict(pts=darm(-1, (-170, 330), (-150, 470)), hand="open"), dict(pts=darm(1, (170, 330), (150, 470)), hand="open")])
+    return lit(draw(fn), light=(0, -1), rim="#fff0e0", ink_px=10, rim_px=7, grad=.26)
+
+def _s42_build(part="sky", blink=False):
+    set_light(0, -1.0)
+    g = S42_GEO
+    op = skia.Path().addOval(skia.Rect.MakeLTRB(g["cx"] - g["rx"], g["cy"] - g["ry"], g["cx"] + g["rx"], g["cy"] + g["ry"]))
+    if part == "sky": return {"full": [draw(lambda c: F.pit_up_cel(c, **g))]}
+    if part == "wall":
+        rgb, a = draw(lambda c: F.pit_up_cel(c, **g))
+        a = a * (1 - ell_mask(g["cx"], g["cy"], g["rx"] * .985, g["ry"] * .985))
+        lip = draw(lambda c: F.pit_up_cel(c, part="lip", **{k: g[k] for k in ("cx", "cy", "rx", "ry")}))
+        def front(c):
+            F.root_cel(c, [(-30, 760), (70, 930), (40, 1160)], w=26, seed=3)
+            F.root_cel(c, [(1110, 880), (1010, 1050), (1050, 1240)], w=22, seed=5)
+            F.puddle_cel(c, 200, 1720, 110, 22, sky="#a8c4dc")
+        return {"t": [(rgb, a), lip, draw(front)]}
+    if part == "climber": return {"t": [_s42_climber(blink)]}
+    return {"t": [_s42_person(part, op)]}
+
+def _s42_states():
+    jobs = [(dict(part="sky"), {"sky": "full"}), (dict(part="wall"), {"wall": "t"}), (dict(part="climber"), {"cl": "t"}),
+            (dict(part="climber", blink=True), {"cl_blink": "t"}), (dict(part="man"), {"man": "t"}), (dict(part="woman"), {"woman": "t"}),
+            (dict(part="grey"), {"grey": "t"})]
+    return cel_states("s42v3", _s42_build, jobs, deps=(_s42_build, _s42_person, _s42_climber, figure, lit, headband), v=2)
+
+def shot42(c, f, st):
+    S = _s42_states()
+    with cam(c, st):
+        C.put(c, S["sky"])
+        for who in ("woman", "grey", "man"):
+            t = chan(st, who, "lean", None) if st.get("beats") else None
+            if t is None: t = prog(f, S42_LEAN[who], 12)
+            t = ease_io(t)
+            if t <= 0: continue
+            C.put(c, S[who], dy=(1 - t) * 420)
+        C.put(c, S["wall"])
+        bl = blink_on(st, "climber") or (not st.get("beats") and blink_at(f, (4163, 4228)))
+        C.put(c, S["cl_blink" if bl else "cl"], dy=breath(f, 2.5, 110))
+
+
+# ---------------------------------------------------------------- 43: the man at the rim, chin on his crossed arms ('too deep')
+S43_DEEP = 4322
+
+def _s43_place(c):
+    set_light(.2, -1.0)
+    sky(c, sky_dawn(.1), 1000, clouds=[(250, 260, .8), (820, 170, .55), (600, 520, .4)])
+    far_land(c, 960, hills="#a8a0c0", trees="#7a7a98", seed=43)
+
+S43_LIPY = 1150
+def _s43_lip(c):
+    lip = [(x, S43_LIPY + 18 * math.sin(x / 90) + 10 * math.sin(x / 37)) for x in np.linspace(-60, 1140, 30)]
+    p = F._smooth(lip + [(1140, H + 60), (-60, H + 60)], True, k=.12)
+    bands = F.PIT_BANDS
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for i, col in enumerate(bands[:6]):
+        y0 = S43_LIPY + 40 + i * 130
+        q = F._smooth([(-60, y0)] + [(x, y0 + 14 * math.sin(x / 110 + i)) for x in np.linspace(60, 1020, 8)] + [(1140, y0), (1140, H + 60), (-60, H + 60)], True, k=.12)
+        F.inked(c, q, col, F.SET_W)
+        F.soil_marks(c, q, 0, y0, W, y0 + 130, F._shade(col, .9), n=40, seed=430 + i, s=1.1)
+    for i, x in enumerate((140, 420, 760, 980)):
+        F.root_cel(c, [(x, S43_LIPY + 20), (x + 30, S43_LIPY + 180), (x - 10, S43_LIPY + 360)], w=16, seed=i, lw=4.5, twigs=2)
+    for i, (x, y) in enumerate(((240, 1560), (620, 1480), (900, 1700), (100, 1800), (520, 1820))):
+        F.stone_cel(c, x, y, 40, 28, col="#a89c94", seed=i + 40)
+    c.restore()
+    c.drawPath(p, F._stroke(INKC, F.SET_W + 1))
+    turf = F._smooth([(x, y - 26) for x, y in lip] + [(x, y + 18) for x, y in lip[::-1]], True, k=.12)
+    F.inked(c, turf, "#6aa040", F.SET_W)
+    for i, (x, y) in enumerate(lip[::2]): F.tuft_cel(c, x, y - 18, 1.3, "#5aa83e", seed=500 + i, n=6)
+
+def _s43_build(mouth="flat", eyes="half", brows="flat"):
+    bg = draw(_s43_place)
+    hd = who_(MAN, yaw=22, pitch=-8, eyes=eyes, brows=brows, mouth=mouth)
+    def man(c): person(c, 520, 860, 1.95, head=hd, body=MAN_BODY, arms=[])
+    def arms(c):      # the crossed forearms lying ON the lip, the chin resting on them (drawn over the turf)
+        person(c, 520, 860, 1.95, head=hd, body=MAN_BODY, body_on=False,
+               arms=[dict(pts=darm(-1, (-190, 150), (70, 112)), hand="fist", under=True), dict(pts=darm(1, (190, 165), (-70, 125)), hand="fist", under=True)])
+    L = dict(light=(.2, -1), rim="#fff0e0", ink_px=10, rim_px=7, grad=.26)
+    return {"full": [bg, lit(draw(man), **L), draw(_s43_lip), lit(draw(arms), **L)]}
+
+def _s43_states():
+    jobs = [(dict(), {"rest": "full"}), (dict(eyes="closed"), {"blink": "full"}), (dict(mouth="o"), {"say_o": "full"}),
+            (dict(mouth="open"), {"say_t": "full"}), (dict(mouth="smirk", brows="flat", eyes="half"), {"after": "full"}),
+            (dict(mouth="smirk", eyes="closed"), {"after_blink": "full"})]
+    return cel_states("s43v3", _s43_build, jobs, deps=(_s43_build, _s43_place, _s43_lip, lit), v=1)
+
+def shot43(c, f, st):
+    S = _s43_states()
+    m = ((st.get("actors") or {}).get("man") or {}).get("mouth")
+    if not st.get("beats"): m = "talk" if (4265 <= f < 4330 and (f // 8) % 2 == 0) else None
+    late = f >= S43_DEEP
+    if m in ("talk", "open"): key = "say_t"
+    elif m == "o": key = "say_o"
+    else: key = "after" if late else "rest"
+    lids = chan(st, "man", "lids", 0.0) or 0.0
+    if (lids > .5 or blink_on(st, "man")) and key in ("rest", "after"): key = key.replace("rest", "blink").replace("after", "after_blink")
+    with cam(c, st):
+        C.put(c, S[key])
+
+
+# ---------------------------------------------------------------- 44: the woman near (pity), the grey man along the rim (eyes shut, the shake)
+S44_SHAKE = 4422
+
+def _s44_place(c):
+    set_light(.25, -1.0)
+    sky(c, sky_dawn(.25), 900, clouds=[(260, 250, .7), (820, 180, .5)])
+    far_land(c, 860, hills="#a8a0c0", trees="#6a7890", seed=44)
+    meadow(c, 890, near="#4f8a3c", far="#8aa868", seed=44, tufts=14, stones=4)
+    pit_mouth(c, 780, 1420, 360, 170, seed=44)
+
+def _s44_grey(yaw=-26):
+    def fn(c):
+        person(c, 800, 600, 1.3, head=who_(GREY, yaw=yaw, pitch=4, eyes="closed", brows="flat", mouth="flat"), body=GREY_BODY, legs=(None, None),
+               arms=[dict(pts=darm(-1, (-90, 300), (-40, 420)), hand="fist"), dict(pts=darm(1, (90, 300), (40, 420)), hand="fist")])
+        bank(c, [(540, 1060), (640, 960), (800, 935), (960, 945), (1140, 975)], col="#74a454", shade="#5a8a48", seed=441, base=1230)
+    return lit(draw(fn), light=(.25, -1), rim="#fff0e0", ink_px=7, rim_px=5)
+
+def _s44_woman(mouth="frown", eyes="dot"):
+    def fn(c):
+        person(c, 320, 940, 2.15, head_rot=14, head=who_(WOMAN, yaw=24, pitch=10, eyes=eyes, brows="sad", mouth=mouth),
+               body=WOMAN_BODY, arms=[dict(pts=darm(-1, (-140, 330), (-20, 300)), hand="open"), dict(pts=darm(1, (150, 360), (120, 480)), hand="open")])
+    return lit(draw(fn), light=(.25, -1), rim="#fff0e0", ink_px=10, rim_px=7, grad=.26)
+
+def _s44_build(part="plate", yaw=-26, mouth="frown", eyes="dot"):
+    if part == "plate": return {"full": [draw(_s44_place), rim_front(44, left=False)]}
+    if part == "grey": return {"t": [_s44_grey(yaw)]}
+    return {"t": [_s44_woman(mouth, eyes)]}
+
+def _s44_states():
+    jobs = [(dict(), {"plate": "full"}), (dict(part="grey", yaw=-26), {"gm": "t"}), (dict(part="grey", yaw=-50), {"gl": "t"}),
+            (dict(part="grey", yaw=2), {"gr": "t"}), (dict(part="woman"), {"w": "t"}), (dict(part="woman", mouth="open"), {"w_t": "t"}),
+            (dict(part="woman", mouth="o"), {"w_o": "t"}), (dict(part="woman", eyes="closed"), {"w_b": "t"})]
+    return cel_states("s44v3", _s44_build, jobs, deps=(_s44_build, _s44_place, _s44_grey, _s44_woman, pit_mouth, rim_front, lit), v=1)
+
+def shot44(c, f, st):
+    S = _s44_states()
+    shake = swapped(st, "grey", "shake_head", S44_SHAKE, f)
+    yw = 0.0
+    if shake:
+        yw = chan(st, "grey", "head.yaw", None)
+        if yw is None:
+            k = (f - S44_SHAKE) // 12; yw = (-1, 1, -1, 0)[k] if 0 <= k < 4 else 0
+    m = ((st.get("actors") or {}).get("woman") or {}).get("mouth")
+    wk = "w_t" if m in ("talk", "open") else "w_o" if m == "o" else "w"
+    if blink_on(st, "woman") and wk == "w": wk = "w_b"
+    with cam(c, st):
+        C.put(c, S["plate"])
+        C.put(c, S["gl" if yw < -.4 else "gr" if yw > .4 else "gm"], dy=breath(f, 1.5, 120))
+        C.put(c, S[wk], dy=breath(f, 2.0, 100, 1.0))
+
+
+# ---------------------------------------------------------------- 45: profile at the wall: eyes off the voices, to the wall, hands on it
+S45_EYES, S45_HANDS = 4512, 4579
+
+def _s45_back(mouths=0):
+    def fn(c):
+        set_light(-.4, -1.0)
+        sky(c, sky_dawn(.45), 420, clouds=[(800, 120, .5)], glow=(160, 400, 34, "#fff0d0", .8))
+        for i, (base, x, y, s_, yaw) in enumerate(((MAN, 520, 250, .6, 10), (WOMAN, 700, 270, .54, -6), (GREY, 880, 262, .54, -14))):
+            mo = ("open", "flat")[(i + mouths) % 2]
+            person(c, x, y, s_, head=who_(base, yaw=yaw, pitch=-20, eyes="down", brows="flat", mouth=mo),
+                   body=dict(MAN_BODY if base is MAN else WOMAN_BODY if base is WOMAN else GREY_BODY))
+        lip = [(x, 370 - 30 * (x / 1080) + 8 * math.sin(x / 45)) for x in np.linspace(-60, 1140, 26)]
+        p = F._smooth(lip + [(1140, H + 60), (-60, H + 60)], True, k=.12)
+        c.save(); c.clipPath(p, doAntiAlias=True)
+        for i, col in enumerate(F.PIT_BANDS):
+            q = F._smooth([(-60, 390 + i * 200)] + [(x, 390 + i * 200 + 14 * math.sin(x / 110 + i)) for x in np.linspace(60, 1020, 8)] + [(1140, 390 + i * 200), (1140, H + 60), (-60, H + 60)], True, k=.12)
+            F.inked(c, q, col, F.SET_W)
+            F.soil_marks(c, q, 0, 390 + i * 200, W, 590 + i * 200, F._shade(col, .9), n=30, seed=450 + i, s=1.0)
+        for i, x in enumerate((560, 760, 960)):
+            F.root_cel(c, [(x, 380), (x + 20, 520), (x - 10, 660)], w=12, seed=i + 7, lw=4, twigs=2)
+        c.drawPath(skia.Path().addRect(skia.Rect.MakeLTRB(-60, 360, 1140, 430)), F._fill("#ffb860", 90))      # the first sunrise line on the far wall
+        c.restore()
+        c.drawPath(p, F._stroke(INKC, F.SET_W))
+        turf = F._smooth([(x, y - 22) for x, y in lip] + [(x, y + 14) for x, y in lip[::-1]], True, k=.12)
+        F.inked(c, turf, "#6aa040", F.SET_W)
+        for i, (x, y) in enumerate(lip[::2]): F.tuft_cel(c, x, y - 16, 1.0, "#5aa83e", seed=600 + i, n=5)
+    return draw(fn)
+
+def _s45_wall():
+    def fn(c):
+        set_light(-.4, -1.0)
+        edge = [(450, -60), (480, 600), (460, 1200), (410, H + 60)]
+        p = F._smooth(edge + [(-60, H + 60), (-60, -60)], True, k=.12)
+        c.save(); c.clipPath(p, doAntiAlias=True)
+        for i, col in enumerate(F.PIT_BANDS):
+            q = F._smooth([(-60, -60 + i * 260)] + [(x, -60 + i * 260 + 30 * math.sin(x / 90 + i)) for x in np.linspace(0, 480, 6)] + [(560, -60 + i * 260), (560, H + 60), (-60, H + 60)], True, k=.12)
+            F.inked(c, q, col, F.SET_W, shade=F._moved(q, 120, 0), shade_col=F._shade(col, .85), soft=2.0)
+            F.soil_marks(c, q, -60, -60 + i * 260, 480, 200 + i * 260, F._shade(col, .9), n=30, seed=460 + i, s=1.3)
+        for i, (x, y) in enumerate(((200, 500), (330, 1300), (120, 1600), (380, 900))):
+            F.stone_cel(c, x, y, 46, 32, col="#a89c94", seed=i + 70)
+        F.root_cel(c, [(-30, 700), (180, 760), (380, 820)], w=24, seed=8)
+        c.drawPath(skia.Path().addRect(skia.Rect.MakeLTRB(-60, -60, 600, 330)), F._fill("#ffb860", 80))
+        c.restore()
+        c.drawPath(p, F._stroke(INKC, F.SET_W + 2))
+    return draw(fn)
+
+def _s45_fig(pose="up", blink=False):
+    yaw, pitch, eyes, brows = {"up": (-40, -18, "up", "sad"), "wall": (-42, 4, "dot", "angry"), "hands": (-44, 6, "dot", "angry")}[pose]
+    mouth = {"up": "frown", "wall": "flat", "hands": "smirk"}[pose]
+    if blink: eyes = "closed"
+    if pose == "hands":
+        arms = [dict(pts=darm(-1, (-140, 200), (-150, 150)), hand="open"), dict(pts=darm(1, (-60, 330), (-150, 290)), hand="open")]
+    else:
+        arms = [dict(pts=darm(-1, (-80, 330), (-40, 470)), hand="fist"), dict(pts=darm(1, (60, 340), (-30, 480)), hand="fist")]
+    def fn(c):
+        person(c, 760, 820, 2.4, head=who_(CLIMBER, yaw=yaw, pitch=pitch, eyes=eyes, brows=brows, mouth=mouth), body=CL_BODY, arms=arms)
+    return lit(draw(fn), light=(-.4, -1), rim="#ffd8a8", ink_px=10, rim_px=7, grad=.26)
+
+def _s45_build(part="back", pose="up", mouths=0, blink=False):
+    if part == "back": return {"full": [_s45_back(mouths)]}
+    if part == "wall": return {"t": [_s45_wall()]}
+    if part == "front":
+        def fn(c):        # the pit floor's near edge: stones and roots over her hips (chest-up, never the whole bean)
+            p = F._smooth([(-60, 1760), (300, 1730), (700, 1750), (1140, 1720), (1140, H + 60), (-60, H + 60)], True, k=.14)
+            F.inked(c, p, "#7a6c6c", F.SET_W, grad=0)
+            F.soil_marks(c, p, 0, 1720, W, H, "#6a5c60", n=40, seed=45, s=1.2)
+            for i, (x, y, r) in enumerate(((560, 1790, 70), (840, 1770, 56), (1000, 1820, 60), (330, 1800, 48))):
+                F.stone_cel(c, x, y, r, r * .62, col="#a89c94", seed=i + 90)
+            F.root_cel(c, [(1110, 1600), (980, 1700), (900, 1800)], w=20, seed=12)
+        return {"t": [draw(fn)]}
+    return {"t": [_s45_fig(pose, blink)]}
+
+def _s45_states():
+    jobs = [(dict(), {"backA": "full"}), (dict(mouths=1), {"backB": "full"}), (dict(part="wall"), {"wall": "t"}), (dict(part="front"), {"front": "t"})]
+    for p in ("up", "wall", "hands"):
+        jobs += [(dict(part="fig", pose=p), {p: "t"}), (dict(part="fig", pose=p, blink=True), {p + "_b": "t"})]
+    return cel_states("s45v3", _s45_build, jobs, deps=(_s45_build, _s45_back, _s45_wall, _s45_fig, lit, headband), v=2)
+
+def shot45(c, f, st):
+    S = _s45_states()
+    key = "up"
+    if swapped(st, "climber", "eyes_to_wall", S45_EYES, f, others=("hands_on_wall",)): key = "wall"
+    if swapped(st, "climber", "hands_on_wall", S45_HANDS, f): key = "hands"
+    if blink_on(st, "climber"): key += "_b"
+    talk = (f // 8) % 2 and (key[:5] != "hands" or f < S45_HANDS + 24)
+    with cam(c, st):
+        C.put(c, S["backB" if talk else "backA"])
+        C.put(c, S["wall"])
+        C.put(c, S[key], dy=breath(f, 2.5, 120))
+        C.put(c, S["front"])
+
+
+# ---------------------------------------------------------------- 46: the climb, from the rim straight down the wall; the sunrise line slides down
+S46_CLIMB, S46_LINE = 4665, 4723
+S46_HEAD = (540, 760, 2.3)
+# hold k: (gripping side, its elbow, its wrist), (resting side, elbow, wrist) in doodle body units; the gripping hand is high on a root,
+# the resting hand flat on a stone at shoulder height; the two alternate on the beats
+S46_POSE = {1: dict(grip=(-1, (-215, 40), (-190, -185)), rest=(1, (215, 250), (235, 140)), yaw=6),
+            2: dict(grip=(1, (215, 40), (190, -185)), rest=(-1, (-215, 250), (-235, 140)), yaw=-6)}
+
+def _s46_hand_px(side, wrist):
+    """screen position of a doodle wrist (reach .8 from the shoulder) for the climber's head and scale"""
+    hx, hy, s_ = S46_HEAD
+    sx, sy = (-62 if side < 0 else 62), 138
+    return hx + s_ * (sx + .8 * (wrist[0] - sx)), hy + s_ * (sy + .8 * (wrist[1] - sy))
+
+def _s46_wall(c):
+    set_light(0, -1.0)
+    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), F._fill(F.PIT_BANDS[0]))
+    for i, col in enumerate(F.PIT_BANDS):
+        y0 = 120 + i * 235
+        q = F._smooth([(-60, y0)] + [(x, y0 + 20 * math.sin(x / 130 + i * 1.7)) for x in np.linspace(60, 1020, 8)] + [(1140, y0), (1140, H + 60), (-60, H + 60)], True, k=.12)
+        F.inked(c, q, col, F.SET_W)
+        F.soil_marks(c, q, 0, y0, W, y0 + 235, F._shade(col, .9), n=50, seed=470 + i, s=1.2)
+    for i, (x, y, r) in enumerate(((150, 980, 40), (640, 260, 30), (960, 1500, 44))):
+        F.stone_cel(c, x, y, r, r * .7, col="#a89c94", seed=i + 80)
+    F.root_cel(c, [(-30, 200), (160, 150), (330, 190)], w=22, seed=11)
+    lip = [(x, 110 + 12 * math.sin(x / 70)) for x in np.linspace(-60, 1140, 28)]
+    turf = F._smooth(lip + [(1140, -60), (-60, -60)], True, k=.12)
+    F.inked(c, turf, "#6aa040", F.SET_W)
+    for i, (x, y) in enumerate(lip[::2]): F.tuft_cel(c, x, y + 20, 1.4, "#5aa83e", seed=700 + i, n=6, lean=0)
+
+def _s46_holds(hold, part):
+    """part 'under': the resting hand's stone and the grip root's ends (under the figure); 'over': the root band across the
+    gripping fist's fingers (the hand closes round it)"""
+    P = S46_POSE[hold]
+    gx, gy = _s46_hand_px(P["grip"][0], P["grip"][2]); rx, ry = _s46_hand_px(P["rest"][0], P["rest"][2])
+    def fn(c):
+        if part == "under":
+            F.stone_cel(c, rx + (40 if rx > 540 else -40), ry + 80, 150, 84, col="#b0a294", seed=46 + hold)
+            F.root_cel(c, [(gx - 360, gy - 10), (gx - 140, gy - 30), (gx + 140, gy - 20), (gx + 380, gy + 10)], w=30, seed=12 + hold, twigs=2)
         else:
-            K.arm(fore, sh, (hxx, hyy), C.JACKET, L, r * .27, rim=rimc, rim_dir=rd, ink=12, bend=-.12 * sg)
-        C.ball_hand(fore, hxx, hyy - r * .12, r * .3, L, rd, rimc, ink=12)
-    C.climber_head(p, hx, hy, r, 14, 4 if up else -6, sp, L, rd, ink=13, rimc=rimc)
-    D.silhouette_rim(p, (-.6, -.8), rimc, width=12, k=.7)
+            F.root_cel(c, [(gx - 95, gy - 12), (gx, gy - 26), (gx + 95, gy - 14)], w=30, seed=12 + hold, twigs=0)
+    return draw(fn)
 
-def _s47_build(up=False, lids=None):
-    back = _place_cache("s47back", _s47_back)
-    front = _place_cache("s47front", _s47_front)
-    fig, fore = Plane(), Plane(); _s47_climber(fig, up, fore)
-    fkw = dict(lid=.3 if lids is None else lids, corners=.5, look=(.3, .2))
-    f2 = frog("frog2", "sit", "watch" if (lids is None or lids < .9) else "closed", vy=34, vp=-2, cx=915, cy=S47_LIP - 50, ppu=50,
-              Lw=(-.6, .5, -.6), rim="#ffd890", fill_k=.85, face_kw=fkw if (lids is None or lids < .9) else None)
-    contact(front, 920, S47_LIP + 22, 80, 12, a=.5)
-    occl = np.clip(fig.a + f2.a + fore.a, 0, 1)
-    Lp = dict(sun=S47_SUN, glow=[(S47_SUN[0], S47_SUN[1], 600, (1, .82, .56), .5, 1.5), (S47_SUN[0], S47_SUN[1], 170, (1, .97, .86), .7, 2.2)],
-              haze=[(300, 1000, "#ffd8a8", .1)], bloom=(.78, .32, (1, .86, .62)), vig=.16, vig_col=(.12, .08, .08), sat=1.0, gmax=1.5)
-    Lp["rays"] = dict(mask=(1 - occl) * (np.arange(H)[:, None] < 900), k=.35, length=.55, src=S47_SUN, tint=(1, .86, .62))
-    return [(back, {}), (fig, {}), (front, {}), (fore, {}), (f2, {})], Lp, occl, dict(fig=fig, f2=f2), f2.a
+def _s46_fig(hold=1):
+    P = S46_POSE[hold]; hx, hy, s_ = S46_HEAD
+    gs, ge, gw = P["grip"]; rs, re_, rw = P["rest"]
+    arms = sorted([(gs, dict(pts=darm(gs, ge, gw), hand="fist")), (rs, dict(pts=darm(rs, re_, rw), hand="open"))])
+    def fn(c):
+        person(c, hx, hy, s_, head=who_(CLIMBER, yaw=P["yaw"], pitch=-22, eyes="up", brows="angry", mouth="grit"),
+               body=dict(CL_BODY), arms=[a for _, a in arms], legs=(None, None))
+    return lit(draw(fn), light=(0, -1), rim="#ffd8a8", ink_px=10, rim_px=7, grad=.26)
+
+def _s46_front(c):
+    """the wall in front of her lower body (she is flat against it; the strata bulge out below her chest)"""
+    p = F._smooth([(-60, 1560), (200, 1500), (540, 1530), (880, 1490), (1140, 1540), (1140, H + 60), (-60, H + 60)], True, k=.14)
+    F.inked(c, p, F.PIT_BANDS[5], F.SET_W + 1)
+    q = F._smooth([(-60, 1700), (300, 1680), (700, 1720), (1140, 1690), (1140, H + 60), (-60, H + 60)], True, k=.14)
+    F.inked(c, q, F.PIT_BANDS[6], F.SET_W)
+    F.soil_marks(c, p, 0, 1500, W, H, F._shade(F.PIT_BANDS[5], .9), n=60, seed=46, s=1.3)
+    for i, (x, y, r) in enumerate(((180, 1600, 52), (760, 1620, 60), (980, 1820, 48), (420, 1830, 40))):
+        F.stone_cel(c, x, y, r, r * .66, col="#a89c94", seed=i + 90)
+    F.root_cel(c, [(-30, 1560), (160, 1640), (300, 1780)], w=20, seed=13)
+
+def _s46_build(hold=1, lit_=False):
+    wall = draw(_s46_wall)
+    fig = _s46_fig(hold)
+    sh = cv2.GaussianBlur(np.roll(np.roll(fig[1], 22, 0), 14, 1), (0, 0), 2) * .3
+    shadow = (np.zeros((H, W, 3), np.float32) + np.array([.2, .14, .26], np.float32), sh)
+    items = [wall, _s46_holds(hold, "under"), shadow, fig, _s46_holds(hold, "over"), draw(_s46_front)]
+    if lit_:          # the sunrise: warm light on what it touches (the wall top, her face, the high hand): a gentle warm lift, not an orange wash
+        rgb, a = compose(items)
+        rgb = np.clip(rgb * np.array([1.08, 1.02, .9], np.float32) + np.array([.07, .04, .0], np.float32), 0, 1)
+        return {"full": [(rgb, a)]}
+    return {"full": items}
+
+def _s46_states():
+    jobs = [(dict(hold=1), {"h1": "full"}), (dict(hold=2), {"h2": "full"}), (dict(hold=2, lit_=True), {"h2_lit": "full"})]
+    return cel_states("s46v3", _s46_build, jobs, deps=(_s46_build, _s46_wall, _s46_fig, _s46_holds, _s46_front, _s46_hand_px, headband, lit), v=2)
+
+def shot46(c, f, st):
+    S = _s46_states()
+    up = swapped(st, "climber", "climb_2", S46_CLIMB, f)
+    a = (st.get("actors") or {}).get("climber") or {}
+    li = (st.get("light") or {}).get("sunline")
+    t = float(li) if (li is not None and st.get("beats")) else prog(f, S46_LINE, 16)
+    with cam(c, st):
+        C.put(c, S["h2" if up else "h1"])
+        if t > 0 and up:
+            y = -60 + t * 1060           # the sunrise band slides down to just under her chin: the wall top, the high hand, her face
+            c.save(); c.clipRect(skia.Rect(0, -100, W, y)); C.put(c, S["h2_lit"]); c.restore()
+            c.drawLine(-20, y, W + 20, y, skia.Paint(AntiAlias=True, Color=skia.Color4f(1, .86, .56, .6), StrokeWidth=4))
+
+
+# ---------------------------------------------------------------- 47: she climbs out into the sunrise; frog 2 small on the moss, watching
+S47_LIP = 1170
+
+def _s47_back(c):
+    set_light(-.6, -.8)
+    F.sky_cel(c, horizon=860, sun=(260, 380, 52), clouds=[(700, 180, .7), (300, 120, .45)], **sky_dawn(1.0, sun_col="#fff2c8"))
+    F.sun_glow(c, 260, 380, 52, col="#fff0c8")
+    F.hills_cel(c, 760, "#c8a0a0", amp=80, seed=47, step=260, w=4)
+    F.treeline_cel(c, 830, col="#8a8070", seed=48, lw=4.5, h=(80, 150))
+    for x, w_, cl in ((140, 56, "#a88a7a"), (960, 66, "#a88a7a")):
+        F.trunk_cel(c, x, 880, -40, w_, col=cl, seed=x, lw=4.5)
+    meadow(c, 860, near="#5a8a34", far="#a8b468", seed=47, tufts=6, stones=2)
+    pit_mouth(c, 520, 1060, 620, 120, seed=47)
+    F.trunk_cel(c, 1050, 1000, -60, 130, col="#7a5440", seed=21)
+    F.canopy_cel(c, 1000, -20, 2.0, "#3f7a34", seed=22); F.canopy_cel(c, 40, -40, 1.9, "#468036", seed=23)
+
+def _s47_front(c):
+    lip = [(x, S47_LIP + 10 * math.sin(x / 90.0)) for x in np.linspace(-60, 1140, 30)]
+    p = F._smooth(lip + [(1140, H + 60), (-60, H + 60)], True, k=.12)
+    c.drawPath(p, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(points=[(0, S47_LIP), (0, H)], colors=[F._col("#a8b468"), F._col("#4f8a34")])))
+    F.soil_marks(c, p, -60, S47_LIP, 1140, H, "#7a9a44", n=140, seed=47, s=1.3)
+    c.drawPath(p, F._stroke(INKC, F.SET_W + 1))
+    F.grass_band(c, S47_LIP + 8, s=1.0, col="#6a9a40", seed=471, step=56)
+    r = random.Random(47)
+    for i in range(12):
+        y = S47_LIP + 120 + r.random() * 600; F.tuft_cel(c, r.uniform(0, W), y, 1.0 + (y - S47_LIP) / 500, "#5aa83e", seed=800 + i, n=6)
+    for x, y, s_, cap in ((900, 1300, .8, "#d8483a"), (950, 1320, .55, "#e8a03c")): F.mushroom_cel(c, x, y, s_, cap=cap)
+    F.stone_cel(c, 160, 1500, 50, 34, col="#a89c94", seed=3)
+    F.leaves_cel(c, -30, 1960, 1.6, -60, "#2f6a2c", n=6, seed=2); F.leaves_cel(c, 1110, 1980, 1.5, -125, "#3a7a30", n=6, seed=5)
+    F.fern_cel(c, (-40, 1700), (300, 1500), w=110, col="#3f8a34", seed=2, lw=5.5)
+    F.grass_band(c, 1905, s=1.8, col="#4f9a3a", seed=9, step=60)
+
+def _s47_fig(up=False):
+    if up:
+        hx, hy, s_ = 470, 720, 1.8
+        arms = [dict(pts=darm(-1, (-170, 300), (-210, 450)), hand="open"), dict(pts=darm(1, (170, 300), (210, 450)), hand="open")]
+        hd = who_(CLIMBER, yaw=14, pitch=4, eyes="happy", brows="flat", mouth="smile")
+    else:
+        hx, hy, s_ = 470, 980, 1.8
+        arms = [dict(pts=darm(-1, (-250, 110), (-90, 95)), hand="open"), dict(pts=darm(1, (250, 110), (90, 95)), hand="open")]
+        hd = who_(CLIMBER, yaw=14, pitch=0, eyes="wide", brows="up", mouth="o")
+    def body(c):
+        person(c, hx, hy, s_, head=hd, body=CL_BODY, arms=[])
+    def fore(c):       # only what lies ON the lip and above it (the long hair behind the lip stays in the body layer)
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(-10, -10, W + 10, S47_LIP + 70))
+        person(c, hx, hy, s_, head=hd, body=CL_BODY, arms=arms, body_on=False)
+        c.restore()
+    return lit(draw(body), light=(-.6, -.8), rim="#ffd8a0", ink_px=10, rim_px=7, grad=.26), lit(draw(fore), light=(-.6, -.8), rim="#ffd8a0", ink_px=10, rim_px=7, grad=.26)
+
+def _s47_build(part="fig", up=False, lids=0.0):
+    if part == "set": return {"back": [draw(_s47_back)], "front": [draw(_s47_front)]}
+    if part == "frog":
+        face = FACE("closed") if lids > .8 else FACE("watch", lid=.25 + .6 * lids, look=(-.4, .2), corners=.6)
+        f2 = frog("frog2", 34, -2, 880, 1060, 150, face, rim="#ffd890")
+        return {"t": [shadows_of(f2), f2]}
+    body, fore = _s47_fig(up)
+    return {"body": [body], "fore": [fore]}
 
 def _s47_states():
-    jobs = [(dict(), {"elbows": "full"}), (dict(up=True), {"rise": "full"}), (dict(up=True, lids=.65), {"rise_half": "f2"}),
-            (dict(up=True, lids=1.0), {"rise_shut": "f2"})]
-    return sprite_states("s47", _s47_build, jobs, deps=(_s47_build, _s47_back, _s47_front, _s47_climber, C.dressed, C.climber_head,
-                         C.forest_back, C.forest_floor, frog), v=1, median=40)
+    jobs = [(dict(part="set"), {"back": "back", "front": "front"}), (dict(), {"b0": "body", "a0": "fore"}), (dict(up=True), {"b1": "body", "a1": "fore"}),
+            (dict(part="frog"), {"f2": "t"}), (dict(part="frog", lids=.5), {"f2_half": "t"}), (dict(part="frog", lids=1.0), {"f2_shut": "t"})]
+    def make():
+        out = {}
+        for kw, ex in jobs:
+            parts = _s47_build(**kw)
+            for nm, tag in ex.items():
+                rgb, a = compose(parts[tag])
+                out[nm] = C.rgba8(rgb) if tag == "back" else C.sprite_of(rgb, a, pad=3)
+        return out
+    return C.kept("s47v3", make, deps=(_s47_build, _s47_back, _s47_front, _s47_fig, frog, feet_shadows, pit_mouth, meadow, lit, headband), v=2)
 
 def shot47(c, f, st):
     S = _s47_states()
     up = swapped(st, "climber", "rise_out", 4841, f)
     a = (st.get("actors") or {}).get("climber") or {}
-    dy = float(a.get("dy") or 0.0) if up else 0.0
+    dy = float(a.get("dy") or 0.0)
     lids = chan(st, "frog2", "lids", None)
     if lids is None: lids = math.sin(math.pi * min(1, max(0, (f - 4861) / 14.0))) if 4861 <= f < 4875 else 0.0
+    k = "1" if up else "0"
     with cam(c, st):
-        if not up: C.put(c, S["elbows"])
-        else:
-            C.put(c, S["rise"], dy=0)                  # the rise settles by sliding the whole kept frame would move the set: so dy only
-            if lids > .8: C.put(c, S["rise_shut"])
-            elif lids > .35: C.put(c, S["rise_half"])
-    motes(c, f, (60, 200, 1020, 1000), n=26, seed=47, col=(1, .9, .68), alpha=.5)
+        C.put(c, S["back"])
+        C.put(c, S["b" + k], dy=dy)
+        C.put(c, S["front"])
+        C.put(c, S["a" + k], dy=dy)
+        C.put(c, S["f2_shut" if lids > .8 else "f2_half" if lids > .35 else "f2"])
 
 
 SHOTS = {1: shot1, 2: shot2, 3: shot3, 30: shot30, 31: shot31, 32: shot32, 33: shot33, 34: shot34, 35: shot35, 36: shot36, 37: shot37, 38: shot38,

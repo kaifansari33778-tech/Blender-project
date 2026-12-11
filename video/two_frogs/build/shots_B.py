@@ -19,7 +19,7 @@ import cast_B as B
 from cast_B import D, Plane, form, ellipse, spline, poly, rast, mix, v3, unit, ease, ease_out, ease_in, lerp, YY, XX
 
 W, H = 1080, 1920
-VER = "1"
+VER = "3"
 
 
 # ====================================================================== per-frame helpers
@@ -68,7 +68,10 @@ def cam(c, st, depth=1.0):
     finally:
         c.restore()
 
-def motes(c, f, box, n=14, seed=0, col=(1.0, .86, .6), size=(5, 11), speed=(.35, .9), alpha=.75, src=None):
+def motes(c, f, box, *a, **k):
+    return    # v3 cel look: no glowing dust
+
+def _motes_v2(c, f, box, n=14, seed=0, col=(1.0, .86, .6), size=(5, 11), speed=(.35, .9), alpha=.75, src=None):
     rng = np.random.default_rng(seed); x0, y0, x1, y1 = box
     for i in range(n):
         px, py = rng.uniform(x0, x1), rng.uniform(y0, y1); r = rng.uniform(*size); sp = rng.uniform(*speed)
@@ -95,19 +98,56 @@ def put_k(c, item, k, px, py, dx=0.0, dy=0.0, rot=0.0, alpha=1.0, ky=1.0):
 
 
 # ====================================================================== bake: states -> full pictures and sprites, one grade
-def bake(builder, jobs, median=36.0, warm=.5, protect=False):
-    """jobs: [(kwargs, {name: 'full' | ('plane tag', None) | ('plane tag', 'cut': [tags kept in front])})].
-    The grade is measured on the FIRST job and fixed for every job (one grade per shot)."""
-    out = {}; prm = None
+
+def kept(sid, fn, deps, **args):
+    return B.kept("s%s" % sid, fn, deps=deps, ver=VER, **args)
+
+
+
+# ====================================================================== the pit seen from its floor, looking at the wall
+
+
+
+
+
+
+
+
+
+
+
+# ====================================================================== generic kept-state shot
+
+
+
+
+
+# ====================================================================== SHOT 12: frog 1 in the mud looks up at the row
+
+
+# ====================================================================== v3 house look: cel sets (frogs_cast kit), inked frogs, no light pass
+import frogs_cast as F
+INK = F.CEL_INK
+def _fill(col, a=255): return F._fill(col, a)
+def _stroke(col, w): return F._stroke(col, w)
+
+def cel(fn):
+    """draw fn(canvas) with the cel kit -> a Plane (premultiplied)"""
+    rgb, a = F.cel_draw(fn); p = Plane(); p.rgb = (rgb * a[..., None]).astype(np.float32); p.a = a.astype(np.float32); return p
+
+def comp(layers):
+    out = np.zeros((H, W, 3), np.float32)
+    for it in layers:
+        p = it[0] if isinstance(it, tuple) else it
+        out = p.rgb + out * (1 - p.a[..., None])
+    return np.clip(out, 0, 1)
+
+def bake(builder, jobs):
+    """jobs: [(kwargs, {name: 'full' | ('plane tag', None | [tags kept in front])})]: flat cel pictures and cut-out sprites, no grade"""
+    out = {}
     for kw, ex in jobs:
-        layers, Lp, occl, planes = builder(**kw)
-        if protect and "frog" in planes and planes["frog"].a.max() > 0:
-            pa = planes["frog"].a.copy()
-            for t2 in ("near",):
-                if t2 in planes: pa *= 1 - planes[t2].a
-            Lp["protect"] = pa
-        img, prm2 = B.finish(layers, Lp, prm, median=median, occl=occl, warm=warm)
-        if prm is None: prm = prm2
+        layers, planes = builder(**kw)
+        img = comp(layers)
         for name, spec in ex.items():
             if spec == "full": out[name] = B.rgba8(img); continue
             tag = spec[0]; front = spec[1] if len(spec) > 1 and spec[1] else ()
@@ -116,131 +156,543 @@ def bake(builder, jobs, median=36.0, warm=.5, protect=False):
             out[name] = B.sprite_of(img, a, pad=3)
     return out
 
-def kept(sid, fn, deps, **args):
-    return B.kept("s%s" % sid, fn, deps=deps, ver=VER, **args)
+def states(sid, builder, jobs, deps=(), **_):
+    return kept(sid, lambda: bake(builder, jobs), deps=(builder, bake, comp, cel) + tuple(deps), jobs=repr(jobs), look="cel3")
 
-def sat_mask(*pls, k=.55):
-    a = np.zeros((H, W), np.float32)
-    for p in pls: a = np.maximum(a, p.a)
-    return (a, k)
-
-
-# ====================================================================== the pit seen from its floor, looking at the wall
-def rim_fn(rim_y, bow=260.0):
-    return lambda x: rim_y - bow * ((np.asarray(x, np.float32) - 540) / 700.0) ** 2
-def foot_fn(foot_y, bow=80.0):
-    return lambda x: foot_y + bow * ((np.asarray(x, np.float32) - 540) / 700.0) ** 2
-
-def set_floor_up(rim_y=400, foot_y=1000, bow=260, fbow=80, seed=1, stops=None, sky_cols=("#f8dc98", "#f6bc66", "#ec9a5a"),
-                 mud_stops=None, puddles=(), shaft=None, roots_n=12, sun=None, mud_on=True, wall_v_pow=1.0):
-    """sky above a bowed rim (the far rim of a round pit, seen from inside), the wall in strata down to its foot, the mud floor.
-    Returns planes dict (sky, wall, floor) and the sky mask."""
-    rf, ff = rim_fn(rim_y, bow), foot_fn(foot_y, fbow)
-    R_ = rf(XX); F_ = ff(XX)
-    sky_a = np.clip((R_ - YY) + .5, 0, 1)
-    wall_a = np.clip(YY - R_ + .5, 0, 1) * (np.clip(F_ - YY + .5, 0, 1) if mud_on else 1)
-    floor_a = np.clip(YY - F_ + .5, 0, 1) if mud_on else np.zeros_like(YY)
-    psky, pw, pf = Plane(), Plane(), Plane()
-    B.sky(psky, sky_a, *sky_cols, y0=0, y1=float(rim_y) + 40, seed=seed)
-    treeline(psky, rf, sky_a, seed=seed)
-    v = np.clip((YY - R_) / np.maximum(F_ - R_, 1), 0, 1) ** wall_v_pow
-    xu = XX / W
-    B.earth(pw, wall_a, v, xu, stops=stops or B.WALL, seed=seed + 2, strata=10, stones=70, moss_top=.06)
-    if shaft is not None:
-        # the warm sun shaft slanting down the wall from the top left (x at the rim, width, x at the foot)
-        xa, wa, xb, wb = shaft
-        sp = Plane(); q = [(xa - wa / 2, rim_y - 400), (xa + wa / 2, rim_y - 400), (xb + wb / 2, foot_y + 300), (xb - wb / 2, foot_y + 300)]
-        pw.add(poly(q), "#ffcf7a", alpha=.55, blur=40, clip=wall_a)
-    if mud_on:
-        B.mud(pf, floor_a, float(foot_y), seed=seed + 4, stops=mud_stops or B.MUD, puddles=puddles)
-    B.grass_lip(pw, rf, seed=seed + 5, sun_x=sun[0] if sun else 200)
-    r = np.random.default_rng(seed + 9)
-    B.roots(pw, [(x, float(rf(x)) + r.uniform(6, 30), r.uniform(60, 190)) for x in r.uniform(-20, 1100, roots_n)], w=9, seed=seed)
-    return dict(sky=psky, wall=pw, floor=pf), sky_a, rf, ff
-
-
-def treeline(pl, rf, clip, seed=0, col="#6a5a4a", haze="#d8a070"):
-    """treetop silhouettes in haze standing behind the rim (lead gate: the opening needs the forest against the sky)"""
-    r = np.random.default_rng(seed + 40); tp = Plane()
-    for i in range(16):
-        x = r.uniform(-80, 1160); base = float(rf(x)) + 10; hh = r.uniform(80, 220); w_ = r.uniform(120, 260)
-        tp.flat(poly([(x - 8, base), (x + 8, base), (x + 6, base - hh * .5), (x - 6, base - hh * .5)]), col)
-        for k in range(4):
-            cx = x + r.uniform(-.35, .35) * w_; cy = base - hh * r.uniform(.5, 1.0)
-            tp.flat(ellipse(cx, cy, w_ * r.uniform(.25, .4), hh * r.uniform(.22, .35)), col, blur=2)
-    a = tp.a * clip * .55
-    rgb = np.array(D.C(col), np.float32) * .6 + np.array(D.C(haze), np.float32) * .4
-    pl.rgb[:] = rgb * a[..., None] + pl.rgb * (1 - a[..., None])
-
-
-def crowd_row(xs, rf, ppu=28.0, kinds=("c5", "c3", "c1", "c4", "c6", "c2"), face="shout", sacs=None, pitch=-28.0,
-              head=(0, 0, 0), dy=0.0, nod=0.0, tint=("#8a6a70", .12), yaws=None, rim_k=1.5):
-    """the hecklers small along the far rim, seen from below and back-lit: one Plane. nod: head pitch down (deg)."""
-    pl = Plane()
-    sacs = sacs or {}
-    for i, (x, kind) in enumerate(zip(xs, kinds)):
-        y = float(rf(x)) + dy
-        sac = sacs.get(kind, .55)
-        yaw = (yaws[i] if yaws else (x - 540) / 540 * -22)
-        if kind == "c2": continue
-        hd = (head[0], head[1] + nod, head[2])
-        B.frog(pl, kind, pose="lounge", face=face if kind != "c5" else "weary", at=(x, y), ppu=ppu, yaw=yaw, pitch=pitch,
-               anchor=(0, .6, .2), head=hd, sac=sac, tint=tint, rim_k=rim_k, up=.4, back=1.0, fill_k=.55)
-        if kind == "c1" and "c2" in kinds:     # the Reply Guy rides on the bullfrog's head
-            B.frog(pl, "c2", pose="sit", face=face, at=(x, y - ppu * 3.0), ppu=ppu, yaw=yaw, pitch=pitch, anchor=(0, .3, .2),
-                   head=hd, sac=sacs.get("c2", .4), tint=tint, rim_k=rim_k, up=.4, fill_k=.55)
-    return pl
-
-
-def light_up(sun, sky_a, rays_k=.5, glow_k=.55, haze=(), motes=None, bloom=(.82, .32, (1, .84, .62)), vig=.16, sat=.97):
-    return dict(sun=sun, glow=[(sun[0], sun[1], 520, (1, .78, .45), glow_k, 1.6), (sun[0], sun[1], 160, (1, .9, .7), .6, 2.0)],
-                rays=dict(mask=sky_a, src=sun, k=rays_k, length=.75, tint=(1, .8, .55)), haze=list(haze), motes=motes,
-                bloom=bloom, vig=vig, sat=sat)
-
-
-
-
-# ====================================================================== generic kept-state shot
 def frog_box_bottom(pl):
     b = B.alpha_box(pl); return b[3] if b else 1000
 
 def contact(pl, x, y, rx, ry, k=.5):
-    pl.multiply(ellipse(x, y, rx, ry), (k, k * .95, k * 1.0), blur=max(6, ry * .4))
+    """the cel contact shadow under a form, drawn into plane pl"""
+    q = cel(lambda c: F.contact(c, x, y, rx, ry, k))
+    pl.rgb = q.rgb + pl.rgb * (1 - q.a[..., None]); pl.a = q.a + pl.a * (1 - q.a)
 
-def states(sid, builder, jobs, median=40.0, warm=.35, deps=(), protect=False):
-    """bake jobs once (one fixed grade, measured on the first job) and keep them; protect: the hero frog stays opaque
-    (no glow / rays / haze / bloom over him)"""
-    return kept(sid, lambda: bake(builder, jobs, median=median, warm=warm, protect=protect), deps=(builder, bake) + tuple(deps),
-                jobs=repr(jobs), median=median, protect=protect)
+def over(pl, q):
+    pl.rgb = q.rgb + pl.rgb * (1 - q.a[..., None]); pl.a = q.a + pl.a * (1 - q.a); return pl
 
-SETDEPS = (set_floor_up, crowd_row, light_up, frog_box_bottom, contact)
+def merge(*ps):
+    out = Plane()
+    for p in ps: over(out, p)
+    return out
 
+def ell_mask(cx, cy, rx, ry):
+    d = ((XX - cx) / rx) ** 2 + ((YY - cy) / ry) ** 2
+    return np.clip((1.0 - d) * min(rx, ry) * .5 + .5, 0, 1).astype(np.float32)
 
-# ====================================================================== SHOT 12: frog 1 in the mud looks up at the row
+def rot_plane(pl, ang, cx, cy):
+    M = cv2.getRotationMatrix2D((float(cx), float(cy)), ang, 1.0)
+    pl.rgb = cv2.warpAffine(pl.rgb, M, (W, H), flags=cv2.INTER_LINEAR); pl.a = cv2.warpAffine(pl.a, M, (W, H), flags=cv2.INTER_LINEAR)
+    return M
+
+def cfrog(pl, kind, x, y, hp, vy=0.0, vp=0.0, face="calm", **kw):
+    """a staged frog: head point at (x, y), head about hp px wide (A's staged_cam), cel lighting (cast_B.frog)"""
+    sc = F.SPECIES[kind]["scale"]
+    return B.frog(pl, kind, at=(x, y), ppu=hp / (2.44 * sc), yaw=vy, pitch=vp, anchor=(0, 1.9, 1.0), face=face, **kw)
+
+def shout_mouth(c, x, y, w, h, corners=.22, ink=INK, lw=7):
+    L = (x - w / 2, y + h * corners); R = (x + w / 2, y + h * corners)
+    m = skia.Path(); m.moveTo(*L)
+    m.cubicTo(x - w * .22, y - h * .2, x + w * .22, y - h * .2, *R)
+    m.cubicTo(x + w * .4, y + h * .95, x + w * .2, y + h * 1.0, x, y + h * 1.0)
+    m.cubicTo(x - w * .2, y + h * 1.0, x - w * .4, y + h * .95, *L); m.close()
+    c.drawPath(m, _fill("#5a1a26"))
+    c.save(); c.clipPath(m, doAntiAlias=True)
+    c.drawOval(skia.Rect.MakeLTRB(x - w * .32, y + h * .55, x + w * .3, y + h * 1.25), _fill("#e66a7a"))
+    c.drawPath(m, _stroke("#2a0c14", lw * 2.2)); c.restore()
+    c.drawPath(m, _stroke(ink, lw))
+
+# the crowd at the near rim of the opening, seen from the pit floor (A's frame c): kind, angle on the rim, head px, face, sac, view yaw
+JEER = lambda o=.5: dict(face="shout", look=(0, -1), open=o, corners=.95, lid=.3, tilt=10)
+SHUT = dict(face="blank", look=(0, -1), lid=.3)
+RIM_SPOTS = [("c3", 140, 150, dict(face="blank", look=(0, -1), mouth="frown", corners=-.4, lid=.3), 0, 22),
+             ("c4", 40, 140, JEER(.5), 0, -22), ("c5", 124, 165, dict(face="shout", look=(0, -1), open=.3, down=.3), 0, 16),
+             ("c6", 58, 160, dict(face="smile", look=(0, -1), lid=.55, corners=.7, grin=.2), 0, -16),
+             ("c2", 78, 150, JEER(.6), 0, -10), ("c1", 104, 200, dict(face="shout", look=(0, -1), open=0, lid=.1), .7, 8)]
+
+def rim_crowd(geo, spots=RIM_SPOTS, scale=1.0, vp=-4, head_p=0.0, shut=False, face_all=None, clip=.985, c1_mouth=True):
+    cx, cy, rx, ry = geo["cx"], geo["cy"], geo["rx"], geo["ry"]
+    em = ell_mask(cx, cy, rx * clip, ry * clip); out = Plane(); c1info = None
+    for k, ang, hp, fc, sac, vy in spots:
+        hp = hp * scale; a = math.radians(ang)
+        bx = cx + rx * math.cos(a); by = cy + ry * math.sin(a)
+        fk = dict(SHUT if shut else (face_all or fc))
+        pl = Plane()
+        info, _, _ = cfrog(pl, k, bx, by - hp * 1.0, hp, vy, vp, sac=sac, head=(0, head_p, 0), **fk)
+        M = rot_plane(pl, (ang - 90) * .3, bx, by)
+        pl.a = pl.a * em; pl.rgb = pl.rgb * em[..., None]
+        over(out, pl)
+        if k == "c1" and info:
+            x_, y_ = info["mouth"]; c1info = (M[0, 0] * x_ + M[0, 1] * y_ + M[0, 2], M[1, 0] * x_ + M[1, 1] * y_ + M[1, 2], info["hpx"])
+    if c1info and c1_mouth and not shut and face_all is None:
+        x, y, hpx = c1info
+        mk = cel(lambda c: shout_mouth(c, x, y - hpx * .03, hpx * .78, hpx * .4, corners=.45, lw=max(4, hpx * .024)))
+        mk.a *= em; mk.rgb *= em[..., None]; over(out, mk)
+    return out
+
+def pit(geo):
+    """(back, lip): the pit seen from its floor, A's pit_up_cel; geo = its keyword args"""
+    g = dict(geo)
+    pud = g.pop("puddle", None)
+    # A's pit puddle mirrors the sky's last (peach) stop and reads as a beige pill on the floor: ours mirrors blue sky
+    back = cel(lambda c: (F.pit_up_cel(c, puddle=None, **g), pud and F.puddle_cel(c, *pud, sky="#a8c4dc")))
+    lip = cel(lambda c: F.pit_up_cel(c, part="lip", **{k: g[k] for k in ("cx", "cy", "rx", "ry")}))
+    return back, lip
+
+def wet_stain(c, cx, cy, s, ang=0.0, col="#8a6048"):
+    """the wet frog print: a soft darker-mud stain in the splat shape (body and four stubby lobes, no legs or toes, no ink),
+    a light sheen line on it and three short drips"""
+    p = F._oval(cx, cy, s * .5, s * .4)
+    for (dx, dy, a) in ((-.55, -.35, -140), (.55, -.35, -40), (-.5, .4, 150), (.5, .4, 30)):
+        a = math.radians(a + ang); x = cx + dx * s * .75 + math.cos(a) * s * .12; y = cy + dy * s * .75 + math.sin(a) * s * .12
+        p = F._union(p, F._oval(x, y, s * .2, s * .14))
+    p = F._union(p, F._oval(cx, cy - s * .45, s * .32, s * .24))
+    c.drawPath(p, F._fill(F._shade(col, .86), 210, 6))
+    for k in range(3):
+        x = cx + (k - 1) * s * .28
+        c.drawPath(F._smooth([(x, cy + s * .3), (x + 2, cy + s * .6), (x - 1, cy + s * (.8 + .2 * (k % 2)))], False), _stroke(F._shade(col, .86), s * .06))
+    c.drawLine(cx - s * .3, cy - s * .18, cx + s * .05, cy - s * .3, _stroke("#ffe8c0", 4))
+
+def side_set(c, edge=(300, 220), lip_y=170, floor_y=1160, seed=14, puddle=None, print_at=None, sun=(150, 70, 38), part="all"):
+    """the pit side-on: gold sky over the far lip, the back wall in inked strata bands with stones and roots, the floor
+    (mid-tone earth, stones, an inked puddle), and the NEAR wall as an inked slab on the left (its own bands, roots, tufts)"""
+    import random as _r
+    r = _r.Random(seed); bands = F.PIT_BANDS
+    F.CEL_LIGHT[0] = (-.6, -1.0)
+    if part in ("all", "back"): _side_back(c, r, bands, edge, lip_y, floor_y, seed, puddle, sun)
+    if part in ("all", "near"): _side_near(c, r, edge, seed, print_at)
+
+def _side_back(c, r, bands, edge, lip_y, floor_y, seed, puddle, sun):
+    F.sky_cel(c, horizon=lip_y + 40, sun=sun, clouds=[(760, 80, .5), (420, 40, .35)], **F.gold())
+    ys = list(np.linspace(lip_y, floor_y, 6))
+    for i in range(5):
+        y0 = ys[i]; pts = [(-40, y0)] + [(x, y0 + 12 * math.sin(x / 130 + i * 2 + seed)) for x in range(0, W + 90, 90)] + [(W + 40, y0), (W + 40, floor_y + 40), (-40, floor_y + 40)]
+        p = F._smooth(pts, True, k=.12); F.inked(c, p, bands[i], F.SET_W * .9)
+        F.soil_marks(c, p, 0, y0, W, ys[i + 1] + 20, bands[i], n=45, seed=seed * 7 + i, s=1.0)
+    for i in range(16):
+        y = r.uniform(lip_y + 60, floor_y - 40); F.stone_cel(c, r.uniform(edge[0] + 40, W - 30), y, r.uniform(12, 24), col="#a09088", seed=i + seed)
+    for i in range(5):
+        x0 = r.uniform(edge[0] + 80, W - 60); L = r.uniform(150, 300)
+        F.root_cel(c, [(x0, lip_y + 20), (x0 + r.uniform(-30, 30), lip_y + 20 + L * .4), (x0 + r.uniform(-50, 50), lip_y + 20 + L * .75), (x0 + r.uniform(-60, 60), lip_y + 20 + L)],
+                   w=r.uniform(8, 13), seed=i + seed)
+    turf = F._smooth([(x, lip_y - 16 + 6 * math.sin(x / 70 + seed)) for x in range(-40, W + 80, 60)] + [(x, lip_y + 24 + r.uniform(-6, 10)) for x in range(W + 40, -80, -45)], True, k=.14)
+    F.inked(c, turf, "#5a8a3a", F.SET_W, shade=skia.Path().addRect(skia.Rect.MakeLTRB(-40, lip_y + 6, W + 40, lip_y + 60)), shade_col="#3e6a34")
+    F.grass_band(c, lip_y - 6, s=1.0, col="#6ab040", seed=seed + 40, step=44)
+    # the floor
+    fl = F._smooth([(-40, floor_y + 20), (300, floor_y - 6), (700, floor_y - 14), (W + 40, floor_y + 10), (W + 40, H + 40), (-40, H + 40)], True, k=.15)
+    c.drawPath(fl, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(points=[(0, floor_y), (0, H)], colors=[F._col("#9a8670"), F._col("#7a6e6c")])))
+    c.drawPath(fl, _stroke(INK, F.SET_W))
+    F.soil_marks(c, fl, 0, floor_y, W, H, "#9a8670", n=110, seed=seed + 77, s=1.3)
+    for i in range(9):
+        y = floor_y + 60 + (H - floor_y - 80) * r.random() ** 1.3; s_ = .6 + (y - floor_y) / (H - floor_y)
+        F.stone_cel(c, r.uniform(edge[1] + 40, W - 30), y, 22 * s_, 14 * s_, col="#8a7e7a", seed=40 + i + seed)
+    for i in range(5): F.pebbles(c, r.uniform(edge[1] + 60, W - 60), r.uniform(floor_y + 90, H - 60), n=4, s=1.2, col="#8a7e7a", seed=300 + i + seed)
+    if puddle: F.puddle_cel(c, *puddle, sky="#a8c4dc")
+
+def _side_near(c, r, edge, seed, print_at):
+    # the near wall: a slab from the left edge, its own strata running down it, inked edge, roots and tufts on the lip of the edge
+    xt, xb = edge
+    epts = [(lerp(xt, xb, t) + 26 * math.sin(t * 9 + seed), -60 + t * 2060) for t in np.linspace(0, 1, 18)]
+    slab = F._smooth([(-80, -60)] + epts + [(-80, 2000)], True, k=.15)
+    F.inked(c, slab, "#b5845a", F.SET_W * 1.2, shade=F._moved(slab, -70, 0), shade_col="#9a7058")
+    c.save(); c.clipPath(slab, doAntiAlias=True)
+    for i in range(7):
+        x = lerp(-40, max(xt, xb), i / 7.0)
+        c.drawPath(F._smooth([(x + 18 * math.sin(i), -60), (x - 12, 700), (x + 14, 1300), (x - 8, 2000)], False), _stroke(_shade_h("#b5845a", .82), 4))
+    F.soil_marks(c, slab, -40, 0, max(xt, xb) + 20, H, "#b5845a", n=120, seed=seed + 5, s=1.2)
+    c.restore()
+    for i in range(6):
+        y = r.uniform(120, 1700); x = lerp(xt, xb, y / H) - r.uniform(30, 120)
+        F.stone_cel(c, x, y, r.uniform(14, 26), col="#a89480", seed=70 + i + seed)
+    for i in range(4):
+        y = r.uniform(200, 1500); x = lerp(xt, xb, y / H)
+        F.root_cel(c, [(x - 20, y), (x + 30, y + 40), (x + 50, y + 120), (x + 40, y + 200)], w=10, seed=90 + i)
+    if print_at is not None: wet_stain(c, *print_at)
+
+def _shade_h(h, k): return F._shade(h, k)
+
+def mud_top(c, seed=16, sky_glint=(560, 300, 420, 70)):
+    """the mud seen from above: mid-tone damp earth, drawn soil marks, outlined stones and pebbles, the gold sky in a puddle"""
+    import random as _r
+    r = _r.Random(seed)
+    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeLinear(points=[(0, 0), (0, H)], colors=[F._col("#9a8a74"), F._col("#857a72")])))
+    full = skia.Path().addRect(skia.Rect.MakeLTRB(0, 0, W, H))
+    F.soil_marks(c, full, 0, 0, W, H, "#9a8a74", n=260, seed=seed, s=1.4)
+    if sky_glint: F.puddle_cel(c, *sky_glint, sky="#ffd2a0")
+    for i in range(12):
+        x, y = r.uniform(20, W - 20), r.uniform(200, H - 20)
+        if abs(x - 540) < 330 and abs(y - 820) < 380: continue
+        F.stone_cel(c, x, y, r.uniform(16, 30), col="#8a7e7a", seed=i + seed)
+    for i in range(6):
+        x, y = r.uniform(60, W - 60), r.uniform(1200, H - 60)
+        F.pebbles(c, x, y, n=4, s=1.3, col="#8a7e7a", seed=50 + i)
+
+def ripple(c, x, y, rx, ry, n=3, col="#c8b8a0"):
+    for k in range(n):
+        c.drawOval(skia.Rect.MakeLTRB(x - rx * (1 + .22 * k), y - ry * (1 + .22 * k), x + rx * (1 + .22 * k), y + ry * (1 + .22 * k)),
+                   _stroke(INK, 5 - k)); c.drawOval(skia.Rect.MakeLTRB(x - rx * (1 + .22 * k), y - ry * (1 + .22 * k) + 3, x + rx * (1 + .22 * k), y + ry * (1 + .22 * k) + 3), _stroke(col, 2.5))
+
+def sink_cel(pl, fr, cam, M, h, col="#8a7a68"):
+    """cut the frog at mud height h (model units) and ink the cut: a dark mud line with a light lip line under it"""
+    before = pl.a.copy()
+    B.sink(pl, fr, cam, M, h, ring=0.0)
+    cut = np.clip(before - pl.a, 0, 1)
+    edge = cv2.dilate((cut > .5).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32) * (pl.a > .5)
+    ink = np.array(D.C(INK), np.float32); mud = np.array(D.C(col), np.float32)
+    pl.rgb = pl.rgb * (1 - edge[..., None]) + ink * edge[..., None] * pl.a[..., None]
+
+def leaf_cel(c, x, y, s, ang, col="#d8923a", flip=1.0):
+    pts = []
+    for i in range(48):
+        t = i / 48; yy = -1 + 2 * t
+        wdt = .48 * math.sin(math.pi * min(1, t * 1.05)) ** .8 * (1 + .28 * abs(math.sin(t * math.pi * 5)))
+        pts.append((wdt * flip, yy))
+    pts = pts + [(-px, py) for px, py in pts[::-1]]
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    P_ = [(x + (px * ca - py * sa) * s, y + (px * sa + py * ca) * s) for px, py in pts]
+    path = F._smooth(P_[::2], True, k=.18)
+    F.inked(c, path, col, 6, shade=F._moved(path, 18 * flip, 22), shade_col="#b06a28")
+    tip = (x + sa * s, y - ca * s); base = (x - sa * s * 1.25, y + ca * s * 1.25)
+    c.drawLine(base[0], base[1], tip[0], tip[1], _stroke("#7a4a1e", 5))
+    for k in range(4):
+        u = -.6 + k * .38; cx_, cy_ = x - sa * s * u, y + ca * s * u
+        for sd in (-1, 1):
+            ex = cx_ + (ca * .3 * sd * flip + sa * .16) * s; ey = cy_ + (sa * .3 * sd * flip - ca * .16) * s
+            c.drawLine(cx_, cy_, ex, ey, _stroke("#8a5a26", 3))
+
+def forest_rim(c, seed=29, lip_y=1180):
+    """the forest edge at the rim, eye level: gold sky with clouds and the sun low between trunks, far treeline, outlined trunks,
+    canopies, ferns, mushrooms, the grass rim with tufts"""
+    import random as _r
+    r = _r.Random(seed)
+    F.CEL_LIGHT[0] = (.1, -1.0)
+    F.sky_cel(c, horizon=lip_y - 100, sun=(540, 560, 60), clouds=[(250, 250, .7), (820, 380, .5)], **F.gold())
+    F.sun_glow(c, 540, 560, 60, k=.7)
+    F.hills_cel(c, lip_y - 300, "#b08aa0", amp=60, seed=seed, step=260, w=4)
+    F.treeline_cel(c, lip_y - 200, col="#8a7a8a", seed=seed + 2, lw=4.5, h=(80, 150))
+    for x, w_, col in ((60, 70, "#7a5640"), (230, 52, "#8a6048"), (850, 60, "#8a6048"), (1030, 76, "#7a5640")):
+        F.trunk_cel(c, x, lip_y + 20, -40, w_, col=col, seed=int(x))
+    for x, y, s in ((120, 120, 1.1), (950, 90, 1.2), (560, -40, 1.0)):
+        F.canopy_cel(c, x, y, s, "#4f8a3a", seed=int(x))
+    F.ground_cel(c, lip_y, near="#5e9a3a", far="#86b450", patches=12, seed=seed)
+    for x in (110, 960): F.fern_cel(c, (x, lip_y + 260), (x + (60 if x < 500 else -60), lip_y - 60), w=60, seed=int(x))
+    F.mushroom_cel(c, 170, lip_y + 120, 1.0); F.mushroom_cel(c, 930, lip_y + 160, .8, cap="#e0782a")
+    F.grass_band(c, lip_y + 380, s=1.3, col="#5aa83e", seed=seed + 9, step=60)
+
+# ====================================================================== SHOT 12: frog 1 in the pit looks up at the row (A's frame c set)
+GEO12 = dict(cx=540, cy=330, rx=540, ry=215, floor_y=1480, sky=F.GOLD_SKY, sun=(830, 250, 40), clouds=[(300, 210, .5), (640, 330, .32)],
+             puddle=(240, 1780, 110, 22))
+def edge_roots(c):
+    F.root_cel(c, [(-30, 700), (60, 860), (40, 1080), (110, 1300)], w=26, seed=3)
+    F.root_cel(c, [(1110, 820), (1010, 990), (1040, 1200)], w=22, seed=5)
+
 def s12_build(state="rest", parts=("frog", "crowd"), crowd_face="shout"):
-    P, sky_a, rf, ff = set_floor_up(rim_y=400, foot_y=850, seed=12, puddles=[(180, 1130, 150, 22), (240, 1600, 230, 52), (880, 1760, 190, 44), (930, 1240, 110, 18)],
-                                    sun=(200, 250))
-    pf = P["floor"]
-    B.pebbles(pf, (0, 1120, 1080, 1900), 26, seed=3)
-    for (x, y, s_, a) in ((120, 1240, 60, 30), (930, 1180, 48, -50), (700, 1780, 80, 70)):
-        B.dead_leaf(pf, x, y, s_, a)
-    crowd = crowd_row([130, 315, 520, 735, 920, 1010], rf, ppu=40, dy=-8, face=crowd_face) if "crowd" in parts else Plane()
+    F.CEL_LIGHT[0] = (.5, -1.0)
+    back, lip = pit(GEO12)
+    crowd = rim_crowd(GEO12, shut=crowd_face != "shout") if "crowd" in parts else Plane()
+    fl = Plane(); contact(fl, 545, 1425, 380, 46, .5)
     fr = Plane()
-    look_up = state == "look_up"
-    B.frog(fr, "frog1", pose="sit", face="deflated" if look_up else "sleepy", at=(520, 760), ppu=118, yaw=-34, pitch=6,
-           anchor=(0, 1.9, .9), head=(-8, -24, 0) if look_up else (-4, 0, 0), up=.9, back=.7, side=-.3, fill_k=.9,
-           look=(.1, .95) if look_up else (0, .1))
-    yb = frog_box_bottom(fr)
-    contact(pf, 520, yb - 18, 330, 50, .45)
-    if "frog" not in parts: fr = Plane()
-    pf.add(ellipse(520, yb - 14, 360, 30), "#e8c890", alpha=.2, blur=6)
-    fg = Plane(); B.fg_mounds(fg, [(-60, 1900, 330, 170), (1150, 1840, 300, 200), (80, 1650, 120, 60)], seed=12)
-    layers = [(P["sky"], {}), (crowd, dict(blur=.6, haze=.08, haze_col=(.95, .75, .55))), (P["wall"], {}), (pf, {}), (fr, {}), (fg, dict(blur=9))]
-    sun = (230, 300)
-    L = light_up(sun, sky_a, haze=[(380, 520, (.95, .78, .58), .22), (800, 900, (.62, .7, .76), .2)],
-                 motes=dict(box=(0, 300, 1080, 1100), n=40, seed=12, col="#fff0c8", k=.5))
-    L["sat_masks"] = [sat_mask(fr, k=.4)]
-    return layers, L, np.maximum(crowd.a, P["wall"].a), dict(frog=fr, crowd=crowd, wall=P["wall"])
+    if "frog" in parts:
+        up = state == "look_up"
+        cfrog(fr, "frog1", 540, 1010, 560, -18, 8, face="deflated" if up else "sleepy", head=(-6, -22, 0) if up else (-4, 0, 0),
+              look=(.1, .95) if up else (0, .1))
+    front = cel(edge_roots)
+    return [back, crowd, lip, fl, fr, front], dict(frog=fr, crowd=crowd, wall=lip)
+
+
+# ====================================================================== SHOT 13: both frogs on the floor, the row nodding at the rim
+GEO13 = dict(GEO12, floor_y=1080, puddle=(880, 1720, 120, 22))
+def s13_build(crowd_nod=0.0, f1="up", f2="look_rim", parts=("crowd", "f1", "f2")):
+    F.CEL_LIGHT[0] = (.5, -1.0)
+    back, lip = pit(GEO13)
+    crowd = rim_crowd(GEO13, head_p=crowd_nod) if "crowd" in parts else Plane()
+    fl = Plane(); contact(fl, 330, 1385, 240, 34, .5); contact(fl, 800, 1400, 210, 30, .5)
+    p1, p2 = Plane(), Plane()
+    if "f1" in parts:
+        cfrog(p1, "frog1", 330, 1100, 360, -20, 10, face="hopeful", head=(-10, -26, 0) if f1 == "up" else (-10, 10, 0),
+              look=(0, .9) if f1 == "up" else (0, .4))
+    if "f2" in parts:
+        if f2 == "look_rim":
+            cfrog(p2, "frog2", 790, 1150, 320, 22, 10, face="curious", head=(0, -24, 0), look=(0, .9))
+        else:
+            cfrog(p2, "frog2", 790, 1150, 320, 22, 10, face="wide", head=(34, 2, 8), look=(.9, .1))
+    return [back, crowd, lip, fl, p2, p1], dict(crowd=crowd, f1=p1, f2=p2)
+
+
+# ====================================================================== the near wall seen side-on (14, 18, 20)
+def set_side_wall(edge=(300, 220), seed=14, rim_y=180, mud_y=1160, warm=False, print_at=None, drip=False, puddle=None):
+    kw = dict(edge=edge, lip_y=rim_y, floor_y=mud_y, seed=seed, puddle=puddle or (760, mud_y + 420, 150, 28), print_at=print_at)
+    back = cel(lambda c: side_set(c, part="back", **kw)); near = cel(lambda c: side_set(c, part="near", **kw))
+    return dict(back=back, near=near)
+
+
+# ====================================================================== SHOT 14: frog 1 at the top of a weak jump folds and drops
+def s14_build(state="top", parts=("frog",)):
+    P = set_side_wall(edge=(110, 160), seed=14)
+    fr = Plane()
+    if "frog" in parts:
+        if state == "top":
+            j = {n: dict(knee=(s_ * 1.2, 1.0, -2.55), ankle=(s_ * 1.0, .55, -3.4), foot=(s_ * 1.2, .2, -3.0), fdir=(s_ * .3, -.4, .6))
+                 for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog1", pose="leap", face="deflated", at=(555, 760), ppu=150, yaw=70, pitch=2, anchor=(0, 1.4, 0),
+                   joints=j, look=(0, -.4))
+        else:
+            B.frog(fr, "frog1", pose="sit", face="weary", at=(555, 760), ppu=150, yaw=70, pitch=2, anchor=(0, 1.4, 0), head=(0, 14, 0))
+    return [P["back"], fr, P["near"]], dict(frog=fr, near=P["near"])
+
+
+# ====================================================================== SHOT 15: mud level, the hot-bath sink
+GEO15 = dict(cx=540, cy=250, rx=520, ry=170, floor_y=960, sky=F.GOLD_SKY, sun=(300, 220, 40), clouds=[(700, 200, .45)], puddle=(180, 1560, 170, 32))
+def s15_build(state="belly", parts=("frog",)):
+    F.CEL_LIGHT[0] = (-.5, -1.0)
+    back, lip = pit(GEO15)
+    fr = Plane()
+    rings = cel(lambda c: ripple(c, 540, 985, 330, 44))
+    if "frog" in parts:
+        chin = state == "chin"
+        info, cm, frg = B.frog(fr, "frog1", pose="sit", face="warm" if not chin else "sleepy", at=(515, 800 if not chin else 860), ppu=195,
+                               yaw=34, pitch=2, anchor=(0, 1.9, .9), head=(6, -6, 0) if not chin else (6, -14, 0),
+                               lid=.5 if not chin else .62, corners=.8)
+        sink_cel(fr, frg, cm, info["M"], .95 if not chin else 1.55)
+    return [back, lip, rings, fr], dict(frog=fr)
+
+
+# ====================================================================== SHOT 16: from above, the eyes sink, a leaf blanket
+def oak_leaf(pl, x, y, s, ang, col="#d8923a", flip=1.0):
+    over(pl, cel(lambda c: leaf_cel(c, x, y, s, ang, col, flip)))
+
+def s16_build(state="open", leaf=None, parts=("frog",)):
+    F.CEL_LIGHT[0] = (-.3, -1.0)
+    pf = cel(lambda c: (mud_top(c, seed=16, sky_glint=None), ripple(c, 540, 830, 300, 250)))
+    fr = Plane()
+    if "frog" in parts:
+        sunk = state == "sunk"
+        info, cm, frg = B.frog(fr, "frog1", pose="sit", face="calm" if not sunk else "closed", at=(540, 860), ppu=190, yaw=0, pitch=55,
+                               anchor=(0, 1.9, .9), head=(0, -8, 0), look=(0, 0), lid=.3 if not sunk else 1.0)
+        sink_cel(fr, frg, cm, info["M"], 1.75 if not sunk else 2.15)
+    lp = Plane()
+    if leaf is not None: oak_leaf(lp, *leaf)
+    return [pf, fr, lp], dict(frog=fr, leaf=lp)
+
+LEAF16 = (540, 760, 270, 28)          # where the leaf rests: over his head like a blanket
+
+
+# ====================================================================== SHOT 17: frog 2 under the rim, the thank-you wave (A's frame c)
+def flag_joints(level, circle=0.0):
+    """the foot-flag on the near hind leg: 0 rest .. .5 half up .. 1 lifted high beside the head, toes fanned; circle rocks it"""
+    if level <= 0: return None
+    if level < .9:
+        return {"L": dict(knee=(2.0, 1.4, -.8), ankle=(2.6, 1.9, -1.1), foot=(3.1, 2.4, -.8), fdir=(.6, .7, .5), spread=1.5)}
+    rk = math.sin(circle)
+    return {"L": dict(knee=(2.1, 1.6, -.9), ankle=(2.8 + .15 * rk, 2.45, -1.0), foot=(3.35 + .45 * rk, 3.15 - .15 * abs(rk), -.7),
+                      fdir=(.45 + .4 * rk, .85, .45), spread=1.8)}
+
+def s17_build(state="rest", flag=0.0, circle=0.0, crowd_face="shout", parts=("frog", "crowd")):
+    F.CEL_LIGHT[0] = (.5, -1.0)
+    back, lip = pit(GEO12)
+    crowd = rim_crowd(GEO12, shut=crowd_face != "shout") if "crowd" in parts else Plane()
+    fl = Plane(); contact(fl, 570, 1455, 380, 46, .5)
+    fr = Plane()
+    if "frog" in parts:
+        up = state != "rest"
+        cfrog(fr, "frog2", 560, 1010, 560, -14, 8, face=("smile" if flag > 0 else "bright") if up else "hopeful",
+              head=(-4, -14, 0) if up else (-2, -2, 0), joints=flag_joints(flag, circle), look=(-.1, .95) if up else (0, .2),
+              lid=.12, corners=.9)
+    front = cel(edge_roots)
+    return [back, crowd, lip, fl, fr, front], dict(frog=fr, crowd=crowd, wall=lip)
+
+
+# ====================================================================== SHOT 18: the leap and the starfish splat
+def s18_build(state="leap", parts=("frog",)):
+    P = set_side_wall(edge=(520, 430), seed=18, rim_y=150)
+    fr = Plane()
+    if state in ("splat", "peel"):
+        over(P["near"], cel(lambda c: wet_stain(c, 330, 800, 230, col="#b5845a")))
+    if "frog" in parts:
+        if state == "leap":
+            j = {n: dict(knee=(s_ * 1.6, 1.3, -2.3), ankle=(s_ * 1.3, 1.9, -3.1), foot=(s_ * 1.7, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
+                 for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(330, 760), ppu=112, yaw=62, pitch=10, anchor=(0, 1.4, -1.5), joints=j, look=(0, .1))
+        elif state == "crouch":
+            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(300, 760), ppu=108, yaw=70, pitch=4, anchor=(0, 1.3, .7), head=(0, -14, 0), look=(0, .4))
+        else:
+            B.frog(fr, "frog2", pose="splat", face="dazed", at=(330, 760), ppu=118, yaw=0, pitch=72 if state == "splat" else 58,
+                   roll=172, anchor=(0, .6, -.6), head=(-55, 10, -20), look=(-.5, .2), lid=0.0)
+    return [P["back"], P["near"], fr], dict(frog=fr)
+
+
+# ====================================================================== the wall from its foot, looking up (19, 26)
+def set_wall_up(rim_y=230, seed=19, sun=(760, 200, 34), print_at=None, print_col="#a07458"):
+    geo = dict(cx=540, cy=rim_y, rx=520, ry=175, floor_y=2500, sky=F.GOLD_SKY, sun=sun, clouds=[(300, rim_y - 70, .45)], puddle=None, seed=seed)
+    back, lip = pit(geo)
+    if print_at is not None: over(back, cel(lambda c: wet_stain(c, *print_at, col=print_col)))
+    return geo, back, lip
+
+
+# ====================================================================== SHOT 19: he drops back toward us; the print; the bullfrog nods
+def s19_build(c1nod=0.0, parts=("frog", "c1")):
+    F.CEL_LIGHT[0] = (.4, -1.0)
+    geo, back, lip = set_wall_up(rim_y=240, seed=19, print_at=(260, 560, 180, -12))
+    c1 = rim_crowd(geo, spots=[("c1", 96, 250, dict(face="unmoved", look=(0, -1), lid=.4), 0, 6)], head_p=c1nod, vp=-10) if "c1" in parts else Plane()
+    fr = Plane()
+    if "frog" in parts:
+        B.frog(fr, "frog2", pose="splat", face="dazed", at=(540, 820), ppu=112, yaw=38, pitch=-18, anchor=(0, .6, -.5),
+               M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 34, 0), look=(0, 0))
+    return [back, c1, lip, fr], dict(frog=fr, c1=c1, wall=lip)
+
+
+# ====================================================================== SHOT 20: the launch, the skid in the drip, the flip
+def s20_build(state="crouch", parts=("frog",)):
+    P = set_side_wall(edge=(380, 300), seed=20, rim_y=150, mud_y=1150, print_at=(200, 330, 170, 0), puddle=(700, 1580, 220, 40))
+    fr = Plane()
+    if "frog" in parts:
+        if state == "crouch":
+            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(590, 900), ppu=132, yaw=48, pitch=6, anchor=(0, 1.3, .7), look=(0, .5))
+        elif state == "coil":
+            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(590, 925), ppu=132, yaw=48, pitch=6, anchor=(0, 1.3, .7), head=(0, -22, 0), look=(0, .95))
+        elif state == "launch":
+            j = {n: dict(knee=(s_ * 1.05, 1.15, -2.9), ankle=(s_ * 1.2, 1.0, -4.0), foot=(s_ * 1.4, .9, -4.7)) for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(620, 860), ppu=118, yaw=40, pitch=-6, anchor=(0, 1.4, -1.0),
+                   M=((0, 0, 0), B.A()._rot(0, -50, 0), 1.0), head=(0, 24, 0), joints=j, look=(0, .9))
+        elif state == "skid":
+            j = {"R": dict(knee=(-1.6, .2, -2.6), ankle=(-1.4, -.9, -3.0), foot=(-1.9, -1.4, -2.4), fdir=(-.4, -.8, .4))}
+            B.frog(fr, "frog2", pose="leap", face="wide", at=(620, 860), ppu=130, yaw=70, pitch=4, roll=-110, anchor=(0, 1.4, -1.0), joints=j, look=(0, .3))
+        else:
+            B.frog(fr, "frog2", pose="lifted", face="gasp", at=(620, 860), ppu=130, yaw=20, pitch=-10, roll=180, anchor=(0, 1.0, 0), look=(0, .5))
+        if state in ("crouch", "coil"): contact(P["back"], 600, 1170, 260, 34, .5)
+    return [P["back"], P["near"], fr], dict(frog=fr)
+
+
+# ====================================================================== SHOT 21: belly-up in the mud, grinning
+def A_roll():
+    return B.A()._rot(0, 0, 180)
+
+def s21_build(flag=0.0, circle=0.0, parts=("frog",)):
+    F.CEL_LIGHT[0] = (-.3, -1.0)
+    pf = cel(lambda c: (mud_top(c, seed=21, sky_glint=None), ripple(c, 540, 860, 380, 320)))
+    contact(pf, 540, 860, 330, 280, .45)
+    fr = Plane()
+    if "frog" in parts:
+        B.frog(fr, "frog2", pose="splat", face="bright", corners=-1.0, lid=.25, at=(540, 760), ppu=140, yaw=0, pitch=46,
+               anchor=(0, .6, -.5), M=((0, 0, 0), A_roll(), 1.0), head=(0, 82, 0), look=(0, .3))
+    return [pf, fr], dict(frog=fr)
+
+
+# ====================================================================== SHOT 25: the lock-in, pupils to slits
+GEO25 = dict(cx=540, cy=250, rx=520, ry=180, floor_y=1350, sky=F.GOLD_SKY, sun=(300, 230, 40), clouds=[(760, 190, .4)], puddle=(820, 1780, 160, 30))
+def s25_build(slit=0.0):
+    F.CEL_LIGHT[0] = (-.4, -1.0)
+    back, lip = pit(GEO25)
+    crowd = rim_crowd(GEO25, scale=.8)
+    fr = Plane()
+    B.frog(fr, "frog2", pose="lockin", face="lockin", at=(520, 640), ppu=285, yaw=34, pitch=-8, anchor=(0, 2.25, 1.1),
+           head=(0, 10, 0), look=(0, .8), slit=slit)
+    return [back, crowd, lip, fr], dict(frog=fr)
+
+
+# ====================================================================== SHOT 26: three jumps up the wall, each higher
+def s26_build(state="coil", stretch=1.0, parts=("frog",), crowd=False):
+    F.CEL_LIGHT[0] = (-.4, -1.0)
+    geo, back, lip = set_wall_up(rim_y=220, seed=26, sun=(300, 200, 36))
+    cr = rim_crowd(geo, scale=.8) if crowd else Plane()
+    fr = Plane()
+    if "frog" in parts:
+        if state == "coil":
+            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(560, 1000), ppu=130, yaw=42, pitch=-4, anchor=(0, 1.3, .7), head=(0, -14, 0), look=(0, .9))
+        else:
+            j = {n: dict(knee=(s_ * 1.05, 1.15, -3.2 * stretch + .2), ankle=(s_ * .95, 1.05, -4.55 * stretch + .5), foot=(s_ * 1.05, 1.0, -5.3 * stretch + .6))
+                 for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="lockin", at=(540, 900), ppu=115, yaw=48, pitch=-6, anchor=(0, 1.4, -1.2),
+                   M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 22, 0), joints=j, look=(0, .9))
+    return [back, cr, lip, fr], dict(frog=fr, crowd=cr, wall=lip)
+
+
+# ====================================================================== SHOT 27: the rim row on a long lens, heads tracking his arc
+def set_rim_tele(seed=27, lip_y=800):
+    F.CEL_LIGHT[0] = (-.5, -1.0)
+    back = cel(lambda c: F.rim_below_cel(c, lip_y=lip_y, sun=(240, 330, 46), clouds=((700, 220, .7), (260, 120, .45)), part="back", seed=seed))
+    front = cel(lambda c: F.rim_below_cel(c, lip_y=lip_y, part="front", seed=seed))
+    return dict(sky=back, wall=front)
+
+def s27_build(heads="up", parts=("crowd", "c2")):
+    P = set_rim_tele()
+    cr, c2 = Plane(), Plane()
+    hp = {"up": -14, "level": 4}.get(heads, 22)
+    look = {"up": (0, .9), "level": (0, .2)}.get(heads, (0, -.9))
+    if "crowd" in parts:
+        for kind, x, y, ppu, yaw, sac in (("c3", 20, 820, 100, 30, .8), ("c4", 1050, 860, 130, -30, 1.5), ("c1", 540, 800, 112, -4, .55)):
+            B.frog(cr, kind, pose="lounge", face="furious", at=(x, y), ppu=ppu, yaw=yaw, pitch=14, anchor=(0, .5, .2), head=(0, hp, 0), sac=sac, look=look)
+    if "c2" in parts:
+        B.frog(c2, "c2", pose="sit", face="furious", at=(560, 500), ppu=104, yaw=-6, pitch=14, anchor=(0, .3, .2), head=(0, hp, 0), sac=.5, look=look)
+    return [P["sky"], cr, c2, P["wall"]], dict(crowd=cr, c2=c2, wall=P["wall"])
+
+
+# ====================================================================== SHOT 28: his silhouette crosses the sun on the rim line
+def silhouette(pl, fill="#2a1d1f", rim="#ffd070", ink="#1a1012"):
+    """the frog against the sun: a flat near-black shape, a dark ink edge all round, a gold rim line on the sun side (top, back)"""
+    a = pl.a.copy()
+    k = np.ones((5, 5), np.uint8)
+    inner = cv2.erode(a, k, iterations=2)
+    up = np.zeros_like(a); up[9:, :-6] = a[:-9, 6:]                 # alpha one step towards the sun (up and to the right)
+    lit = np.clip(a - up, 0, 1) * (inner > .5)                         # pixels inside the shape whose sun-side neighbour is sky
+    lit = cv2.GaussianBlur(lit, (0, 0), .8)
+    edge = np.clip(a - inner, 0, 1)
+    col = np.array(D.C(fill), np.float32) * (1 - edge[..., None]) + np.array(D.C(ink), np.float32) * edge[..., None]
+    col = col * (1 - lit[..., None]) + np.array(D.C(rim), np.float32) * lit[..., None]
+    pl.rgb[:] = col * a[..., None]
+
+def s28_build(state="head", heads="shout", parts=("frog", "crowd")):
+    F.CEL_LIGHT[0] = (0.0, -1.0)
+    lip_y = 760
+    back = cel(lambda c: F.rim_below_cel(c, lip_y=lip_y, sun=(660, 390, 160), clouds=((200, 200, .6), (900, 300, .45)), part="back", seed=28))
+    wall = cel(lambda c: F.rim_below_cel(c, lip_y=lip_y, part="front", seed=28))
+    cr = Plane()
+    if "crowd" in parts:
+        hp = -32 if heads == "back" else 14
+        for kind, x, yaw in (("c5", 90, 30), ("c3", 250, 16), ("c1", 870, -14), ("c4", 1010, -28)):
+            B.frog(cr, kind, pose="lounge", face="gasp" if heads == "back" else ("unmoved" if heads == "shut" else "furious"),
+                   at=(x, lip_y - 6), ppu=46, yaw=yaw, pitch=-10, anchor=(0, .6, .2), head=(0, hp, 0), sac={"c1": 1.0, "c4": 1.9}.get(kind, .8))
+    fr = Plane()
+    if "frog" in parts:
+        if state == "head":
+            B.frog(fr, "frog2", pose="lockin", face="calm_up", at=(520, 940), ppu=140, yaw=42, pitch=-2, anchor=(0, 2.0, 1.0), head=(0, -26, 0), look=(0, .9))
+        else:
+            j = {n: dict(knee=(s_ * 1.5, 1.3, -2.3), ankle=(s_ * 1.2, 1.9, -3.1), foot=(s_ * 1.5, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
+                 for n, s_ in (("L", 1), ("R", -1))}
+            B.frog(fr, "frog2", pose="leap", face="calm", at=(540, 600), ppu=100, yaw=-80, pitch=-4, anchor=(0, 1.4, -1.2),
+                   joints=j, rim="#ffd070", rim_k=3.2, tint=("#2a1d1f", .96))
+            silhouette(fr)
+    return [back, cr, wall, fr], dict(frog=fr, crowd=cr, wall=wall)
+
+
+# ====================================================================== SHOT 29: he lands on the rim and goes dead still
+def set_rim_eye(seed=29):
+    return cel(lambda c: forest_rim(c, seed=seed))
+
+def s29_build(state="still", parts=("frog", "c1", "c4"), look="up"):
+    dn = look == "down"
+    g = set_rim_eye()
+    pc, fr = Plane(), Plane()
+    if "c1" in parts:
+        B.frog(pc, "c1", pose="lounge", face="gasp", at=(265, 810), ppu=44, yaw=34, pitch=4, anchor=(0, 1.2, .4),
+               head=(-20, -30, 0) if not dn else (14, 4, 0), sac=1.0, look=(-.3, .9) if not dn else (.9, -.3))
+        contact(g, 250, frog_box_bottom(pc) - 24, 230, 34, .5)
+    if "c4" in parts:
+        ic4, _, _ = B.frog(pc, "c4", pose="sit", face="gasp", at=(870, 840), ppu=100, yaw=-30, pitch=4, anchor=(0, 1.2, .4),
+                           head=(20, -30, 0) if not dn else (-14, 4, 0), sac=1.9, look=(.3, .9) if not dn else (-.9, -.3))
+        contact(g, 870, frog_box_bottom(pc) - 16, 130, 24, .5)
+    if "frog" in parts:
+        if state == "drop":
+            B.frog(fr, "frog2", pose="lifted", face="calm", at=(540, 760), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.2, .4), lid=.3)
+        elif state == "land":
+            B.frog(fr, "frog2", pose="lockin", face="calm", at=(540, 820), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.2, .4), lid=.3)
+        else:
+            B.frog(fr, "frog2", pose="sit", face="calm_up", at=(540, 760), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.9, .9),
+                   head=(-6, -16, 0), lid=.5, look=(.1, .3))
+        if state == "still": contact(g, 540, frog_box_bottom(fr) - 22, 280, 36, .5)
+    return [g, pc, fr], dict(frog=fr, crowd=pc)
+
+SETDEPS = (pit, rim_crowd, cfrog, side_set, mud_top, ripple, sink_cel, wet_stain, contact, cel, over, edge_roots, frog_box_bottom)
+
 
 def s12(c, f, st):
     d = cur(st, "frog1", "crouch_34R")
@@ -253,39 +705,11 @@ def s12(c, f, st):
     with cam(c, st):
         put(c, k["plate"])
         put(c, k["cr_open" if jaw > .35 or (f // 9) % 2 == 0 else "cr_shut"])
-        put_k(c, k["fr_up" if d == "look_up" else "fr_rest"], 1.0, 520, 860, dy=a.get("dy", 0.0), ky=br)
+        put_k(c, k["fr_up" if d == "look_up" else "fr_rest"], 1.0, 540, 1580, dy=a.get("dy", 0.0), ky=br)
     motes(c, f, (0, 280, 1080, 1100), n=12, seed=12, src=(230, 300))
 
 
 # ====================================================================== SHOT 13: high from the far rim; frog 1 nods with the row
-def s13_build(crowd_nod=0.0, f1="up", f2="look_rim", parts=("crowd", "f1", "f2")):
-    P, sky_a, rf, ff = set_floor_up(rim_y=390, bow=-70, foot_y=650, fbow=-90, seed=13, roots_n=10, sun=(300, 120),
-                                    puddles=[(160, 1180, 170, 40), (870, 1400, 190, 50), (520, 1700, 240, 60), (930, 1010, 90, 18)])
-    pf = P["floor"]; B.pebbles(pf, (0, 700, 1080, 1900), 34, seed=13, yscale=.75)
-    for (x, y, s_, a) in ((200, 860, 44, 20), (980, 1200, 50, -60), (330, 1520, 70, 120), (800, 1820, 76, 40)):
-        B.dead_leaf(pf, x, y, s_, a)
-    crowd = Plane()
-    if "crowd" in parts:
-        crowd = crowd_row([110, 290, 470, 660, 850, 1000], rf, ppu=40, pitch=-6, dy=6, head=(0, 18, 0), nod=crowd_nod,
-                          yaws=[25, 12, 4, -6, -14, -24])
-    p1, p2 = Plane(), Plane()
-    if "f1" in parts:
-        hd = (-10, -30, 0) if f1 == "up" else (-10, 6, 0)
-        B.frog(p1, "frog1", pose="sit", face="hopeful", at=(460, 820), ppu=90, yaw=-24, pitch=42, anchor=(0, 1.9, .9),
-               head=hd, up=.6, back=.5, fill_k=.9, look=(0, .9) if f1 == "up" else (0, .5))
-        contact(pf, 470, frog_box_bottom(p1) - 30, 230, 60, .5)
-    if "f2" in parts:
-        if f2 == "look_rim":
-            B.frog(p2, "frog2", pose="sit", face="curious", at=(770, 900), ppu=78, yaw=40, pitch=42, anchor=(0, 1.9, .9),
-                   head=(0, -26, 0), up=.6, back=.5, fill_k=.9, look=(0, .9))
-        else:
-            B.frog(p2, "frog2", pose="sit", face="wide", at=(770, 900), ppu=78, yaw=40, pitch=42, anchor=(0, 1.9, .9),
-                   head=(38, 4, 10), up=.6, back=.5, fill_k=.9, look=(.9, .1))
-        contact(pf, 770, frog_box_bottom(p2) - 26, 200, 50, .5)
-    layers = [(P["sky"], {}), (P["wall"], {}), (crowd, dict(blur=.4)), (pf, {}), (p1, {}), (p2, {})]
-    L = light_up((300, 60), sky_a, rays_k=.35, haze=[(560, 680, (.7, .74, .78), .2)], motes=dict(box=(0, 300, 1080, 1300), n=40, seed=13, k=.4))
-    L["sat_masks"] = [sat_mask(p1, p2, crowd, k=.4)]
-    return layers, L, np.maximum(crowd.a, P["wall"].a), dict(crowd=crowd, f1=p1, f2=p2)
 
 def s13(c, f, st):
     jobs = [(dict(), {"plate_full": "full"}), (dict(parts=()), {"plate": "full"}),
@@ -303,64 +727,9 @@ def s13(c, f, st):
     motes(c, f, (0, 300, 1080, 1200), n=10, seed=13)
 
 # ====================================================================== the near wall seen side-on (14, 18, 20)
-def set_side_wall(edge=(300, 220), seed=14, rim_y=180, mud_y=1160, warm=False, print_at=None, drip=False, puddle=None):
-    """the far pit behind (soft), the near wall panel on the left (x < edge at the top .. edge at the bottom), the mud"""
-    P, sky_a, rf, ff = set_floor_up(rim_y=rim_y, bow=120, foot_y=mud_y - 120, fbow=40, seed=seed, roots_n=8, sun=(150, 60),
-                                    stops=[(0, "#b08a5a"), (.4, "#8a7458"), (1, "#5e6a6a")],
-                                    puddles=[(760, mud_y + 140, 170, 26), (980, mud_y + 420, 140, 34)])
-    far = P["wall"]; pf = P["floor"]
-    B.pebbles(pf, (300, mud_y, 1080, 1900), 22, seed=seed)
-    near = Plane()
-    xt, xb = edge
-    r0 = np.random.default_rng(seed + 1)
-    edge_pts = [(lerp(xt, xb, t) + 38 * math.sin(t * 9 + seed) + r0.uniform(-14, 14), -60 + t * 2050) for t in np.linspace(0, 1, 26)]
-    shape = D.spline([(-80, -60)] + edge_pts + [(-80, 1990)], t=.8)
-    a = rast(shape).full()
-    v = np.clip(YY / H, 0, 1)
-    xu = np.clip(XX / max(1, xt), 0, 1)
-    B.earth(near, a, v * .8 + .1, xu, stops=B.WALL_WARM if warm else B.WALL, seed=seed + 20, strata=6, stones=40, scale=1.6, wet=.8)
-    # the lit edge of the wall (the face toward the light)
-    # form: the wall bulges toward us (dark at the back, a lit lip at the edge facing the light) + a warm rim and the ink
-    dx = np.clip(XX / np.maximum(1, xt), 0, 1)
-    near.multiply(rast(shape), (.7, .66, .66), alpha=1.0)
-    near.rgb *= (.75 + .45 * dx[..., None]) ** 1.0 * np.where(a[..., None] > 0, 1, 1)
-    near.stroke(edge_pts, 30, 30, col="#e8b070", alpha=.45, taper=(0, 0), clip=a)
-    near.ink(D.spline(edge_pts, closed=False), 7, col=(.2, .15, .12), alpha=.8)
-    for (x, y) in edge_pts[2:-2:3]:             # moss clumps and grass on the ledges of the edge
-        B.grass_lip(near, lambda q, y=y: y, x0=x - 50, x1=x + 30, n=12, h=(14, 34), seed=int(y), sun_x=0)
-    r = np.random.default_rng(seed)
-    B.roots(near, [(r.uniform(20, xt), r.uniform(60, 900), r.uniform(80, 200)) for _ in range(6)], w=12, seed=seed + 3)
-    if print_at is not None:
-        B.wet_print(near, *print_at, seed=seed)
-    if drip and print_at is not None:
-        x, y, s_ = print_at[:3]
-        for k_ in range(3):
-            xx = x + (k_ - 1) * s_ * .25
-            near.multiply(D.taper_poly([(xx, y + s_ * .5), (xx + 6, y + s_ * 1.5), (xx + 20, mud_y + 40)], 16, 8, (0, .05)), (.45, .4, .38), alpha=.9)
-            near.add(D.taper_poly([(xx - 3, y + s_ * .5), (xx + 3, y + s_ * 1.5), (xx + 17, mud_y + 40)], 4, 3, (0, .05)), "#ffe0b0", alpha=.5)
-    if puddle is not None:
-        B.mud(pf, np.zeros((H, W), np.float32), mud_y, puddles=[puddle])
-    return dict(sky=P["sky"], far=far, floor=pf, near=near), sky_a
 
 
 # ====================================================================== SHOT 14: frog 1 at the top of a weak jump folds and drops
-def s14_build(state="top", parts=("frog",)):
-    P, sky_a = set_side_wall(edge=(110, 160), seed=14)
-    fr = Plane()
-    if "frog" in parts:
-        if state == "top":
-            j = {n: dict(knee=(s_ * 1.2, 1.0, -2.55), ankle=(s_ * 1.0, .55, -3.4), foot=(s_ * 1.2, .2, -3.0), fdir=(s_ * .3, -.4, .6))
-                 for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog1", pose="leap", face="deflated", at=(555, 760), ppu=150, yaw=70, pitch=2, anchor=(0, 1.4, 0),
-                   joints=j, up=.8, back=.6, fill_k=.9, look=(0, -.4))
-        else:
-            B.frog(fr, "frog1", pose="sit", face="weary", at=(555, 760), ppu=150, yaw=70, pitch=2, anchor=(0, 1.4, 0),
-                   head=(0, 14, 0), up=.8, back=.6, fill_k=.9)
-    layers = [(P["sky"], dict(blur=2)), (P["far"], dict(blur=2.5, haze=.25, haze_col=(.8, .76, .7))), (P["floor"], dict(blur=1.5)),
-              (fr, {}), (P["near"], {})]
-    L = light_up((150, 40), sky_a, rays_k=.45, haze=[(200, 500, (.96, .8, .6), .18)], motes=dict(box=(250, 100, 1080, 1100), n=40, seed=14, k=.45))
-    L["sat_masks"] = [sat_mask(fr, k=.4)]
-    return layers, L, P["near"].a, dict(frog=fr, near=P["near"])
 
 def s14(c, f, st):
     jobs = [(dict(), {"full_top": "full", "top": ("frog", ("near",))}), (dict(parts=()), {"plate": "full"}),
@@ -383,28 +752,6 @@ def s14(c, f, st):
     motes(c, f, (260, 100, 1080, 1100), n=12, seed=14, src=(150, 40))
 
 # ====================================================================== SHOT 15: mud-level, the hot-bath sink
-def s15_build(state="belly", parts=("frog",)):
-    P, sky_a, rf, ff = set_floor_up(rim_y=330, bow=200, foot_y=960, fbow=20, seed=15, roots_n=8, sun=(260, 160),
-                                    puddles=[(160, 1500, 200, 40), (900, 1700, 200, 46)])
-    pf = P["floor"]
-    for (x, y, s_, a) in ((90, 1180, 50, 40), (960, 1260, 56, -30), (620, 1820, 80, 10)):
-        B.dead_leaf(pf, x, y, s_, a)
-    B.pebbles(pf, (0, 1000, 1080, 1900), 18, seed=15)
-    fr = Plane()
-    if "frog" in parts:
-        chin = state == "chin"
-        info, cm, frg = B.frog(fr, "frog1", pose="sit", face="warm" if not chin else "sleepy", at=(515, 800 if not chin else 860), ppu=195,
-                               yaw=34, pitch=2, anchor=(0, 1.9, .9), head=(6, -6, 0) if not chin else (6, -14, 0), up=.9, back=.6,
-                               fill_k=.95, lid=.5 if not chin else .62, corners=.8)
-        B.sink(fr, frg, cm, info["M"], .95 if not chin else 1.55)
-        # rings in the mud round him
-        for k_, (rx, ry) in enumerate(((330, 44), (420, 58), (520, 72))):
-            pf.ink(ellipse(540, 960 + k_ * 10, rx, ry), 3, col="#c8c0a8", alpha=.35 - k_ * .08)
-        contact(pf, 540, 965, 300, 30, .55)
-    layers = [(P["sky"], {}), (P["wall"], dict(blur=1.0)), (pf, {}), (fr, {})]
-    L = light_up((260, 170), sky_a, rays_k=.4, haze=[(880, 1000, (.72, .76, .8), .25)], motes=dict(box=(0, 300, 1080, 950), n=30, seed=15, k=.4))
-    L["sat_masks"] = [sat_mask(fr, k=.4)]
-    return layers, L, P["wall"].a, dict(frog=fr)
 
 def s15(c, f, st):
     jobs = [(dict(state="belly"), {"belly": "full"}), (dict(state="chin"), {"chin": "full"})]
@@ -426,58 +773,8 @@ def s15(c, f, st):
     motes(c, f, (0, 300, 1080, 950), n=10, seed=15, src=(260, 170))
 
 # ====================================================================== SHOT 16: top-down macro, the eyes sink, a leaf blanket
-def oak_leaf(pl, x, y, s, ang, col="#c88a3a", flip=1.0):
-    """the oak leaf (lobed, midrib, veins), seen flat; flip < 1 squashes it across (tumbling)"""
-    lobes = 5; pts = []
-    for i in range(60):
-        t = i / 60
-        yy = -1 + 2 * t
-        wdt = .48 * math.sin(math.pi * min(1, t * 1.05)) ** .8 * (1 + .28 * abs(math.sin(t * math.pi * lobes)))
-        pts.append((wdt * flip, yy))
-    pts = pts + [(-px, py) for px, py in pts[::-1]]
-    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    P_ = [(x + (px * ca - py * sa) * s, y + (px * sa + py * ca) * s) for px, py in pts]
-    form(pl, D.spline(P_[::2]), col, light=(-.4, -.6, .6), ink=max(3, s * .04), ink_col=(.22, .13, .07), grad=.55, core=.2,
-         rim="#ffe0a0", rim_k=.5, rim_dir=(-.4, -1, 0))
-    tip = (x - sa * s * -1.0, y + ca * s * -1.0)
-    base = (x + sa * s * 1.0, y - ca * s * 1.0)
-    stem = (x + sa * s * 1.25, y - ca * s * 1.25)
-    pl.stroke([stem, base, (x, y), tip], max(3, s * .045), max(1.5, s * .02), col="#7a4a1e", taper=(0, .4))
-    for k in range(4):
-        u = -.6 + k * .38
-        cx, cy = x - sa * s * u * -1 * -1, y + ca * s * u
-        for sd in (-1, 1):
-            ex = cx + (ca * .34 * sd * flip - sa * .18) * s; ey = cy + (sa * .34 * sd * flip + ca * .18) * s
-            pl.stroke([(cx, cy), (ex, ey)], max(1.5, s * .02), 1, col="#8a5a26", alpha=.7, taper=(0, .5))
 
-def s16_build(state="open", leaf=None, parts=("frog",)):
-    pf = Plane(); full = np.ones((H, W), np.float32)
-    B.mud(pf, full, 0, seed=16, top_down=True, stops=[(0, "#8c969c"), (.5, "#646e76"), (1, "#4c545e")])
-    # the sky slit mirrored in the wet mud at the top of the frame
-    pf.add(D.path_union(ellipse(560, 330, 640, 120)), "#e8d0a0", alpha=.55, blur=50)
-    pf.add(ellipse(500, 300, 360, 46), "#fff0c8", alpha=.35, blur=24)
-    B.pebbles(pf, (0, 1100, 1080, 1900), 16, seed=16, yscale=.85)
-    for (x, y, s_, a) in ((150, 1500, 60, 30), (950, 1300, 52, -70)):
-        B.dead_leaf(pf, x, y, s_, a)
-    for k_, rr in enumerate((330, 400, 470)):
-        pf.ink(ellipse(540, 830, rr, rr * .9), 3, col="#c8c4b0", alpha=.3 - k_ * .07)
-    fr = Plane()
-    if "frog" in parts:
-        sunk = state == "sunk"
-        info, cm, frg = B.frog(fr, "frog1", pose="sit", face="calm" if not sunk else "closed", at=(540, 860), ppu=190, yaw=0, pitch=55,
-                               anchor=(0, 1.9, .9), head=(0, -8, 0), up=1.0, back=.3, side=-.2, fill_k=.9, look=(0, 0), lid=.3 if not sunk else 1.0)
-        B.sink(fr, frg, cm, info["M"], 1.75 if not sunk else 2.15)
-        contact(pf, 540, 830, 230, 200, .6)
-    lp = Plane()
-    if leaf is not None:
-        oak_leaf(lp, *leaf)
-    layers = [(pf, {}), (fr, {}), (lp, {})]
-    L = dict(glow=[(520, 300, 600, (.9, .85, .7), .25, 1.6)], haze=[], bloom=(.85, .25, (1, .88, .7)), vig=.18, sat=1.0,
-             motes=dict(box=(0, 200, 1080, 1300), n=25, seed=16, col="#e8f0ff", k=.35))
-    L["sat_masks"] = [sat_mask(fr, lp, k=.4)]
-    return layers, L, None, dict(frog=fr, leaf=lp)
 
-LEAF16 = (540, 760, 270, 28)          # where the leaf rests: over his head like a blanket
 def s16(c, f, st):
     jobs = [(dict(state="open"), {"open": "full"}), (dict(state="sunk"), {"sunk": "full"}),
             (dict(state="sunk", parts=(), leaf=LEAF16), {"leaf_flat": ("leaf", None)}),
@@ -499,39 +796,7 @@ def s16(c, f, st):
             put_k(c, k[pic], 1.0, 540, 760, dx=lf.get("dx", 0.0), dy=lf.get("dy", 0.0), rot=lf.get("rot_add", 0.0))
 
 # ====================================================================== SHOT 17: frog 2 in a shaft of sun, the thank-you wave
-def flag_joints(level, circle=0.0):
-    """the foot-flag on the near (right) hind leg: 0 rest .. .5 half out .. 1 straight out sideways, circle turns the foot"""
-    if level <= 0: return None
-    if level < .9:
-        return {"L": dict(knee=(2.0, 1.4, -.8), ankle=(2.6, 1.9, -1.1), foot=(3.1, 2.4, -.8), fdir=(.6, .7, .5), spread=1.5)}
-    rk = math.sin(circle)          # the rock: the raised foot tips out and back
-    return {"L": dict(knee=(2.1, 1.6, -.9), ankle=(2.8 + .15 * rk, 2.45, -1.0), foot=(3.35 + .45 * rk, 3.15 - .15 * abs(rk), -.7),
-                      fdir=(.45 + .4 * rk, .85, .45), spread=1.8)}
 
-def s17_build(state="rest", flag=0.0, circle=0.0, crowd_face="shout", parts=("frog", "crowd")):
-    P, sky_a, rf, ff = set_floor_up(rim_y=400, foot_y=850, seed=17, puddles=[(200, 1180, 150, 22), (240, 1640, 230, 52), (900, 1780, 170, 40)],
-                                    sun=(200, 250), shaft=(240, 260, 600, 520), stops=B.WALL_WARM)
-    pf = P["floor"]; B.pebbles(pf, (0, 1120, 1080, 1900), 24, seed=17)
-    pf.add(poly([(260, 800), (900, 800), (1100, 1300), (100, 1300)]), "#ffc870", alpha=.35, blur=60)
-    crowd = Plane()
-    if "crowd" in parts:
-        crowd = crowd_row([130, 315, 520, 735, 920, 1010], rf, ppu=40, dy=-8, face=crowd_face)
-    fr = Plane()
-    if "frog" in parts:
-        up = state != "rest"
-        B.frog(fr, "frog2", pose="sit", face=("smile" if flag > 0 else "bright") if up else "hopeful", at=(560, 760), ppu=132, yaw=-34, pitch=6,
-               anchor=(0, 1.9, .9), head=(-6, -22, 0) if up else (-4, -4, 0), joints=flag_joints(flag, circle), up=.9, back=.6, side=-.35,
-               fill_k=1.0, rim="#ffe0a0", rim_k=1.4, look=(.1, .9) if up else (0, .2))
-        contact(pf, 560, frog_box_bottom(fr) - 22, 340, 50, .45)
-    fg = Plane(); B.fg_mounds(fg, [(-60, 1900, 330, 170), (1150, 1860, 300, 200)], seed=17)
-    layers = [(P["sky"], {}), (crowd, dict(blur=.6)), (P["wall"], {}), (pf, {}), (fr, {}), (fg, dict(blur=9))]
-    sun = (230, 300)
-    shaft = np.clip(rast(poly([(110, 300), (370, 300), (860, 1300), (340, 1300)])).full(), 0, 1)
-    L = light_up(sun, sky_a, rays_k=.55, haze=[(380, 520, (1, .8, .55), .25)], motes=dict(box=(200, 300, 900, 1200), n=60, seed=17, col="#ffe8b0", k=.7))
-    L["glow"].append((560, 700, 520, (1, .72, .38), .35, 1.4))
-    L["rays"] = dict(mask=np.maximum(sky_a, shaft * .25), src=sun, k=.55, length=.8, tint=(1, .78, .5))
-    L["sat_masks"] = [sat_mask(fr, k=.6)]
-    return layers, L, np.maximum(crowd.a, P["wall"].a), dict(frog=fr, crowd=crowd, wall=P["wall"])
 
 WAVE17 = 1723
 def flag_pic(a, flag):
@@ -572,29 +837,6 @@ def s17(c, f, st):
     motes(c, f, (220, 300, 900, 1200), n=18, seed=17, col=(1, .9, .6), alpha=.7, src=(560, 700))
 
 # ====================================================================== SHOT 18: the leap and the starfish splat
-def s18_build(state="leap", parts=("frog",)):
-    P, sky_a = set_side_wall(edge=(520, 430), seed=18, warm=True, rim_y=150)
-    fr = Plane()
-    if "frog" in parts:
-        if state == "leap":
-            j = {n: dict(knee=(s_ * 1.6, 1.3, -2.3), ankle=(s_ * 1.3, 1.9, -3.1), foot=(s_ * 1.7, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
-                 for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog2", pose="leap", face="lockin", at=(330, 760), ppu=112, yaw=62, pitch=10, anchor=(0, 1.4, -1.5), joints=j,
-                   up=.8, back=.7, fill_k=1.0, rim_k=1.4, look=(0, .1))
-        elif state == "crouch":         # crouched at the wall foot, profile left, eyes on the wall (placed by the beats' dx 380, dy 180)
-            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(300, 760), ppu=108, yaw=70, pitch=4, anchor=(0, 1.3, .7),
-                   head=(0, -14, 0), up=.8, back=.7, fill_k=1.0, rim_k=1.4, look=(0, .4))
-        else:
-            # flat on the wall: the splat pose seen square on its back, head turned to us, cheek squashed; peel = belly lifting off
-            B.frog(fr, "frog2", pose="splat", face="dazed", at=(330, 760), ppu=118, yaw=0, pitch=72 if state == "splat" else 58,
-                   roll=172, anchor=(0, .6, -.6), head=(-55, 10, -20), up=.8, back=.4, fill_k=1.0, rim_k=1.2, look=(-.5, .2), lid=0.0)
-    if state in ("splat", "peel"):
-        P["near"].multiply(B.ellipse(330, 800, 300, 260), (.72, .64, .6), blur=30)      # the soaked shadow round him
-    layers = [(P["sky"], dict(blur=2)), (P["far"], dict(blur=2.5, haze=.25, haze_col=(.85, .75, .6))), (P["floor"], dict(blur=1.5)),
-              (P["near"], {}), (fr, {})]
-    L = light_up((140, 40), sky_a, rays_k=.5, haze=[(150, 450, (1, .82, .58), .2)], motes=dict(box=(500, 100, 1080, 1100), n=40, seed=18, k=.5))
-    L["sat_masks"] = [sat_mask(fr, k=.6)]
-    return layers, L, P["near"].a, dict(frog=fr)
 
 SPLAT18 = (330, 760)
 def s18(c, f, st):
@@ -615,31 +857,9 @@ def s18(c, f, st):
             put(c, k["peel" if d == "splat_peel" else "splat_fr"], dx=dx, dy=dy)
 
 # ====================================================================== the wall from its foot, looking up (19, 26, 28)
-def set_wall_up(rim_y=300, bow=160, seed=19, sky_cols=("#f8dc98", "#f6bc66", "#ec9a5a"), stops=None, print_at=None, sun=(300, 150)):
-    P, sky_a, rf, ff = set_floor_up(rim_y=rim_y, bow=bow, foot_y=2400, fbow=0, seed=seed, mud_on=False, sky_cols=sky_cols,
-                                    stops=stops or B.WALL_WARM, roots_n=16, sun=sun, wall_v_pow=.55)
-    if print_at is not None: B.wet_print(P["wall"], *print_at, seed=seed)
-    # warm bounce off the wet pit floor behind the camera: the foot of the wall is never a black hole
-    P["wall"].add(ellipse(540, 1820, 1000, 520), "#e0a46a", alpha=.6, blur=140, clip=P["wall"].a)
-    P["wall"].add(ellipse(300, 1500, 500, 260), "#e8b880", alpha=.18, blur=90, clip=P["wall"].a)
-    return P, sky_a, rf
 
 
 # ====================================================================== SHOT 19: he drops back toward us; the print; the bullfrog nods
-def s19_build(c1nod=0.0, parts=("frog", "c1")):
-    P, sky_a, rf = set_wall_up(rim_y=330, seed=19, print_at=(250, 470, 170, -12))
-    c1 = Plane(); fr = Plane()
-    if "c1" in parts:
-        B.frog(c1, "c1", pose="lounge", face="unmoved", at=(560, float(rf(560)) - 8), ppu=84, yaw=-4, pitch=-48, anchor=(0, .7, .9),
-               head=(0, 26 + c1nod, 0), up=.4, back=1.0, fill_k=.6, rim_k=1.5, tint=("#8a6a70", .15), look=(0, -.9))
-    if "frog" in parts:
-        B.frog(fr, "frog2", pose="splat", face="dazed", at=(540, 820), ppu=112, yaw=38, pitch=-18, anchor=(0, .6, -.5),
-               M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 34, 0), up=.7, back=.6, fill_k=.75, rim="#ffd27a", rim_k=1.8,
-               look=(0, 0))
-    layers = [(P["sky"], {}), (c1, dict(blur=.5)), (P["wall"], {}), (fr, {})]
-    L = light_up((380, 160), sky_a, rays_k=.5, haze=[(260, 420, (1, .82, .6), .22)], motes=dict(box=(0, 300, 1080, 1500), n=40, seed=19, k=.5))
-    L["sat_masks"] = [sat_mask(fr, c1, k=.6)]
-    return layers, L, np.maximum(c1.a, P["wall"].a), dict(frog=fr, c1=c1, wall=P["wall"])
 
 def s19(c, f, st):
     jobs = [(dict(), {"full": "full", "frog": ("frog", None)}), (dict(parts=()), {"plate": "full"}),
@@ -655,34 +875,6 @@ def s19(c, f, st):
     motes(c, f, (0, 300, 1080, 1500), n=12, seed=19)
 
 # ====================================================================== SHOT 20: the launch, the skid in the drip, the flip
-def s20_build(state="crouch", parts=("frog",)):
-    P, sky_a = set_side_wall(edge=(380, 300), seed=20, warm=True, rim_y=150, mud_y=1150, print_at=(200, 330, 170, 0), drip=True,
-                             puddle=(330, 1215, 260, 50))
-    fr = Plane()
-    if "frog" in parts:
-        if state == "crouch":
-            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(590, 900), ppu=132, yaw=48, pitch=6, anchor=(0, 1.3, .7),
-                   up=.8, back=.6, fill_k=1.0, rim_k=1.4, look=(0, .5))
-        elif state == "coil":        # coiled deep: haunches up, chin up, eyes on the top of the wall
-            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(590, 925), ppu=132, yaw=48, pitch=6, anchor=(0, 1.3, .7),
-                   head=(0, -22, 0), up=.8, back=.6, fill_k=1.0, rim_k=1.4, look=(0, .95))
-        elif state == "launch":       # leaving the puddle up the wall: stretched, face to us three-quarter
-            j = {n: dict(knee=(s_ * 1.05, 1.15, -2.9), ankle=(s_ * 1.2, 1.0, -4.0), foot=(s_ * 1.4, .9, -4.7)) for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog2", pose="leap", face="lockin", at=(620, 860), ppu=118, yaw=40, pitch=-6, anchor=(0, 1.4, -1.0),
-                   M=((0, 0, 0), B.A()._rot(0, -50, 0), 1.0), head=(0, 24, 0), joints=j, up=.8, back=.6, fill_k=.9, rim="#ffd27a",
-                   rim_k=1.6, look=(0, .9))
-        elif state == "skid":
-            j = {"R": dict(knee=(-1.6, .2, -2.6), ankle=(-1.4, -.9, -3.0), foot=(-1.9, -1.4, -2.4), fdir=(-.4, -.8, .4))}
-            B.frog(fr, "frog2", pose="leap", face="wide", at=(620, 860), ppu=130, yaw=70, pitch=4, roll=-110, anchor=(0, 1.4, -1.0),
-                   joints=j, up=.8, back=.6, fill_k=1.0, rim_k=1.4, look=(0, .3))
-        else:
-            B.frog(fr, "frog2", pose="lifted", face="gasp", at=(620, 860), ppu=130, yaw=20, pitch=-10, roll=180, anchor=(0, 1.0, 0),
-                   paddle=.6 if False else 0.0, up=.8, back=.6, fill_k=1.0, rim_k=1.4, look=(0, .5))
-    layers = [(P["sky"], dict(blur=2)), (P["far"], dict(blur=2.5, haze=.25, haze_col=(.85, .75, .6))), (P["floor"], dict(blur=1.0)),
-              (P["near"], {}), (fr, {})]
-    L = light_up((140, 40), sky_a, rays_k=.5, haze=[(150, 450, (1, .82, .58), .2)], motes=dict(box=(380, 100, 1080, 1100), n=40, seed=20, k=.5))
-    L["sat_masks"] = [sat_mask(fr, k=.6)]
-    return layers, L, P["near"].a, dict(frog=fr)
 
 S20 = dict(coil=1948, leave=1953, slip=2010, land=2056, down=2080)     # keyed to the words: jumped 1953, slipped 2010, landed 2056
 def s20(c, f, st):
@@ -698,15 +890,15 @@ def s20(c, f, st):
             put(c, k["plate"])
             if f < T["slip"]:            # up the wall in 22 f, then clinging high by the print, still creeping up
                 u = min(1.0, (f - T["leave"]) / 22.0)
-                y = -330 * ease_out(u) - 20 * max(0.0, (f - T["leave"] - 22) / (T["slip"] - T["leave"] - 22))
+                y = -110 * ease_out(u) - 20 * max(0.0, (f - T["leave"] - 22) / (T["slip"] - T["leave"] - 22))
                 put_k(c, k["launch"], 1.0, 620, 860, dy=y)
             elif f < T["land"]:          # the foot skids out in the drip: he pops off and back, tipping, then drops
                 u = (f - T["slip"]) / float(T["land"] - T["slip"])
-                dx = 90 * ease_out(min(1, u * 2)); dy = -350 - 70 * math.sin(min(1, u * 1.6) * math.pi / 2) + 160 * max(0, u - .6) / .4
+                dx = 90 * ease_out(min(1, u * 2)); dy = -130 - 50 * math.sin(min(1, u * 1.6) * math.pi / 2) + 50 * max(0, u - .6) / .4   # lowered 220: the stretched skid kept his face in frame
                 put_k(c, k["skid"], 1.0, 620, 860, dx=dx, dy=dy, rot=-12 * u)
             else:                        # the flip: half a turn on the way down, lands belly-up in the puddle on frame 2080, settles
                 u = min(1.0, (f - T["land"]) / float(T["down"] - T["land"]))
-                y = lerp(-250, 40, u * u); rot = 160 * (1 - u)
+                y = lerp(-130, 40, u * u); rot = 160 * (1 - u)
                 if f >= T["down"]:
                     tt = f - T["down"]; y = 40 - 18 * math.exp(-tt / 4.0) * abs(math.sin(tt * .7))
                 put_k(c, k["flip"], 1.0, 620, 860, dx=90 * (1 - u * .5), dy=y, rot=rot)
@@ -719,35 +911,7 @@ def s20(c, f, st):
 
 
 # ====================================================================== SHOT 21: belly-up in the mud, the upside-down wave
-def s21_build(flag=0.0, circle=0.0, parts=("frog",)):
-    pf = Plane(); full = np.ones((H, W), np.float32)
-    B.mud(pf, full, 0, seed=21, top_down=True, stops=[(0, "#9a8e78"), (.5, "#76705e"), (1, "#5c5648")])
-    pf.add(ellipse(540, 230, 700, 150), "#ffd890", alpha=.5, blur=60)          # the sky behind the camera's top edge, mirrored
-    for k_, rr in enumerate((360, 430, 500)):
-        pf.ink(ellipse(540, 860, rr, rr * .85), 4, col="#e8d8b0", alpha=.35 - k_ * .08)
-    B.pebbles(pf, (0, 1180, 1080, 1900), 16, seed=21, yscale=.85)
-    for (x, y, s_, a) in ((150, 380, 54, 20), (930, 1500, 60, -60), (160, 1640, 66, 100)):
-        B.dead_leaf(pf, x, y, s_, a)
-    fr = Plane()
-    if "frog" in parts:
-        j = None
-        if flag > 0:
-            lvl = flag; ca, sa = math.cos(circle), math.sin(circle)
-            j = {"L": dict(knee=(2.4, .6 + .3 * lvl, -1.4), ankle=(3.2 + .5 * lvl, .9 + .4 * lvl + .2 * sa, -1.9 + .3 * ca),
-                           foot=(3.9 + .7 * lvl, 1.2 + .5 * lvl + .3 * sa, -1.7 + .35 * ca), fdir=(.9, .3 + .2 * sa, .2 * ca), spread=1.45)}
-        info, cm, frg = B.frog(fr, "frog2", pose="splat", face="bright", corners=-1.0, lid=.25, at=(540, 760), ppu=140, yaw=0, pitch=46,
-                               anchor=(0, .6, -.5), M=((0, 0, 0), A_roll(), 1.0), head=(0, 82, 0), joints=j, up=.6, back=0.2, side=-.2,
-                               fill_k=.6, rim="#ffd27a", rim_k=1.6, look=(0, .3), tint=("#c0a080", .15))
-    contact(pf, 540, 860, 330, 300, .6)
-    layers = [(pf, {}), (fr, {})]
-    L = dict(glow=[(540, 240, 600, (1, .8, .5), .35, 1.6)], haze=[], bloom=(.82, .3, (1, .86, .62)), vig=.16, sat=1.0,
-             motes=dict(box=(0, 200, 1080, 1300), n=25, seed=21, k=.4))
-    L["sat_masks"] = [sat_mask(fr, k=.6)]
-    return layers, L, None, dict(frog=fr)
 
-def A_roll():
-    """the frog frame turned belly-up (rolled 180 about its own length)"""
-    return B.A()._rot(0, 0, 180)
 
 def s21(c, f, st):
     # D1: the round-2 wave read as a kick and was cut; he lies belly-up grinning, breathing (the belly rises and falls)
@@ -759,22 +923,6 @@ def s21(c, f, st):
 
 
 # ====================================================================== SHOT 25: the lock-in crouch, pupils to slits
-def s25_build(slit=0.0):
-    P, sky_a, rf, ff = set_floor_up(rim_y=380, foot_y=900, seed=25, stops=[(0, "#5a4a3a"), (.5, "#3a3a3c"), (1, "#2a3036")],
-                                    sky_cols=("#f8c070", "#e8803a", "#c04a2a"), sun=(300, 250),
-                                    puddles=[(200, 1450, 240, 50), (860, 1640, 260, 60), (520, 1840, 200, 40)])
-    B.pebbles(P["floor"], (0, 1250, 1080, 1900), 22, seed=25)
-    crowd = crowd_row([150, 340, 540, 740, 930], rf, ppu=42, dy=-8, kinds=("c5", "c3", "c1", "c4", "c6"),
-                      sacs={"c1": 1.0, "c3": 1.0, "c4": 1.9, "c5": .8, "c6": .9}, tint=("#c06040", .35))
-    fr = Plane()
-    B.frog(fr, "frog2", pose="lockin", face="lockin", at=(520, 640), ppu=285, yaw=34, pitch=-8, anchor=(0, 2.25, 1.1),
-           head=(0, 10, 0), up=1.0, back=.8, side=-.2, fill_k=.55, rim="#ffd890", rim_k=1.6, look=(0, .8), slit=slit)
-    layers = [(P["sky"], dict(blur=10)), (crowd, dict(blur=8)), (P["wall"], dict(blur=12, haze=.15, haze_col=(.3, .32, .36))),
-              (P["floor"], dict(blur=3.5)), (fr, {})]
-    L = dict(sun=(300, 250), glow=[(300, 250, 500, (1, .6, .3), .4, 1.6)], haze=[], bloom=(.8, .35, (1, .8, .55)), vig=.22, sat=1.0,
-             vig_col=(.05, .05, .08))
-    L["sat_masks"] = [sat_mask(fr, k=.5)]
-    return layers, L, None, dict(frog=fr)
 
 def s25(c, f, st):
     jobs = [(dict(slit=0.0), {"open": "full"}), (dict(slit=1.0), {"slits": "full"})]
@@ -798,27 +946,6 @@ def glint(c, x, y, r, a):
 
 
 # ====================================================================== SHOT 26: three jumps up the wall, each higher
-def s26_build(state="coil", stretch=1.0, parts=("frog",), crowd=False):
-    P, sky_a, rf = set_wall_up(rim_y=330, bow=180, seed=26, sky_cols=("#f8c878", "#f0904a", "#d0583a"), sun=(300, 180))
-    cr = Plane()
-    if crowd:
-        cr = crowd_row([140, 330, 540, 750, 940], rf, ppu=44, dy=-6, pitch=-50, kinds=("c5", "c3", "c1", "c4", "c6"),
-                       sacs={"c1": 1.0, "c3": 1.0, "c4": 1.9, "c5": .8, "c6": .9}, head=(0, 22, 0), face="furious")
-    fr = Plane()
-    if "frog" in parts:
-        if state == "coil":
-            B.frog(fr, "frog2", pose="lockin", face="lockin", at=(560, 1000), ppu=130, yaw=42, pitch=-4, anchor=(0, 1.3, .7),
-                   head=(0, -14, 0), up=.8, back=.6, fill_k=.85, rim="#ffd27a", rim_k=1.8, look=(0, .9))
-        else:
-            j = {n: dict(knee=(s_ * 1.05, 1.15, -3.2 * stretch + .2), ankle=(s_ * .95, 1.05, -4.55 * stretch + .5), foot=(s_ * 1.05, 1.0, -5.3 * stretch + .6))
-                 for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog2", pose="leap", face="lockin", at=(540, 900), ppu=115, yaw=48, pitch=-6, anchor=(0, 1.4, -1.2),
-                   M=((0, 0, 0), B.A()._rot(0, -30, 0), 1.0), head=(0, 22, 0),
-                   joints=j, up=.8, back=.6, fill_k=.7, rim="#ffd27a", rim_k=2.0, look=(0, .9))
-    layers = [(P["sky"], {}), (cr, dict(blur=.5)), (P["wall"], {}), (fr, {})]
-    L = light_up((300, 180), sky_a, rays_k=.55, haze=[(250, 420, (1, .7, .45), .22)], motes=dict(box=(0, 300, 1080, 1500), n=40, seed=26, k=.5))
-    L["sat_masks"] = [sat_mask(fr, cr, k=.6)]
-    return layers, L, np.maximum(cr.a, P["wall"].a), dict(frog=fr, crowd=cr, wall=P["wall"])
 
 S26 = (2556, 2604, 2627)          # harder, higher, again: each new, higher position arrives 2 f after its word
 def s26(c, f, st):
@@ -843,42 +970,14 @@ def s26(c, f, st):
 
 
 # ====================================================================== SHOT 27: the rim row, long lens: heads track his arc
-def set_rim_tele(seed=27, lip_y=800, sky_cols=("#f8b870", "#e8743a", "#b8402a")):
-    psky, pw = Plane(), Plane()
-    sky_a = np.clip(lip_y + 20 - YY, 0, 1)
-    B.sky(psky, np.ones((H, W), np.float32), *sky_cols, y0=0, y1=lip_y, seed=seed)
-    wall_a = np.clip(YY - lip_y + .5, 0, 1)
-    v = np.clip((YY - lip_y) / (H - lip_y), 0, 1)
-    B.earth(pw, wall_a, v * .9, XX / W, stops=[(0, "#8a6440"), (.4, "#7a5c40"), (1, "#5a5048")], seed=seed, strata=5, stones=50, scale=2.0, moss_top=.12)
-    pw.add(ellipse(300, lip_y + 260, 700, 300), "#ffa860", alpha=.3, blur=80, clip=wall_a)
-    B.grass_lip(pw, lambda x: lip_y + 4 * np.sin(np.asarray(x) / 90), seed=seed, sun_x=300, h=(30, 90), n=200, k=1.6)
-    r = np.random.default_rng(seed)
-    B.roots(pw, [(x, lip_y + r.uniform(10, 60), r.uniform(150, 420)) for x in r.uniform(0, 1080, 14)], w=16, seed=seed)
-    return dict(sky=psky, wall=pw), sky_a
 
-def s27_build(heads="up", parts=("crowd", "c2")):
-    P, sky_a = set_rim_tele()
-    cr, c2 = Plane(), Plane()
-    hp = {"up": -14, "level": 4}.get(heads, 22)
-    look = {"up": (0, .9), "level": (0, .2)}.get(heads, (0, -.9))
-    if "crowd" in parts:
-        for kind, x, y, ppu, yaw, sac in (("c3", 20, 820, 100, 30, .8), ("c4", 1050, 860, 130, -30, 1.5), ("c1", 540, 800, 112, -4, .55)):
-            B.frog(cr, kind, pose="lounge", face="furious", at=(x, y), ppu=ppu, yaw=yaw, pitch=14, anchor=(0, .5, .2), head=(0, hp, 0),
-                   sac=sac, up=.35, back=1.0, fill_k=.85, rim_k=1.6, rim="#ffb070", look=look)
-    if "c2" in parts:
-        B.frog(c2, "c2", pose="sit", face="furious", at=(560, 500), ppu=104, yaw=-6, pitch=14, anchor=(0, .3, .2), head=(0, hp, 0),
-               sac=.5, up=.35, back=1.0, fill_k=.85, rim_k=1.6, rim="#ffb070", look=look)
-    layers = [(P["sky"], {}), (cr, {}), (c2, {}), (P["wall"], {})]
-    L = light_up((240, 330), sky_a, rays_k=.4, glow_k=.6, haze=[(600, 800, (1, .6, .35), .2)], motes=dict(box=(0, 200, 1080, 800), n=40, seed=27, k=.5))
-    L["sat_masks"] = [sat_mask(cr, c2, k=.6)]
-    return layers, L, np.maximum(np.maximum(cr.a, c2.a), P["wall"].a), dict(crowd=cr, c2=c2, wall=P["wall"])
 
 def s27(c, f, st):
     jobs = [(dict(), {"full_up": "full"}), (dict(parts=()), {"plate": "full"}),
             (dict(heads="level"), {"cr_lv": ("crowd", ("wall", "c2")), "c2_lv": ("c2", ("wall",))}),
             (dict(heads="up"), {"cr_up": ("crowd", ("wall", "c2")), "c2_up": ("c2", ("wall",))}),
             (dict(heads="down"), {"cr_dn": ("crowd", ("wall", "c2")), "c2_dn": ("c2", ("wall",))})]
-    k = states(27, s27_build, jobs, median=40, deps=(set_rim_tele, light_up, sat_mask))
+    k = states(27, s27_build, jobs, median=40, deps=(set_rim_tele, cel, rim_crowd))
     a = act(st, "crowd")
     tag = {"heads_up": "up", "heads_down": "dn"}
     d = cur(st, "crowd", "row_balloon_tele")
@@ -891,32 +990,6 @@ def s27(c, f, st):
     motes(c, f, (0, 200, 1080, 800), n=12, seed=27, col=(1, .8, .5))
 
 # ====================================================================== SHOT 28: his silhouette crosses the sun on the rim line
-def s28_build(state="head", heads="shout", parts=("frog", "crowd")):
-    P, sky_a, rf = set_wall_up(rim_y=760, bow=120, seed=28, sky_cols=("#ffe0a0", "#ffb050", "#f07a3a"), sun=(560, 520))
-    sun_p = Plane()
-    sun_p.flat(ellipse(560, 520, 260, 260), "#fff6dc"); sun_p.add(ellipse(560, 520, 300, 300), "#fff0c0", alpha=.6, blur=30)
-    cr = Plane()
-    if "crowd" in parts:
-        hp = -32 if heads == "back" else 14
-        for kind, x, yaw in (("c5", 90, 30), ("c3", 250, 16), ("c1", 870, -14), ("c4", 1010, -28)):
-            B.frog(cr, kind, pose="lounge", face="gasp" if heads == "back" else ("unmoved" if heads == "shut" else "furious"), at=(x, float(rf(x)) - 6), ppu=46, yaw=yaw,
-                   pitch=-30, anchor=(0, .6, .2), head=(0, hp, 0), sac={"c1": 1.0, "c4": 1.9}.get(kind, .8), up=.3, back=1.0,
-                   fill_k=.3, rim_k=2.0, rim="#fff0c0", tint=("#4a2a30", .55))
-    fr = Plane()
-    if "frog" in parts:
-        if state == "head":
-            B.frog(fr, "frog2", pose="lockin", face="calm_up", at=(520, 940), ppu=140, yaw=42, pitch=-2, anchor=(0, 2.0, 1.0),
-                   head=(0, -26, 0), up=.6, back=.4, side=0, fill_k=.75, rim="#fff0b0", rim_k=1.8, look=(0, .9))
-        else:
-            j = {n: dict(knee=(s_ * 1.5, 1.3, -2.3), ankle=(s_ * 1.2, 1.9, -3.1), foot=(s_ * 1.5, 1.6, -3.9), fdir=(s_ * .3, -.2, -.9))
-                 for n, s_ in (("L", 1), ("R", -1))}
-            B.frog(fr, "frog2", pose="leap", face="calm", at=(540, 600), ppu=100, yaw=-80, pitch=-4, anchor=(0, 1.4, -1.2),
-                   joints=j, up=.2, back=1.0, fill_k=.12, rim="#ffe08a", rim_k=2.6, tint=("#2a1e1e", .72))
-    layers = [(P["sky"], {}), (sun_p, {}), (cr, {}), (P["wall"], {}), (fr, {})]
-    L = light_up((560, 520), np.maximum(sky_a, sun_p.a), rays_k=.75, glow_k=.8, haze=[(600, 860, (1, .8, .5), .3)],
-                 motes=dict(box=(0, 300, 1080, 1500), n=60, seed=28, k=.6), bloom=(.78, .45, (1, .85, .6)))
-    L["sat_masks"] = [sat_mask(fr, k=.6)]
-    return layers, L, np.maximum(cr.a, np.maximum(P["wall"].a, fr.a)), dict(frog=fr, crowd=cr, wall=P["wall"])
 
 def s28(c, f, st):
     jobs = [(dict(), {"head": "full"}), (dict(parts=("crowd",)), {"plate": "full"}),
@@ -943,74 +1016,12 @@ def s28(c, f, st):
     with cam(c, st):
         put(c, k["plate0"]); put(c, k["back" if back else "front"])
         # the arc: off the bottom edge with a push, slow across the sun disc, easing onto the rim line
-        x = lerp(300, 760, u); y = lerp(1500, 690, u) - 420 * math.sin(u * math.pi)
+        p = u + .13 * math.sin(2 * math.pi * u)   # lingers in the middle of the arc, over the sun
+        x = lerp(560, 620, p); y = lerp(1150, 690, p) - 450 * math.sin(p * math.pi)   # the slow middle of the arc sits on the sun disc (560, 520)
         put_k(c, k["sil"], 1.0, 540, 600, dx=x - 540, dy=y - 600, rot=lerp(-30, 12, u))
 
 # ====================================================================== SHOT 29: he lands on the rim and goes dead still
-def set_rim_eye(seed=29):
-    psky, pfo, pg = Plane(), Plane(), Plane()
-    B.sky(psky, np.ones((H, W), np.float32), "#ffd890", "#f4a85a", "#e08a50", y0=0, y1=900, seed=seed)
-    # the forest edge behind them: trunks and back-lit foliage
-    r = np.random.default_rng(seed)
-    for i in range(9):
-        x = r.uniform(-40, 1120); wdt = r.uniform(30, 70)
-        if 360 < x < 700: continue
-        pfo.flat(poly([(x - wdt / 2, 200), (x + wdt / 2, 200), (x + wdt * .6, 900), (x - wdt * .6, 900)]), mix("#4a3a34", "#6a5040", r.random()))
-    for i in range(26):
-        x = r.uniform(-80, 1160); y = r.uniform(260, 700); rr = r.uniform(80, 170)
-        if 380 < x < 680 and y < 560: continue
-        D.cloud(pfo, x, y, rr * 2, rr * .8, "#55603a", "#9aa050", "#3e4a2e", seed=seed + i, light=(-.6, -.5, .5), soft=3, alpha=.95)
-    # the moss rim, eye level, toward the camera
-    ga = np.clip(YY - 860 - 10 * np.sin(XX / 120) + .5, 0, 1)
-    t = np.clip((YY - 860) / 1060, 0, 1)
-    n1 = B.fbm(H, W, seed + 3, (10, 30, 70, 150))
-    rgb = B.rampc(t + (n1 - .5) * .2, [(0, "#9aa04e"), (.3, "#6e8a3c"), (1, "#3e5a2e")]) * (.85 + .3 * n1[..., None])
-    B.paint_arr(pg, rgb, ga)
-    B.grass_lip(pg, lambda x: 868 + 10 * np.sin(np.asarray(x) / 120), seed=seed, sun_x=200, n=300, h=(20, 60), col="#3e4e26")
-    for i in range(60):           # grass tufts and tiny flowers on the moss
-        x = r.uniform(0, 1080); y = r.uniform(960, 1900); s_ = .6 + (y - 900) / 1000
-        for b in range(5):
-            a = math.radians(-90 + r.uniform(-30, 30)); hh = r.uniform(20, 50) * s_
-            pg.stroke([(x, y), (x + math.cos(a) * hh * .5, y + math.sin(a) * hh * .5), (x + math.cos(a) * hh, y + math.sin(a) * hh)],
-                      4 * s_, .5, col=mix("#3e5a2a", "#a8b860", r.random() * .5), taper=(0, .9))
-        if r.random() < .3:
-            form(pg, ellipse(x + 8, y - 20 * s_, 6 * s_, 6 * s_), "#f4e8b0", ink=1.5, light=(-.4, -.6, .6))
-    return dict(sky=psky, forest=pfo, ground=pg), np.clip(1 - pfo.a, 0, 1) * np.clip(870 - YY, 0, 1)
 
-def s29_build(state="still", parts=("frog", "c1", "c4"), look="up"):
-    dn = look == "down"
-    P, sky_a = set_rim_eye()
-    pc, fr = Plane(), Plane()
-    if "c1" in parts:
-        B.frog(pc, "c1", pose="lounge", face="gasp", at=(265, 810), ppu=44, yaw=34, pitch=4, anchor=(0, 1.2, .4),
-               head=(-20, -30, 0) if not dn else (14, 4, 0), sac=1.0, up=.6, back=1.0, side=-.5, fill_k=.9, rim_k=1.6,
-               look=(-.3, .9) if not dn else (.9, -.3))
-        contact(P["ground"], 210, frog_box_bottom(pc) - 24, 260, 40, .55)
-    if "c4" in parts:
-        ic4, _, _ = B.frog(pc, "c4", pose="sit", face="gasp", at=(870, 840), ppu=100, yaw=-30, pitch=4, anchor=(0, 1.2, .4),
-               head=(20, -30, 0) if not dn else (-14, 4, 0), sac=1.9, up=.9, back=.45, side=-.5, fill_k=1.3, rim_k=1.6,
-               look=(.3, .9) if not dn else (-.9, -.3))
-        if ic4.get("sac"):            # the balloon sac lit like A's shot 22: a soft sky sheen and a sharp window highlight
-            sx, sy, sr = ic4["sac"]
-            pc.add(ellipse(sx - sr * .2, sy - sr * .25, sr * .75, sr * .6), "#9ab8ff", alpha=.35, blur=sr * .25)
-            pc.add(ellipse(sx - sr * .38, sy - sr * .42, sr * .24, sr * .16, -30), "#ffffff", alpha=.9, blur=2)
-            pc.add(ellipse(sx + sr * .35, sy + sr * .3, sr * .5, sr * .35), "#ffd890", alpha=.3, blur=sr * .2)
-        contact(P["ground"], 870, frog_box_bottom(pc) - 16, 130, 24, .55)
-    if "frog" in parts:
-        if state == "drop":         # falling in from above, legs reaching down for the rim
-            B.frog(fr, "frog2", pose="lifted", face="calm", at=(540, 760), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.2, .4),
-                   up=.6, back=.9, side=-.5, fill_k=1.0, rim_k=1.6, lid=.3)
-        elif state == "land":
-            B.frog(fr, "frog2", pose="lockin", face="calm", at=(540, 820), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.2, .4),
-                   up=.6, back=.9, side=-.5, fill_k=1.0, rim_k=1.6, lid=.3)
-        else:
-            B.frog(fr, "frog2", pose="sit", face="calm_up", at=(540, 760), ppu=118, yaw=-30, pitch=6, anchor=(0, 1.9, .9),
-                   head=(-6, -16, 0), up=.6, back=.9, side=-.5, fill_k=1.0, rim_k=1.6, lid=.5, look=(.1, .3))
-        contact(P["ground"], 540, frog_box_bottom(fr) - 22, 300, 40, .5)
-    layers = [(P["sky"], {}), (P["forest"], dict(blur=2.5, haze=.3, haze_col=(1, .75, .5))), (P["ground"], {}), (pc, {}), (fr, {})]
-    L = light_up((520, 520), sky_a, rays_k=.6, glow_k=.6, haze=[(700, 900, (1, .78, .5), .3)], motes=dict(box=(0, 300, 1080, 1000), n=50, seed=29, k=.55))
-    L["sat_masks"] = [sat_mask(fr, pc, k=.6)]
-    return layers, L, np.maximum(P["forest"].a, np.maximum(pc.a, fr.a)), dict(frog=fr, crowd=pc)
 
 def s29(c, f, st):
     jobs = [(dict(), {"still": "full"}), (dict(look="down"), {"still_dn": "full"}),

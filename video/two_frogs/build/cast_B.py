@@ -365,6 +365,7 @@ def back_light(cam, up=.55, side=-.45, back=1.0):
     return tuple(unit(cam.fwd * back + cam.u * up + cam.r * side))
 
 
+CEL = [True]          # two_frogs v3: every frog in the cel house look
 def frog(pl, kind, pose="sit", face="calm", at=(540, 960), ppu=120.0, yaw=0.0, pitch=0.0, anchor=(0, 1.4, .3), roll=0.0,
          head=(0, 0, 0), sac=0.0, sac_empty=False, joints=None, mud=0.0, M=None, up=.55, side=-.45, back=1.0, fill=(0, .25, 1.0),
          fill_k=.75, rim=None, rim_k=1.0, glow=None, tint=None, sat=1.0, ink=None, seed=0, **face_kw):
@@ -377,7 +378,12 @@ def frog(pl, kind, pose="sit", face="calm", at=(540, 960), ppu=120.0, yaw=0.0, p
     else: M = (M[0], M[1], M[2] * sc)
     anc = np.asarray(M[0], float) + np.asarray(M[1], float) @ (np.asarray(anchor, float) * M[2])
     cam = Am.frog_cam(yaw, pitch, at[0], at[1], ppu, anchor=tuple(anc), roll=roll)
-    Lw = back_light(cam, up, side, back)
+    if CEL[0]:        # v3 house look (A's lookdev): the key light camera-relative from front, above and screen left; gold rim, no tint
+        Lw = tuple(unit(cam.r * -.35 + cam.u * .5 - cam.fwd * .8))
+        fill_k = .5; rim = rim if rim not in (None, "#ffd27a", "#ffd890", "#ffe0a0", "#fff0b0", "#ffb070", "#fff0c0") else "#ffc878"
+        rim_k = max(rim_k, 1.4); glow = ("#ffd8a0", .15); tint = tint if (tint and tint[1] > .6) else None; sat = 1.0
+    else:
+        Lw = back_light(cam, up, side, back)
     info = fr.paint(pl, cam, M, Lw=Lw, fill=fill, fill_k=fill_k, rim=rim, rim_k=rim_k, glow=glow, tint=tint, sat=sat, ink=ink)
     if info is not None: info["M"] = M
     return info, cam, fr

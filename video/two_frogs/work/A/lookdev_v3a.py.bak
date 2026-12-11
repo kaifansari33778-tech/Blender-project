@@ -1,0 +1,170 @@
+"""v3 LOOK GATE: four lookdev frames in the house look -> video/two_frogs/lookdev/*.png
+python3 work/A/lookdev.py [a b c d]"""
+import os, sys, math
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", ".."); BUILD = os.path.join(ROOT, "build")
+sys.path.insert(0, BUILD)
+import numpy as np, cv2, skia
+import frogs_cast as F
+from frogs_cast import D, Plane, ellipse, W, H
+import shots_A as A
+import doodle
+OUT = os.path.join(ROOT, "lookdev"); os.makedirs(OUT, exist_ok=True)
+KEY = (-.45, .75, .5)            # the key light in a staged frog's frame: front, above, from its right (screen left)
+
+def frog(kind, vy, vp, x, y, hp, face, pose="sit", head=(0, 0, 0), sac=0.0, rim_k=1.0, key=KEY, fill_k=.5, **kw):
+    cam = A.staged_cam(kind, vy, vp, x, y, hp)
+    fr = F.Frog(kind, pose, head=head, face=face, sac=sac, **kw)
+    pl, info = A.paint_staged(fr, cam, 9, vy, glow=.15, fill_k=fill_k, rim_k=rim_k, Lw=key)
+    pl.info = info
+    return pl
+
+def shadow_plane(x, y, rx, ry, k=.55):
+    """a flat contact shadow shape (soft-edged, multiplied on the ground)"""
+    def fn(c):
+        c.drawOval(skia.Rect.MakeLTRB(x - rx, y - ry, x + rx, y + ry), skia.Paint(AntiAlias=True, Color=skia.Color(40, 26, 40, int(255 * k)),
+                   MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 4)))
+    return F.cel_draw(fn)
+
+def save(name, img):
+    out = (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1]
+    cv2.imwrite(os.path.join(OUT, name), out); print("ok", name)
+
+def rot_plane(pl, ang, cx, cy):
+    """turn a whole-frame Plane about (cx, cy) by ang degrees (screen, counter-clockwise)"""
+    M = cv2.getRotationMatrix2D((float(cx), float(cy)), ang, 1.0)
+    pl.rgb = cv2.warpAffine(pl.rgb, M, (W, H), flags=cv2.INTER_LINEAR)
+    pl.a = cv2.warpAffine(pl.a.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR)
+    return pl
+
+def ell_mask(cx, cy, rx, ry):
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+    return np.clip((1.0 - d) * min(rx, ry) * .5 + .5, 0, 1)
+
+def rim_crowd(geo, spots, vp=-4, clip=.985, pose="sit"):
+    """frogs leaning in over the NEAR rim (lower arc of the opening): seen from below they stand upright in the sky disc,
+    their feet hidden behind the lip; each leans toward the centre of the hole"""
+    cx, cy, rx, ry = geo["cx"], geo["cy"], geo["rx"], geo["ry"]
+    em = ell_mask(cx, cy, rx * clip, ry * clip)
+    out = []
+    for k, ang, hp, face, sac, vy in spots:
+        a = math.radians(ang)
+        bx = cx + rx * math.cos(a); by = cy + ry * math.sin(a)          # the foot point on the rim
+        x = bx; y = by - hp * 1.05
+        pl = frog(k, vy, vp, x, y, hp, face, pose=pose, sac=sac, rim_k=1.0)
+        rot_plane(pl, (ang - 90) * .3, bx, by)
+        pl.a = pl.a * em
+        out.append(pl)
+    return out
+
+# ---------------------------------------------------------------- (c) shot 17: frog 2 in the pit looking up, smiling; the crowd small at the rim
+def frame_c():
+    geo = dict(cx=540, cy=300, rx=460, ry=160, floor_y=1430, sky=("#4f9ee6", "#ffe0b0"), sun=(250, 250, 46),
+               clouds=[(700, 230, .5), (420, 340, .35)])
+    bg = F.cel_draw(lambda c: F.pit_up_cel(c, **geo))
+    sh = lambda o=.5: F.FACE("shout", look=(0, -1), open=o, down=.15)
+    spots = [("c3", 160, 66, sh(), 0, 25), ("c5", 138, 80, sh(.45), 0, 18), ("c4", 40, 76, sh(), .5, -18),
+             ("c6", 20, 66, sh(), 0, -25), ("c1", 110, 100, sh(.6), .7, 10), ("c2", 72, 82, sh(.7), 0, -10)]
+    crowd = rim_crowd(geo, spots)
+    lip = F.cel_draw(lambda c: F.pit_up_cel(c, part="lip", **{k: geo[k] for k in ("cx", "cy", "rx", "ry")}))
+    hero = frog("frog2", -16, 6, 560, 1110, 440, F.FACE("bright", look=(-.1, .95), lid=.12, corners=.9, grin=.15), rim_k=1.2,
+                key=(-.35, .5, .8))
+    print("hero", {k: hero.info[k] for k in ("hpx", "head")})
+    shp = shadow_plane(570, 1470, 340, 40)
+    img = F.cel_layers([bg] + crowd + [lip, shp, hero])
+    save("c_shot17_pit_up.png", img)
+
+# ---------------------------------------------------------------- (a) shot 1: the two frogs hopping through the forest
+def forest_set(c, sun=(820, 640, 52), seed=1):
+    F.sky_cel(c, top="#4f9ee6", bottom="#ffe6b8", horizon=900, sun=sun, clouds=[(250, 230, .8), (760, 150, .55), (560, 420, .4)])
+    F.hills_cel(c, 820, "#a8c8a0", amp=90, seed=seed + 2, step=260, w=4)
+    F.treeline_cel(c, 900, col="#86b07a", seed=seed + 3, lw=4.5, h=(90, 170))
+    # back trunks (thin, lighter), then the big framing trunks
+    for x, w_, cl in ((170, 60, "#b08a6a"), (930, 70, "#b08a6a"), (640, 46, "#b89474")):
+        F.trunk_cel(c, x, 1000, -40, w_, col=cl, seed=int(x), lw=4.5)
+    F.canopy_cel(c, 120, 60, 1.6, "#5aa648", seed=seed + 5); F.canopy_cel(c, 980, 40, 1.5, "#4f9a40", seed=seed + 6)
+    F.ground_cel(c, 1000, near="#5c9a38", far="#8cc05a", patches=0, seed=seed)
+    F.trunk_cel(c, 40, 1250, -60, 150, col="#8a6048", seed=7)
+    F.trunk_cel(c, 1050, 1180, -60, 130, col="#8a6048", seed=9)
+    F.canopy_cel(c, 980, -30, 2.0, "#3f8a34", seed=seed + 7); F.canopy_cel(c, 60, -60, 1.9, "#468f36", seed=seed + 8)
+    F.log_cel(c, 360, 1110, 760, 1080, r=48)
+    for x, y, s_, cap in ((790, 1100, .8, "#d8483a"), (840, 1112, .55, "#e8a03c"), (200, 1150, .65, "#d8483a")):
+        F.mushroom_cel(c, x, y, s_, cap=cap)
+    for i, (x, y, s_) in enumerate(((120, 1060, .9), (300, 1030, .7), (930, 1060, .8), (520, 1180, 1.1), (700, 1300, 1.2), (980, 1420, 1.3))):
+        F.tuft_cel(c, x, y, s_, seed=i + 2)
+    F.stone_cel(c, 880, 1240, 44, 28, seed=3)
+    F.stone_cel(c, 260, 1420, 34, 22, seed=4)
+
+def forest_front(c):
+    F.fern_cel(c, (-40, 1960), (260, 1500), w=150, col="#3f8a34", seed=2, lw=5.5)
+    F.fern_cel(c, (1120, 1960), (840, 1580), w=130, col="#4f9a3a", seed=3, lw=5.5)
+    for i, (x, y, s_) in enumerate(((420, 1900, 1.7), (640, 1890, 1.5), (120, 1780, 1.4))):
+        F.tuft_cel(c, x, y, s_, seed=i + 9, lw=4.5)
+
+def frame_a():
+    bg = F.cel_draw(forest_set)
+    f1 = frog("frog1", -62, 10, 420, 1210, 210, F.FACE("calm", look=(1, 0), lid=.22), pose="lockin", rim_k=1.0, key=(-.35, .5, .8))
+    f2 = frog("frog2", -38, 14, 600, 760, 280, F.FACE("bright", look=(1, .1), corners=.9, grin=.12), pose="leap", rim_k=1.2, key=(-.35, .5, .8))
+    print("f1", f1.info["head"], "f2", f2.info["head"])
+    s1 = shadow_plane(360, 1395, 170, 26); s2 = shadow_plane(600, 1140, 170, 18, k=.3)
+    fr = F.cel_draw(forest_front)
+    img = F.cel_layers([bg, s1, s2, f1, f2, fr])
+    save("a_shot01_forest.png", img)
+
+# ---------------------------------------------------------------- (b) shot 8: the crowd jeering at the rim, C1's sac out, C2 on C1's head
+def frame_b():
+    LIP = 1330
+    back = F.cel_draw(lambda c: F.rim_below_cel(c, lip_y=LIP, part="back", sun=(860, 640, 50)))
+    front = F.cel_draw(lambda c: F.rim_below_cel(c, lip_y=LIP, part="front"))
+    def st(k, vy, x, hp, face, sac=0.0, pose="sit", dy=0):
+        return frog(k, vy, -10, x, LIP + 24 - .78 * hp + dy, hp, face, pose=pose, sac=sac, rim_k=1.2, key=(-.3, .5, .8))
+    jeer = lambda o=.55, lx=0: F.FACE("shout", look=(lx, -.2), open=o, down=.15, lid=.08)
+    laugh = lambda o=.5, lx=0: F.FACE("shout", look=(lx, -.2), open=o, corners=.95, lid=.3, tilt=10)
+    c3 = st("c3", 32, 150, 330, laugh(.45, .3))
+    c4 = st("c4", -32, 930, 300, F.FACE("scream", look=(-.3, -.2), open=.6))
+    c5 = st("c5", 22, 250, 400, F.FACE("shout", look=(.2, -.2), open=.35, down=.3), dy=10)
+    c6 = st("c6", -24, 830, 360, laugh(.5, -.2), dy=14)
+    c1 = st("c1", 6, 545, 520, F.FACE("shout", look=(0, -.2), open=.5, down=.4, lid=.1), sac=1.0, dy=20)
+    hx, hy = c1.info["head"]
+    c2 = frog("c2", -15, -6, hx + 26, hy - 205, 190, laugh(.55), rim_k=1.2, key=(-.3, .5, .8))
+    print("c1", c1.info["head"], c1.info["hpx"])
+    img = F.cel_layers([back, c3, c4, c5, c6, c1, c2, front])
+    save("b_shot08_rim_jeer.png", img)
+
+# ---------------------------------------------------------------- (d) the moral: a person in their own pit, people jeering at the rim
+def frame_d():
+    from doodle import person, arm as darm, creases, belt, collar, buttons, open_coat, flat_cap
+    doodle.LIGHT[0] = (.5, -1.0)                     # the sun is up and to the right of the opening
+    geo = dict(cx=540, cy=300, rx=460, ry=160, floor_y=1430, sky=("#4f9ee6", "#ffe0b0"), sun=(820, 230, 44),
+               clouds=[(330, 230, .5), (640, 360, .32)])
+    bg = F.cel_draw(lambda c: F.pit_up_cel(c, **geo))
+    def rim_people(c):
+        op = skia.Path().addOval(skia.Rect.MakeLTRB(geo["cx"] - geo["rx"], geo["cy"] - geo["ry"], geo["cx"] + geo["rx"], geo["cy"] + geo["ry"]))
+        c.save(); c.clipPath(op, doAntiAlias=True)
+        crowd = [  # x, rim angle, scale, head spec, cloth
+            (175, 162, .52, dict(yaw=22, pitch=-8, eyes="half", brows="angry", mouth="smirk", hair="short", hair_col="black"), "#3f6fb0"),
+            (330, 128, .6, dict(yaw=10, pitch=-10, eyes="happy", brows="flat", mouth="open", hair="bun", hair_col="ginger"), "#b8323c"),
+            (545, 96, .66, dict(yaw=0, pitch=-12, eyes="half", brows="angry", mouth="grin", hat=flat_cap), "#6b7a4c"),
+            (745, 62, .58, dict(yaw=-12, pitch=-10, eyes="happy", brows="flat", mouth="open", hair="fringe", hair_col="brown"), "#e9a03c"),
+            (905, 22, .5, dict(yaw=-24, pitch=-8, eyes="dot", brows="sad", mouth="frown", hair="short", hair_col="grey"), "#7b6fc0")]
+        for i, (x, ang, sc, hd, cl) in enumerate(crowd):
+            a = math.radians(ang); by = geo["cy"] + geo["ry"] * math.sin(a)
+            rot = -(ang - 90) * .3
+            person(c, x, by - 170 * sc, sc, rot=rot, head=hd, body=dict(build="mid", robe=False, cloth=cl, clothing=[creases, collar("#e4dcc8")]),
+                   arms=([dict(pts=darm(-1, (-120, 220), (-60, 110)), hand="fist"), dict(pts=darm(1, (150, 250), (120, 330)), hand="point", hand_ang=80)] if i in (2, 3)
+                         else [dict(pts=darm(-1, (-120, 220), (-60, 110)), hand="fist"), dict(pts=darm(1, (130, 220), (70, 110)), hand="fist")]))
+        c.restore()
+    people = F.cel_draw(rim_people)
+    lip = F.cel_draw(lambda c: F.pit_up_cel(c, part="lip", **{k: geo[k] for k in ("cx", "cy", "rx", "ry")}))
+    def hero(c):
+        person(c, 540, 930, 1.32, head_rot=-4, head=dict(yaw=-10, pitch=-6, eyes="up", brows="flat", mouth="smile", hair="short", hair_col="brown"),
+               body=dict(build="mid", robe=False, cloth="#4f8a6a", clothing=[creases, belt("#3d3438"), collar("#e4dcc8"), buttons(3, 150, 56)]),
+               arms=[dict(pts=darm(-1, (-150, 300), (-120, 430)), hand="open"), dict(pts=darm(1, (150, 300), (130, 430)), hand="open")])
+    sh = shadow_plane(560, 930 + 600 * 1.32 - 4, 260, 34)
+    me = F.cel_draw(hero)
+    img = F.cel_layers([bg, people, lip, sh, me])
+    save("d_moral_person_pit.png", img)
+
+if __name__ == "__main__":
+    which = sys.argv[1:] or ["a", "b", "c", "d"]
+    for w in which: globals()["frame_" + w]()

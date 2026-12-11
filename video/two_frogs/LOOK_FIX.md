@@ -37,3 +37,13 @@ gags stay. The PICTURES are redrawn in the real house look. Study these first, s
    (c) shot 17: frog 2 in the pit looking up, smiling, crowd small at the rim; (d) shot 43/45: a person in their pit, people at the rim.
    Plus lookdev/sheet.jpg (all four + the matching pair_0/pair_2 crops). The lead approves the look before any shot is rendered.
 2. Then A, B and C redraw their shots in the approved look, using A's restyled cast and set functions. Old parts are moved aside.
+
+## LOOK APPROVED (lead, round 2): lookdev/sheet.jpg, frames a-d.
+The bar for every shot is lookdev/a..d_*.png. Worked code: work/A/lookdev.py (frame_a..frame_d, rim_crowd, shout_mouth, v_brows,
+sad_brows) and the cel set kit in build/frogs_cast.py (cel_draw, cel_layers, inked(grad=), sky/cloud/hills/treeline/canopy/trunk/
+fern/mushroom/tuft/log/stone/puddle/ground_cel, soil_marks, pebbles, root_cel, leaves_cel, grass_band, contact, figure_light,
+pit_up_cel(dense=), rim_below_cel, gold/GOLD_SKY/sun_glow). Staged frogs: A.paint_staged(..., Lw=(-.35,.5,.8)).
+People: doodle.person + figure_light(), chest-up, never a full-body bean.
+Small notes carried into the shots: frog 1's eyes must read as eyes (not goggles); keep faces at least as big as in the lookdev;
+fill the empty wall band between rim and hero with roots/stones/the hero's own overlap; story sun sinks shot by shot.
+No blur, no haze over figures, no near-black areas, ink on every shape.

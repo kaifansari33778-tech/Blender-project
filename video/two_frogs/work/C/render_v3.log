@@ -1,0 +1,47 @@
+09:50:22 part 0-155: done, 155 frames in 58.0 s (373.9 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p00000_00155.mp4
+R 0 155
+09:50:46 part 155-252: done, 97 frames in 23.1 s (237.9 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p00155_00252.mp4
+R 155 252
+09:51:01 part 252-322: done, 70 frames in 14.2 s (203.4 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p00252_00322.mp4
+R 252 322
+09:51:19 part 2970-3083: done, 113 frames in 17.4 s (154.4 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p02970_03083.mp4
+R 2970 3083
+09:51:47 part 3083-3182: done, 99 frames in 27.7 s (280.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03083_03182.mp4
+R 3083 3182
+09:52:09 part 3182-3272: done, 90 frames in 21.2 s (235.0 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03182_03272.mp4
+R 3182 3272
+Traceback (most recent call last):
+KeyError: 'full'
+09:52:16 part 3272-3358: FAIL SHOT 33 FUNCTION FAILED at frame 3272:
+Traceback (most recent call last):
+KeyError: 'full'
+09:52:16 part 3272-3358: FAIL, no part written
+09:52:16 run: a part process exited 3: ['/usr/local/bin/python3', '/home/user/Blender-project/video/two_frogs/build/render.py', 'part', '3272', '3358', '/home/user/Blender-project/video/two_frogs/build/out/parts/p03272_03358.mp4']
+run: FAIL: 1 part(s) did not render: 3272-3358
+run: see /home/user/Blender-project/video/two_frogs/build/out/logs/FAILED.log; join will refuse until every part exists
+R 3272 3358
+09:52:39 part 3358-3459: done, 101 frames in 22.5 s (222.3 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03358_03459.mp4
+R 3358 3459
+09:52:57 part 3459-3569: done, 110 frames in 16.9 s (153.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03459_03569.mp4
+R 3459 3569
+09:53:24 part 3569-3661: done, 92 frames in 27.0 s (293.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03569_03661.mp4
+R 3569 3661
+09:53:54 part 3661-3755: done, 94 frames in 28.4 s (302.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03661_03755.mp4
+R 3661 3755
+09:54:14 part 3755-3844: done, 89 frames in 19.6 s (220.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p03755_03844.mp4
+R 3755 3844
+09:54:45 part 4099-4259: done, 160 frames in 30.2 s (188.9 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04099_04259.mp4
+R 4099 4259
+09:54:59 part 4259-4356: done, 97 frames in 13.8 s (142.2 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04259_04356.mp4
+R 4259 4356
+09:55:18 part 4356-4472: done, 116 frames in 18.4 s (158.4 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04356_04472.mp4
+R 4356 4472
+09:55:47 part 4472-4632: done, 160 frames in 27.2 s (169.9 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04472_04632.mp4
+R 4472 4632
+09:56:07 part 4632-4778: done, 146 frames in 19.9 s (136.3 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04632_04778.mp4
+R 4632 4778
+09:56:32 part 4778-4905: done, 127 frames in 24.7 s (194.3 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04778_04905.mp4
+R 4778 4905
+09:56:38 part 4905-5087: done, 182 frames in 4.5 s (25.0 ms/frame) -> /home/user/Blender-project/video/two_frogs/build/out/parts/p04905_05087.mp4
+R 4905 5087
+ALLDONE

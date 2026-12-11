@@ -278,7 +278,7 @@ def cloud_sky(pl, sun, bands, seed=0, tint=1.0):
 import hashlib, inspect, glob, json
 
 LIN = skia.SamplingOptions(skia.FilterMode.kLinear)
-INK_W = (0.22, 0.16, 0.17)           # warm ink for characters (crab lesson: never near-black after the grade)
+INK_W = (0.165, 0.114, 0.122)        # the house ink #2a1d1f: warm dark, on every shape
 
 
 def _deep_src(fn, seen=None):

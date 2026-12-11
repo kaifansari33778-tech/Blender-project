@@ -38,15 +38,15 @@ def tube(A, B, ra, rb, grp, part, n=3):
 # ---------------------------------------------------------------- species (the cast's colours and build)
 SPECIES = {
   # hero: leaf green, cream throat/belly, gold eyes, brown mask stripe over the tympanum, ORANGE webbed toes; lean and springy
-  "frog2": dict(back="#5fb83c", back_sh="#1f5a3a", mark="#3f8a2c", belly="#f2e6c2", belly_sh="#a89a8a", toe="#ff8f2e", toe_sh="#b04a26",
+  "frog2": dict(back="#58c040", back_sh="#1f5a3a", mark="#3f8a2c", belly="#f2e6c2", belly_sh="#a89a8a", toe="#ff8f2e", toe_sh="#b04a26",
                 iris="#f4b62c", iris_dk="#a8640e", pupil="h", mask="#5a3018", lid=.22, brow=6, build=(1.0, .96, 1.04), head=(1.0, 1.0, 1.0),
                 eye=1.0, tymp=1.0, leg=1.0, pad=1.0, spots=7, scale=1.0, gloss=.32, rim="#ffd890"),
   # frog 1: dusty olive-grey, blue-grey belly, grey toes, rounder and softer, heavy lids, brows down at the outer ends
-  "frog1": dict(back="#8f9472", back_sh="#3c4450", mark="#6e7458", belly="#b9c2c8", belly_sh="#7a7c8c", toe="#a3a29a", toe_sh="#5e5c62",
-                iris="#d0aa5c", iris_dk="#86642c", pupil="h", lid=.45, brow=-10, build=(1.08, 1.02, 1.0), head=(1.02, 1.04, 1.0),
+  "frog1": dict(back="#98a070", back_sh="#3c4450", mark="#6e7458", belly="#b9c2c8", belly_sh="#7a7c8c", toe="#a3a29a", toe_sh="#5e5c62",
+                iris="#e6cc84", iris_dk="#b08a44", pupil="h", lid=.3, pup_h=.3, brow=-10, build=(1.08, 1.02, 1.0), head=(1.02, 1.04, 1.0),
                 eye=.96, tymp=.95, leg=1.02, pad=.9, spots=5, scale=1.0, gloss=.2, rim="#ffd890"),
   # C1 Top Comment: American bullfrog: biggest, olive-brown, heavy jowls, huge tympanum, half lids
-  "c1": dict(back="#7d7a3c", back_sh="#3a3428", mark="#5e5a2c", belly="#ece0b2", belly_sh="#9a8c7a", toe="#8c8a4a", toe_sh="#4a4230",
+  "c1": dict(back="#8c8a2a", back_sh="#4a4022", mark="#5e5a2c", belly="#ece0b2", belly_sh="#9a8c7a", toe="#8c8a4a", toe_sh="#4a4230",
              iris="#d2a03c", iris_dk="#7a5418", pupil="h", lid=.5, brow=0, build=(1.15, 1.0, 1.0), head=(1.12, 1.0, 1.0), jowl=1.25,
              eye=.92, tymp=1.75, leg=1.1, pad=.8, spots=9, scale=1.55, gloss=.22, rim="#ffd890"),
   # C2 Reply Guy: red-eyed tree frog: small, bright green, red eyes (vertical pupils), big sticky toe pads, blue flanks
@@ -62,11 +62,11 @@ SPECIES = {
              iris="#3a3046", iris_dk="#100c16", pupil="h", lid=.0, brow=18, build=(.95, .95, .95), head=(1.05, 1.0, 1.0),
              eye=1.05, tymp=.6, leg=.85, pad=1.1, spots=16, big_spots=True, scale=.5, gloss=.4, rim="#ffd890"),
   # C5 The Doomer: old grey warty toad, heavy brow ridges, eyes shut
-  "c5": dict(back="#8e8a7e", back_sh="#3e3a40", mark="#6a6458", belly="#d4ccba", belly_sh="#8a8078", toe="#9a9284", toe_sh="#5a5250",
+  "c5": dict(back="#a8745c", back_sh="#5a3438", mark="#8a5a48", belly="#d4ccba", belly_sh="#8a8078", toe="#9a9284", toe_sh="#5a5250",
              iris="#c8903a", iris_dk="#6a4418", pupil="h", lid=1.0, brow=-4, build=(1.15, .95, .95), head=(1.05, .95, .95),
              eye=.85, tymp=.8, leg=1.0, pad=.6, spots=0, warts=60, ridge=True, scale=1.2, gloss=.12, rim="#ffd890"),
   # C6 The Latecomer: froglet, sandy tan, big head, thin legs, a short tail stump
-  "c6": dict(back="#c9a468", back_sh="#5a4436", mark="#a88450", belly="#f0e2c0", belly_sh="#9a8a78", toe="#c8a87a", toe_sh="#6a5444",
+  "c6": dict(back="#e8a03c", back_sh="#8a4a2a", mark="#c88030", belly="#f0e2c0", belly_sh="#9a8a78", toe="#c8a87a", toe_sh="#6a5444",
              iris="#e0b040", iris_dk="#7a5a18", pupil="h", lid=.0, brow=4, build=(.85, .9, .85), head=(1.2, 1.15, 1.1),
              eye=1.2, tymp=.7, leg=.65, pad=.9, spots=4, tail=True, scale=.6, gloss=.28, rim="#ffd890"),
 }
@@ -376,7 +376,7 @@ class Frog:
         # head size on screen sets blur radii and ink
         hpx = cam.rad(self.Wp(self.hp((0, 1.9, 1.0))), 1.22 * self.HW * self.sc)
         self.hpx = hpx
-        inkw = ink if ink is not None else float(np.clip(hpx * .055, 2.5, 13.0))
+        inkw = ink if ink is not None else float(np.clip(hpx * .065, 4.5, 11.0))          # house ink: thick and even (6-9 px on a hero)
         # ---- blend the trunk into one soft form (closing + normalised blur of the normals)
         Nc = np.stack([N @ cam.r, -(N @ cam.u), -(N @ cam.fwd)], -1).astype(np.float32)     # camera space: x right, y down, z to viewer
         def smooth_group(msk, sig, close=0):
@@ -417,17 +417,22 @@ class Frog:
         nx, ny, nz = Nn[..., 0], Nn[..., 1], Nn[..., 2]
         ndl = nx * L[0] + ny * L[1] + nz * L[2]
         s = D.smoothstep(-.7, 1.0, ndl)[..., None]
-        grad = .6
+        grad = .55                                                  # v3b: a soft gradient inside the form (light to shade), under sharp ink
         lit = alb * (1 - grad * .32 + grad * .5 * s)
-        hard = D.smoothstep(.08 - .024, .08 + .024, ndl)[..., None]
-        shm = np.array((.66, .58, .68), np.float32)
-        shadow = alb * shm * (.85 + .25 * s)
+        hard = D.smoothstep(.06 - .03, .06 + .03, ndl)[..., None]          # ONE core shadow, a clean shape
+        shm = np.array((.74, .67, .74), np.float32)
+        shadow = alb * shm * (.86 + .22 * D.smoothstep(-1.0, .1, ndl)[..., None])      # the shade side deepens away from the terminator
         F = D.norm3(fill); ff = np.clip(nx * F[0] + ny * F[1] + nz * F[2], 0, 1)[..., None]
-        shadow = shadow + alb * np.array(D.C("#ffd9b0"), np.float32) * ff * fill_k * .55
-        lit = lit + alb * np.array(D.C("#ffd9b0"), np.float32) * ff * fill_k * .2
+        shadow = shadow + alb * np.array(D.C("#ffd9b0"), np.float32) * ff * fill_k * .22
+        lit = lit + alb * np.array(D.C("#ffd9b0"), np.float32) * ff * fill_k * .06
         out = shadow * (1 - hard) + lit * hard
+        # contact / occlusion: the body darkens where a limb presses on it, and under the jaw
+        limb_m = (np.char.startswith(grp_of.astype(str), "leg") | np.char.startswith(grp_of.astype(str), "arm")).astype(np.float32)
+        if limb_m.any():
+            occ = cv2.GaussianBlur(limb_m, (0, 0), max(2.0, hpx * .07)) * (1 - limb_m) * (grp_of == "trunk")
+            out = out * (1 - np.clip(occ * .55, 0, .35))[..., None] * np.array([1, .97, 1.0], np.float32) ** occ[..., None]
         # bounce from below (moss / mud): cool-green on the undersides
-        bb = np.clip(ny, 0, 1)[..., None] * (1 - hard) * .18
+        bb = np.clip(ny, 0, 1)[..., None] * (1 - hard) * .0
         out = out + (np.array(D.C("#7a9a7a"), np.float32) * alb - out * .2) * bb
         # translucency (glass frog skin, sacs): the back light through thin skin
         gcol, gk = glow if glow is not None else (Pp.get("rim", "#ffd890"), .0)
@@ -438,21 +443,22 @@ class Frog:
             out = out + (np.array(D.C(gcol), np.float32) * .9 - out) * np.clip(t_ * (.4 + .6 * back)[..., None], 0, .75)
         if sac.any():
             st = ((.25 + .75 * (1 - np.abs(nz)) ** 1.2) * (.45 + .55 * back))[..., None] * sac[..., None] * (.55 + .5 * max(gk, .3))
-            out = out + (np.array(D.C(gcol), np.float32) - out) * np.clip(st, 0, .8)
+            out = out + (np.array(D.C(gcol), np.float32) - out) * np.clip(st, 0, .8) * .35
         # wet gloss: a soft spec from the fill side + a hot one from the key
-        for Ld, k, pw in ((D.norm3((-.35, -.55, .75)), Pp.get("gloss", .25) * .6, 22), (L, Pp.get("gloss", .25) * .5, 30)):
+        for Ld, k, pw in ((L, Pp.get("gloss", .25) * .5, 30),):          # cel: one small wet highlight from the key
             Hh = D.norm3(np.array(Ld, np.float32) + np.array([0, 0, 1.0], np.float32))
             sp = np.clip(nx * Hh[0] + ny * Hh[1] + nz * Hh[2], 0, 1) ** pw
-            sp = D.smoothstep(.45, .85, sp) * (~eye)
-            out = out + sp[..., None] * k * detail
+            sp = cv2.GaussianBlur((sp > .76).astype(np.float32), (0, 0), .8) * (~eye) * (~sac)          # cel: a crisp-edged highlight shape (the sac has its own)
+            sp = sp * np.where(np.char.startswith(grp_of.astype(str), "leg") | np.char.startswith(grp_of.astype(str), "arm"), 0.0, 1.0)
+            out = out + (1 - out) * sp[..., None] * min(1.0, k * 3.2) * detail
         # rim (screen direction toward the light), measured from the silhouette
         rimc = np.array(D.C(rim or Pp.get("rim", RIM)), np.float32)
         rd = np.array([L[0], L[1]], np.float32); rdn = rd / (np.linalg.norm(rd) + 1e-6)
         nl = np.hypot(nx, ny) + 1e-6
         side = np.clip((nx * rdn[0] + ny * rdn[1]) / nl, 0, 1)
         dist = cv2.distanceTransform((alpha > .5).astype(np.uint8), cv2.DIST_L2, 5)
-        rpx = max(3.0, hpx * .06)
-        band = np.exp(-(np.maximum(0, dist - inkw * .5) / rpx) ** 2)
+        rpx = max(2.5, hpx * .035)
+        band = cv2.GaussianBlur((dist - inkw * .5 < rpx).astype(np.float32), (0, 0), .8)      # the rim: a clean line of light
         rimk = (D.smoothstep(.1, .7, side) * band * rim_k * (.55 + .45 * np.clip(-L[2] + .3, 0, 1)))[..., None]
         out = out + (rimc - out) * np.clip(rimk, 0, 1)
         # ---- the eyes (iris, horizontal pupil, 3D lids)
@@ -462,6 +468,13 @@ class Frog:
         if sat != 1.0:
             l_ = D.lum(out)[..., None]; out = l_ + (out - l_) * sat
         out = np.clip(out, 0, .985)
+        # cel: fill pin-holes in the silhouette (seams between limbs and body) so the ink does not ring them as dots
+        hk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+        holes = (cv2.morphologyEx((alpha > .5).astype(np.uint8), cv2.MORPH_CLOSE, hk) > 0) & (alpha <= .5)
+        if holes.any():
+            wv = cv2.GaussianBlur((alpha > .5).astype(np.float32), (0, 0), 2.0) + 1e-6
+            fillc = np.stack([cv2.GaussianBlur((out[..., i] * (alpha > .5)).astype(np.float32), (0, 0), 2.0) / wv for i in range(3)], -1)
+            out = np.where(holes[..., None], fillc, out); alpha = np.where(holes, 1.0, alpha).astype(np.float32)
         # ---- composite: soft edge, then the overlays and the ink
         a = alpha.copy()
         a = cv2.GaussianBlur(a, (0, 0), .6) * (a > 0) + (a > 0) * 0
@@ -479,6 +492,12 @@ class Frog:
         gi = np.array([hash(g) % 100000 for g in groups] + [-1])[np.where(hit, pid, len(groups))]
         gchg[:, :-1] |= gi[:, :-1] != gi[:, 1:]; gchg[:-1, :] |= gi[:-1, :] != gi[1:, :]
         edge = (dz > zr * .018) & hit & gchg & (grp_of != "eye")
+        # cel: a clean inner line where a limb crosses the body (from a smoothed limb mask, so it is solid, not dotted)
+        limb = (np.char.startswith(grp_of.astype(str), "leg") | np.char.startswith(grp_of.astype(str), "arm")).astype(np.float32)
+        if limb.any():
+            ls = cv2.GaussianBlur(limb, (0, 0), max(1.2, inkw * .3)) > .5
+            ring = cv2.dilate(ls.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))).astype(bool) & ~ls
+            edge = edge | (ring & (grp_of == "trunk") & (alpha > .5))
         if edge.any():
             k = max(1, int(round(inkw * .38)))
             em = cv2.dilate(edge.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))).astype(np.float32)
@@ -509,8 +528,8 @@ class Frog:
         Nw = np.stack([Nn[..., 0], Nn[..., 1], Nn[..., 2]], -1)
         nw = Nw[..., 0:1] * cam.r - Nw[..., 1:2] * cam.u - Nw[..., 2:3] * cam.fwd
         nl = nw @ Rb
-        under = D.smoothstep(-.28, -.62, nl[..., 1])
-        throat = D.smoothstep(self.mouth_y - .02, self.mouth_y - .22, hy) * D.smoothstep(.3, .9, hz)
+        under = D.smoothstep(-.4, -.46, nl[..., 1])                      # cel: a clean belly edge, not a blend
+        throat = D.smoothstep(self.mouth_y - .06, self.mouth_y - .1, hy) * D.smoothstep(.55, .65, hz)
         bel = np.clip(np.maximum(under, throat), 0, 1) * trunk
         out = out * (1 - bel[..., None]) + belly * bel[..., None]
         # flank colour (tree frog: blue flanks)
@@ -526,12 +545,12 @@ class Frog:
                 c = np.array([rng.uniform(-1.0, 1.0), rng.uniform(1.0, 2.0), rng.uniform(-1.9, .6)])
                 r = rng.uniform(.18, .32) * (1.25 if Pp.get("big_spots") else 1.0)
                 dd = np.sqrt((x - c[0]) ** 2 + ((y - c[1]) * .5) ** 2 + (z - c[2]) ** 2)
-                sm = np.maximum(sm, D.smoothstep(r, r * .7, dd))
+                sm = np.maximum(sm, D.smoothstep(r, r * .93, dd))          # cel: crisp spot shapes
             if Pp.get("big_spots"):     # dart frog: spots on the head too
                 for i in range(6):
                     c = np.array([rng.uniform(-1.0, 1.0), rng.uniform(1.9, 2.3), rng.uniform(.4, 1.8)])
                     dd = np.sqrt((hx - c[0]) ** 2 + ((hy - c[1]) * .6) ** 2 + (hz - c[2]) ** 2)
-                    sm = np.maximum(sm, D.smoothstep(.2, .14, dd))
+                    sm = np.maximum(sm, D.smoothstep(.2, .186, dd))
             sm = sm * trunk * (1 - bel * .8)
             out = out * (1 - sm[..., None] * .85) + mark * sm[..., None] * .85
         # leg cross-bands
@@ -540,10 +559,10 @@ class Frog:
                 pass
         lgm = legs & ~np.isin(part_of, ["toe", "pad", "web"])
         if lgm.any():
-            bands = (np.sin((x * 1.7 + z * 2.6) * 2.2) > .55) * lgm * (nl[..., 1] > -.1)
-            bands = cv2.GaussianBlur(bands.astype(np.float32), (0, 0), max(.8, hpx * .012))
+            bands = (np.sin((x * 1.7 + z * 2.6) * 2.2) > .55) * lgm * (nl[..., 1] > -.1) * (self.kind == "frog2")
+            bands = cv2.GaussianBlur(bands.astype(np.float32), (0, 0), .7)
             out = out * (1 - bands[..., None] * .55) + mark * bands[..., None] * .55
-            und = D.smoothstep(-.1, -.5, nl[..., 1]) * lgm
+            und = D.smoothstep(-.3, -.36, nl[..., 1]) * lgm
             out = out * (1 - und[..., None] * .8) + belly * und[..., None] * .8
         # toes, pads and webbing
         tm = np.isin(part_of, ["toe", "pad", "web"]) | (np.isin(part_of, ["foot"]) & (self.kind == "frog2"))
@@ -621,7 +640,7 @@ class Frog:
             col = col * (1 - .35 * ring[:, None])
             col = col + (np.array([1, .95, .7], np.float32) - col) * (D.smoothstep(-.1, -.45, nu) * ir * .18)[:, None]
             # pupil: horizontal (or vertical for the tree frog) dark lozenge
-            if Pp["pupil"] == "h": pa, pb = ns / .5, nu / .2
+            if Pp["pupil"] == "h": pa, pb = ns / .5, nu / Pp.get("pup_h", .2)
             else: pa, pb = ns / .2, nu / .5
             pup = D.smoothstep(1.05, .9, np.sqrt(pa ** 2 + pb ** 2)) * D.smoothstep(.2, .4, ng)
             col = col * (1 - pup[:, None]) + np.array([.05, .04, .05], np.float32) * pup[:, None]
@@ -629,11 +648,11 @@ class Frog:
             nc = np.stack([n @ cam.r, -(n @ cam.u), -(n @ cam.fwd)], -1)
             hl = np.clip(nc @ Lc, 0, 1) ** 60
             hl2 = np.clip(nc @ D.norm3((.35, .25, .9)), 0, 1) ** 140
-            col = col + (1 - col) * (D.smoothstep(.35, .6, hl) * .95 + D.smoothstep(.4, .7, hl2) * .6)[:, None]
+            col = col + (1 - col) * (D.smoothstep(.45, .5, hl) * .97 + D.smoothstep(.55, .6, hl2) * .7)[:, None]
             # lids: the upper lid closes down (plane through the eye at height 1 - 2*lid along the tilted up), the lower lid a little
             lidcut = 1 - 2 * lid
-            ul = D.smoothstep(lidcut - .03, lidcut + .03, nut) if lid > 0 else np.zeros_like(nut)
-            ll = D.smoothstep(-.62, -.72, nu)
+            ul = D.smoothstep(lidcut - .012, lidcut + .012, nut) if lid > 0 else np.zeros_like(nut)
+            ll = D.smoothstep(-.665, -.68, nu)
             lc = np.clip(skin * (.62 + .3 * np.clip(nc[:, 1] * -1 + .4, 0, 1))[:, None], 0, 1) if False else skin[None, :] * (.85 + .2 * np.clip(-nc[:, 1:2], 0, 1))
             k = np.clip(ul + ll, 0, 1)
             col = col * (1 - k[:, None]) + lc * k[:, None]
@@ -668,7 +687,7 @@ class Frog:
             base = D.mix(Pp.get("mask") or Pp["back"], "#ffffff", .12)
             pl.flat(shp, D.mix(base, Pp["back_sh"], .25), clip=alph_full)
             ctr = cam.pt(cw); rr = np.mean([math.hypot(p[0] - ctr[0], p[1] - ctr[1]) for p in pts])
-            pl.add(ellipse(ctr[0] - rr * .25, ctr[1] - rr * .25, rr * .45, rr * .35), "#ffffff", alpha=.18, blur=max(1, rr * .2), clip=alph_full)
+            pl.add(ellipse(ctr[0] - rr * .3, ctr[1] - rr * .3, rr * .22, rr * .14, -30), "#ffffff", alpha=.5, blur=1.0, clip=alph_full)
             pl.ink(shp, max(1.5, inkw * .45), INK_W, clip=alph_full)
             pl.ink(poly([cam.pt(self.Wp(c + (u1 * math.cos(t) + u2 * math.sin(t)) * r * .55)) for t in np.linspace(0, 2 * math.pi, 20, endpoint=False)]),
                    max(1.0, inkw * .18), INK_W, alpha=.45, clip=alph_full)
@@ -708,7 +727,7 @@ class Frog:
                     pl.stroke([(x - rr * .5, y - rr * .1 + k * rr * .25), (x, y + rr * .05 + k * rr * .28), (x + rr * .5, y - rr * .1 + k * rr * .25)],
                               max(1.5, inkw * .3), max(1, inkw * .15), INK_W, alpha=.5)
             else:
-                pl.add(ellipse(x - rr * .38, y - rr * .4, rr * .3, rr * .16, -30), "#ffffff", alpha=.45, blur=max(1, rr * .06))
+                pl.add(ellipse(x - rr * .4, y - rr * .45, rr * .2, rr * .1, -30), "#ffffff", alpha=.9, blur=1.0)          # cel: one crisp wet highlight
                 for a0 in (-.6, .1, .7):
                     pl.stroke([(x + math.cos(a0 + 1.6) * rr * .9, y + math.sin(a0 + 1.6) * rr * .9), (x + math.cos(a0 + 1.6) * rr * .45, y + math.sin(a0 + 1.6) * rr * .55)],
                               max(1.2, rr * .025), 1, D.mix(Pp["belly_sh"], "#c08070", .3), alpha=.35, taper=(.3, .3))
