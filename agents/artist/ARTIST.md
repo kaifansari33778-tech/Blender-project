@@ -1633,3 +1633,15 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - Light the set with a CRISP diagonal light shape across the upper wall and cool shade lower down. Give figures a hard warm rim (the sprite alpha minus itself shifted down) and a flat cool tint, never a gradient or haze.
 - Forest dressing: a root bridge arching across the opening, a moss bead line on the lip, ferns at the sides, and falling leaves with motion ticks. Litter on the ground gets no motion ticks, or it looks airborne.
 - A crowd leaning over the lip: draw each frog as its own sprite. Draw the lip face over their bodies, clipped to exclude their head, eye and sac shapes, so the chins come over the edge. Hands are a palm plus four fingers over the edge with pads. Keep ferns and grass away from faces.
+
+## pit v6 (two_frogs): the pit as a ray-cast cylinder, like the crab bucket
+- For a "3D like the bucket" container, ray-cast the set per pixel in numpy, with the sky painted in skia first. Shade it painterly:
+  - ambient rising with height;
+  - sunlight only where the ray to the sun really passes through the opening, with a soft edge and a hot band at that edge;
+  - darkening by grazing angle (the sides turn away), cool dusk toward the bottom;
+  - damp streaks from sin-noise in θ, and a wet sheen as a specular term masked by streaks.
+  Then ink the rim, strata rings, props and roots as projected overlays, DEPTH-TESTED against the ray-cast T buffer. Figures stay hard cel.
+- Place props ON the curved wall: translate to the projected point, scale by f/z, and squash x by |n·v| so they foreshorten with the wall.
+- From inside a cylinder, an up-look that takes in the near rim gives a loop or vortex. For the crab-frame2 look, put the camera right against the near wall (about 0.4 from it), about 40 degrees up, with a long lens (f about 1100), so the near rim is out of frame and the far rim is a U across the top. Draw only the far arc of the lip (θ ±1.6); the near side portions pass by the lens as giant moss beads.
+- Crowds on a rim: space them evenly in SCREEN along the projected rim (interpolate rim y(x)), seat their feet on the rim line, and keep them inside the flatter middle of the U. Where the U turns steep, the end figures tilt and get cut.
+- The puddle reflection can cheat to gold when the reflected ray misses the opening. The read matters more than the optics.
