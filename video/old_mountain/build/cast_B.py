@@ -582,6 +582,9 @@ def quilt_cover(pl, outline, L, rd=None, seams=(), ridge=None, rim=None, ink=9, 
              bounce_k=.3, rim=rim or "#ffd2a0", rim_dir=rd, rim_px=9, ink=ink, R=R)
     cm = m.full()
     tex(pl, cm, k=.22, seed=seed, tint=(1.0, .95, .9), octaves=((6, 4, .45), (16, 11, .35), (44, 30, .2)))
+    nq = fbm(H, W, seed + 3, ((5, 3, .5), (15, 9, .3), (40, 24, .2)))
+    qq = cv2.GaussianBlur(np.floor(np.clip((nq - .3) / .4, 0, .999) * 4) / 3.0, (0, 0), 9)     # soft posterized patches of light and shade
+    pl.rgb[:] = pl.rgb * (1 - np.clip(cm, 0, 1)[..., None] * (.18 - .36 * qq)[..., None])
     # (flat gate) a big quilt is the frame's largest flat patch: a woven-in motif of small rings, and soft fabric folds
     ys_, xs_ = np.nonzero(cm > .5)
     if len(xs_):

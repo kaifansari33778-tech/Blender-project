@@ -403,6 +403,12 @@ def door_glow(an, tod, k=1.0):
     return dict(core=[(cx, cy, max(x1 - x0, y1 - y0) * .55, col, .55 * g * k)],
                 glow=[(cx, cy, max(x1 - x0, y1 - y0) * 1.1, col, .35 * g * k)])
 
+def dark_lift(pl, box, col=(.16, .17, .23), a=.5, seed=0, k=.3):
+    """(flat gate) a dark wall or floor keeps its paint: an additive cool lift and paint variation inside box (before the finish)"""
+    pl.add(box_(*box), col, alpha=a, blur=60)
+    m = np.zeros((H, W), np.float32); x0, y0, x1, y1 = [int(v) for v in box]; m[max(0, y0):min(H, y1), max(0, x0):min(W, x1)] = 1
+    B.tex(pl, cv2.GaussianBlur(m, (0, 0), 30), k=k, seed=seed, octaves=((6, 4, .45), (18, 11, .35), (50, 30, .2)))
+
 def floor_shadow(back, y0, y1=H + 20, k=.6, col=(.42, .44, .56), blur=60):
     """the cool dark floor under the caption band (the band holds floor in shadow)"""
     back.multiply(box_(-40, y0, W + 40, y1), col, alpha=k * .55, blur=blur)      # (flat gate) gentler: the floor must keep its grain
@@ -573,7 +579,8 @@ def _s14_build(dusk=0, blink=None):
         front.multiply(ellipse(x + 10, y + 50, 190, 50), (.3, .28, .34), alpha=.7, blur=14)
         straw_sandal(front, x, y, 330, S14_L, S14_RD, ang=a, seed=sd)
     if dusk:
-        front.multiply(box_(-40, -40, W + 40, H + 40), (.62, .66, .86), alpha=.55)
+        front.multiply(box_(-40, -40, W + 40, H + 40), (.62, .66, .86), alpha=.42)
+        dark_lift(back, (-40, -40, W + 40, 760), seed=141)
     dg = door_glow(an, tod, .6)
     Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(540, 1500, 900, (1, .9, .75) if not dusk else (.6, .7, 1.0), .18)],
                haze=[(0, 950, "#c8d4e8", .05)], vig=.28, vig_col=(.05, .05, .07), bloom=(.82, .2, (.9, .94, 1.0)))
@@ -785,8 +792,11 @@ def _s19_build(phase="day", blink=None):
     if phase == "night":   # the oil lamp on the soban at the left, a warm low key; the room blue
         B.oil_lamp(front, 140, 1180, 60, S13_L)
         glows = [(140, 1090, 520, (1, .62, .3), .55), (140, 1090, 160, (1, .8, .5), .6)]
-        back.multiply(box_(-40, -40, W + 40, H + 40), (.55, .6, .82), alpha=.6)
-        fig.multiply(box_(-40, -40, W + 40, H + 40), (.7, .72, .9), alpha=.45)
+        back.multiply(box_(-40, -40, W + 40, H + 40), (.55, .6, .82), alpha=.45)
+        fig.multiply(box_(-40, -40, W + 40, H + 40), (.7, .72, .9), alpha=.35)
+        dark_lift(back, (-40, -40, W + 40, H + 40), col=(.14, .15, .24), seed=191)
+        dark_lift(back, (-40, -40, W + 40, 600), col=(.16, .17, .28), a=.7, seed=193, k=.4)
+        dark_lift(front, (-40, 1150, W + 40, H + 40), col=(.1, .1, .16), a=.35, seed=192)
     dg = door_glow(an, tod, .9 if phase != "night" else .5)
     Lp = B.lit(core=dg["core"], glows=dg["glow"] + glows, haze=[(0, 900, "#c8d4e8" if phase != "night" else "#5a6890", .06)], vig=.28,
                vig_col=(.05, .05, .07), bloom=(.8, .25, (.9, .94, 1.0)))
@@ -836,12 +846,13 @@ def _s20_build(part="all", blink=None):
                   S20_L, S20_RD, ink=10, R=320, seed=201, seams=[[(140, 1000), (540, 1030), (940, 1000)], [(120, 1500), (540, 1540), (960, 1500)],
                                                                    [(330, 560), (300, 1900)], [(750, 560), (780, 1900)]],
                   ridge=[(540, 560), (540, 1600)])
-    fig.multiply(box_(-40, 1150, W + 40, H + 40), (.42, .42, .56), alpha=.6, blur=60)
+    fig.multiply(box_(-40, 1150, W + 40, H + 40), (.42, .42, .56), alpha=0.37, blur=90)
+    fig.add(ellipse(1000, 1650, 320, 420), "#ffb070", alpha=.14, blur=120)      # warm bounce on the quilt's far corner (flat gate)
     if part == "fold":
         _s20_hands(hands, S20_JUPAN[0], S20_JUPAN[1], S20_JUPAN[2], 0, 1, S20_L, S20_RD)
     elif part == "carry":
         _s20_hands(hands, 540, 880, S20_JUPAN[2], 0, 0, S20_L, S20_RD)
-    Lp = B.lit(glows=[(540, -120, 760, (.88, .92, 1.0), .4)], haze=[(0, 500, "#c8d4e8", .05)], vig=.3, vig_col=(.05, .05, .07),
+    Lp = B.lit(glows=[(540, -120, 760, (.88, .92, 1.0), .4)], haze=[(0, 500, "#c8d4e8", .05)], vig=.2, vig_col=(.05, .05, .07),
                bloom=(.8, .25, (.9, .94, 1.0)))
     layers = [(back, dict(blur=2.0)), (fig, {}), (hands, {})]
     return layers, Lp, np.maximum(fig.a, hands.a), dict(back=back, fig=fig, hands=hands), [("fig", .75), ("hands", .8)]
@@ -996,7 +1007,7 @@ def _s25_build(blink=None):
     B.quilt_cover(q, [(-60, hy + r * .95), (hx - 160, hy + r * .9), (hx + 200, hy + r * .86), (1140, hy + r * .95), (1140, H + 40), (-60, H + 40)],
                   S25_L, S25_RD, ink=11, R=300, seed=251, seams=[[(-40, 1500), (1120, 1480)]])
     jupan(q, hx + 60, 1085, 560, 6, S25_L, S25_RD, years=2, months=10)
-    q.multiply(box_(-60, 1000, W + 60, H + 40), (.36, .38, .5), alpha=.75, blur=60)
+    q.multiply(box_(-60, 1000, W + 60, H + 40), (.36, .38, .5), alpha=0.46, blur=90)
     MC.over(fig, q)
     Lp = B.lit(glows=[(hx + 200, -100, 820, (.78, .84, 1.0), .3)], haze=[(0, 600, "#9aa6c4", .05)], vig=.42, vig_col=(.03, .03, .05),
                bloom=(.85, .15, (.9, .94, 1.0)))
@@ -1034,7 +1045,7 @@ def _s27_build(door=0.0, blink=None):
     lying(fig, hx, hy, r, 74, -48, 4, spec, S27_L, S27_RD, sid=27, clip_r=1.3)
     B.quilt_cover(fig, [(hx - 130, hy + 90), (hx - 360, hy + 70), (-60, hy + 120), (-60, 1260), (hx + 60, 1260), (hx - 20, hy + 180)],
                   S27_L, S27_RD, ink=10, R=140, seed=271, seams=[[(40, 1140), (hx - 60, 1150)]])
-    fig.multiply(box_(-60, 1180, W + 60, H + 40), (.4, .42, .56), alpha=.7, blur=50)
+    fig.multiply(box_(-60, 1180, W + 60, H + 40), (.4, .42, .56), alpha=0.43, blur=90)
     floor_shadow(back, 1250, k=.7)
     dg = door_glow(an, tod, 1.1 if door > 0 else .6)
     Lp = B.lit(core=dg["core"], glows=dg["glow"], haze=[(0, 1000, "#e8d8c0" if door > 0 else "#b8c4dc", .06)], vig=.3, vig_col=(.04, .04, .06),
@@ -1060,17 +1071,27 @@ def _s28_build(look=0, blink=None):
     # the open door fills the back: the yard, the low stone wall, the green pass with its path far away
     out = B.outside_tex(1080, 1100, tod, seed=28)
     B.warp_in(back, out, np.ones(out.shape[:2], np.float32), [(-40, -60), (1120, -60), (1120, 1040), (-40, 1040)])
+    ms = np.zeros((H, W), np.float32); ms[:420] = 1
+    back.multiply(box_(-60, -60, 1140, 430), (.78, .84, .95), alpha=1.0, blur=60)      # a blue day sky, not a blown white
+    B.tex(back, cv2.GaussianBlur(ms, (0, 0), 25), k=.2, seed=282, octaves=((4, 6, .5), (10, 16, .3), (30, 44, .2)))   # (flat gate) a sky with weather
+    back.add(ellipse(300, 120, 260, 70), "#ffffff", alpha=.25, blur=40); back.add(ellipse(800, 230, 200, 50), "#ffffff", alpha=.2, blur=35)
     for (x0, x1) in ((-60, 90), (960, 1140)):      # the door posts and the lintel, soft and dark
         form(back, box_(x0, -60, x1, 1300), mix(PAL["lattice"], "#000000", .3), light=(0, -.3, .8), core=None, ink=6, R=30)
     form(back, box_(-60, -60, 1140, 60), mix(PAL["lattice"], "#000000", .3), light=(0, -.3, .8), core=None, ink=6, R=30)
     form(back, box_(-60, 1030, 1140, 1120), mix(PAL["lattice"], "#000000", .2), light=(0, -.5, .8), core=None, ink=6, R=30)
-    back.multiply(box_(-60, 1110, 1140, H + 40), (.36, .32, .34), alpha=.9)
+    back.flat(box_(-60, 1110, 1140, H + 40), "#6a5848")      # the oiled floor inside the sill (nothing was under it: black)
+    back.multiply(box_(-60, 1110, 1140, H + 40), (.36, .32, .34), alpha=.62)
+    dark_lift(back, (-60, 1110, 1140, H + 40), col=(.12, .1, .1), a=.4, seed=281)
     hx, hy, r = 560, 640, 265
     spec = MC.HSPEC(eyes="closed" if blink else "open", mouth="flat", look=(-.7, .1) if not look else (-.55, .75), brows="skeptic", lid=0)
     an = boy(fig, hx, hy, r, -28, 0, spec, S28_L, S28_RD, bottom=U.chest_up(hy, r), arms=[], braid_side=1, tilt=6)
     B.face_fill(fig, hx, hy, r, col="#e8eeff", k=.16)
     eye_light(fig, [an.get("eye_l"), an.get("eye_r")], r * .15, k=.7)
-    fig.multiply(box_(-60, 1220, W + 60, H + 40), (.5, .46, .52), alpha=.6, blur=50)
+    mj = np.zeros((H, W), np.float32); mj[1000:] = 1; mj = cv2.GaussianBlur(mj, (0, 0), 30) * np.clip(fig.a, 0, 1)
+    B.tex(fig, mj, k=.26, seed=283, octaves=((7, 4, .45), (20, 12, .35), (56, 32, .2)))       # (flat gate) the long vest: worn cloth
+    for (x0_, y0_, x1_, y1_) in ((470, 1250, 430, 1700), (690, 1300, 720, 1800), (560, 1500, 520, 1900)):   # soft vertical folds
+        fig.stroke([(x0_, y0_), (x1_, y1_)], 16, 8, "#3a2418", alpha=.28, clip=fig.a, taper=(.3, .3), blur=6)
+    fig.multiply(box_(-60, 1220, W + 60, H + 40), (.5, .46, .52), alpha=0.37, blur=90)
     Lp = B.lit(glows=[(560, 200, 900, (1, .86, .6), .45), (560, 640, 420, (1, .9, .7), .2)], haze=[(0, 1040, "#fff0d8", .08)], vig=.24,
                vig_col=(.05, .04, .05), bloom=(.76, .35, (1, .88, .66)))
     layers = [(back, dict(blur=5.0)), (fig, {})]
@@ -1088,7 +1109,7 @@ register(28, _s28_build, [("a", dict(look=0)), ("b", dict(look=1))], pick=_s28_p
 # ============================================================================================================================
 S29_L = (.5, -.55, .7); S29_RD = (1, -.6, 0)
 def _s29_build(blink=None):
-    back, fig, boyp = Plane(), Plane(), Plane(); fig.ink_k = 1.05; boyp.ink_k = 1.1
+    back, fig, boyp = Plane(), Plane(), Plane(); fig.ink_k = .8; boyp.ink_k = .82
     tod = "boy_day"
     an = B.room_eye(back, 60, (560, -2800), door=(560, -500, 1180, 50), door_open=.9, tod=tod, seed=29, sheet=(14, 16), floor_span=(-700, 1780))
     back.add(poly([(560, 40), (1180, 40), (1180, 900), (420, 700)]), "#ffd8a0", alpha=.5, blur=50)         # the door's warm light on the floor
@@ -1139,7 +1160,7 @@ def _s30_build(ask=0, blink=None):
     lying(near, ox, oy, orr, -70, 50, -6, spec_o, (.3, -.5, .8), (1, -.4, 0), sid=30, clip_r=1.3)
     B.quilt_cover(near, [(ox + 150, oy + 110), (ox + 420, oy + 60), (1140, oy + 120), (1140, H + 40), (-60, H + 40), (-60, oy + 220), (ox + 60, oy + 200)],
                   (.2, -.5, .8), S30_RD, ink=11, R=260, seed=301, seams=[[(-40, 1550), (1120, 1520)], [(600, 1110), (640, 1900)]])
-    near.multiply(box_(-60, 1260, W + 60, H + 40), (.42, .44, .58), alpha=.65, blur=60)
+    near.multiply(box_(-60, 1260, W + 60, H + 40), (.42, .44, .58), alpha=0.40, blur=90)
     dg = door_glow(an, tod, 1.0)
     Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(hx, hy - 40, 380, (1, .86, .6), .18)], haze=[(0, 960, "#f4e4c8", .06)], vig=.26,
                vig_col=(.05, .04, .05), bloom=(.78, .3, (1, .88, .66)))
@@ -1315,7 +1336,7 @@ def _s35_build(look=0, blink=None):
     eye_light(fig, [an_.get("eye_l"), an_.get("eye_r")], r * .12, k=.8 if look else .4)
     B.quilt_cover(fig, [(hx - 200, hy + 140), (hx - 420, hy + 100), (-60, hy + 160), (-60, H + 40), (1140, H + 40), (1140, hy + 330), (hx - 60, hy + 280)],
                   S35_L, S35_RD, ink=11, R=300, seed=351, seams=[[(-40, 1500), (1120, 1470)]])
-    fig.multiply(box_(-60, 1180, W + 60, H + 40), (.4, .42, .56), alpha=.7, blur=60)
+    fig.multiply(box_(-60, 1180, W + 60, H + 40), (.4, .42, .56), alpha=0.43, blur=90)
     jupan(near, 250, 350, 420, 38, S35_L, S35_RD, years=6, months=0, tilt=.4)      # the held-out jupan's end in the top-left corner (soft)
     Lp = B.lit(glows=[(-100, 300, 900, (1, .88, .6), .55), (hx - 180, hy - 120, 420, (1, .9, .7), .2)], haze=[(0, 760, "#fff0d0", .06)],
                vig=.28, vig_col=(.04, .03, .05), bloom=(.76, .35, (1, .9, .68)))
@@ -1382,7 +1403,7 @@ def flying_quilt(p, cx, cy, k, shape, L, rd):
                          seams=[[(cx - w * .3, cy - h * .05), (cx + w * .3, cy + h * .05)], [(cx - w * .05, cy - h * .35), (cx + w * .05, cy + h * .35)]])
 
 def _s37_build(state="fling", shape=0, blink=None):
-    back, fig, boyp, q = Plane(), Plane(), Plane(), Plane(); fig.ink_k = 1.1; boyp.ink_k = 1.05
+    back, fig, boyp, q = Plane(), Plane(), Plane(), Plane(); fig.ink_k = .92; boyp.ink_k = .9
     tod = "door_bright"
     an = B.room_eye(back, 380, (520, -1400), door=(80, -300, 760, 370), tod=tod, seed=37, sheet=(16, 14), floor_span=(-800, 1880))
     B.yo_mat(back, [(40, 930), (760, 905), (980, 1290), (-60, 1320)], S37_L, S37_RD, seed=37)     # the yo lying across, low and wide
