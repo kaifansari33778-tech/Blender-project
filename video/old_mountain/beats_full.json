@@ -4748,259 +4748,259 @@
       {
        "f": 289,
        "path": 0.03695,
-       "roll": 30.0,
+       "roll": 26.6,
        "ease": "linear"
       },
       {
        "f": 290,
        "path": 0.07337,
-       "roll": 59.57,
+       "roll": 52.83,
        "ease": "linear"
       },
       {
        "f": 291,
        "path": 0.10927,
-       "roll": 88.72,
+       "roll": 78.67,
        "ease": "linear"
       },
       {
        "f": 292,
        "path": 0.14463,
-       "roll": 117.43,
+       "roll": 104.13,
        "ease": "linear"
       },
       {
        "f": 293,
        "path": 0.17945,
-       "roll": 145.7,
+       "roll": 129.21,
        "ease": "linear"
       },
       {
        "f": 294,
        "path": 0.21373,
-       "roll": 173.53,
+       "roll": 153.88,
        "ease": "linear"
       },
       {
        "f": 295,
        "path": 0.24745,
-       "roll": 200.91,
+       "roll": 178.17,
        "ease": "linear"
       },
       {
        "f": 296,
        "path": 0.28062,
-       "roll": 227.84,
+       "roll": 202.05,
        "ease": "linear"
       },
       {
        "f": 297,
        "path": 0.31322,
-       "roll": 254.31,
+       "roll": 225.52,
        "ease": "linear"
       },
       {
        "f": 298,
        "path": 0.34525,
-       "roll": 280.32,
+       "roll": 248.58,
        "ease": "linear"
       },
       {
        "f": 299,
        "path": 0.37671,
-       "roll": 305.86,
+       "roll": 271.23,
        "ease": "linear"
       },
       {
        "f": 300,
        "path": 0.40758,
-       "roll": 330.93,
+       "roll": 293.46,
        "ease": "linear"
       },
       {
        "f": 301,
        "path": 0.43786,
-       "roll": 355.51,
+       "roll": 315.26,
        "ease": "linear"
       },
       {
        "f": 302,
        "path": 0.46754,
-       "roll": 379.61,
+       "roll": 336.63,
        "ease": "linear"
       },
       {
        "f": 303,
        "path": 0.49661,
-       "roll": 403.21,
+       "roll": 357.56,
        "ease": "linear"
       },
       {
        "f": 304,
        "path": 0.52507,
-       "roll": 426.32,
+       "roll": 378.05,
        "ease": "linear"
       },
       {
        "f": 305,
        "path": 0.5529,
-       "roll": 448.91,
+       "roll": 398.09,
        "ease": "linear"
       },
       {
        "f": 306,
        "path": 0.58009,
-       "roll": 471.0,
+       "roll": 417.67,
        "ease": "linear"
       },
       {
        "f": 307,
        "path": 0.60664,
-       "roll": 492.55,
+       "roll": 436.78,
        "ease": "linear"
       },
       {
        "f": 308,
        "path": 0.63254,
-       "roll": 513.58,
+       "roll": 455.43,
        "ease": "linear"
       },
       {
        "f": 309,
        "path": 0.65776,
-       "roll": 534.06,
+       "roll": 473.59,
        "ease": "linear"
       },
       {
        "f": 310,
        "path": 0.68231,
-       "roll": 553.99,
+       "roll": 491.26,
        "ease": "linear"
       },
       {
        "f": 311,
        "path": 0.70617,
-       "roll": 573.36,
+       "roll": 508.44,
        "ease": "linear"
       },
       {
        "f": 312,
        "path": 0.72932,
-       "roll": 592.16,
+       "roll": 525.11,
        "ease": "linear"
       },
       {
        "f": 313,
        "path": 0.75175,
-       "roll": 610.37,
+       "roll": 541.26,
        "ease": "linear"
       },
       {
        "f": 314,
        "path": 0.77345,
-       "roll": 627.99,
+       "roll": 556.88,
        "ease": "linear"
       },
       {
        "f": 315,
        "path": 0.79439,
-       "roll": 644.99,
+       "roll": 571.96,
        "ease": "linear"
       },
       {
        "f": 316,
        "path": 0.81456,
-       "roll": 661.37,
+       "roll": 586.49,
        "ease": "linear"
       },
       {
        "f": 317,
        "path": 0.83394,
-       "roll": 677.11,
+       "roll": 600.44,
        "ease": "linear"
       },
       {
        "f": 318,
        "path": 0.85251,
-       "roll": 692.18,
+       "roll": 613.81,
        "ease": "linear"
       },
       {
        "f": 319,
        "path": 0.87024,
-       "roll": 706.58,
+       "roll": 626.57,
        "ease": "linear"
       },
       {
        "f": 320,
        "path": 0.8871,
-       "roll": 720.27,
+       "roll": 638.71,
        "ease": "linear"
       },
       {
        "f": 321,
        "path": 0.90307,
-       "roll": 733.23,
+       "roll": 650.21,
        "ease": "linear"
       },
       {
        "f": 322,
        "path": 0.91811,
-       "roll": 745.44,
+       "roll": 661.04,
        "ease": "linear"
       },
       {
        "f": 323,
        "path": 0.93217,
-       "roll": 756.86,
+       "roll": 671.17,
        "ease": "linear"
       },
       {
        "f": 324,
        "path": 0.94522,
-       "roll": 767.46,
+       "roll": 680.56,
        "ease": "linear"
       },
       {
        "f": 325,
        "path": 0.9572,
-       "roll": 777.18,
+       "roll": 689.18,
        "ease": "linear"
       },
       {
        "f": 326,
        "path": 0.96803,
-       "roll": 785.97,
+       "roll": 696.98,
        "ease": "linear"
       },
       {
        "f": 327,
        "path": 0.97763,
-       "roll": 793.77,
+       "roll": 703.89,
        "ease": "linear"
       },
       {
        "f": 328,
        "path": 0.98588,
-       "roll": 800.47,
+       "roll": 709.83,
        "ease": "linear"
       },
       {
        "f": 329,
        "path": 0.99262,
-       "roll": 805.94,
+       "roll": 714.69,
        "ease": "linear"
       },
       {
        "f": 330,
        "path": 0.99757,
-       "roll": 809.96,
+       "roll": 718.25,
        "ease": "linear"
       },
       {
        "f": 331,
        "path": 1.0,
-       "roll": 811.93,
+       "roll": 720.0,
        "ease": "linear"
       },
       {
@@ -5252,7 +5252,7 @@
      "f": 332,
      "frames": 8,
      "amp_px": 12,
-     "up": 3,
+     "up": 1,
      "dir_deg": 90.0
     }
    ],
@@ -12752,517 +12752,517 @@
       {
        "f": 3819,
        "path": 0.00358,
-       "roll": 8.2,
+       "roll": 7.74,
        "ease": "linear"
       },
       {
        "f": 3820,
        "path": 0.00736,
-       "roll": 16.82,
+       "roll": 15.89,
        "ease": "linear"
       },
       {
        "f": 3821,
        "path": 0.01132,
-       "roll": 25.89,
+       "roll": 24.44,
        "ease": "linear"
       },
       {
        "f": 3822,
        "path": 0.01547,
-       "roll": 35.38,
+       "roll": 33.41,
        "ease": "linear"
       },
       {
        "f": 3823,
        "path": 0.01981,
-       "roll": 45.31,
+       "roll": 42.79,
        "ease": "linear"
       },
       {
        "f": 3824,
        "path": 0.02434,
-       "roll": 55.67,
+       "roll": 52.57,
        "ease": "linear"
       },
       {
        "f": 3825,
        "path": 0.02906,
-       "roll": 66.46,
+       "roll": 62.76,
        "ease": "linear"
       },
       {
        "f": 3826,
        "path": 0.03396,
-       "roll": 77.69,
+       "roll": 73.36,
        "ease": "linear"
       },
       {
        "f": 3827,
        "path": 0.03906,
-       "roll": 89.35,
+       "roll": 84.37,
        "ease": "linear"
       },
       {
        "f": 3828,
        "path": 0.04435,
-       "roll": 101.44,
+       "roll": 95.79,
        "ease": "linear"
       },
       {
        "f": 3829,
        "path": 0.04982,
-       "roll": 113.97,
+       "roll": 107.62,
        "ease": "linear"
       },
       {
        "f": 3830,
        "path": 0.05549,
-       "roll": 126.93,
+       "roll": 119.86,
        "ease": "linear"
       },
       {
        "f": 3831,
        "path": 0.06134,
-       "roll": 140.32,
+       "roll": 132.5,
        "ease": "linear"
       },
       {
        "f": 3832,
        "path": 0.06739,
-       "roll": 154.14,
+       "roll": 145.56,
        "ease": "linear"
       },
       {
        "f": 3833,
        "path": 0.07362,
-       "roll": 168.4,
+       "roll": 159.02,
        "ease": "linear"
       },
       {
        "f": 3834,
        "path": 0.08004,
-       "roll": 183.09,
+       "roll": 172.89,
        "ease": "linear"
       },
       {
        "f": 3835,
        "path": 0.08665,
-       "roll": 198.22,
+       "roll": 187.17,
        "ease": "linear"
       },
       {
        "f": 3836,
        "path": 0.09346,
-       "roll": 213.77,
+       "roll": 201.86,
        "ease": "linear"
       },
       {
        "f": 3837,
        "path": 0.10045,
-       "roll": 229.76,
+       "roll": 216.96,
        "ease": "linear"
       },
       {
        "f": 3838,
        "path": 0.10763,
-       "roll": 246.19,
+       "roll": 232.47,
        "ease": "linear"
       },
       {
        "f": 3839,
        "path": 0.11499,
-       "roll": 263.04,
+       "roll": 248.39,
        "ease": "linear"
       },
       {
        "f": 3840,
        "path": 0.12255,
-       "roll": 280.33,
+       "roll": 264.71,
        "ease": "linear"
       },
       {
        "f": 3841,
        "path": 0.1303,
-       "roll": 298.05,
+       "roll": 281.45,
        "ease": "linear"
       },
       {
        "f": 3842,
        "path": 0.13824,
-       "roll": 316.21,
+       "roll": 298.59,
        "ease": "linear"
       },
       {
        "f": 3843,
        "path": 0.14636,
-       "roll": 334.79,
+       "roll": 316.14,
        "ease": "linear"
       },
       {
        "f": 3844,
        "path": 0.15468,
-       "roll": 353.81,
+       "roll": 334.1,
        "ease": "linear"
       },
       {
        "f": 3845,
        "path": 0.16318,
-       "roll": 373.27,
+       "roll": 352.47,
        "ease": "linear"
       },
       {
        "f": 3846,
        "path": 0.17188,
-       "roll": 393.15,
+       "roll": 371.25,
        "ease": "linear"
       },
       {
        "f": 3847,
        "path": 0.18076,
-       "roll": 413.47,
+       "roll": 390.44,
        "ease": "linear"
       },
       {
        "f": 3848,
        "path": 0.18983,
-       "roll": 434.23,
+       "roll": 410.04,
        "ease": "linear"
       },
       {
        "f": 3849,
        "path": 0.19909,
-       "roll": 455.41,
+       "roll": 430.04,
        "ease": "linear"
       },
       {
        "f": 3850,
        "path": 0.20855,
-       "roll": 477.03,
+       "roll": 450.46,
        "ease": "linear"
       },
       {
        "f": 3851,
        "path": 0.21819,
-       "roll": 499.08,
+       "roll": 471.28,
        "ease": "linear"
       },
       {
        "f": 3852,
        "path": 0.22802,
-       "roll": 521.57,
+       "roll": 492.51,
        "ease": "linear"
       },
       {
        "f": 3853,
        "path": 0.23803,
-       "roll": 544.48,
+       "roll": 514.15,
        "ease": "linear"
       },
       {
        "f": 3854,
        "path": 0.24824,
-       "roll": 567.84,
+       "roll": 536.2,
        "ease": "linear"
       },
       {
        "f": 3855,
        "path": 0.25864,
-       "roll": 591.62,
+       "roll": 558.66,
        "ease": "linear"
       },
       {
        "f": 3856,
        "path": 0.26923,
-       "roll": 615.84,
+       "roll": 581.53,
        "ease": "linear"
       },
       {
        "f": 3857,
        "path": 0.28,
-       "roll": 640.48,
+       "roll": 604.81,
        "ease": "linear"
       },
       {
        "f": 3858,
        "path": 0.29097,
-       "roll": 665.57,
+       "roll": 628.49,
        "ease": "linear"
       },
       {
        "f": 3859,
        "path": 0.30212,
-       "roll": 691.08,
+       "roll": 652.59,
        "ease": "linear"
       },
       {
        "f": 3860,
        "path": 0.31347,
-       "roll": 717.03,
+       "roll": 677.09,
        "ease": "linear"
       },
       {
        "f": 3861,
        "path": 0.325,
-       "roll": 743.41,
+       "roll": 702.0,
        "ease": "linear"
       },
       {
        "f": 3862,
        "path": 0.33672,
-       "roll": 770.23,
+       "roll": 727.32,
        "ease": "linear"
       },
       {
        "f": 3863,
        "path": 0.34863,
-       "roll": 797.47,
+       "roll": 753.05,
        "ease": "linear"
       },
       {
        "f": 3864,
        "path": 0.36074,
-       "roll": 825.15,
+       "roll": 779.19,
        "ease": "linear"
       },
       {
        "f": 3865,
        "path": 0.37303,
-       "roll": 853.27,
+       "roll": 805.74,
        "ease": "linear"
       },
       {
        "f": 3866,
        "path": 0.38551,
-       "roll": 881.81,
+       "roll": 832.69,
        "ease": "linear"
       },
       {
        "f": 3867,
        "path": 0.39817,
-       "roll": 910.79,
+       "roll": 860.06,
        "ease": "linear"
       },
       {
        "f": 3868,
        "path": 0.41103,
-       "roll": 940.21,
+       "roll": 887.83,
        "ease": "linear"
       },
       {
        "f": 3869,
        "path": 0.42408,
-       "roll": 970.05,
+       "roll": 916.01,
        "ease": "linear"
       },
       {
        "f": 3870,
        "path": 0.43732,
-       "roll": 1000.33,
+       "roll": 944.61,
        "ease": "linear"
       },
       {
        "f": 3871,
        "path": 0.45074,
-       "roll": 1031.04,
+       "roll": 973.61,
        "ease": "linear"
       },
       {
        "f": 3872,
        "path": 0.46436,
-       "roll": 1062.19,
+       "roll": 1003.02,
        "ease": "linear"
       },
       {
        "f": 3873,
        "path": 0.47816,
-       "roll": 1093.76,
+       "roll": 1032.83,
        "ease": "linear"
       },
       {
        "f": 3874,
        "path": 0.49216,
-       "roll": 1125.77,
+       "roll": 1063.06,
        "ease": "linear"
       },
       {
        "f": 3875,
        "path": 0.50634,
-       "roll": 1158.22,
+       "roll": 1093.7,
        "ease": "linear"
       },
       {
        "f": 3876,
        "path": 0.52071,
-       "roll": 1191.09,
+       "roll": 1124.74,
        "ease": "linear"
       },
       {
        "f": 3877,
        "path": 0.53528,
-       "roll": 1224.4,
+       "roll": 1156.2,
        "ease": "linear"
       },
       {
        "f": 3878,
        "path": 0.55003,
-       "roll": 1258.14,
+       "roll": 1188.06,
        "ease": "linear"
       },
       {
        "f": 3879,
        "path": 0.56497,
-       "roll": 1292.32,
+       "roll": 1220.33,
        "ease": "linear"
       },
       {
        "f": 3880,
        "path": 0.5801,
-       "roll": 1326.93,
+       "roll": 1253.01,
        "ease": "linear"
       },
       {
        "f": 3881,
        "path": 0.59542,
-       "roll": 1361.97,
+       "roll": 1286.1,
        "ease": "linear"
       },
       {
        "f": 3882,
        "path": 0.61092,
-       "roll": 1397.44,
+       "roll": 1319.6,
        "ease": "linear"
       },
       {
        "f": 3883,
        "path": 0.62662,
-       "roll": 1433.35,
+       "roll": 1353.5,
        "ease": "linear"
       },
       {
        "f": 3884,
        "path": 0.64251,
-       "roll": 1469.69,
+       "roll": 1387.82,
        "ease": "linear"
       },
       {
        "f": 3885,
        "path": 0.65859,
-       "roll": 1506.46,
+       "roll": 1422.55,
        "ease": "linear"
       },
       {
        "f": 3886,
        "path": 0.67485,
-       "roll": 1543.67,
+       "roll": 1457.68,
        "ease": "linear"
       },
       {
        "f": 3887,
        "path": 0.69131,
-       "roll": 1581.31,
+       "roll": 1493.22,
        "ease": "linear"
       },
       {
        "f": 3888,
        "path": 0.70795,
-       "roll": 1619.38,
+       "roll": 1529.17,
        "ease": "linear"
       },
       {
        "f": 3889,
        "path": 0.72478,
-       "roll": 1657.89,
+       "roll": 1565.53,
        "ease": "linear"
       },
       {
        "f": 3890,
        "path": 0.74181,
-       "roll": 1696.82,
+       "roll": 1602.3,
        "ease": "linear"
       },
       {
        "f": 3891,
        "path": 0.75902,
-       "roll": 1736.2,
+       "roll": 1639.48,
        "ease": "linear"
       },
       {
        "f": 3892,
        "path": 0.77642,
-       "roll": 1776.0,
+       "roll": 1677.07,
        "ease": "linear"
       },
       {
        "f": 3893,
        "path": 0.79401,
-       "roll": 1816.24,
+       "roll": 1715.06,
        "ease": "linear"
       },
       {
        "f": 3894,
        "path": 0.81179,
-       "roll": 1856.91,
+       "roll": 1753.47,
        "ease": "linear"
       },
       {
        "f": 3895,
        "path": 0.82976,
-       "roll": 1898.01,
+       "roll": 1792.28,
        "ease": "linear"
       },
       {
        "f": 3896,
        "path": 0.84792,
-       "roll": 1939.55,
+       "roll": 1831.5,
        "ease": "linear"
       },
       {
        "f": 3897,
        "path": 0.86627,
-       "roll": 1981.52,
+       "roll": 1871.13,
        "ease": "linear"
       },
       {
        "f": 3898,
        "path": 0.8848,
-       "roll": 2023.92,
+       "roll": 1911.17,
        "ease": "linear"
       },
       {
        "f": 3899,
        "path": 0.90353,
-       "roll": 2066.75,
+       "roll": 1951.62,
        "ease": "linear"
       },
       {
        "f": 3900,
        "path": 0.92244,
-       "roll": 2110.02,
+       "roll": 1992.48,
        "ease": "linear"
       },
       {
        "f": 3901,
        "path": 0.94155,
-       "roll": 2153.72,
+       "roll": 2033.75,
        "ease": "linear"
       },
       {
        "f": 3902,
        "path": 0.96084,
-       "roll": 2197.86,
+       "roll": 2075.42,
        "ease": "linear"
       },
       {
        "f": 3903,
        "path": 0.98033,
-       "roll": 2242.42,
+       "roll": 2117.51,
        "ease": "linear"
       },
       {
        "f": 3904,
        "path": 1.0,
-       "roll": 2287.42,
+       "roll": 2160.0,
        "ease": "linear"
       },
       {
@@ -13283,41 +13283,37 @@
        "why": "'BOT-tom': he lands"
       },
       {
-       "f": 3907,
-       "dy": -12.0,
+       "f": 3908,
+       "dy": -10.0,
        "ease": "out_cubic"
       },
       {
-       "f": 3909,
+       "f": 3913,
        "dy": 0.0,
        "ease": "in_cubic",
-       "why": "one bounce, 4 f"
+       "why": "one bounce, 8 f"
       }
      ],
      "mouth": [
       [
-       3909,
+       3913,
        "open"
       ],
       [
-       3915,
+       3919,
        "mid"
       ],
       [
-       3921,
+       3925,
        "open"
       ],
       [
-       3927,
+       3931,
        "mid"
-      ],
-      [
-       3933,
-       "shut"
       ],
       [
        3937,
-       "mid"
+       "shut"
       ]
      ]
     }
@@ -13329,7 +13325,7 @@
      "kind": "sine",
      "amp": 1.0,
      "period": 12.0,
-     "f0": 3911,
+     "f0": 3915,
      "f1": 3940,
      "why": "the laugh bob (-1..1 = 1.5 px)"
     }
@@ -13346,7 +13342,7 @@
      "S": 3904,
      "rule": "gag",
      "gag": "G6",
-     "what": "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (4 f), the stain clear"
+     "what": "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (8 f), the stain clear"
     }
    ]
   },
@@ -15989,289 +15985,289 @@
       {
        "f": 4309,
        "path": 0.04123,
-       "roll": 40.0,
+       "roll": 44.53,
        "ease": "linear"
       },
       {
        "f": 4310,
        "path": 0.0816,
-       "roll": 79.16,
+       "roll": 88.12,
        "ease": "linear"
       },
       {
        "f": 4311,
        "path": 0.12109,
-       "roll": 117.47,
+       "roll": 130.78,
        "ease": "linear"
       },
       {
        "f": 4312,
        "path": 0.15972,
-       "roll": 154.95,
+       "roll": 172.5,
        "ease": "linear"
       },
       {
        "f": 4313,
        "path": 0.19748,
-       "roll": 191.58,
+       "roll": 213.28,
        "ease": "linear"
       },
       {
        "f": 4314,
        "path": 0.23438,
-       "roll": 227.37,
+       "roll": 253.12,
        "ease": "linear"
       },
       {
        "f": 4315,
        "path": 0.2704,
-       "roll": 262.32,
+       "roll": 292.03,
        "ease": "linear"
       },
       {
        "f": 4316,
        "path": 0.30556,
-       "roll": 296.42,
+       "roll": 330.0,
        "ease": "linear"
       },
       {
        "f": 4317,
        "path": 0.33984,
-       "roll": 329.68,
+       "roll": 367.03,
        "ease": "linear"
       },
       {
        "f": 4318,
        "path": 0.37326,
-       "roll": 362.11,
+       "roll": 403.13,
        "ease": "linear"
       },
       {
        "f": 4319,
        "path": 0.40582,
-       "roll": 393.68,
+       "roll": 438.28,
        "ease": "linear"
       },
       {
        "f": 4320,
        "path": 0.4375,
-       "roll": 424.42,
+       "roll": 472.5,
        "ease": "linear"
       },
       {
        "f": 4321,
        "path": 0.46832,
-       "roll": 454.32,
+       "roll": 505.78,
        "ease": "linear"
       },
       {
        "f": 4322,
        "path": 0.49826,
-       "roll": 483.37,
+       "roll": 538.13,
        "ease": "linear"
       },
       {
        "f": 4323,
        "path": 0.52734,
-       "roll": 511.58,
+       "roll": 569.53,
        "ease": "linear"
       },
       {
        "f": 4324,
        "path": 0.55556,
-       "roll": 538.95,
+       "roll": 600.0,
        "ease": "linear"
       },
       {
        "f": 4325,
        "path": 0.5829,
-       "roll": 565.47,
+       "roll": 629.53,
        "ease": "linear"
       },
       {
        "f": 4326,
        "path": 0.60938,
-       "roll": 591.16,
+       "roll": 658.12,
        "ease": "linear"
       },
       {
        "f": 4327,
        "path": 0.63498,
-       "roll": 616.0,
+       "roll": 685.78,
        "ease": "linear"
       },
       {
        "f": 4328,
        "path": 0.65972,
-       "roll": 640.0,
+       "roll": 712.5,
        "ease": "linear"
       },
       {
        "f": 4329,
        "path": 0.68359,
-       "roll": 663.16,
+       "roll": 738.28,
        "ease": "linear"
       },
       {
        "f": 4330,
        "path": 0.7066,
-       "roll": 685.47,
+       "roll": 763.12,
        "ease": "linear"
       },
       {
        "f": 4331,
        "path": 0.72873,
-       "roll": 706.95,
+       "roll": 787.03,
        "ease": "linear"
       },
       {
        "f": 4332,
        "path": 0.75,
-       "roll": 727.58,
+       "roll": 810.0,
        "ease": "linear"
       },
       {
        "f": 4333,
        "path": 0.7704,
-       "roll": 747.37,
+       "roll": 832.03,
        "ease": "linear"
       },
       {
        "f": 4334,
        "path": 0.78993,
-       "roll": 766.32,
+       "roll": 853.12,
        "ease": "linear"
       },
       {
        "f": 4335,
        "path": 0.80859,
-       "roll": 784.42,
+       "roll": 873.28,
        "ease": "linear"
       },
       {
        "f": 4336,
        "path": 0.82639,
-       "roll": 801.68,
+       "roll": 892.5,
        "ease": "linear"
       },
       {
        "f": 4337,
        "path": 0.84332,
-       "roll": 818.11,
+       "roll": 910.78,
        "ease": "linear"
       },
       {
        "f": 4338,
        "path": 0.85938,
-       "roll": 833.68,
+       "roll": 928.12,
        "ease": "linear"
       },
       {
        "f": 4339,
        "path": 0.87457,
-       "roll": 848.42,
+       "roll": 944.53,
        "ease": "linear"
       },
       {
        "f": 4340,
        "path": 0.88889,
-       "roll": 862.32,
+       "roll": 960.0,
        "ease": "linear"
       },
       {
        "f": 4341,
        "path": 0.90234,
-       "roll": 875.37,
+       "roll": 974.53,
        "ease": "linear"
       },
       {
        "f": 4342,
        "path": 0.91493,
-       "roll": 887.58,
+       "roll": 988.12,
        "ease": "linear"
       },
       {
        "f": 4343,
        "path": 0.92665,
-       "roll": 898.95,
+       "roll": 1000.78,
        "ease": "linear"
       },
       {
        "f": 4344,
        "path": 0.9375,
-       "roll": 909.47,
+       "roll": 1012.5,
        "ease": "linear"
       },
       {
        "f": 4345,
        "path": 0.94748,
-       "roll": 919.16,
+       "roll": 1023.28,
        "ease": "linear"
       },
       {
        "f": 4346,
        "path": 0.9566,
-       "roll": 928.0,
+       "roll": 1033.12,
        "ease": "linear"
       },
       {
        "f": 4347,
        "path": 0.96484,
-       "roll": 936.0,
+       "roll": 1042.03,
        "ease": "linear"
       },
       {
        "f": 4348,
        "path": 0.97222,
-       "roll": 943.16,
+       "roll": 1050.0,
        "ease": "linear"
       },
       {
        "f": 4349,
        "path": 0.97873,
-       "roll": 949.47,
+       "roll": 1057.03,
        "ease": "linear"
       },
       {
        "f": 4350,
        "path": 0.98438,
-       "roll": 954.95,
+       "roll": 1063.12,
        "ease": "linear"
       },
       {
        "f": 4351,
        "path": 0.98915,
-       "roll": 959.58,
+       "roll": 1068.28,
        "ease": "linear"
       },
       {
        "f": 4352,
        "path": 0.99306,
-       "roll": 963.37,
+       "roll": 1072.5,
        "ease": "linear"
       },
       {
        "f": 4353,
        "path": 0.99609,
-       "roll": 966.32,
+       "roll": 1075.78,
        "ease": "linear"
       },
       {
        "f": 4354,
        "path": 0.99826,
-       "roll": 968.42,
+       "roll": 1078.12,
        "ease": "linear"
       },
       {
        "f": 4355,
        "path": 0.99957,
-       "roll": 969.68,
+       "roll": 1079.53,
        "ease": "linear"
       },
       {
        "f": 4356,
        "path": 1.0,
-       "roll": 970.11,
+       "roll": 1080.0,
        "ease": "linear"
       }
      ]
@@ -17547,11 +17543,6 @@
        "f": 4444,
        "frames": 3,
        "half": false
-      },
-      {
-       "f": 4549,
-       "frames": 3,
-       "half": false
       }
      ]
     },
@@ -17776,11 +17767,6 @@
        "f": 4609,
        "frames": 3,
        "half": false
-      },
-      {
-       "f": 4653,
-       "frames": 3,
-       "half": false
       }
      ]
     }
@@ -17966,11 +17952,6 @@
       }
      ],
      "blinks": [
-      {
-       "f": 4693,
-       "frames": 3,
-       "half": false
-      },
       {
        "f": 4779,
        "frames": 3,
@@ -18816,11 +18797,6 @@
        "f": 5262,
        "frames": 3,
        "half": false
-      },
-      {
-       "f": 5335,
-       "frames": 3,
-       "half": false
       }
      ]
     }
@@ -18964,11 +18940,6 @@
      "blinks": [
       {
        "f": 5390,
-       "frames": 3,
-       "half": false
-      },
-      {
-       "f": 5474,
        "frames": 3,
        "half": false
       }
@@ -19949,11 +19920,6 @@
      "blinks": [
       {
        "f": 5833,
-       "frames": 3,
-       "half": false
-      },
-      {
-       "f": 5903,
        "frames": 3,
        "half": false
       }

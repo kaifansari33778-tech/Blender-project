@@ -194,22 +194,7 @@
  ],
  "state_falls_back": [],
  "light_ramps_fall_back": [],
- "px_steps_over_8": [
-  [
-   "40",
-   "old",
-   "dy",
-   3905,
-   -8.44
-  ],
-  [
-   "40",
-   "old",
-   "dy",
-   3909,
-   10.5
-  ]
- ],
+ "px_steps_over_8": [],
  "edge_moves": [
   [
    "34",
@@ -260,49 +245,49 @@
    332,
    [
     0.0,
-    4.0
+    12.0
    ]
   ],
   [
    333,
    [
     0.0,
-    8.0
+    7.56
    ]
   ],
   [
    334,
    [
     0.0,
-    12.0
+    4.37
    ]
   ],
   [
    335,
    [
     0.0,
-    6.14
+    2.24
    ]
   ],
   [
    336,
    [
     0.0,
-    2.59
+    0.94
    ]
   ],
   [
    337,
    [
     0.0,
-    0.77
+    0.28
    ]
   ],
   [
    338,
    [
     0.0,
-    0.1
+    0.03
    ]
   ]
  ],
@@ -401,43 +386,7 @@
   "4"
  ],
  "blinks_badly_placed": [],
- "blinks_under_90f_apart": {
-  "48": [
-   [
-    "old",
-    4609,
-    4653
-   ]
-  ],
-  "49": [
-   [
-    "old",
-    4693,
-    4779
-   ]
-  ],
-  "54": [
-   [
-    "diag_woman",
-    5262,
-    5335
-   ]
-  ],
-  "55": [
-   [
-    "layoff_woman",
-    5390,
-    5474
-   ]
-  ],
-  "60": [
-   [
-    "old",
-    5833,
-    5903
-   ]
-  ]
- },
+ "blinks_under_90f_apart": {},
  "breath_out_of_range": [],
  "drift_under_0_5px": {},
  "still_over_21pct": {},
@@ -2386,7 +2335,7 @@
    "gag": "G6",
    "actor": "old",
    "kind": "contact",
-   "what": "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (4 f), the stain clear",
+   "what": "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (8 f), the stain clear",
    "ok": true
   },
   {

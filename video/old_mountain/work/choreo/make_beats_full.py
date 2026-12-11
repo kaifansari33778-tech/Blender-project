@@ -12,7 +12,7 @@ Started from video/dog_farmer/work/choreo/make_beats_full.py (helpers copied unc
   * Landing: jokes L = S + 1 (S = onset of the STRESSED VOWEL read by hand on two bands of the voice, table OV); other beats L = S - 1 (eased
     moves ARRIVE there; light ramps START there); reactions 2-4 f after the act. Nothing starts in the first 15 f after a cut or the last 24 f
     before the next one, except the rows in EXEMPT (in motion across the cut, or the lead's word).
-  * One camera jolt: shot 4, he lands flat on 'flat' (S 331): 12 px down, 8 f, out in 3 (REFERENCE_MOTION_RULES 6; CHOREOGRAPHER 22). No size keys.
+  * One camera jolt: shot 4, he lands flat on 'flat' (S 331): 12 px down, 8 f, peak 1 f after the slap (REFERENCE_MOTION_RULES 6; CHOREOGRAPHER 22). No size keys.
   * Rolls and falls travel on paths keyed EVERY frame: `path` 0-1 along the Artist's drawn path and `roll` degrees about the body's long axis
     (shots 2, 3, 4, 40, 41, 42-44, 46), the jupan's fall in 4 and the quilt's flight in 37 as t^2 / uniform-t parabolas.
   * Latch (dog_farmer lesson): every swap holds on every frame after its landing; the checker runs shotutil.pop_scan on every actor.
@@ -268,11 +268,12 @@ def quiet_at(f): return any(a <= f < b for a, b in QUIET_RANGES)
 EXEMPT = {}
 def exempt(sid, actor, why): EXEMPT[(sid, actor)] = why
 
-def path_roll(sid, actor, f0, f1, prof, p0=0.0, p1=1.0, peak=45.0, roll0=0.0, why="", kind="path", stains=None, rot=None):
+def path_roll(sid, actor, f0, f1, prof, p0=0.0, p1=1.0, peak=45.0, roll0=0.0, why="", kind="path", stains=None, rot=None, land360=False):
     """per-frame keys of `path` (p0 -> p1 by prof(t), t = (f - f0) / (f1 - f0)) and `roll` (deg about the body's long axis, proportional to the
     distance travelled, scaled so the fastest frame turns `peak` deg: 45 = a quarter turn every 2 f at full speed). rot(f) -> rot_add deg (in-plane)."""
     n = f1 - f0; ps = [p0 + (p1 - p0) * prof(i / n) for i in range(n + 1)]
     dp = [abs(ps[i] - ps[i - 1]) for i in range(1, n + 1)]; k = peak / max(dp) if max(dp) > 0 else 0.0
+    if land360 and sum(dp) > 0: k = max(360.0, round(k * sum(dp) / 360.0) * 360.0) / sum(dp)   # the roll ends face up (a whole number of turns) so the lying drawing follows on
     rl = [roll0]; [rl.append(rl[-1] + k * d) for d in dp]
     MOVES.append(dict(sid=sid, actor=actor, ch="path+roll", start=f0, L=f1, kind=kind))
     ks = []
@@ -382,7 +383,7 @@ def s4():
     a, b = st("flat_back_swirl", "old", "flat on his back in TOPDOWN_LOCK, arms out; swirl eyes = `swirl` saw (2 drawings, 8 f each)"), st("flat_back_eyes_down", "old", "the eye dots rolled down to the jupan on his chest")
     jf, jl = st("falling", "jupan", "above the frame, falling: `fall` 0-1 = t^2 from out of the top edge to his chest"), st("landed_chest", "jupan", "flat on his chest; `ticks` 1-2 = two drawn ink ticks; `slide` 0-1 = the beads slide to one side")
     prof = lambda t: 1 - (1 - t) ** 1.6
-    rk, rend = path_roll(sid, "old", f0, L - 1, prof, peak=30.0, why="the roll slows into the lock and slaps down flat on 'FLAT'")
+    rk, rend = path_roll(sid, "old", f0, L - 1, prof, peak=30.0, land360=True, why="the roll slows into the lock and slaps down flat on 'FLAT'")
     old = [hold(f0, r, swirl=0.0, stains=0)] + rk + contact(sid, "old", L, r, a, why="'FLAT': he slaps down flat (with the one jolt)") + \
           [K(L - 1, dy=0.0), K(L, ease="step", dy=4.0), K(L + 6, ease="out_cubic", dy=0.0, why="the body settles 4 px after the slap (position only)")] + \
           swap(sid, "old", Le, a, b, over=0.0, why="8 f after the jupan lands his eye dots roll down to it")
@@ -395,10 +396,10 @@ def s4():
     beat(sid, None, Lj, "jupan", "contact", "G1: the jupan lands flat on his chest a beat late (the Director's 'back' + 14; it starts falling on 'BACK' S 369)", "free", target=jl, gag="G1")
     beat(sid, None, Le, "old", "swap", "his eye dots roll down to it (8 f after the landing: the Director's)", "free", target=b)
     shot(sid, camera=cam(sid, "push", z_start=TOPDOWN_Z), actors={"old": A(f0, old), "stick": A(f0, [hold(f0, st("lying", "stick", "lying beside him"))]), "jupan": A(f0, jup)},
-         shake=[dict(f=L, frames=8, amp_px=12, up=3, dir_deg=90.0)],
+         shake=[dict(f=L, frames=8, amp_px=12, up=1, dir_deg=90.0)],
          loops=[saw("actor:old", "swirl", L + 1, Le - 1, 16, "swirl eyes: 2 drawings, 8 f each"), breath("old", L + 8, f1, 2.5, 120)])
-    note(sid, f0, "old", f"He is still rolling at the cut: `path` 0 -> 1 ({f0}-{L - 1}, slowing: 1 - (1 - t)^1.6) from the top edge to the lock, `roll` 0 -> {rend:.0f} deg (30 deg a frame at the cut, slowing) on the ADD drawing roll_in_topdown")
-    note(sid, L, "old + camera", f"'FLAT' (S {S(16)}) + 1: flat_back_swirl from {L} (contact, 1 f) with THE ONE JOLT: `shake` 12 px down, 8 f, out in 3 (REFERENCE_MOTION_RULES 6 for impacts; the lead's one exception to 'no shake'); the camera opens at {TOPDOWN_Z} so the jolt never shows an edge; dy +4 -> 0 out_cubic {L}-{L + 6}; swirl eyes `swirl` saw 16 f {L + 1}-{Le - 1}")
+    note(sid, f0, "old", f"He is still rolling at the cut: `path` 0 -> 1 ({f0}-{L - 1}, slowing: 1 - (1 - t)^1.6) from the top edge to the lock, `roll` 0 -> {rend:.0f} deg (a whole number of turns, so the last roll frame is face up like flat_back_swirl; about 27 deg a frame at the cut, slowing) on the ADD drawing roll_in_topdown")
+    note(sid, L, "old + camera", f"'FLAT' (S {S(16)}) + 1: flat_back_swirl from {L} (contact, 1 f) with THE ONE JOLT: `shake` 12 px down, 8 f, peak 1 f after the slap then decays (REFERENCE_MOTION_RULES 6 for impacts; the lead's one exception to 'no shake'); the camera opens at {TOPDOWN_Z} so the jolt never shows an edge; dy +4 -> 0 out_cubic {L}-{L + 6}; swirl eyes `swirl` saw 16 f {L + 1}-{Le - 1}")
     note(sid, S(19), "jupan", f"'BACK' (S {S(19)}): the jupan drops from above the frame, `fall` = t^2 {S(19)}-{Lj - 1}; lands flat on his chest {Lj} (1 f contact, no bounce: the Director's 'back' + 14), `ticks` 1 on {Lj}, 2 on {Lj + 2}, gone {Lj + 8}; `slide` 0 -> 1 out_cubic {Lj + 1}-{Lj + 9}")
     note(sid, Le, "old", f"his eye dots roll down to it on {Le} (2 f swap, no overshoot), then held {f1 - Le} f; breath 2.5 px from {L + 8}. Dazed: no blink")
     need(sid, "ADD old roll_in_topdown (4 roll drawings top-down) reads path, roll; old flat_back_swirl reads swirl (saw: 2 eye drawings), dy -> flat_back_eyes_down; jupan falling reads fall (t^2 from above the frame to his chest) -> landed_chest reads ticks (0/1/2) and slide 0-1; stick lying static; shake through scenelib.camera")
@@ -796,14 +797,14 @@ def s39():
 def s40():
     sid = "40"; f0, f1 = fr(sid); L = G(169)
     a, b = st("roll_laugh_cycle", "old", "log-rolling toward the lens, laughing: drawing = floor(`roll` / 90) % 4; `path` 0-1; `stains` 1"), st("roll_land_bounce", "old", "landed flat at the bottom of the frame, laughing; one bounce on `dy`")
-    rk, rend = path_roll(sid, "old", f0, L - 1, lambda t: 0.3 * t + 0.7 * t * t, why="the second roll, laughing")
-    old = [hold(f0, a, stains=1)] + rk + contact(sid, "old", L, a, b, why="'BOT-tom': he lands") + [K(L - 1, dy=0.0), K(L + 2, ease="out_cubic", dy=-12.0), K(L + 4, ease="in_cubic", dy=0.0, why="one bounce, 4 f")]
+    rk, rend = path_roll(sid, "old", f0, L - 1, lambda t: 0.3 * t + 0.7 * t * t, land360=True, why="the second roll, laughing")
+    old = [hold(f0, a, stains=1)] + rk + contact(sid, "old", L, a, b, why="'BOT-tom': he lands") + [K(L - 1, dy=0.0), K(L + 3, ease="out_cubic", dy=-10.0), K(L + 8, ease="in_cubic", dy=0.0, why="one bounce, 8 f")]
     exempt(sid, "old", "rolling at the cut")
-    beat(sid, 169, L, "old", "contact", "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (4 f), the stain clear", "gag", target=b, gag="G6")
-    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, old, mouth=flap(L + 4, f1, ("open", "mid"), every=6))},
-         loops=[zloop("actor:old", "bob", L + 6, f1, 1.0, 12, why="the laugh bob (-1..1 = 1.5 px)")])
+    beat(sid, 169, L, "old", "contact", "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (8 f), the stain clear", "gag", target=b, gag="G6")
+    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, old, mouth=flap(L + 8, f1, ("open", "mid"), every=6))},
+         loops=[zloop("actor:old", "bob", L + 10, f1, 1.0, 12, why="the laugh bob (-1..1 = 1.5 px)")])
     note(sid, f0, "old", f"Rolling at the cut: `path` 0.3 t + 0.7 t^2 {f0}-{L - 1}, `roll` 0 -> {rend:.0f} deg (45 deg a frame at the end), stains 1")
-    note(sid, L, "old", f"'BOT-tom' (S {S(169)}) + 1: roll_land_bounce on {L} (contact), dy 0 -> -12 -> 0 ({L}-{L + 4}: one bounce); laughing: mouth open / mid every 6 f from {L + 4}, `bob` from {L + 6}; held {f1 - L} f")
+    note(sid, L, "old", f"'BOT-tom' (S {S(169)}) + 1: roll_land_bounce on {L} (contact), dy 0 -> -10 ({L + 3}, out_cubic) -> 0 ({L + 8}, in_cubic): one bounce; laughing: mouth open / mid every 6 f from {L + 8}, `bob` from {L + 10}; held {f1 - L} f")
     need(sid, "old roll_laugh_cycle reads path, roll, stains -> roll_land_bounce reads dy, mouth (open/mid/shut), bob")
 
 def s41():
@@ -884,7 +885,7 @@ def s45():
 def s46():
     sid = "46"; f0, f1 = fr(sid); L = 4338
     o = st("roll_in_far", "old", "small, rolling in to the bottom: `path` 0-1, `roll` deg; at rest from 4356, laughing (`bob`)")
-    rk, e1 = path_roll(sid, "old", f0, 4356, lambda t: 1 - (1 - t) ** 2, peak=40.0, why="he rolls in to the foot and stops")
+    rk, e1 = path_roll(sid, "old", f0, 4356, lambda t: 1 - (1 - t) ** 2, peak=40.0, land360=True, why="he rolls in to the foot and stops")
     exempt(sid, "old", "rolling at the cut")
     light = [dict(f=f0, sunset=0.0), dict(f=L, sunset=0.0), dict(f=L + 30, ease="in_out_cubic", sunset=1.0, why="sunset amber, 30 f, held: the comedy ends")]
     MOVES.append(dict(sid=sid, actor="light", ch="sunset", start=L, L=L + 30, kind="light"))
@@ -906,7 +907,7 @@ def s47():
     boy = [hold(f0, a)] + ease_to(sid, "boy", L, a, b, n=14, why="'HAP-py': he turns and smiles")
     beat(sid, 188, L, "boy", "ease", "the grown boy turns to him and smiles (eased 14 f, no overshoot)", "beat", target=b)
     shot(sid, camera=cam(sid, "pull", extra=lambda f: amp * (1 - outc((f - f0) / npull))),
-         actors={"old": A(f0, [hold(f0, st("porch_sit_later_34FR", "old", "whiter, smiling on the porch"))], blinks=[f0 + 30, f1 - 30]), "boy": A(f0, boy, blinks=[f0 + 44]),
+         actors={"old": A(f0, [hold(f0, st("porch_sit_later_34FR", "old", "whiter, smiling on the porch"))], blinks=[f0 + 30]), "boy": A(f0, boy, blinks=[f0 + 44]),
                  "jupan": A(f0, [hold(f0, st("knee_full", "jupan", "on his knee, every bead up"))])},
          loops=[breath("old", f0, f1, 2.5, 135), breath("boy", f0, f1, 2.5, 120, phase=math.pi)])
     note(sid, f0, "camera", f"QUIET (lead: from 'He lived a long, happy life'). The sincere pull: {CAMS[sid]['z0']} -> 1.0, an out_cubic pull of {amp:.3f} over {npull} f (fast off the cut, slowing) on top of a linear drift; it never stops (>= 0.5 px a frame), and the last {f1 - f0 - npull} f are drift only")
@@ -921,9 +922,9 @@ def s48():
     beat(sid, 192, La, "light", "lightstart", "autumn: the slope starts to turn red-gold (eased 14 f)", "beat", ch="season")
     beat(sid, 193, Lw, "light", "lightfrom", "winter: snow on the slope starts (eased 14 f; season 1 -> 2)", "beat", ch="season", v=1.0)
     tag, Lt = tag_in(sid, "tag_gross")
-    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, [hold(f0, st("stand_look_hill_34RR_later", "old", "chest-up at the stream, looking at the hill (stays)"))], blinks=[f0 + 30, f1 - 22])}, light=light,
+    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, [hold(f0, st("stand_look_hill_34RR_later", "old", "chest-up at the stream, looking at the hill (stays)"))], blinks=[f0 + 30])}, light=light,
          overlays=[tag], loops=[breath("old", f0, f1, 2.5, 135), saw("bg:stream", "flow", f0, f1, 90, "the stream")])
-    note(sid, La, "light", f"QUIET. `season` 0 summer -> 1 autumn in_out {La}-{La + 14} ('NEV-er' S {S(192)} hedge), -> 2 winter {Lw}-{Lw + 14} ('CHANGED' S {S(193)}), -> 3 spring {Ls}-{Ls + 14} (21 f later; the Director's +30 would start 20 f before the cut); each season keeps 45 %+ of summer's brightness; he stays (breath, blinks {f0 + 30}, {f1 - 22})")
+    note(sid, La, "light", f"QUIET. `season` 0 summer -> 1 autumn in_out {La}-{La + 14} ('NEV-er' S {S(192)} hedge), -> 2 winter {Lw}-{Lw + 14} ('CHANGED' S {S(193)}), -> 3 spring {Ls}-{Ls + 14} (21 f later; the Director's +30 would start 20 f before the cut); each season keeps 45 %+ of summer's brightness; he stays (breath, blinks {f0 + 30})")
     note(sid, f0, "tag_gross", f"slides in from the left {f0}-{Lt} (10 f, out_cubic)")
     need(sid, "old stand_look_hill_34RR_later (dy, blink); st['light']['season'] 0-3 (summer, autumn, winter, spring; lerp between); tag_gross p 0-1 slide; bg stream")
 
@@ -932,9 +933,9 @@ def s49():
     a, b = st("stone_stand_later_34FL", "old", "standing by the stone, looking down the slope"), st("stone_smile_later", "old", "a small calm smile (eased 14 f)")
     old = [hold(f0, a)] + ease_to(sid, "old", L, a, b, n=14, why="'READ': a small calm smile")
     beat(sid, 198, L, "old", "ease", "a small calm smile (eased 14 f)", "beat", target=b)
-    shot(sid, camera=cam(sid, "pull"), actors={"old": A(f0, old, blinks=[f0 + 18, L + 50]), "stone": A(f0, [hold(f0, st("at_feet", "stone", "at his feet"))])},
+    shot(sid, camera=cam(sid, "pull"), actors={"old": A(f0, old, blinks=[L + 50]), "stone": A(f0, [hold(f0, st("at_feet", "stone", "at his feet"))])},
          overlays=[dict(tag_carry(sid, "tag_gross"), f_out=4797, out={"kind": "fade", "frames": 10, "ease": "in_cubic"})], loops=[breath("old", f0, f1, 2.5, 135)])
-    note(sid, L - 14, "old", f"QUIET. 'READ' (S {S(198)} hedge): the smile eases {L - 14}-{L}; blinks {f0 + 18}, {L + 50}; tag_gross fades out 4787-4797")
+    note(sid, L - 14, "old", f"QUIET. 'READ' (S {S(198)} hedge): the smile eases {L - 14}-{L}; blink {L + 50}; tag_gross fades out 4787-4797")
     need(sid, "old stone_stand_later_34FL -> stone_smile_later (eased), dy, blink; stone at_feet static; tag_gross static, out_p fade")
 
 def s50():
@@ -985,10 +986,10 @@ def s54():
     light = [dict(f=f0, sun=0.0), dict(f=L, sun=0.0), dict(f=L + 20, ease="in_out_cubic", sun=1.0, why="the sun's edge clears the crest")]
     MOVES.append(dict(sid=sid, actor="light", ch="sun", start=L, L=L + 20, kind="light"))
     beat(sid, 224, L, "light", "lightstart", "the sun's edge starts to clear the crest behind her (eased 20 f)", "beat", ch="sun")
-    shot(sid, camera=cam(sid, "push"), actors={"diag_woman": A(f0, [hold(f0, st("walk_up_34FL_low", "diag_woman", "walking up the slope toward the lens: `step` saw, dy bob"))], blinks=[f0 + 31, f1 - 25])},
+    shot(sid, camera=cam(sid, "push"), actors={"diag_woman": A(f0, [hold(f0, st("walk_up_34FL_low", "diag_woman", "walking up the slope toward the lens: `step` saw, dy bob"))], blinks=[f0 + 31])},
          light=light, travel=[dict(target="park_bg", f0=f0, f1=f1 - 1)],
          loops=[saw("actor:diag_woman", "step", f0, f1, 30, "2 step drawings, 15 f each"), loop("actor:diag_woman", "dy", f0, f1, 2.0, 15, why="step bob 2 px")])
-    note(sid, L, "light", f"QUIET. A steady walk (`step` 30 f, bob 2 px, `travel['park_bg']`); 'MOR-ning' (S {S(224)} hedge): `sun` 0 -> 1 in_out {L}-{L + 20}, held; blinks {f0 + 31}, {f1 - 25}")
+    note(sid, L, "light", f"QUIET. A steady walk (`step` 30 f, bob 2 px, `travel['park_bg']`); 'MOR-ning' (S {S(224)} hedge): `sun` 0 -> 1 in_out {L}-{L + 20}, held; blink {f0 + 31}")
     need(sid, "diag_woman walk_up_34FL_low reads step, dy, blink; st['light']['sun']; st['travel']['park_bg']")
 
 def s55():
@@ -996,9 +997,9 @@ def s55():
     a, b = st("sit_step_blouse_34FR", "layoff_woman", "on the step with the box, staring"), st("lamp_lift", "layoff_woman", "the desk lamp lifted out, looking at it (eased 12 f)")
     w = [hold(f0, a)] + ease_to(sid, "layoff_woman", L, a, b, n=12, why="'ca-REER': she lifts the lamp")
     beat(sid, 230, L, "layoff_woman", "ease", "she lifts the desk lamp out of the box and looks at it (eased 12 f)", "beat", target=b)
-    shot(sid, camera=cam(sid, "pull", about=[560, 800]), actors={"layoff_woman": A(f0, w, blinks=[f0 + 30, L + 22]), "box": A(f0, [hold(f0, st("desk_things", "box", "the box of desk things"))])},
+    shot(sid, camera=cam(sid, "pull", about=[560, 800]), actors={"layoff_woman": A(f0, w, blinks=[f0 + 30]), "box": A(f0, [hold(f0, st("desk_things", "box", "the box of desk things"))])},
          loops=[breath("layoff_woman", f0, f1, 2.5, 135)])
-    note(sid, L - 12, "layoff_woman", f"QUIET. 'ca-REER' (S {S(230)} hedge): the lift eases {L - 12}-{L}; blinks {f0 + 30}, {L + 22}. Ends on 1.0 about [560, 800] = 56's first framing (the match on the box)")
+    note(sid, L - 12, "layoff_woman", f"QUIET. 'ca-REER' (S {S(230)} hedge): the lift eases {L - 12}-{L}; blink {f0 + 30}. Ends on 1.0 about [560, 800] = 56's first framing (the match on the box)")
     need(sid, "layoff_woman sit_step_blouse_34FR -> lamp_lift (eased), dy, blink; box desk_things static")
 
 def s56():
@@ -1058,9 +1059,9 @@ def s60():
     beat(sid, 249, Ll, "old", "chan", "he lifts the jupan into the light (eased 12 f)", "beat", ch="lift", v=1.0)
     beat(sid, 250, L, "old", "ease", "ONE year bead flicked UP, slow and sincere (eased 16 f, no overshoot), a small smile", "beat", target=b)
     beat(sid, 250, L, "jupan", "ease", "the jupan reads 3+10", "beat", target=d)
-    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, old, blinks=[f0 + 16, L + 34]), "jupan": A(f0, jup), "stone": A(f0, [hold(f0, st("in_path", "stone", "the stone in the path (frame 1's)"))])}, light=light,
+    shot(sid, camera=cam(sid, "push"), actors={"old": A(f0, old, blinks=[f0 + 16]), "jupan": A(f0, jup), "stone": A(f0, [hold(f0, st("in_path", "stone", "the stone in the path (frame 1's)"))])}, light=light,
          loops=[breath("old", f0, f1, 2.5, 135)])
-    note(sid, Ll - 12, "old", f"QUIET. 'RULE' (S {S(249)} hedge): `lift` 0 -> 1 in_out {Ll - 12}-{Ll}; 'a-GAIN' (S {S(250)}; lead 5861 = the word start): the bead goes up eased {L - n}-{L} (16 f, slow, no snap, no overshoot) with the small smile; `warm` 0 -> 1 {L}-{L + 20}; blinks {f0 + 16}, {L + 34}; held to the card ({f1 - L} f)")
+    note(sid, Ll - 12, "old", f"QUIET. 'RULE' (S {S(249)} hedge): `lift` 0 -> 1 in_out {Ll - 12}-{Ll}; 'a-GAIN' (S {S(250)}; lead 5861 = the word start): the bead goes up eased {L - n}-{L} (16 f, slow, no snap, no overshoot) with the small smile; `warm` 0 -> 1 {L}-{L + 20}; blink {f0 + 16}; held to the card ({f1 - L} f)")
     need(sid, "old stone_hold_jupan_later_34FR reads lift 0-1 -> flick_up_later (eased), dy, blink; jupan held_y2m10 -> y3m10 (eased, follows old's lift); stone in_path static; st['light']['warm']")
 
 FUNCS = [globals()["s%d" % k] for k in range(1, 61)]
@@ -1082,4 +1083,18 @@ meta = dict(fps=60, on=1, shotlist="shotlist_full.json", shotlist_version=SLJ.ge
                   "(`path` 0-1, `roll` deg); linear camera drift >= 0.5 px a frame on every shot; breath 2-3 px / 120-150 f; blinks 3 f; no size keys; hard cuts; "
                   "each shot's `marks` lists its exact landing frames; end = the standard card (no beats)")
 json.dump(dict(meta=meta, shots=ALL), open(os.path.join(ROOT, "beats_full.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+CHANGES_FROM_PLAN = [
+    "Every beat moved from the word start to the stressed vowel S (jokes land S+1, other beats arrive S-1, reactions 2-4 f after). Vowels late against the Director's frames: 'three' 983 (965), 'shaking' 1178, 'eleven' 2120, 'ten' 2270, the four 'again's 4038/4086/4139/4188 (+12-16).",
+    "4: he rolls in (ADD `roll_in_topdown`) and lands `flat_back_swirl` on 'flat' 332 with the one jolt (12 px, 8 f, down), instead of lying flat at the cut.",
+    "20: the hands rise to the chest on an out_cubic 1899-1915 (ADD `hands_fold_chest_high`).",
+    "21: the lead's 'Three' at 1963 is the cut; the vowel is 1975, so the flick lands 1976, 13 f after the cut (edge exempt). 22/23 likewise on 'eleven' 2121 and 'ten' 2271.",
+    "27: the door must start 9 f after the cut (2638) to arrive on 'visit' 2648 (edge exempt).",
+    "31-33: 'once', 'three' and 'how many' are cuts; the tier steps are the cuts plus the light, the drawings land on the next stressed words.",
+    "34: the blaze starts 10 f after the cut on 'twice' (3265) (edge exempt).",
+    "36: the Director's cut is 3430 (word start of 'wide'); the lead wants the bolt-upright on the vowel 3436. Kept the cut, added a brow hit at 3438. Recommend moving the cut to 3436-3437.",
+    "39: ADD `trust_fall_30` between the stand and `trust_fall_70` (a 2-drawing fall: 30 deg at 3736, 70 deg at 3742).",
+    "43/44: the boy's beats are 14 f after the jump cuts (edge exempt); accents in 44 are 49 f apart (the lead's words).",
+    "48: spring starts at 4645 (Director's +30 would have started 20 f before the cut).",
+    "Every locked shot drifts (lead: >= 0.5 px a frame everywhere).",
+]
 exec(open(os.path.join(HERE, "check_full.py"), encoding="utf-8").read())
