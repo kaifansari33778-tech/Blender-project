@@ -7,15 +7,31 @@ hair on the ball, beanie, short beard, flat cap, bean, arms, folds, mottle, knit
 grade_params / grade_fixed / finish / light_pass (one fixed grade per shot), the source-tag plate, restore(), grade_clamp() (black point
 <= .05, gamma .45-2.6), keep_mix() (mix painted colours back inside a mask after the warm grade), HSPEC and ball().
 
-STATUS: Director stub. CAST_READY = False, ROPE_READY = False, SETS_READY = False. The helpers, PAL, SECTION_BG, the continuity switches,
-the rope states, the camera / light-state names are real; every cast function and every layout raises NotImplementedError until A
-delivers. When A sets CAST_READY = True the API is FROZEN (dog_farmer lesson): additions only, every change logged below, because each
-edit changes this file's hash and re-bakes B's and C's kept pictures.
+STATUS: DELIVERED by A 2026-12-11. CAST_READY = ROPE_READY = SETS_READY = True. The API is now FROZEN (dog_farmer lesson): additions
+only, every change logged below, because each edit changes this file's hash and re-bakes B's and C's kept pictures. Ask A in
+build/requests_to_A.md for anything missing. Quick start (B, C):
+    import friends_cast as FC
+    p = FC.Plane(); a = FC.max_hero(p, 540, 700, 150, L=cam.light(sun), rd=(1, -.3), **FC.drawing("max", "orange_hold"))
+    R = FC.NewFlat().render(FC.NewFlat().cam("KITCHEN_WIDE"), "summer_gold")   # -> img, occl, depth, pts, L, cam, ids, window_mask
+    img = FC.D.compose([(p, {})], base=R["img"]); out = FC.finish(img, R["L"], prm, R["occl"])
+Layout cameras take zoom= and cx/cy; every layout also has cam_at(eye, target, f) for a lens of your own; render(cam, tod, **opts) opts:
+  Bistro: candles (cake_dim), candle;  Car: clock (club_night interior), exterior (CURB_LOW);  MaxFlat: phase 0..1 (winter_day_to_night),
+  door 0..1 (STEPS_OUT); TheoFlat: lamp 0..1 (lamp_night), phase 0..3 (cycle3), draw_lamp; NewFlat: draw_bowl; RopeWorld: see its doc.
+The world points of each layout are in R['pts'] (screen) and in spec()['pts'] (world metres, y up, Cam: +x is screen LEFT looking +z).
 
 CHANGES (newest last):
   Director 2026-12-11  stub: helpers (from mountain_cast.py), PAL, SECTION_BG, switches (MAX_LOOK, SEASONS, KEY_STATES, FRIENDS,
                        FRIEND_MARKS), the rope (FRAYS_MAX, rope_state(), ROPE_MIN_PX, GREEN_STRAND_MIN_PX), the layouts' camera and
                        light-state names (ROPE_CAMS / ROPE_TOD, BISTRO_CAMS, CAR_CAMS, MAXFLAT_CAMS, THEOFLAT_CAMS, NEWFLAT_CAMS).
+  A 2026-12-11         THE CAST: torso/sleeve/legs/shoe/person, POSES + pose_arms (23 presets), hair and hats, max_head/max_hero (4 looks),
+                       theo_head/theo + carabiner, SIX + six_head/friend, party_hat; THE ROPE: rope, fray_tuft, rope_end, web, knot,
+                       key_loop, rope_state(cobwebs 0..3 stages; True = 3), ROPE_DRAWINGS (taut_f0, frays1-6, cobweb1, cobweb2, cobwebs);
+                       phone, bubble, smartwatch, duck, duckling; PROPS + prop() + prop_hold (incl. orange, fruit_bowl, dash_clock);
+                       key_hold('in_palm'|'closed'|'turned'); DRAWINGS + drawing(actor, name) for every named drawing in beats_full.json
+                       that B and C need; THE LAYOUTS: RopeWorld (one 3D pond/bank/willow, 10 cameras, golden | golden_snow | timelapse)
+                       and the _Box engine with Bistro, Car (interior + CURB_LOW exterior), MaxFlat (+ STEPS_OUT), TheoFlat, NewFlat
+                       (+ STEPS_LOW / DOOR_KEY). draw_face: spec eye_k scales the eyes. PAL beats_sequin #c8ccd4 -> #9ea4b4 (never
+                       near-white cloth under a white caption). CAST_READY / ROPE_READY / SETS_READY = True. FROZEN from here.
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   max_hero(p, hx, hy, r, yaw, pitch, spec, L, rd, look='warm', pose=..., arms=[...], hood=False, holds=None, keyring=None, **hooks)
@@ -65,9 +81,9 @@ API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist
        (see the *_CAMS / *_TOD tuples); every artist renders them read-only.
 No grain anywhere. Readable text in pictures: only the bubble "I'm not okay" (18), the in-world dashboard clock "4:00" (8), the two
 source tags; no logos, brands, app screens, names or numerals anywhere else."""
-CAST_READY = False
-ROPE_READY = False
-SETS_READY = False
+CAST_READY = True
+ROPE_READY = True
+SETS_READY = True
 import sys, math, os
 import numpy as np, cv2, skia
 
@@ -1401,7 +1417,8 @@ def person(p, hx, hy, r, yaw, pitch, L, rd, head_fn, top, top_sh, arms=(), botto
                hands=[(float(a_["hand"][0]), float(a_["hand"][1]), float(a_["hr"])) for a_ in arm_out])
     return out
 
-POSES = ("stand", "hang", "tug", "hold", "phone", "phone_ear", "wave", "offer", "shade", "shrug", "wide", "carry", "mug", "hips", "point", "cheer")
+POSES = ("stand", "hang", "tug", "hold", "phone", "phone_ear", "wave", "offer", "shade", "shrug", "wide", "carry", "mug", "hips", "point", "cheer",
+         "wheel", "pocket", "palm", "regrip", "haul", "pat", "blow")
 def pose_arms(pose, hx, hy, r, yaw=0.0, hr=None, hold=None, hold2=None):
     """preset arm dicts for person() (near arm first). pose in POSES. hold / hold2: the near / far hand's hold(p, hand) callables.
     Every preset keeps the hands above hy + 4.2 r (out of a caption band under a chest-up figure at hy <= 760, r <= 150): check yours."""
@@ -1409,7 +1426,7 @@ def pose_arms(pose, hx, hy, r, yaw=0.0, hr=None, hold=None, hold2=None):
     N = lambda dx, dy: (hx + sg * dx * r, hy + dy * r)
     F = lambda dx, dy: (hx - sg * dx * r, hy + dy * r)
     P = {"stand":  [(N(1.25, 3.6), .12, True), (F(1.2, 3.55), .12, False)],
-         "hang":   [(N(.35, -1.75), -.05, True), (F(-.05, -1.3), -.08, True)],
+         "hang":   [(N(.95, -1.65), -.12, True), (F(-.55, -1.55), -.1, True)],
          "tug":    [(N(1.6, 2.1), -.2, True), (F(-.6, 2.25), .15, True)],
          "hold":   [(N(.45, 3.0), .25, True), (F(.35, 3.05), .25, True)],
          "phone":  [(N(.55, 2.35), .35, True), (F(1.15, 3.5), .12, False)],
@@ -1423,7 +1440,14 @@ def pose_arms(pose, hx, hy, r, yaw=0.0, hr=None, hold=None, hold2=None):
          "mug":    [(N(.6, 2.2), .45, True), (F(1.15, 3.5), .12, False)],
          "hips":   [(N(1.45, 3.2), -.45, True), (F(1.45, 3.2), -.45, False)],
          "point":  [(N(2.3, 1.4), -.1, True), (F(1.15, 3.5), .12, False)],
-         "cheer":  [(N(1.4, -1.6), -.2, True), (F(1.4, -1.6), -.2, True)]}
+         "cheer":  [(N(1.4, -1.6), -.2, True), (F(1.4, -1.6), -.2, True)],
+         "wheel":  [(N(1.05, 2.15), .3, True), (F(.15, 2.2), .3, True)],          # both hands forward on a steering wheel at chest height
+         "pocket": [(N(1.3, 3.75), .05, False), (F(1.15, 3.5), .12, False)],      # the near hand sliding the phone into the hip pocket
+         "palm":   [(N(.75, 2.85), .4, True), (F(1.15, 3.5), .12, False)],        # the near hand forward, open (palm up: hold draws on it)
+         "regrip": [(N(.6, .55), .55, True), (F(-.35, 1.3), .2, True)],           # both hands high at the near shoulder (a rope over it)
+         "haul":   [(N(.85, 1.6), -.1, True), (F(-.25, 1.75), .05, True)],        # both hands pulled in to the chest on a rope, elbows back
+         "pat":    [(N(.55, 4.05), .2, True), (F(1.15, 3.5), .12, False)],        # the near hand low at the waist (pat the knot)
+         "blow":   [(N(.25, .7), .4, True), (F(1.15, 3.5), .12, False)]}           # the near hand at the mouth (a party blower)
     if pose not in P: raise KeyError("pose_arms: unknown pose %r (one of %s)" % (pose, ", ".join(P)))
     out = []
     for i, (hand, bend, front) in enumerate(P[pose]):
@@ -1828,7 +1852,7 @@ def theo(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, 
             snow_cap(p_, [sh_["left"], ((sh_["left"][0] + hx) / 2, sh_["left"][1] - r * .25), ((sh_["right"][0] + hx) / 2, sh_["right"][1] - r * .25), sh_["right"]], r * 1.4, snow, seed=9)
         if knot:
             kk = dict(knot_kw or {})
-            knot(p_, kk.pop("x", X(.05)), kk.pop("y", waist), kk.pop("w", r * 3.4), L, rd, **kk)
+            _knot_fn(p_, kk.pop("x", X(.05)), kk.pop("y", waist), kk.pop("w", r * 3.4), L, rd, **kk)
         if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
     out = person(p, hx, hy, r, yaw, pitch, L, rd, hf, top, top_sh, arms=arms, bottom=bottom, w=1.12, hunch=hunch, lean=lean, ink=ink, rim=rim,
                  legs_pose=legs, leg_col=PAL["theo_jeans"], ground=ground, feet="boot", back_fn=hooks.get("back_fn"), front_fn=front, seed=31,
@@ -2180,6 +2204,8 @@ def knot(p, x, y, w, L=(-.4, -.5, .75), rd=(1, -.3), cinched=False, out=None, ta
         rope(p, lp, rw * (1.0 if j < 2 else .95), L, rd, st, rim=rim, seed=seed + 10 + j, ink=ink)
     p.multiply(ellipse(x, y + rw * .2, rw * 1.6 * k, rw * 1.2 * k), (.7, .62, .6), alpha=.35, blur=rw * .4)
     return dict(center=(x, y), rw=rw, out=(ox, oy))
+
+_knot_fn = lambda *a, **k: knot(*a, **k)
 
 def key_loop(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, key=True, **hooks):
     """THE SPARE KEY on a short loop of the SAME tan-and-green rope cord, tied in a small knot: (x, y) = the top of the loop (a carabiner,
@@ -2686,7 +2712,34 @@ def blanket(p, x, y, w, h, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, col="
     m = form(p, shp, col, light=L, shade=_sh(col, .45), core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=4, ink=ink, ink_col=INK_W, R=h * .3)
     for j in range(3): p.stroke([(x - w * .3 + j * w * .25, y - h * .85), (x - w * .25 + j * w * .25, y - h * .1)], w * .03, w * .015, _sh(col, .4), alpha=.5, clip=m.full(), taper=(.2, .3))
 
-PROPS = dict(shaker=shaker, console=console, boba=boba, ringlight_phone=ringlight_phone, mug=mug, travel_mug=lambda p, x, y, s, *a, **k: mug(p, x, y, s * .8, *a, col="#3a6a8a", **k),
+
+def orange(p, x, y, s, L=(-.4, -.5, .75), rd=(1, -.3), ink=None, rim=RIM, **k):
+    """one orange (centre x, y; diameter s), a tiny leaf"""
+    ink = ink if ink is not None else max(2, s * .05)
+    form(p, ellipse(x, y, s * .5, s * .48), "#f0902a", light=L, shade="#b04a16", core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=max(2, s * .05),
+         ink=ink, ink_col=INK_W, R=s * .3, spec=(.25, 14))
+    p.flat(ellipse(x + s * .1, y - s * .46, s * .14, s * .06, rot=-25), "#4a7a3a")
+
+def fruit_bowl(p, x, y, s, L=(-.4, -.5, .75), rd=(1, -.3), ink=None, rim=RIM, **k):
+    """a wide ochre bowl of oranges and two green apples (x, y = the bowl's foot; s = its width)"""
+    ink = ink if ink is not None else max(2, s * .03)
+    for (dx, dy, c1, c2) in ((-.22, -.42, "#f0902a", "#b04a16"), (.2, -.44, "#8ab84a", "#4a7a2a"), (0, -.55, "#f0902a", "#b04a16"), (-.05, -.38, "#f09a3a", "#b04a16")):
+        form(p, ellipse(x + dx * s, y + dy * s, s * .2, s * .19), c1, light=L, shade=c2, core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=3, ink=ink, ink_col=INK_W, R=s * .12)
+    bowl = poly([(x - s * .5, y - s * .38), (x + s * .5, y - s * .38), (x + s * .3, y - s * .04), (x + s * .12, y), (x - s * .12, y), (x - s * .3, y - s * .04)])
+    form(p, bowl, PAL["fruit_bowl"], light=L, shade="#8a4a1a", core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink, ink_col=INK_W, R=s * .2)
+
+def dash_clock(p, x, y, h, text="4:00", col=None):
+    """the dashboard clock's glowing digits (the ONE allowed in-world text with the bubble): centre x, y, digit height h"""
+    col = col or PAL["dash_clock"]
+    surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(skia.ColorTRANSPARENT)
+    f = font(h * 1.35, "ARLRDBD.TTF"); tw = f.measureText(text)
+    c.drawString(text, x - tw / 2, y + h * .5, f, skia.Paint(AntiAlias=True, Color=skia.Color4f(1, 1, 1, 1)))
+    a_ = surf.toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32)[..., 3] / 255
+    glow = cv2.GaussianBlur(a_, (0, 0), max(2, h * .25))
+    p.over_box(Mask(np.clip(glow * .6, 0, 1), 0, 0), np.full((H, W, 3), D.C(col), np.float32), np.clip(glow * .6, 0, 1))
+    p.over_box(Mask(a_, 0, 0), np.full((H, W, 3), mix(col, "#ffffff", .5), np.float32), a_)
+
+PROPS = dict(orange=orange, fruit_bowl=fruit_bowl, shaker=shaker, console=console, boba=boba, ringlight_phone=ringlight_phone, mug=mug, travel_mug=lambda p, x, y, s, *a, **k: mug(p, x, y, s * .8, *a, col="#3a6a8a", **k),
              coffee_cup=coffee_cup, box=cardboard_box, office_box=office_box, grocery_bag=grocery_bag, tissue_box=tissue_box, ice_cream=ice_cream,
              wallet=wallet, blank_card=blank_card, bill_folder=bill_folder, cake=cake, blower=blower, calendar=calendar, printouts=printouts,
              lamp=lamp, pot_plant=pot_plant, folder=folder, tie=tie, duffel=duffel, confetti_popper=confetti_popper, blanket=blanket,
@@ -2706,6 +2759,68 @@ class prop_hold:
     def __init__(self, name, dx=0.0, dy=0.0, *a, **k): self.name, self.dx, self.dy, self.a, self.k = name, dx, dy, a, k
     def __call__(self, p, hand): prop(self.name, p, hand[0] + self.dx, hand[1] + self.dy, *self.a, **self.k)
     def __repr__(self): return "prop_hold(%r,%r,%r,%r,%r)" % (self.name, self.dx, self.dy, self.a, sorted(self.k.items()))
+
+
+# ====================================================================== the named drawings (beats_full.json actor drawings -> cast kwargs)
+class key_hold:
+    """a hold for the spare key on its tan-and-green rope-cord loop: kind 'in_palm' (lying on an open palm), 'closed' (only the cord
+    peeking out of a closed ball hand), 'turned' (in a lock, the loop swinging: ang)"""
+    def __init__(self, kind="in_palm", ang=0.0, w=None): self.kind, self.ang, self.w = kind, ang, w
+    def __call__(self, p, hand):
+        x, y, hr = hand[0], hand[1], hand[2] if len(hand) > 2 else 40
+        w = self.w or hr * 1.6
+        if self.kind == "closed":
+            p.stroke([(x + hr * .4, y + hr * .55), (x + hr * .75, y + hr * 1.1), (x + hr * .55, y + hr * 1.5)], max(3, w * .07), max(3, w * .07), PAL["rope_tan"], taper=(0, 0))
+            p.stroke([(x + hr * .45, y + hr * .6), (x + hr * .8, y + hr * 1.12)], max(1.5, w * .03), max(1.5, w * .03), PAL["rope_green"], taper=(0, 0))
+        else:
+            key_loop(p, x, y - hr * (.75 if self.kind == "in_palm" else 0), w, ang=self.ang if self.kind == "turned" else -70)
+    def __repr__(self): return "key_hold(%r,%r,%r)" % (self.kind, self.ang, self.w)
+
+def drawing(actor, name, hx=None, hy=None, r=None):
+    """the cast kwargs for a named drawing in beats_full.json (actor: max | theo | gym .. beats | six), merged over each actor's defaults.
+    Pass them on: FC.max_hero(p, hx, hy, r, **FC.drawing('max', 'orange_hold')). Unknown names raise KeyError (the list is DRAWINGS).
+    Shot-specific camera angles (yaw, pitch) are in the entries; position, size, L, rd stay the shot's."""
+    d = DRAWINGS[actor][name]
+    return dict(d)
+
+DRAWINGS = dict(
+    max=dict(
+        hang_brace_34FR_low=dict(pose="hang", yaw=30, pitch=-12, spec=HSPEC(mouth="smile", eyes="open", look=(.2, -.6))),
+        hang_grin_34FR_low=dict(pose="hang", yaw=30, pitch=-12, spec=HSPEC(mouth="laugh", eyes="happy", look=(.2, -.6))),
+        drop_oh=dict(pose="hang", yaw=30, pitch=-12, spec=HSPEC(mouth="o", eyes="wide", brows="up", look=(.1, -.7))),
+        slip_drop=dict(pose="hang", yaw=20, pitch=-14, spec=HSPEC(mouth="o", eyes="wide", brows="up", look=(0, -.8))),
+        pyjamas_wheel_34FR=dict(look="pyjamas", pose="wheel", yaw=30, spec=HSPEC(mouth="smile", eyes="happy")),
+        pyjamas_wheel_free=dict(look="pyjamas", pose="offer", yaw=30, spec=HSPEC(mouth="smile", eyes="happy"), holds=(prop_hold("travel_mug", 0, -10, 70), None)),
+        cake_carry_34FL=dict(look="warm", pose="carry", yaw=-30, spec=HSPEC(mouth="laugh", eyes="happy")),
+        box_sit_photo_down=dict(look="worn", pose="phone", yaw=20, pitch=18, spec=HSPEC(mouth="flat", eyes="half", lid=.45, brows="sad", look=(0, .8))),
+        hand_closed=dict(look="worn", pose="palm", yaw=15, spec=HSPEC(mouth="flat", eyes="open", brows="up", look=(0, .7)), holds=(key_hold("closed"), None)),
+        key_in_palm=dict(look="worn", pose="palm", yaw=15, spec=HSPEC(mouth="o", eyes="open", brows="up", look=(0, .7)), holds=(key_hold("in_palm"), None)),
+        door_key_turned=dict(look="feet", pose="offer", yaw=25, spec=HSPEC(mouth="smile", eyes="happy"), holds=(key_hold("turned", 25), None)),
+        smile_half=dict(look="feet", pose="mug", yaw=20, spec=HSPEC(mouth="smirk", eyes="happy", lid=.2)),
+        orange_hold=dict(look="worn", pose="hold", yaw=-20, spec=HSPEC(mouth="smile", eyes="open", look=(0, .5)), holds=(prop_hold("orange", 0, -14, 95), None)),
+    ),
+    theo=dict(
+        hidden_willow=dict(pose="tug", yaw=-35, spec=HSPEC(mouth="flat", eyes="half")),
+        brace=dict(pose="tug", yaw=-30, spec=HSPEC(mouth="flat", eyes="open", brows="calm")),
+        brace_deep=dict(pose="haul", yaw=-30, lean=-.15, spec=HSPEC(mouth="grit", eyes="squint", brows="calm")),
+        brace_face_light=dict(pose="tug", yaw=-15, pitch=-6, spec=HSPEC(mouth="flat", eyes="open", brows="calm", look=(.3, -.2))),
+        sleeve_regrip=dict(pose="regrip", yaw=-25, spec=HSPEC(mouth="flat", eyes="open", brows="calm")),
+        ots_regrip=dict(pose="regrip", yaw=-150, spec=HSPEC(mouth="flat", eyes="open")),
+        ots_orange_given=dict(pose="offer", yaw=-150, spec=HSPEC(mouth="smile", eyes="open"), holds=(prop_hold("orange", 0, -14, 95), None)),
+        plant_lean=dict(pose="haul", yaw=-20, lean=-.2, spec=HSPEC(mouth="flat", eyes="open", brows="calm")),
+        pat_knot=dict(pose="pat", yaw=-10, knot=True, spec=HSPEC(mouth="smile", eyes="open", brows="calm", look=(0, .6))),
+        haul=dict(pose="haul", yaw=-10, knot=True, lean=-.12, knot_kw=dict(cinched=True), spec=HSPEC(mouth="grit", eyes="squint", brows="calm")),
+    ),
+    six=dict(
+        tug=dict(pose="tug", yaw=-30, spec=HSPEC(mouth="grit", eyes="squint", brows="angry")),
+        tug_heroic=dict(pose="tug", yaw=-30, lean=-.1, spec=HSPEC(mouth="grit", eyes="squint", brows="angry")),
+        pocket=dict(pose="pocket", yaw=-20, spec=HSPEC(mouth="smile", eyes="half", look=(.6, .3))),
+        blowers_half=dict(pose="blow", yaw=0, hat=True, spec=HSPEC(mouth="purse", eyes="happy")),
+        blowers=dict(pose="blow", yaw=0, hat=True, spec=HSPEC(mouth="purse", eyes="happy")),
+    ),
+)
+# 'blowers_half': the blower itself is the shot's: FC.blower(p, x, y, s, unroll=.5) at the mouth (anchors['head']); 'pocket': the phone
+# half into the hip pocket is FC.phone(...) at the near hand, rotated 80 degrees, the lower half clipped by the jeans (draw it before the body).
 
 def _todo(name):
     raise NotImplementedError("friends_cast.%s: Artist A has not delivered it yet" % name)
@@ -3054,22 +3169,573 @@ def _vn(x, z, seed=0):
     ux = fx * fx * (3 - 2 * fx); uz = fz * fz * (3 - 2 * fz)
     a = h(xi, zi); b = h(xi + 1, zi); c = h(xi, zi + 1); d = h(xi + 1, zi + 1)
     return (a + (b - a) * ux) * (1 - uz) + (c + (d - c) * ux) * uz
-class Bistro(_Layout):
-    """the warm bistro: round table in a booth, candle, plates, the waiter's door; the birthday corner (A)"""
-    CAMS = BISTRO_CAMS; TOD = BISTRO_TOD
-class Car(_Layout):
-    """Max's small generic hatchback: exterior at a club curb at night, the interior from the passenger side; Theo drives it in 32-34 (A)"""
-    CAMS = CAR_CAMS; TOD = CAR_TOD
-class MaxFlat(_Layout):
-    """Max's small rented studio (one window, kettle, single bed, radiator) half packed in boxes, and its front steps in snow (A)"""
-    CAMS = MAXFLAT_CAMS; TOD = MAXFLAT_TOD
-class TheoFlat(_Layout):
-    """Theo's plain flat: the worn green couch, folded blanket, THE LAMP (the first warm light), coffee table, wall calendar (no numerals) (A)"""
-    CAMS = THEOFLAT_CAMS; TOD = THEOFLAT_TOD
-class NewFlat(_Layout):
-    """Max's new flat a year later: front steps and door, a bright little kitchen with a counter, fruit bowl, boxes, and THE BIG WINDOW
-    (the party window: the six pop up from below its sill in 39) (A)"""
-    CAMS = NEWFLAT_CAMS; TOD = NEWFLAT_TOD
+# ====================================================================== the box-room engine (Bistro, Car, MaxFlat, TheoFlat, NewFlat; A)
+# One ray-cast box per place (floor, walls, ceiling or open sky), axis-aligned furniture boxes, windows and doors cut into the walls with
+# their own outside, point lights (lamp, candle, sconce, dash glow) plus each window's light, contact shade in corners and under furniture,
+# and the warm ink line where any two surfaces meet. The hand-drawn props (the lamp, the calendar, the cake, the plates) are cast props the
+# layout paints in 2D at projected points (deco). Everything returns dict(img, occl, depth, pts, L, cam, ids, front, window_mask).
+def _box_mat(col, pat="plain", col2=None, scale=1.0, line=None, k_line=.35, rail=None, gloss=0.0):
+    return dict(col=col, pat=pat, col2=col2 or _sh(col, .25), scale=scale, line=line, k_line=k_line, rail=rail, gloss=gloss)
+
+OUTSIDE = {   # what a window shows: (top, bottom) gradient, glow strength, extras
+    "night":   dict(top="#141c30", bot="#2a3450", k=.25, lights=True),
+    "club":    dict(top="#2a1840", bot="#a03a8a", k=.6, lights=True, neon=True),
+    "dusk":    dict(top="#3a4a6a", bot="#c89a8a", k=.5, lights=True),
+    "day":     dict(top="#a8bcd0", bot="#e8eef2", k=1.0),
+    "winter":  dict(top="#9aa8b8", bot="#dfe6ee", k=.95, snow=True),
+    "snow_dusk": dict(top="#2e3a56", bot="#8a92a8", k=.45, snow=True, lights=True),
+    "summer":  dict(top="#f2c87a", bot="#fff0c8", k=1.35, trees=True),
+}
+
+class _Box(_Layout):
+    """the shared box-room engine. Subclasses define CAMS {name: (eye, target, f[, opts])}, spec(tod, **opts) -> dict(room, mats, windows,
+    doors, boxes, lights, amb, sky, pts, open_top, out) and deco(pl, cam, S, opts) for the 2D cast props."""
+    CAMS = {}
+    def cam(self, name, cx=540.0, cy=960.0, zoom=1.0):
+        c = self.CAMS[name]
+        cm = Cam(c[0], c[1], f=c[2] * zoom, cx=cx, cy=cy); cm.name = name; cm.opts = dict(c[3]) if len(c) > 3 else {}; return cm
+    def cam_at(self, eye, target, f=900.0, cx=540.0, cy=960.0, roll=0.0, **opts):
+        cm = Cam(eye, target, f=f, cx=cx, cy=cy, roll=roll); cm.name = "custom"; cm.opts = opts; return cm
+    @staticmethod
+    def pt(cam, P): return cam.pt(P) if cam.depth(P) > .02 else (-9999.0, -9999.0)
+
+    def deco(self, pl, cam, S, opts): pass
+
+    def render(self, cam, tod=None, **opts):
+        tod = tod or self.TOD[0]
+        o = dict(getattr(cam, "opts", {}) or {}); o.update(opts)
+        S = self.spec(tod, **o); self.S = S
+        x0, x1, h, z0, z1 = S["room"]
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        dx = (xx - cam.cx) / cam.f; dy = -(yy - cam.cy) / cam.f
+        d = cam.fwd.astype(np.float32)[None, None] + cam.r.astype(np.float32)[None, None] * dx[..., None] + cam.u.astype(np.float32)[None, None] * dy[..., None]
+        d /= np.linalg.norm(d, axis=2, keepdims=True)
+        e = cam.e.astype(np.float32)
+        INF = np.float32(1e9)
+        best = np.full((H, W), INF, np.float32); ids = np.zeros((H, W), np.int16); nrm = np.zeros((H, W, 3), np.float32)
+        hide = set(o.get("hide", ()))
+        holes = {}                                   # wall -> list of (a0, a1, y0, y1, kind, index)
+        for i, wd in enumerate(S.get("windows", ())): holes.setdefault(wd["wall"], []).append((wd["a"][0], wd["a"][1], wd["y"][0], wd["y"][1], "win", i))
+        for i, dd_ in enumerate(S.get("doors", ())):
+            if dd_.get("open", 0) > 0: holes.setdefault(dd_["wall"], []).append((dd_["a"][0], dd_["a"][1], dd_["y"][0], dd_["y"][1], "door", i))
+        walls = dict(floor=(1, 0.0, (0, 1, 0)), ceil=(1, h, (0, -1, 0)), w=(0, x0, (1, 0, 0)), e=(0, x1, (-1, 0, 0)), s=(2, z0, (0, 0, 1)), n=(2, z1, (0, 0, -1)))
+        WID = dict(floor=1, ceil=2, w=3, e=4, s=5, n=6)
+        hole_hit = {}
+        with np.errstate(divide="ignore", invalid="ignore"):
+            for name, (ax, val, nv) in walls.items():
+                if name in hide or (name == "ceil" and S.get("open_top")): continue
+                t = (val - e[ax]) / d[..., ax]; P = e + d * t[..., None]
+                ok = (t > 1e-3) & np.isfinite(t)
+                ext = S.get("extent", {}).get(name)
+                for a2 in (0, 1, 2):
+                    if a2 == ax: continue
+                    lo, hi = {0: (x0, x1), 1: (0.0, h), 2: (z0, z1)}[a2]
+                    if ext and a2 in ext: lo, hi = ext[a2]
+                    ok &= (P[..., a2] >= lo - 1e-4) & (P[..., a2] <= hi + 1e-4)
+                if name in holes:
+                    ha = 2 if ax == 0 else 0
+                    for (a0, a1, hy0, hy1, kind, i) in holes[name]:
+                        inh = ok & (P[..., ha] > a0) & (P[..., ha] < a1) & (P[..., 1] > hy0) & (P[..., 1] < hy1)
+                        hole_hit[(name, kind, i)] = (inh, t)
+                        ok &= ~inh
+                win = ok & (t < best); best[win] = t[win]; ids[win] = WID[name]; nrm[win] = nv
+            for i, b in enumerate(S.get("boxes", ())):
+                lo, hi = np.array(b["lo"], np.float32), np.array(b["hi"], np.float32)
+                t0 = (lo - e) / d; t1 = (hi - e) / d
+                tn = np.minimum(t0, t1); tf = np.maximum(t0, t1)
+                tin = tn.max(-1); tout = tf.min(-1)
+                ok = (tin <= tout) & (tout > 1e-3) & (tin > 1e-3)
+                win = ok & (tin < best)
+                if not win.any(): continue
+                face = tn.argmax(-1)
+                n3 = np.zeros((H, W, 3), np.float32)
+                for ax in range(3):
+                    m = face == ax; n3[..., ax] = np.where(m, -np.sign(d[..., ax]), 0)
+                best[win] = tin[win]; ids[win] = 20 + i; nrm[win] = n3[win]
+        # outside seen through windows and open doors (painted where nothing nearer is hit)
+        win_mask = np.zeros((H, W), np.float32)
+        Pt = e + d * np.where(best < INF, best, 50)[..., None]
+        img = np.zeros((H, W, 3), np.float32)
+        out_img = self._outside(d, S, o)
+        for (name, kind, i), (inh, t) in hole_hit.items():
+            vis = inh & (t <= best + 1e-4)
+            win_mask = np.maximum(win_mask, vis.astype(np.float32))
+        sky = (ids == 0)
+        win_mask = np.maximum(win_mask, sky.astype(np.float32))
+        img = np.where((win_mask > 0)[..., None], out_img, img)
+        # albedo
+        alb = np.zeros((H, W, 3), np.float32)
+        Px, Py, Pz = Pt[..., 0], Pt[..., 1], Pt[..., 2]
+        def pattern(mat, m, u, v):
+            c1 = np.array(D.C(mat["col"]), np.float32); c2 = np.array(D.C(mat["col2"]), np.float32); sc = mat["scale"]
+            pat = mat["pat"]; out = np.broadcast_to(c1, (int(m.sum()), 3)).copy(); line = np.zeros(int(m.sum()), np.float32)
+            uu, vv = u[m] / sc, v[m] / sc
+            nz = _vn(uu * 3.1, vv * 3.1, 3)
+            if pat == "boards":
+                row = np.floor(vv / .16); off = _vn(row * 1.7, row * .3, 4) * 3
+                col_ = np.floor(uu / 1.2 + off)
+                k_ = _vn(row * 2.3, col_ * 1.9, 5)
+                out = c1 * (1 - .45 * k_[:, None]) + c2 * (.45 * k_[:, None])
+                fr = np.minimum(np.abs(vv / .16 - np.round(vv / .16)), 1) * .16
+                fc = np.abs((uu / 1.2 + off) - np.round(uu / 1.2 + off)) * 1.2
+                line = np.maximum(1 - D.smoothstep(.004, .012, fr), 1 - D.smoothstep(.004, .012, fc))
+                grain = _vn(uu * 1.5, vv * 40, 6); out = out * (.92 + .14 * grain[:, None])
+            elif pat == "tiles":
+                g = .3; fu = np.abs(uu / g - np.round(uu / g)) * g; fv = np.abs(vv / g - np.round(vv / g)) * g
+                line = 1 - D.smoothstep(.004, .012, np.minimum(fu, fv))
+                k_ = _vn(np.floor(uu / g) * 1.3, np.floor(vv / g) * 1.7, 7); out = c1 * (1 - .25 * k_[:, None]) + c2 * (.25 * k_[:, None])
+            elif pat == "stripes":
+                s_ = (np.sin(uu * math.pi / .12) > .2).astype(np.float32); out = c1 * (1 - .5 * s_[:, None]) + c2 * (.5 * s_[:, None])
+                out = out * (.95 + .1 * nz[:, None])
+            elif pat == "brick":
+                g = .09; row = np.floor(vv / g); uo = uu / .24 + (row % 2) * .5
+                fu = np.abs(uo - np.round(uo)) * .24; fv = np.abs(vv / g - np.round(vv / g)) * g
+                line = 1 - D.smoothstep(.005, .013, np.minimum(fu, fv))
+                k_ = _vn(row * 1.9, np.floor(uo) * 2.3, 8); out = c1 * (1 - .4 * k_[:, None]) + c2 * (.4 * k_[:, None])
+            elif pat == "panel":
+                g = mat.get("rail") or .6; fu = np.abs(uu / g - np.round(uu / g)) * g
+                line = 1 - D.smoothstep(.006, .016, fu); out = out * (.94 + .1 * nz[:, None])
+            elif pat == "fabric":
+                out = out * (.9 + .18 * _vn(uu * 9, vv * 9, 9)[:, None])
+            else:
+                out = out * (.94 + .1 * nz[:, None])
+            if mat.get("rail") and pat != "panel":           # a wainscot: col2 below the rail height, a dark rail line on it
+                below = (v[m] < mat["rail"]).astype(np.float32)
+                wood = c2[None, :] * (.9 + .12 * _vn(uu * 6, vv * .5, 10))[:, None]
+                out = out * (1 - below[:, None]) + wood * below[:, None]
+                line = np.maximum(line, 1 - D.smoothstep(.008, .02, np.abs(v[m] - mat["rail"])))
+            lc = np.array(D.C(mat["line"] or _sh(mat["col"], .6)), np.float32)
+            out = out * (1 - mat["k_line"] * line[:, None]) + lc * (mat["k_line"] * line[:, None])
+            return out
+        mats = S["mats"]
+        for name, wid in WID.items():
+            m = ids == wid
+            if not m.any(): continue
+            mat = mats.get(name, mats.get("wall"))
+            u, v = {"floor": (Px, Pz), "ceil": (Px, Pz), "w": (Pz, Py), "e": (Pz, Py), "s": (Px, Py), "n": (Px, Py)}[name]
+            alb[m] = pattern(mat, m, u, v)
+        for i, b in enumerate(S.get("boxes", ())):
+            m = ids == 20 + i
+            if not m.any(): continue
+            mat = b.get("mat") or _box_mat(b["col"], b.get("pat", "plain"))
+            ny = np.abs(nrm[..., 1]) > .5; nx = np.abs(nrm[..., 0]) > .5
+            u = np.where(ny, Px, np.where(nx, Pz, Px)); v = np.where(ny, Pz, Py)
+            alb[m] = pattern(mat, m, u, v)
+        # light
+        amb_c = np.array(D.C(S["amb"][0]), np.float32) * S["amb"][1]
+        lit = np.broadcast_to(amb_c, (H, W, 3)).copy()
+        lit *= (.75 + .25 * np.clip(nrm[..., 1:2], 0, 1)) + .0
+        lights = list(S.get("lights", ()))
+        for wd in S.get("windows", ()):
+            if wd.get("light", 1.0) <= 0: continue
+            oc = OUTSIDE[wd.get("out", S.get("out", "day"))]
+            ax = {"w": 0, "e": 0, "s": 2, "n": 2}[wd["wall"]]; val = {"w": x0, "e": x1, "s": z0, "n": z1}[wd["wall"]]
+            inw = {"w": 1, "e": -1, "s": 1, "n": -1}[wd["wall"]]
+            c_ = [0.0, (wd["y"][0] + wd["y"][1]) / 2, 0.0]; c_[ax] = val + inw * .5; c_[2 if ax == 0 else 0] = (wd["a"][0] + wd["a"][1]) / 2
+            lights.append(dict(pos=tuple(c_), col=wd.get("col", oc["bot"]), k=oc["k"] * wd.get("light", 1.0) * 1.4, rad=2.4 + (wd["a"][1] - wd["a"][0]), soft=.5))
+        for Lg in lights:
+            Lp = np.array(Lg["pos"], np.float32); v_ = Lp - Pt; dist = np.linalg.norm(v_, axis=-1) + 1e-4
+            ndl = np.clip((nrm * v_).sum(-1) / dist, 0, 1)
+            sft = Lg.get("soft", .15); ndl = (ndl + sft) / (1 + sft)
+            att = 1.0 / (1 + (dist / Lg.get("rad", 1.5)) ** 2)
+            lit += np.array(D.C(Lg["col"]), np.float32) * (Lg["k"] * ndl * att)[..., None]
+        # contact shade: room corners and the floor under furniture
+        ao = np.ones((H, W), np.float32)
+        fl = ids == 1
+        dmin = np.minimum.reduce([Px - x0, x1 - Px, Pz - z0, z1 - Pz])
+        ao = np.where(fl, .6 + .4 * D.smoothstep(0, .5, dmin), ao)
+        wl = (ids >= 3) & (ids <= 6)
+        ao = np.where(wl, (.7 + .3 * D.smoothstep(0, .35, Py)) * (.8 + .2 * D.smoothstep(0, .4, h - Py) if not S.get("open_top") else 1), ao)
+        for b in S.get("boxes", ()):
+            if b["lo"][1] > .05: continue
+            ddx = np.maximum(np.maximum(b["lo"][0] - Px, Px - b["hi"][0]), 0); ddz = np.maximum(np.maximum(b["lo"][2] - Pz, Pz - b["hi"][2]), 0)
+            dd_ = np.sqrt(ddx ** 2 + ddz ** 2)
+            ao = np.where(fl, ao * (.55 + .45 * D.smoothstep(0, .3, dd_)), ao)
+        shaded = alb * lit * ao[..., None]
+        # glossy floors pick up a soft streak of each light
+        g_ = mats.get("floor", {}).get("gloss", 0)
+        if g_:
+            for Lg in lights:
+                sp = cam.pt(v3(Lg["pos"][0], -Lg["pos"][1], Lg["pos"][2])) if cam.depth(v3(Lg["pos"][0], -Lg["pos"][1], Lg["pos"][2])) > .05 else None
+                if sp is None: continue
+                gx = np.exp(-((xx - sp[0]) / 70) ** 2) * np.exp(-((yy - sp[1]) / 260) ** 2)
+                shaded = shaded + np.array(D.C(Lg["col"]), np.float32) * (g_ * Lg["k"] * .35 * gx * fl)[..., None]
+        img = np.where((win_mask > 0)[..., None], img, shaded)
+        # the ink where two surfaces meet
+        idm = (ids.astype(np.int32) * 37 % 251).astype(np.uint8)
+        edge = (cv2.Canny(idm, 1, 2) > 0).astype(np.uint8)
+        dep = np.log(np.where(best < INF, best, 60)).astype(np.float32)
+        de = np.abs(cv2.Laplacian(dep, cv2.CV_32F)) > .05
+        edge = np.maximum(edge, de.astype(np.uint8))
+        edge = cv2.GaussianBlur(cv2.dilate(edge, np.ones((2, 2), np.uint8)).astype(np.float32), (0, 0), .9) * S.get("ink_k", .55)
+        img = img * (1 - edge[..., None]) + np.array(INK_W, np.float32) * edge[..., None]
+        depth = np.where(best < INF, best, 1e4).astype(np.float32)
+        back, front = Plane(), Plane()
+        self.deco(back, cam, S, o)
+        img = D.compose([(back, {})], base=img)
+        occl = np.clip(1 - cv2.GaussianBlur(win_mask, (0, 0), 3), 0, 1); occl = np.maximum(occl, back.a)
+        L = dict(core=[], glow=[], haze=[], vig=.18)
+        for Lg in lights:
+            if cam.depth(Lg["pos"]) > .1:
+                sx, sy = cam.pt(Lg["pos"])
+                if -400 < sx < W + 400 and -400 < sy < H + 400:
+                    L["glow"].append((sx, sy, Lg.get("glow_r", 260), tuple(np.array(D.C(Lg["col"]), float)), min(.6, .22 * Lg["k"])))
+        for Lg in S.get("glows", ()):
+            if cam.depth(Lg[0]) > .1:
+                sx, sy = cam.pt(Lg[0]); L["glow"].append((sx, sy, Lg[1], tuple(np.array(D.C(Lg[2]), float)), Lg[3]))
+        pts = {k: self.pt(cam, v3(*P)) for k, P in S.get("pts", {}).items()}
+        return dict(img=np.clip(img, 0, 1.6).astype(np.float32), occl=occl.astype(np.float32), depth=depth, pts=pts, L=L, cam=cam, ids=ids,
+                    front=(front.rgb, front.a), window_mask=win_mask, S=S)
+
+    def _outside(self, d, S, o):
+        """the outside through a window, an open door or the open sky: a gradient, soft far blocks, warm windows at night, snow, neon"""
+        oc = OUTSIDE[S.get("out", "day")]
+        el = np.clip(d[..., 1] * 1.6 + .5, 0, 1)[..., None]
+        top, bot = np.array(D.C(oc["top"]), np.float32), np.array(D.C(oc["bot"]), np.float32)
+        img = bot * (1 - el) + top * el
+        az = np.arctan2(d[..., 0], d[..., 2])
+        skyl = .05 + .18 * _vn(az * 4, az * 0, 21) + .1 * (np.sin(az * 37) > .3)
+        bld = (d[..., 1] < skyl)
+        bc = _sh(oc["top"], .2) if not oc.get("trees") else "#7a9a5a"
+        bcol = np.array(D.C(bc), np.float32) * (.85 + .2 * _vn(az * 20, d[..., 1] * 20, 22))[..., None]
+        img = np.where(bld[..., None], img * .45 + bcol * .55, img)
+        if oc.get("lights"):
+            wn = (np.sin(az * 160) > .55) & (np.sin(d[..., 1] * 140) > .4) & bld & (_vn(np.floor(az * 50), np.floor(d[..., 1] * 45), 23) > .55)
+            img = np.where(wn[..., None], np.array(D.C("#ffc878"), np.float32) * .9, img)
+        if oc.get("neon"):
+            nb = np.exp(-((d[..., 1] - .02) / .05) ** 2)[..., None]
+            img = img + np.array(D.C(PAL["club_pink"]), np.float32) * nb * .5
+        if oc.get("snow"):
+            fl = (_vn(az * 260, d[..., 1] * 260, 24) > .86).astype(np.float32)
+            img = img * (1 - .6 * fl[..., None]) + np.array(D.C(PAL["snow"]), np.float32) * .6 * fl[..., None]
+        if oc.get("trees"):
+            tr = (_vn(az * 9, d[..., 1] * 9, 25) > .55) & (d[..., 1] > skyl) & (d[..., 1] < skyl + .25)
+            img = np.where(tr[..., None], img * .55 + np.array(D.C("#9ab85a"), np.float32) * .45, img)
+        return img * S.get("out_k", 1.0)
+
+
+# ---------------------------------------------------------------- the bistro (B: 5, 6, 9, 42)
+class Bistro(_Box):
+    """the warm bistro: dark wood boards, a deep red-ochre wall over dark wood wainscot, the BOOTH (red leather bench back) behind the round
+    table, pendant lamps, a CANDLE on the table (the key light), the waiter's door with its round porthole glowing at the right, the street
+    window behind the lens (blue night). The BIRTHDAY CORNER: a small table by the right wall under a string of warm bulbs.
+    tod 'candle' (5, 6) | 'cake_dim' (9, 42: the room down, the cake's candles carry it; candles=False when they are blown out).
+    pts: table, candle, max_seat (Max's chest, booth centre), seat_l1..l3, seat_r1..r3 (the six, three each side round the table), waiter,
+    door, corner_table, cake (on the corner table), corner_max, corner_selfie, corner_theo (the back, by the plates)."""
+    CAMS = {
+        "BOOTH_EYE":    ((0.0, 1.12, .55), (0.0, 1.05, 3.4), 950.0),
+        "TABLE_HIGH":   ((.75, 2.25, .45), (0.0, .7, 2.3), 850.0),
+        "CAKE_SIDE":    ((1.95, 1.35, 2.1), (2.35, 1.15, 4.4), 950.0),
+        "CAKE_REVERSE": ((2.75, .98, 4.95), (1.2, 1.1, 2.9), 950.0),
+    }
+    TOD = BISTRO_TOD
+    def spec(self, tod, candles=True, **o):
+        dim = tod == "cake_dim"
+        mats = dict(floor=_box_mat(PAL["bistro_wood"], "boards", "#4a2a18", gloss=.6),
+                    wall=_box_mat(PAL["bistro_wall"], "stripes", "#7a3e2a", rail=1.05, line="#3a1e14"),
+                    ceil=_box_mat("#3a2418", "panel", rail=.7))
+        mats["wall"]["col2"] = "#5a321e"
+        boxes = [
+            dict(lo=(-.55, .72, 1.75), hi=(.55, .78, 2.75), col="#8a5a38"),                    # the table top (cloth-less, warm wood)
+            dict(lo=(-.08, 0, 2.17), hi=(.08, .72, 2.33), col="#3a2418"),                      # its leg
+            dict(lo=(-1.5, 0, 3.05), hi=(1.5, .46, 3.5), col="#7a2a26", pat="fabric"),         # booth seat
+            dict(lo=(-1.5, .46, 3.35), hi=(1.5, 1.3, 3.6), col="#8a302a", mat=_box_mat("#8a302a", "panel", rail=.25, line="#4a1612", k_line=.5)),  # booth back, buttoned panels
+            dict(lo=(-1.6, 0, 3.6), hi=(1.6, 1.36, 3.75), col="#4a2a18"),                      # booth frame
+            dict(lo=(1.95, 0, 3.85), hi=(2.8, .74, 4.65), col="#7a4a2e"),                      # the corner table (birthday)
+            dict(lo=(-2.9, 0, 3.3), hi=(-2.3, .74, 4.1), col="#6a3e24"),                       # a far table left
+        ]
+        k = .45 if dim else 1.0
+        lights = [dict(pos=(0.0, .98, 2.25), col=PAL["candle"], k=(1.4 if not dim else .5), rad=.9, glow_r=180),
+                  dict(pos=(0.0, 2.05, 2.25), col="#ffb860", k=1.1 * k, rad=1.4, glow_r=220),
+                  dict(pos=(-2.85, 2.0, 2.0), col="#ffa850", k=.7 * k, rad=1.0), dict(pos=(2.85, 2.0, 2.4), col="#ffa850", k=.7 * k, rad=1.0)]
+        if dim and candles: lights.append(dict(pos=(2.35, 1.05, 4.25), col="#ffc060", k=2.0, rad=1.2, glow_r=220))
+        return dict(room=(-3.0, 3.0, 2.9, -1.0, 5.0), mats=mats, boxes=boxes, lights=lights, amb=("#6a4858", .32 if not dim else .25),
+                    windows=[dict(wall="s", a=(-2.2, -.4), y=(.9, 2.3), out="night", light=.4), dict(wall="s", a=(.4, 2.2), y=(.9, 2.3), out="night", light=.4)],
+                    doors=[], out="night", dim=dim, candles=candles,
+                    pts=dict(table=(0, .78, 2.25), candle=(0, .9, 2.25), max_seat=(0, 1.0, 3.15), seat_l1=(.75, 1.0, 2.95), seat_l2=(.95, 1.0, 2.35),
+                             seat_l3=(.85, 1.0, 1.75), seat_r1=(-.75, 1.0, 2.95), seat_r2=(-.95, 1.0, 2.35), seat_r3=(-.85, 1.0, 1.75),
+                             waiter=(.6, 1.5, 1.2), door=(2.98, 1.1, 1.2), corner_table=(2.35, .74, 4.25), cake=(2.35, .74, 4.25),
+                             corner_max=(1.75, 1.2, 3.7), corner_selfie=(2.55, 1.15, 3.6), corner_theo=(2.4, 1.25, 4.85)))
+    def deco(self, pl, cam, S, o):
+        # the waiter's door: a dark panel with a glowing round porthole
+        def P(x, y, z): return cam.pt(v3(x, y, z)) if cam.depth(v3(x, y, z)) > .05 else None
+        q = [P(2.99, 0, .7), P(2.99, 2.1, .7), P(2.99, 2.1, 1.7), P(2.99, 0, 1.7)]
+        if all(q):
+            pl.flat(poly(q), "#3a2016"); pl.ink(poly(q), 3, INK_W)
+            c = P(2.99, 1.5, 1.2); r = cam.rad(v3(2.99, 1.5, 1.2), .17)
+            if c: pl.flat(ellipse(c[0], c[1], r * .55, r), "#ffd8a0"); pl.ink(ellipse(c[0], c[1], r * .55, r), max(2, r * .12), "#8a6a4a")
+        # a framed picture or two on the back wall
+        for (xa, xb, ya, yb, col) in ((-2.4, -1.7, 1.45, 2.05, "#c89a5a"), (-.6, .6, 1.6, 2.3, "#a86a4a")):
+            q = [P(xa, ya, 4.99), P(xa, yb, 4.99), P(xb, yb, 4.99), P(xb, ya, 4.99)]
+            if all(q):
+                pl.flat(poly(q), col); pl.ink(poly(q), 4, "#3a2416")
+        # the pendant lamp shade over the table
+        c = P(0, 2.1, 2.25)
+        if c:
+            r = cam.rad(v3(0, 2.1, 2.25), .22)
+            pl.stroke([P(0, 2.9, 2.25) or c, c], 2, 2, "#2a1a14", taper=(0, 0))
+            shp = poly([(c[0] - r * .35, c[1] - r * .5), (c[0] + r * .35, c[1] - r * .5), (c[0] + r, c[1] + r * .25), (c[0] - r, c[1] + r * .25)])
+            form(pl, shp, "#3a4a3a", light=(0, 1, .3), shade="#1a2018", ink=max(2, r * .06), ink_col=INK_W)
+            pl.flat(ellipse(c[0], c[1] + r * .25, r, r * .18), "#ffe0a0")
+        # the string of warm bulbs over the birthday corner
+        pts_ = [P(1.4 + .1 * i, 2.35 - .12 * math.sin(i / 8 * math.pi), 4.95) for i in range(9)]
+        pts_ = [p for p in pts_ if p]
+        if len(pts_) > 2:
+            pl.stroke(pts_, 2, 2, "#2a1a14", taper=(0, 0))
+            for p in pts_[::2]: pl.flat(ellipse(p[0], p[1] + 6, 5, 7), "#ffd890")
+        # the candle on the table
+        c = P(0, .78, 2.25)
+        if c and o.get("candle", True):
+            r = cam.rad(v3(0, .78, 2.25), .03)
+            pl.flat(poly([(c[0] - r, c[1]), (c[0] - r, c[1] - r * 4), (c[0] + r, c[1] - r * 4), (c[0] + r, c[1])]), "#f2ead8")
+            pl.flat(ellipse(c[0], c[1] - r * 5.2, r * .6, r * 1.3), "#ffd070")
+            pl.flat(ellipse(c[0], c[1], r * 2.4, r * .7), "#d8c8a8")
+
+
+# ---------------------------------------------------------------- the car (C: 7, 8, 32, 33, 34)
+class Car(_Box):
+    """Max's small generic hatchback (body car_body blue-grey). Interior: a short cabin (x -.75 .. .75; DRIVER on +x = screen LEFT seen from
+    the passenger side), dark dash with a small glowing clock (CLUB NIGHT only: '4:00'), the steering wheel, two seats, a grey headliner,
+    the windscreen and side windows onto the street (club_night: dark street, the club's pink-purple neon; winter_day: pale grey-blue day,
+    snow on the verges). CURB_LOW is the exterior: the wet kerb, the car's side with the driver's window down, the club door glowing.
+    pts: driver (chest), passenger (chest), wheel, clock, mug_pass (between the seats), wallet, window (the driver's window centre, CURB_LOW),
+    door_glow (CURB_LOW). clock=False hides the dashboard clock."""
+    CAMS = {
+        "PASSENGER_SIDE": ((-1.15, .95, .05), (.45, .78, .25), 800.0, dict(hide=("w",))),
+        "DRIVER_SWAP":    ((-1.15, .95, .05), (.45, .78, .25), 800.0, dict(hide=("w",))),
+        "THEO_PROFILE":   ((-.25, .9, .25), (.7, .88, .3), 1000.0),
+        "WALLET_CLOSE":   ((0.0, 1.18, -.55), (0.0, .5, .35), 900.0),
+        "CURB_LOW":       ((-.15, .38, -2.3), (-.15, 1.0, 1.2), 860.0, dict(exterior=True)),
+    }
+    TOD = CAR_TOD
+    def spec(self, tod, exterior=False, clock=True, **o):
+        night = tod == "club_night"
+        out = "club" if night else "winter"
+        if exterior:      # the kerb: road, pavement, the club wall with its door; the car is a set of boxes
+            mats = dict(floor=_box_mat("#2a2a34", "plain", gloss=1.2), n=_box_mat("#3a3048", "brick", "#2a2238", line="#1a1420"),
+                        wall=_box_mat("#3a3048", "brick", "#2a2238"))
+            boxes = [dict(lo=(-6.0, 0, 3.0), hi=(6.0, .14, 4.0), col="#5a5a64", pat="tiles")]                    # the pavement
+            lights = [dict(pos=(.4, 1.4, 3.95), col=PAL["club_pink"], k=2.2 if night else .2, rad=1.6, glow_r=420),
+                      dict(pos=(-2.5, 3.2, 2.8), col="#ffd8a0", k=1.0, rad=2.5, glow_r=260),
+                      dict(pos=(1.5, 2.4, -1.6), col="#a8b8e0", k=.9, rad=2.5, glow_r=10)]          # the street lamp behind the lens: the body's fill
+            return dict(room=(-6.0, 6.0, 8.0, -6.0, 4.0), open_top=True, extent={}, mats=mats, boxes=boxes, lights=lights, amb=("#3a3a5a", .35),
+                        windows=[dict(wall="n", a=(-.1, .9), y=(.14, 2.3), out="club" if night else "day", light=0)], doors=[], out="night" if night else "winter", hide_walls=True,
+                        pts=dict(window=(-.25, 1.12, .6), driver=(-.25, 1.0, 1.0), door_glow=(.4, 1.2, 4.0), wheel_front=(-1.25, .3, .6), wheel_back=(1.25, .3, .6),
+                                 mirror=(-.95, 1.0, .5)))
+        mats = dict(floor=_box_mat("#1e2024", "fabric"), wall=_box_mat("#3a3c44", "plain"), ceil=_box_mat("#8a8a88", "fabric"),
+                    n=_box_mat("#24262c", "plain"), s=_box_mat("#3a3c44", "fabric"))
+        boxes = [dict(lo=(-.75, 0, .75), hi=(.75, .66, 1.3), col=PAL["car_dash"]),
+                 dict(lo=(.1, .0, -.35), hi=(.62, .42, .3), col="#2e3038", pat="fabric"),    # driver seat cushion
+                 dict(lo=(.1, .42, -.45), hi=(.62, 1.05, -.3), col="#2e3038", pat="fabric"), # driver seat back
+                 dict(lo=(-.62, .0, -.35), hi=(-.1, .42, .3), col="#2e3038", pat="fabric"),
+                 dict(lo=(-.62, .42, -.45), hi=(-.1, 1.05, -.3), col="#2e3038", pat="fabric"),
+                 dict(lo=(-.08, 0, -.3), hi=(.08, .5, .6), col="#22242a")]                       # the console between the seats
+        lights = [dict(pos=(0, .75, .7), col=PAL["dash_clock"] if night else "#c8d4e0", k=.35, rad=.6)]
+        if night: lights += [dict(pos=(-1.5, 1.0, 1.5), col=PAL["club_pink"], k=1.2, rad=1.6), dict(pos=(1.6, 1.4, .2), col="#ffb870", k=.5, rad=1.2)]
+        else: lights += [dict(pos=(0, 2.0, .0), col="#e0e8f0", k=.9, rad=2.0)]
+        return dict(room=(-.75, .75, 1.22, -.9, 1.3), mats=mats, boxes=boxes, lights=lights, amb=("#4a4a66" if night else "#9aa4b4", .3 if night else .5),
+                    windows=[dict(wall="n", a=(-.75, .75), y=(.68, 1.2), out=out, light=.6), dict(wall="e", a=(-.5, .7), y=(.62, 1.15), out=out, light=.5),
+                             dict(wall="w", a=(-.5, .7), y=(.62, 1.15), out=out, light=.5)],
+                    doors=[], out=out, night=night, clock=clock and night,
+                    pts=dict(driver=(.36, .82, -.1), passenger=(-.36, .82, -.1), wheel=(.36, .78, .55), clock=(-.25, .64, .78), mug_pass=(0, .55, .2),
+                             wallet=(-.05, .6, .15), driver_head=(.36, 1.05, -.15), passenger_head=(-.36, 1.05, -.15)))
+    def _car_side(self, pl, cam, S, z=.6):
+        """the small hatchback's near side, drawn (front to screen right): body, the dark interior through the open driver's window (the
+        shot draws Max in it), the rear side glass, mirror, wheels, headlight, the door seam"""
+        Lc = cam.light(unit(v3(.3, .5, 1.0))); rd = (-.4, -.8)
+        def Q(pts, zz=z): return [cam.pt(v3(x, y, zz)) for x, y in pts]
+        body = [(-1.92, .32), (-1.97, .62), (-1.8, .84), (-1.05, .96), (-.48, 1.36), (1.15, 1.4), (1.7, 1.12), (1.9, .78), (1.88, .32)]
+        bs = spline(Q(body), t=.35)
+        r_ = cam.rad(v3(0, .8, z), 1.0)
+        form(pl, bs, PAL["car_body"], light=Lc, shade=_sh(PAL["car_body"], .5), core=.05, grad=.75, rim=PAL["club_pink"] if S.get("out") == "night" else RIM,
+             rim_dir=rd, rim_px=max(4, r_ * .02), ink=max(4, r_ * .012), ink_col=INK_W, R=r_ * .4, spec=(.35, 30))
+        win = spline(Q([(-.86, .99), (-.44, 1.31), (.28, 1.33), (.28, .99)]), t=.2)
+        pl.flat(win, "#141824"); pl.ink(win, max(3, r_ * .008), INK_W)
+        rw = spline(Q([(.38, .99), (.38, 1.33), (1.08, 1.33), (1.55, 1.03)]), t=.2)
+        pl.flat(rw, "#2a3448"); pl.add(poly(Q([(.55, 1.0), (.75, 1.3), (.85, 1.3), (.65, 1.0)])), "#8a9ac8", alpha=.35); pl.ink(rw, max(3, r_ * .008), INK_W)
+        pl.stroke(Q([(.33, .42), (.33, 1.34)]), max(3, r_ * .02), max(3, r_ * .02), _sh(PAL["car_body"], .55), taper=(0, 0))
+        pl.stroke(Q([(-.92, .45), (-.92, .98)]), max(2, r_ * .006), max(2, r_ * .006), INK_W, alpha=.6, taper=(0, 0))
+        pl.stroke(Q([(-.75, .86), (-.55, .86)]), max(3, r_ * .012), max(3, r_ * .012), "#2a2e36", taper=(0, 0))     # door handle
+        m = Q([(-1.0, .98), (-1.0, 1.1), (-1.22, 1.06), (-1.2, .96)], z - .1)
+        form(pl, spline(m, t=.3), PAL["car_body"], light=Lc, shade=_sh(PAL["car_body"], .5), ink=max(3, r_ * .008), ink_col=INK_W, R=r_ * .05)
+        hl = cam.pt(v3(-1.88, .7, z)); hr_ = cam.rad(v3(-1.88, .7, z), .1)
+        pl.flat(ellipse(hl[0], hl[1], hr_ * .5, hr_ * .8), "#fff4d0"); pl.ink(ellipse(hl[0], hl[1], hr_ * .5, hr_ * .8), max(2, hr_ * .1), INK_W)
+        for wx in (-1.25, 1.25):
+            c = cam.pt(v3(wx, .3, z - .02)); r = cam.rad(v3(wx, .3, z), .3)
+            pl.flat(ellipse(c[0], c[1] - r * .1, r * 1.18, r * 1.12), "#14141a")
+            form(pl, ellipse(c[0], c[1], r, r), "#202026", light=Lc, shade="#0e0e12", ink=max(3, r * .05), ink_col=INK_W, R=r * .5)
+            form(pl, ellipse(c[0], c[1], r * .52, r * .52), "#9a9ca4", light=Lc, shade="#5a5c64", ink=max(2, r * .04), ink_col=INK_W, R=r * .3)
+        bot = cam.pt(v3(0, 0, z)); bw = cam.rad(v3(0, 0, z), 2.0)
+        pl.flat(ellipse(bot[0], bot[1], bw, bw * .05), "#08080c", alpha=.6, blur=8)
+
+    def deco(self, pl, cam, S, o):
+        def P(x, y, z): return cam.pt(v3(x, y, z)) if cam.depth(v3(x, y, z)) > .05 else None
+        if S.get("hide_walls"):     # CURB_LOW: the club door, the wheels, the open driver's window frame, the headlights
+            self._car_side(pl, cam, S)
+            return
+        # the steering wheel at the driver's seat
+        c = P(.36, .82, .6)
+        if c:
+            r = cam.rad(v3(.36, .82, .6), .19)
+            n_ = cam.facing(v3(.36, .82, .6), v3(0, .35, -1)); ry = r * max(.15, abs(n_))
+            pl.ink(ellipse(c[0], c[1], r, ry), max(3, r * .16), "#1a1a20"); pl.ink(ellipse(c[0], c[1], r, ry), max(1, r * .04), "#5a5a66", alpha=.6)
+        if S.get("clock"):
+            c = P(-.25, .64, .76)
+            if c:
+                r = cam.rad(v3(-.25, .64, .76), .06)
+                pl.flat(poly([(c[0] - r * 1.6, c[1] - r * .7), (c[0] + r * 1.6, c[1] - r * .7), (c[0] + r * 1.6, c[1] + r * .7), (c[0] - r * 1.6, c[1] + r * .7)]), "#0e1418")
+                dash_clock(pl, c[0], c[1], r * .9)
+
+
+# ---------------------------------------------------------------- Max's studio and its steps (B: 14, 15)
+class MaxFlat(_Box):
+    """Max's small rented studio: one window (the day -> night light across the room), magnolia walls, a cheap laminate floor, single bed
+    under the window, a radiator, a kettle on a shelf, TAPED BOXES stacked (props drawn by the shot: cardboard_box). STEPS_OUT is the outside:
+    the front steps of his grey building in snow at dusk, the front door behind him (door=0..1 closing).
+    tod 'winter_day_to_night' (phase 0 day .. 1 night through the window) | 'snow_dusk' (STEPS_OUT).
+    pts: box_seat (the box he sits on, centre top), boxes_a, boxes_b, bed, window, door (STEPS_OUT), step_top, step_mid, lamp_post."""
+    CAMS = {
+        "BOX_SIT":   ((1.3, 2.35, .3), (-.1, .45, 2.1), 800.0),
+        "STEPS_OUT": ((0.0, .55, -2.4), (0.0, 1.55, 1.2), 900.0, dict(exterior=True)),
+    }
+    TOD = MAXFLAT_TOD
+    def spec(self, tod, exterior=False, phase=0.0, door=0.0, **o):
+        if exterior or tod == "snow_dusk":
+            mats = dict(floor=_box_mat(PAL["snow"], "plain"), n=_box_mat(PAL["apt_grey"], "brick", "#6a7282", line="#4a5262"), wall=_box_mat(PAL["apt_grey"], "brick"))
+            boxes = [dict(lo=(-1.4, 0, .9), hi=(1.4, .18, 2.0), col="#b8c0cc"), dict(lo=(-1.4, .18, 1.25), hi=(1.4, .36, 2.0), col="#c4ccd6"),
+                     dict(lo=(-1.4, .36, 1.6), hi=(1.4, .54, 2.0), col="#d0d6de")]
+            lights = [dict(pos=(-1.6, 2.6, 1.7), col="#ffd8a0", k=1.0, rad=1.4, glow_r=240), dict(pos=(0, 1.6, 1.9), col="#ffc070", k=.6 * (1 - door), rad=1.0)]
+            return dict(room=(-5, 5, 9, -6, 2.0), open_top=True, mats=mats, boxes=boxes, lights=lights, amb=("#5a6a8a", .5), windows=[], doors=[],
+                        out="snow_dusk", snow_fall=True, door=door,
+                        pts=dict(door=(0, 1.3, 2.0), step_top=(0, .54, 1.8), step_mid=(0, .36, 1.45), step_low=(0, .18, 1.1), lamp=(-1.6, 2.6, 1.7)))
+        day = 1 - float(phase)
+        out = "winter" if phase < .5 else "snow_dusk"
+        mats = dict(floor=_box_mat("#b89a78", "boards", "#a08462"), wall=_box_mat("#e6dcc8", "plain"), ceil=_box_mat("#ece6da", "plain"))
+        boxes = [dict(lo=(-1.9, 0, 2.0), hi=(-.9, .45, 2.95), col="#8a9ab0", pat="fabric"),     # the bed (stripped)
+                 dict(lo=(1.2, 0, 2.85), hi=(1.95, .55, 2.98), col="#e8e8ea", mat=_box_mat("#e8e8ea", "panel", rail=.06)),   # radiator
+                 dict(lo=(1.3, .95, 2.75), hi=(1.98, 1.0, 3.0), col="#8a6a4a")]                  # the shelf (kettle drawn)
+        lights = [dict(pos=(1.6, 2.5, 1.2), col="#ffd8a8", k=.7 * (1 - day) * (phase > .7), rad=1.5)]
+        return dict(room=(-2.0, 2.0, 2.5, -1.0, 3.0), mats=mats, boxes=boxes, lights=lights,
+                    amb=(mix("#7a84a0", "#2a3248", phase), .26 * day + .12),
+                    windows=[dict(wall="n", a=(-1.6, -.4), y=(.9, 2.2), out=out, light=.15 + .35 * day)], doors=[], out=out, out_k=.35 + .6 * day,
+                    pts=dict(box_seat=(.0, .5, 1.6), boxes_a=(.8, 0, 2.2), boxes_b=(-.7, 0, 1.0), bed=(-1.4, .45, 2.45), window=(-1.0, 1.55, 3.0), kettle=(1.6, 1.0, 2.88)))
+    def deco(self, pl, cam, S, o):
+        def P(x, y, z): return cam.pt(v3(x, y, z)) if cam.depth(v3(x, y, z)) > .05 else None
+        if "step_top" in S["pts"]:   # the front door (closing), the lamp, the snow
+            q = [P(-.55, .54, 1.99), P(-.55, 2.6, 1.99), P(.55, 2.6, 1.99), P(.55, .54, 1.99)]
+            if all(q):
+                pl.flat(poly(q), "#4a3a3a"); pl.ink(poly(q), 4, INK_W)
+                gap = S.get("door", 0)
+                if gap < 1:
+                    g = [P(.55 - .9 * (1 - gap), .54, 1.99), P(.55 - .9 * (1 - gap), 2.6, 1.99), P(.55, 2.6, 1.99), P(.55, .54, 1.99)]
+                    if all(g): pl.flat(poly(g), "#ffcf8a", alpha=.9)
+            c = P(-1.6, 2.6, 1.7)
+            if c: r = cam.rad(v3(-1.6, 2.6, 1.7), .14); pl.flat(ellipse(c[0], c[1], r, r * 1.2), "#fff0c8"); pl.ink(ellipse(c[0], c[1], r, r * 1.2), 3, INK_W)
+            return
+        c = P(1.6, 1.0, 2.88)
+        if c:
+            r = cam.rad(v3(1.6, 1.0, 2.88), .09)
+            form(pl, poly([(c[0] - r, c[1]), (c[0] - r * .8, c[1] - r * 1.8), (c[0] + r * .8, c[1] - r * 1.8), (c[0] + r, c[1])]), "#e8e4dc", light=(.3, -.5, .7), ink=max(2, r * .1), ink_col=INK_W)
+
+
+# ---------------------------------------------------------------- Theo's flat (C: 30, 31)
+class TheoFlat(_Box):
+    """Theo's plain flat at night: warm-beige walls, a rug on the boards, THE WORN GREEN COUCH (couch_green) along the left wall with its
+    folded blanket (the blanket is a cast prop the shot draws), a low coffee table, THE LAMP at the couch's end (lamp prop, on/off: the first
+    warm light), a window behind (night blue), the WALL CALENDAR (no numerals) over the couch (calendar prop, flip 0..3).
+    tod 'lamp_night' (lamp=1 on | 0 off) | 'cycle3' (phase 0..3: day-night three times in the window; lamp on in the nights).
+    pts: couch (seat centre), couch_head (the pillow end), couch_feet, lamp (the lamp's base), lamp_bulb, table, calendar, window, theo_stand."""
+    CAMS = {
+        "COUCH_LAMP": ((1.55, 1.0, -.15), (-.6, .75, 2.0), 850.0),
+        "COUCH_HIGH": ((1.1, 2.45, -.4), (-.4, .4, 1.7), 760.0),
+    }
+    TOD = THEOFLAT_TOD
+    def spec(self, tod, lamp=1.0, phase=0.0, **o):
+        if tod == "cycle3":
+            day = .5 + .5 * math.cos(phase * 2 * math.pi); lamp = 1.0 if day < .5 else 0.0
+        else: day = 0.0
+        out = "day" if day > .5 else "night"
+        mats = dict(floor=_box_mat("#7a5a3e", "boards", "#6a4a30", gloss=.3), wall=_box_mat(PAL["theo_wall"], "plain", rail=None), ceil=_box_mat("#d8ccb0", "plain"))
+        boxes = [dict(lo=(-1.95, 0, .6), hi=(-1.1, .45, 2.6), col=PAL["couch_green"], pat="fabric"),     # seat
+                 dict(lo=(-2.0, .45, .6), hi=(-1.75, .95, 2.6), col=PAL["couch_green"], pat="fabric"),   # back
+                 dict(lo=(-1.95, .45, .45), hi=(-1.1, .7, .65), col="#3e5a3e", pat="fabric"),             # arm (head end)
+                 dict(lo=(-1.95, .45, 2.55), hi=(-1.1, .7, 2.75), col="#3e5a3e", pat="fabric"),           # arm (feet end)
+                 dict(lo=(-.85, 0, 1.0), hi=(-.15, .42, 2.0), col="#8a6a48"),                             # coffee table
+                 dict(lo=(-1.9, 0, 2.8), hi=(-1.3, .6, 3.3), col="#6a5038"),                              # side table under the lamp
+                 dict(lo=(-1.7, .001, .5), hi=(.2, .012, 2.9), col="#8a4a3a", pat="fabric")]              # the rug
+        lights = [dict(pos=(-1.6, 1.25, 3.05), col=PAL["lamp_warm"], k=2.0 * lamp, rad=1.4, glow_r=300)]
+        return dict(room=(-2.0, 2.0, 2.6, -1.5, 3.5), mats=mats, boxes=boxes, lights=lights, amb=(mix("#2a3048", "#a8a8b0", day), .28 + .35 * day),
+                    windows=[dict(wall="n", a=(-.3, 1.2), y=(.95, 2.2), out=out, light=.25 + .8 * day)], doors=[], out=out, out_k=.6 + .4 * day,
+                    lamp=lamp,
+                    pts=dict(couch=(-1.5, .45, 1.6), couch_head=(-1.5, .6, .8), couch_feet=(-1.5, .5, 2.4), lamp=(-1.6, .6, 3.05),
+                             lamp_bulb=(-1.6, 1.25, 3.05), table=(-.5, .42, 1.5), calendar=(-1.99, 1.6, 1.6), window=(.45, 1.55, 3.5), theo_stand=(-.9, 0, 2.9)))
+    def deco(self, pl, cam, S, o):
+        def P(x, y, z): return cam.pt(v3(x, y, z)) if cam.depth(v3(x, y, z)) > .05 else None
+        c = P(-1.6, .6, 3.05)
+        if c and o.get("draw_lamp", True):
+            s_ = cam.rad(v3(-1.6, .6, 3.05), .75)
+            lamp(pl, c[0], c[1], s_, on=S.get("lamp", 1.0) > .5)
+
+
+# ---------------------------------------------------------------- the new flat (C: 35-41)
+class NewFlat(_Box):
+    """Max's new flat a year later in SUMMER GOLD: the sunny front steps and his door (STEPS_LOW, DOOR_KEY: exterior), and the bright little
+    kitchen: warm cream walls, a tiled splashback, the counter along the left with the fruit bowl, a couple of unpacked boxes, and THE BIG
+    WINDOW at the back (the party window: the six pop up from below its sill in 39; the sill height is pts['sill']).
+    pts: step_top, step_mid, door, lock (STEPS / DOOR); counter, phone (on the counter, near), fruit_bowl, window, sill (centre of the sill),
+    sill_l, sill_r (its ends), max_mark (where Max stands, KITCHEN_WIDE), kettle."""
+    CAMS = {
+        "STEPS_LOW":    ((0.0, .3, -2.3), (0.0, 1.45, 1.2), 850.0, dict(exterior=True)),
+        "DOOR_KEY":     ((.35, 1.25, .9), (.05, 1.05, 2.0), 1000.0, dict(exterior=True)),
+        "COUNTER_LOW":  ((-1.25, 1.0, -.6), (-.2, 1.1, 3.0), 900.0),
+        "KITCHEN_WIDE": ((.9, 1.5, -1.2), (-.3, 1.3, 3.0), 800.0),
+        "SMILE_CLOSE":  ((.3, 1.3, .5), (.6, 1.75, 2.5), 950.0),
+        "TURN_WALK":    ((.2, 1.5, -1.0), (0.0, 1.35, 3.0), 850.0),
+    }
+    TOD = NEWFLAT_TOD
+    def spec(self, tod, exterior=False, **o):
+        if exterior:
+            mats = dict(floor=_box_mat("#c8b090", "tiles", "#b89a78"), n=_box_mat("#e8c8a0", "brick", "#d8b088", line="#a87a58"), wall=_box_mat("#e8c8a0", "brick"))
+            boxes = [dict(lo=(-1.3, 0, .9), hi=(1.3, .18, 2.0), col="#d8c8b0"), dict(lo=(-1.3, .18, 1.25), hi=(1.3, .36, 2.0), col="#e0d0b8"),
+                     dict(lo=(-1.3, .36, 1.6), hi=(1.3, .54, 2.0), col="#e8d8c0")]
+            lights = [dict(pos=(2.5, 3.5, -.5), col="#ffd890", k=1.6, rad=4.0)]
+            return dict(room=(-5, 5, 9, -6, 2.0), open_top=True, mats=mats, boxes=boxes, lights=lights, amb=("#b8a898", .6), windows=[], doors=[],
+                        out="summer", pts=dict(door=(0, 1.3, 2.0), lock=(.38, 1.05, 1.99), step_top=(0, .54, 1.8), step_mid=(0, .36, 1.45), step_low=(0, .18, 1.1)),
+                        glows=[((2.5, 3.5, -.5), 600, "#ffd890", .35)])
+        mats = dict(floor=_box_mat("#d8b890", "boards", "#c8a478", gloss=.5), wall=_box_mat(PAL["summer_wall"], "plain"),
+                    w=_box_mat(PAL["kitchen_tile"], "tiles", "#d8c8a8", line="#b8a888", k_line=.3), ceil=_box_mat("#fbf0dc", "plain"))
+        boxes = [dict(lo=(-2.0, 0, -.5), hi=(-1.4, .92, 2.6), col="#f2ead8", mat=_box_mat("#f2ead8", "panel", rail=.55)),  # counter base
+                 dict(lo=(-2.02, .92, -.52), hi=(-1.35, .97, 2.62), col="#c8a070"),                                      # worktop
+                 dict(lo=(-1.25, .9, 3.25), hi=(1.25, .98, 3.5), col=PAL["window_frame"]),                                # the sill
+                 dict(lo=(.9, 0, 2.4), hi=(1.5, .45, 2.9), col="#c89a6a", pat="plain"), dict(lo=(.95, .45, 2.45), hi=(1.45, .8, 2.85), col="#d0a472")]
+        lights = [dict(pos=(0, 1.9, 3.0), col="#ffd890", k=.55, rad=1.6, glow_r=500)]
+        return dict(room=(-2.0, 2.0, 2.7, -1.5, 3.5), mats=mats, boxes=boxes, lights=lights, amb=("#c0a490", .4),
+                    windows=[dict(wall="n", a=(-1.2, 1.2), y=(.98, 2.35), out="summer", light=.55)], doors=[], out="summer", out_k=.92,
+                    pts=dict(counter=(-1.68, .97, 1.0), phone=(-1.65, .97, .3), fruit_bowl=(-1.68, .97, 1.4), kettle=(-1.7, .97, 2.2), window=(0, 1.65, 3.5),
+                             sill=(0, .98, 3.3), sill_l=(1.2, .98, 3.3), sill_r=(-1.2, .98, 3.3), max_mark=(-.2, 0, 1.6), boxes=(1.2, 0, 2.6)))
+    def deco(self, pl, cam, S, o):
+        def P(x, y, z): return cam.pt(v3(x, y, z)) if cam.depth(v3(x, y, z)) > .05 else None
+        if "lock" in S["pts"]:      # the front door: a sage-green door, brass handle and lock, a potted plant by the step
+            q = [P(-.55, .54, 1.99), P(-.55, 2.6, 1.99), P(.55, 2.6, 1.99), P(.55, .54, 1.99)]
+            if all(q):
+                pl.flat(poly(q), "#7a9a7a"); pl.ink(poly(q), 4, INK_W)
+                for k in range(2):
+                    a, b = .2 + k * .95, .95 + k * .95
+                    r_ = [P(-.4, .54 + a, 1.985), P(-.4, .54 + b, 1.985), P(.4, .54 + b, 1.985), P(.4, .54 + a, 1.985)]
+                    if all(r_): pl.ink(poly(r_), 3, "#4a6a4a")
+            c = P(.38, 1.05, 1.98)
+            if c: r = cam.rad(v3(.38, 1.05, 1.98), .04); pl.flat(ellipse(c[0], c[1], r, r), "#d8b048"); pl.ink(ellipse(c[0], c[1], r, r), max(1.5, r * .15), INK_W)
+            c = P(-1.0, .54, 1.75)
+            if c: pot_plant(pl, c[0], c[1], cam.rad(v3(-1.0, .54, 1.75), .5))
+            return
+        # mullions on the big window
+        for xw in (-.4, .4):
+            q = [P(xw, .98, 3.49), P(xw, 2.35, 3.49)]
+            if all(q): pl.stroke(q, 10, 10, PAL["window_frame"], taper=(0, 0)); pl.stroke(q, 2, 2, INK_W, alpha=.5, taper=(0, 0))
+        q = [P(-1.2, 1.7, 3.49), P(1.2, 1.7, 3.49)]
+        if all(q): pl.stroke(q, 8, 8, PAL["window_frame"], taper=(0, 0))
+        c = P(-1.68, .97, 1.4)
+        if c and o.get("draw_bowl", True): fruit_bowl(pl, c[0], c[1], cam.rad(v3(-1.68, .97, 1.4), .32))
 
 def cast_hash():
     """the hash B and C put in their bake keys (Keeper already includes it)"""
