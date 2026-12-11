@@ -11,7 +11,7 @@ This skill is a whole studio. It reproduces the quality of the two finished vide
 
 Everything is drawn by code. There is no AI image generation, no stock art and no music unless asked.
 
-Look first at the sheets and covers in `team/examples/*/sheets/` and `team/examples/*/cover.jpg`. That is the bar.
+Look first at the sheets and covers in `team/examples/*/sheets/` and `team/examples/*/cover.png`. That is the bar.
 
 ## 0. Install (once per project or chat)
 
