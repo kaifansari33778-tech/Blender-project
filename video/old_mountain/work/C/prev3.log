@@ -1,0 +1,12 @@
+8:place 24.8s gate 0.007 blacks (0.1, [13.0, 12.0, 12.0], 1.0) cal [0.05, 0.9602646909435719]
+50:d0 11.9s gate 0.013 blacks (6.3, [11.0, 11.0, 11.0], 0.0) cal [0.05, 0.75]
+51:o0 16.5s gate 0.007 blacks (0.0, [5.0, 6.0, 9.0], 4.0) cal [0.05, 1.3600285589929377]
+51:o4 3.2s gate 0.007 blacks (0.0, [13.0, 12.0, 12.0], 1.0) cal [0.05, 1.3600285589929377]
+57:t0 13.5s gate 0.080 blacks (2.9, [5.0, 5.0, 4.0], 1.0) cal [0.05, 1.8]
+/home/user/Blender-project/video/old_mountain/build/mountain_cast.py:2945: RuntimeWarning: invalid value encountered in multiply
+  P = e[None, None, :] + d * t[..., None]
+/home/user/Blender-project/video/old_mountain/build/mountain_cast.py:3050: RuntimeWarning: invalid value encountered in multiply
+  Q = P + rd_ * tr[..., None]
+58:lit 11.3s gate 0.017 blacks (2.2, [4.0, 3.0, 3.0], 1.0) cal [0.04788026958703995, 0.8437537005156929]
+55:t0 7.8s gate 0.019 blacks (5.9, [12.0, 11.0, 10.0], 2.0) cal [0.05, 1.6149362555571858]
+56:t0 10.7s gate 0.013 blacks (0.1, [12.0, 12.0, 12.0], 0.0) cal [0.05, 1.4899205922207954]

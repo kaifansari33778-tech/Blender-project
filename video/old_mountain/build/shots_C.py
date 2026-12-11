@@ -232,7 +232,7 @@ def s55_build(t=0.0, blink=False):
         lamp = (BOX["x"] + .2 * BOX["w"], BOX["y"] - .31 * BOX["w"] - .3 * BOX["w"])
         hand = lerp2((w["hx"] + .55 * r, w["hy"] + 2.9 * r), (w["hx"] + 1.35 * r, w["hy"] + 1.75 * r), t)
         spec = HS(eyes="closed" if blink else "open", brows="calm" if t < .5 else "sad", mouth="flat", look=lerp2((.15, .35), (.6, -.1), t), lid=.2)
-        return mods("layoff_woman", p, w["hx"], w["hy"], r, w["yaw"], lerp(10, -2, t), spec, s, outfit="blouse", bottom=(C.ST_STEP + 20 - w["hy"]) / r,
+        return mods("layoff_woman", p, w["hx"], w["hy"], r, w["yaw"], lerp(10, -2, t), spec, s, outfit="blouse", legs="sit_step", ground=C.ST_GROUND - 20,
                     arms=[dict(sh="near", hand=hand, hr=.3 * r, bend=.3, hold=(lambda p_, h: desk_lamp(p_, h, r, s)) if t > .5 else None)])
     def boxp(p):
         MC.box(p, BOX["x"], BOX["y"] - BOX["w"] * .31, BOX["w"], s["fig_L"], (0, -1), contents=t <= .5)
@@ -259,7 +259,7 @@ def shot55(c, f, st):
 
 
 W56 = dict(hx=420, hy=630, r=160, yaw=28)
-CUST = dict(hx=1000, hy=700, r=150, yaw=98)
+CUST = dict(hx=1000, hy=700, r=150, yaw=112)
 F56 = (5489, 5589, 5528)
 
 def s56_build(t=0.0, blink=False):
@@ -347,18 +347,61 @@ def shift_render(r, dy):
     r["L"] = L
     return r
 
-def plate(kind, cam, tod, dy=0, **opts):
-    """A's Pass / Room for a named camera and light state; a plain stand-in ONLY until A's flag is set (staging; never exported)"""
-    key = ("plate", kind, cam, tod, dy, tuple(sorted(opts.items())))
-    if key in _SETS: return _SETS[key]
+PLATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache_C", "plates")
+
+def make_cam(kind, cam, camk):
+    """a named layout camera, or my own lens: cam = ("AT", eye, target, f)"""
+    Lc = MC.Pass if kind == "pass" else MC.Room
+    if isinstance(cam, tuple): return Lc.cam_at(cam[1], cam[2], cam[3], **camk)
+    return Lc.cam(cam, **camk)
+
+def _render_cached(kind, cam, tod, opts, camk=()):
+    """A's layout render, kept on disk per (cam, tod, opts) and the cast hash (one render is 20-40 s)"""
+    import pickle, hashlib
+    os.makedirs(PLATE_DIR, exist_ok=True)
+    h = hashlib.sha1((MC.cast_hash() + repr((kind, cam, tod, sorted(opts.items()), tuple(camk)))).encode()).hexdigest()[:16]
+    path = os.path.join(PLATE_DIR, "%s_%s_%s_%s.pkl" % (kind, cam if isinstance(cam, str) else "AT", tod, h))
+    if os.path.exists(path):
+        try:
+            with open(path, "rb") as fh: return pickle.load(fh)
+        except Exception: pass
     lay = MC.Pass() if kind == "pass" else MC.Room()
-    try:                                 # A's layout as it stands (a draft until the READY flag; the export waits for the flag)
-        sd = from_render(shift_render(lay.render(lay.cam(cam), tod, **opts), dy))
-    except Exception as e:
-        print("plate stand-in:", kind, cam, tod, repr(e)[:120])
-        sd = C.standin(kind, cam, tod)
+    camo = make_cam(kind, cam, dict(camk))
+    r = lay.render(camo, tod, **opts)
+    keep = {k: v for k, v in r.items() if k in ("img", "occl", "pts", "L", "sun_xy", "horizon", "door_mask", "pool_mask")}
+    keep["img"] = np.asarray(keep["img"], np.float32)
+    keep["cam"] = (kind, cam)
+    tmp = path + ".tmp%d" % os.getpid()
+    with open(tmp, "wb") as fh: pickle.dump(keep, fh, protocol=4)
+    os.replace(tmp, path)
+    return keep
+
+def plate(kind, cam, tod, dy=0, camk=None, **opts):
+    """A's Pass / Room for a named camera and light state (CAST/PASS/ROOM_READY are set: no stand-ins are left in the export)"""
+    ck = tuple(sorted((camk or {}).items()))
+    key = ("plate", kind, cam, tod, dy, ck, tuple(sorted(opts.items())))
+    if key in _SETS: return _SETS[key]
+    sd = from_render(shift_render(_render_cached(kind, cam, tod, opts, ck), dy))
+    sd["camname"] = (kind, cam); sd["camk"] = dict(ck)
     _SETS[key] = sd
     return sd
+
+def floor_paint(s, draw, x0, x1, z0, z1, px=900):
+    """paint something lying FLAT on the room floor (the yo, the quilt seen from the room's corner): draw(p, T) on a top-view canvas
+    where T(x, z) gives canvas px for world metres, then warp the canvas onto the camera's floor by the homography of its 4 corners"""
+    kind, cname = s["camname"]; cam = make_cam(kind, cname, s.get("camk", {}))
+    sc = px / max(x1 - x0, z1 - z0); cw, ch = int((x1 - x0) * sc) + 2, int((z1 - z0) * sc) + 2
+    T = lambda x, z: ((x - x0) * sc, (z1 - z) * sc)
+    q = Plane(); draw(q, T, sc)
+    # the homography from four floor points well inside the lens (a canvas corner can sit behind the camera: pt() gives -9999)
+    xa, xb = x0 + .3 * (x1 - x0), x0 + .7 * (x1 - x0); za, zb = z0 + .3 * (z1 - z0), z0 + .7 * (z1 - z0)
+    src = np.float32([T(xa, zb), T(xb, zb), T(xb, za), T(xa, za)])
+    dst = np.float32([MC.Room.floor_pt(cam, xa, zb), MC.Room.floor_pt(cam, xb, zb), MC.Room.floor_pt(cam, xb, za), MC.Room.floor_pt(cam, xa, za)])
+    M = cv2.getPerspectiveTransform(src, dst)
+    out = Plane()
+    out.rgb = cv2.warpPerspective(q.rgb[:ch, :cw] if q.rgb.shape[0] >= ch else q.rgb, M, (W, H), flags=cv2.INTER_LINEAR)
+    out.a = cv2.warpPerspective(q.a[:ch, :cw] if q.a.shape[0] >= ch else q.a, M, (W, H), flags=cv2.INTER_LINEAR)
+    return out
 
 def with_fg(sd, *planes):
     d = dict(sd); d["front"] = list(sd["front"]) + [(q, {}) for q in planes]; return d
@@ -429,7 +472,7 @@ shot7 = simple_shot(B7, [("base", None, (), 0)], drift=(0, -5), blink_at=(678,),
 FA8 = dict(hx=330, hy=620, r=190, yaw=30)
 
 def s8_build(bow=False):
-    s = with_fg(plate("pass", "CAIRN_LOW", "afternoon_warm", dy=200), C.grass_fg(1130, seed=8, cool=.5))
+    s = with_fg(plate("pass", "CAIRN_NEAR", "afternoon_warm"), C.grass_fg(1250, seed=8, cool=.5, dark=.55))
     cx, cy = s.get("pts", {}).get("cairn", (805, 831))
     top = (cx - 40, cy - 5)                    # A's 'cairn' point is the heap's top: the hand sets the stone there
     def farmer(p):
@@ -772,7 +815,7 @@ def s47_build(turn=0.0, blink=False):
         b = GB47; rb = b["r"]
         sp = HS(eyes="happy" if turn > .5 else "open", brows="calm", mouth="smile", look=lerp2((.3, .4), (.7, 0), turn))
         return MC.boy(p, b["hx"], b["hy"], rb, yaw=lerp(b["yaw"], 70, turn), pitch=lerp(8, 0, turn), spec=sp, L=s["fig_L"],
-                      rd=s["rd"](b["hx"], b["hy"])[:2], rim=s["rim"], age="grown", bottom=U.chest_up(b["hy"], rb),
+                      rd=s["rd"](b["hx"], b["hy"])[:2], rim=s["rim"], age="grown", legs="cross",
                       arms=[dict(sh="near", hand=(b["hx"] + 1.2 * rb, b["hy"] + 2.6 * rb), hr=.3 * rb, bend=.2)])
     def old(p):
         def jp(p_): jup(p_, jx, jy, 1.9 * r, -6, s, state=MC.jupan_state(12, 12, 0))
@@ -798,7 +841,7 @@ def shot47(c, f, st):
 
 
 # ====================================================================================== 48: the seasons over the pass, he looks up at it
-OM48 = dict(hx=380, hy=700, r=150, yaw=128)
+OM48 = dict(hx=380, hy=700, r=150, yaw=120)
 SEASONS = [("summer", "day_soft"), ("autumn", "autumn"), ("winter", "winter"), ("spring", "spring")]
 
 def s48_build(tod):
@@ -810,7 +853,7 @@ def s48_build(tod):
                     health="strong", age="later", clothes="later", bottom=U.chest_up(g["hy"], r), stick=(sx, g["hy"] + 1.6 * r, sx + .1 * r, 2000),
                     arms=[dict(sh="near", hand=(sx, g["hy"] + 1.8 * r), hr=.3 * r, bend=.2)])
     po, _ = fig(old)
-    d = assemble(s, [po])
+    d = assemble(s, [po]); d["shade"] = (1440, 2000, (.4, .45, .6), .75)     # the near stream in shade: the band field and the darks
     return d
 
 B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="summer", median=38.0)
@@ -832,7 +875,7 @@ def BM48(n): return B48.item(n)
 OM49 = dict(hx=640, hy=640, r=165, yaw=-30)
 
 def s49_build(smile=0.0, blink=False):
-    s = plate("pass", "STONE_STAND", "dusk_years")
+    s = with_fg(plate("pass", "STONE_STAND", "dusk_years"), C.grass_fg(1330, seed=49, cool=.45, dark=.6))
     g = OM49; r = g["r"]
     def old(p):
         sx, sy = g["hx"] - .4 * r, g["hy"] + 1.8 * r
@@ -858,40 +901,57 @@ def shot49(c, f, st):
 
 
 # ====================================================================================== 50 / 51 / 57 / 58: his room (A's Room)
-ROOM_DRAWS_BED = False          # set True if A's Room().render draws the yo / quilt / begae itself (then I draw only the figure and the jupan)
+ROOM_DRAWS_BED = False          # A: the Room does not draw the yo / ibul / begae / soban: I draw them at its pts (floor_paint)
+MATW = MC.MAT
 
-def room(cam, tod, **opts):
-    return plate("room", cam, tod, **opts)
+def room(cam, tod, camk=None, **opts):
+    return plate("room", cam, tod, camk=camk, **opts)
 
-def door_glow(s, k, col="#cfe0ff"):
-    """the hanji door at the upper right: its own soft light, k 0..1 (the shot dims it in steps)"""
-    x, y = s.get("pts", {}).get("door", (880, 420))
-    return [(x, y, 520, col, .55 * k, 1.6)] if k > 0 else []
+def bed_floor(s, quilt="on", jupan=None, flat=0.0, soban=False):
+    """the yo + begae, the quilt (on | folded | thrown) and optionally the jupan lying on the quilt, painted flat on the floor"""
+    x, zh, zf, w = MATW["x"], MATW["z_head"], MATW["z_feet"], MATW["w"]
+    def draw(p, T, sc):
+        L = s["fig_L"]
+        cx, cy = T(x, (zh + zf) / 2 + .1)
+        if quilt != "quilt": MC.mat(p, cx, cy, w * sc, (zh - zf + .25) * sc, 0, L, (0, -1), view="top")
+        if quilt in ("on", "quilt"):
+            qx, qy = T(x, (1.75 + zf) / 2)
+            qm = MC.quilt(p, qx, qy, w * 1.12 * sc, (1.75 - zf + .1) * sc, 0, L, (0, -1), view="top", flat=flat)
+            if qm is not None:                      # the padding's soft lumps and a few long folds (the flat gate on a big quilt)
+                C.tex(p, None, amp=.12, scale=60, seed=50)
+                MC.folds(p, qm.full(), [[(qx - .3 * sc, qy - .5 * sc), (qx - .1 * sc, qy + .4 * sc)], [(qx + .25 * sc, qy - .3 * sc), (qx + .3 * sc, qy + .5 * sc)],
+                                [(qx - .4 * sc, qy + .2 * sc), (qx + .1 * sc, qy + .7 * sc)]], w=.05 * sc, dark="#8a4a2a", lit="#ffb070", a=.45, blur=6)
+        elif quilt == "folded":
+            qx, qy = T(x, zf + .32); MC.quilt(p, qx, qy, w * 1.08 * sc, .62 * sc, 0, L, (0, -1), view="top", flat=.2, wrinkle=.9)
+        elif quilt == "thrown":
+            qx, qy = T(x + .55, .8); MC.quilt(p, qx, qy, w * 1.0 * sc, 1.0 * sc, 24, L, (0, -1), view="top", flat=.3, wrinkle=1.0)
+        if jupan is not None:
+            jx, jy = T(x, zf + .38); MC.jupan(p, jx, jy, .42 * sc, 90, L, (0, -1), state=MC.jupan_state(*jupan))
+        if soban:
+            sx, sy = T(.55, 2.0); MC.soban(p, sx, sy, .5 * sc, L, (0, -1), view=1.0, bowl=False)
+    return floor_paint(s, draw, x - .75, x + 1.15, zf - .15, zh + .25)
 
-def bed_top(p, s, x, y, w, h, ang, quilt="on", flat=0.0):
-    if ROOM_DRAWS_BED: return
-    MC.mat(p, x, y, w, h, ang, s["fig_L"], (0, -1), view="top")
-    if quilt == "on": MC.quilt(p, x + 40, y + .12 * h, w * 1.02, h * .62, ang, s["fig_L"], (0, -1), view="top", flat=flat)
-    elif quilt == "folded": MC.quilt(p, x, y + .3 * h, w * 1.04, h * .34, ang, s["fig_L"], (0, -1), view="top", flat=.2, wrinkle=.9)
-    elif quilt == "thrown": MC.quilt(p, x + .35 * w, y + .25 * h, w * .9, h * .4, ang + 18, s["fig_L"], (0, -1), view="top", flat=.3, wrinkle=1.0)
+def head_r(s, z, x=None, m=.12):
+    """screen radius of a .12 m head lying on the mat at depth z"""
+    cam = make_cam("room", s["camname"][1], s.get("camk", {})); x = MATW["x"] if x is None else x
+    a, b = MC.Room.pt(cam, (x - m, .15, z)), MC.Room.pt(cam, (x + m, .15, z))
+    return max(40.0, math.hypot(b[0] - a[0], b[1] - a[1]) / 2)
 
-# ---- 50: the frail past self under the quilt; the door's light dies on 'crush'
-OM50 = dict(hx=420, hy=800, r=150, yaw=-34)
-
+# ---- 50: the frail past self under the quilt; the door's light dies
+CAM50 = ("AT", (-1.2, .95, 1.4), (.4, .3, 2.1), 800.0)   # my lens from the room's west side, slightly high: head at (352, 840), door at the upper right
 def s50_build(door_k=1.0):
-    s = room("DOOR_HALF", "dark_cool", door=0.0, quilt="on")
-    g = OM50; r = g["r"]
-    def bed(p):
-        bed_top(p, s, 600, 1180, 900, 1200, -24, "on", flat=.5)
+    s = room(CAM50, "dark_cool", camk=dict(cy=586.0), door=0.0, door_glow=("#cfe0ff", .9 * (.5 + .5 * door_k)))
+    hx, hy = s["pts"]["mat_head"]; hx += 30; hy -= 10; r = 128.0
+    cx, cy = s["pts"]["mat_chest"]
     def old(p):
         sp = HS(eyes="open", brows="sad", mouth="flat", look=(-.2, -.9), lid=.35)
-        return olds(p, g["hx"], g["hy"], r, g["yaw"], -40, sp, s, cheeks="drained", health="frail", clothes="bed", bottom=2.2, arms=[])
-    def top(p):                                    # the quilt over his chest, the jupan on it reading the countdown
-        if not ROOM_DRAWS_BED:
-            MC.quilt(p, 640, 1240, 960, 820, -24, s["fig_L"], (0, -1), view="top", flat=.5)
-        jup(p, 600, 1080, 1.7 * r, -24 + 90 - 90, s, state=MC.jupan_state(2, 10, 0))
-    pb, _ = fig(bed); po, _ = fig(old); pt, _ = fig(top)
-    d = assemble(s, [pb, po], top=[pt], extra_glow=door_glow(s, door_k))
+        return olds(p, hx, hy, r, -34, -40, sp, s, cheeks="drained", health="frail", clothes="bed", bottom=2.4, arms=[])
+    bed = bed_floor(s, "quilt", flat=.5)
+    def top(p):
+        jup(p, cx, cy - .1 * r, 1.6 * r, -18, s, state=MC.jupan_state(2, 10, 0))
+    under = bed_floor(s, None)                     # the yo and begae under him; the quilt over his body
+    po, _ = fig(old); pt, _ = fig(top)
+    d = assemble(s, [under, po], top=[bed, pt], extra_glow=[(260, 1780, 620, "#5a6c94", .35, 1.4)])   # the cool door light on the near floor
     d["shade"] = (1230, 1520, (.42, .48, .68), .7)                       # DARK COOL field for the red CRUSH
     return d
 
@@ -905,19 +965,16 @@ def shot50(c, f, st):
     CU.tags(c, st, f)
 
 # ---- 51: the door slides open; he stands in it, free
-OM51 = dict(hx=700, hy=560, r=160, yaw=122)
-
 def s51_build(door=.5):
-    s = room("DOOR_HALF", "door_bright", door=door, quilt="thrown")
-    g = OM51; r = g["r"]
-    def bed(p): bed_top(p, s, 420, 1300, 900, 1100, -24, "thrown")
+    s = room("DOOR_HALF", "door_bright", door=door)
+    g = dict(hx=800, hy=760, r=230, yaw=-105); r = g["r"]
     def old(p):
         sp = HS(eyes="open", brows="up", mouth="smile", look=(.6, -.3))
         return olds(p, g["hx"], g["hy"], r, g["yaw"], -6, sp, s, cheeks="returned", health="strong", clothes="bed", bottom=U.chest_up(g["hy"], r),
-                    arms=[dict(sh="near", hand=(g["hx"] - 1.0 * r, g["hy"] + 2.6 * r), hr=.3 * r, bend=.15)])
-    pb, _ = fig(bed); po, _ = fig(old)
-    d = assemble(s, [pb, po], extra_glow=[(g["hx"] + 80, g["hy"] - 120, 640, "#fff0c8", .35 * door, 1.6)])
-    d["L"]["glow"] = list(d["L"]["glow"]) + [(g["hx"] - 200, g["hy"] + 200, 500, "#ffe0b0", .12, 2.0)]   # front fill from the room
+                    arms=[])
+    po, _ = fig(old)
+    d = assemble(s, [po], extra_glow=[(g["hx"] + 80, g["hy"] - 120, 640, "#fff0c8", .3 * door, 1.6)])
+    d["L"]["glow"] = list(d["L"]["glow"]) + [(g["hx"] - 220, g["hy"] + 220, 520, "#ffe0b0", .14, 2.0)]   # front fill from the room
     d["shade"] = (1200, 1560, (.36, .42, .6), .75)                       # the floor in COOL DARK shadow behind the red FREE
     return d
 
@@ -929,20 +986,18 @@ def shot51(c, f, st):
     CU.tags(c, st, f)
 
 # ---- 57: over his shoulder in the doorway: the empty mat, the jupan left on it
-OM57 = dict(hx=860, hy=600, r=190, yaw=-128)
+OM57 = dict(hx=860, hy=600, r=190, yaw=-122)
 
 def s57_build(down=0.0):
-    s = room("DOORWAY_OTS", "day_grey", quilt="folded")
+    s = room("DOORWAY_OTS", "day_grey")
     g = OM57; r = g["r"]
-    def bed(p):
-        bed_top(p, s, 420, 920, 620, 760, -10, "folded")
-        jup(p, 430, 900, 230, -10, s, state=MC.jupan_state(2, 10, 0))
+    bed = bed_floor(s, "folded", jupan=(2, 10, 0))
     def old(p):
         sp = HS(eyes="half" if down < .5 else "closed", brows="calm", mouth="flat", look=(-.6, lerp(.2, .8, down)), lid=lerp(.2, .5, down))
         return olds(p, g["hx"], g["hy"], r, g["yaw"], lerp(4, 22, down), sp, s, cheeks="returned", health="strong", age="later", clothes="later",
                     bottom=U.chest_up(g["hy"], r), arms=[])
-    pb, _ = fig(bed); po, _ = fig(old)
-    d = assemble(s, [pb, po]); d["shade"] = (1240, 1500, (.55, .58, .7), .55)
+    po, _ = fig(old)
+    d = assemble(s, [bed, po]); d["shade"] = (1240, 1500, (.55, .58, .7), .55)
     return d
 
 B57 = CU.ShotBake("s57", {"t%d" % i: (lambda i=i: s57_build(TS[i])) for i in range(5)}, ref="t0", median=34.0)
@@ -953,15 +1008,14 @@ def shot57(c, f, st):
 
 # ---- 58: the empty mat, straight down (no face: the lock's emptiness IS the picture)
 def s58_build(dim=0.0):
-    s = room("BED_TOPDOWN", "day_grey", quilt="folded")
+    s = room("BED_TOPDOWN", "day_grey")
+    bed = bed_floor(s, "folded", soban=True)
     cx, cy = MC.TOPDOWN_LOCK["chest_prop"]
-    def bed(p):
-        bed_top(p, s, 540, 900, 760, 1500, 0, "folded")
-        MC.soban(p, 960, 1050, 300, s["fig_L"], (0, -1), view=1.0, bowl=False)
-        jup(p, cx, cy, MC.TOPDOWN_LOCK["prop_w"] * 1080, 90, s, state=MC.jupan_state(2, 10, 0))
-    pb, _ = fig(bed)
-    d = assemble(s, [pb]); d["shade"] = (1240, 1500, (.55, .58, .7), .5)
-    if dim: d["L"] = dict(d["L"]); d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim
+    def jp(p): jup(p, cx, cy, MC.TOPDOWN_LOCK["prop_w"] * 1080, 90, s, state=MC.jupan_state(2, 10, 0))
+    pj, _ = fig(jp)
+    d = assemble(s, [bed, pj]); d["shade"] = (1240, 1500, (.55, .58, .7), .5)
+    d["L"] = dict(d["L"])
+    if dim: d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim
     d["L"]["motes"] = dict(box=(100, 300, 980, 1200), n=40, seed=58, col="#fff4dc")
     return d
 

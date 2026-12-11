@@ -25,6 +25,8 @@ CHANGES (newest last):
                        Room.cam(name) for ROOM_CAMS, Room.cam_at, Room().render(cam, tod, door, door_glow, amb, lamp, pool, screen).
                        Answers to B1-B9, C1-C18: requests_to_A.md. Every figure returns anchors incl. mask (the plane's alpha after
                        it: draw each figure on its own plane) and takes head=False (body only).
+  A 2026-12-11 11:35   ADDITION: Pass().render(..., pine_green=False): True paints the pine crowns a fresher green with a lighter shade
+                       (default False = unchanged output).
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   old_man(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks='pink', health='well', age='now', clothes='outdoor', stains=0,
@@ -2358,8 +2360,8 @@ class Pass:
         return dirs, t, hit
 
     def render(self, cam, tod="afternoon_warm", cairn=True, village=True, pines=True, stone=True, sun=None, grass_k=1.0, shadow_band=None,
-               hill_shadow=None, season=None, blur=0.0, sky_k=1.0):
-        S = dict(PASS_SUN[tod]); self.S = S; self._village_on = village; self.grass_k = grass_k
+               hill_shadow=None, season=None, blur=0.0, sky_k=1.0, pine_green=False):
+        S = dict(PASS_SUN[tod]); self.S = S; self._village_on = village; self.grass_k = grass_k; self.pine_green = pine_green
         if sun is not None: S["sun"] = unit(np.array(sun, float))
         season = season or S.get("season")
         SUN = S["sun"]; e = cam.e
@@ -2608,6 +2610,7 @@ class Pass:
                 pl.flat(ellipse(q[0], q[1], w0 * .3, w0 * .15), _sh(trunk, .35), alpha=.6, clip=tm.full())
         # branches + needle pads (flat, layered) or the persimmon's round crown with orange fruit
         green = mix(PAL["pine_needle"], self.S["haze"], .05)
+        if getattr(self, "pine_green", False): green = mix(mix(PAL["pine_needle"], "#4f8a46", .45), self.S["haze"], .05)
         if persimmon: green = mix("#5a6a2a", "#8a5a2a", .5 if self.S.get("season") == "autumn" else .1)
         npads = 7 if not persimmon else 5
         for j in range(npads):     # an umbrella crown: a few broad needle clouds clustered high, the widest lowest, one on top
@@ -2625,7 +2628,8 @@ class Pass:
                 k_ = r_.uniform(.78, 1.08) if math.sin(a_) < .2 else .95
                 q.append((c[0] + rx * k_ * math.cos(a_), c[1] - ry * k_ * max(-.55, math.sin(a_)) * (1 if math.sin(a_) > 0 else .9)))
             shp = spline(q, t=.8)
-            m = form(pl, shp, green, light=Lc, shade=_sh(green, .6), core=.06, grad=.55, rim=mix(self.S["glow"], "#b8c870", .45), rim_dir=rd,
+            pg = getattr(self, "pine_green", False)
+            m = form(pl, shp, green, light=Lc, shade=_sh(green, .42 if pg else .6), core=.06, grad=.55, rim=mix(self.S["glow"], "#c8e078" if pg else "#b8c870", .4 if pg else .45), rim_dir=rd,
                      rim_px=max(1.2, ry * .1), ink=max(1, ry * .06), R=max(ry, 2))
             if rx > 8:
                 mf = m.full()

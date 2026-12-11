@@ -8,10 +8,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); BUILD = os.path.dirname(os.pa
 sys.path.insert(0, BUILD); argv = sys.argv[1:]; sys.argv = ["x"]
 import numpy as np, skia, shots_B as S, timeline as T
 
-SPANS = {13: (1232, 1323), 14: (1323, 1416), 15: (1416, 1501), 16: (1501, 1573), 17: (1573, 1703), 18: (1703, 1794), 19: (1794, 1895),
-         20: (1895, 1963), 21: (1963, 2072), 22: (2072, 2220), 23: (2220, 2348), 24: (2348, 2445), 25: (2445, 2525), 27: (2629, 2727),
-         28: (2727, 2797), 29: (2797, 2872), 30: (2872, 3010), 31: (3010, 3097), 32: (3097, 3176), 33: (3176, 3255), 34: (3255, 3348),
-         35: (3348, 3430), 36: (3430, 3489), 37: (3489, 3580)}
+import json
+_sl = json.load(open(os.path.join(os.path.dirname(BUILD), "shotlist_full.json"), encoding="utf-8"))
+SPANS = {int(x["id"]): (int(x["f0"]), int(x["f1"])) for x in (_sl["shots"] if isinstance(_sl, dict) else _sl)
+         if str(x.get("id")).isdigit() and int(x["id"]) in S.SPEC}
 _orig = S.shot_states
 def keyed(sid):
     st_ = _orig(sid)

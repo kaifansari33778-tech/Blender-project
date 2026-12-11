@@ -2,3 +2,13 @@
 46:m0 32.2s gate 0.008 blacks (2.2, [5.0, 4.0, 4.0], 1.0) cal [0.05, 1.20226031230329]
 46:s1 23.6s gate 0.008 blacks (2.2, [5.0, 4.0, 3.0], 2.0) cal [0.05, 1.20226031230329]
 47:t0 27.1s gate 0.012 blacks (2.6, [12.0, 12.0, 11.0], 1.0) cal [0.05, 0.9306205526667567]
+48:autumn 43.0s gate 0.015 blacks (13.4, [31.0, 25.0, 20.0], 11.0) cal [0.05, 1.667179960926404]
+49:t0 26.8s gate 0.149 blacks (0.0, [14.0, 13.0, 13.0], 1.0) cal [0.05, 0.789251906796211]
+plate stand-in: room DOOR_HALF dark_cool TypeError("Room.render() got an unexpected keyword argument 'quilt'")
+50:d0 15.6s gate 0.016 blacks (0.0, [12.0, 12.0, 12.0], 0.0) cal [0.05, 1.8]
+plate stand-in: room DOOR_HALF door_bright TypeError("Room.render() got an unexpected keyword argument 'quilt'")
+51:o4 10.1s gate 0.020 blacks (0.0, [14.0, 13.0, 12.0], 2.0) cal [0.05, 1.8]
+plate stand-in: room DOORWAY_OTS day_grey TypeError("Room.render() got an unexpected keyword argument 'quilt'")
+57:t0 8.4s gate 0.012 blacks (5.6, [12.0, 12.0, 12.0], 0.0) cal [0.05, 1.8]
+plate stand-in: room BED_TOPDOWN day_grey TypeError("Room.render() got an unexpected keyword argument 'quilt'")
+58:lit 6.5s gate 0.011 blacks (0.1, [9.0, 10.0, 10.0], 1.0) cal [0.05, 1.8]
