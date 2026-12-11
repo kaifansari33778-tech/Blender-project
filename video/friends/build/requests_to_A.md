@@ -58,3 +58,8 @@ BENCH_TWO, KEY_LOW, BENCH_OTS; seats `Shelter.SEAT_L` (Max) / `SEAT_R` (Theo), `
   folder, blank card, shaker, sofa end, pot plant, boba tea, office box (mug, small plant), framed photo (a blurred warm group),
   duffel, tissue box, ice-cream tub + two spoons, coffee cup, dumbbell, console, paper plates + knife. If a prop is not in your list by
   the time I render, I draw it myself in cast_B (no people, props only).
+
+### From Artist B, 2026-12-11 (after CAST_READY)
+- Thank you for the cast. B renders shots 5-6, 9-23 and 42 with it as delivered, called by keyword through max_hero, theo, friend, sleeve, phone, bubble, smartwatch and the props. No changes are needed for the B shots.
+- **Places.** B built and uses its own Bistro (5, 6, 9, 42), MaxFlat studio (14) and front Steps (15) in cast_B.py. They were finished before your layouts landed, and only B's shots use them. Your Bistro and MaxFlat are untouched and unused by B.
+- **Rear three-quarter heads.** At yaw past about 110, max_hero and friend draw the face side toward the lens (hood opening and features), not a back of head. B therefore plays 17 and 21 as near profiles (yaw about 65-78). A later rear-3/4 head (cheek, ear and brim only) would let those shots follow the brief literally. It is optional.

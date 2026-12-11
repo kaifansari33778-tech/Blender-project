@@ -446,8 +446,11 @@ def car_high(seed=34):
     fabric(cab, spline([(520, 560), (1140, 520), (1140, 1990), (500, 1990)], t=.3), "#4a4650", seed=seed + 4)
     cab.ink(spline([(520, 560), (1140, 520), (1140, 1990), (500, 1990)], t=.3), 9, INK)
     con = spline([(330, 900), (520, 890), (560, 1990), (300, 1990)], t=.3)
-    form(front, con, "#2a2830", shade="#121016", light=(.2, -.6, .7), core=.0, grad=.7, rim="#eef4ff", rim_dir=(0, -1, 0), rim_px=5, ink=9, ink_col=INK)
-    tex(front, fullm(con), amp=.1, scale=30, seed=seed + 5)
+    form(front, con, "#46444e", shade="#1e1c24", light=(.2, -.6, .7), core=.0, grad=.7, rim="#eef4ff", rim_dir=(0, -1, 0), rim_px=5, ink=9, ink_col=INK)
+    cm_ = fullm(con); tex(front, cm_, amp=.22, scale=18, seed=seed + 5)
+    for j in range(12): front.stroke([(320 + j * 2, 1120 + j * 70), (540 + j * 2, 1110 + j * 70)], 4, 4, ["#6a6874", "#141218"][j % 2], alpha=.5, clip=cm_, taper=(0, 0))
+    form(front, spline([(350, 1250), (500, 1244), (512, 1420), (346, 1428)], t=.4), "#5a5862", shade="#24222a", light=(.2, -.6, .7), core=.05,
+         rim="#eef4ff", rim_dir=(0, -1, 0), rim_px=4, ink=7, ink_col=INK)                    # the handbrake boot
     form(front, ellipse(430, 1060, 60, 40), "#16141a", shade="#08070a", light=(0, -.6, .8), core=.2, ink=6, ink_col=INK)      # a cup holder
     front.multiply(rect(-60, 1220, 1140, 1990), (.5, .5, .6), alpha=.55, blur=40)
     src = (540, 120)
@@ -499,8 +502,9 @@ def theo_lamp(seed=30):
     tex(couch, fullm(arm), amp=.12, scale=30, seed=seed + 5)
     for k in range(3): couch.stroke([(60 + k * 60, 930), (70 + k * 60, 1480)], 4, 4, cgs, alpha=.35, clip=fullm(arm), taper=(.2, .2))
     seat = rect(-60, 1180, 1140, 1990); sm = fullm(seat)
-    couch.grad(seat, [(0, mix(cg, "#000000", .35)), (1, mix(cg, "#000000", .7))], (0, 1180), (0, 1990))
-    tex(couch, sm, amp=.12, scale=40, seed=seed + 6)
+    couch.grad(seat, [(0, mix(cg, "#000000", .25)), (1, mix(cg, "#000000", .5))], (0, 1180), (0, 1990))
+    tex(couch, sm, amp=.22, scale=26, seed=seed + 6)
+    strokes(couch, sm, (-60, 1200, 1140, 1980), 70, (40, 140), (3, 6), (mix(cg, "#ffffff", .15), "#0e1410"), ang=(-.4, .4), a=(.25, .5), seed=seed + 8)
     for k in range(5): couch.stroke([(-60, 1300 + k * 130), (1140, 1290 + k * 130)], 4, 4, "#0e1410", alpha=.3, clip=sm, taper=(0, 0))
     src = LAMP
     L = light_dict(glow=[(LAMP[0], LAMP[1], 760, "#ffb860", .55, 1.5), (LAMP[0], LAMP[1], 260, "#ffe0a8", .5, 2.0), (180, 480, 380, "#8aa0d0", .2, 1.8)],

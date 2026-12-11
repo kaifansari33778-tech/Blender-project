@@ -480,7 +480,7 @@ register(17, _s17_build, [("a", {}), ("a_k", dict(blink=True)), ("t", dict(tap=T
 # night black-blue with soft flakes; the phone's top edge low right; ONE plain bubble "I'm not okay" eases up from the phone to rest at
 # (680, 560). The camera does not move. The band 1290-1440 holds the dark night and his dark jacket (red OKAY 1609-1674).
 # ============================================================================================================================
-S18_HEAD = (420, 720, 165); S18_PH = (735, 1125, 140); S18_BUB = (690, 560, 420)
+S18_HEAD = (420, 720, 165); S18_PH = (735, 1060, 120); S18_BUB = (690, 560, 420)
 S18_L = (.2, .85, .5); S18_RD = (.6, .8, 0)
 def _s18_build(blink=None, part="all"):
     lens = SH.cam("FACE_GLOW")
@@ -506,6 +506,7 @@ def _s18_build(blink=None, part="all"):
     Lp["glow"].append((px, py - pw * .6, pw * 1.6, (.62, .76, 1.0), .55))
     _log("box", px - pw * .5, py - pw, px + pw * .5, py + pw)
     bub = Plane()
+    if part != "nobub": del _KEYS[:]
     bx, by, bw = S18_BUB
     FC.bubble(bub, bx, by, bw, L=(.1, .6, .8), rd=S18_RD, kind="plain", tail=-1)
     _log("box", bx - bw / 2, by - bw * .2, bx + bw / 2, by + bw * .2)
@@ -556,7 +557,7 @@ def _s5_build(blink=None):
     back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S5_HEAD), k=.9, table_tag="front")
     fig = Plane(); fig.ink_k = 1.05
     for kind, P, yaw in sorted(S5_SIX, key=lambda t: -abs(t[1][0])):
-        six_at(fig, BI, lens, kind, P, yaw, S5_L, S5_RD, 5, pose="stand")
+        six_at(fig, BI, lens, kind, P, yaw, S5_L, S5_RD, 5, pose="hold")      # hands on the table edge, behind the cloth
     hx, hy = S5_LENS["xy"]; r = S5_LENS["r"]
     sp = spec(eyes="closed" if blink else "happy", mouth="talk", brows="up", look=(.2, 0))
     MAXF(fig, hx, hy, r, -12, -2, sp, S5_L, S5_RD, 5, pose="wide", bottom=CU(hy, r))
@@ -576,7 +577,7 @@ S6_HEAD = (0.0, 1.03, 2.55); S6_LENS = dict(xy=(540, 620), r=150, yaw=0, pitch=-
 S6_L = (-.2, -.6, .75); S6_RD = (.8, -.5, 0)
 S6_SIX = (("gym", (-.95, 1.06, 2.64), 24), ("selfie", (-.64, 1.0, 2.58), 18), ("suit", (-.34, 1.03, 2.66), 12),
           ("beats", (.95, 1.04, 2.64), -24), ("gamer", (.64, .99, 2.58), -18), ("boba", (.34, 1.02, 2.66), -12))
-S6_FOLD = (.22, .63, 2.04)
+S6_FOLD = (0.0, .63, 2.25)
 def _s6_dodge(kind, fig, x, y, r, yaw, sid):
     L, rd = S6_L, S6_RD; cu = CU(y, r)
     if kind == "gym":
@@ -606,7 +607,7 @@ def _s6_build(blink=None, dodge=False, folder="none"):
     for kind, P, yaw in sorted(S6_SIX, key=lambda t: -abs(t[1][0])):
         x, y, r = BI.head_at(lens, P)
         if dodge: _s6_dodge(kind, fig, x, y, r, yaw, 6)
-        else: SIXF(kind, fig, x, y, r, yaw, -10, spec(**LAUGH), S6_L, S6_RD, 6, pose="stand", bottom=CU(y, r))
+        else: SIXF(kind, fig, x, y, r, yaw, -10, spec(**LAUGH), S6_L, S6_RD, 6, pose="hold", bottom=CU(y, r))
     hx, hy = S6_LENS["xy"]; r = S6_LENS["r"]
     sp = spec(eyes="closed" if blink else "happy", mouth="smile", brows="up")
     card = FC.prop_hold("blank_card", 0, -r * .35, r * .8)
@@ -617,7 +618,8 @@ def _s6_build(blink=None, dodge=False, folder="none"):
     fx, fy = lens.pt(S6_FOLD); fs = lens.rad(S6_FOLD, .16) * 1.2
     if folder == "landed":
         FC.bill_folder(front, fx, fy, fs, ang=-6, L=S6_L, rd=S6_RD)
-    elif folder == "hand":     # the waiter's dark sleeve from the top edge, the folder in his ball hand (a sprite, moved per frame)
+    elif folder == "hand":     # the waiter's dark sleeve (a sprite job: only its own keys)
+        del _KEYS[:]     # the folder rides in from the top edge in his ball hand (moved per frame)
         hx2, hy2 = fx + fs * .2, fy - fs * .1
         FC.sleeve(fp, (fx + fs * .25, -420), (hx2, hy2 - fs * .3), S6_L, S6_RD, fs * .22, w=fs * .3, bend=0.02, col="#2a2a34", shade="#14141c",
                   hold=lambda p_, h_: FC.bill_folder(p_, fx, fy, fs, ang=-6, L=S6_L, rd=S6_RD))
@@ -670,7 +672,8 @@ def _s9_build(candle=0.0, blink_theo=None, part="bg", blink=None):
     SIXF("selfie", fig, hx, hy, r, 30, -2, spec(eyes="wide", mouth="o", brows="raised", look=(.6, 0)), S9_L, S9_RD, 9, arms=arms, bottom=CU(hy, r))
     if candle > 0:   # the candle glow on the faces (from the cake at the right)
         fig.add(ellipse(hx + r * .6, hy + r * .3, r * 1.6, r * 1.8), PAL["candle"], alpha=.3 * candle, blur=r * .5, clip=fig.a)
-    # Max carrying the lit cake (a sprite that slides in)
+    # Max carrying the lit cake (a sprite that slides in; its job keeps only his keys)
+    if part != "bg": del _KEYS[:]
     mxh, myh, mr = S9_MAX
     ck = lambda p_, h_: FC.cake(p_, mxh - mr * .35, myh + mr * 2.85, mr * 1.9, L=S9_L, rd=S9_RD, lit=True, candles=5)
     marms = [dict(sh="near", hand=(mxh + r * .45, myh + mr * 2.7), hr=mr * .3, bend=.2, front=True),
@@ -703,7 +706,7 @@ register(9, _s9_build, None, pick=_s9_pick, draw=_s9_draw, median=40, drift=(-.3
 # 42 CAKE_REVERSE LOW: the birthday from the other side of the table, low across the cake: Max behind it, cheeks puffed, blowing;
 # the six round it in party hats laughing; on 'fun' the candles go out (a 4 f light change) and all six cheer on the same frame
 # ============================================================================================================================
-S42_HEAD = (0.0, 1.0, 1.45); S42_LENS = dict(xy=(540, 760), r=150, yaw=180, pitch=2, f=1300.0)
+S42_HEAD = (0.0, 1.0, 1.45); S42_LENS = dict(xy=(540, 640), r=150, yaw=180, pitch=2, f=1300.0)
 S42_L = (.3, -.45, .85); S42_RD = (-.8, -.5, 0)
 S42_SIX = (("gym", (.98, 1.06, 1.55), -24), ("selfie", (.64, 1.0, 1.4), -18), ("suit", (.35, 1.04, 1.6), -12),
            ("beats", (-.98, 1.05, 1.55), 24), ("gamer", (-.64, .98, 1.4), 18), ("boba", (-.35, 1.03, 1.6), 12))
@@ -717,7 +720,7 @@ def _s42_build(out=False, cheer=False, blink=None):
         if cheer:
             SIXF(kind, fig, x, y, r, yaw, 0, spec(eyes="happy", mouth="laugh", brows="up"), S42_L, S42_RD, 42, pose="cheer", hat=True, bottom=CU(y, r))
         else:
-            SIXF(kind, fig, x, y, r, yaw, 0, spec(**LAUGH), S42_L, S42_RD, 42, pose="stand", hat=True, bottom=CU(y, r))
+            SIXF(kind, fig, x, y, r, yaw, 0, spec(**LAUGH), S42_L, S42_RD, 42, pose="hold", hat=True, bottom=CU(y, r))
     hx, hy = S42_LENS["xy"]; r = S42_LENS["r"]
     sp = spec(eyes="closed", mouth="o" if not out else "smile", brows="up") if not blink else spec(eyes="closed", mouth="o", brows="up")
     MAXF(fig, hx, hy, r, 0, 0, sp, S42_L, S42_RD, 42, pose="stand", bottom=CU(hy, r))
@@ -760,7 +763,9 @@ def _s12_build(tod="dusk_warm", blink=None):
     hx, hy = S12_LENS["xy"]; r = S12_LENS["r"]
     cup = FC.prop_hold("coffee_cup", 0, -r * .35, r * .8)
     sp = spec(eyes="closed" if blink else "half", look=(-1, 0), mouth="flat", brows="calm", lid=.35)
-    MAXF(fig, hx, hy, r, -78, -2, sp, S12_L, S12_RD, 12, pose="mug", holds=(cup, None), bottom=CU(hy, r))
+    arms = [dict(sh="near", hand=(hx - r * .75, hy + r * 2.15), hr=r * .3, bend=.45, front=True, hold=cup),
+            dict(sh="far", hand=(hx - r * .45, hy + r * 2.35), hr=r * .3, bend=.3, front=True)]     # both hands round the cup
+    MAXF(fig, hx, hy, r, -78, -2, sp, S12_L, S12_RD, 12, arms=arms, bottom=CU(hy, r))
     if tod != "dusk_warm": fig.multiply(box_(0, 0, W, H), (.86, .9, 1.0), clip=fig.a)
     else: fig.add(ellipse(hx - r * 1.2, hy, r * 2, r * 3), "#ffc890", alpha=.12, blur=r * .6, clip=fig.a)
     return finish_planes(back, [fig], Lp, front)
@@ -786,7 +791,7 @@ register(12, _s12_build, [("w", {}), ("w_k", dict(blink=True)), ("b", dict(tod="
 # chest; behind him the door swings half (1220) and shut (1226) as latched drawings; the lobby's warm light goes out after
 # ============================================================================================================================
 OD = B.OfficeDoor()
-S13_LENS = dict(xy=(540, 700), r=165, yaw=-6, pitch=10, f=1300.0)
+S13_LENS = dict(xy=(540, 630), r=160, yaw=-6, pitch=10, f=1300.0)
 S13_L = (-.3, -.5, .8); S13_RD = (.8, -.5, 0)
 def _s13_build(door=1.0, tod="lobby_on", blink=None):
     lens = LENS(OD, OD.MAX_HEAD, S13_LENS)
@@ -874,7 +879,7 @@ def _s15_build(door=0.0, tod="hall_on", blink=None):
     fig = Plane(); fig.ink_k = 1.1
     hx, hy = cm["xy"]; r = cm["r"]
     arms = [dict(sh="near", hand=(hx + r * 1.0, hy + r * 1.7), hr=r * .3, bend=.35, front=True),
-            dict(sh="far", hand=(hx - r * 1.2, hy + r * 3.6), hr=r * .3, bend=-.1, front=False)]
+            dict(sh="far", hand=(hx - r * 1.1, hy + r * 2.9), hr=r * .3, bend=-.1, front=False)]
     sp = spec(eyes="closed" if blink else "half", look=(.2, .4), mouth="flat", brows="sad", lid=.45)
     MAXF(fig, hx, hy, r, -26, 6, sp, S15_L, S15_RD, 15, hood=True, arms=arms, bottom=CU(hy, r), snow=.5)
     FC.duffel(fig, hx + r * 1.55, hy + r * 2.4, r * 1.6, L=S15_L, rd=S15_RD)
@@ -910,14 +915,14 @@ def _s10_build(heave=False, regrip=False, blink=None):
     back, front, Lp, res = set_render(SW, lens, "warm", focus=lens.depth(cm["head"]), k=.8)
     fig = Plane(); fig.ink_k = 1.1
     # BOBA on the landing, small, the pot plant in his arms, looking back down
-    bx, by, br = 250, 300, 78
+    bx, by, br = 230, 330, 74
     SIXF("boba", fig, bx, by, br, 20, 14, spec(eyes="open", mouth="smile", look=(.3, .6)), S10_L, S10_RD, 10, pose="carry",
-         holds=(FC.prop_hold("pot_plant", -br * .9, br * .2, br * 1.6), None), prop=False, bottom=4.5)
+         holds=(FC.prop_hold("pot_plant", -br * .9, br * .2, br * 1.6), None), prop=False, legs="stand", ground=by + br * 6.6)
     hx, hy = cm["xy"]; r = cm["r"]
     if heave: hy -= 4
     # the sofa's centre line from his near shoulder up the stair to the top edge; half width .62 r
     P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([1060.0, -200.0])
-    dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]]) * r * .62
+    dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]]) * r * .95
     lo = P0 - nv - dv * r * .5          # the underside near him (his hands push up on it)
     h1 = tuple(lo + dv * r * .15 - nv * .05); h2 = tuple(lo + dv * r * .95 - nv * .05)
     arms = [dict(sh="near", hand=h2, hr=r * .32, bend=-.35, front=False), dict(sh="far", hand=h1, hr=r * .32, bend=.35, front=False)]
@@ -931,8 +936,9 @@ def _s10_build(heave=False, regrip=False, blink=None):
     sofa(fig, pts, S10_L, S10_RD)
     for (x_, y_) in (h1, h2):
         form(fig, ellipse(x_, y_, r * .32, r * .32), "#f6f1ea", light=S10_L, ink=12, R=r * .32, rim=FC.RIM, rim_dir=S10_RD, rim_px=5)
-    th = (880, 70) if not regrip else (930, 15)
-    FC.sleeve(fig, (1000, -320), th, S10_L, S10_RD, r * .3, col=PAL["theo_green"], shade=mix(PAL["theo_green"], "#0a140e", .5), bend=.15)
+    tt_ = P0 + (P1 - P0) * .62 + nv * 1.02
+    th = tuple(tt_) if not regrip else tuple(tt_ + dv * r * .45)
+    FC.sleeve(fig, (th[0] + 260, -260), th, S10_L, S10_RD, r * .3, col=PAL["theo_green"], shade=mix(PAL["theo_green"], "#0a140e", .5), bend=.15)
     form(fig, ellipse(th[0], th[1], r * .3, r * .3), "#f6f1ea", light=S10_L, ink=12, R=r * .3)
     _log("disc", th[0], th[1], r * .3)
     return finish_planes(back, [fig], Lp, front)
@@ -972,7 +978,8 @@ def _s11_build(blink=None, part="all"):
          arms=arms, bottom=4.3)
     lap(fig, hx, hy, r, 30, S11_L, S11_RD, hip_y=3.55, knee_y=4.5, spread=.7, foot_y=5.9)
     # Theo's sleeve and ball hand with the tissue box, from the left edge (a sprite pushed in)
-    tb = (150, 1170)
+    if part != "nohand": del _KEYS[:]
+    tb = (170, 1090)
     FC.sleeve(th, (-300, 1260), (tb[0] - 40, tb[1] + 40), S11_L, S11_RD, 44, col=PAL["theo_green"], shade=mix(PAL["theo_green"], "#0a140e", .5), bend=-.1)
     FC.tissue_box(th, tb[0] + 30, tb[1], 170, L=S11_L, rd=S11_RD)
     form(th, ellipse(tb[0] - 40, tb[1] + 40, 44, 44), "#f6f1ea", light=S11_L, ink=12, R=44)
@@ -987,6 +994,245 @@ def _s11_draw(c, f, st, S, name):
 
 register(11, _s11_build, None, pick=blink_pick("max"), draw=_s11_draw, median=30, drift=(0.0, -.3),
          jobs=[(dict(part="nohand"), {"a": "full"}), (dict(part="nohand", blink=True), {"a_k": "full"}), (dict(), {"tb": ("fig1", None, ())})])
+
+# ============================================================================================================================
+# 19 SUIT_DESK: SUIT at his desk late, mid-call on his earbud (a hand at it), the far wrist up with the watch; the watch lights (1742)
+# and a small blank glance icon floats up from it; his eyes flick down to it (pupil) and back to the call
+# ============================================================================================================================
+S19_LENS = dict(xy=(560, 700), r=170, yaw=96, pitch=-4, f=1300.0)
+S19_L = (-.45, -.4, .8); S19_RD = (.8, -.5, 0)
+S19_WATCH = None
+def _s19_build(watch=0.0, down=False, blink=None, part="all"):
+    lens = LENS(OF, OF.SUIT_HEAD, S19_LENS)
+    back, front, Lp, res = set_render(OF, lens, "night", focus=lens.depth(OF.SUIT_HEAD), k=1.0)
+    fig = Plane(); fig.ink_k = 1.1; ic = Plane()
+    hx, hy = S19_LENS["xy"]; r = S19_LENS["r"]
+    wx, wy = hx - r * .95, hy + r * 2.05
+    arms = [dict(sh="near", hand=(hx + r * .98, hy + r * .25), hr=r * .3, bend=.45, front=False),
+            dict(sh="far", hand=(wx, wy + r * .3), hr=r * .3, bend=-.35, front=True)]
+    look = (-.45, .85) if down else (.55, -.05)
+    sp = spec(eyes="half", lid=.93 if blink else .25, mouth="talk", brows="calm", look=look)
+    SIXF("suit", fig, hx, hy, r, 26, -2, sp, S19_L, S19_RD, 19, arms=arms, prop=False, bottom=CU(hy, r))
+    FC.smartwatch(fig, wx, wy, r * .3, L=S19_L, rd=S19_RD, glow=watch)
+    if watch > 0: Lp["glow"].append((wx, wy, 120, (.56, .85, 1.0), .45 * watch))
+    if part != "noicon": del _KEYS[:]
+    FC.bubble(ic, wx + 10, wy - r * 1.2, r * .55, L=S19_L, rd=S19_RD, kind="seen")
+    _log("box", wx - r * .4, wy - r * 1.6, wx + r * .5, wy - r * .8)
+    if part == "noicon": ic = Plane()
+    return finish_planes(back, [fig, ic], Lp, front)
+
+def _s19_pick(st, f):
+    u = light_val(st, "watch", f)
+    dn = chan(st, "suit", "pupil", f) >= .5
+    if dn: return "wd"
+    if u <= .002: return "a" + ("_k" if is_blink(st, "suit", f) else "")
+    return ("a", "w", u) if u < .998 else "w"
+
+def _s19_draw(c, f, st, S, name):
+    put_any(c, S, name)
+    if chan(st, "suit", "icon.on", f) >= .5:
+        u = chan(st, "suit", "icon.rise", f)
+        B.put(c, S["ic"], dy=90 * (1 - u), alpha=min(1.0, .35 + .65 * u))
+
+register(19, _s19_build, None, pick=_s19_pick, draw=_s19_draw, median=30, drift=(.3, 0.0),
+         jobs=[(dict(part="noicon"), {"a": "full"}), (dict(part="noicon", blink=True), {"a_k": "full"}), (dict(part="noicon", watch=1.0), {"w": "full"}),
+               (dict(part="noicon", watch=1.0, down=True), {"wd": "full"}), (dict(watch=1.0), {"ic": ("fig1", None, ())})])
+
+
+# ============================================================================================================================
+# 20 GAMER_ROOM HIGH: GAMER cross-legged in her violet-lit room, the console in both hands, headset ON; her phone lights on the floor
+# beside her; she glances at it (pupil) and on 1799 it is turned face down; back to the console
+# ============================================================================================================================
+S20_L = (.2, -.5, .8); S20_RD = (-.6, -.8, 0)
+def _s20_build(glance=False, down=False, blink=None):
+    cm = dict(B.GamerFlat.CAMS["GAMER_ROOM"]); lens = GF.cam("GAMER_ROOM")
+    back, front, Lp, res = set_render(GF, lens, "room", focus=lens.depth(cm["head"]), k=.8, phone=0.0 if down else 1.0)
+    fig = Plane(); fig.ink_k = 1.1
+    hx, hy = cm["xy"]; r = cm["r"]
+    con = lambda p_, h_: FC.console(p_, hx, hy + r * 2.55, r * 1.5, L=S20_L, rd=S20_RD, glow=.9)
+    arms = [dict(sh="near", hand=(hx + r * .72, hy + r * 2.6), hr=r * .3, bend=.2, front=True),
+            dict(sh="far", hand=(hx - r * .72, hy + r * 2.6), hr=r * .3, bend=-.2, front=True, hold=con)]
+    sp = spec(eyes="half", lid=.93 if blink else .3, mouth="flat", brows="angry" if not glance else "raised", look=(.9, .6) if glance else (0, .9))
+    SIXF("gamer", fig, hx, hy, r, -10, -32, sp, S20_L, S20_RD, 20, arms=arms, prop=False, bottom=4.3)
+    lap(fig, hx, hy, r, -10, S20_L, S20_RD, col="#2a2440", hip_y=3.55, knee_y=4.3, spread=1.05, foot_y=5.0, shoes=False)
+    fig.add(ellipse(hx, hy + r * .5, r * 1.2, r * 1.2), "#8a9aff", alpha=.18, blur=r * .4, clip=fig.a)   # the console glow on her face
+    px, py = hx + r * 2.15, hy + r * 3.3
+    FC.phone(fig, px, py, r * .5, ang=-70, L=S20_L, rd=S20_RD, face="down" if down else "up", glow=0.0 if down else 1.0)
+    if not down: Lp["glow"].append((px, py, 160, (.66, .78, 1.0), .55))
+    _log("box", px - r * .6, py - r * .6, px + r * .6, py + r * .6)
+    return finish_planes(back, [fig], Lp, front)
+
+def _s20_pick(st, f):
+    g = chan(st, "gamer", "pupil", f) >= .5; d = f >= swap_frame(st, "phone", "face_down", 1799)
+    return ("g" if g else "a") + ("d" if d else "") + ("_k" if is_blink(st, "gamer", f) else "")
+
+register(20, _s20_build, [("a", {}), ("g", dict(glance=True)), ("gd", dict(glance=True, down=True)), ("ad", dict(down=True)),
+                          ("ad_k", dict(down=True, blink=True)), ("a_k", dict(blink=True))], pick=_s20_pick, median=24, drift=(0.0, .3))
+
+
+# ============================================================================================================================
+# 21 MIRROR_OTS: past SELFIE's near shoulder (her cheek, eye and the bucket hat's brim big at the right) into her tall mirror, her face
+# in it (the reflection, front 3/4, pouting); one tap on the phone, a small heart floats up and fades; on 1911 she turns back to her
+# reflection (latched). (A's heads do not turn past 3/4: the near one is a profile, not a back.)
+# ============================================================================================================================
+MI = B.Mirror()
+S21_L = (-.3, -.45, .85); S21_RD = (.8, -.5, 0)
+def _s21_build(turn=False, tap=False, blink=None, part="all"):
+    lens = MI.cam("MIRROR_OTS")
+    back, front, Lp, res = set_render(MI, lens, "ring", focus=lens.depth((0, 1.45, 3.0)) * 1.8, k=1.0)
+    M = MI.MIRROR
+    corners = [lens.pt((M["x0"], M["y1"], M["z"])), lens.pt((M["x1"], M["y1"], M["z"])), lens.pt((M["x1"], M["y0"], M["z"])), lens.pt((M["x0"], M["y0"], M["z"]))]
+    mm = rast(poly(corners)).full() if hasattr(rast(poly(corners)), "full") else rast(poly(corners))
+    # the room in the mirror: the reflected lens, flipped
+    # (the reflected lens saw the mirror's own back: the room in the glass is the room in front of it, flipped, softened and cooled)
+    fb = back.rgb[:, ::-1]; fm = m_full = np.clip(mm, 0, 1)[:, ::-1][..., None]
+    room = np.asarray(B.mottle(W, H, "#9a84a8", 21, k=.16), np.float32)[..., :3]
+    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
+    room = room * (1.05 - .55 * yy)
+    ref = Plane(); ref.rgb = cv2.GaussianBlur(fb * (1 - fm) + room * fm, (0, 0), 4).astype(np.float32); ref.a = np.ones((H, W), np.float32)
+    for i in range(9):     # the fairy lights seen in the glass
+        x_ = corners[0][0] + 40 + i * (corners[1][0] - corners[0][0] - 80) / 8.0; y_ = corners[0][1] + 60 + 18 * math.sin(i * 1.3)
+        ref.add(ellipse(x_, y_, 9, 9), "#ffe8b0", alpha=.9, blur=4)
+    ref.rgb[:] = ref.rgb * np.float32([.86, .86, .94]) + np.float32([.03, .03, .05])
+    hx2, hy2, r2 = (corners[0][0] + corners[1][0]) / 2 + 10, corners[0][1] + 330, 120
+    sp2 = spec(eyes="half", lid=.93 if blink else .3, mouth="purse" if turn else "flat", brows="raised" if turn else "calm", look=(.3, -.1) if turn else (.6, .8))
+    SIXF("selfie", ref, hx2, hy2, r2, -25, -4, sp2, S21_L, S21_RD, 21, pose="phone", holds=(FC.prop_hold("ringlight_phone", 0, -r2 * .3, r2 * .55), None), bottom=CU(hy2, r2))
+    ref.multiply(box_(0, 0, W, H), (.82, .84, .9))
+    ref.add(box_(0, 0, W, H), "#c8d8ff", alpha=.05)
+    m_ = np.clip(mm, 0, 1).astype(np.float32)
+    back.rgb[:] = back.rgb * (1 - m_[..., None]) + ref.rgb * m_[..., None]
+    # the near SELFIE: a profile big at the right, the phone in her near hand low in front of her
+    fig = Plane(); fig.ink_k = 1.15
+    hx, hy, r = 900, 680, 230
+    ph = FC.prop_hold("ringlight_phone", 0, -r * .3, r * .5)
+    arms = [dict(sh="near", hand=(hx - r * .9, hy + r * 1.75 - (r * .1 if tap else 0)), hr=r * .3, bend=.3, front=True, hold=ph)]
+    sp = spec(eyes="half", lid=.93 if blink else .3, mouth="flat" if not turn else "purse", brows="calm", look=(-.6, .9) if not turn else (-1, -.1))
+    SIXF("selfie", fig, hx, hy, r, -74, -6 if not turn else 2, sp, S21_L, S21_RD, 21, arms=arms, bottom=CU(hy, r))
+    if part != "noheart": del _KEYS[:]
+    hp = Plane(); FC.bubble(hp, hx - r * 1.1, hy + r * .9, r * .45, L=S21_L, rd=S21_RD, kind="heart")
+    _log("box", hx - r * 1.4, hy + r * .5, hx - r * .8, hy + r * 1.3)
+    if part == "noheart": hp = Plane()
+    return finish_planes(back, [fig, hp], Lp, front)
+
+def _s21_pick(st, f):
+    if f >= swap_frame(st, "selfie", "mirror_turn_back", 1911): return "b"
+    if chan(st, "phone", "tap", f) >= .5: return "t"
+    return "a" + ("_k" if is_blink(st, "selfie", f) else "")
+
+def _s21_draw(c, f, st, S, name):
+    put_any(c, S, name)
+    al = chan(st, "phone", "heart.alpha", f)
+    if al > .01:
+        u = chan(st, "phone", "heart.rise", f)
+        B.put(c, S["hp"], dy=-260 * u, alpha=al)
+
+register(21, _s21_build, None, pick=_s21_pick, draw=_s21_draw, median=34, drift=(.3, 0.0),
+         jobs=[(dict(part="noheart"), {"a": "full"}), (dict(part="noheart", blink=True), {"a_k": "full"}), (dict(part="noheart", tap=True), {"t": "full"}),
+               (dict(part="noheart", turn=True), {"b": "full"}), (dict(), {"hp": ("fig1", None, ())})])
+
+
+# ============================================================================================================================
+# 22 GYM_CURL LOW: GYM mid-curl on a bench, eyes on his own arm (in the gym mirror), the phone in his other ball hand; one jab
+# ('wrote', eased: latched at its half) without a look
+# ============================================================================================================================
+GY = B.Gym()
+S22_L = (-.35, -.5, .8); S22_RD = (.8, -.5, 0)
+def dumbbell2d(p, x, y, s, ang, L, rd):
+    a = math.radians(ang); dx, dy = math.cos(a) * s * .5, math.sin(a) * s * .5
+    p.stroke([(x - dx, y - dy), (x + dx, y + dy)], s * .12, s * .12, col="#5a5e66")
+    for k in (-1, 1):
+        cx_, cy_ = x + k * dx, y + k * dy
+        form(p, D.taper_poly([(cx_ - math.cos(a) * s * .07, cy_ - math.sin(a) * s * .07), (cx_ + math.cos(a) * s * .07, cy_ + math.sin(a) * s * .07)], s * .42, s * .42, taper=(0, 0)),
+             "#2a2c32", light=L, ink=8, R=s * .1, rim=FC.RIM, rim_dir=rd, rim_px=4)
+
+def gym_figure(fig, hx, hy, r, L, rd, sid, jab=False, blink=None, pocket=False, eyes_on="arm"):
+    db = lambda p_, h_: dumbbell2d(p_, h_[0], h_[1], r * 1.2, 80, L, rd)
+    ph = (lambda p_, h_: FC.phone(p_, h_[0] - r * .05, h_[1] - r * .45, r * .36, ang=-15, L=L, rd=rd, face="up", glow=.8)) if not pocket else None
+    near = dict(sh="near", hand=(hx + r * 1.35, hy + r * .55), hr=r * .32, bend=-.9, front=True, hold=db)
+    far = dict(sh="far", hand=(hx - r * 1.05, hy + r * (2.7 if not jab else 2.35)) if not pocket else (hx - r * 1.2, hy + r * 3.6), hr=r * .3, bend=.2, front=True)
+    if ph: far["hold"] = ph
+    sp = spec(eyes="half", lid=.93 if blink else .15, mouth="smirk", brows="raised", look=(.9, -.1) if eyes_on == "arm" else (0, 0))
+    an = SIXF("gym", fig, hx, hy, r, 22, 4, sp, L, rd, sid, arms=[near, far], bottom=CU(hy, r))
+    if jab:   # the thumb-ball jab at the phone: the near... a small ball pokes the screen, two tick lines
+        jx, jy = hx - r * 1.05, hy + r * 1.95
+        form(fig, ellipse(jx + r * .12, jy, r * .2, r * .2), "#f6f1ea", light=L, ink=10, R=r * .2)
+        for i in (-1, 1): fig.stroke([(jx + r * .45, jy + i * r * .15), (jx + r * .7, jy + i * r * .28)], 7, 3)
+    return an
+
+def _s22_build(jab=False, blink=None):
+    cm = dict(B.Gym.CAMS["GYM_CURL"]); lens = GY.cam("GYM_CURL")
+    back, front, Lp, res = set_render(GY, lens, "gym", focus=lens.depth(cm["head"]), k=.9)
+    fig = Plane(); fig.ink_k = 1.1
+    hx, hy = cm["xy"]; r = cm["r"]
+    gym_figure(fig, hx, hy + 60, r + 20, S22_L, S22_RD, 22, jab=jab, blink=blink)
+    return finish_planes(back, [fig], Lp, front)
+
+def _s22_pick(st, f):
+    return ("j" if chan(st, "gym", "jab", f) >= .5 else "a") + ("_k" if is_blink(st, "gym", f) else "")
+
+register(22, _s22_build, [("a", {}), ("a_k", dict(blink=True)), ("j", dict(jab=True))], pick=_s22_pick, median=34, drift=(0.0, .3))
+
+# ============================================================================================================================
+# 23 SPLIT3 (G4): three stacked panels, 14 px ink gutters: top GYM curling at the gym, middle BEATS dancing eyes shut with her
+# headphones ON, bottom BOBA in a café with the straw in his mouth; each holds the phone low in one ball hand, eyes on their own thing.
+# On 'bro' (2062) all three JAB send on the same frame with the same drawing (the phone hand up, a thumb-ball poke, two ticks);
+# 2108 the phones go in the pocket. The bottom panel's face sits under the caption band (head centre y >= 1580).
+# ============================================================================================================================
+PANELS = ((0, 628), (642, 1278), (1292, 1920))
+S23_SETS = ((B.Gym(), "gym", (0.0, 1.6, 2.0), -4, 0), (B.Dance(), "club", (0.0, 1.6, 2.0), 4, 0), (B.Cafe(), "amber", (0.0, 1.25, 2.0), -4, -4))
+S23_Y = 292; S23_R = 112
+def jab_arm(x, y, r, side, L, rd, state):
+    """the shared phone arm of the three: 'low' (phone at the hip), 'jab' (phone up at chest, the thumb ball poking, ticks), 'pocket'"""
+    if state == "pocket":
+        return dict(sh="far", hand=(x + side * r * 1.25, y + r * 2.5), hr=r * .3, bend=.15 * side, front=False), None   # the hand at the hip pocket
+    hy_ = y + r * (2.45 if state == "low" else 1.95)
+    hx_ = x + side * r * (1.0 if state == "low" else .75)
+    ph = lambda p_, h_: FC.phone(p_, h_[0], h_[1] - r * .42, r * .34, ang=-12 * side, L=L, rd=rd, face="up", glow=.8)
+    return dict(sh="far", hand=(hx_, hy_), hr=r * .3, bend=.2 * side, front=True, hold=ph), (hx_, hy_ - r * .42)
+
+def jab_marks(p, px, py, r, side, L):
+    form(p, ellipse(px - side * r * .05, py - r * .12, r * .19, r * .19), "#f6f1ea", light=L, ink=10, R=r * .2)
+    for i in (-1, 1): p.stroke([(px - side * r * .42, py + i * r * .16 - r * .1), (px - side * r * .68, py + i * r * .3 - r * .1)], 7, 3)
+
+def _s23_build(state="low"):
+    back = Plane(); front = Plane(); fig = Plane(); fig.ink_k = 1.05; Lp = None
+    yy = np.arange(H)[:, None] * np.ones((1, W))
+    for i, ((S_, tod, head, yaw, pitch), (y0, y1)) in enumerate(zip(S23_SETS, PANELS)):
+        hy = y0 + S23_Y; hx = 540; r = S23_R
+        lens = S_.frame(head, (hx, hy), r, yaw, pitch, 1200.0)
+        b_, f_, Lp_, res = set_render(S_, lens, tod, focus=lens.depth(head), k=1.0)
+        m = ((yy >= y0) & (yy < y1)).astype(np.float32)
+        back.rgb += b_.rgb * m[..., None]; back.a = np.maximum(back.a, b_.a * m)
+        if Lp is None: Lp = Lp_
+        else: Lp["glow"] += [g for g in Lp_["glow"] if y0 <= g[1] < y1]
+        L = (-.35, -.5, .8); rd = (.8, -.5, 0); side = -1
+        pf = Plane()
+        arm, ph = jab_arm(hx, hy, r, side, L, rd, state)
+        if i == 0:     # GYM curling, eyes on his arm
+            db = lambda p_, h_: dumbbell2d(p_, h_[0], h_[1], r * 1.2, 80, L, rd)
+            near = dict(sh="near", hand=(hx + r * 1.35, hy + r * .55), hr=r * .32, bend=-.9, front=True, hold=db)
+            SIXF("gym", pf, hx, hy, r, 22, 4, spec(eyes="half", lid=.15, mouth="smirk", brows="raised", look=(.9, -.1)), L, rd, 23, arms=[near, arm], bottom=CU(hy, r))
+        elif i == 1:   # BEATS dancing, eyes shut, headphones on, the near arm up
+            near = dict(sh="near", hand=(hx + r * 1.5, hy - r * .9), hr=r * .3, bend=-.3, front=False)
+            SIXF("beats", pf, hx, hy, r, 14, 0, spec(eyes="closed", mouth="hum", brows="calm"), L, rd, 23, arms=[near, arm], phones_on=True, bottom=CU(hy, r))
+        else:          # BOBA, the straw in his mouth
+            bt = lambda p_, h_: FC.boba(p_, h_[0], h_[1] - r * .3, r * .75, L=L, rd=rd)
+            near = dict(sh="near", hand=(hx + r * .55, hy + r * 1.35), hr=r * .3, bend=-.5, front=True, hold=bt)
+            SIXF("boba", pf, hx, hy, r, 14, -2, spec(eyes="half", lid=.3, mouth="purse", brows="calm", look=(.4, 0)), L, rd, 23, arms=[near, arm], prop=False, bottom=CU(hy, r))
+        if state == "jab": jab_marks(pf, ph[0], ph[1], r, side, L)
+        pf.rgb *= m[..., None]; pf.a *= m
+        fig.rgb = pf.rgb + fig.rgb * (1 - pf.a[..., None]); fig.a = pf.a + fig.a * (1 - pf.a)
+    # the ink gutters (front of everything)
+    gut = Plane()
+    for (a_, b_) in ((628, 642), (1278, 1292)): gut.flat(box_(0, a_, W, b_), INK)
+    return finish_planes(back, [fig, gut], Lp, None)
+
+def _s23_pick(st, f):
+    if f >= swap_frame(st, "gym", "pocket", 2108): return "p"
+    if f >= swap_frame(st, "gym", "jab", 2062): return "j"
+    return "a"
+
+register(23, _s23_build, [("a", {}), ("j", dict(state="jab")), ("p", dict(state="pocket"))], pick=_s23_pick, median=34, drift=(0.0, 0.0))
 
 
 # ============================================================================================================================ CLI

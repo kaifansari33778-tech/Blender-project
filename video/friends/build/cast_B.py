@@ -1367,7 +1367,7 @@ class Bistro(Set):
 # MAX'S STUDIO, BARE (14) and THE FRONT STEPS (15)
 # ============================================================================================================================
 class MaxFlat(Set):
-    CAMS = dict(BOX_SIT=dict(head=(0.0, 1.02, 2.0), xy=(540, 700), r=185, yaw=-8, pitch=-34, f=1300.0))
+    CAMS = dict(BOX_SIT=dict(head=(0.0, 1.02, 2.0), xy=(540, 560), r=160, yaw=-8, pitch=-34, f=1300.0))
     TOD = ("day", "night")
     def build(self, tod="day", seed=0):
         night = tod == "night"
