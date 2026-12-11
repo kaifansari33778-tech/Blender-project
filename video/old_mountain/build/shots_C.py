@@ -128,7 +128,9 @@ def s52_build(t=0.0, blink=False):
                     arms=[dict(sh="near", hand=hand, hr=.3 * r, bend=.3, wristband=True, hold=hold)])
     pw, aw = fig(woman); pm, am = fig(man)
     near = C.shelter_near()
-    return assemble(s, [pw], top=[near, pm])
+    d = assemble(s, [pw], top=[near, pm])
+    d["lift"] = [(-40, 90, (.3, .36, .5), .12)]       # the roof edge at the top of the frame: dark slate, never a black bar
+    return d
 
 STATES52 = {"t%d" % i: (lambda i=i: s52_build(TS[i])) for i in range(5)}
 STATES52["bl"] = lambda: s52_build(0.0, True)
@@ -729,25 +731,92 @@ def shot44(c, f, st):
 
 
 # ====================================================================================== 45: the grass angel, top-down
-def s45_build(arm=0, louder=False):
-    s = plate("pass", "FOOT_TOPDOWN", "morning_gold")
-    hx, hy = MC.TOPDOWN_LOCK["head"]; r = MC.TOPDOWN_LOCK["head_r"]
-    up = arm == 1
-    def fans(p):                                       # the fan shapes pressed into the long grass by the sweeping limbs
-        for sg in (-1, 1):
-            for k in range(7):
-                a = math.radians(-70 + k * 18 if sg < 0 else 250 - k * 18)
-                x0, y0 = hx + sg * 1.2 * r, hy + 2.1 * r
-                p.stroke([(x0, y0), (x0 + math.cos(a) * 3.4 * r * sg * -1 if False else x0 + sg * math.cos(math.radians(-60 + k * 20)) * 3.2 * r,
-                           y0 - math.sin(math.radians(-60 + k * 20)) * 3.2 * r)], .5 * r, .3 * r, "#6a8a3c", alpha=.35, taper=(.2, .6))
+OM45 = dict(hx=450, hy=560, r=212, rot=27.0)          # pushed in on the grass angel: face ~40 % of the width, the body on a diagonal
+CAMK45 = dict(zoom=1.75)
+
+def _turn(planes, M, n0):
+    """turn drawn planes (and the band keys they registered) by the 2x3 affine M: a figure lying at a diagonal"""
+    for p in planes:
+        p.rgb = cv2.warpAffine(p.rgb, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+        p.a = cv2.warpAffine(p.a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
+    for i in range(n0, len(KEYS)):
+        k = KEYS[i]; x, y = M @ np.array([k[0], k[1], 1.0])
+        KEYS[i] = (float(x), float(y), k[2]) + tuple(k[3:])
+
+def s45_build(k=0, louder=False):
+    """lying back in the long grass, laughing: two drawings on 8s (the jolt); louder = bigger mouth, a hand slapping the grass, laugh lines"""
+    s = plate("pass", "FOOT_TOPDOWN", "morning_gold", camk=CAMK45)
+    g = OM45; hx, hy, r = g["hx"], g["hy"], g["r"]
+    jolt = k == 1
+    n0 = len(KEYS)
+    def dent(p):                                     # the pressed grass: a dark dent and the contact shadow round head and shoulders
+        p.flat(ellipse(hx + .1 * r, hy + 1.5 * r, 2.15 * r, 2.7 * r), "#22381a", alpha=.55, blur=28)
+        p.flat(ellipse(hx + .05 * r, hy + .12 * r, 1.22 * r, 1.18 * r), "#14220e", alpha=.6, blur=14)
+        p.flat(ellipse(hx + .1 * r, hy + 1.9 * r, 1.45 * r, 1.4 * r), "#14220e", alpha=.5, blur=22)
+        for a in range(-80, 260, 16):                  # flattened blades fanning out from the body
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            x0, y0 = hx + ca * 1.25 * r, hy + .6 * r + sa * 1.6 * r
+            p.stroke([(x0, y0), (x0 + ca * .7 * r, y0 + sa * .7 * r)], .07 * r, .02 * r, "#3c5e26", alpha=.55, taper=(.1, .7))
+    def laughlines(p):
+        for a in (28, 52, 76):                         # the laugh in the air: short strokes off the side of the head, away from the hat
+            ca, sa = math.cos(math.radians(a - 90)), math.sin(math.radians(a - 90))
+            x0, y0 = hx + ca * 1.22 * r, hy + sa * 1.22 * r
+            p.stroke([(x0, y0), (x0 + ca * .42 * r, y0 + sa * .42 * r)], .075 * r, .04 * r, "#1a1418", taper=(.2, .5))
     def old(p):
-        sp = HS(eyes="happy" if not louder else "squint", mouth="laugh", brows="up", marks=("blush",) if louder else ())
-        ah = (-2.3, -.6) if up else (-2.5, 1.6)
-        return olds(p, hx, hy, r, 0, 0, sp, s, cheeks="returned", health="strong", clothes="bed", stains=3, legs="stand", bottom=7.6, grass=True,
-                    arms=[dict(sh="left", hand=(hx + ah[0] * r, hy + (2.0 + ah[1]) * r), hr=.3 * r, bend=.2),
-                          dict(sh="right", hand=(hx - ah[0] * r, hy + (2.0 + ah[1]) * r), hr=.3 * r, bend=-.2)])
-    pf, _ = fig(fans); po, _ = fig(old)
-    d = assemble(s, [pf, po]); d["shade"] = (1260, 1480, (.58, .64, .8), .45)
+        sp = HS(eyes="happy", mouth="laugh", brows="up", marks=("blush",), mouth_w=1.55 if louder else 1.2,
+                mouth_lat=-30, lid=0)
+        if louder:                                     # the near hand slaps the grass (up on one drawing, flat down on the other); the other holds the belly
+            sl = (hx - 1.55 * r, hy + .55 * r) if jolt else (hx - 2.45 * r, hy + 1.55 * r)
+            arms = [dict(sh="left", hand=sl, hr=(.36 if jolt else .3) * r, bend=.3),
+                    dict(sh="right", hand=(hx + .45 * r, hy + 2.35 * r), hr=.3 * r, bend=-.3)]
+        else:                                          # arms flung out flat on the grass
+            arms = [dict(sh="left", hand=(hx - 2.0 * r, hy + (1.3 if jolt else 1.65) * r), hr=.3 * r, bend=.2),
+                    dict(sh="right", hand=(hx + 2.0 * r, hy + (1.3 if jolt else 1.65) * r), hr=.3 * r, bend=-.2)]
+        a = olds(p, hx, hy, r, 0, -10, sp, s, cheeks="returned", health="strong", clothes="bed", stains=3, bottom=7.5, grass=True, arms=arms)
+        mx, my, _ = MC.on_ball(hx, hy, r, 0, -34, 0, -10)        # the laugh, wide open: teeth, tongue, the dark of the mouth
+        ww, hh = (.36 if louder else .28) * r, (.3 if louder else .22) * r
+        shp = spline([(mx - ww, my - hh * .45), (mx + ww, my - hh * .45), (mx + ww * .75, my + hh * .45), (mx, my + hh * .75),
+                      (mx - ww * .75, my + hh * .45)], t=.6)
+        p.flat(shp, "#4a1e26"); sm = rast(shp).full()
+        p.flat(ellipse(mx, my + hh * .5, ww * .62, hh * .42), "#e07c86", clip=sm)
+        p.flat(poly([(mx - ww * 1.1, my - hh), (mx + ww * 1.1, my - hh), (mx + ww * 1.1, my - hh * .2), (mx - ww * 1.1, my - hh * .2)]), "#fbf6ee", clip=sm)
+        p.ink(shp, max(4, .04 * r), "#1a1418")
+        return a
+    def slap(p):
+        if not (louder and not jolt): return
+        x, y = hx - 2.45 * r, hy + 1.55 * r
+        for a in (20, 80, 140, 200):
+            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+            p.stroke([(x + ca * .5 * r, y + sa * .5 * r), (x + ca * .85 * r, y + sa * .85 * r)], .06 * r, .03 * r, "#1a1418", taper=(.2, .5))
+    pd = Plane(); dent(pd)
+    po, _ = fig(old)
+    pl = Plane()
+    if louder: laughlines(pl)
+    slap(pl)
+    M = cv2.getRotationMatrix2D((hx, hy), g["rot"] + (2.5 if jolt else 0.0), 1.0)
+    M[1, 2] += -14 if jolt else 0.0                    # the jolt: the whole body bounces with the laugh
+    _turn([pd, po, pl], M, n0)
+    def hat(p):                                       # his straw hat, knocked off into the grass beside his head (seen from above: the round brim)
+        x, y, R = hx - 1.38 * r, hy - 1.2 * r, .78 * r
+        p.flat(ellipse(x + .12 * R, y + .16 * R, R, R * .9, rot=-20), "#0e1a0a", alpha=.5, blur=10)         # its shadow on the grass
+        form(p, ellipse(x, y, R, R * .9, rot=-20), MC.PAL["straw_hat"], light=s["fig_L"], shade=mix(MC.PAL["straw_hat"], "#140c18", .45),
+             core=.1, grad=.7, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=5, ink=11, R=R * .5)
+        for k_ in (.82, .64):
+            p.ink(ellipse(x, y, R * k_, R * k_ * .9, rot=-20), 2.5, mix(MC.PAL["straw_hat"], "#140c18", .3), alpha=.7)
+        form(p, ellipse(x + .08 * R, y - .05 * R, R * .48, R * .44, rot=-20), mix(MC.PAL["straw_hat"], "#ffffff", .15), light=s["fig_L"],
+             shade=mix(MC.PAL["straw_hat"], "#140c18", .4), core=.2, grad=.8, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=4, ink=10, R=R * .45)
+        p.ink(ellipse(x + .08 * R, y - .05 * R, R * .5, R * .46, rot=-20), 7, "#3a2a1a", alpha=.85)
+    def blades(p):                                    # long blades over the edges of the body: he is lying IN the grass
+        rng = np.random.default_rng(45)
+        cs, _ = cv2.findContours((po.a > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        pts = np.vstack([c_[:, 0] for c_ in cs])[::14]
+        for x, y in pts:
+            if y < hy + .9 * r or y > H - 10 or x < 6 or x > W - 6 or rng.random() > .6: continue
+            a = math.radians(rng.uniform(-120, -60)); L_ = rng.uniform(.18, .34) * r
+            p.stroke([(x, y + .1 * r), (x + math.cos(a) * L_ * .4, y + math.sin(a) * L_)], .045 * r, .01 * r,
+                     ("#4f7a2e", "#5e8a36", "#3f6626")[int(rng.integers(3))], alpha=.9, taper=(.1, .8))
+    ph, _ = fig(hat); pg = Plane(); blades(pg)
+    d = assemble(s, [pd, ph, po, pg, pl]); d["shade"] = (1210, 2000, (.3, .38, .52), .85, .35)   # the lower body in the cool shade under the caption
     return d
 
 B45 = CU.ShotBake("s45", {"a0": lambda: s45_build(0), "a1": lambda: s45_build(1), "l0": lambda: s45_build(0, True), "l1": lambda: s45_build(1, True)},
@@ -833,7 +902,7 @@ def s47_build(turn=0.0, blink=False):
                           dict(sh="far", hand=(jx + .95 * r, jy + .1 * r), hr=.3 * r, bend=-.2, front=False)])
     pg, _ = fig(grown); po, _ = fig(old)
     d = assemble(s, [pg, po], extra_glow=[(g["hx"] + 120, g["hy"] - 200, 420, "#ffb870", .25, 1.8)])
-    d["shade"] = (1270, 1500, (.6, .58, .7), .45)
+    d["shade"] = (1180, 2000, (.28, .3, .44), .95, .35)   # the crossed white legs in the eaves' shade: a mid-dark field under the caption
     return d
 
 STATES47 = {"t%d" % i: (lambda i=i: s47_build(TS[i])) for i in range(5)}
@@ -861,6 +930,7 @@ def s48_build(tod):
                     arms=[dict(sh="near", hand=(sx, g["hy"] + 1.8 * r), hr=.3 * r, bend=.2)])
     po, _ = fig(old)
     d = assemble(s, [po]); d["shade"] = (1440, 2000, (.55, .6, .75), .3)     # the near stream in shade: the band field and the darks
+    d["lift"] = [(1780, 1960, (.3, .4, .55), .12)]   # the near water at the frame bottom: deep blue, never a black bar
     return d
 
 B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="winter", median=38.0)   # the brightest season sets the black level
@@ -996,18 +1066,22 @@ def shot51(c, f, st):
     CU.tags(c, st, f)
 
 # ---- 57: over his shoulder in the doorway: the empty mat, the jupan left on it
-OM57 = dict(hx=860, hy=600, r=190, yaw=-100)
+OM57 = dict(hx=860, hy=560, r=210, yaw=-38)          # three-quarter to camera, chest-up, looking down at the mat (lead review: no back of head)
+CAM57 = ("AT", (-1.55, 1.85, 1.25), (1.8, .45, 1.0), 760.0)   # my lens from the doorway, higher: the mat opens up in the lower middle
+CAMK57 = dict(cx=560.0, cy=560.0)
 
 def s57_build(down=0.0):
-    s = room("DOORWAY_OTS", "day_grey")
+    s = room(CAM57, "day_grey", camk=CAMK57, door=.5)
     g = OM57; r = g["r"]
-    bed = bed_floor(s, "folded", jupan=(2, 10, 0))
+    bed = bed_floor(s, "folded")
+    def jp(p):                                       # the jupan left on the mat: drawn to read (a foreshortened floor jupan is a grey smear)
+        mx, my = s["pts"]["mat_chest"]; jup(p, mx, my - 20, 250, -14, s, state=MC.jupan_state(2, 10, 0))
     def old(p):
-        sp = HS(eyes="half" if down < .5 else "closed", brows="calm", mouth="flat", look=(-.6, lerp(.2, .8, down)), lid=lerp(.2, .5, down))
-        return olds(p, g["hx"], g["hy"], r, g["yaw"], lerp(4, 22, down), sp, s, cheeks="returned", health="strong", age="later", clothes="later",
+        sp = HS(eyes="half" if down < .5 else "closed", brows="calm", mouth="flat", look=(-.7, lerp(.5, .9, down)), lid=lerp(.3, .5, down))
+        return olds(p, g["hx"], g["hy"], r, g["yaw"], lerp(10, 18, down), sp, s, cheeks="returned", health="strong", age="later", clothes="later",
                     bottom=U.chest_up(g["hy"], r), arms=[])
-    po, _ = fig(old)
-    d = assemble(s, [bed, po]); d["shade"] = (1240, 1500, (.55, .58, .7), .55)
+    pj, _ = fig(jp); po, _ = fig(old)
+    d = assemble(s, [bed, pj, po]); d["shade"] = (1240, 1500, (.55, .58, .7), .55)
     return d
 
 B57 = CU.ShotBake("s57", {"t%d" % i: (lambda i=i: s57_build(TS[i])) for i in range(5)}, ref="t0", median=34.0)
@@ -1024,6 +1098,7 @@ def s58_build(dim=0.0):
     def jp(p): jup(p, cx, cy, MC.TOPDOWN_LOCK["prop_w"] * 1080, 90, s, state=MC.jupan_state(2, 10, 0))
     pj, _ = fig(jp)
     d = assemble(s, [bed, pj]); d["shade"] = (1240, 1500, (.55, .58, .7), .5)
+    d["lift"] = [(120, 260, (.42, .36, .3), .1)]    # the wall top across the frame: dark wood, never a black bar
     d["L"] = dict(d["L"])
     if dim: d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim
     d["L"]["motes"] = dict(box=(100, 300, 980, 1200), n=40, seed=58, col="#fff4dc")

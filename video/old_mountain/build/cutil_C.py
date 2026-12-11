@@ -37,6 +37,14 @@ def raw_of(st):
     return img
 
 
+def lift_rows(img, lifts):
+    """(y0, y1, rgb, k): a soft additive lift of a full-width dark band, on the finished picture (no black bars at the frame edges)"""
+    for y0, y1, col, k in lifts or ():
+        m = np.zeros((H, W), np.float32); m[max(0, y0):y1] = 1; m = cv2.GaussianBlur(m, (0, 0), 14)[..., None] * k
+        img = np.clip(img + m * np.asarray(col, np.float32) * (1 - np.clip(img.max(axis=2, keepdims=True) * 5, 0, 1)), 0, 1)
+    return img
+
+
 def finish_state(st, prm, bk=None, keep=.75, knee=.2):
     raw = raw_of(st)
     img = MC.finish(raw, st["L"], prm, st.get("occl"))
@@ -46,7 +54,7 @@ def finish_state(st, prm, bk=None, keep=.75, knee=.2):
     img = neutral_darks(img, knee)
     if bk is not None:
         img = np.clip((img - bk) / (1 - bk), 0, 1)
-    return img
+    return lift_rows(img, st.get("lift"))
 
 
 def black_level(img, box=(70, 230, 1010, 1580), off=.045):
