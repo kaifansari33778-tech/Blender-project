@@ -435,7 +435,7 @@ FALL2 = (520, 640, 130)
 
 def s2_bg(): return pass_r("p2", cam2, "afternoon_warm", stone=True)["img"]
 def s2_L():
-    L = dict(pass_r("p2", cam2, "afternoon_warm")["L"]); L["vig"] = .2
+    L = dict(pass_r("p2", cam2, "afternoon_warm")["L"]); L["vig"] = .32
     L["haze"] = list(L.get("haze", [])) + [[1240, 1920, [.16, .2, .18], .25]]; return L
 def s2_rd(): return rd_to(FALL2[:2], pass_r("p2", cam2, "afternoon_warm")["sun"])
 
@@ -463,7 +463,16 @@ def s2_stone(stt):
     m = cv2.GaussianBlur(m, (0, 0), 1.2)
     p = Plane(); p.rgb[:] = pr["img"] * m[..., None]; p.a[:] = m; return [p]
 
-S2 = Shot(2, s2_bg, dict(old=s2_old, jupan=s2_jupan, stick=s2_stick, fg=s2_fg, stone=s2_stone), s2_L, dict(old=0), median=42, keep=dict(old=.55))
+def s2_near(stt):
+    """the near grass in shade along the bottom: with him lying over the stone, the frame's darks come from here"""
+    p = Plane(); r_ = np.random.default_rng(22)          # blades only (a solid dark base crushes to one flat black)
+    for i in range(300):
+        x = r_.uniform(-40, W + 40); yb = r_.uniform(1540, 1990); L0 = r_.uniform(120, 260); an = -math.pi / 2 + r_.uniform(-.4, .4)
+        p.stroke([(x, yb), (x + L0 * .25 * math.cos(an), yb - L0 * .55), (x + L0 * .4 * math.cos(an), yb - L0)], r_.uniform(12, 22), 2,
+                 mix("#16221a", "#3a5236", r_.uniform(0, .6)), taper=(0, .8))
+    return [p]
+
+S2 = Shot(2, s2_bg, dict(old=s2_old, jupan=s2_jupan, stick=s2_stick, fg=s2_fg, stone=s2_stone, near=s2_near), s2_L, dict(old=0), median=42, keep=dict(old=.55))
 
 def shot2(c, f, st):
     t = ch(st, "old", "path", 0.0)
@@ -488,7 +497,7 @@ def shot2(c, f, st):
     if f < 102: items.append(("stone", 0))                # once he is over it, the stone is behind him
     j = ch(st, "jupan", "path", 0.0)
     items.append(("jupan", 0, dict(dx=lerp(-60, 120, j), dy=lerp(-80, -40, j) - 120 * j * (1 - j), rot=ch(st, "jupan", "rot_add") * .3, about=(700, 760))))
-    items.append(("fg", 0))
+    items.append(("fg", 0)); items.append(("near", 0))
     frame(c, st, S2, items, after=lambda c_: (wash(c_, (.8, .9, 1.0), .45), wash(c_, (.78, .86, 1.0), .5, grad=(600, 1920))))   # the near path's warm darks cooled to neutral
     tag_folk(c, st, f)
 
