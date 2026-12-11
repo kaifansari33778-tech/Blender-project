@@ -1623,3 +1623,13 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - Pit from inside: a wide lens, or an up-angle that takes in the zenith, gives a drainpipe vortex. Use a longer lens (f about 760-1000), keep the zenith at or above the top edge, and use depth about 11 (8.5x frog height), so the far wall face, the ragged opening with sky and the floor fit in one frame.
 - Strata are a few wobbly horizontal bands, each one flat colour with one darker lower step. Never many quantised light rings. Make the radius irregular with height and angle so the hole looks dug.
 - To show the frogs standing AT THE BOTTOM, place them at their true 3D floor spots (cheat scale at most 1.5x), with mud rings and the puddle in front of them.
+
+## pit v5 (two_frogs): the pit as a painted storybook set
+- Mistake (v4/v4b): a 3D shaft with many quantised rings and hundreds of pebbles read as a drainpipe, a vortex or a topographic map. Fix: paint the set in 2D as big clean planes, like the crab bucket.
+  - One rim arc across the top, flat-ish rather than a V (a V reads as a ravine).
+  - 3-4 broad strata bands, each with a soft gradient inside and an ink line at its edge.
+  - Darker side planes with an ink turn line, so the wall wraps around us.
+  - A handful of features with intent, each telling the story: 4-6 stones, a snail shell, an acorn, claw scrapes, a trickle, mushrooms, a few strong roots.
+- Light the set with a CRISP diagonal light shape across the upper wall and cool shade lower down. Give figures a hard warm rim (the sprite alpha minus itself shifted down) and a flat cool tint, never a gradient or haze.
+- Forest dressing: a root bridge arching across the opening, a moss bead line on the lip, ferns at the sides, and falling leaves with motion ticks. Litter on the ground gets no motion ticks, or it looks airborne.
+- A crowd leaning over the lip: draw each frog as its own sprite. Draw the lip face over their bodies, clipped to exclude their head, eye and sac shapes, so the chins come over the edge. Hands are a palm plus four fingers over the edge with pads. Keep ferns and grass away from faces.
