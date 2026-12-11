@@ -113,8 +113,12 @@ def bulb_layer():
     p = Plane(); x, y, r = BULB
     MC.form(p, ellipse(x, y, r, r * 1.02), "#fff4b8", light=(-.4, -.6, .7), shade="#f2c860", core=.12, grad=.6, rim="#ffffff", rim_dir=(-1, -1),
             rim_px=4, ink=6, R=r)
-    p.stroke([(x - r * .3, y + r * .45), (x - r * .15, y + r * .05), (x, y + r * .25), (x + r * .15, y + r * .05), (x + r * .3, y + r * .45)],
-             max(3, r * .07), max(3, r * .07), "#e08a20", taper=(0, 0))
+    # the filament: two thin support wires up from the base and a small coil of 3 turns between them, in dark amber
+    for sg in (-1, 1):
+        p.stroke([(x + sg * r * .2, y + r * .85), (x + sg * r * .26, y + r * .05)], max(2, r * .045), max(2, r * .045), "#8a4a12", taper=(0, 0))
+    coil = [(x - r * .26 + r * .52 * t + r * .09 * math.sin(t * 6 * math.pi), y + r * .05 - r * .1 * math.cos(t * 6 * math.pi))
+            for t in np.linspace(0, 1, 40)]
+    p.stroke(coil, max(2.5, r * .055), max(2.5, r * .055), "#9a5210", taper=(0, 0))
     base = poly([(x - r * .45, y + r * .85), (x + r * .45, y + r * .85), (x + r * .36, y + r * 1.35), (x - r * .36, y + r * 1.35)])
     MC.form(p, base, "#a8a8b0", light=(-.4, -.6, .7), shade="#5a5a66", core=.1, rim=None, ink=6, R=r * .3)
     for j in range(2):
