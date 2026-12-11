@@ -27,6 +27,10 @@ CHANGES (newest last):
                        it: draw each figure on its own plane) and takes head=False (body only).
   A 2026-12-11 11:35   ADDITION: Pass().render(..., pine_green=False): True paints the pine crowns a fresher green with a lighter shade
                        (default False = unchanged output).
+  A 2026-12-11 12:25   CHANGE (ordered by the lead, signature unchanged): jupan() REDRAWN. The 12-bead rods read as a ladder at full size.
+                       Now 5 rods across the frame, 1 upper bead over a heavy crossbeam + 4 below, fat bicone wood beads (~1/6 of w),
+                       counted beads against the beam; years on rods 0-1 (tens, units), months on rods 3-4. The frame is now about
+                       .8 w tall (was .36 w): re-check the box against faces and the caption band. New anchor: beam. fallback ignored.
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   old_man(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks='pink', health='well', age='now', clothes='outdoor', stains=0,
@@ -1902,69 +1906,79 @@ def wristband(p, x, y, hr, L=(-.4, -.5, .75), rd=(1, -.3), ink=8):
 
 # ====================================================================== THE JUPAN (the running device)
 def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, second=False, ink=None, rim=RIM, tilt=0.0, fallback=None, **hooks):
-    """the old man's wooden abacus, NO characters on it. (x, y) its centre, w its long side in px, ang its turn on screen (degrees,
-    clockwise). Two rods run along its length: the YEARS rod (12 big dark beads) and the MONTHS rod (12 small light beads). A COUNTED bead
-    is pushed to the TOP END (the end bar at the LEFT at ang 0; ang=90 puts the counted end UP the screen, as on his chest); the counted
-    beads stand apart from the rest by a clear gap. state = jupan_state(years, months, ...) (floats slide a bead part-way: 2.5 = the third
-    bead half-way across, the flick in-betweens). second=True: the second jupan (paler new wood). tilt: the frame seen tipped away
-    (0 flat to the lens .. .6), the far bar thinner. fallback (default JUPAN_FALLBACK): ONE rod of 12 big beads, months as the next bead
-    slid part-way (months / 12 of a step).
-    Returns dict(beads=[(x, y, rod, i)], ends=[(x, y)] (the two end bars), box=(x0, y0, x1, y1), hand_at=(x, y) the counting edge)."""
+    """the old man's wooden abacus (jupan), NO characters or marks on it. (x, y) its centre, w its width in px (the long side), ang its turn
+    on screen (degrees, clockwise). REDRAWN 2026-12-11 (lead: the 12-bead rods read as a ladder): FIVE rods across the frame, each with ONE
+    upper bead above a heavy crossbeam and FOUR below it; fat bicone beads (diamond profile) about 1/6 of the width, warm wood with a
+    highlight and a dark outline, clear gaps between them. A COUNTED bead sits AGAINST the crossbeam (lower beads pushed up, the upper
+    bead pushed down = 5). The count is read as on a real jupan: rods 0-1 = YEARS (tens, units), rod 2 at rest (the divider), rods 3-4 =
+    MONTHS (tens, units). state = jupan_state(years, months, ...); floats slide the next bead part-way (2.5 = the third bead half-way to
+    the beam: the flick in-betweens). second=True: the second jupan (paler new wood). tilt: the frame seen tipped away (0 flat .. .6).
+    fallback: accepted for the old signature, no longer used. Height = about .8 w.
+    Returns dict(beads=[(x, y, rod, i)] (rod 'y' | 'm' | '-'), ends=[(x, y)] (the two side bars), box=(x0, y0, x1, y1), hand_at=(x, y)
+    (the next years bead to move), beam=[(x, y), (x, y)] (the crossbeam's ends))."""
     st = state or jupan_state(0, 0)
-    fb = JUPAN_FALLBACK if fallback is None else fallback
-    ink = ink if ink is not None else max(3.0, w * .012)
-    hgt = w * (.36 if fb else .48)
+    ink = ink if ink is not None else max(3.0, w * .014)
+    n = 5
+    bt = w * .05                                       # frame bar
+    pc = (w - 2 * bt) / n                              # rod pitch
+    bw = pc * .94; bh = bw * .5; pitch = bh * 1.14; bmt = bh * .55
+    inner_h = 7 * pitch + bmt
+    hgt = inner_h + 2 * bt
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     vy = 1 - tilt * .45
     def T(u, v): return (x + u * ca - v * vy * sa, y + u * sa + v * vy * ca)
     wood = mix(PAL["jupan_wood"], "#c8a878", .25) if second else PAL["jupan_wood"]
     frame = mix(PAL["jupan_frame"], "#a88050", .25) if second else PAL["jupan_frame"]
     hw, hh = w / 2, hgt / 2
-    bt = w * .055                          # frame bar thickness
-    # the board behind the rods (dark), the frame (four bars), a lower lip for thickness
-    p.flat(poly([T(-hw, -hh + w * .02), T(hw, -hh + w * .02), T(hw, hh + w * .035), T(-hw, hh + w * .035)]), _sh(frame, .55))
-    board = mix(PAL["bead_hi"], wood, .25)     # a PALE board behind the rods, so the dark year beads read at phone size
-    p.flat(poly([T(-hw + bt, -hh + bt), T(hw - bt, -hh + bt), T(hw - bt, hh - bt), T(-hw + bt, hh - bt)]), board)
-    p.multiply(poly([T(-hw + bt, -hh + bt), T(hw - bt, -hh + bt), T(hw - bt, -hh + bt * 2.2), T(-hw + bt, -hh + bt * 2.2)]), (.7, .62, .6), alpha=.8, blur=3)
-    p.multiply(poly([T(-hw + bt, -hh + bt), T(-hw + bt * 2.4, -hh + bt), T(-hw + bt * 2.4, hh - bt), T(-hw + bt, hh - bt)]), (.75, .66, .62), alpha=.6, blur=3)
-    for (u0, v0, u1, v1) in ((-hw, -hh, hw, -hh + bt), (-hw, hh - bt, hw, hh), (-hw, -hh, -hw + bt * 1.25, hh), (hw - bt * 1.25, -hh, hw, hh)):
+    vt, vb = -hh + bt, hh - bt
+    beam0 = vt + 2 * pitch; beam1 = beam0 + bmt
+    # the back (dark lip for thickness), a PALE board behind the beads so the dark outlines read, a soft shade under the top bar
+    p.flat(poly([T(-hw, -hh + w * .015), T(hw, -hh + w * .015), T(hw, hh + w * .03), T(-hw, hh + w * .03)]), _sh(frame, .55))
+    board = "#eadfc6" if not second else "#f2ead6"     # a pale cream board: the dark-outlined wood beads stand off it at phone size
+    p.flat(poly([T(-hw + bt, vt), T(hw - bt, vt), T(hw - bt, vb), T(-hw + bt, vb)]), board)
+    p.multiply(poly([T(-hw + bt, vt), T(hw - bt, vt), T(hw - bt, vt + bt * .9), T(-hw + bt, vt + bt * .9)]), (.72, .64, .6), alpha=.8, blur=3)
+    p.multiply(poly([T(-hw + bt, beam1), T(hw - bt, beam1), T(hw - bt, beam1 + bt * .7), T(-hw + bt, beam1 + bt * .7)]), (.72, .64, .6), alpha=.7, blur=3)
+    # the rods
+    us = [-hw + bt + pc * (k + .5) for k in range(n)]
+    for u in us:
+        p.stroke([T(u, vt), T(u, vb)], max(2, w * .014), max(2, w * .014), "#2a1c14", taper=(0, 0))
+        p.stroke([T(u - w * .003, vt), T(u - w * .003, vb)], max(1, w * .004), max(1, w * .004), "#c09868", alpha=.55, taper=(0, 0))
+    # the beads
+    bead_col, bead_sh, bead_hi = (("#94582e", "#341608", "#ffd29a") if second else ("#7a3e1e", "#220a04", "#f6b870"))
+    def bead(u, v):
+        sh = spline([T(u - bw * .5, v), T(u - bw * .2, v - bh * .5), T(u + bw * .2, v - bh * .5), T(u + bw * .5, v), T(u + bw * .2, v + bh * .5),
+                     T(u - bw * .2, v + bh * .5)], t=.22)
+        form(p, sh, bead_col, light=L, shade=bead_sh, core=.12, grad=.85, rim=bead_hi, rim_dir=rd, rim_px=max(2, bw * .06), ink=ink * .8,
+             R=bh * .5, spec=(.3, 14))
+        p.stroke([T(u - bw * .44, v + bh * .02), T(u + bw * .44, v + bh * .02)], max(1, bh * .07), max(1, bh * .07), bead_sh, alpha=.55, taper=(.25, .25))
+        p.stroke([T(u - bw * .3, v - bh * .14), T(u + bw * .12, v - bh * .33)], max(1.5, bh * .1), max(1, bh * .05), bead_hi, alpha=.75, taper=(.2, .5))
+        return T(u, v)
+    def digit(val):
+        val = max(0.0, float(val))
+        up = 1.0 if val >= 5 else max(0.0, val - 4.0)
+        lo = (val - 5.0) if val >= 5 else min(val, 4.0)
+        return up, lo
+    yv, mv = float(st["years"]), float(st["months"])
+    vals = [math.floor(yv / 10), yv - 10 * math.floor(yv / 10), 0.0, math.floor(mv / 10), mv - 10 * math.floor(mv / 10)]
+    names = ["y", "y", "-", "m", "m"]
+    out = dict(beads=[], ends=[T(-hw, 0), T(hw, 0)], box=None, hand_at=None, beam=[T(-hw, (beam0 + beam1) / 2), T(hw, (beam0 + beam1) / 2)])
+    for k, u in enumerate(us):
+        up, lo = digit(vals[k])
+        v_up = (beam0 - pitch * 1.5) + pitch * up                  # rest at the top, counted against the beam
+        out["beads"].append(bead(u, v_up) + (names[k], 0))
+        for b in range(4):
+            fk = min(1.0, max(0.0, lo - b))
+            v_c = beam1 + pitch * (b + .5); v_r = beam1 + pitch * (b + 1.5)
+            out["beads"].append(bead(u, v_r + (v_c - v_r) * fk) + (names[k], b + 1))
+        if k == 1:
+            b_next = int(min(3, max(0, math.floor(lo))))
+            out["hand_at"] = T(u, beam1 + pitch * (b_next + 1.5))
+    # the crossbeam (heavy) and the frame bars, over the rod ends
+    for (u0, v0, u1, v1, R_) in ((-hw + bt * .6, beam0, hw - bt * .6, beam1, bmt * .5), (-hw, -hh, hw, vt, bt * .6), (-hw, vb, hw, hh, bt * .6),
+                                 (-hw, -hh, -hw + bt, hh, bt * .6), (hw - bt, -hh, hw, hh, bt * .6)):
         bar = poly([T(u0, v0), T(u1, v0), T(u1, v1), T(u0, v1)])
-        form(p, bar, frame, light=L, shade=_sh(frame, .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=bt * .6)
-        p.stroke([T(u0 + bt * .2, (v0 + v1) / 2), T(u1 - bt * .2, (v0 + v1) / 2)], max(1, w * .004), max(1, w * .004), mix(frame, "#e8c890", .3), alpha=.35)
-    # wood grain on the end bars, no marks or characters
-    rods = ([("y", 0.0)] if fb else [("y", -hh * .42), ("m", hh * .42)])
-    inner0, inner1 = -hw + bt * 1.25, hw - bt * 1.25
-    out = dict(beads=[], ends=[T(-hw, 0), T(hw, 0)], box=None, hand_at=None)
-    for rod, v in rods:
-        p.stroke([T(inner0, v), T(inner1, v)], max(2, w * .012), max(2, w * .012), "#2a1c14", taper=(0, 0))
-        p.stroke([T(inner0, v - w * .004), T(inner1, v - w * .004)], max(1, w * .004), max(1, w * .004), "#b89060", alpha=.6, taper=(0, 0))
-        n = JUPAN_RODS
-        if rod == "y":
-            cnt = float(st["years"]) + ((float(st["months"]) / 12.0) if fb else 0.0)
-            bw = (inner1 - inner0) / (n + 3.6) if fb else (inner1 - inner0) / (n + 3.8)
-            bh = hgt * (.66 if fb else .36)
-            col, hi, sh = PAL["bead_year"], "#8a6a50", "#0a0606"
-        else:
-            cnt = float(st["months"]); bw = (inner1 - inner0) / (n + 3.8); bh = hgt * .26
-            col, hi, sh = "#b4583a", "#f0b08a", "#5a2216"     # warm red-ochre month beads (pale ones vanished on the pale board)
-        gap = (inner1 - inner0) - n * bw
-        for i in range(n):
-            # bead i (0 = nearest the top end): counted if i < cnt; a fraction slides it across the gap
-            f = min(1.0, max(0.0, cnt - i))
-            u_c = inner0 + bw * (i + .5)                  # counted place
-            u_r = inner0 + gap + bw * (i + .5)            # resting place
-            u = u_r + (u_c - u_r) * f
-            cx, cy = T(u, v)
-            bead = poly([T(u - bw * .48, v - bh * .12), T(u - bw * .3, v - bh * .5), T(u + bw * .3, v - bh * .5), T(u + bw * .48, v - bh * .12),
-                         T(u + bw * .48, v + bh * .12), T(u + bw * .3, v + bh * .5), T(u - bw * .3, v + bh * .5), T(u - bw * .48, v + bh * .12)])
-            bead = spline([T(u - bw * .48, v), T(u - bw * .26, v - bh * .5), T(u + bw * .26, v - bh * .5), T(u + bw * .48, v), T(u + bw * .26, v + bh * .5),
-                           T(u - bw * .26, v + bh * .5)], t=.35)
-            form(p, bead, col, light=L, shade=sh, core=.1, grad=.8, rim=hi, rim_dir=rd, rim_px=max(2, bw * .12), ink=ink * .55, R=bw * .4, spec=(.22, 18))
-            p.stroke([T(u - bw * .46, v), T(u + bw * .46, v)], max(1, bw * .05), max(1, bw * .05), mix(col, "#000000", .35), alpha=.5, taper=(.2, .2))
-            out["beads"].append((cx, cy, rod, i))
-        if out["hand_at"] is None:
-            k = int(min(n - 1, max(0, math.floor(cnt))))
-            out["hand_at"] = T(inner0 + gap + bw * (k + .5), v)
+        form(p, bar, frame, light=L, shade=_sh(frame, .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .75, R=R_)
+        p.stroke([T(u0 + bt * .3, v0 + (v1 - v0) * .3), T(u1 - bt * .3, v0 + (v1 - v0) * .3)], max(1, w * .004), max(1, w * .004), mix(frame, "#e8c890", .35), alpha=.4)
     xs = [T(u, v)[0] for u in (-hw, hw) for v in (-hh, hh)]; ys = [T(u, v)[1] for u in (-hw, hw) for v in (-hh, hh)]
     out["box"] = (min(xs), min(ys), max(xs), max(ys))
     return out
