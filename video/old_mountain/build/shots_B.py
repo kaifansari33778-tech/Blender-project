@@ -652,7 +652,7 @@ def _s16_build(talk=1, mouth="talk", blink=None):
                         (hx + 10, hy + 150)], S16_L, S16_RD, ink=9, R=130, seed=161, seams=[[(80, 900), (hx, 905)]])
     # the son: over-the-shoulder rear three-quarter in the near lower left (cheek, ear, brow end, topknot, headband), soft warm lamp side
     spec_s = MC.HSPEC(eyes="open", mouth="talk" if mouth == "talk" else "flat", brows="sad", look=(.6, -.2))
-    son(near, 190, 1005, 235, 145, -5, spec_s, (-.6, -.3, .7), (-1, -.2, 0), pose="kneel", bottom=4.0, arms=[])
+    son(near, 190, 1005, 235, 98, -5, spec_s, (-.6, -.3, .7), (-1, -.2, 0), pose="kneel", bottom=4.0, arms=[])
     near.multiply(box_(-60, 1260, 700, H + 40), (.5, .44, .48), alpha=.6, blur=50)       # his jacket in shadow through the band
     dg = door_glow(an, tod)
     Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(-80, 1300, 520, (1, .7, .38), .35)], haze=[(0, 860, "#c8d4e8", .06)], vig=.26,
@@ -1359,7 +1359,8 @@ def _s37_build(state="fling", shape=0, blink=None):
     back, fig, boyp, q = Plane(), Plane(), Plane(), Plane(); fig.ink_k = 1.1; boyp.ink_k = 1.05
     tod = "door_bright"
     an = B.room_eye(back, 380, (520, -1400), door=(80, -300, 760, 370), tod=tod, seed=37, sheet=(16, 14), floor_span=(-800, 1880))
-    B.yo_mat(back, [(120, 560), (600, 545), (760, 1330), (-20, 1350)], S37_L, S37_RD, seed=37)     # the yo lying away from us, in perspective
+    B.yo_mat(back, [(40, 930), (760, 905), (980, 1290), (-60, 1320)], S37_L, S37_RD, seed=37)     # the yo lying across, low and wide
+    back.add(box_(-60, 1250, W + 60, H + 40), "#c89a68", alpha=.22, blur=120)      # the door's daylight reaches the near floor: no black hole
     ox, oy, orr = S37_OLD
     bx, by, br = S37_BOY
     if state == "quilt":
