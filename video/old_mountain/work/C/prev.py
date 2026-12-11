@@ -8,7 +8,7 @@ from mountain_cast import D
 ims = []
 for a in sys.argv[1:]:
     sid, stt = a.split(":"); t = time.time()
-    B = getattr(S, "B%s" % sid)
+    B = getattr(S, "B%s" % sid) if hasattr(S, "B%s" % sid) else getattr(S, sid)
     img = B.image(stt)
     print(a, "%.1fs" % (time.time() - t), "gate %.3f" % U.flat_gate(img), "blacks", U.blacks(img), "cal", B.cal()[0])
     im = D.to8(img).copy(); im[1290:1294] = (255, 0, 0); im[1436:1440] = (255, 0, 0)

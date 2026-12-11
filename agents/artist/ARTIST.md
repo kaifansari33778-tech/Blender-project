@@ -1794,3 +1794,12 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
   plate. Keep cache-version strings lower-case and key them on the layers only.
 - **A rotate-about-the-heels fall throws the head out of frame** (1000 px radius): move the sprite with the angle so the face lands in.
 - **A near pine's crown with its trunk out of frame floats like a saucer at the edge:** paint it out with the sky's own column beside it.
+- **(old_mountain A) A 12-bead rod abacus reads as a LADDER at full size** (lead correction): many thin beads on long rods become rungs.
+  Draw the real thing: 5-7 short rods ACROSS the frame, 1 bead over a heavy crossbeam + 4 under, fat bicone beads ~1/6 of the width
+  with dark outlines and gaps, counted beads against the beam, on a pale board. Test at 270x480 at every size a shot uses before
+  freezing a prop; a prop's silhouette matters more than its counting logic.
+- (lead review of sheet B) **A shared lock composition sized for a wide establishing shot is too small for a gag.** TOPDOWN_LOCK put the face at 20% and the jupan at 15% of the width, so G3's flick could not be read on a phone. The countdown gets its own push-in: face ~37%, the jupan across the chest at w 300-360 (A's count reads from w 250), and the hands on it. Still locked, with no push inside the shot.
+- (lead review) **"Eyes went wide" needs whites, not bigger dots.** Draw a local override over the cast's eyes: whites ~2.5x the calm eye, small pupils with a catchlight, and the long white brows high off the eyes with an ink edge. Check it at 270x480.
+- (lead review) **A top-view mat in a room drawn with wall perspective reads as a board standing against the wall.** Never mix them. Restage at eye level with 30's lying turn (roll -70, yaw 50) so the face turns three-quarter toward the other person.
+- (lead review) **A quilt in flight is a sheet, not a blob:** wide (w ~ 0.8 of the frame), a waving hem, the pale lining peeking along the lifted edge, the stitch grid, and fold troughs. Keep its path above both faces until it lands. After it lands, show whose face is under it (the boy peeking under the hem, r 100).
+- **When a cast prop is redrawn (the jupan: 0.36 w tall -> 0.8 w tall), every placement is wrong:** re-size and re-place each one, re-run the band test (it reads the prop's box), and use the new anchors (hand_at) rather than bead indices.

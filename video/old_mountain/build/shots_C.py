@@ -598,7 +598,7 @@ def ped_arm(p, s, hand, r):
 
 def boy_m(s, years, second=None, look=False, clack=False, blink=False):
     """the boy chest-up at the right, three-quarter front-left, the jupan in both hands at his chest"""
-    g = BOY_M; r = g["r"]; jx, jy, jw = g["hx"] - .1 * r, g["hy"] + 1.85 * r, 2.0 * r
+    g = BOY_M; r = g["r"]; jx, jy, jw = g["hx"] - .1 * r, g["hy"] + 2.0 * r, 1.65 * r
     def fn(p):
         def jp(p_):
             a = jup(p_, jx, jy, jw, 0, s, state=MC.jupan_state(years, 0, 0))
@@ -612,9 +612,9 @@ def boy_m(s, years, second=None, look=False, clack=False, blink=False):
                  arms=[dict(sh="left", hand=(jx - .95 * jw / 2, jy + .1 * r), hr=.3 * r, bend=.2),
                        dict(sh="right", hand=(jx + .95 * jw / 2, jy + .05 * r), hr=.3 * r, bend=-.2)])
         if second is not None:
-            hand = (jx + .66 * jw, jy - .45 * r)
+            hand = (jx + .62 * jw + .7 * r, jy + .35 * r)
             ped_arm(p, s, hand, r * .95)
-            jup(p, hand[0] - .55 * r, hand[1] - .05 * r, jw * .8, -8, s, state=MC.jupan_state(second, 0, 0), second=True)
+            jup(p, hand[0] - .75 * r, hand[1], 260, -6, s, state=MC.jupan_state(second, 0, 0), second=True)
             MC.ball(p, hand[0], hand[1], .3 * r * .95, s["fig_L"], s["rd"](hand[0], hand[1])[:2], rim=s["rim"])
         return a
     return fn
@@ -783,12 +783,12 @@ def s46_build(cheer=0, tod="morning_high"):
     def boy(p):
         g = BOY46; r = g["r"]
         def two(p_):
-            jup(p_, 600, 520 - (14 if cheer else 0), 1.5 * r, -12, s, state=MC.jupan_state(12, 0, 0))
-            jup(p_, 860, 520 - (0 if cheer else 14), 1.5 * r, 12, s, state=MC.jupan_state(3, 0, 0), second=True)
+            jup(p_, 590, 440 - (14 if cheer else 0), 260, -12, s, state=MC.jupan_state(12, 0, 0))
+            jup(p_, 880, 440 - (0 if cheer else 14), 260, 12, s, state=MC.jupan_state(3, 0, 0), second=True)
         sp = HS(eyes="happy" if cheer else "open", mouth="open", brows="up", look=(-.2, -.5))
         return boys(p, g["hx"], g["hy"], r, g["yaw"], -8, sp, s, bottom=U.chest_up(g["hy"], r), braid_side=1, jupan=two,
-                    arms=[dict(sh="left", hand=(600 + .2 * r, 520 + .35 * r - (14 if cheer else 0)), hr=.3 * r, bend=.3),
-                          dict(sh="right", hand=(860 - .1 * r, 520 + .35 * r - (0 if cheer else 14)), hr=.3 * r, bend=-.3)])
+                    arms=[dict(sh="left", hand=(590 + .1 * r, 440 + 104 - (14 if cheer else 0)), hr=.3 * r, bend=.3),
+                          dict(sh="right", hand=(880 - .1 * r, 440 + 104 - (0 if cheer else 14)), hr=.3 * r, bend=-.3)])
     pc, _ = fig(crowd); pr, _ = fig(roll_in); pb, _ = fig(boy)
     d = assemble(s, [pc, pr, pb]); d["shade"] = (1250, 1490, (.56, .6, .78), .55)
     return d
@@ -815,7 +815,7 @@ GB47 = dict(hx=290, hy=560, r=125, yaw=40)
 
 def s47_build(turn=0.0, blink=False):
     s = plate("pass", "PORCH_DUSK", "dusk_years")
-    g = OM47; r = g["r"]; jx, jy = g["hx"] + .1 * r, 1110
+    g = OM47; r = g["r"]; jx, jy = g["hx"] + .1 * r, 1085
     def grown(p):
         b = GB47; rb = b["r"]
         sp = HS(eyes="happy" if turn > .5 else "open", brows="calm", mouth="smile", look=lerp2((.3, .4), (.7, 0), turn))
@@ -823,7 +823,7 @@ def s47_build(turn=0.0, blink=False):
                       rd=s["rd"](b["hx"], b["hy"])[:2], rim=s["rim"], age="grown", legs="cross",
                       arms=[dict(sh="near", hand=(b["hx"] + 1.2 * rb, b["hy"] + 2.6 * rb), hr=.3 * rb, bend=.2)])
     def old(p):
-        def jp(p_): jup(p_, jx, jy, 1.9 * r, -6, s, state=MC.jupan_state(12, 12, 0))
+        def jp(p_): jup(p_, jx, jy, 255, -6, s, state=MC.jupan_state(12, 12, 0))
         sp = HS(eyes="closed" if blink else "half", brows="calm", mouth="smile", look=(-.2, .5), lid=.2)
         return olds(p, g["hx"], g["hy"], r, g["yaw"], 6, sp, s, cheeks="returned", health="strong", age="later", clothes="later",
                     legs="cross", bottom=3.4, jupan=jp,
@@ -953,7 +953,7 @@ def s50_build(door_k=1.0):
         return olds(p, hx, hy, r, -34, -40, sp, s, cheeks="drained", health="frail", clothes="bed", bottom=2.4, arms=[])
     bed = bed_floor(s, "quilt", flat=.5)
     def top(p):
-        jup(p, cx, cy - .1 * r, 1.6 * r, -18, s, state=MC.jupan_state(2, 10, 0))
+        jup(p, cx + 20, cy - 10, 260, -18, s, state=MC.jupan_state(2, 10, 0))
     under = bed_floor(s, None)                     # the yo and begae under him; the quilt over his body
     po, _ = fig(old); pt, _ = fig(top)
     d = assemble(s, [under, po], top=[bed, pt], extra_glow=[(260, 1780, 620, "#5a6c94", .35, 1.4)])   # the cool door light on the near floor

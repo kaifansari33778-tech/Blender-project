@@ -873,9 +873,11 @@ register(20, _s20_build, [("base", {})], draw=_s20_draw, median=30, drift=(0.0, 
 # 21-23: BED_TOPDOWN = TOPDOWN_LOCK (4's lens and placement): straight down, dead straight in bed, the jupan on his chest, the countdown
 # ============================================================================================================================
 S21_L = (.25, -.3, .9); S21_RD = (1, -.2, 0)          # the door at the right of frame: light from the right, slightly from the head end
-S21_LOCK = (MC.TOPDOWN_LOCK["head"], MC.TOPDOWN_LOCK["head_r"], MC.TOPDOWN_LOCK["chest_prop"], MC.TOPDOWN_LOCK["prop_w"])
+# (lead review of sheet B) TOPDOWN_LOCK at phone size made the face 20% and the jupan 15% of the width: the countdown is the gag, so G3
+# is pushed in: face ~37% at y 270-670, the jupan across his chest ~56% at y ~830-1040, his hands on it. Locked, no push in the shot.
+S21_LOCK = ((540, 470), 200, (540, 925), .32)      # A's redrawn jupan is ~.8 w tall: w 345 -> y ~790-1060 (lead: w 300-360)
 S21_DIM = {21: 1.0, 22: .9, 23: .8}                    # dimmer each line (linear light share of shot 21)
-S21_BOWL = {21: (930, 1000, 12, 1.0), 22: (935, 1030, -18, 1.0), 23: (925, 990, 30, 1.0)}   # a fresh bowl each line: (x, y, spoon turn, steam)
+S21_BOWL = {21: (985, 1560, 12, 1.0), 22: (990, 1580, -18, 1.0), 23: (980, 1550, 30, 1.0)}   # a fresh bowl each line: (x, y, spoon turn, steam)
 
 def mat_paint(back, x0, y0, x1, y1, seed=0, lines=3):
     """(flat gate) A's white yo seen from above clips to one tone: paint variation, a little below white, its quilting lines"""
@@ -896,9 +898,9 @@ def bed_topdown_set(back, fig, L, rd, sid, dim=1.0):
     back.add(poly([(1180, 120), (1180, 1400), (640, 1650), (560, 60)]), T["key"], alpha=.32 * dim, blur=70)     # the door's light on the floor
     back.multiply(box_(-40, 1200, W + 40, H + 40), (.5, .52, .66), alpha=.55, blur=80)                          # the foot of the mat in shade
     # the yo, the begae above his head
-    MC.mat(back, hx, 900, 640, 1500, 0, L, rd, view="top", pillow=False)
-    mat_paint(back, hx - 330, 150, hx + 330, 1650, seed=211)
-    MC.begae(fig, hx, hy - r * .55, 430, 0, L, rd, view="top")
+    MC.mat(back, hx, 1000, 1000, 2100, 0, L, rd, view="top", pillow=False)
+    mat_paint(back, hx - 500, 0, hx + 500, H, seed=211)
+    MC.begae(fig, hx, hy - r * .6, 640, 0, L, rd, view="top")
     return (hx, hy), r, (jx, jy), pw
 
 def bed_topdown_body(fig, L, rd, sid, spec, blink=False):
@@ -906,12 +908,13 @@ def bed_topdown_body(fig, L, rd, sid, spec, blink=False):
     q = Plane(); q.ink_k = 1.05
     old_man(q, hx, hy, r, 0, 0, spec if not blink else dict(spec, eyes="closed"), L, rd, sid=sid, bottom=3.5, arms=[])
     # the quilt to the chin, down his body (his shoulders and chest a soft bulk under it, the feet two bumps at the foot)
-    o = [(hx - 250, hy + r * .9), (hx, hy + r * .78), (hx + 250, hy + r * .9), (hx + 290, 900), (hx + 260, 1180), (hx + 220, 1290),
-         (hx + 60, 1310), (hx, 1295), (hx - 60, 1312), (hx - 220, 1290), (hx - 260, 1180), (hx - 290, 900)]
-    B.quilt_cover(q, o, L, rd, ink=10, R=260, seed=211, shade=PAL["quilt_sh"],
-                  seams=[[(hx - 250, 1000), (hx, 1012), (hx + 255, 998)], [(hx - 120, hy + r), (hx - 130, 1290)], [(hx + 120, hy + r), (hx + 128, 1290)]],
-                  ridge=[(hx, hy + r * 1.2), (hx, 1260)])
-    q.flat(poly([(hx - 252, hy + r * .88), (hx + 252, hy + r * .88), (hx + 256, hy + r * 1.12), (hx - 256, hy + r * 1.12)]), "#f1ede4",
+    wq = r * 2.15
+    o = [(hx - wq, hy + r * .9), (hx, hy + r * .78), (hx + wq, hy + r * .9), (hx + wq + 30, 1250), (hx + wq + 40, H + 60),
+         (hx - wq - 40, H + 60), (hx - wq - 30, 1250)]
+    B.quilt_cover(q, o, L, rd, ink=10, R=360, seed=211, shade=PAL["quilt_sh"],
+                  seams=[[(hx - wq, 1250), (hx, 1262), (hx + wq, 1248)], [(hx - 200, hy + r * 1.1), (hx - 215, H)], [(hx + 200, hy + r * 1.1), (hx + 212, H)]],
+                  ridge=[(hx, hy + r * 1.2), (hx, H)])
+    q.flat(poly([(hx - wq, hy + r * .88), (hx + wq, hy + r * .88), (hx + wq + 4, hy + r * 1.1), (hx - wq - 4, hy + r * 1.1)]), "#f1ede4",
            clip=rast(spline(o, t=.6)).full())                       # the quilt's white cotton collar band at his chin
     MC.over(fig, q)
     return (hx, hy, r)
@@ -925,22 +928,25 @@ def bed_hands(p, L, rd, pose, sid, nudge=None):
     if pose == "fold": y_, m_ = {21: (2.7, 0), 22: (3, 0), 23: (2, 11)}[sid]       # before the move: 21's third bead not quite home
     else: y_, m_ = yrs
     if pose == "after": pose = "fold"
-    an = jupan(p, jx, jy, w, 90, L, rd, years=y_, months=m_)
-    hr = r * .32
+    an = jupan(p, jx, jy, w, 0, L, rd, years=y_, months=m_)      # across his chest, the counted end at the left (his right hand side)
+    bx0, by0, bx1, by1 = an.get("box") or (jx - w / 2, jy - w * .2, jx + w / 2, jy + w * .2)
+    hr = r * .3
+    low = by1 + hr * .15                       # the hands sit on the jupan's lower edge (the band stays clear below ~1150)
     if pose == "fold":
-        for (dx, dy, a) in ((-.07, .55, 115), (.08, .58, 65)):
-            sleeve_hand(p, jx + dx * w, jy + dy * w, hr, L, rd, ang=a)
+        for (dx, a) in ((-.3, 115), (.3, 65)):
+            sleeve_hand(p, jx + dx * w, low, hr, L, rd, ang=a)
     else:
-        sleeve_hand(p, jx - .06 * w, jy + .56 * w, hr, L, rd, ang=115)                # the left hand stays on the frame
-        beads = [b for b in (an.get("beads") or []) if b[2] == "y"]
-        k = {21: 2, 22: 2, 23: 2}[sid]
-        bx, by = (beads[k][0], beads[k][1]) if len(beads) > k else (jx, jy)
-        if pose == "flick":
-            sleeve_hand(p, bx + w * .2, by + w * .05, hr, L, rd, ang=-20)
-            MC.bead_clack(p, bx - w * .1, by - w * .02, s=34)
-        else:   # sweep: the arm laid across the chest from the right, the hand past the jupan's left side
-            sleeve_hand(p, jx - w * .32, jy - w * .02, hr, L, rd, ang=-12)
-            MC.bead_clack(p, bx - w * .1, by - w * .02, s=34)
+        sleeve_hand(p, jx + .3 * w, low, hr, L, rd, ang=65)                # one hand stays on the frame
+        bx, by = an.get("hand_at") or (jx - w * .3, jy)       # the next years bead (A's anchor)
+        if pose == "flick":     # the right hand on the counted bead, pushing it home to the left
+            sleeve_hand(p, bx + hr * .15, max(by + hr * 1.25, by1 + hr * .2), hr, L, rd, ang=-80)    # pushing up from below the rod
+            MC.bead_clack(p, bx + hr * .9, by - hr * .5, s=44)
+        else:   # sweep: the hand drawn along the rod from the right end to the counted beads
+            ex_ = bx1 + hr * .7
+            sleeve_hand(p, ex_, by + hr * .2, hr, L, rd, ang=-5)               # the hand swept off the jupan's right end
+            for k_ in range(3):
+                p.stroke([(bx + hr * .6, by - hr * (.5 - k_ * .5)), (ex_ - hr * 1.2, by - hr * (.5 - k_ * .5))], 4, 1, "#fff6e0", alpha=.7)
+            MC.bead_clack(p, bx - hr * .9, by - hr * .2, s=44)
     return an
 
 def _s21_build(sid=21, pose="fold", blink=None, part="all"):
@@ -1115,28 +1121,36 @@ register(28, _s28_build, [("a", dict(look=0)), ("b", dict(look=1))], pick=_s28_p
 # ============================================================================================================================
 S29_L = (.5, -.55, .7); S29_RD = (1, -.6, 0)
 def _s29_build(blink=None):
-    back, fig, boyp = Plane(), Plane(), Plane(); fig.ink_k = .8; boyp.ink_k = .82
+    """(lead review: the top-view mat read as a board against the wall) restaged at eye level from the mat's side: the old man lying on
+    the begae in the near left, three-quarter, chest-up, face ~37%, the jupan on his chest under the quilt's edge; the boy sitting
+    cross-legged just beyond him at the right, three-quarter front-left, head tilted, looking down at the jupan. Both faces."""
+    back, fig, boyp = Plane(), Plane(), Plane(); fig.ink_k = 1.05; boyp.ink_k = 1.0
     tod = "boy_day"
-    an = B.room_eye(back, 60, (560, -2800), door=(560, -500, 1180, 50), door_open=.9, tod=tod, seed=29, sheet=(14, 16), floor_span=(-700, 1780))
-    back.add(poly([(560, 40), (1180, 40), (1180, 900), (420, 700)]), "#ffd8a0", alpha=.5, blur=50)         # the door's warm light on the floor
-    MC.mat(back, 330, 1000, 470, 1400, -6, S29_L, S29_RD, view="top", pillow=False)
-    mat_paint(back, 95, 300, 565, 1700, seed=29)
-    hx, hy, r = 330, 720, 130
-    MC.begae(fig, hx - 10, hy - r * .6, 300, -6, S29_L, S29_RD, view="top")
-    lying(fig, hx, hy, r, -6, 0, 0, MC.HSPEC(eyes="half", mouth="flat", lid=.4, look=(.4, 0)), S29_L, S29_RD, sid=29, clip_r=1.2)
-    B.quilt_cover(fig, [(hx - 190, hy + r * .85), (hx + 190, hy + r * .8), (hx + 230, 1200), (hx + 200, 1700), (hx - 200, 1720), (hx - 230, 1200)],
-                  S29_L, S29_RD, ink=10, R=220, seed=291, seams=[[(hx - 200, 1150), (hx + 220, 1140)]])
-    jupan(fig, hx, hy + 330, 260, 86, S29_L, S29_RD, years=2, months=10)
-    spec = MC.HSPEC(eyes="closed" if blink else "open", mouth="flat", look=(-.7, .3), brows="skeptic", lid=0)
-    an_b = boy(boyp, 760, 640, 120, 30, 30, spec, S29_L, S29_RD, legs="cross", bottom=4.0, tilt=15, braid_side=-1, braid_front=False,
-               arms=[dict(sh="near", hand=(720, 980), hr=36, bend=.2), dict(sh="far", hand=(820, 990), hr=36, bend=-.2)])
-    floor_shadow(back, 1240, k=.55)
-    Lp = B.lit(glows=[(900, -60, 800, (1, .84, .55), .45)], haze=[(0, 600, "#ffe8c8", .04)], vig=.28, vig_col=(.05, .04, .05),
+    an = door_back(back, tod, door=(520, -80, 1160, 880), floor_y=880, vp=(760, 700), seed=29, open_=.6)
+    B.yo_mat(back, [(-60, 900), (900, 890), (980, 1060), (-60, 1090)], S29_L, S29_RD, seed=29)
+    # the boy beyond the mat (drawn first: the old man's pillow and quilt overlap his knee)
+    spec = MC.HSPEC(eyes="closed" if blink == "boy" else "open", mouth="flat", look=(-.75, .55), brows="skeptic", lid=0)
+    bx, by, br = 790, 520, 140
+    boy(boyp, bx, by, br, -32, -6, spec, S29_L, S29_RD, legs="cross", bottom=3.4, tilt=15, braid_side=-1, braid_front=False,
+        arms=[dict(sh="near", hand=(bx - 60, by + br * 3.2), hr=40, bend=.2), dict(sh="far", hand=(bx + 70, by + br * 3.25), hr=40, bend=-.2)])
+    B.face_fill(boyp, bx, by, br, col="#fff0dc", k=.14)
+    floor_shadow(back, 1240, k=.5)
+    # the old man: head on the begae at the near left, face three-quarter toward the boy (30's lying turn); the body under the quilt
+    # running right toward the boy, the jupan on his chest between them
+    hx, hy, r = 290, 800, 200
+    B.begae(fig, hx - 70, hy + r * .9, 300, 110, (.2, -.5, .8), S29_RD, cap_side=-1, seed=29)
+    spec_o = MC.HSPEC(eyes="closed" if blink == "old" else "half", mouth="flat", lid=.5, look=(.6, .2))
+    B.quilt_cover(fig, [(hx + 120, hy + 130), (hx + 380, hy + 70), (1140, hy + 140), (1140, 1260), (-60, 1270), (-60, hy + 240), (hx + 40, hy + 220)],
+                  S29_L, S29_RD, ink=10, R=200, seed=291, seams=[[(-40, 1180), (1120, 1160)]])
+    lying(fig, hx, hy, r, -70, 50, -6, spec_o, (.3, -.5, .8), (1, -.4, 0), sid=29, clip_r=1.3)
+    jupan(fig, hx + 330, hy + 200, 270, -6, S29_L, S29_RD, years=2, months=10)
+    sleeve_hand(fig, hx + 200, hy + 300, r * .24, S29_L, S29_RD, ang=30)
+    Lp = B.lit(glows=[(900, 200, 800, (1, .84, .55), .4)], haze=[(0, 880, "#ffe8c8", .05)], vig=.26, vig_col=(.05, .04, .05),
                bloom=(.78, .3, (1, .88, .66)))
-    layers = [(back, dict(blur=1.4)), (fig, {}), (boyp, {})]
+    layers = [(back, dict(blur=2.4)), (boyp, dict(blur=.5)), (fig, {})]
     return layers, Lp, np.maximum(fig.a, boyp.a), dict(back=back, fig=fig, boy=boyp), [("fig", .75), ("boy", .8)]
 
-register(29, _s29_build, [("a", {})], blinks=("boy",), median=34, drift=(0.0, .2), deep=.03, neutral=1.0)
+register(29, _s29_build, [("a", {})], blinks=("boy", "old"), median=34, drift=(0.0, .2), deep=.03, neutral=1.0)
 
 
 # ============================================================================================================================
@@ -1362,6 +1376,25 @@ register(35, _s35_build, [("a", dict(look=0)), ("b", dict(look=1))], pick=_s35_p
 # 36: UPRIGHT_LOW - cut on 'wide': bolt upright in one new drawing, eyes wide and round, brows shot up, the pink cheeks back
 # ============================================================================================================================
 S36_L = (-.3, -.35, .85); S36_RD = (.2, -1, 0)
+def wide_eyes(p, eyes, hx, r):
+    """(lead review: 'eyes went wide' must read at 270x480) a local override over the cast's eye dots: big round whites (~2.5x the calm
+    eye), small pupils with a catchlight, and the white long brows lifted high off the eyes, the outer ends still drooping (old man)"""
+    for e in eyes:
+        if e is None: continue
+        ex, ey = e; rx, ry = r * .19, r * .23
+        p.flat(ellipse(ex, ey, rx + r * .03, ry + r * .03), "#2a2024")                      # the ink ring
+        p.flat(ellipse(ex, ey, rx, ry), "#fbfaf6")
+        p.flat(ellipse(ex, ey + ry * .35, rx * .9, ry * .5), "#d8dce8", alpha=.35, blur=6)   # the lower white in a little shade
+        p.flat(ellipse(ex, ey + r * .02, r * .065, r * .07), "#1a1416")                       # the small pupil: shock
+        p.flat(ellipse(ex - r * .025, ey - r * .02, r * .022, r * .022), "#ffffff")
+        side = -1 if ex < hx else 1
+        by = ey - ry - r * .3                                                                    # high off the eye
+        arc = [(ex - side * r * .2, by + r * .06), (ex, by - r * .05), (ex + side * r * .2, by), (ex + side * r * .34, by + r * .14)]
+        p.stroke(arc, r * .15, r * .07, "#2a2024", taper=(.2, .6))
+        p.stroke(arc, r * .11, r * .045, "#f8f6f0", taper=(.2, .6))
+        for k in range(3):                                                                       # hair strands in the brow
+            p.stroke([(x, y - r * (.02 - .02 * k)) for x, y in arc[:3]], 2, 1, "#c8c4c8", alpha=.6)
+
 def _s36_build(brows=1, blink=None):
     back, fig, front = Plane(), Plane(), Plane(); fig.ink_k = 1.2
     tod = "door_bright"
@@ -1371,7 +1404,8 @@ def _s36_build(brows=1, blink=None):
     arms = [dict(sh="near", hand=(hx - 260, 1060), hr=r * .32, bend=.35), dict(sh="far", hand=(hx + 270, 1050), hr=r * .32, bend=-.35)]
     an_ = old_man(fig, hx, hy, r, -26, -12, spec, S36_L, S36_RD, sid=36, bottom=U.chest_up(hy, r), arms=arms, brows="lifted" if brows else "calm")
     B.face_fill(fig, hx, hy, r, col="#fff2e0", k=.22)
-    eye_light(fig, [an_.get("eye_l"), an_.get("eye_r")], r * .16, k=.95)
+    if brows: wide_eyes(fig, [an_.get("eye_l"), an_.get("eye_r")], hx, r)
+    else: eye_light(fig, [an_.get("eye_l"), an_.get("eye_r")], r * .16, k=.95)
     # the quilt fallen to his waist, bunched in front of him
     B.quilt_cover(front, [(-60, 1150), (200, 1100), (480, 1130), (760, 1090), (1140, 1150), (1140, H + 40), (-60, H + 40)], S36_L, S36_RD,
                   ink=11, R=260, seed=361, seams=[[(-40, 1500), (1120, 1480)], [(380, 1140), (330, 1900)]], ridge=[(-40, 1170), (1120, 1170)])
@@ -1398,18 +1432,34 @@ register(36, _s36_build, [("a", dict(brows=0)), ("b", dict(brows=1))], draw=_s36
 S37_L = (.3, -.5, .8); S37_RD = (-1, -.6, 0)
 S37_OLD = (360, 600, 135)
 S37_BOY = (790, 760, 112)
-S37_PATH = [(-1, 300, 1120, 1.0, 0), (.25, 420, 760, 1.15, -20), (.55, 650, 520, 1.3, 8), (.82, 790, 650, 1.1, 18), (1.0, 800, 900, 1.0, 0)]
+S37_PATH = [(-1, 330, 330, .8, 0), (.25, 460, 250, 1.0, -10), (.55, 620, 230, 1.0, 6), (.82, 770, 330, .95, 14), (1.0, 800, 560, .9, 0)]   # above both faces until it falls on him
 def flying_quilt(p, cx, cy, k, shape, L, rd):
-    """the quilt in the air: shape 0 bunched, 1 spreading up, 2 spread wide (a sail), 3 falling over him"""
-    w, h = {0: (360, 220), 1: (520, 300), 2: (680, 300), 3: (600, 380)}[shape]
+    """(lead review: the bunched quilt read as a brown sack) the quilt in the air as a WIDE flapping sheet: shape 0 lifting (still half
+    bunched), 1 opening, 2 spread wide (a sail), 3 settling over him. A wavy hem, the pale cotton lining showing along the lifted edge,
+    the quilting stitch grid across it, and the folds of the flap."""
+    w, h = {0: (560, 300), 1: (780, 330), 2: (900, 300), 3: (820, 380)}[shape]
     w, h = w * k, h * k
-    wav = {0: .25, 1: .18, 2: .12, 3: .2}[shape]
-    o = []
-    for i in range(14):
-        t = i / 14.0 * 6.283; rr = 1 + wav * math.sin(t * 3 + shape)
-        o.append((cx + math.cos(t) * w / 2 * rr, cy + math.sin(t) * h / 2 * rr * (1.2 if math.sin(t) > 0 and shape == 3 else 1)))
-    return B.quilt_cover(p, o, L, rd, ink=10, R=min(w, h) * .45, seed=370 + shape,
-                         seams=[[(cx - w * .3, cy - h * .05), (cx + w * .3, cy + h * .05)], [(cx - w * .05, cy - h * .35), (cx + w * .05, cy + h * .35)]])
+    amp = {0: .1, 1: .09, 2: .07, 3: .08}[shape]
+    def edge(t, sgn):     # a waving hem along x
+        return [(cx - w / 2 + w * u, cy + sgn * h / 2 + h * amp * math.sin(u * 9.4 + shape * 1.3 + t)) for u in np.linspace(0, 1, 12)]
+    top = edge(0.0, -1); bot = edge(1.7, 1)
+    o = top + bot[::-1]
+    # the lining: the same sheet a little lower and paler, peeking under the lifted top hem
+    lin = [(x, y + h * .1) for x, y in top] + [(x, y + h * .1) for x, y in bot[::-1]]
+    form(p, poly(lin), "#f1ede4", light=L, shade="#b8b4c0", core=.0, grad=.6, ink=9, R=60)
+    m = B.quilt_cover(p, [(x, y) for x, y in o], L, rd, ink=10, R=min(w, h) * .4, seed=370 + shape)
+    cm = m.full()
+    for u in np.linspace(.2, .8, 4):          # the stitch grid: lines across the flap, both ways
+        xs = cx - w / 2 + w * u
+        p.stroke([(xs, cy - h * .45), (xs + w * .02, cy + h * .45)], 4, 4, mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.7, clip=cm)
+    for v in (-.18, .18):
+        p.stroke([(cx - w * .48, cy + h * v + h * amp * math.sin(v * 5)), (cx + w * .48, cy + h * v - h * amp * math.sin(v * 5))], 4, 4,
+                 mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.7, clip=cm)
+    for u in (.33, .62):                    # the flap's folds: a dark trough and a lit crest
+        xs = cx - w / 2 + w * u
+        p.stroke([(xs, cy - h * .5), (xs + w * .05, cy + h * .5)], 26, 10, "#6a2008", alpha=.3, clip=cm, taper=(.3, .3), blur=8)
+        p.stroke([(xs + 18, cy - h * .5), (xs + w * .05 + 18, cy + h * .5)], 16, 6, "#ffc08a", alpha=.25, clip=cm, taper=(.3, .3), blur=6)
+    return m
 
 def _s37_build(state="fling", shape=0, blink=None):
     back, fig, boyp, q = Plane(), Plane(), Plane(), Plane(); fig.ink_k = .92; boyp.ink_k = .9
@@ -1433,6 +1483,11 @@ def _s37_build(state="fling", shape=0, blink=None):
         old_man(fig, ox - 20, oy - 90, orr, -30, 22, spec, S37_L, S37_RD, sid=37, bottom=5.2, legs="kneel",
                 arms=[dict(sh="near", hand=(ox - 190, oy + 220), hr=orr * .32, bend=.3), dict(sh="far", hand=(ox + 150, oy + 260), hr=orr * .32, bend=-.2)])
         B.quilt_lump(boyp, bx, by + 440, 560, 540, S37_L, S37_RD, seed=372)
+        # (lead review) who it hit: the boy's face peeking out under the hem, eyes wide, the hem lying over his hair
+        fx, fy, fr = bx - 70, by + 345, 100
+        MC.boy_head(boyp, fx, fy, fr, -20, -8, MC.HSPEC(eyes="wide", mouth="o", look=(-.6, -.2), brows="up", lid=0), S37_L, S37_RD)
+        B.quilt_cover(boyp, [(fx - 190, fy - 40), (fx - 60, fy - 95), (fx + 80, fy - 100), (fx + 200, fy - 60), (fx + 230, fy - 170),
+                             (fx - 210, fy - 160)], S37_L, S37_RD, ink=9, R=60, seed=373)
         hand_x, hand_y = bx + 10, by - 150
         form(boyp, spline([(hand_x - 26, by + 10), (hand_x + 26, by + 10), (hand_x + 22, hand_y + 20), (hand_x - 22, hand_y + 20)], t=.3),
              PAL["boy_jacket"], light=S37_L, shade="#9c8a74", core=.05, ink=9, R=30)

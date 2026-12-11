@@ -408,7 +408,7 @@ def shot2(c, f, st):
     j = ch(st, "jupan", "path", 0.0)
     items.append(("jupan", 0, dict(dx=lerp(-60, 120, j), dy=lerp(-80, -40, j) - 120 * j * (1 - j), rot=ch(st, "jupan", "rot_add") * .3, about=(700, 760))))
     items.append(("fg", 0))
-    frame(c, st, S2, items)
+    frame(c, st, S2, items, after=lambda c_: wash(c_, (.8, .88, 1.0), .4, grad=(800, 1920)))   # the near path's warm darks cooled to neutral
     tag_folk(c, st, f)
 
 # ====================================================================== SHOT 3 / 40: SLOPE_HIGH. The log roll toward the lens.
@@ -417,7 +417,7 @@ R3 = 105
 
 def s3_bg(): return pass_r("p3", cam3, "afternoon_warm")["img"]
 def s3_L():
-    L = dict(pass_r("p3", cam3, "afternoon_warm")["L"]); L["vig"] = .18
+    L = dict(pass_r("p3", cam3, "afternoon_warm")["L"]); L["vig"] = .34
     L["haze"] = list(L.get("haze", [])) + [[1250, 1920, [.18, .22, .2], .2]]; return L
 def s3_rd(): return rd_to((540, 760), pass_r("p3", cam3, "afternoon_warm")["sun"])
 
@@ -428,7 +428,7 @@ def s3_stick(stt): return [stick_plane(540, 400, 560, 0)]
 
 def roll_fg(stt):
     """the slope seen from high has no near darks: a strip of near grass in cool shade across the bottom corner"""
-    p = Plane(); grass_fg(p, 1720, 1920, seed=33, col="#2e4232", lit="#5a7448", dens=.6); return [p]
+    p = Plane(); grass_fg(p, 1630, 1920, seed=33, col="#2e4232", lit="#5a7448", dens=.7); return [p]
 
 S3 = Shot(3, s3_bg, dict(old=s3_old, jupan=s3_jupan, stick=s3_stick, fg=roll_fg), s3_L, dict(old=(0,)), median=42, keep=dict(old=.55))
 
@@ -588,9 +588,9 @@ def s9_old(stt):
                arms=[dict(sh="near", hand=(hx - 110, hy + 330), hr=40), dict(sh="far", hand=(hx + 120, hy + 330), hr=40)])
     return [p]
 def s9_grass(stt):
-    p = Plane(); grass_fg(p, 1180, 1920, seed=9, dens=.7, x0=380); return [p]
+    p = Plane(); grass_fg(p, 1130, 1920, seed=9, dens=.8); return [p]
 
-S9 = Shot(9, s9_bg, dict(old=s9_old, grass=s9_grass), s9_L, dict(old=0), median=42, keep=dict(old=.55))
+S9 = Shot(9, s9_bg, dict(old=s9_old, grass=s9_grass), s9_L, dict(old=0), median=42, keep=dict(old=.55), toe=(.3, 3.0, .03))
 
 def shot9(c, f, st):
     frame(c, st, S9, [("old", 0, dict(dy=ch(st, "old", "dy"))), ("grass", 0)])
@@ -599,6 +599,14 @@ def shot9(c, f, st):
 def cam10(): return MC.Pass.cam("SHADOW_CLOSE", cy=1300)
 FIG10 = (540, 600, 260)
 JUP10 = (540, 980, 440)
+
+def jup_push(x, y, w, yrs, hr=56):
+    """where a thumb pushes the next years bead up to the beam (the jupan's own geometry, ang 0: rod 1, under the next bead)"""
+    bt = w * .05; pc = (w - 2 * bt) / 5; bh = pc * .94 * .5; pitch = bh * 1.14; bmt = bh * .55
+    hgt = 7 * pitch + bmt + 2 * bt; beam1 = -hgt / 2 + bt + 2 * pitch + bmt
+    k = int(min(3, max(0, math.floor(yrs)))); fk = yrs - math.floor(yrs)
+    v = beam1 + pitch * (k + 1.5 - fk) + bh * .5 + hr * .7
+    return (x - w / 2 + bt + pc * 1.5, y + v)
 
 def s10_bg():
     """the shadowed sky is one flat blue: a gentle top-down gradient (deeper at the top) breaks it"""
@@ -614,7 +622,7 @@ def s10_old(stt):
     OLD(p, hx, hy, r, yaw=-24, pitch=-18, spec=HSPEC(eyes="half", mouth="flat", lid=0.0, look=(0, .8)), L=Lq, rd=(.2, -1),
                cheeks="drained", health="shaken", clothes="outdoor", bottom=U.chest_up(hy, r), sash_jupan=False, brows="sad",
                jupan=lambda p_: MC.jupan(p_, x, y, w, 0, Lq, (.2, -1), state=dict(years=yrs, months=0, second=0)),
-               arms=[dict(sh="left", hand=((x - w * .5 + w * .3 * yrs / 3, y - 50) if 0 < yrs < 3 else (x - w * .53, y + 20)), hr=56, bend=.25),
+               arms=[dict(sh="left", hand=(jup_push(x, y, w, yrs) if 0 < yrs < 3 else (x - w * .53, y + 20)), hr=56, bend=.25),
                      dict(sh="right", hand=(x + w * .53, y + 20), hr=56, bend=-.25)])
     p.multiply(poly([(-40, 1150), (W + 40, 1110), (W + 40, H + 40), (-40, H + 40)]), (.26, .3, .46), alpha=1.0, blur=70)   # his jacket in the hill's cool shadow
     return [p]
@@ -644,7 +652,7 @@ def s11_old(stt):
                arms=[dict(sh="near", hand=(hx + 150, hy + 390), hr=40), dict(sh="far", hand=(hx - 150, hy + 390), hr=40)])
     return [p]
 
-S11 = Shot(11, s11_bg, dict(old=s11_old), s11_L, dict(old=0), median=42, keep=dict(old=.55))
+S11 = Shot(11, s11_bg, dict(old=s11_old), s11_L, dict(old=0), median=42, keep=dict(old=.55), toe=(.3, 3.0, .03))
 
 def shot11(c, f, st):
     def after(c):
