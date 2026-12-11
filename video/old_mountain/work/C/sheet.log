@@ -1,0 +1,118 @@
+wrote /home/user/Blender-project/video/old_mountain/sheets/sheet_C.jpg
+f651   7 f0+3       flat  0.97%  luma p0.5   2.6  mean 120.7  dark2% RGB [8.3 8.1 8.1]  PASS
+f699   7 mid        flat  0.97%  luma p0.5   2.0  mean 116.2  dark2% RGB [ 5.5  8.  10.5]  PASS
+f747   7 f1-3       flat  1.03%  luma p0.5   2.3  mean 111.9  dark2% RGB [ 2.6  6.6 11.2]  PASS
+f753   8 f0+3       flat  0.80%  luma p0.5   0.0  mean  96.4  dark2% RGB [0.2 0.1 1.7]  PASS
+f791   8 bow        flat  0.61%  luma p0.5   0.0  mean  99.0  dark2% RGB [1.1 0.2 2.3]  PASS
+f796   8 mid        flat  0.65%  luma p0.5   0.0  mean  99.7  dark2% RGB [1.3 0.3 2.4]  PASS
+f839   8 f1-3       flat  0.65%  luma p0.5   0.2  mean 102.2  dark2% RGB [4.9 2.2 4. ]  PASS
+f1118  12 f0+3      flat  2.54%  luma p0.5   0.0  mean  76.2  dark2% RGB [0. 0. 0.]  PASS
+f1173  12 mid       flat  1.43%  luma p0.5   0.0  mean  79.2  dark2% RGB [0.4 0.8 0.2]  PASS
+f1175  12 look      flat  1.40%  luma p0.5   0.0  mean  79.1  dark2% RGB [0.3 0.8 0.1]  PASS
+f1229  12 f1-3      flat  0.60%  luma p0.5   0.9  mean  81.2  dark2% RGB [2.9 3.4 0.7]  PASS
+f2527  26 f0+3      flat  1.69%  luma p0.5   2.7  mean  90.0  dark2% RGB [3.9 2.9 1.7]  PASS
+f2574  26 turn      flat  1.79%  luma p0.5   3.0  mean  91.0  dark2% RGB [4.1 2.8 2.5]  PASS
+f2576  26 mid       flat  1.79%  luma p0.5   3.0  mean  91.1  dark2% RGB [4.3 2.8 2.5]  PASS
+f2626  26 f1-3      flat  2.01%  luma p0.5   2.7  mean  95.1  dark2% RGB [3.8 2.8 1.8]  PASS
+f3582  38 f0+3      flat  4.32%  luma p0.5   2.7  mean  91.0  dark2% RGB [2.9 2.6 2.6]  FAIL
+f3633  38 mid       flat  2.96%  luma p0.5   2.6  mean  92.7  dark2% RGB [3.6 3.3 3.2]  PASS
+f3649  38 son       flat  3.03%  luma p0.5   2.7  mean  93.6  dark2% RGB [3.6 3.4 3.3]  PASS
+f3684  38 f1-3      flat  3.20%  luma p0.5   2.7  mean  95.4  dark2% RGB [3.5 3.2 3.1]  PASS
+f4012  42 f0+3      flat  0.76%  luma p0.5   0.0  mean 100.7  dark2% RGB [0.1 0.  0.5]  PASS
+f4027  42 clack     flat  0.78%  luma p0.5   0.0  mean 101.3  dark2% RGB [0.1 0.  1.2]  PASS
+f4040  42 mid       flat  0.81%  luma p0.5   0.0  mean 101.8  dark2% RGB [0.  0.  0.6]  PASS
+f4069  42 f1-3      flat  0.82%  luma p0.5   0.0  mean 102.9  dark2% RGB [0.  0.  0.6]  PASS
+f4075  43 f0+3      flat  0.76%  luma p0.5   0.0  mean 100.3  dark2% RGB [0.  0.  0.6]  PASS
+f4088  43 clack     flat  0.78%  luma p0.5   0.0  mean 100.8  dark2% RGB [0.1 0.  0.6]  PASS
+f4098  43 mid       flat  0.79%  luma p0.5   0.0  mean 101.2  dark2% RGB [0.1 0.  0.6]  PASS
+f4122  43 f1-3      flat  0.83%  luma p0.5   0.0  mean 102.4  dark2% RGB [0.  0.  0.7]  PASS
+f4128  44 f0+3      flat  0.75%  luma p0.5   0.0  mean 100.2  dark2% RGB [0.  0.  0.6]  PASS
+f4141  44 look      flat  0.56%  luma p0.5   0.0  mean  99.4  dark2% RGB [0.  0.  0.8]  PASS
+f4173  44 mid       flat  0.74%  luma p0.5   0.0  mean 100.7  dark2% RGB [0.  0.  0.7]  PASS
+f4173  44 second    flat  0.74%  luma p0.5   0.0  mean 100.7  dark2% RGB [0.  0.  0.7]  PASS
+f4219  44 f1-3      flat  0.67%  luma p0.5   0.0  mean 103.7  dark2% RGB [0.  0.  0.8]  PASS
+f4225  45 f0+3      flat  0.37%  luma p0.5   3.0  mean 104.0  dark2% RGB [8.9 8.6 8.2]  PASS
+f4247  45 louder    flat  0.39%  luma p0.5   2.4  mean 102.9  dark2% RGB [10.   9.3  9.1]  PASS
+f4265  45 mid       flat  0.40%  luma p0.5   2.6  mean 103.3  dark2% RGB [9.7 9.1 9. ]  PASS
+f4305  45 f1-3      flat  0.40%  luma p0.5   3.0  mean 106.1  dark2% RGB [8.1 8.2 8.1]  PASS
+f4311  46 f0+3      flat  0.79%  luma p0.5   2.4  mean 102.2  dark2% RGB [3.5 2.7 2.8]  PASS
+f4338  46 warm      flat  0.93%  luma p0.5   2.4  mean 101.5  dark2% RGB [3.4 2.7 2.9]  PASS
+f4361  46 mid       flat  0.80%  luma p0.5   2.0  mean  76.3  dark2% RGB [3.7 2.1 2.7]  PASS
+f4368  46 sunset    flat  0.80%  luma p0.5   2.4  mean  75.9  dark2% RGB [3.4 2.6 2.8]  PASS
+f4411  46 f1-3      flat  0.68%  luma p0.5   2.4  mean  74.3  dark2% RGB [4.1 2.6 2.7]  PASS
+f4417  47 f0+3      flat  0.78%  luma p0.5   0.0  mean 121.7  dark2% RGB [0.1 0.  1. ]  PASS
+f4480  47 turn      flat  0.93%  luma p0.5   0.2  mean 108.4  dark2% RGB [2.1 2.3 4.9]  PASS
+f4496  47 mid       flat  0.81%  luma p0.5   0.6  mean 109.2  dark2% RGB [3.1 2.8 5.8]  PASS
+f4576  47 f1-3      flat  0.92%  luma p0.5   3.0  mean 101.2  dark2% RGB [8.5 6.4 8.4]  PASS
+f4582  48 f0+3      flat  3.62%  luma p0.5   0.0  mean 112.6  dark2% RGB [0.  0.  1.1]  PASS
+f4599  48 autumn    flat  3.60%  luma p0.5   0.0  mean 113.5  dark2% RGB [0.  0.  2.4]  PASS
+f4615  48 winter    flat  0.99%  luma p0.5   2.6  mean  98.0  dark2% RGB [1.2 4.2 9.4]  PASS
+f4627  48 mid       flat  1.06%  luma p0.5   3.3  mean  99.0  dark2% RGB [ 2.1  5.3 10.8]  PASS
+f4644  48 spring    flat  1.29%  luma p0.5   4.5  mean 113.3  dark2% RGB [ 3.5  7.3 13. ]  PASS
+f4672  48 f1-3      flat  3.16%  luma p0.5   4.5  mean 129.2  dark2% RGB [ 2.5  6.6 12.1]  PASS
+f4678  49 f0+3      flat  2.31%  luma p0.5   1.0  mean  97.8  dark2% RGB [11.   7.2 11.6]  PASS
+f4726  49 smile     flat  1.66%  luma p0.5   1.1  mean  96.0  dark2% RGB [ 9.7  9.  10.2]  PASS
+f4753  49 mid       flat  1.81%  luma p0.5   1.3  mean  94.8  dark2% RGB [ 9.3  9.6 10.1]  PASS
+f4829  49 f1-3      flat  3.13%  luma p0.5   1.3  mean  90.9  dark2% RGB [ 6.4 10.8  7.6]  PASS
+f4835  50 f0+3      flat  1.75%  luma p0.5   4.0  mean  94.6  dark2% RGB [5.7 5.4 6.9]  PASS
+f4896  50 crush     flat  1.54%  luma p0.5   6.0  mean  98.0  dark2% RGB [7.4 7.2 8.1]  PASS
+f4906  50 mid       flat  1.52%  luma p0.5   6.0  mean  98.5  dark2% RGB [7.9 7.4 8.5]  PASS
+f4910  50 dark      flat  1.52%  luma p0.5   6.0  mean  98.6  dark2% RGB [7.8 7.4 8.4]  PASS
+f4977  50 f1-3      flat  1.47%  luma p0.5   0.0  mean  91.0  dark2% RGB [1.4 1.3 1.8]  PASS
+f4983  51 f0+3      flat  2.05%  luma p0.5   0.0  mean 113.4  dark2% RGB [0.1 0.  1.2]  PASS
+f5008  51 open      flat  1.98%  luma p0.5   0.0  mean 116.1  dark2% RGB [0.1 0.  1.4]  PASS
+f5020  51 free      flat  3.79%  luma p0.5   0.0  mean 125.8  dark2% RGB [0.4 0.1 3.1]  PASS
+f5021  51 mid       flat  3.79%  luma p0.5   0.0  mean 125.8  dark2% RGB [0.4 0.1 3.1]  PASS
+f5060  51 f1-3      flat  3.59%  luma p0.5   0.0  mean 123.6  dark2% RGB [0.3 0.  2.8]  PASS
+f5066  52 f0+3      flat  2.43%  luma p0.5   0.0  mean 103.2  dark2% RGB [0. 0. 0.]  PASS
+f5108  52 mid       flat  1.43%  luma p0.5   0.0  mean 107.4  dark2% RGB [0. 0. 0.]  PASS
+f5121  52 down      flat  1.20%  luma p0.5   0.0  mean 107.8  dark2% RGB [0. 0. 0.]  PASS
+f5150  52 f1-3      flat  0.42%  luma p0.5   0.0  mean 110.8  dark2% RGB [0.  0.  0.7]  PASS
+f5156  53 f0+3      flat  0.97%  luma p0.5   3.6  mean 111.8  dark2% RGB [7.2 5.6 5.4]  PASS
+f5192  53 mid       flat  1.03%  luma p0.5   3.4  mean 114.5  dark2% RGB [7.1 5.4 5.3]  PASS
+f5203  53 turn      flat  1.05%  luma p0.5   3.5  mean 115.4  dark2% RGB [7.5 5.6 5.5]  PASS
+f5228  53 f1-3      flat  1.09%  luma p0.5   3.4  mean 116.8  dark2% RGB [7.2 5.2 5.2]  PASS
+f5234  54 f0+3      flat  0.98%  luma p0.5   0.0  mean 100.4  dark2% RGB [0.7 0.5 1.1]  PASS
+f5295  54 mid       flat  1.19%  luma p0.5   0.0  mean 104.5  dark2% RGB [1.3 1.  1.9]  PASS
+f5308  54 sun       flat  1.16%  luma p0.5   0.2  mean 105.1  dark2% RGB [1.5 1.  2.1]  PASS
+f5357  54 f1-3      flat  1.31%  luma p0.5   0.2  mean 123.7  dark2% RGB [2.7 2.1 2.8]  PASS
+f5363  55 f0+3      flat  2.51%  luma p0.5   3.0  mean 104.8  dark2% RGB [5.2 5.1 5.3]  PASS
+f5424  55 mid       flat  2.27%  luma p0.5   3.0  mean 102.4  dark2% RGB [6.1 5.4 5.8]  PASS
+f5441  55 lamp      flat  2.23%  luma p0.5   3.0  mean 101.6  dark2% RGB [6.1 5.5 5.7]  PASS
+f5486  55 f1-3      flat  2.08%  luma p0.5   3.0  mean 101.3  dark2% RGB [6.3 5.8 5.9]  PASS
+f5492  56 f0+3      flat  1.41%  luma p0.5   0.0  mean 105.1  dark2% RGB [1.9 1.8 3. ]  PASS
+f5528  56 tray      flat  1.46%  luma p0.5   0.0  mean 106.9  dark2% RGB [1.6 1.3 2.5]  PASS
+f5539  56 mid       flat  1.51%  luma p0.5   0.2  mean 107.4  dark2% RGB [2.  1.3 2.9]  PASS
+f5586  56 f1-3      flat  1.43%  luma p0.5   0.2  mean 108.5  dark2% RGB [2.  1.3 2.8]  PASS
+f5592  57 f0+3      flat  5.98%  luma p0.5   2.0  mean 108.3  dark2% RGB [2.6 2.3 2.3]  FAIL
+f5624  57 mid       flat  6.36%  luma p0.5   2.0  mean 109.5  dark2% RGB [2.6 2.4 2.4]  FAIL
+f5628  57 eyes      flat  6.35%  luma p0.5   2.0  mean 108.8  dark2% RGB [2.6 2.4 2.4]  FAIL
+f5656  57 f1-3      flat  6.57%  luma p0.5   2.0  mean 109.6  dark2% RGB [2.7 2.4 2.4]  FAIL
+f5662  58 f0+3      flat  2.62%  luma p0.5   3.7  mean  97.9  dark2% RGB [7.5 3.9 4.6]  PASS
+f5690  58 dim       flat  2.77%  luma p0.5   3.4  mean  98.8  dark2% RGB [6.1 3.3 4.2]  PASS
+f5699  58 mid       flat  2.79%  luma p0.5   3.0  mean  99.0  dark2% RGB [5.2 3.  3.7]  PASS
+f5737  58 f1-3      flat  2.84%  luma p0.5   3.0  mean  99.5  dark2% RGB [3.5 2.8 2.9]  PASS
+f5940  end          flat  3.97%  luma p0.5   7.2  mean  45.6  dark2% RGB [8.9 5.7 9.3]  PASS
+f6050  end mid      flat  3.98%  luma p0.5   7.4  mean  45.6  dark2% RGB [8.9 5.8 9.4]  PASS
+p00648_00750.mp4 frames 17  meanV 130.0  minV(frame) 126.3  black rows 0
+p00750_00842.mp4 frames 16  meanV 116.0  minV(frame) 113.1  black rows 0
+p01115_01232.mp4 frames 20  meanV 102.1  minV(frame) 99.6  black rows 0
+p02524_02629.mp4 frames 18  meanV 105.5  minV(frame) 102.7  black rows 28
+p03579_03687.mp4 frames 18  meanV 103.0  minV(frame) 100.6  black rows 244
+p04009_04072.mp4 frames 11  meanV 107.7  minV(frame) 106.8  black rows 0
+p04072_04125.mp4 frames 9  meanV 107.0  minV(frame) 106.4  black rows 0
+p04125_04222.mp4 frames 17  meanV 107.3  minV(frame) 105.9  black rows 0
+p04222_04308.mp4 frames 15  meanV 115.5  minV(frame) 114.2  black rows 0
+p04308_04414.mp4 frames 18  meanV 97.5  minV(frame) 83.5  black rows 0
+p04414_04579.mp4 frames 28  meanV 127.2  minV(frame) 119.5  black rows 0
+p04579_04675.mp4 frames 16  meanV 127.3  minV(frame) 114.5  black rows 121
+p04675_04832.mp4 frames 27  meanV 128.0  minV(frame) 125.3  black rows 0
+p04832_04980.mp4 frames 25  meanV 109.9  minV(frame) 104.3  black rows 0
+p04980_05063.mp4 frames 14  meanV 120.8  minV(frame) 114.3  black rows 0
+p05063_05153.mp4 frames 15  meanV 107.1  minV(frame) 103.0  black rows 131
+p05153_05231.mp4 frames 13  meanV 124.0  minV(frame) 121.6  black rows 0
+p05231_05360.mp4 frames 22  meanV 116.1  minV(frame) 107.6  black rows 0
+p05360_05489.mp4 frames 22  meanV 107.8  minV(frame) 105.8  black rows 0
+p05489_05589.mp4 frames 17  meanV 124.0  minV(frame) 121.4  black rows 0
+p05589_05659.mp4 frames 12  meanV 110.5  minV(frame) 109.3  black rows 0
+p05659_05740.mp4 frames 14  meanV 114.5  minV(frame) 112.2  black rows 111

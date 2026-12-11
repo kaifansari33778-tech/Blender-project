@@ -32,8 +32,19 @@ SWAPS = [(791, "8 bow"), (1175, "12 look"), (2574, "26 turn"), (3649, "38 son"),
          (5008, "51 open"), (5020, "51 free"), (5121, "52 down"), (5203, "53 turn"), (5308, "54 sun"), (5441, "55 lamp"), (5528, "56 tray"),
          (5628, "57 eyes"), (5690, "58 dim"), (5940, "end"), (6050, "end mid")]
 frames = sorted(frames + SWAPS)
-import shotutil as U
-def flat_gate(rgb): return U.flat_gate(rgb.astype(np.float32) / 255) * 100, None
+def flat_gate(rgb, tol=3):
+    """shotutil.flat_gate (largest 4-connected one-colour region after a 3 px blur, tol 3), but testing colours by pixel count, largest
+    first, and stopping once a colour has fewer pixels than the best region (same result, seconds not minutes)"""
+    q = (cv2.GaussianBlur(rgb, (0, 0), 1.5) // tol).astype(np.int32)
+    lab = (q[..., 0] * 65536 + q[..., 1] * 256 + q[..., 2]).ravel()
+    vals, cnt = np.unique(lab, return_counts=True); order = np.argsort(-cnt); best = 0
+    lab = lab.reshape(rgb.shape[:2])
+    for i in order:
+        if cnt[i] <= best: break
+        m = (lab == vals[i]).astype(np.uint8)
+        n, cc, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4)
+        if n > 1: best = max(best, int(st[1:, cv2.CC_STAT_AREA].max()))
+    return best / rgb.shape[0] / rgb.shape[1] * 100, None
 tiles, rows_txt = [], []
 for f, lab in frames:
     im = grab(f)

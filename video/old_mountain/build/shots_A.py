@@ -231,6 +231,9 @@ def grass_fg(p, y0, y1, seed=0, col="#6a8c5c", lit="#aac476", dens=1.0, x0=-40, 
     edge = [(x0, y1 + 200), (x0, y0 + 60)] + [(x0 + (x1 - x0) * u, y0 + 30 * math.sin(u * 9 + seed) + 20) for u in np.linspace(.1, .9, 7)] + [(x1, y0 + 10), (x1, y1 + 200)]
     m = p.flat(spline(edge, t=.4), col)
     mf = m.full()
+    for k in range(8):                    # a smooth darkening toward the lens (a flat base fails the flat gate)
+        yk = y0 + (y1 + 200 - y0) * k / 8.0
+        p.multiply(poly([(x0, yk), (x1, yk), (x1, y1 + 220), (x0, y1 + 220)]), (.93, .94, .96), alpha=.6, clip=mf, blur=50)
     for i in range(int(40 * dens)):       # painted patches inside the base
         cx, cy = r_.uniform(x0, x1), r_.uniform(y0 + 40, y1 + 100)
         p.flat(ellipse(cx, cy, r_.uniform(50, 140), r_.uniform(20, 50), rot=r_.uniform(-20, 20)), mix(col, lit if r_.random() < .5 else "#3a5040", r_.uniform(.15, .35)), alpha=.8, clip=mf, blur=6)
@@ -408,7 +411,7 @@ def shot2(c, f, st):
     j = ch(st, "jupan", "path", 0.0)
     items.append(("jupan", 0, dict(dx=lerp(-60, 120, j), dy=lerp(-80, -40, j) - 120 * j * (1 - j), rot=ch(st, "jupan", "rot_add") * .3, about=(700, 760))))
     items.append(("fg", 0))
-    frame(c, st, S2, items, after=lambda c_: wash(c_, (.8, .88, 1.0), .4, grad=(800, 1920)))   # the near path's warm darks cooled to neutral
+    frame(c, st, S2, items, after=lambda c_: wash(c_, (.78, .86, 1.0), .6, grad=(600, 1920)))   # the near path's warm darks cooled to neutral
     tag_folk(c, st, f)
 
 # ====================================================================== SHOT 3 / 40: SLOPE_HIGH. The log roll toward the lens.
@@ -428,7 +431,7 @@ def s3_stick(stt): return [stick_plane(540, 400, 560, 0)]
 
 def roll_fg(stt):
     """the slope seen from high has no near darks: a strip of near grass in cool shade across the bottom corner"""
-    p = Plane(); grass_fg(p, 1630, 1920, seed=33, col="#2e4232", lit="#5a7448", dens=.7); return [p]
+    p = Plane(); grass_fg(p, 1450, 1920, seed=33, col="#22322a", lit="#4a6440", dens=.7); return [p]
 
 S3 = Shot(3, s3_bg, dict(old=s3_old, jupan=s3_jupan, stick=s3_stick, fg=roll_fg), s3_L, dict(old=(0,)), median=42, keep=dict(old=.55))
 

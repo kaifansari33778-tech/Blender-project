@@ -327,7 +327,9 @@ def from_render(r, rim="#ffd8a0"):
         sky = np.clip(1 - np.asarray(r["occl"], np.float32), 0, 1)
         if sky.mean() > .05:
             n = C.vnoise((H, W), 220, 11, 3); ramp = np.linspace(-1, 1, W, dtype=np.float32)[None, :] * np.linspace(1, .3, H, dtype=np.float32)[:, None]
-            img = np.clip(img * (1 + (.045 * n + .05 * ramp) * sky)[..., None], 0, 1)
+            img = np.clip(img * (1 + (.055 * n + .05 * ramp) * sky)[..., None], 0, 1)
+    if r.get("cam", ("pass",))[0] == "room":   # hanji paper and plaster: a faint breakup (the paper door panels failed the flat gate in 57)
+        img = np.clip(img * (1 + .05 * C.vnoise((H, W), 90, 23, 3))[..., None], 0, 1)
     L = dict(r.get("L") or {})
     sun = tuple(r.get("sun_xy") or r.get("sun") or r.get("lamp_xy") or (540, 300))[:2]
     return dict(back=[(CU.plane_from(img), {})], front=[], L=L, fig_L=tuple(r.get("fig_L", (-.3, -.45, .85))), rim=r.get("rim", rim),
@@ -554,7 +556,7 @@ OM38 = dict(hx=560, hy=680, r=200, yaw=22)
 SON38 = dict(hx=170, hy=720, r=62)
 
 def s38_build(step=0, turn=False):
-    s = with_fg(plate("pass", "LANE_LOW", "morning_gold"), C.grass_fg(1280, seed=38, cool=.5))
+    s = with_fg(plate("pass", "LANE_LOW", "morning_gold"), C.grass_fg(1280, seed=38, cool=.35, dark=.5))
     def son(p):
         g = SON38; r = g["r"]
         bowl = lambda p_, h: form(p_, ellipse(h[0] + .3 * r, h[1] - .1 * r, .55 * r, .25 * r), "#e8e0d0", light=s["fig_L"], shade="#a8a090", rim=s["rim"],
@@ -846,11 +848,11 @@ def shot47(c, f, st):
 
 
 # ====================================================================================== 48: the seasons over the pass, he looks up at it
-OM48 = dict(hx=380, hy=700, r=150, yaw=120)
+OM48 = dict(hx=380, hy=700, r=150, yaw=100)
 SEASONS = [("summer", "day_soft"), ("autumn", "autumn"), ("winter", "winter"), ("spring", "spring")]
 
 def s48_build(tod):
-    s = with_fg(plate("pass", "SEASONS_LOCK", tod), C.wash_fg(48))
+    s = with_fg(plate("pass", "SEASONS_LOCK", tod, dy=420), C.wash_fg(48))     # the slope up into the frame so its colour turns
     g = OM48; r = g["r"]
     def old(p):
         sx = g["hx"] + 1.1 * r
@@ -858,10 +860,10 @@ def s48_build(tod):
                     health="strong", age="later", clothes="later", bottom=U.chest_up(g["hy"], r), stick=(sx, g["hy"] + 1.6 * r, sx + .1 * r, 2000),
                     arms=[dict(sh="near", hand=(sx, g["hy"] + 1.8 * r), hr=.3 * r, bend=.2)])
     po, _ = fig(old)
-    d = assemble(s, [po]); d["shade"] = (1440, 2000, (.5, .55, .7), .5)     # the near stream in shade: the band field and the darks
+    d = assemble(s, [po]); d["shade"] = (1440, 2000, (.55, .6, .75), .3)     # the near stream in shade: the band field and the darks
     return d
 
-B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="summer", median=38.0)
+B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="winter", median=38.0)   # the brightest season sets the black level
 
 def shot48(c, f, st):
     names = ["summer", "autumn", "winter", "spring"]
@@ -972,7 +974,7 @@ def shot50(c, f, st):
 # ---- 51: the door slides open; he stands in it, free
 def s51_build(door=.5):
     s = room("DOOR_HALF", "door_bright", door=door)
-    g = dict(hx=800, hy=760, r=230, yaw=-105); r = g["r"]
+    g = dict(hx=800, hy=760, r=230, yaw=-82); r = g["r"]           # turned to the door at the left: eye, brow tips, goatee in profile
     def old(p):
         sp = HS(eyes="open", brows="up", mouth="smile", look=(.6, -.3))
         return olds(p, g["hx"], g["hy"], r, g["yaw"], -6, sp, s, cheeks="returned", health="strong", clothes="bed", bottom=U.chest_up(g["hy"], r),
@@ -991,7 +993,7 @@ def shot51(c, f, st):
     CU.tags(c, st, f)
 
 # ---- 57: over his shoulder in the doorway: the empty mat, the jupan left on it
-OM57 = dict(hx=860, hy=600, r=190, yaw=-122)
+OM57 = dict(hx=860, hy=600, r=190, yaw=-100)
 
 def s57_build(down=0.0):
     s = room("DOORWAY_OTS", "day_grey")
