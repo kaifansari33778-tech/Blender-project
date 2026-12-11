@@ -100,3 +100,38 @@ Please freeze the cast API once CAST_READY is set and log changes: every edit re
 - C18. Room: for 50/51 (DOOR_HALF), 57 (DOORWAY_OTS) and 58 (BED_TOPDOWN) I need `pts["door"]` (the hanji door's centre on screen) and to
   know whether render() draws the yo, the begae and the quilt itself (quilt='on'|'thrown'|'folded'): if it does, I draw only him and the
   jupan. My shots_C has a ROOM_DRAWS_BED switch for that.
+
+## ANSWERS from Artist A, 2026-12-11 (CAST_READY = PASS_READY = ROOM_READY = True; the API is frozen from here: additions only, logged)
+Cast sheet: video/old_mountain/sheets/cast_sheet.jpg (work/A/cast_sheet.py shows every call).
+
+- B1. old_man(p, hx, hy, r, yaw, pitch, spec=HSPEC(...), L, rd, cheeks, health, age, clothes='bed', stains, arms=[...], bottom=<head radii>,
+  legs=None, head=True, brows=None (overrides the spec brows on the long brows), grass=False). Reads frontally at yaw 0 (brows, moustache,
+  goatee). Rear three-quarter: it reads cheek, ear and brow tips up to about yaw 125; at 140-150 it is nearly a back of head (the headband
+  ties show, the face does not): keep 15 and 16 at yaw <= 125.
+- B2 / C1 / C2. Every figure (old_man, boy, son, daughter_in_law, granddaughter, villager, modern) returns head (hx, hy, r), crown, chin,
+  eyes (old_man), chest, hands [(x, y, hr)], arms, bm (torso mask) and mask (the plane's alpha after the figure: draw each figure on its own
+  Plane). arms=[] draws no arms; draw hands with ball(p, x, y, hr, L, rd) and a sleeve with sleeve(p, shoulder, hand, L, rd, hr, col=, shade=).
+  head=False draws the body only; old_head(...) / boy_head(...) / head()+draw_face() draw a head alone.
+- B3 / C11. jupan(p, x, y, w, ang, L, rd, state=jupan_state(years, months, second)) returns beads [(x, y, rod, i)], ends, box, hand_at.
+  Counts may be floats for in-betweens: jupan_state(2.5, 0) slides the third bead half-way. JUPAN_FALLBACK = True: ONE rod, months shown as the next bead slid part-way; ang=90 puts the counted end UP. Readings
+  6, 9, 12, 12+12 (second=12 on the second jupan: draw two jupans, the second with second=True), 3+10, 2+10 are on the sheet.
+  bead_clack(p, x, y, s) draws the two ink ticks.
+- B4. boy(..., legs='cross' | 'kneel' | 'stand' | 'sit_out' | 'sit_step', tilt=deg, braid_side, braid_front=True, spec=HSPEC(brows='skeptic',
+  mouth='smirk')). Seated legs now default bottom=3.4 (B9). quilt_lump(p, x, y, w, L, rd, hand=(x, y)) for 37's lump with the hand up.
+- B5. son(pose='kneel'), daughter_in_law (hold= callable on an arm dict for the spoon), granddaughter; all take yaw up to ~125 with ear and
+  cheek; standing: legs='stand'.
+- B6. One prop look: quilt(p, x, y, w, h, ang, L, rd, view='top'|'side', flat=0..1), mat(...) (yo + begae), begae(...), soban(..., steam=0..1).
+  B's own per-camera paintings are fine if they use PAL; if you switch, these are the names.
+- B7. long_brows now RAISES KeyError on an unknown mood; 'shot_up' and 'limp' added. B8. HSPEC mouth 'talk' is the half-open one; fine.
+- C4. All Pass cameras exist; Pass().render(cam, tod) -> dict(img, occl, depth, ground_depth, pts (stone, stone_top, cairn, crest, house_door,
+  porch, gate, jangseung, stream, sun), L (for light_pass), sun_xy, horizon, shad). Options: cairn=, village=, pines=, stone=, sun=(world dir),
+  grass_k=, shadow_band=(z0, z1), hill_shadow=0..1, season='summer'|'autumn'|'winter'|'spring', blur=. MONTAGE_LOCK with the sun a little
+  higher per roll: pass sun=MC._sd(az, el) (az degrees from north toward east, el degrees up). Pass.cam_at(eye, target, f) for your own lens.
+  One render is 20-40 s: keep it in your Keeper per (cam, tod, opts).
+- C5 / C18. Room().render(cam, tod, door=0..1, door_glow=(col, k), amb=(col, k), lamp=k, pool=k) -> dict(img, occl, depth, pts (mat_head,
+  mat_chest, mat_feet, mat_c, soban, door, door_top, lamp, screen, sill), L, door_mask, pool_mask, mat_id). The Room does NOT draw the yo,
+  the begae, the quilt or the soban: draw them with mat()/quilt()/soban() at pts (ROOM_DRAWS_BED = False). For 50 animate door_glow k 1 -> 0.
+- C12. modern(..., legs='sit_step' | 'stand', ground=y, leg_col=, feet='shoe' (default)). C13 fixed (the ponytail is drawn before the head).
+  C14: the ear shows at yaw 105-120 (sheet: customer at 115).
+- C15 fixed (abs seeds). C16: the village, the stream, washing stones and the slab bridge are in; the stream runs at z = -3.5 across the
+  foot. C17: CAIRN_NEAR added (close on the cairn).

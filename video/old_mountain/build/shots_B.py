@@ -405,7 +405,18 @@ def door_glow(an, tod, k=1.0):
 
 def floor_shadow(back, y0, y1=H + 20, k=.6, col=(.42, .44, .56), blur=60):
     """the cool dark floor under the caption band (the band holds floor in shadow)"""
-    back.multiply(box_(-40, y0, W + 40, y1), col, alpha=k, blur=blur)
+    back.multiply(box_(-40, y0, W + 40, y1), col, alpha=k * .55, blur=blur)      # (flat gate) gentler: the floor must keep its grain
+    back.add(box_(-40, y0 + 60, W + 40, y1), (.22, .22, .28), alpha=.6 * min(1.0, k / .6), blur=blur * 1.5)   # a cool floor floor: never one black
+    m = np.zeros((H, W), np.float32); m[max(0, int(y0)):int(min(H, y1)), :] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 30)
+    # (dog A lesson) near ground in shadow = one tone after the black level: posterized soft blotches in four tones, so it keeps steps
+    n = B.fbm(H, W, int(y0) + 5, ((6, 4, .45), (18, 11, .35), (50, 30, .2)))
+    n = (n - n[m > .5].min()) / max(1e-3, float(np.ptp(n[m > .5]))) if (m > .5).any() else n
+    q = cv2.GaussianBlur(np.floor(np.clip(n, 0, .999) * 4) / 3.0, (0, 0), 4)
+    q = cv2.GaussianBlur(q, (0, 0), 10)
+    f = (.72 + .56 * q)[..., None]
+    mm = m[..., None]
+    back.rgb[:] = back.rgb * (1 - mm) + back.rgb * f * mm
 
 def sleeve_hand(p, x, y, hr, L, rd, ang=0.0, col=None, cuff=True):
     """a ball hand coming out of a short white bed-jacket sleeve mouth (the sleeve runs off under the quilt at angle ang)"""
@@ -610,6 +621,9 @@ def _s24_build(dim=0, blink=None):
     back, fig, front = Plane(), Plane(), Plane(); fig.ink_k = 1.05
     tod = "dark_cool" if dim else "dim_grey"
     an = B.room_eye(back, 860, (560, 640), door=(780, 150, 1150, 860), tod=tod, seed=24, sheet=(28, 12), screen=(-40, 240, 520, 860))
+    if dim:   # (flat gate) the dark cool wall above the screen keeps some plaster: a cool lift and paint variation
+        back.add(box_(-40, -40, W + 40, 300), (.2, .22, .3), alpha=.5, blur=80)
+        mw = np.zeros((H, W), np.float32); mw[:320] = 1; B.tex(back, cv2.GaussianBlur(mw, (0, 0), 20), k=.3, seed=241)
     hx, hy, r = 640, 680, 165
     B.yo_mat(back, [(160, 870), (1140, 880), (1140, 1000), (140, 990)], S24_L, S24_RD, seed=24)
     B.begae(fig, hx + 70, hy + r * .9, 220, 90, S24_L, S24_RD, cap_side=1, seed=24)
@@ -736,7 +750,7 @@ def _s18_build(door=1.0, blink=None):
     B.quilt_cover(fig, [(hx - 190, hy + 110), (hx - 420, hy + 60), (-60, hy + 60), (-60, H + 40), (1140, H + 40), (1140, 1500), (hx + 60, 1260), (hx - 60, hy + 230)],
                   S18_L, S18_RD, ink=11, R=320, seed=181, seams=[[(-40, 1250), (hx - 80, 1120)], [(-40, 1600), (900, 1560)], [(300, 900), (420, 1900)]],
                   ridge=[(-40, hy + 120), (hx - 160, hy + 160)])
-    fig.multiply(box_(-60, 1100, 1140, H + 40), (.4, .4, .52), alpha=.7, blur=50)
+    fig.multiply(box_(-60, 1100, 1140, H + 40), (.5, .48, .58), alpha=.5, blur=90)
     floor_shadow(back, 1150, k=.65)
     if door < .5:   # the light narrows to one strip across his eyes (the door left a hand's width open)
         fig.multiply(box_(-60, -40, W + 60, H + 40), (.62, .64, .78), alpha=.55)
@@ -852,6 +866,15 @@ S21_LOCK = (MC.TOPDOWN_LOCK["head"], MC.TOPDOWN_LOCK["head_r"], MC.TOPDOWN_LOCK[
 S21_DIM = {21: 1.0, 22: .9, 23: .8}                    # dimmer each line (linear light share of shot 21)
 S21_BOWL = {21: (930, 1000, 12, 1.0), 22: (935, 1030, -18, 1.0), 23: (925, 990, 30, 1.0)}   # a fresh bowl each line: (x, y, spoon turn, steam)
 
+def mat_paint(back, x0, y0, x1, y1, seed=0, lines=3):
+    """(flat gate) A's white yo seen from above clips to one tone: paint variation, a little below white, its quilting lines"""
+    mm = np.zeros((H, W), np.float32); mm[max(0, y0):min(H, y1), max(0, x0):min(W, x1)] = 1; mm = cv2.GaussianBlur(mm, (0, 0), 8)
+    B.tex(back, mm, k=.14, seed=seed, octaves=((6, 3, .45), (18, 8, .35), (50, 22, .2)))
+    back.multiply(box_(x0, y0, x1, y1), (.88, .88, .91), alpha=1.0, blur=8)
+    for i in range(lines):
+        yy = y0 + (y1 - y0) * (i + 1) / (lines + 1.0)
+        back.stroke([(x0 + 30, yy), (x1 - 30, yy + 6)], 4, 4, "#9a98a8", alpha=.45, blur=1.5)
+
 def bed_topdown_set(back, fig, L, rd, sid, dim=1.0):
     (hx, hy), r, (jx, jy), pw = S21_LOCK
     # the floor paper straight down, the door's daylight falling across it from the right edge
@@ -863,6 +886,7 @@ def bed_topdown_set(back, fig, L, rd, sid, dim=1.0):
     back.multiply(box_(-40, 1200, W + 40, H + 40), (.5, .52, .66), alpha=.55, blur=80)                          # the foot of the mat in shade
     # the yo, the begae above his head
     MC.mat(back, hx, 900, 640, 1500, 0, L, rd, view="top", pillow=False)
+    mat_paint(back, hx - 330, 150, hx + 330, 1650, seed=211)
     MC.begae(fig, hx, hy - r * .55, 430, 0, L, rd, view="top")
     return (hx, hy), r, (jx, jy), pw
 
@@ -1069,6 +1093,7 @@ def _s29_build(blink=None):
     an = B.room_eye(back, 60, (560, -2800), door=(560, -500, 1180, 50), door_open=.9, tod=tod, seed=29, sheet=(14, 16), floor_span=(-700, 1780))
     back.add(poly([(560, 40), (1180, 40), (1180, 900), (420, 700)]), "#ffd8a0", alpha=.5, blur=50)         # the door's warm light on the floor
     MC.mat(back, 330, 1000, 470, 1400, -6, S29_L, S29_RD, view="top", pillow=False)
+    mat_paint(back, 95, 300, 565, 1700, seed=29)
     hx, hy, r = 330, 720, 130
     MC.begae(fig, hx - 10, hy - r * .6, 300, -6, S29_L, S29_RD, view="top")
     lying(fig, hx, hy, r, -6, 0, 0, MC.HSPEC(eyes="half", mouth="flat", lid=.4, look=(.4, 0)), S29_L, S29_RD, sid=29, clip_r=1.2)
@@ -1237,6 +1262,7 @@ S34_L = (-.2, -.2, .95); S34_RD = (0, -1, 0)
 def _s34_build(blaze=0, blink=None, mouth="shut"):
     back, boyp, near = Plane(), Plane(), Plane(); boyp.ink_k = 1.15; near.ink_k = 1.2
     tod = "tier4" if blaze else "tier3"
+    back.flat(box_(-40, 1000, W + 40, H + 40), "#4a3c30")       # the near floor under everything (the room's floor stops short at the bottom)
     an = B.room_eye(back, 1120, (600, 1180), door=(220, -80, 1000, 1110), tod=tod, seed=34, sheet=(30, 10))
     hx, hy, r = 650, 560, 150
     spec = MC.HSPEC(eyes="closed" if blink else "half", lid=.35, mouth=dict(open="open", mid="talk").get(mouth, "smirk"), look=(-.2, .5),

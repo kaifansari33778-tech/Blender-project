@@ -2,7 +2,7 @@
 import sys, os, time
 sys.path.insert(0, "/home/user/Blender-project/video/old_mountain/build"); os.chdir("/home/user/Blender-project/video/old_mountain/build")
 import numpy as np, cv2
-import render
+import render, faulthandler; faulthandler.dump_traceback_later(900, exit=True)
 R = render.Renderer(grey=False, nocap=False, grade=True)
 ims = []
 for a in sys.argv[2:]:

@@ -615,7 +615,9 @@ def yo_mat(pl, outline, L, rd=None, ink=7, seed=0):
     shp = spline(outline, t=.35)
     m = form(pl, shp, PAL["yo"], light=L, shade=mix(PAL["yo"], "#5a5a7a", .45), core=-.25, grad=.55, rim="#fff4e0", rim_dir=rd, rim_px=6,
              ink=ink, R=60)
-    tex(pl, m.full(), k=.08, seed=seed)
+    cm = m.full()
+    tex(pl, cm, k=.16, seed=seed, octaves=((6, 4, .45), (16, 11, .35), (44, 30, .2)))      # (flat gate) a white yo clips to one tone
+    pl.rgb[:] = pl.rgb * (1 - np.clip(cm, 0, 1)[..., None] * np.float32([.1, .11, .1]))     # keep the white under the clip
     return m
 
 def begae(pl, cx, cy, rx, ry, L, rd=None, cap_side=1, cap_r=None, ink=8, seed=0, ang=0.0):

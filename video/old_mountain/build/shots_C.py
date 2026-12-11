@@ -29,8 +29,16 @@ def set_of(name, *a, **k):
     if key not in _SETS: _SETS[key] = C.SETS[name](*a, **k)
     return _SETS[key]
 
+KEYS = []                         # head and hand discs of every figure drawn since the last assemble (the band test reads them)
+
 def fig(fn):
-    p = Plane(); a = fn(p) or {}; return p, a
+    p = Plane(); a = fn(p) or {}
+    if isinstance(a, dict):
+        if a.get("head"): KEYS.append(tuple(a["head"])[:3])
+        for h in a.get("hands") or []: KEYS.append(tuple(h)[:3])
+    return p, a
+
+def key(x, y, r): KEYS.append((x, y, r))
 
 def assemble(s, figs, top=(), keep=None, extra_glow=()):
     """the set's back planes, the figures, the set's front planes (duvet, awning, near panel), then anything on top (hands over a duvet)"""
@@ -40,7 +48,8 @@ def assemble(s, figs, top=(), keep=None, extra_glow=()):
     occ = cv2.GaussianBlur(occ, (0, 0), 6)
     if s.get("occl") is not None: occ = np.maximum(occ, s["occl"])
     L = dict(s["L"]); L["glow"] = list(L.get("glow", [])) + list(extra_glow)
-    return dict(layers=layers, L=L, occl=occ, keep=keep)
+    ks = list(KEYS); KEYS.clear()
+    return dict(layers=layers, L=L, occl=occ, keep=keep, keys=ks)
 
 def lerp(a, b, t): return a + (b - a) * t
 def lerp2(a, b, t): return (lerp(a[0], b[0], t), lerp(a[1], b[1], t))
@@ -57,7 +66,35 @@ def ease_step(f, f_land, n=EASE_N, steps=4):
 
 TS = [0.0, .2, .5, .8, 1.0]      # eased in-between positions (ease_io on quarters, rounded)
 
-def blinking(f, starts): return any(s <= f < s + 3 for s in starts)
+def blinking(f, starts, st=None, actor=None):
+    """a 3 f blink: from the beats' blink keys when the shot has beats for this actor, else at the given frames"""
+    if st is not None and actor is not None and st.get("beats") and actor in (st.get("actors") or {}):
+        return bool(((st.get("actors") or {}).get(actor) or {}).get("blink"))
+    return any(s <= f < s + 3 for s in starts)
+
+def _state_at(st, g):
+    if U._TL and g != st.get("f"):
+        try: return U._TL[0].state(g)
+        except Exception: return st
+    return st
+
+def stepk(st, f, actor, names, frame):
+    """the in-between index 0..4 of a swap: the beats' blend (sampled on threes, snapped to TS), held by the latch (never back);
+    without beats naming it: the 12 f ease centred on the frame"""
+    fl = land(st, actor, names, frame)
+    f0 = int(st.get("f0", 0)); g = f - (f - f0) % 3
+    a = ((_state_at(st, g).get("actors") or {}).get(actor)) or {}
+    d, db, bl = str(a.get("drawing") or ""), str(a.get("drawing_b") or ""), a.get("blend")
+    if any(n in db for n in names) and bl is not None:
+        b = min(1.0, max(0.0, float(bl))); k = min(range(5), key=lambda i: abs(TS[i] - b))
+    elif any(n in d for n in names):
+        k = 4
+    else:
+        k = ease_step(f, fl - EASE_N // 2)
+    return max(k, 2) if f >= fl else min(k, 1)
+
+def lightv(st, ch, default=0.0):
+    return float((st.get("light") or {}).get(ch, default))
 
 def mods(kind, p, hx, hy, r, yaw, pitch, spec, s, **kw):
     """an A modern figure lit by the set (front fill + the set's rim toward its source)"""
@@ -98,10 +135,9 @@ STATES52["bl"] = lambda: s52_build(0.0, True)
 B52 = CU.ShotBake("s52", STATES52, ref="t0", median=34.0)
 
 def shot52(c, f, st):
-    fl = land(st, "diag_man", ["letter_down"], F52[2])
-    k = ease_step(f, fl)
+    k = stepk(st, f, "diag_man", ["letter_down"], F52[2])
     stt = "t%d" % k
-    if k == 0 and blinking(f, (5085,)): stt = "bl"
+    if k == 0 and blinking(f, (5085,), st, "diag_man"): stt = "bl"
     CU.draw(c, st, B52.item(stt), drift=(0, -6))
     CU.tags(c, st, f)
 
@@ -132,10 +168,9 @@ STATES53["bl"] = lambda: s53_build(0.0, True)
 B53 = CU.ShotBake("s53", STATES53, ref="t0", median=36.0)
 
 def shot53(c, f, st):
-    fl = land(st, "diag_man", ["topdown_turn_away"], F53[2])
-    k = ease_step(f, fl)
+    k = stepk(st, f, "diag_man", ["topdown_turn_away"], F53[2])
     stt = "t%d" % k
-    if k == 0 and blinking(f, (5172,)): stt = "bl"
+    if k == 0 and blinking(f, (5172,), st, "diag_man"): stt = "bl"
     CU.draw(c, st, B53.item(stt), drift=(0, -4))
     CU.tags(c, st, f)
 
@@ -173,11 +208,14 @@ STATES54["bl"] = lambda: s54_build(0, 0.0, True)
 B54 = CU.ShotBake("s54", STATES54, ref="w0_s0", median=34.0)
 
 def shot54(c, f, st):
-    fl = land(st, "diag_woman", ["sun_up", "morning"], F54[2])
-    si = 0 if f < fl else min(3, 1 + int((f - fl) / 10))                # the sun's edge clears over 30 f (a light change, no flash)
+    sv = lightv(st, "sun", -1.0)
+    if sv < 0:
+        fl = land(st, "diag_woman", ["sun_up", "morning"], F54[2]); si = 0 if f < fl else min(3, 1 + int((f - fl) / 10))
+    else:
+        si = int(round(min(1.0, max(0.0, sv)) * 3))                     # the beats' sun channel in three steps (a light change, no flash)
     step = (f - F54[0]) // 18 % 2                                        # the walk: two drawings on 18s with a 5 px bob
     stt = "w%d_s%d" % (step, si)
-    if si == 0 and step == 0 and blinking(f, (5262,)): stt = "bl"
+    if si == 0 and step == 0 and blinking(f, (5262,), st, "diag_woman"): stt = "bl"
     CU.draw(c, st, B54.item(stt), drift=(0, -10))
     CU.tags(c, st, f)
 
@@ -213,10 +251,9 @@ STATES55["bl"] = lambda: s55_build(0.0, True)
 B55 = CU.ShotBake("s55", STATES55, ref="t0", median=36.0)
 
 def shot55(c, f, st):
-    fl = land(st, "layoff_woman", ["lamp_lift"], F55[2])
-    k = ease_step(f, fl)
+    k = stepk(st, f, "layoff_woman", ["lamp_lift"], F55[2])
     stt = "t%d" % k
-    if k == 0 and blinking(f, (5392,)): stt = "bl"
+    if k == 0 and blinking(f, (5392,), st, "layoff_woman"): stt = "bl"
     CU.draw(c, st, B55.item(stt), drift=(0, -6))
     CU.tags(c, st, f)
 
@@ -263,10 +300,9 @@ STATES56["bl"] = lambda: s56_build(0.0, True)
 B56 = CU.ShotBake("s56", STATES56, ref="t0", median=36.0)
 
 def shot56(c, f, st):
-    fl = land(st, "layoff_woman", ["apron_hand_tray"], F56[2])
-    k = ease_step(f, fl)
+    k = stepk(st, f, "layoff_woman", ["apron_hand_tray"], F56[2])
     stt = "t%d" % k
-    if k == 0 and blinking(f, (5505,)): stt = "bl"
+    if k == 0 and blinking(f, (5505,), st, "layoff_woman"): stt = "bl"
     CU.draw(c, st, B56.item(stt), drift=(0, -6))
     steam(c, f, st, BOX["x"] - .3 * BOX["w"], BOX["y"] - .62 * BOX["w"] - 40)
     CU.tags(c, st, f)
@@ -337,7 +373,10 @@ def vill(kind, p, hx, hy, r, yaw, pitch, spec, s, **kw):
     return MC.villager(kind, p, hx, hy, r, yaw=yaw, pitch=pitch, spec=spec, L=s["fig_L"], rd=s["rd"](hx, hy)[:2], rim=s["rim"], **kw)
 
 def jup(p, x, y, w, ang, s, **kw):
-    return MC.jupan(p, x, y, w, ang, s["fig_L"], (0, -1), **kw)
+    a = MC.jupan(p, x, y, w, ang, s["fig_L"], (0, -1), **kw)
+    if a and a.get("box"):
+        x0, y0, x1, y1 = a["box"]; KEYS.append(((x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) / 2, (x0, y0, x1, y1)))
+    return a
 
 def simple_shot(B, steps, drift=(0, -6), blink_at=(), blink_state=None):
     """a shot drawn from a ladder of latched swaps: steps = [(state, actor, names, frame)] (first = the cut's state)"""
@@ -383,7 +422,7 @@ def s7_build(blink=False):
     return d
 
 B7 = CU.ShotBake("s7", {"base": lambda: s7_build(), "bl": lambda: s7_build(True)}, ref="base", median=36.0)
-shot7 = simple_shot(B7, [("base", None, (), 0)], drift=(0, -5), blink_at=(690,), blink_state="bl")
+shot7 = simple_shot(B7, [("base", None, (), 0)], drift=(0, -5), blink_at=(678,), blink_state="bl")
 
 
 # ====================================================================================== 8: the jige farmer at the cairn
@@ -406,7 +445,7 @@ def s8_build(bow=False):
     return d
 
 B8 = CU.ShotBake("s8", {"place": lambda: s8_build(False), "bow": lambda: s8_build(True)}, ref="place", median=36.0)
-shot8 = simple_shot(B8, [("place", None, (), 0), ("bow", "jige_farmer", ["bow"], 791)], drift=(0, -5))
+shot8 = simple_shot(B8, [("place", None, (), 0), ("bow", "jige_farmer", ["bow"], 793)], drift=(0, -5))
 
 
 # ====================================================================================== 12: the walk home at blue dusk
@@ -429,7 +468,7 @@ B12 = CU.ShotBake("s12", {"a": lambda: s12_build(0), "b": lambda: s12_build(1), 
                   ref="a", median=32.0)
 
 def shot12(c, f, st):
-    look = U.latched(st, "old", ["lookback"], 1175, f)
+    look = U.latched(st, "old", ["walk_lookback"], 1177, f)
     ph = "ab"[(f // 3) % 2]                              # the 2-drawing shiver on threes
     CU.draw(c, st, B12.item(("l" if look else "") + ph), drift=(0, -8))
     CU.tags(c, st, f)
@@ -455,10 +494,9 @@ STATES26["bl"] = lambda: s26_build(0, True)
 B26 = CU.ShotBake("s26", STATES26, ref="t0", median=36.0)
 
 def shot26(c, f, st):
-    fl = land(st, "boy", ["turn_house"], 2574)
-    k = ease_step(f, fl, n=8)
+    k = stepk(st, f, "boy", ["turn_house"], 2580)
     stt = "t%d" % k
-    if k == 0 and blinking(f, (2545,)): stt = "bl"
+    if k == 0 and blinking(f, (2545,), st, "boy"): stt = "bl"
     CU.draw(c, st, B26.item(stt), drift=(0, -6))
     CU.tags(c, st, f)
 
@@ -490,7 +528,7 @@ def s38_build(step=0, turn=False):
 B38 = CU.ShotBake("s38", {"%s%d" % (t, k): (lambda k=k, t=t: s38_build(k, t == "t")) for k in (0, 1) for t in ("m", "t")}, ref="m0", median=36.0)
 
 def shot38(c, f, st):
-    turn = U.latched(st, "son", ["turn_watch"], 3649, f)
+    turn = U.latched(st, "son", ["turn_watch"], 3655, f)
     k = (f - 3579) // 14 % 2                             # the stride: two drawings on 14s, arms swinging, a 6 px bob
     CU.draw(c, st, B38.item(("t" if turn else "m") + str(k)), drift=(0, -10))
     CU.tags(c, st, f)
@@ -502,7 +540,7 @@ BOY_M = dict(hx=720, hy=720, r=170, yaw=-30)
 MONT_TOD = {42: "morning_high", 43: "morning_high", 44: "morning_high"}
 
 def mont_plate():
-    return with_fg(plate("pass", "MONTAGE_LOCK", "morning_high"), C.grass_fg(1300, seed=42, cool=.5))
+    return with_fg(plate("pass", "MONTAGE_LOCK", "morning_high"), C.grass_fg(1330, seed=42, cool=.3, dark=.45))
 
 def ped_arm(p, s, hand, r):
     """the peddler's arm from the right edge: sleeve (with the pack strap) running OFF the frame, the ball hand holding the second jupan"""
@@ -526,7 +564,7 @@ def boy_m(s, years, second=None, look=False, clack=False, blink=False):
                  arms=[dict(sh="left", hand=(jx - .95 * jw / 2, jy + .1 * r), hr=.3 * r, bend=.2),
                        dict(sh="right", hand=(jx + .95 * jw / 2, jy + .05 * r), hr=.3 * r, bend=-.2)])
         if second is not None:
-            hand = (jx + .62 * jw, jy - 1.05 * r)
+            hand = (jx + .66 * jw, jy - .45 * r)
             ped_arm(p, s, hand, r * .95)
             jup(p, hand[0] - .55 * r, hand[1] - .05 * r, jw * .8, -8, s, state=MC.jupan_state(second, 0, 0), second=True)
             MC.ball(p, hand[0], hand[1], .3 * r * .95, s["fig_L"], s["rd"](hand[0], hand[1])[:2], rim=s["rim"])
@@ -591,12 +629,12 @@ MONT_STATES = {"bg42": lambda: mont_bg(42), "bg43": lambda: mont_bg(43), "bg44":
                "log0": lambda: roller("log", 0), "log1": lambda: roller("log", 1), "tuck": lambda: roller("tuck"), "star": lambda: roller("star")}
 BM = CU.ShotBake("mont", MONT_STATES, ref="bg42", median=40.0)
 
-ROLL_PATH = {42: ((150, 470), (600, 650)), 43: ((150, 470), (600, 650)), 44: ((120, 450), (620, 660))}
+ROLL_PATH = {42: ((90, 600), (430, 860)), 43: ((110, 610), (440, 870)), 44: ((80, 590), (430, 860))}
 ROLL_CENTRE = (540, 960)
 
 def roll_draw(c, shot, f, f0, f1):
     (x0, y0), (x1, y1) = ROLL_PATH[shot]; t = (f - f0) / max(1, f1 - f0)
-    x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t; k = .55 + .25 * t
+    x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t; k = .7 + .25 * t
     if shot == 42:
         it = BM.item("log%d" % ((f // 6) % 2)); rot = 90 + 22
     elif shot == 43:
@@ -621,20 +659,20 @@ def _clack_then_still(st, f, base, clack, still, frame, actor="boy", names=("mon
     return clack if f < fl + 8 else still
 
 def shot42(c, f, st):
-    b = _clack_then_still(st, f, "b6", "b9", "b9s", 4027)
-    if b == "b6" and blinking(f, (4012,)): b = "bbl"
+    b = _clack_then_still(st, f, "b6", "b9", "b9s", 4039)
+    if b == "b6" and blinking(f, (4012,), st, "boy"): b = "bbl"
     with U.cam(c, st, (0, -6), 1.0):
         MC.put(c, BM.item("bg42")); roll_draw(c, 42, f, 4009, 4072); MC.put(c, BM.item(b))
     CU.tags(c, st, f)
 
 def shot43(c, f, st):
-    b = _clack_then_still(st, f, "b9s", "b12", "b12s", 4088)
+    b = _clack_then_still(st, f, "b9s", "b12", "b12s", 4087)
     with U.cam(c, st, (0, -6), 1.0):
         MC.put(c, BM.item("bg43")); roll_draw(c, 43, f, 4072, 4125); MC.put(c, BM.item(b))
     CU.tags(c, st, f)
 
 def shot44(c, f, st):
-    b = CU.ladder(st, f, [("b12s", None, (), 0), ("blook", "boy", ["mont_full_look"], 4141), ("bsec", "boy", ["mont_second_jupan"], 4173)])
+    b = CU.ladder(st, f, [("b12s", None, (), 0), ("blook", "boy", ["mont_full_look"], 4140), ("bsec", "boy", ["mont_second_jupan"], 4189)])
     with U.cam(c, st, (0, -6), 1.0):
         MC.put(c, BM.item("bg44")); roll_draw(c, 44, f, 4125, 4222); MC.put(c, BM.item(b))
     CU.tags(c, st, f)
@@ -666,7 +704,7 @@ B45 = CU.ShotBake("s45", {"a0": lambda: s45_build(0), "a1": lambda: s45_build(1)
                   ref="a0", median=40.0)
 
 def shot45(c, f, st):
-    loud = U.latched(st, "old", ["angel_laugh_louder", "louder"], 4247, f)
+    loud = U.latched(st, "old", ["angel_laugh_louder"], 4250, f)
     k = (f - 4222) // 8 % 2                          # the sweep: two drawings on 8s
     CU.draw(c, st, B45.item(("l" if loud else "a") + str(k)), drift=(0, 0))
     CU.tags(c, st, f)
@@ -711,9 +749,10 @@ B46 = CU.ShotBake("s46", {"%s%d" % (t[0], k): (lambda k=k, t=t: s46_build(k, t))
                   ref="m0", median=40.0)
 
 def shot46(c, f, st):
-    fl = land(st, "boy", ["warm", "sunset", "time"], 4338)
     k = (f - 4308) // 6 % 2                           # the cheer: two drawings on 6s
-    w = 0.0 if f < fl else min(1.0, (f - fl) / 30.0)
+    w = lightv(st, "sunset", -1.0)
+    if w < 0: w = 0.0 if f < 4338 else min(1.0, (f - 4338) / 30.0)
+    w = min(1.0, max(0.0, w))
     w = round(w * 6) / 6                              # the 30 f warm-up in steps (dissolve between the two baked lights)
     with U.cam(c, st, (0, -4), 1.0):
         MC.put(c, B46.item("m%d" % k), alpha=1.0)
@@ -728,7 +767,7 @@ GB47 = dict(hx=290, hy=560, r=125, yaw=40)
 
 def s47_build(turn=0.0, blink=False):
     s = plate("pass", "PORCH_DUSK", "dusk_years")
-    g = OM47; r = g["r"]; jx, jy = g["hx"] + .1 * r, 1150
+    g = OM47; r = g["r"]; jx, jy = g["hx"] + .1 * r, 1110
     def grown(p):
         b = GB47; rb = b["r"]
         sp = HS(eyes="happy" if turn > .5 else "open", brows="calm", mouth="smile", look=lerp2((.3, .4), (.7, 0), turn))
@@ -752,9 +791,8 @@ STATES47["bl"] = lambda: s47_build(0, True)
 B47 = CU.ShotBake("s47", STATES47, ref="t0", median=34.0)
 
 def shot47(c, f, st):
-    fl = land(st, "boy", ["grown_turn_smile"], 4480)
-    k = ease_step(f, fl); stt = "t%d" % k
-    if k == 0 and blinking(f, (4440,)): stt = "bl"
+    k = stepk(st, f, "boy", ["grown_turn_smile"], 4491); stt = "t%d" % k
+    if k == 0 and blinking(f, (4444,), st, "old"): stt = "bl"
     CU.draw(c, st, B47.item(stt), drift=(0, 0))
     CU.tags(c, st, f)
 
@@ -778,19 +816,13 @@ def s48_build(tod):
 B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="summer", median=38.0)
 
 def shot48(c, f, st):
-    marks = [land(st, "slope", [nm], fr) for nm, fr in (("autumn", 4599), ("winter", 4615), ("spring", 4644))]
-    cur, nxt, w = "summer", None, 0.0
     names = ["summer", "autumn", "winter", "spring"]
-    for i, fl in enumerate(marks):
-        if f >= fl:
-            cur = names[i + 1]; nxt = None
-            w = min(1.0, (f - fl) / 6.0)
-            prev = names[i]
+    v = lightv(st, "season", -1.0)
+    if v < 0: v = sum(min(1.0, max(0.0, (f - fr) / 14.0)) for fr in (4602, 4624, 4645))
+    v = min(3.0, max(0.0, v)); i = int(v); w = round((v - i) * 4) / 4        # the dissolve in four steps
     with U.cam(c, st, (0, -4), 1.0):
-        if cur != "summer" and w < 1:
-            MC.put(c, BM48(prev)); MC.put(c, BM48(cur), alpha=round(w * 3) / 3)
-        else:
-            MC.put(c, BM48(cur))
+        MC.put(c, BM48(names[i]))
+        if w > 0 and i < 3: MC.put(c, BM48(names[i + 1]), alpha=w)
     CU.tags(c, st, f)
 
 def BM48(n): return B48.item(n)
@@ -818,9 +850,8 @@ STATES49["bl"] = lambda: s49_build(0, True)
 B49 = CU.ShotBake("s49", STATES49, ref="t0", median=34.0)
 
 def shot49(c, f, st):
-    fl = land(st, "old", ["stone_smile_later", "smile"], 4726)
-    k = ease_step(f, fl); stt = "t%d" % k
-    if k == 0 and blinking(f, (4700,)): stt = "bl"
+    k = stepk(st, f, "old", ["stone_smile_later"], 4729); stt = "t%d" % k
+    if k == 0 and blinking(f, (4779,), st, "old"): stt = "bl"
     CU.draw(c, st, B49.item(stt), drift=(0, -5))
     CU.tags(c, st, f)
 
@@ -867,8 +898,9 @@ def s50_build(door_k=1.0):
 B50 = CU.ShotBake("s50", {"d%d" % i: (lambda i=i: s50_build(1 - i / 3.0)) for i in range(4)}, ref="d0", median=30.0)
 
 def shot50(c, f, st):
-    fl = land(st, "door", ["crush", "dim", "fade"], 4896)
-    k = 0 if f < fl else min(3, 1 + (f - fl) // 6)                       # the door light fades in three steps on sixes
+    v = lightv(st, "dark", -1.0)
+    if v < 0: v = 0.0 if f < 4907 else min(1.0, (f - 4907) / 20.0)
+    k = int(round(min(1.0, max(0.0, v)) * 3))                           # the door light dies in three steps
     CU.draw(c, st, B50.item("d%d" % k), drift=(0, -4))
     CU.tags(c, st, f)
 
@@ -892,8 +924,7 @@ def s51_build(door=.5):
 B51 = CU.ShotBake("s51", {"o%d" % i: (lambda i=i: s51_build(lerp(.5, 1.0, TS[i]))) for i in range(5)}, ref="o4", median=40.0)
 
 def shot51(c, f, st):
-    fl = land(st, "door", ["open_full", "open"], 5008)
-    k = ease_step(f, fl)
+    k = stepk(st, f, "door", ["open_full"], 5016)
     CU.draw(c, st, B51.item("o%d" % k), drift=(0, -4))
     CU.tags(c, st, f)
 
@@ -917,8 +948,7 @@ def s57_build(down=0.0):
 B57 = CU.ShotBake("s57", {"t%d" % i: (lambda i=i: s57_build(TS[i])) for i in range(5)}, ref="t0", median=34.0)
 
 def shot57(c, f, st):
-    fl = land(st, "old", ["doorway_eyes_down", "eyes_down"], 5628)
-    CU.draw(c, st, B57.item("t%d" % ease_step(f, fl)), drift=(0, -3))
+    CU.draw(c, st, B57.item("t%d" % stepk(st, f, "old", ["doorway_eyes_down"], 5628)), drift=(0, -3))
     CU.tags(c, st, f)
 
 # ---- 58: the empty mat, straight down (no face: the lock's emptiness IS the picture)
@@ -938,8 +968,9 @@ def s58_build(dim=0.0):
 B58 = CU.ShotBake("s58", {"lit": lambda: s58_build(0), "dim": lambda: s58_build(1)}, ref="lit", median=34.0)
 
 def shot58(c, f, st):
-    fl = land(st, "light", ["dim"], 5690)
-    w = 0.0 if f < fl else min(1.0, (f - fl) / 12.0)
+    w = lightv(st, "dim", -1.0)
+    if w < 0: w = 0.0 if f < 5695 else min(1.0, (f - 5695) / 20.0)
+    w = min(1.0, max(0.0, w))
     with U.cam(c, st, (0, 0), 1.0):
         MC.put(c, B58.item("lit"))
         if w > 0: MC.put(c, B58.item("dim"), alpha=round(w * 4) / 4)

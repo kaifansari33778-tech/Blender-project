@@ -602,12 +602,12 @@ def cairn_fg(cx=250, top=820, w=560, seed=8):
     p.multiply(rect(-60, 1150, 1140, 1990), (.6, .64, .78), alpha=.4, blur=40)
     return p
 
-def grass_fg(y_top=1180, seed=12, col=None, cool=.45):
+def grass_fg(y_top=1180, seed=12, col=None, cool=.45, dark=.75):
     """a bank of tall grass and weeds near the lens across the bottom (lane shots): dark cool masses with lit blade tips"""
     col = col or PAL["grass_mid"]; p = Plane()
     sh = spline([(-60, y_top + 60), (200, y_top), (480, y_top + 50), (760, y_top - 10), (1140, y_top + 40), (1140, 1990), (-60, 1990)], t=.5)
     m = fullm(sh)
-    p.grad(sh, [(0, mix(col, "#1a2030", .3)), (1, mix(col, "#0c1018", .75))], (0, y_top), (0, 1990))
+    p.grad(sh, [(0, mix(col, "#1a2030", .3 * dark / .75)), (1, mix(col, "#0c1018", dark))], (0, y_top), (0, 1990))
     tex(p, m, amp=.2, scale=30, seed=seed)
     r_ = np.random.default_rng(seed)
     for k in range(160):

@@ -7,14 +7,24 @@ the caller's own files), sprite_of, put, grade_params / grade_fixed / finish / l
 restore(), grade_clamp() (black point <= .05, gamma .45-2.6), keep_mix() (mix painted colours back inside a mask after the warm grade),
 HSPEC and ball().
 
-STATUS: Director stub. CAST_READY = False, PASS_READY = False, ROOM_READY = False. The helpers, PAL, SECTION_BG, the continuity
-switches, the jupan bead states, the TOPDOWN lock and the camera / light-state names are real; every cast function and both layouts
-raise NotImplementedError until A delivers. When A sets CAST_READY = True the API is FROZEN (dog_farmer lesson): additions only, every
-change logged below, because each edit changes this file's hash and re-bakes B's and C's kept pictures.
+STATUS: CAST_READY = PASS_READY = ROOM_READY = True (A, 2026-12-11). The API is FROZEN (dog_farmer lesson): additions only, none may
+change existing output, every change logged below, because each edit changes this file's hash and re-bakes B's and C's kept pictures.
+The cast sheet: ../sheets/cast_sheet.jpg (made by work/A/cast_sheet.py). Requests and A's answers: requests_to_A.md.
 
 CHANGES (newest last):
   Director 2026-12-11  stub: helpers (from dog_cast.py), PAL, SECTION_BG, switches (CHEEKS, HEALTH, AGE, CLOTHES, STAINS_MAX, QUILT,
                        BOY_AGE), the jupan (JUPAN_RODS, jupan_state()), TOPDOWN_LOCK, PASS_CAMS / PASS_TOD, ROOM_CAMS / ROOM_TOD.
+  A 2026-12-11         THE CAST (CAST_READY): old_man, boy (+ grown), son, daughter_in_law, granddaughter, villager(kind), modern(kind),
+                       person() (the shared body), the hanbok helpers (torso, sleeve, jeogori, sash, stains, manggeon, long_brows,
+                       moustache_goatee, old_head, baji_legs, sandal, braid, boy_head, low_bun, black_hair_bun, straw_hat, jige,
+                       bottari_*), walking_stick, wristband, jupan (+ bead_clack), quilt, quilt_lump, mat, begae, soban, sandals_pair,
+                       laundry, letter, box, prop(name). JUPAN_FALLBACK = True (the 270x480 test: two rods of 12 do not read, the
+                       one-rod fallback does). draw_face: eyes 'none' / 'swirl' skip the eyes (swirl_eyes() draws the swirl), mouth 'hum'.
+                       Pass (PASS_READY): ground_h / path_x / stone_pos / PASS_SUN, Pass.cam(name) for PASS_CAMS + CAIRN_NEAR,
+                       Pass.cam_at(eye, target, f), Pass().render(cam, tod, **opts). Room (ROOM_READY): ROOM / MAT / ROOM_LIGHT,
+                       Room.cam(name) for ROOM_CAMS, Room.cam_at, Room().render(cam, tod, door, door_glow, amb, lamp, pool, screen).
+                       Answers to B1-B9, C1-C18: requests_to_A.md. Every figure returns anchors incl. mask (the plane's alpha after
+                       it: draw each figure on its own plane) and takes head=False (body only).
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   old_man(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks='pink', health='well', age='now', clothes='outdoor', stains=0,
@@ -63,9 +73,9 @@ API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist
   TOPDOWN_LOCK: the one top-down composition shared by Pass FOOT_TOPDOWN (4, 45), Room BED_TOPDOWN (21-23, 58) and C's modern bed (53):
        same lens height, same body position and size, same jupan / letter position. Only the ground, the light and the face change.
 No grain anywhere. No readable text in any picture (captions and the three source tags only). No numbers or calendars on screen."""
-CAST_READY = False
-PASS_READY = False
-ROOM_READY = False
+CAST_READY = True
+PASS_READY = True
+ROOM_READY = True
 import sys, math, os
 import numpy as np, cv2, skia
 
@@ -1366,7 +1376,9 @@ def long_brows(p, hx, hy, r, yaw, pitch, mood="calm", col=None, ink=12, length=1
     """LONG DROOPING WHITE BROWS that hang past the eye corners; mood calm | sad | up (lifted, parted) | lifted (fright) | angry | joy"""
     col = col or PAL["brow_white"]
     hm = rast(ellipse(hx, hy, r * 1.02, r * 1.02)).full()
-    dl = {"calm": (0, 0, 0), "sad": (4, -2, -4), "up": (6, 6, 4), "lifted": (9, 9, 7), "angry": (-5, 1, 2), "joy": (3, 4, 1)}.get(mood, (0, 0, 0))
+    BR = {"calm": (0, 0, 0), "sad": (4, -2, -4), "up": (6, 6, 4), "lifted": (9, 9, 7), "shot_up": (13, 13, 10), "limp": (2, -4, -7), "angry": (-5, 1, 2), "joy": (3, 4, 1)}
+    if mood not in BR: raise KeyError("long_brows: unknown mood %r (one of %s)" % (mood, ", ".join(BR)))
+    dl = BR[mood]
     for sg in (-1, 1):
         pts = [on_ball(hx, hy, r, sg * lo, la, yaw, pitch) for lo, la in ((8, 16 + dl[0]), (26, 18 + dl[1]), (44, 14 + dl[2]), (50 + 4 * length, 2 + dl[2] - 6 * length), (52 + 6 * length, -10 + dl[2] - 8 * length))]
         if pts[1][2] < .08: continue
@@ -1433,7 +1445,11 @@ def old_head(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks="pink", health="well"
 
 # ====================================================================== legs: baji trousers tied at the ankle, straw sandals or bare feet
 def sandal(p, x, y, r, toe=1, L=(-.4, -.5, .75), rd=(1, -.3), ink=12, rim=RIM, bare=False, front=False):
-    """a straw sandal (jipsin) with its woven ridges, or a bare foot; front=True: seen from the toe end"""
+    """a straw sandal (jipsin) with its woven ridges, or a bare foot; front=True: seen from the toe end. bare='shoe': a plain dark shoe"""
+    if bare == "shoe":
+        sh = ellipse(x, y - r * .2, r * .42, r * .26) if front else spline([(x - r * .45 * toe, y - r * .35), (x + r * .3 * toe, y - r * .4), (x + r * .66 * toe, y - r * .15), (x + r * .62 * toe, y), (x - r * .5 * toe, y)], t=.45)
+        form(p, sh, "#2e2a2c", light=L, shade="#141012", core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .3)
+        return
     if front:
         sh = ellipse(x, y - r * .18, r * .42, r * .24)
     else:
@@ -1460,8 +1476,17 @@ def baji_legs(p, hx, hy, r, yaw, L, rd, pose="stand", col="#efeae0", shade="#b4b
         e = pts[-1]
         p.stroke([(e[0] - w1 * .55, e[1] - w1 * .2), (e[0] + w1 * .55, e[1] - w1 * .3)], w1 * .35, w1 * .35, mix(col, "#7a7a8a", .35), taper=(0, 0))
         return m
-    bare = feet == "bare"
-    if pose == "stand":
+    bare = "shoe" if feet == "shoe" else feet == "bare"
+    if pose == "sit_step":      # seated on a step or bench, knees toward the lens, shins down to the ground
+        gy = ground if ground is not None else hy + r * 5.8
+        hip = hy + r * 2.9
+        for k_, dx in ((-1, -.55), (1, .55)):
+            x = hx + dx * r * max(.5, abs(math.cos(a))); knee = (x + k_ * r * .25, hip + r * .55)
+            leg([(x, hip - r * .1), knee, (knee[0] + k_ * r * .05, gy - r * .4)], r * 1.1, r * .55)
+            p.add(ellipse(knee[0], knee[1] - r * .1, r * .35, r * .22), "#ffffff", alpha=.18, blur=r * .1)
+            sandal(p, knee[0] + k_ * r * .05, gy, r * .95, toe=1, L=L, rd=rd, ink=ink, rim=rim, bare=bare, front=True)
+        contact(p, hx, gy, r * 1.8, r * .25, alpha=.5, blur=r * .15)
+    elif pose == "stand":
         for k_, dx in ((-1, -.5 - spread), (1, .5 + spread)):
             x = hx + dx * r - s * r * .2
             leg([(x, hip), (x + k_ * r * .1, hip + (gy - hip) * .55), (x + k_ * r * .02, gy - r * .45)], r * 1.0, r * .52)
@@ -1538,7 +1563,7 @@ def person(p, hx, hy, r, yaw, pitch, L, rd, head_fn, top, top_sh, collar=None, r
     if head_fn: out.update(head_fn(p, hx2, hy2) or {})
     for ar in arms:
         if ar.get("front", True) and not ar.get("before_head", True): do_arm(ar)
-    out.update(head=(hx2, hy2, r), chest=(hx, hy + r * 1.9), arms=arm_out,
+    out.update(head=(hx2, hy2, r), chest=(hx, hy + r * 1.9), arms=arm_out, mask=p.a.copy(),
                hands=[(float(a_["hand"][0]), float(a_["hand"][1]), float(a_["hr"])) for a_ in arm_out])
     return out
 
@@ -1630,13 +1655,14 @@ def boy_head(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, grown=False
                 eye_l=on_ball(hx, hy, r, 27, -2, yaw, pitch)[:2], eye_r=on_ball(hx, hy, r, -27, -2, yaw, pitch)[:2])
 
 def boy(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), age="boy", pose="stand", arms=(), jupan=None,
-        under_quilt=False, legs=None, bottom=6.5, ink=13, rim=RIM, braid_side=1, braid_sway=0.0, tilt=0.0, ground=None, braid_front=True, **hooks):
+        under_quilt=False, legs=None, bottom=None, ink=13, rim=RIM, braid_side=1, braid_sway=0.0, tilt=0.0, ground=None, braid_front=True, **hooks):
     """THE BOY (about 9): ONE LONG BRAID with the RED daenggi RIBBON (over his shoulder: braid_side +1 the screen-right side, -1 left,
     0 hidden down his back), oatmeal jeogori, a soft brown vest, baji, straw sandals. Big round eyes; one brow higher (spec brows='skeptic'
     = thinking). tilt: head tilt in degrees (curious ~15). age 'grown' (about 25): the same face, a topknot under a headband, taller body.
     jupan: callable(p) drawn after the body (put the hands on it with hold= or ball()). legs: None | 'stand' | 'cross' (cross-legged) | 'kneel'.
     under_quilt: use quilt_lump() instead (the quilt landed on him)."""
     grown = age == "grown"
+    if bottom is None: bottom = 3.4 if legs in ("cross", "sit_out", "sit_step") else 6.5     # seated: the vest ends at the lap
     def hf(p_, x, y):
         hx_ = x + math.sin(math.radians(tilt)) * r * .2
         return boy_head(p_, hx_, y, r, yaw, pitch, spec, L, rd, ink, rim, grown)
@@ -1652,7 +1678,7 @@ def boy(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -
         if jupan: jupan(p_)
         if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
     w = 1.0 if grown else .92
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["boy_jacket"], "#9c8a74", collar=mix(PAL["boy_jacket"], "#5a4030", .3),
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, PAL["boy_jacket"], "#9c8a74", collar=mix(PAL["boy_jacket"], "#5a4030", .3),
                   ribbon="#b8a284", vest=PAL["boy_vest"], arms=arms, bottom=bottom, w=w, hunch=0.0, ink=ink, rim=rim, legs=legs,
                   leg_col=PAL["boy_pants"], leg_sh="#9a8e7a", ground=ground, back_fn=back, front_fn=front, seed=11, child=not grown)
 
@@ -1690,7 +1716,7 @@ def son(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -
             if pts[1][2] > .1: p_.stroke([q_[:2] for q_ in pts], r * .06, r * .02, "#2a2226", taper=(.2, .7))
         manggeon(p_, x, y, r, yaw, pitch, L, rd, ink, rim, hair="#2a2226")
         return {}
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["son_jacket"], _sh(PAL["son_jacket"], .45), arms=arms, bottom=bottom, ink=ink, rim=rim,
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, PAL["son_jacket"], _sh(PAL["son_jacket"], .45), arms=arms, bottom=bottom, ink=ink, rim=rim,
                   legs=legs or (None if pose != "kneel_full" else "kneel"), leg_col="#6a5a4a", leg_sh="#3a3028", seed=21, **{k: v for k, v in hooks.items() if k in ("back_fn", "front_fn", "ground")})
 
 def daughter_in_law(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), bottom=6.5, ink=13,
@@ -1709,7 +1735,7 @@ def daughter_in_law(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .7
             ap = poly([(X(-.9), hy + r * 2.75), (X(.9), hy + r * 2.7), (X(1.05), hy + r * bottom), (X(-1.05), hy + r * bottom)])
             form(p_, ap, PAL["dil_apron"], light=L, shade="#a8a090", core=.1, rim=rim, rim_dir=rd, rim_px=6, ink=ink * .7, R=r * .9)
         if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#e8e0d2", "#aaa2a0", collar="#7a6a8a", ribbon="#8a5a6a", chima=PAL["dil_skirt"],
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, "#e8e0d2", "#aaa2a0", collar="#7a6a8a", ribbon="#8a5a6a", chima=PAL["dil_skirt"],
                   arms=arms, bottom=bottom, w=.95, ink=ink, rim=rim, front_fn=front, seed=23)
 
 def granddaughter(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), bottom=6.5, ink=13,
@@ -1721,7 +1747,7 @@ def granddaughter(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75)
         black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, bun=None, pigtails=True)
         draw_face(p_, x, y, r, yaw, pitch, sp, ink)
         return {}
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["girl_jacket"], "#b0908e", collar="#c07a7a", ribbon="#c05a5a", chima="#e8dcc8",
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, PAL["girl_jacket"], "#b0908e", collar="#c07a7a", ribbon="#c05a5a", chima="#e8dcc8",
                   arms=arms, bottom=bottom, w=.85, ink=ink, rim=rim, seed=27, child=True)
 
 
@@ -1773,7 +1799,7 @@ def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75
                 if pts[1][2] > .1: p_.stroke([q_[:2] for q_ in pts], r * .06, r * .02, "#2a2226", taper=(.2, .7))
             straw_hat(p_, x, y, r, yaw, pitch, L, rd, ink, rim)
             return {}
-        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#9a8466", "#5a4a3a", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, "#9a8466", "#5a4a3a", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
                       leg_col="#d8d0c0", leg_sh="#9a9288", back_fn=lambda p_: jige(p_, hx, hy, r, yaw, L, rd, ink, rim), seed=31)
     if kind in ("grandma_a", "grandma_b"):
         def hf(p_, x, y):
@@ -1782,7 +1808,7 @@ def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75
             black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, col="#c8c4c4" if kind == "grandma_a" else "#8a8488")
             draw_face(p_, x, y, r, yaw, pitch, dict(sp, marks=("crow",)), ink)
             return {}
-        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#ece8de", "#aca8b0", collar="#c8c0b0", ribbon="#a89a8a", chima=PAL["laundry_white"] if kind == "grandma_a" else "#c8ccd4",
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, "#ece8de", "#aca8b0", collar="#c8c0b0", ribbon="#a89a8a", chima=PAL["laundry_white"] if kind == "grandma_a" else "#c8ccd4",
                       arms=arms, bottom=bottom, w=1.02, hunch=.2, ink=ink, rim=rim, seed=33 if kind == "grandma_a" else 35)
     if kind == "peddler":
         def hf(p_, x, y):
@@ -1790,7 +1816,7 @@ def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75
             draw_face(p_, x, y, r, yaw, pitch, sp, ink)
             straw_hat(p_, x, y, r, yaw, pitch, L, rd, ink, rim, tufts=True, wide=1.8)
             return {}
-        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#c8c0ae", "#88806e", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, "#c8c0ae", "#88806e", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
                       back_fn=lambda p_: jige(p_, hx, hy, r, yaw, L, rd, ink, rim, load=False), seed=37)
     # children
     def hf(p_, x, y):
@@ -1802,7 +1828,7 @@ def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75
             black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, bun=None, pigtails=True)
         draw_face(p_, x, y, r, yaw, pitch, dict(sp, lid=0.0), ink)
         return {}
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#e0d4bc" if kind == "child_a" else "#e6cfc0", "#a09080", arms=arms, bottom=bottom,
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, "#e0d4bc" if kind == "child_a" else "#e6cfc0", "#a09080", arms=arms, bottom=bottom,
                   w=.85, ink=ink, rim=rim, legs=legs, leg_col="#d8ccb4", leg_sh="#9a8e7a", seed=39, child=True)
 
 
@@ -1818,6 +1844,9 @@ def modern(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75),
                "layoff_woman": (PAL["blouse"], "#8a96aa"), "customer": ("#6a7a5a", "#3a4630")}[kind]
     hair = {"diag_man": ("#a8a4a4", 30), "diag_woman": ("#3a2a26", 20), "layoff_woman": ("#2a1e1c", 28), "customer": ("#3a3030", 30)}[kind]
     def hf(p_, x, y):
+        if kind == "layoff_woman":       # the ponytail first: the ball head covers what is behind it
+            c = head_pt(x, y, r, 0, .3, -1.05, yaw, pitch)
+            p_.stroke([(c[0], c[1]), (c[0] + r * .2, c[1] + r * .6), (c[0] + r * .1, c[1] + r * 1.1)], r * .3, r * .1, hair[0], taper=(.1, .6))
         head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
         if kind == "diag_woman":
             fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 70, 30 - np.abs(lon) * .1, -30))
@@ -1825,9 +1854,6 @@ def modern(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75),
         else:
             fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 60, hair[1] + 4 - np.abs(lon) * .08, hair[1] - 6))
             paint_hair(p_, x, y, r, yaw, pitch, hair[0], fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.05, locks=5, seed=9)
-            if kind == "layoff_woman":
-                c = head_pt(x, y, r, 0, .3, -1.05, yaw, pitch)
-                if c[2] < .3: p_.stroke([(c[0], c[1]), (c[0] + r * .2, c[1] + r * .6), (c[0] + r * .1, c[1] + r * 1.1)], r * .3, r * .1, hair[0], taper=(.1, .6))
         draw_face(p_, x, y, r, yaw, pitch, sp, ink)
         return {}
     def top_detail(p_, bm):
@@ -1861,8 +1887,10 @@ def modern(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75),
                 if prev: prev(p_, hand)
             ar["hand_under"] = hb
         arms2.append(ar)
-    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, col, sh, arms=arms2, bottom=bottom, ink=ink, rim=rim, front_fn=top_detail,
-                  modern=lambda p_, bm: None, seed=41, wide=1.0)
+    lc = hooks.get("leg_col") or {"diag_man": "#4a4e5a", "diag_woman": "#2e3444", "layoff_woman": "#3a4a6a", "customer": "#4a4a44"}[kind]
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf if hooks.get("head", True) else None, col, sh, arms=arms2, bottom=bottom, ink=ink, rim=rim, front_fn=top_detail,
+                  modern=lambda p_, bm: None, seed=41, wide=1.0, legs=hooks.get("legs"), leg_col=lc, leg_sh=hooks.get("leg_sh") or _sh(lc, .45),
+                  ground=hooks.get("ground"), feet=hooks.get("feet", "shoe"), back_fn=hooks.get("back_fn"))
 
 def wristband(p, x, y, hr, L=(-.4, -.5, .75), rd=(1, -.3), ink=8):
     """the plain white hospital wristband (no writing)"""
@@ -2120,11 +2148,32 @@ def box(p, x, y, w, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, stall=0.0, c
     return m
 
 
+def quilt_lump(p, x, y, w, L=(-.4, -.5, .75), rd=(1, -.3), ink=10, rim=RIM, hand=None, hr=None, seed=0):
+    """the persimmon quilt landed over someone seated (37): a soft cone-topped lump, the white collar band slipping off one side; (x, y) the
+    middle of its base, w its width. hand=(x, y): a small ball hand poking up out of the top (hr its radius). Returns the mask."""
+    r_ = np.random.default_rng(seed); h = w * .78
+    sh = spline([(x - w * .5, y), (x - w * .46, y - h * .45), (x - w * .22, y - h * .88), (x + w * .02, y - h), (x + w * .26, y - h * .84),
+                 (x + w * .47, y - h * .42), (x + w * .52, y), (x, y + w * .04)], t=.55)
+    if hand is not None:
+        hr = hr or w * .07
+        sleeve(p, (x + w * .02, y - h * .9), hand, L, rd, hr, ink=ink, col=PAL["boy_jacket"], shade="#9c8a74", rim=rim)
+    m = form(p, sh, PAL["quilt"], light=L, shade=PAL["quilt_sh"], core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=w * .4)
+    mf = m.full()
+    for j in range(4):
+        a0 = x + w * r_.uniform(-.35, .3)
+        p.stroke([(a0, y - h * r_.uniform(.6, .9)), (a0 + w * r_.uniform(-.1, .1), y - h * .4), (a0 + w * r_.uniform(-.15, .15), y - h * .05)], w * .03, w * .01,
+                 PAL["quilt_sh"], alpha=.55, clip=mf, taper=(.3, .4))
+    band = poly([(x - w * .5, y - h * .05), (x - w * .3, y - h * .55), (x - w * .2, y - h * .5), (x - w * .38, y + w * .01)])
+    p.flat(band, "#f2ece0", clip=mf); p.ink(band, ink * .5, INK_W, clip=mf)
+    contact(p, x, y, w * .55, w * .06, alpha=.5, blur=w * .03)
+    return m
+
+
 def prop(name, p, *a, **k):
     """the props by name: 'quilt', 'mat', 'begae', 'soban', 'stick' (walking_stick), 'sandals', 'laundry', 'letter', 'box', 'jige',
     'wristband', 'jupan', 'clack'"""
     fn = dict(quilt=quilt, mat=mat, begae=begae, soban=soban, stick=walking_stick, sandals=sandals_pair, laundry=laundry, letter=letter,
-              box=box, wristband=wristband, jupan=jupan, clack=bead_clack)[name]
+              box=box, wristband=wristband, jupan=jupan, clack=bead_clack, lump=quilt_lump)[name]
     return fn(p, *a, **k)
 
 
@@ -2138,7 +2187,7 @@ class PCam(Cam):
         self.r = -self.r
 
 # The pass in metres. North (+z) is UP the slope. The village lies at the foot (z < 0) along a lane that continues the footpath south;
-# the slope is a smooth S-curve to the crest at z = 70 (22 m up), hills rising on both sides (a saddle: a PASS, never a round mound).
+# the slope is a concave climb to the rounded crest at z = 70 (CREST_H m up), hills rising on both sides (a saddle: a PASS, never a round mound).
 CREST_Z, CREST_H = 70.0, 30.0
 STONE_Z = 46.5                      # THE ONE GREY STONE: a third of the way down from the crest, in the path
 STREAM_Z = -3.5
@@ -2161,7 +2210,7 @@ def _hp(z):
 def ground_h(x, z):
     """terrain height (m) at world (x, z): the slope profile + the saddle's sides + soft bumps + the stream channel"""
     x = np.asarray(x, np.float64); z = np.asarray(z, np.float64)
-    h = _hp(z) + .0045 * x * x * (1 + .4 * np.clip((z - 20) / 50, 0, 1)) - .0035 * np.maximum(np.abs(x) - 40, 0) ** 2 * (np.abs(x) < 140)
+    h = _hp(z) + 12.0 * (1 - np.exp(-(x / 50.0) ** 2)) * (1 + .4 * np.clip((z - 20) / 50, 0, 1))
     h = h + .25 * np.sin(x * .31 + z * .17) * np.sin(z * .23 - x * .11) + .12 * np.sin(x * .9) * np.cos(z * .7)
     h = h - .5 * np.exp(-((z - STREAM_Z) / 1.4) ** 2)                                     # the stream bed
     h = h - .06 * np.exp(-((x - path_x(z)) / .9) ** 2) * (z > 0)                          # the trodden path
@@ -2222,6 +2271,7 @@ class Pass:
         "FACE_CLOSE":    ((None, 1.6, 1.0), (None, 4.5, 30.0), 1300.0),       # close on his face, the slope's edge and sky behind
         "VILLAGE_STREAM": ((9.5, .7, -7.5), (2.0, 7.0, 40.0), 1000.0),        # at the stream, up the slope behind
         "CAIRN_LOW":     ((None, .45, 66.0), (None, 2.0, 72.0), 900.0),       # low at the crest: the cairn and the cloth-tied tree
+        "CAIRN_NEAR":    ((None, .9, 67.6), (None, .7, 70.6), 900.0),        # close on the cairn: about 380 px tall, its top near y 700
         "STONE_REVERSE": ((None, 2.3, 50.5), (None, -2.0, 8.0), 1000.0),      # from up the slope behind the stone, down to the foot
         "SHADOW_CLOSE":  ((None, 1.4, .5), (None, 8.0, 40.0), 1250.0),       # close at the foot in the hill's shadow
         "FOOT_HIGH":     ((None, 4.6, 8.5), (None, -3.0, -6.0), 950.0),       # high, above and in front of him at the foot, the village roofs beyond
@@ -2237,8 +2287,8 @@ class Pass:
         "STONE_STAND":   ((None, 3.0, 50.5), (None, 9.0, 40.0), 1000.0),      # high three-quarter at the stone, down the slope
         "SUNRISE_PATH":  ((None, 1.9, 49.0), (None, 7.4, 30.0), 1000.0),     # from the stone a little above, down the path (the far ridge)
     }
-    XOFF = {"PATH_WALK": (.9, -.4), "STONE_GROUND": (-.2, .3), "SLOPE_HIGH": (.0, .0), "FOOT_TOPDOWN": (.6, .6), "FOOT_SIT": (1.6, .4),
-            "FACE_CLOSE": (.8, .6), "CAIRN_LOW": (-2.6, 2.6), "STONE_REVERSE": (.8, -.6), "SHADOW_CLOSE": (.5, .5), "FOOT_HIGH": (.4, .2),
+    XOFF = {"PATH_WALK": (.9, -.4), "STONE_GROUND": (-.2, .3), "SLOPE_HIGH": (.0, .0), "FOOT_TOPDOWN": (2.8, 2.8), "FOOT_SIT": (1.6, .4),
+            "FACE_CLOSE": (.8, .6), "CAIRN_LOW": (-2.6, 2.6), "CAIRN_NEAR": (2.0, 3.2), "STONE_REVERSE": (.8, -.6), "SHADOW_CLOSE": (.5, .5), "FOOT_HIGH": (.4, .2),
             "LANE_TRACK": (.0, .0), "LANE_LOW": (.0, .0), "CREST_TRUST": (-.6, .6), "CLIMB_LOW": (.4, -.2), "MONTAGE_LOCK": (2.0, -.6),
             "FOOT_CROWD": (1.5, .0), "STONE_STAND": (-2.2, .5), "SUNRISE_PATH": (.9, -.3)}
 
@@ -2425,7 +2475,7 @@ class Pass:
             pts["sun"] = sun_xy
         if -500 < sun_xy[0] < W + 500 and -700 < sun_xy[1] < H + 200:
             L["glow"].append((sun_xy[0], sun_xy[1], 760, tuple(D.C(S["glow"])), .42 * sky_k))
-            L["core"].append((sun_xy[0], sun_xy[1], 170, (1, .9, .7), .5 * sky_k))
+            L["core"].append((sun_xy[0], sun_xy[1], 150, (1, .9, .7), .3 * sky_k))
         if 60 < sky_low < H: L["haze"].append((sky_low - 160, sky_low + 90, tuple(D.C(S["haze"])), .22))
         return dict(img=np.clip(img, 0, 1.5).astype(np.float32), occl=occl, depth=self.tdepth, pts=pts, L=L, sun_xy=sun_xy, horizon=hz_y, cam=cam,
                     ground_depth=np.where(hit, dist, np.inf).astype(np.float32), shad=shad.astype(np.float32))
@@ -2501,7 +2551,7 @@ class Pass:
         Lc = light or cam.light(self.S["sun"])
         k = float(np.clip(self.S["sun_k"], .2, 1))
         return form(pl, shp, col, light=Lc, shade=shade or _sh(col, .45), core=.08, grad=.7, rim=rim or mix(self.S["glow"], "#ffffff", .2),
-                    rim_dir=rd or self._rd(cam, C), rim_px=max(2, cam.rad(C, min(ax) * .25)), ink=ink, R=cam.rad(C, max(ax)) * .9,
+                    rim_dir=rd or self._rd(cam, C), rim_px=max(1.5, cam.rad(C, min(ax) * .12)), ink=ink, R=cam.rad(C, max(ax)) * .9,
                     bounce=mix(PAL["grass_mid"], "#a8c0a0", .3), bounce_k=.25, spec=spec)
 
     def _rd(self, cam, C):
@@ -2513,9 +2563,9 @@ class Pass:
         """THE ONE GREY STONE: a rounded field stone half-sunk in the path, lit top, cool face, a lichen spot, a crisp contact shadow"""
         C = (P0[0], P0[1] + .12, P0[2])
         g = cam.pt((P0[0], P0[1], P0[2])); rr = cam.rad(P0, .42)
-        pl.multiply(ellipse(g[0], g[1] + rr * .05, rr * 1.25, max(2, rr * .32 + rr * .2 * abs(cam.fwd[1]))), (.4, .38, .42), alpha=.8, blur=max(1, rr * .08))
-        pl.a[:] = np.maximum(pl.a, 0)
-        m = self._blob(pl, cam, C, (.42, .3, .34), PAL["stone_grey"], shade=PAL["stone_dark"], ink=max(2, cam.rad(C, .02)), rot=24, n=12)
+        pl.flat(ellipse(g[0], g[1] + rr * .05, rr * 1.3, max(2, rr * .3 + rr * .25 * abs(cam.fwd[1]))), "#2a2a20", alpha=.55, blur=max(1, rr * .1))
+        m = self._blob(pl, cam, C, (.42, .3, .34), mix(PAL["stone_grey"], "#5a5a5e", .3), shade=mix(PAL["stone_dark"], "#202028", .3), ink=max(2, cam.rad(C, .02)), rot=24, n=12,
+                       rim=mix(self.S["glow"], PAL["stone_grey"], .5))
         if m is None: return
         mf = m.full(); r_ = np.random.default_rng(5)
         for i in range(5):   # pits and a crack, a lichen patch
@@ -2534,7 +2584,7 @@ class Pass:
             x = x + float(path_x(z))
             out.append(("pine%d" % i, (x, float(ground_h(x, z)), float(z)), lambda pl, cam, P0, s=i: self._pine(pl, cam, P0, s)))
         if self._village_on:
-            out.append(("persimmon", (HOUSE["x"] + 1.0, float(ground_h(HOUSE["x"] + 1.0, HOUSE["z"] - 4.2)), HOUSE["z"] - 4.2), lambda pl, cam, P0: self._pine(pl, cam, P0, 99, persimmon=True)))
+            out.append(("persimmon", (HOUSE["x"] - 3.6, float(ground_h(HOUSE["x"] - 3.6, HOUSE["z"] + 3.8)), HOUSE["z"] + 3.8), lambda pl, cam, P0: self._pine(pl, cam, P0, 99, persimmon=True)))
         return out
 
     def _pine(self, pl, cam, P0, seed, persimmon=False):
@@ -2544,26 +2594,27 @@ class Pass:
         lean = r_.uniform(-1.6, 1.6)
         base = np.array(P0, float)
         pts3 = [base, base + np.array([lean * .3, h * .35, 0]), base + np.array([lean * .9 + r_.uniform(-.5, .5), h * .7, 0]), base + np.array([lean * 1.1, h, 0])]
+        if min(cam.depth(q) for q in pts3) < max(1.0, h * .35): return      # a tree over or behind the lens: leave it out
         sp = [cam.pt(q) for q in pts3]
-        w0 = cam.rad(base, .22 if not persimmon else .16)
+        w0 = cam.rad(base, .3 if not persimmon else .18)
         if w0 < .5: return
         trunk = PAL["pine_trunk"] if not persimmon else "#5a4232"
         tp = D.taper_poly(sp, max(1.5, w0 * 2), max(1, w0 * .9), taper=(0, .2))
         Lc = cam.light(self.S["sun"]); rd = self._rd(cam, base)
         tm = form(pl, tp, trunk, light=Lc, shade=_sh(trunk, .5), core=.1, grad=.7, rim=mix(self.S["glow"], "#ffffff", .2), rim_dir=rd, rim_px=max(1.5, w0 * .3), ink=max(1.2, w0 * .25), R=w0)
         if w0 > 3:
-            for j in range(int(6 + w0)):   # flaky bark plates
+            for j in range(int(min(30, 6 + w0))):   # flaky bark plates
                 q = sp[1][0] + r_.uniform(-.5, .5) * w0, sp[0][1] + (sp[2][1] - sp[0][1]) * r_.uniform(.1, .9)
                 pl.flat(ellipse(q[0], q[1], w0 * .3, w0 * .15), _sh(trunk, .35), alpha=.6, clip=tm.full())
         # branches + needle pads (flat, layered) or the persimmon's round crown with orange fruit
         green = mix(PAL["pine_needle"], self.S["haze"], .05)
         if persimmon: green = mix("#5a6a2a", "#8a5a2a", .5 if self.S.get("season") == "autumn" else .1)
-        npads = 6 if not persimmon else 5
+        npads = 7 if not persimmon else 5
         for j in range(npads):     # an umbrella crown: a few broad needle clouds clustered high, the widest lowest, one on top
             t_ = .74 + .26 * j / max(1, npads - 1)
             sx = (2.4 - 1.6 * j / max(1, npads - 1)) * (1 if j % 2 else -1) * r_.uniform(.5, 1.0)
             bx = base + np.array([lean * 1.05 + sx, h * t_ + r_.uniform(-.2, .3), r_.uniform(-.8, .8)])
-            pw, ph = r_.uniform(1.6, 2.6) * (1.1 - .35 * j / npads), r_.uniform(.7, 1.05)
+            pw, ph = r_.uniform(1.9, 3.0) * (1.1 - .35 * j / npads), r_.uniform(1.0, 1.45)
             if persimmon: ph = pw * .7
             c = cam.pt(bx); rx = cam.rad(bx, pw); ry = cam.rad(bx, ph)
             if rx < 1: continue
@@ -2578,7 +2629,7 @@ class Pass:
                      rim_px=max(1.2, ry * .1), ink=max(1, ry * .06), R=max(ry, 2))
             if rx > 8:
                 mf = m.full()
-                for q in range(int(rx / 3)):   # needle tufts
+                for q in range(int(min(40, rx / 3))):   # needle tufts
                     x0 = c[0] + r_.uniform(-.8, .8) * rx; y0 = c[1] + r_.uniform(-.4, .3) * ry
                     pl.stroke([(x0, y0), (x0 + r_.uniform(-.3, .3) * ry, y0 - ry * .35)], max(1, ry * .05), 1, mix(green, "#c8d8a0", .35), alpha=.55, clip=mf, taper=(.2, .6))
             if persimmon and rx > 4:
@@ -2721,7 +2772,7 @@ class Pass:
             for k in range(-3, 4):
                 a = [cam.pt((C[0] + k * (hd + .6) / 3.5, C[1] + 1.35 * math.sqrt(max(0, 1 - (k / 3.6) ** 2)) * math.cos(b) * .98, C[2] + (hw + .7) * math.sin(b))) for b in np.linspace(-1.5, 1.5, 9)]
                 pl.stroke(a, max(1, ink * .4), max(1, ink * .4), _sh(PAL["thatch"], .3), alpha=.5, clip=mf, taper=(0, 0))
-            for k in range(int(cam.rad(C, 2) / 2)):   # straw strokes
+            for k in range(int(min(160, cam.rad(C, 2) / 2))):   # straw strokes
                 q = cam.pt((C[0] + r_.uniform(-hd, hd), C[1] + r_.uniform(.1, 1.2), C[2] + r_.uniform(-hw, hw)))
                 pl.stroke([q, (q[0] + r_.uniform(-2, 2), q[1] + cam.rad(C, .25))], max(1, ink * .35), 1, mix(PAL["thatch"], "#fff0c0", .4), alpha=.5, clip=mf, taper=(.2, .6))
 
@@ -2797,10 +2848,296 @@ class Pass:
     def render_cached(self, *a, **k): return self.render(*a, **k)
 
 
+# ============================================================================================================================
+# ====================================================================== HIS ROOM: one 3D layout (A)
+# ============================================================================================================================
+# The ondol room in metres: floor y = 0, ceiling 2.3; x -1.8 (west, the screen side) .. +1.8 (east: the SLIDING HANJI DOOR to the porch);
+# z -1.2 (south) .. 2.6 (north wall, the byeongpung). The yo lies along z, the pillow end north: head (-.35, z 2.15), feet z .3.
+ROOM = dict(x0=-1.8, x1=1.8, z0=-1.2, z1=2.6, h=2.3, door_z=(.2, 1.6), door_y=(.22, 1.95))
+MAT = dict(x=-.35, z_head=2.15, z_chest=1.55, z_feet=.3, w=.95)
+ROOM_LIGHT = {
+    # door: hanji glow colour, strength; amb: ambient colour; lamp: oil-lamp strength; pool: sun through the open door; outside colour
+    "day_grey":    dict(door=("#e6ecf2", 1.0), amb=("#8a93a8", .42), lamp=0.0, pool=0.0, out="#dfe6ee", floor_k=.95),
+    "night_lamp":  dict(door=("#5a6a98", .35), amb=("#3a4260", .3), lamp=1.0, pool=0.0, out="#2a3458", floor_k=.9),
+    "dim_grey":    dict(door=("#c8d0dc", .6), amb=("#6a7088", .34), lamp=0.0, pool=0.0, out="#b8c0cc", floor_k=.85),
+    "cycle":       dict(door=("#e6ecf2", 1.0), amb=("#8a93a8", .42), lamp=0.0, pool=0.0, out="#dfe6ee", floor_k=.95),
+    "boy_day":     dict(door=("#fff0d4", 1.15), amb=("#a09aa0", .46), lamp=0.0, pool=.0, out="#fff4e0", floor_k=1.0),
+    "tier1":       dict(door=("#ffeacc", 1.1), amb=("#8e8c98", .42), lamp=0.0, pool=0.0, out="#fff0d8", floor_k=1.0),
+    "tier2":       dict(door=("#ffdca8", 1.3), amb=("#968a8e", .44), lamp=0.0, pool=0.0, out="#ffe8c0", floor_k=1.0),
+    "tier3":       dict(door=("#ffc878", 1.55), amb=("#9a8478", .46), lamp=0.0, pool=0.0, out="#ffdca0", floor_k=1.0),
+    "tier4":       dict(door=("#ffb450", 2.0), amb=("#a07c62", .5), lamp=0.0, pool=0.0, out="#ffd080", floor_k=1.05),
+    "dark_cool":   dict(door=("#7a88b0", .4), amb=("#323a58", .28), lamp=0.0, pool=0.0, out="#5a6890", floor_k=.85),
+    "door_bright": dict(door=("#fff4dc", 1.3), amb=("#a8a4a8", .5), lamp=0.0, pool=1.0, out="#fff6e4", floor_k=1.0, door_open=1.0),
+}
+
+def _hash2(i, j, s=0):
+    v = np.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453
+    return v - np.floor(v)
+
 class Room:
-    """his ondol room: ONE 3D layout (A). cam(name) / render(cam, tod, door=0..1, quilt='on'|'thrown', **opts)"""
-    def cam(self, name): _todo("Room.cam")
-    def render(self, cam, tod, **opts): _todo("Room.render")
+    """HIS ROOM as ONE 3D layout: the yellow OILED-PAPER ondol floor (square sheets, glossy, the door's glow reflected), hanji walls between
+    dark wooden posts, a papered ceiling with rafters, the SLIDING HANJI DOOR with its wooden lattice on the east wall (door=0 shut .. 1
+    open: the porch and the bright yard beyond), the BYEONGPUNG (folding screen, six panels of plain plum branches) along the north wall,
+    the oil-lamp stand (deungjan) in the north-west corner. The yo / ibul / begae / soban are cast props (mat(), quilt(), begae(),
+    soban()) placed by the shot at pts['mat_*'] / pts['soban'].
+    Room.cam(name) -> PCam for ROOM_CAMS (BED_TOPDOWN = TOPDOWN_LOCK); Room().render(cam, tod, door=None, door_glow=None, amb=None, lamp=None,
+    pool=None, screen=True, lamp_stand=True) -> dict(img, occl, depth, pts, L, cam, door_mask, pool_mask). B's own light states (cycle, tiers)
+    can pass door_glow=(col, k), amb=(col, k), lamp=k, pool=k to override the tod. pts: mat_head, mat_chest, mat_feet, mat_c, soban, door,
+    door_top, lamp, screen, sill. Room.floor_pt(cam, x, z) / Room.pt(cam, (x, y, z)) project world points."""
+    CAMS = {
+        "FLOOR_SIDE":   ((-1.55, .3, 1.05), (1.8, .55, 1.75), 760.0),
+        "DOORSILL_LOW": ((2.75, .12, .95), (-.6, .25, 1.55), 900.0),
+        "SOBAN_LOW":    ((.95, .3, 1.35), (-.6, .25, 2.1), 880.0),
+        "OTS_SON":      ((.55, .75, 1.8), (-.4, .18, 2.2), 900.0),
+        "FAMILY_HIGH":  ((1.1, 2.15, .3), (-.35, 0.0, 1.55), 700.0),
+        "MAT_LOW_FACE": ((-.4, .24, 2.28), (1.8, .55, .4), 860.0),
+        "HANDS_HIGH":   ((-.35, 1.45, 1.15), (-.35, 0.0, 1.62), 900.0),
+        "BED_TOPDOWN":  ((-.35, 2.25, .97), (-.35, -1.0, .97001), 1000.0, (0, 0, 1)),
+        "FACE_HIGH":    ((-.1, 1.05, 1.85), (-.38, .1, 2.25), 900.0),
+        "DOOR_IN":      ((-1.3, .9, 1.35), (1.8, .95, .9), 800.0),
+        "BOY_CLOSE":    ((-.25, .8, .95), (1.8, .85, .9), 1000.0),
+        "BOY_SIT_HIGH": ((-.9, 1.6, 1.85), (.7, .25, .8), 800.0),
+        "TWO_SHOT":     ((-1.55, .6, -.6), (.5, .45, 1.9), 780.0),
+        "BOY_TIER":     ((-1.1, .72, 1.3), (1.8, .95, .95), 900.0),
+        "TIER4_LOW":    ((-1.2, .2, 1.25), (1.8, 1.25, 1.0), 780.0),
+        "PILLOW_CLOSE": ((-.75, .3, 2.3), (.4, .32, 1.5), 1000.0),
+        "UPRIGHT_LOW":  ((.85, .22, .55), (-.4, .85, 2.0), 800.0),
+        "QUILT_THROW":  ((1.25, 1.05, -.2), (-.4, .4, 1.6), 750.0),
+        "DOOR_HALF":    ((-1.1, .8, 2.25), (1.8, .9, .9), 800.0),
+        "DOORWAY_OTS":  ((2.55, 1.45, .9), (-.5, .2, 1.75), 800.0),
+    }
+    CAM_TOD = {"DOORSILL_LOW": dict(door=1.0), "DOORWAY_OTS": dict(door=1.0), "DOOR_HALF": dict(door=.5)}
+
+    @staticmethod
+    def cam(name, cx=540.0, cy=960.0, zoom=1.0):
+        c = Room.CAMS[name]
+        return PCam(c[0], c[1], up=c[3] if len(c) > 3 else (0, 1, 0), f=c[2] * zoom, cx=cx, cy=cy)
+
+    @staticmethod
+    def cam_at(eye, target, f=900.0, cx=540.0, cy=960.0, roll=0.0, up=(0, 1, 0)):
+        return PCam(eye, target, up=up, f=f, cx=cx, cy=cy, roll=roll)
+
+    @staticmethod
+    def pt(cam, P): return cam.pt(P) if cam.depth(P) > .02 else (-9999.0, -9999.0)
+    @staticmethod
+    def floor_pt(cam, x, z): return Room.pt(cam, (x, 0.0, z))
+
+    def render(self, cam, tod="day_grey", door=None, door_glow=None, amb=None, lamp=None, pool=None, screen=None, lamp_stand=True):
+        S = dict(ROOM_LIGHT[tod]); R = ROOM
+        if door is None: door = S.get("door_open", 0.0)
+        name = [k for k, v in Room.CAMS.items() if np.allclose(v[0], cam.e)]
+        if door_glow is not None: S["door"] = door_glow
+        if amb is not None: S["amb"] = amb
+        if lamp is not None: S["lamp"] = lamp
+        if pool is not None: S["pool"] = pool
+        self.S = S
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
+        dx = (xx - cam.cx) / cam.f; dy = -(yy - cam.cy) / cam.f
+        d = cam.fwd[None, None, :] + cam.r[None, None, :] * dx[..., None] + cam.u[None, None, :] * dy[..., None]
+        d /= np.linalg.norm(d, axis=2, keepdims=True)
+        e = cam.e
+        best = np.full((H, W), np.inf); mat = np.zeros((H, W), np.int8); nrm = np.zeros((H, W, 3))
+        dz0, dz1 = R["door_z"]; dy0, dy1 = R["door_y"]; slide = (dz1 - dz0) * door
+        def plane(axis, val, nvec, mid, bounds, hole=None):
+            dd = d[..., axis]
+            with np.errstate(divide="ignore", invalid="ignore"):
+                t = (val - e[axis]) / dd
+            P = e[None, None, :] + d * t[..., None]
+            ok = (t > 1e-3) & np.isfinite(t)
+            for ax, (lo, hi) in bounds.items(): ok &= (P[..., ax] >= lo) & (P[..., ax] <= hi)
+            if hole is not None: ok &= ~hole(P)
+            win = ok & (t < best)
+            best[win] = t[win]; mat[win] = mid; nrm[win] = nvec
+        X, Y, Z = 0, 1, 2
+        inside_x = (R["x0"], R["x1"]); inside_z = (R["z0"], R["z1"])
+        opening = lambda P: (P[..., Z] > dz0) & (P[..., Z] < dz1) & (P[..., Y] > dy0) & (P[..., Y] < dy1)
+        plane(Y, 0.0, (0, 1, 0), 1, {X: inside_x, Z: inside_z})                                # floor
+        plane(Y, R["h"], (0, -1, 0), 2, {X: inside_x, Z: inside_z})                            # ceiling
+        plane(X, R["x0"], (1, 0, 0), 3, {Y: (0, R["h"]), Z: inside_z})                         # west wall
+        plane(X, R["x1"], (-1, 0, 0) if e[0] < R["x1"] else (1, 0, 0), 3 if e[0] < R["x1"] else 8, {Y: (0 if e[0] < R["x1"] else -.6, R["h"]), Z: inside_z}, hole=opening)
+        plane(Z, R["z1"], (0, 0, -1), 4, {Y: (0, R["h"]), X: inside_x})                        # north wall (the screen's)
+        plane(Z, R["z0"], (0, 0, 1), 3, {Y: (0, R["h"]), X: inside_x})                         # south wall
+        # the sliding door panel (just inside the east wall), slid north by `door`
+        pz0, pz1 = dz0 + slide, dz1 + slide
+        plane(X, R["x1"] - .03, (-1, 0, 0) if e[0] < R["x1"] else (1, 0, 0), 5, {Y: (dy0, dy1), Z: (pz0, min(pz1, R["z1"]))})
+        # outside: the maru porch, the yard, the far yard wall (bright)
+        plane(Y, -.05, (0, 1, 0), 6, {X: (R["x1"], R["x1"] + 1.1), Z: (-3, 5)})
+        plane(Y, -.5, (0, 1, 0), 7, {X: (R["x1"] + 1.1, 12), Z: (-8, 10)})
+        plane(X, 9.0, (-1, 0, 0), 9, {Y: (-1, 30), Z: (-30, 30)})
+        P = e[None, None, :] + d * np.where(np.isfinite(best), best, 50)[..., None]
+        Px, Py, Pz = P[..., 0], P[..., 1], P[..., 2]
+        img = np.zeros((H, W, 3), np.float32)
+        dcol = np.array(D.C(S["door"][0]), np.float32); dk = S["door"][1]
+        acol = np.array(D.C(S["amb"][0]), np.float32); ak = S["amb"][1]
+        # light: the door as an area light (5 samples), the ambient, the lamp
+        Lsum = np.zeros((H, W), np.float64)
+        for sz in np.linspace(dz0 + .15, dz1 - .15, 3):
+            for sy in (dy0 + .4, dy1 - .45):
+                Lp = np.array([R["x1"], sy, sz]); v = Lp[None, None, :] - P; dist2 = (v ** 2).sum(2); v /= np.sqrt(dist2)[..., None]
+                Lsum += np.clip((nrm * v).sum(2), 0, 1) * np.clip(-v[..., 0], 0, 1) / (1 + dist2 * .55)
+        Lsum = Lsum / 6 * 2.2
+        lamp_pos = np.array([-1.5, .78, 2.3])
+        v = lamp_pos[None, None, :] - P; dist2 = (v ** 2).sum(2); v /= np.sqrt(dist2)[..., None]
+        Llamp = np.clip((nrm * v).sum(2), 0, 1) / (1 + dist2 * 1.6) * 1.6 * S["lamp"]
+        # AO toward the room's edges
+        ao = np.ones((H, W))
+        for dist in (Px - R["x0"], R["x1"] - Px, Pz - R["z0"], R["z1"] - Pz, Py, R["h"] - Py):
+            ao *= 1 - .35 * np.exp(-np.clip(dist, 0, 9) / .22)
+        inroom = (mat >= 1) & (mat <= 4)
+        # albedo per material
+        alb = np.zeros((H, W, 3), np.float32)
+        n1 = _vnoise(Px * 3 + Py * 2, Pz * 3 - Py, 4, 1.0)
+        # 1 floor: oiled-paper sheets .55 m, brick-bonded, each its own tone; dark seams; worn sheen
+        su, sv = Px / .55 + .5 * (np.floor(Pz / .55) % 2), Pz / .55
+        iu, iv = np.floor(su), np.floor(sv)
+        tone = _hash2(iu, iv, 3)
+        fl = np.array(D.C(PAL["ondol_floor"]), np.float32) * (1.0 + .1 * tone[..., None]) * (1 + .05 * n1[..., None]) * 1.15
+        seam = (np.minimum(su - iu, 1 - (su - iu)) < .01) | (np.minimum(sv - iv, 1 - (sv - iv)) < .01)
+        fl = np.where(seam[..., None], fl * .84, fl) * S.get("floor_k", 1.0)
+        alb = np.where((mat == 1)[..., None], fl, alb)
+        # 2 ceiling: paper with rafters every .6 m
+        ce = np.array(D.C(PAL["hanji"]), np.float32) * .8
+        raft = (np.abs(((Pz + .3) / .6) % 1 - .5) > .47)
+        alb = np.where((mat == 2)[..., None], np.where(raft[..., None], np.array(D.C("#8a6a50"), np.float32), ce * np.array([1.0, .97, .92], np.float32)), alb)
+        # 3/4 walls: hanji between posts, baseboard, lintel
+        wall = np.array(D.C(PAL["hanji"]), np.float32) * (.93 + .05 * n1[..., None])
+        along = np.where(np.abs(nrm[..., 0]) > .5, Pz, Px)
+        post = (np.abs(((along - R["z0"]) / 1.9) % 1 - .5) > .47) | (Py < .1) | (np.abs(Py - 1.98) < .05)
+        wood = np.array(D.C("#5e4230"), np.float32) * (.9 + .1 * n1[..., None])
+        alb = np.where(((mat == 3) | (mat == 4))[..., None], np.where(post[..., None], wood, wall), alb)
+        # 5 the door: hanji over a wooden lattice
+        lz = (Pz - pz0) / .19; ly = (Py - dy0) / .26
+        bar = (np.abs(lz - np.round(lz)) < .07) | (np.abs(ly - np.round(ly)) < .055) | (Pz - pz0 < .035) | (pz1 - Pz < .035) | (Py - dy0 < .04) | (dy1 - Py < .04)
+        # 8 the outside wall (from the porch): mud plaster with posts
+        alb = np.where((mat == 8)[..., None], np.where((np.abs(((Pz - R["z0"]) / 1.9) % 1 - .5) > .46)[..., None], wood, np.array(D.C(PAL["mud_wall"]), np.float32)), alb)
+        # 6 porch boards, 7 yard, 9 the far yard wall / light
+        boards = np.array(D.C("#a8825a"), np.float32) * (.88 + .14 * _hash2(np.floor(Pz / .22), 1, 5)[..., None])
+        alb = np.where((mat == 6)[..., None], np.where((np.abs((Pz / .22) % 1 - .5) > .46)[..., None], boards * .7, boards), alb)
+        ocol = np.array(D.C(S["out"]), np.float32)
+        alb = np.where((mat == 7)[..., None], ocol * np.array([1.0, .95, .85], np.float32) * (.9 + .06 * n1[..., None]), alb)
+        alb = np.where((mat == 9)[..., None] | ~np.isfinite(best)[..., None], ocol, alb)
+        # shade
+        light = acol[None, None, :] * (ak * 1.6) * ao[..., None] + dcol[None, None, :] * (dk * Lsum)[..., None] * ao[..., None] \
+            + np.array([1.0, .66, .32], np.float32) * Llamp[..., None]
+        img = alb * light * 1.55 * np.where(mat == 1, 1.25, 1.0)[..., None]
+        # the sun pool through an open door
+        if S["pool"] > 0 and door > .05:
+            sun = unit(np.array([-1.0, -.85, -.25]))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                tq = (R["x1"] - Px) / (-sun[0])
+            Q = P - sun[None, None, :] * tq[..., None]
+            lit = (mat == 1) & (Q[..., 2] > dz0) & (Q[..., 2] < dz0 + slide) & (Q[..., 1] > dy0) & (Q[..., 1] < dy1)
+            pm = cv2.GaussianBlur(lit.astype(np.float32), (0, 0), 3)
+            img = img + (np.array([1.0, .86, .6], np.float32) * .55 * S["pool"]) * pm[..., None] * alb * 2
+            self.pool_mask = pm
+        else: self.pool_mask = np.zeros((H, W), np.float32)
+        # emissive: the door paper and the outside
+        door_m = (mat == 5)
+        paper = dcol * (.55 + .45 * dk) * (.96 + .04 * n1[..., None])
+        latt = np.array(D.C(PAL["lattice"]), np.float32) * (.5 + .25 * dk)
+        if e[0] > R["x1"]: paper = np.array(D.C(PAL["hanji"]), np.float32) * (ocol * .9 + .1)
+        img = np.where(door_m[..., None], np.where(bar[..., None], latt, paper), img)
+        outm = (mat >= 6) & (mat != 8)
+        img = np.where(((mat == 9) | ~np.isfinite(best))[..., None], ocol * 1.05, img)
+        img = np.where((mat == 7)[..., None], alb * (.95 + .1 * dk), img)
+        img = np.where((mat == 6)[..., None], alb * (.75 + .2 * dk), img)
+        # glossy floor: the door's reflection (mirror the ray, see if it meets the door / opening)
+        fm = mat == 1
+        if fm.any():
+            rd_ = d.copy(); rd_[..., 1] *= -1
+            with np.errstate(divide="ignore", invalid="ignore"):
+                tr = (R["x1"] - Px) / rd_[..., 0]
+            Q = P + rd_ * tr[..., None]
+            hitd = fm & (tr > 0) & (Q[..., 2] > dz0) & (Q[..., 2] < dz1) & (Q[..., 1] > dy0) & (Q[..., 1] < dy1)
+            refl = cv2.GaussianBlur(hitd.astype(np.float32), (0, 0), 16) * fm * np.exp(-np.clip(tr, 0, 20) / 2.5)
+            img = img + (dcol * .13 * dk)[None, None, :] * refl[..., None]
+        # ink on the edges where materials meet (a drawn room, not a render)
+        edge = cv2.Canny((mat * 30).astype(np.uint8), 10, 20) > 0
+        edge = cv2.dilate(edge.astype(np.uint8), np.ones((2, 2), np.uint8)).astype(np.float32)
+        edge = cv2.GaussianBlur(edge, (0, 0), .7) * .55
+        img = img * (1 - edge[..., None]) + np.array(INK_W, np.float32) * edge[..., None]
+        img = img.astype(np.float32)
+        self.depth = np.where(np.isfinite(best), (P - e) @ cam.fwd, np.inf).astype(np.float32)
+        # objects: the folding screen, the lamp stand
+        pl = Plane()
+        if screen is None: screen = cam.fwd[1] > -.85            # a straight-down lens hides the screen (it would loom over the pillow)
+        if screen: self._screen(pl, cam)
+        if lamp_stand: self._lamp(pl, cam)
+        img = D.compose([(pl, {})], base=img)
+        door_mask = cv2.GaussianBlur(((mat == 5) | ((mat >= 6) & (mat != 8))).astype(np.float32), (0, 0), 1)
+        def P_(q): return Room.pt(cam, q)
+        pts = dict(mat_head=P_((MAT["x"], .12, MAT["z_head"])), mat_chest=P_((MAT["x"], .18, MAT["z_chest"])), mat_feet=P_((MAT["x"], .1, MAT["z_feet"])),
+                   mat_c=P_((MAT["x"], .06, (MAT["z_head"] + MAT["z_feet"]) / 2)), soban=P_((.55, .3, 2.0)), door=P_((R["x1"], (dy0 + dy1) / 2, (dz0 + dz1) / 2)),
+                   door_top=P_((R["x1"], dy1, (dz0 + dz1) / 2)), lamp=P_(tuple(lamp_pos)), screen=P_((-.5, .7, R["z1"] - .1)), sill=P_((R["x1"], dy0, (dz0 + dz1) / 2)))
+        L = dict(core=[], glow=[], haze=[])
+        dp = pts["door"]
+        if -400 < dp[0] < W + 400 and -400 < dp[1] < H + 400 and e[0] < R["x1"]:
+            L["glow"].append((dp[0], dp[1], 700, tuple(dcol), .22 * dk))
+        if S["lamp"] > 0:
+            lp = pts["lamp"]
+            if -200 < lp[0] < W + 200: L["glow"].append((lp[0], lp[1] - 10, 360, (1, .7, .35), .45 * S["lamp"])); L["core"].append((lp[0], lp[1] - 10, 60, (1, .85, .55), .7 * S["lamp"]))
+        return dict(img=np.clip(img, 0, 1.5), occl=np.ones((H, W), np.float32), depth=self.depth, pts=pts, L=L, cam=cam, door_mask=door_mask,
+                    pool_mask=self.pool_mask, mat_id=mat)
+
+    def _quad(self, pl, cam, Q, col, ink=1.5, alpha=1.0, clip=None):
+        if min(cam.depth(q) for q in Q) < .03: return None
+        shp = poly([cam.pt(q) for q in Q]); pl.flat(shp, col, alpha=alpha, clip=clip)
+        if ink: pl.ink(shp, ink, INK_W, alpha=.8)
+        return shp
+
+    def _screen(self, pl, cam):
+        """the BYEONGPUNG: six panels in a zigzag along the north wall, dark wooden frames, plain cream silk, PLUM BRANCHES (no text)"""
+        R = ROOM; zb = R["z1"] - .12; x0, w, h, y0 = -1.65, .38, 1.25, .04
+        S = self.S; k = S["amb"][1] * .9 + S["door"][1] * .35 + S["lamp"] * .3
+        r_ = np.random.default_rng(14)
+        for i in range(6):
+            xa, xb = x0 + i * w, x0 + (i + 1) * w
+            za, zb_ = zb - (.08 if i % 2 else 0), zb - (0 if i % 2 else .08)
+            Q = [(xa, y0, za), (xb, y0, zb_), (xb, y0 + h, zb_), (xa, y0 + h, za)]
+            if min(cam.depth(q) for q in Q) < .03: continue
+            shade = .8 + .2 * (i % 2)
+            fcol = tuple(np.clip(np.array(D.C("#4a3024"), np.float32) * k * 1.3, 0, 1))
+            self._quad(pl, cam, Q, fcol, ink=1.2)
+            inset = [(xa + .03, y0 + .08, za + (zb_ - za) * .08), (xb - .03, y0 + .08, zb_ - (zb_ - za) * .08), (xb - .03, y0 + h - .06, zb_ - (zb_ - za) * .08), (xa + .03, y0 + h - .06, za + (zb_ - za) * .08)]
+            sc = tuple(np.clip(np.array(D.C(PAL["screen_plum"]), np.float32) * k * 1.25 * shade, 0, 1))
+            shp = self._quad(pl, cam, inset, sc, ink=0)
+            if shp is None: continue
+            m = rast(shp).full()
+            def U(u, v):   # panel coords 0..1
+                a = np.array(inset[0]) + (np.array(inset[1]) - np.array(inset[0])) * u
+                return cam.pt(a + (np.array(inset[3]) - np.array(inset[0])) * v)
+            bc = tuple(np.clip(np.array(D.C("#3a2a24"), np.float32) * (k * .8 + .3), 0, 1))
+            pk = tuple(np.clip(np.array(D.C("#e8a0a8"), np.float32) * (k * 1.1 + .1), 0, 1))
+            wsc = cam.rad(inset[0], .012)
+            # one branch per panel continuing across the screen: from low-left rising
+            vb = .25 + .5 * ((i * .37) % 1)
+            br = [U(0, vb), U(.35, vb + .12), U(.7, vb + .05 + .1 * math.sin(i)), U(1, vb + .2)]
+            pl.stroke(br, max(1, wsc * 1.6), max(1, wsc * .6), bc, clip=m, taper=(0, .3))
+            tw = [U(.45, vb + .1), U(.55, vb + .25), U(.6, vb + .35)]
+            pl.stroke(tw, max(1, wsc), max(1, wsc * .4), bc, clip=m, taper=(0, .5))
+            for q in range(9):
+                u, v = r_.uniform(.1, .95), vb + r_.uniform(-.02, .3)
+                c = U(u, v); rr = max(1.2, wsc * 1.3)
+                pl.flat(ellipse(c[0], c[1], rr, rr), pk, clip=m); pl.flat(ellipse(c[0], c[1], rr * .35, rr * .35), "#f8e8a0", clip=m)
+        return pl
+
+    def _lamp(self, pl, cam):
+        """the DEUNGJAN: a slim wooden lamp stand with a small oil dish; the flame only when lamp > 0"""
+        base = np.array([-1.5, 0, 2.3]); top = base + [0, .74, 0]
+        if cam.depth(base) < .05 or cam.depth(top) < .05: return
+        a, b = cam.pt(base), cam.pt(top); w_ = cam.rad(base, .025)
+        k = self.S["amb"][1] + self.S["lamp"] * .8 + self.S["door"][1] * .3
+        col = tuple(np.clip(np.array(D.C("#5a3a26"), np.float32) * k * 1.2, 0, 1))
+        pl.stroke([a, b], max(1.5, w_ * 2), max(1.2, w_ * 1.6), col, taper=(0, 0)); pl.ink(D.taper_poly([a, b], max(1.5, w_ * 2), max(1.2, w_ * 1.6), (0, 0)), 1.2, INK_W)
+        c = cam.pt(base + [0, .02, 0]); r0 = cam.rad(base, .14)
+        pl.flat(ellipse(c[0], c[1], r0, r0 * .35), col); pl.ink(ellipse(c[0], c[1], r0, r0 * .35), 1.2, INK_W)
+        c = cam.pt(top); r1 = cam.rad(top, .08)
+        pl.flat(ellipse(c[0], c[1], r1, r1 * .35), col); pl.ink(ellipse(c[0], c[1], r1, r1 * .35), 1.2, INK_W)
+        if self.S["lamp"] > 0:
+            f = cam.pt(top + [0, .05, 0]); rf = cam.rad(top, .022)
+            pl.flat(spline([(f[0], f[1] - rf * 3), (f[0] + rf, f[1]), (f[0], f[1] + rf * .8), (f[0] - rf, f[1])], t=.8), "#ffd890")
+            pl.flat(ellipse(f[0], f[1] + rf * .1, rf * .45, rf * .9), "#fff6e0")
+
 
 def cast_hash():
     """the hash B and C put in their bake keys (Keeper already includes it)"""
