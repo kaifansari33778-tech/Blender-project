@@ -1803,3 +1803,9 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - (lead review) **A top-view mat in a room drawn with wall perspective reads as a board standing against the wall.** Never mix them. Restage at eye level with 30's lying turn (roll -70, yaw 50) so the face turns three-quarter toward the other person.
 - (lead review) **A quilt in flight is a sheet, not a blob:** wide (w ~ 0.8 of the frame), a waving hem, the pale lining peeking along the lifted edge, the stitch grid, and fold troughs. Keep its path above both faces until it lands. After it lands, show whose face is under it (the boy peeking under the hem, r 100).
 - **When a cast prop is redrawn (the jupan: 0.36 w tall -> 0.8 w tall), every placement is wrong:** re-size and re-place each one, re-run the band test (it reads the prop's box), and use the new anchors (hand_at) rather than bead indices.
+- **A prop redraw in the shared cast changes its box, not just its look** (A's jupan went from .36 w to .8 w tall in b6bfae0). Every
+  placement sized by the old box overlapped something: the second jupan in 44 sat on the boy's chin, the raised pair in 46 on his hair, the
+  knee jupan in 47 reached the band at the 1.558 pull. Keep prop sizes in px (w 250+ where the count must read) and re-run the key band
+  test (work/C/bandkeys.py reads the jupan box from the anchor) after any cast change, then re-render with --force.
+- **`render.py run` without --force after a cast change** re-renders exactly the parts whose bake key moved and skips the rest: run it on
+  every range once more after the forced shots so no part is left from the old cast.

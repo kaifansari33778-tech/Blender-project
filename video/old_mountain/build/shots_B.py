@@ -465,7 +465,7 @@ def floor_side_bed(back, fig, front, L, rd, tod, chin=1.0, sid=13, spec=None, ju
     hand = (qx + 40, qy + 60 + (1 - chin) * 30)
     sleeve_hand(fig, hand[0], hand[1], r * .3, L, rd, ang=lerp(160, 200, chin))
     if jupan_floor:     # the jupan where he dropped it, on the floor in the near left (soft, out of focus): continuity into 20
-        jupan(front, 260, 1545, 340, -6, L, rd, years=3, months=0)     # under the band, inside the safe box
+        jupan(front, 250, 1585, 250, -6, L, rd, years=3, months=0)     # under the band (A's jupan is now .8 w tall)
     return an
 
 def _s13_build(chin=0, blink=None):
@@ -900,6 +900,9 @@ def bed_topdown_set(back, fig, L, rd, sid, dim=1.0):
     # the yo, the begae above his head
     MC.mat(back, hx, 1000, 1000, 2100, 0, L, rd, view="top", pillow=False)
     mat_paint(back, hx - 500, 0, hx + 500, H, seed=211)
+    back.multiply(ellipse(hx, hy - 40, 470, 300), (.8, .8, .88), alpha=.55, blur=90)         # the begae and his head shade the yo (flat gate)
+    mt = np.zeros((H, W), np.float32); mt[:640, hx - 500:hx + 500] = 1
+    B.tex(back, cv2.GaussianBlur(mt, (0, 0), 20), k=.2, seed=212, octaves=((5, 6, .45), (14, 16, .35), (40, 44, .2)))
     MC.begae(fig, hx, hy - r * .6, 640, 0, L, rd, view="top")
     return (hx, hy), r, (jx, jy), pw
 
@@ -1012,7 +1015,7 @@ def _s25_build(blink=None):
     q = Plane(); q.ink_k = 1.1
     B.quilt_cover(q, [(-60, hy + r * .95), (hx - 160, hy + r * .9), (hx + 200, hy + r * .86), (1140, hy + r * .95), (1140, H + 40), (-60, H + 40)],
                   S25_L, S25_RD, ink=11, R=300, seed=251, seams=[[(-40, 1500), (1120, 1480)]])
-    jupan(q, hx + 60, 1085, 560, 6, S25_L, S25_RD, years=2, months=10)
+    jupan(q, hx + 60, 1050, 380, 6, S25_L, S25_RD, years=2, months=10)       # (A's jupan is now .8 w tall: w 380 -> 900-1200)
     q.multiply(box_(-60, 1000, W + 60, H + 40), (.36, .38, .5), alpha=0.46, blur=90)
     q.add(ellipse(560, 1760, 420, 260), "#d08050", alpha=.12, blur=120)      # a faint warm bounce low on the quilt (flat gate)
     mq = np.zeros((H, W), np.float32); mq[1000:] = 1
