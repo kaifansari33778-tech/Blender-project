@@ -1783,3 +1783,14 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **Read the beats before timing anything.** The Choreographer's swaps land 2-12 f off the shot list's frames, the push-ins go to 1.08-1.13
   (47 starts at 1.558), blinks and light channels (sunset, season, dark, sun, dim) are per frame: `stepk()` snaps the beats' blend to the
   eased in-betweens on threes and latches it; `lightv()` reads the light channels.
+- **(old_mountain A, shots) The toe crushes painted darks:** the Shot toe (.42, 4.0) works on LINEAR luminance, so a near-grass painted at
+  sRGB .28 (lin .06) went to the floor (8/255): a black hedge across the bottom of shots 1, 39, 41. Paint fg colours a step lighter
+  (#6a8c5c) and let the toe darken them; check one fg layer's finished mean before rendering.
+- **A lying figure seen from straight above reads as STANDING** unless the ground says otherwise: a soft offset contact shadow, grass
+  tufts growing over the outline, knees fallen outward, feet turned out (no sole-down sandals at the bottom).
+- **A chest-up body run to the frame bottom (chest_up) is a tube.** Widen it below the chest into a bell; do it in your own shots file
+  (a scoped copy of the cast's torso) when the cast is frozen: every cast edit re-bakes every artist's cache (Keeper's cast hash).
+- **Upper-case globals feed consts_key**, which keys the Pass renders: a new UPPER constant (a cache version string) re-rendered every
+  plate. Keep cache-version strings lower-case and key them on the layers only.
+- **A rotate-about-the-heels fall throws the head out of frame** (1000 px radius): move the sprite with the angle so the face lands in.
+- **A near pine's crown with its trunk out of frame floats like a saucer at the edge:** paint it out with the sky's own column beside it.

@@ -1009,9 +1009,11 @@ def _s25_build(blink=None):
     jupan(q, hx + 60, 1085, 560, 6, S25_L, S25_RD, years=2, months=10)
     q.multiply(box_(-60, 1000, W + 60, H + 40), (.36, .38, .5), alpha=0.46, blur=90)
     q.add(ellipse(560, 1760, 420, 260), "#d08050", alpha=.12, blur=120)      # a faint warm bounce low on the quilt (flat gate)
+    mq = np.zeros((H, W), np.float32); mq[1000:] = 1
+    B.tex(q, cv2.GaussianBlur(mq, (0, 0), 40) * np.clip(q.a, 0, 1), k=.5, seed=252, octaves=((5, 4, .45), (14, 10, .35), (40, 28, .2)))
     MC.over(fig, q)
-    fig.multiply(box_(-60, -60, W + 60, H + 40), (.62, .64, .8), alpha=.45)     # the darkest frame of the story: the whole picture down a step
-    back.multiply(box_(-60, -60, W + 60, H + 40), (.62, .64, .8), alpha=.35)
+    fig.multiply(box_(-60, -60, W + 60, H + 40), (.55, .58, .76), alpha=.68)     # the darkest frame of the story: the whole picture down a step
+    back.multiply(box_(-60, -60, W + 60, H + 40), (.55, .58, .76), alpha=.6)
     Lp = B.lit(glows=[(hx + 200, -100, 820, (.78, .84, 1.0), .3)], haze=[(0, 600, "#9aa6c4", .05)], vig=.42, vig_col=(.03, .03, .05),
                bloom=(.85, .15, (.9, .94, 1.0)))
     layers = [(back, dict(blur=4.0)), (fig, {})]
@@ -1023,7 +1025,8 @@ def _s25_draw(c, f, st, S, name):
     slow = (b0 <= f < b0 + 9) if not bl else (f in bl or any(b <= f < b + 9 for b in bl[::3]))
     B.put(c, S["bl" if slow else "a"])
 
-register(25, _s25_build, [("a", {}), ("bl", dict(blink="old"))], draw=_s25_draw, median=24, drift=(0.0, .2), deep=.02, neutral=1.0)
+register(25, _s25_build, [("a", {}), ("bl", dict(blink="old"))], draw=_s25_draw, median=24, drift=(0.0, .2), deep=.02, neutral=1.0,
+         screen=lambda c, f, st: screen_wash(c, (.54, .57, .74), .36))     # the darkest frame of the story: one cool step down over everything
 
 
 # ============================================================================================================================
@@ -1061,7 +1064,7 @@ def _s27_draw(c, f, st, S, name):
     seq_draw(c, S, [(st["f0"], "d0"), (f0 - 4, "d1"), (f0 - 1, "d2"), (f0 + 2, "d3"), (f0 + 5, "d4")], f, n=3)
 
 register(27, _s27_build, [("d0", dict(door=0.0)), ("d1", dict(door=.25)), ("d2", dict(door=.5)), ("d3", dict(door=.78)), ("d4", dict(door=1.0))],
-         draw=_s27_draw, deep_each=True, median=30, drift=(0.0, -.2), deep=.03, neutral=1.0)
+         draw=_s27_draw, deep_each=True, median=30, drift=(0.0, -.2), deep=.018, neutral=1.0)
 
 
 # ============================================================================================================================
@@ -1302,13 +1305,15 @@ def _s34_build(blaze=0, blink=None, mouth="shut"):
     near.multiply(box_(-60, 1200, 1140, H + 40), (.32, .36, .52), alpha=.75, blur=40)
     floor_shadow(back, 1160, k=.82, col=(.3, .36, .55))          # DARK COOL floor under the red TWICE?
     back.multiply(box_(-60, 1200, W + 60, 1560), (.3, .36, .58), alpha=.6, blur=70)    # the band itself dark and cool (the red word reads)
-    dg = door_glow(an, tod, 1.0 if blaze else .9)
+    dg = door_glow(an, tod, .78 if blaze else .9)
+    mdoor = np.zeros((H, W), np.float32); mdoor[:1110, 230:990] = 1
+    B.tex(back, cv2.GaussianBlur(mdoor, (0, 0), 20), k=.26, seed=342, octaves=((5, 4, .45), (14, 10, .35), (40, 28, .2)))   # paper, not a blown white
     rays = None
     if blaze:
         m = np.zeros((H, W), np.float32); m[:1110, 230:990] = 1
         rays = dict(src=(hx, hy - 40), mask=m, k=.5, length=.55, tint=(1, .9, .62))
-    Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(hx, hy - 80, 520, (1, .9, .62), .34 if blaze else .3)], haze=[(0, 1100, "#fff0d0", .08)],
-               rays=rays, vig=.3, vig_col=(.03, .03, .06), bloom=(.72, .45 if blaze else .32, (1, .9, .68)))
+    Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(hx, hy - 80, 520, (1, .9, .62), .2 if blaze else .3)], haze=[(0, 1100, "#fff0d0", .08)],
+               rays=rays, vig=.3, vig_col=(.03, .03, .06), bloom=(.76, .3 if blaze else .3, (1, .9, .68)))
     layers = [(back, dict(blur=3.0)), (boyp, {}), (near, dict(blur=6.0))]
     return layers, Lp, np.maximum(boyp.a, near.a), dict(back=back, boy=boyp, near=near), [("boy", .8)]
 
