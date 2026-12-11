@@ -1081,7 +1081,7 @@ def s57_build(down=0.0):
         return olds(p, g["hx"], g["hy"], r, g["yaw"], lerp(10, 18, down), sp, s, cheeks="returned", health="strong", age="later", clothes="later",
                     bottom=U.chest_up(g["hy"], r), arms=[])
     pj, _ = fig(jp); po, _ = fig(old)
-    d = assemble(s, [bed, pj, po]); d["shade"] = (1240, 1500, (.55, .58, .7), .55)
+    d = assemble(s, [bed, pj, po], extra_glow=[(420, 1820, 560, "#6a7896", .3, 1.4)]); d["shade"] = (1230, 2000, (.3, .33, .46), .92, .35)   # the near mat in the shade under the caption: no white field behind the words
     return d
 
 B57 = CU.ShotBake("s57", {"t%d" % i: (lambda i=i: s57_build(TS[i])) for i in range(5)}, ref="t0", median=34.0)
