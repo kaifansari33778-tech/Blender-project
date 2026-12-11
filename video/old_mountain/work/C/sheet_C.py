@@ -26,11 +26,12 @@ def grab(f):
 C_IDS = {7, 8, 12, 26, 38} | set(range(42, 59))
 C_SHOTS = [s for s in tl.shots if str(s.id) in {str(i) for i in C_IDS}]
 frames = [((s.f0 + s.f1) // 2, "%s mid" % s.id) for s in C_SHOTS] + [(s.f0 + 3, "%s f0+3" % s.id) for s in C_SHOTS] + [(s.f1 - 3, "%s f1-3" % s.id) for s in C_SHOTS]
-SWAPS = [(791, "8 bow"), (1175, "12 look"), (2574, "26 turn"), (3649, "38 son"), (4027, "42 clack"), (4088, "43 clack"),
-         (4141, "44 look"), (4173, "44 second"), (4247, "45 louder"), (4338, "46 warm"), (4368, "46 sunset"), (4480, "47 turn"),
+SWAPS = [(791, "8 bow"), (1175, "12 look"), (2574, "26 turn"), (3649, "38 son"), (4016, "42 tumble"), (4024, "42 again"), (4040, "42 clack"),
+         (4084, "43 kids"), (4088, "43 clack"), (4141, "44 look"), (4171, "44 again"), (4200, "44 back"), (4247, "45 louder"),
+         (4330, "46 roll"), (4338, "46 warm"), (4368, "46 sit"), (4480, "47 turn"),
          (4599, "48 autumn"), (4615, "48 winter"), (4644, "48 spring"), (4726, "49 smile"), (4896, "50 crush"), (4910, "50 dark"),
          (5008, "51 open"), (5020, "51 free"), (5121, "52 down"), (5203, "53 turn"), (5308, "54 sun"), (5441, "55 lamp"), (5528, "56 tray"),
-         (5628, "57 eyes"), (5690, "58 dim"), (5940, "end"), (6050, "end mid")]
+         (5628, "57 eyes"), (5686, "58 lit"), (5688, "58 dim"), (5940, "end"), (6050, "end mid")]
 frames = sorted(frames + SWAPS)
 def flat_gate(rgb, tol=3):
     """shotutil.flat_gate (largest 4-connected one-colour region after a 3 px blur, tol 3), but testing colours by pixel count, largest

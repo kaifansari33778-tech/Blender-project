@@ -587,147 +587,265 @@ def shot38(c, f, st):
 
 
 
-# ====================================================================================== 42-44: the montage lock (the boy counts, the old man rolls)
-BOY_M = dict(hx=720, hy=720, r=170, yaw=-30)
-MONT_TOD = {42: "morning_high", 43: "morning_high", 44: "morning_high"}
+# ====================================================================================== 42-44: the montage (MAJ-04: the old man big, mid-roll)
+# The payoff. The old man is the hero: big in the foreground, laughing, mid-roll; the boy small behind, clacking the count.
+# One angle per shot: 42 low at the slope (he somersaults down toward the lens), 43 straight down (he spins on his back),
+# 44 side-on (he tumbles past along the slope). Each "again" (4026 / 4072 / 4125 / 4172) gets its own picture change, 0-3 f early:
+# 42: he lands sprawled + the farmer goes agape (4024); 43: the cut; 44: the cut; 44: the grandmothers drop the laundry and the
+# second jupan lands (4171). Local timing overrides (beats_full.json is not edited: A and B work on it in parallel).
+SIDE_Z = 18.0
+def _side_cam():
+    px = float(MC.path_x(SIDE_Z)); gh = float(MC.ground_h(px, SIDE_Z))
+    return ("AT", (round(px + 9.0, 4), round(gh + 1.6, 4), SIDE_Z + 1.0), (round(px, 4), round(gh + .9, 4), SIDE_Z - .5), 1000.0)
+MONT_CAM = {42: ("FOOT_SIT", None), 43: ("FOOT_TOPDOWN", dict(zoom=1.15, cx=600.0, cy=900.0)), 44: (_side_cam(), None)}
+HERO_R = {42: 200.0, 43: 175.0, 44: 165.0, 46: 92.0}
+PIV = (540.0, 960.0)                                   # every sprite is drawn with its pivot (body centre / chest) here
 
-def mont_plate():
-    return with_fg(plate("pass", "MONTAGE_LOCK", "morning_high"), C.grass_fg(1330, seed=42, cool=.3, dark=.45))
+def mont_plate(shot):
+    cam, camk = MONT_CAM[shot]
+    return plate("pass", cam, "morning_high", camk=camk)
 
-def ped_arm(p, s, hand, r):
-    """the peddler's arm from the right edge: sleeve (with the pack strap) running OFF the frame, the ball hand holding the second jupan"""
-    MC.sleeve(p, (1160, hand[1] - .9 * r), hand, s["fig_L"], s["rd"](hand[0], hand[1])[:2], .3 * r, w=.62 * r, bend=-.15, col="#8a7a62",
-              shade="#4a3e34", rim=s["rim"])
-    p.stroke([(1140, hand[1] - 1.45 * r), (hand[0] + .9 * r, hand[1] - .55 * r)], .14 * r, .12 * r, "#5a4434", taper=(0, 0))
+def big_laugh(p, hx, hy, r, yaw=0.0, pitch=0.0, louder=False):
+    """the laugh drawn to read at phone size: a wide D mouth, top teeth, tongue (the face kit's laugh is small under his moustache)"""
+    mx, my, _ = MC.on_ball(hx, hy, r, 0, -34, yaw, pitch)
+    ww, hh = (.36 if louder else .3) * r, (.3 if louder else .24) * r
+    shp = spline([(mx - ww, my - hh * .45), (mx + ww, my - hh * .45), (mx + ww * .75, my + hh * .45), (mx, my + hh * .75),
+                  (mx - ww * .75, my + hh * .45)], t=.6)
+    p.flat(shp, "#4a1e26"); sm = rast(shp).full()
+    p.flat(ellipse(mx, my + hh * .5, ww * .62, hh * .42), "#e07c86", clip=sm)
+    p.flat(poly([(mx - ww * 1.1, my - hh), (mx + ww * 1.1, my - hh), (mx + ww * 1.1, my - hh * .2), (mx - ww * 1.1, my - hh * .2)]), "#fbf6ee", clip=sm)
+    p.ink(shp, max(4, .04 * r), "#1a1418")
 
-def boy_m(s, years, second=None, look=False, clack=False, blink=False):
-    """the boy chest-up at the right, three-quarter front-left, the jupan in both hands at his chest"""
-    g = BOY_M; r = g["r"]; jx, jy, jw = g["hx"] - .1 * r, g["hy"] + 2.0 * r, 1.65 * r
+def hero_fig(s, kind, v, r, louder=False):
+    """the old man in his stained whites, laughing, drawn upright with his pivot at PIV (turned by the shot when composited).
+    kind tuck: knees up, hugging them (the somersault ball) | star: flat out, arms and legs wide (on his back / cartwheel)"""
+    hx, hy = PIV[0], PIV[1] - 1.5 * r
+    sp = HS(eyes="happy", mouth="laugh", brows="up", marks=("blush",), lid=0)
     def fn(p):
-        def jp(p_):
-            a = jup(p_, jx, jy, jw, 0, s, state=MC.jupan_state(years, 0, 0))
-            if clack and a and a.get("beads"):
-                up = [b for b in a["beads"] if b[2] == "years"][:max(1, years)]
-                if up: bx, by = up[-1][:2]; MC.bead_clack(p_, bx + 18, by - 14, s=26)
-        look_ = (.0, .7) if look else (-.4, -.1)
-        sp = HS(eyes="closed" if blink else ("open"), brows="skeptic" if not look else "raised", mouth="smile" if not look else "o",
-                look=look_, lid=0.0)
-        a = boys(p, g["hx"], g["hy"], r, g["yaw"], 14 if look else 2, sp, s, bottom=U.chest_up(g["hy"], r), braid_side=1, jupan=jp,
-                 arms=[dict(sh="left", hand=(jx - .95 * jw / 2, jy + .1 * r), hr=.3 * r, bend=.2),
-                       dict(sh="right", hand=(jx + .95 * jw / 2, jy + .05 * r), hr=.3 * r, bend=-.2)])
-        if second is not None:
-            hand = (jx + .62 * jw + .7 * r, jy + .35 * r)
-            ped_arm(p, s, hand, r * .95)
-            jup(p, hand[0] - .75 * r, hand[1], 260, -6, s, state=MC.jupan_state(second, 0, 0), second=True)
-            MC.ball(p, hand[0], hand[1], .3 * r * .95, s["fig_L"], s["rd"](hand[0], hand[1])[:2], rim=s["rim"])
+        if kind == "tuck":
+            arms = ([dict(sh="left", hand=(hx - .6 * r, hy + 2.2 * r), hr=.3 * r, bend=.35), dict(sh="right", hand=(hx + .6 * r, hy + 2.2 * r), hr=.3 * r, bend=-.35)]
+                    if v == 0 else
+                    [dict(sh="left", hand=(hx - 1.7 * r, hy - .5 * r), hr=.3 * r, bend=.2), dict(sh="right", hand=(hx + .6 * r, hy + 2.2 * r), hr=.3 * r, bend=-.35)])
+            a = olds(p, hx, hy, r, 12 if v == 0 else -12, -8, sp, s, cheeks="returned", health="strong", clothes="bed", stains=3,
+                     bottom=2.7, arms=arms)
+            cl, csh = "#f3f0e8", "#b9b6c4"                     # the knees pulled up to the chest: a cannonball (white baji, bare feet)
+            for sg in (-1, 1):
+                form(p, ellipse(hx + sg * .5 * r, hy + 3.05 * r, .42 * r, .5 * r), cl, light=s["fig_L"], shade=csh, core=.2, grad=.7,
+                     rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=5, ink=11, R=.45 * r)
+                form(p, ellipse(hx + sg * .55 * r, hy + 3.5 * r, .26 * r, .19 * r), MC.SKIN, light=s["fig_L"], shade=MC.SKIN_SH, core=.2,
+                     grad=.7, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=4, ink=10, R=.2 * r)
+            for sg in (-1, 1):
+                form(p, ellipse(hx + sg * .48 * r, hy + 2.45 * r, .5 * r, .52 * r), cl, light=s["fig_L"], shade=csh, core=.2, grad=.7,
+                     rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=5, ink=11, R=.5 * r)
+            for h in a.get("hands") or []:                     # the hands back over the knees, hugging them
+                if h[1] > hy + 1.8 * r: MC.ball(p, h[0], h[1], h[2], s["fig_L"], s["rd"](h[0], h[1])[:2], rim=s["rim"])
+        else:
+            up = v == 0
+            arms = [dict(sh="left", hand=(hx - 2.2 * r, hy + (-.3 if up else 1.7) * r), hr=.3 * r, bend=.2),
+                    dict(sh="right", hand=(hx + 2.2 * r, hy + (-.3 if up else 1.7) * r), hr=.3 * r, bend=-.2)]
+            a = olds(p, hx, hy, r, 0, -8, sp, s, cheeks="returned", health="strong", clothes="bed", stains=3, legs="stand", bottom=5.4, arms=arms)
+        big_laugh(p, hx, hy, r, 12 if (kind == "tuck" and v == 0) else (-12 if kind == "tuck" else 0), -8, louder)
         return a
     return fn
 
-def small_figs(s, who):
-    """the villagers small at the foot of the slope (kind faces, no mocking): who = [(kind, x, y, r, yaw, spec)]"""
+def kid_fig(s, kind, v, r):
+    """a village child copying him: flat on the back, arms and legs wide, laughing (top-down)"""
+    hx, hy = PIV[0], PIV[1] - 1.5 * r
     def fn(p):
-        for kind, x, y, r, yaw, sp in who:
-            if kind == "child_roll":
-                q = Plane(); vill("child_a", q, 540, 960, r, 0, 0, HS(eyes="closed", mouth="open", brows="up"), s, bottom=3.5, legs="stand")
-                q = MC.roll_plane(q, 90, 540, 960 + 2 * r); q.rgb = np.roll(np.roll(q.rgb, int(x - 540), 1), int(y - 960), 0)
-                q.a = np.roll(np.roll(q.a, int(x - 540), 1), int(y - 960), 0); p.rgb = q.rgb + p.rgb * (1 - q.a[..., None]); p.a = q.a + p.a * (1 - q.a)
-            else:
-                vill(kind, p, x, y, r, yaw, 0, sp, s, bottom=3.6)
+        up = v == 0
+        return vill(kind, p, hx, hy, r, 0, 0, HS(eyes="happy", mouth="open", brows="up"), s, bottom=5.0, legs="stand",
+                    arms=[dict(sh="left", hand=(hx - 2.0 * r, hy + (-.2 if up else 1.6) * r), hr=.3 * r),
+                          dict(sh="right", hand=(hx + 2.0 * r, hy + (-.2 if up else 1.6) * r), hr=.3 * r)])
     return fn
 
-FOOT = [("jige_farmer", 300, 1010, 24, 20, HS(eyes="wide", mouth="open", brows="up"))]
-GRANS43 = [("grandma_a", 380, 1018, 22, 10, HS(eyes="closed", mouth="smile", brows="up")),
-           ("grandma_b", 430, 1022, 21, -20, HS(eyes="open", mouth="open", brows="up"))]
-KIDS44 = [("child_roll", 520, 1050, 16, 0, None), ("child_roll", 580, 1060, 16, 0, None),
-          ("peddler", 860, 1000, 26, -40, HS(eyes="open", mouth="smile", brows="up"))]
-
-def mont_bg(shot):
-    s = mont_plate()
-    who = FOOT + (GRANS43 if shot >= 43 else []) + (KIDS44 if shot >= 44 else [])
-    pv, _ = fig(small_figs(s, who))
-    d = assemble(s, [pv]); d["shade"] = (1250, 1480, (.58, .64, .8), .5)
+def sprite(shot, fn):
+    s = mont_plate(shot) if shot != 46 else plate("pass", "FOOT_CROWD", "morning_high")
+    n0 = len(KEYS); p, _ = fig(fn(s)); del KEYS[n0:]                 # sprite keys are checked per frame (hero_check), not here
+    d = assemble(s, [p]); d["cut"] = p.a
     return d
 
-def mont_boy(**kw):
-    s = mont_plate()
-    pb, _ = fig(boy_m(s, **kw))
-    d = assemble(s, [pb]); d["shade"] = (1250, 1480, (.58, .64, .8), .5); d["cut"] = pb.a
-    return d
+def hand_jupan(p, s, jx, jy, jw, years, hi=None, clack=False, second=False, from_side=1, col="#6a7a9a"):
+    """a jupan held in two ball hands whose sleeves run off the frame edge (the boy's, or the peddler's for the second one)"""
+    r = jw / 1.65
+    for k_, dy in ((0, -.25), (1, .3)):
+        hand = (jx + from_side * (.5 * jw + .12 * r), jy + dy * jw)
+        MC.sleeve(p, (jx + from_side * (jw * 2.2), hand[1] + (-.3 + .6 * k_) * r), hand, s["fig_L"], s["rd"](*hand)[:2], .3 * r, w=.6 * r,
+                  bend=.1 * from_side, col=col, shade=mix(col, "#140c18", .45), rim=s["rim"])
+    a = jup(p, jx, jy, jw, -6 * from_side, s, state=MC.jupan_state(years, 0, 0), second=second, hi=hi)
+    for k_, dy in ((0, -.25), (1, .3)):
+        hand = (jx + from_side * (.5 * jw + .12 * r), jy + dy * jw)
+        MC.ball(p, hand[0], hand[1], .3 * r, s["fig_L"], s["rd"](*hand)[:2], rim=s["rim"])
+    if clack and a and a.get("beam"):
+        (bx0, by0), (bx1, by1) = a["beam"]; MC.bead_clack(p, (bx0 + bx1) / 2 - .1 * jw, min(by0, by1) - .22 * jw, 30)
+    return a
 
-def roller(kind, phase=0):
-    """the old man small, laughing (stains on his whites), drawn upright at (540, 960); turned per frame by the shot"""
-    s = mont_plate(); r = 44; hx, hy = 540, 960 - 2.6 * r
-    sp = HS(eyes="happy", mouth="laugh", brows="up")
+def small_boy(s, hx, hy, r, years, look=False, clack=False, hi=None, second=None, second_hi=None):
+    """the boy small behind (full figure on the slope), the jupan at his chest; second: the peddler's hand brings the second one"""
     def fn(p):
-        if kind == "log":
-            return olds(p, hx, hy, r, 25 if phase == 0 else -155, 0, sp, s, cheeks="returned", health="strong", clothes="bed", stains=2,
-                        legs="stand", bottom=6.0, arms=[dict(sh="left", hand=(hx - .6 * r, hy - 1.3 * r), hr=.3 * r),
-                                                        dict(sh="right", hand=(hx + .6 * r, hy - 1.3 * r), hr=.3 * r)])
-        if kind == "tuck":
-            return olds(p, hx, hy, r, 30, 20, sp, s, cheeks="returned", health="strong", clothes="bed", stains=2, legs="kneel", bottom=4.5,
-                        stick=(hx - 1.6 * r, hy - 1.8 * r, hx + 1.2 * r, hy + 2.6 * r),
-                        arms=[dict(sh="near", hand=(hx - 1.0 * r, hy - .9 * r), hr=.3 * r)])
-        return olds(p, hx, hy, r, 0, 0, sp, s, cheeks="returned", health="strong", clothes="bed", stains=3, legs="stand", bottom=6.0,
-                    arms=[dict(sh="left", hand=(hx - 2.4 * r, hy - .6 * r), hr=.3 * r), dict(sh="right", hand=(hx + 2.4 * r, hy - .6 * r), hr=.3 * r)])
-    po, _ = fig(fn)
-    d = assemble(s, [po]); d["cut"] = po.a
+        jx, jy, jw = hx, hy + 2.05 * r, 2.2 * r
+        def jp(p_):
+            a = jup(p_, jx, jy, jw, 0, s, state=MC.jupan_state(years, 0, 0), hi=hi)
+            if clack and a and a.get("beam"):
+                (bx0, by0), (bx1, by1) = a["beam"]; MC.bead_clack(p_, (bx0 + bx1) / 2, min(by0, by1) - .3 * jw, 30)
+        sp = HS(eyes="open", brows="raised" if look else "up", mouth="o" if look else "smile", look=(-.5, .3) if look else (-.4, 0))
+        a = boys(p, hx, hy, r, -30, 4, sp, s, bottom=6.4, legs="stand", braid_side=1, jupan=jp,
+                 arms=[dict(sh="left", hand=(jx - .48 * jw, jy + .1 * r), hr=.3 * r, bend=.2), dict(sh="right", hand=(jx + .48 * jw, jy), hr=.3 * r, bend=-.2)])
+        if second is not None:
+            hand_jupan(p, s, jx + 1.35 * jw, jy - .1 * jw, jw * .95, second, hi=second_hi, clack=second_hi is not None, second=True, col="#8a7a62")
+        return a
+    return fn
+
+def laundry_gran(s, kind, hx, hy, r, yaw, drop):
+    """a grandmother chest-up holding the wet laundry; drop: agape, hands flung up, the cloth falling away below her hands"""
+    def fn(p):
+        if not drop:
+            sp = HS(eyes="open", mouth="smile", brows="calm", look=(.4, -.1))
+            hands = [(hx - .6 * r, hy + 2.1 * r), (hx + .7 * r, hy + 2.05 * r)]
+        else:
+            sp = HS(eyes="wide", mouth="o", brows="raised", look=(.5, -.2))
+            hands = [(hx - 1.15 * r, hy + .7 * r), (hx + 1.2 * r, hy + .6 * r)]
+        def cloth(p_):
+            if not drop:
+                q = [(hands[0][0] - .1 * r, hands[0][1] - .1 * r), (hands[1][0] + .1 * r, hands[1][1] - .1 * r), (hands[1][0] + .25 * r, hands[1][1] + 1.6 * r),
+                     (hands[0][0] - .2 * r, hands[0][1] + 1.65 * r)]
+            else:                                    # the cloth in the air, falling, folding over as it goes
+                cx_, cy_ = hx + .1 * r, hy + 2.6 * r
+                q = [(cx_ - 1.35 * r, cy_ - .35 * r), (cx_ + .3 * r, cy_ - .75 * r), (cx_ + 1.35 * r, cy_ + .1 * r), (cx_ - .15 * r, cy_ + .75 * r)]
+            form(p_, spline(q, t=.35), "#f2f0ea", light=s["fig_L"], shade="#a9b0c0", core=.15, grad=.7, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2],
+                 rim_px=4, ink=10, R=.6 * r)
+            if drop:
+                for k_ in (-1, 0, 1):
+                    x0 = hx + .1 * r + k_ * .55 * r
+                    p_.stroke([(x0, hy + 1.45 * r), (x0 + .05 * r, hy + 1.75 * r)], .06 * r, .025 * r, "#1a1418", taper=(.2, .5))
+        a = vill(kind, p, hx, hy, r, yaw, 0, sp, s, bottom=U.chest_up(hy, r),
+                 arms=[dict(sh="left", hand=hands[0], hr=.3 * r, bend=.25), dict(sh="right", hand=hands[1], hr=.3 * r, bend=-.25)])
+        cloth(p)
+        if not drop:                                  # her hands over the wet cloth she holds
+            for h in hands: MC.ball(p, h[0], h[1], .3 * r, s["fig_L"], s["rd"](*h)[:2], rim=s["rim"])
+        return a
+    return fn
+
+def farmer42(s, agape):
+    hx, hy, r = 165, 930, 104
+    def fn(p):
+        sp = HS(eyes="wide", mouth="o", brows="raised", look=(.6, -.2)) if agape else HS(eyes="open", mouth="smile", brows="calm", look=(.6, -.3))
+        hands = [(hx + .55 * r, hy + .55 * r), (hx + 1.25 * r, hy + .6 * r)] if agape else [(hx + .2 * r, hy + 2.6 * r), (hx + 1.1 * r, hy + 2.5 * r)]
+        return vill("jige_farmer", p, hx, hy, r, 38, 0, sp, s, bottom=U.chest_up(hy, r),
+                    arms=[dict(sh="left", hand=hands[0], hr=.3 * r, bend=.3), dict(sh="right", hand=hands[1], hr=.3 * r, bend=-.3)])
+    return fn
+
+def mont_bg42(agape, years, hi=None, clack=False):
+    s = mont_plate(42)
+    pb, _ = fig(small_boy(s, 935, 430, 54, years, clack=clack, hi=hi))
+    pf, _ = fig(farmer42(s, agape))
+    d = assemble(s, [pb, pf])
     return d
 
-MONT_STATES = {"bg42": lambda: mont_bg(42), "bg43": lambda: mont_bg(43), "bg44": lambda: mont_bg(44),
-               "b6": lambda: mont_boy(years=6), "b9": lambda: mont_boy(years=9, clack=True), "b9s": lambda: mont_boy(years=9),
-               "b12": lambda: mont_boy(years=12, clack=True), "b12s": lambda: mont_boy(years=12),
-               "bbl": lambda: mont_boy(years=6, blink=True), "blook": lambda: mont_boy(years=12, look=True),
-               "bsec": lambda: mont_boy(years=12, look=True, second=3),
-               "log0": lambda: roller("log", 0), "log1": lambda: roller("log", 1), "tuck": lambda: roller("tuck"), "star": lambda: roller("star")}
-BM = CU.ShotBake("mont", MONT_STATES, ref="bg42", median=40.0)
+def mont_bg43(years, hi=None, clack=False, kids=True):
+    s = mont_plate(43)
+    def jp(p): hand_jupan(p, s, 905, 1020, 230, years, hi=hi, clack=clack)
+    pj, _ = fig(jp)
+    d = assemble(s, [pj])
+    return d
 
-ROLL_PATH = {42: ((90, 600), (430, 860)), 43: ((110, 610), (440, 870)), 44: ((80, 590), (430, 860))}
-ROLL_CENTRE = (540, 960)
+def mont_bg44(drop, look, second=None, second_hi=None):
+    s = mont_plate(44)
+    pb, _ = fig(small_boy(s, 680, 360, 64, 12, look=look, second=second, second_hi=second_hi))
+    pa, _ = fig(laundry_gran(s, "grandma_a", 420, 905, 92, 20, drop))
+    pg, _ = fig(laundry_gran(s, "grandma_b", 660, 975, 86, 10, drop))
+    d = assemble(s, [pb, pa, pg])
+    return d
 
-def roll_draw(c, shot, f, f0, f1):
-    (x0, y0), (x1, y1) = ROLL_PATH[shot]; t = (f - f0) / max(1, f1 - f0)
-    x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t; k = .7 + .25 * t
+HI9, HI12, HI3 = [(1, 4)], [(0, 1), (1, 2)], [(1, 3)]
+B42 = CU.ShotBake("m42", {"bg_calm": lambda: mont_bg42(False, 6), "bg_agape": lambda: mont_bg42(True, 6),
+                          "bg_clack": lambda: mont_bg42(True, 9, HI9, True), "bg_nine": lambda: mont_bg42(True, 9),
+                          "tuck0": lambda: sprite(42, lambda s: hero_fig(s, "tuck", 0, HERO_R[42])),
+                          "tuck1": lambda: sprite(42, lambda s: hero_fig(s, "tuck", 1, HERO_R[42])),
+                          "loud1": lambda: sprite(42, lambda s: hero_fig(s, "tuck", 1, HERO_R[42], True)),
+                          "loud0": lambda: sprite(42, lambda s: hero_fig(s, "tuck", 0, HERO_R[42], True))}, ref="bg_calm", median=40.0)
+B43 = CU.ShotBake("m43", {"bg_nine": lambda: mont_bg43(9), "bg_clack": lambda: mont_bg43(12, HI12, True), "bg_twelve": lambda: mont_bg43(12),
+                          "star0": lambda: sprite(43, lambda s: hero_fig(s, "star", 0, HERO_R[43])),
+                          "star1": lambda: sprite(43, lambda s: hero_fig(s, "star", 1, HERO_R[43], True)),
+                          "kid0": lambda: sprite(43, lambda s: kid_fig(s, "child_a", 0, 78)),
+                          "kid1": lambda: sprite(43, lambda s: kid_fig(s, "child_b", 1, 74))}, ref="bg_nine", median=40.0)
+B44 = CU.ShotBake("m44", {"bg_hold": lambda: mont_bg44(False, False), "bg_look": lambda: mont_bg44(False, True),
+                          "bg_drop": lambda: mont_bg44(True, True, 3, HI3), "bg_dropped": lambda: mont_bg44(True, True, 3),
+                          "tuck0": lambda: sprite(44, lambda s: hero_fig(s, "tuck", 0, HERO_R[44])),
+                          "tuck1": lambda: sprite(44, lambda s: hero_fig(s, "tuck", 1, HERO_R[44], True))}, ref="bg_hold", median=40.0)
+
+def _lerp_path(pts, t):
+    """piecewise-linear along [(t, x, y, scale, rot)]"""
+    for a, b in zip(pts, pts[1:]):
+        if t <= b[0]:
+            u = (t - a[0]) / max(1e-6, b[0] - a[0]); return tuple(a[i] + (b[i] - a[i]) * u for i in range(1, 5))
+    return tuple(pts[-1][1:])
+
+def hero_at(shot, f):
+    """[(bake, state, x, y, scale, rot)] for the sprites of a frame (x, y = where the pivot lands). Motion on twos."""
+    g = f - (f % 2)
+    out = []
     if shot == 42:
-        it = BM.item("log%d" % ((f // 6) % 2)); rot = 90 + 22
-    elif shot == 43:
-        it = BM.item("tuck"); rot = (f - f0) * 15.0
-    else:
-        it = BM.item("star"); rot = (f - f0) * 12.0
-    MC.put(c, it, dx=x - ROLL_CENTRE[0], dy=y - ROLL_CENTRE[1], scale=k, about=ROLL_CENTRE, rot=rot)
+        if g < 4024:                                 # somersaulting down the slope toward the lens: upright / upside down on 4s
+            t = (g - 4009) / 15.0; x, y, sc, _ = _lerp_path([(0, 600, 640, .82, 0), (1, 600, 760, .98, 0)], t)
+            k = ((g - 4009) // 4) % 2
+            out.append((B42, "tuck%d" % (((g - 4009) // 8) % 2), x, y, sc, -14 + 6 * t if k == 0 else 172))
+        else:                                        # "again": he bounces up right at the lens, laughing louder, rocking (on 6s)
+            k = ((g - 4024) // 6) % 2
+            out.append((B42, "loud%d" % (1 - k), 640, 880 - (24 if k else 0), 1.06, -9 if k else 8))
+    elif shot == 43:                                 # spinning on his back, on threes, two drawings on 6s
+        g3 = f - ((f - 4072) % 3)
+        out.append((B43, "star%d" % (((g3 - 4072) // 6) % 2), 470, 725, 1.0, ((g3 - 4072) // 3) * 21.0))
+        if f >= 4084:                                # the children copy him (from just before the clack)
+            out.append((B43, "kid0", 200, 300, 1.0, -((g3 - 4084) // 3) * 24.0 - 30))
+            out.append((B43, "kid1", 880, 330, 1.0, ((g3 - 4084) // 3) * 24.0 + 40))
+    elif shot == 44:                                 # tumbling past, down the slope right to left, rolling (on twos)
+        if g < 4168:                                 # the pass: fast, right to left down the slope, then out of frame
+            t = (g - 4125) / 42.0; x, y, sc, _ = _lerp_path([(0, 1240, 640, 1.0, 0), (1, -300, 840, 1.0, 0)], t)
+            out.append((B44, "tuck%d" % (((g - 4125) // 6) % 2), x, y, sc, -(g - 4125) * 14.0))
+        elif g >= 4186:                              # he rolls back in at the left and sits up rocking with laughter
+            t = min(1.0, (g - 4186) / 14.0); x = -260 + 380 * t
+            rot = -(1 - t) * 300.0 + (0 if t < 1 else (6 if ((g - 4200) // 6) % 2 else -6))
+            out.append((B44, "tuck%d" % (1 if t >= 1 and ((g - 4200) // 6) % 2 == 0 else 0), x, 760 + 120 * t, 1.0, rot))
+    return out
 
-def mont_shot(shot, f0, f1, steps):
-    def fn(c, f, st):
-        bstate = CU.ladder(st, f, steps)
-        with U.cam(c, st, (0, -6), 1.0):
-            MC.put(c, BM.item("bg%d" % shot))
-            roll_draw(c, shot, f, f0, f1)
-            MC.put(c, BM.item(bstate))
-        CU.tags(c, st, f)
-    return fn
+def hero_head(shot, f, b=None):
+    """screen heads of the sprites at frame f (for the band check): (x, y, r)"""
+    res = []
+    for B, stt, x, y, sc, rot in hero_at(shot, f):
+        r = HERO_R[shot] if stt[:3] != "kid" else 78
+        ox, oy = 0.0, -1.5 * r                       # head centre relative to the pivot, before the turn
+        ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+        res.append((x + sc * (ca * ox - sa * oy), y + sc * (sa * ox + ca * oy), sc * r))
+    return res
 
-def _clack_then_still(st, f, base, clack, still, frame, actor="boy", names=("mont_clack", "clack")):
-    fl = land(st, actor, list(names), frame)
-    if f < fl: return base
-    return clack if f < fl + 8 else still
+def band_veil(c, y0=1170, y1=1290, col=(14, 22, 40), a=.62):
+    """the caption field in shade over EVERYTHING drawn (plate and the moving sprites): no white cloth behind the words"""
+    import skia
+    sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, y1)],
+                                        [skia.Color(*col, 0), skia.Color(*col, int(255 * a))])
+    c.drawRect(skia.Rect.MakeXYWH(0, y0, W, y1 - y0), skia.Paint(Shader=sh))
+    c.drawRect(skia.Rect.MakeXYWH(0, y1, W, H - y1), skia.Paint(Color=skia.Color(*col, int(255 * a))))
+
+def mont_draw(c, f, st, shot, bg):
+    with U.cam(c, st, (0, 0), 1.0):
+        B = {42: B42, 43: B43, 44: B44}[shot]
+        MC.put(c, B.item(bg))
+        for B_, stt, x, y, sc, rot in hero_at(shot, f):
+            MC.put(c, B_.item(stt), dx=x - PIV[0], dy=y - PIV[1], scale=sc, about=PIV, rot=rot)
+    band_veil(c)
+    CU.tags(c, st, f)
 
 def shot42(c, f, st):
-    b = _clack_then_still(st, f, "b6", "b9", "b9s", 4039)
-    if b == "b6" and blinking(f, (4012,), st, "boy"): b = "bbl"
-    with U.cam(c, st, (0, -6), 1.0):
-        MC.put(c, BM.item("bg42")); roll_draw(c, 42, f, 4009, 4072); MC.put(c, BM.item(b))
-    CU.tags(c, st, f)
+    bg = "bg_calm" if f < 4024 else ("bg_agape" if f < 4039 else ("bg_clack" if f < 4045 else "bg_nine"))
+    mont_draw(c, f, st, 42, bg)
 
 def shot43(c, f, st):
-    b = _clack_then_still(st, f, "b9s", "b12", "b12s", 4087)
-    with U.cam(c, st, (0, -6), 1.0):
-        MC.put(c, BM.item("bg43")); roll_draw(c, 43, f, 4072, 4125); MC.put(c, BM.item(b))
-    CU.tags(c, st, f)
+    bg = "bg_nine" if f < 4087 else ("bg_clack" if f < 4093 else "bg_twelve")
+    mont_draw(c, f, st, 43, bg)
 
 def shot44(c, f, st):
-    b = CU.ladder(st, f, [("b12s", None, (), 0), ("blook", "boy", ["mont_full_look"], 4140), ("bsec", "boy", ["mont_second_jupan"], 4189)])
-    with U.cam(c, st, (0, -6), 1.0):
-        MC.put(c, BM.item("bg44")); roll_draw(c, 44, f, 4125, 4222); MC.put(c, BM.item(b))
-    CU.tags(c, st, f)
+    bg = "bg_hold" if f < 4140 else ("bg_look" if f < 4171 else ("bg_drop" if f < 4177 else "bg_dropped"))
+    mont_draw(c, f, st, 44, bg)
 
 
 # ====================================================================================== 45: the grass angel, top-down
@@ -796,16 +914,13 @@ def s45_build(k=0, louder=False):
     M = cv2.getRotationMatrix2D((hx, hy), g["rot"] + (2.5 if jolt else 0.0), 1.0)
     M[1, 2] += -14 if jolt else 0.0                    # the jolt: the whole body bounces with the laugh
     _turn([pd, po, pl], M, n0)
-    def hat(p):                                       # his straw hat, knocked off into the grass beside his head (seen from above: the round brim)
-        x, y, R = hx - 1.38 * r, hy - 1.2 * r, .78 * r
-        p.flat(ellipse(x + .12 * R, y + .16 * R, R, R * .9, rot=-20), "#0e1a0a", alpha=.5, blur=10)         # its shadow on the grass
-        form(p, ellipse(x, y, R, R * .9, rot=-20), MC.PAL["straw_hat"], light=s["fig_L"], shade=mix(MC.PAL["straw_hat"], "#140c18", .45),
-             core=.1, grad=.7, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=5, ink=11, R=R * .5)
-        for k_ in (.82, .64):
-            p.ink(ellipse(x, y, R * k_, R * k_ * .9, rot=-20), 2.5, mix(MC.PAL["straw_hat"], "#140c18", .3), alpha=.7)
-        form(p, ellipse(x + .08 * R, y - .05 * R, R * .48, R * .44, rot=-20), mix(MC.PAL["straw_hat"], "#ffffff", .15), light=s["fig_L"],
-             shade=mix(MC.PAL["straw_hat"], "#140c18", .4), core=.2, grad=.8, rim=s["rim"], rim_dir=s["rd"](hx, hy)[:2], rim_px=4, ink=10, R=R * .45)
-        p.ink(ellipse(x + .08 * R, y - .05 * R, R * .5, R * .46, rot=-20), 7, "#3a2a1a", alpha=.85)
+    def hat(p):                                       # beside his head: a few long blades pressed flat where his head went down (no hat: MIN-01)
+        rng = np.random.default_rng(451)
+        for k_ in range(9):
+            a = math.radians(rng.uniform(150, 250)); x0 = hx + math.cos(a) * 1.15 * r; y0 = hy + math.sin(a) * 1.1 * r
+            L_ = rng.uniform(.55, .9) * r; b = a + rng.uniform(-.35, .35)
+            p.stroke([(x0, y0), (x0 + math.cos(b) * L_ * .5, y0 + math.sin(b) * L_ * .5 + .05 * r), (x0 + math.cos(b) * L_, y0 + math.sin(b) * L_)],
+                     .07 * r, .015 * r, ("#3c5e26", "#4f7a2e", "#2e4a1e")[k_ % 3], alpha=.9, taper=(.1, .8))
     def blades(p):                                    # long blades over the edges of the body: he is lying IN the grass
         rng = np.random.default_rng(45)
         cs, _ = cv2.findContours((po.a > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
@@ -860,12 +975,23 @@ def s46_build(cheer=0, tod="morning_high"):
         return boys(p, g["hx"], g["hy"], r, g["yaw"], -8, sp, s, bottom=U.chest_up(g["hy"], r), braid_side=1, jupan=two,
                     arms=[dict(sh="left", hand=(590 + .1 * r, 440 + 104 - (14 if cheer else 0)), hr=.3 * r, bend=.3),
                           dict(sh="right", hand=(880 - .1 * r, 440 + 104 - (0 if cheer else 14)), hr=.3 * r, bend=-.3)])
-    pc, _ = fig(crowd); pr, _ = fig(roll_in); pb, _ = fig(boy)
-    d = assemble(s, [pc, pr, pb]); d["shade"] = (1250, 1490, (.56, .6, .78), .55)
+    pc, _ = fig(crowd); pb, _ = fig(boy)
+    d = assemble(s, [pc, pb]); d["shade"] = (1250, 1490, (.56, .6, .78), .55)
     return d
 
-B46 = CU.ShotBake("s46", {"%s%d" % (t[0], k): (lambda k=k, t=t: s46_build(k, t)) for k in (0, 1) for t in ("morning_high", "sunset_amber")},
-                  ref="m0", median=40.0)
+_S46 = {"%s%d" % (t[0], k): (lambda k=k, t=t: s46_build(k, t)) for k in (0, 1) for t in ("morning_high", "sunset_amber")}
+_S46.update({"roll0": lambda: sprite(46, lambda s: hero_fig(s, "tuck", 0, HERO_R[46])),
+             "roll1": lambda: sprite(46, lambda s: hero_fig(s, "tuck", 1, HERO_R[46], True))})
+B46 = CU.ShotBake("s46", _S46, ref="m0", median=40.0)
+
+def roll46(f):
+    """MAJ-04: he rolls in among them from the left (face to us, laughing), then sits up rocking with laughter in front of the rows"""
+    g = f - (f % 2)
+    if g < 4362:
+        t = (g - 4308) / 54.0; x = -150 + 480 * t; y = 905 + 25 * math.sin(math.pi * t)
+        return ("roll%d" % (((g - 4308) // 6) % 2), x, y, math.degrees((x + 150) / (2.3 * HERO_R[46])))
+    k = ((g - 4362) // 6) % 2
+    return ("roll1" if k else "roll0", 330, 905, -6 if k else 6)
 
 def shot46(c, f, st):
     k = (f - 4308) // 6 % 2                           # the cheer: two drawings on 6s
@@ -876,6 +1002,8 @@ def shot46(c, f, st):
     with U.cam(c, st, (0, -4), 1.0):
         MC.put(c, B46.item("m%d" % k), alpha=1.0)
         if w > 0: MC.put(c, B46.item("s%d" % k), alpha=w)
+        stt, x, y, rot = roll46(f)
+        MC.put(c, B46.item(stt), dx=x - PIV[0], dy=y - PIV[1], about=PIV, rot=rot)
     CU.tags(c, st, f)
 
 
@@ -1100,19 +1228,16 @@ def s58_build(dim=0.0):
     d = assemble(s, [bed, pj]); d["shade"] = (1240, 1500, (.55, .58, .7), .5)
     d["lift"] = [(120, 260, (.42, .36, .3), .1)]    # the wall top across the frame: dark wood, never a black bar
     d["L"] = dict(d["L"])
-    if dim: d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim
+    if dim: d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim; d["expo"] = 1 - .2 * dim     # MIN-05: the grey light dims a step
     d["L"]["motes"] = dict(box=(100, 300, 980, 1200), n=40, seed=58, col="#fff4dc")
     return d
 
 B58 = CU.ShotBake("s58", {"lit": lambda: s58_build(0), "dim": lambda: s58_build(1)}, ref="lit", median=34.0)
 
 def shot58(c, f, st):
-    w = lightv(st, "dim", -1.0)
-    if w < 0: w = 0.0 if f < 5695 else min(1.0, (f - 5695) / 20.0)
-    w = min(1.0, max(0.0, w))
+    w = 1.0 if f >= 5688 else 0.0                    # MIN-05: one step down, landing on "COUNTING" (5689), 1 f early (local override of the beats' 5695-5715 ease)
     with U.cam(c, st, (0, 0), 1.0):
-        MC.put(c, B58.item("lit"))
-        if w > 0: MC.put(c, B58.item("dim"), alpha=round(w * 4) / 4)
+        MC.put(c, B58.item("dim" if w else "lit"))
     CU.tags(c, st, f)
 
 

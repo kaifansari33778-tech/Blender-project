@@ -1491,6 +1491,15 @@ S37_L = (.3, -.5, .8); S37_RD = (-1, -.6, 0)
 S37_OLD = (360, 600, 135)
 S37_BOY = (790, 760, 112)
 S37_PATH = [(-1, 330, 330, .8, 0), (.25, 460, 250, 1.0, -10), (.55, 620, 230, 1.0, 6), (.82, 770, 330, .95, 14), (1.0, 800, 560, .9, 0)]   # above both faces until it falls on him
+S37_FLY_K = (2.4, .95, .52)    # gains measured on the rendered frames toward 27's quilt (R/G ~1.9): flying was 1.66, landed 1.30
+S37_LAND_K = (2.7, .92, .5)
+def persimmon(p, k, mask=None):
+    """(critic MIN-02) 37's bright door light and grade turn the quilt tan-brown; push it back to the bed shots' persimmon orange
+    (measured on the rendered frames: 27's quilt ~ (248, 109, 28))"""
+    g = np.minimum(p.rgb * np.float32(k), p.a[..., None])
+    if mask is None: p.rgb[:] = g
+    else: p.rgb[mask] = g[mask]
+
 def flying_quilt(p, cx, cy, k, shape, L, rd):
     """(lead review: the bunched quilt read as a brown sack) the quilt in the air as a WIDE flapping sheet: shape 0 lifting (still half
     bunched), 1 opening, 2 spread wide (a sail), 3 settling over him. A wavy hem, the pale cotton lining showing along the lifted edge,
@@ -1526,6 +1535,7 @@ def _s37_build(state="fling", shape=0, blink=None):
     bx, by, br = S37_BOY
     if state == "quilt":
         flying_quilt(q, 540, 700, 1.0, shape, S37_L, S37_RD)
+        persimmon(q, S37_FLY_K)
     elif state == "fling":
         spec = MC.HSPEC(eyes="wide", mouth="open", look=(.5, -.6), lid=0, brows="up")
         old_man(fig, ox, oy, orr, 28, 22, spec, S37_L, S37_RD, sid=37, bottom=4.6, legs="sit_out",
@@ -1538,11 +1548,14 @@ def _s37_build(state="fling", shape=0, blink=None):
         old_man(fig, ox - 20, oy - 90, orr, -30, 22, spec, S37_L, S37_RD, sid=37, bottom=5.2, legs="kneel",
                 arms=[dict(sh="near", hand=(ox - 190, oy + 220), hr=orr * .32, bend=.3), dict(sh="far", hand=(ox + 150, oy + 260), hr=orr * .32, bend=-.2)])
         B.quilt_lump(boyp, bx, by + 440, 560, 540, S37_L, S37_RD, seed=372)
+        persimmon(boyp, S37_LAND_K)
         # (lead review) who it hit: the boy's face peeking out under the hem, eyes wide, the hem lying over his hair
         fx, fy, fr = bx - 70, by + 345, 100
         MC.boy_head(boyp, fx, fy, fr, -20, -8, MC.HSPEC(eyes="wide", mouth="o", look=(-.6, -.2), brows="up", lid=0), S37_L, S37_RD)
+        snap = boyp.rgb.copy()
         B.quilt_cover(boyp, [(fx - 190, fy - 40), (fx - 60, fy - 95), (fx + 80, fy - 100), (fx + 200, fy - 60), (fx + 230, fy - 170),
                              (fx - 210, fy - 160)], S37_L, S37_RD, ink=9, R=60, seed=373)
+        persimmon(boyp, S37_LAND_K, np.abs(boyp.rgb - snap).sum(-1) > 1e-3)     # the hem is the same quilt: the same orange
         hand_x, hand_y = bx + 10, by - 150
         form(boyp, spline([(hand_x - 26, by + 10), (hand_x + 26, by + 10), (hand_x + 22, hand_y + 20), (hand_x - 22, hand_y + 20)], t=.3),
              PAL["boy_jacket"], light=S37_L, shade="#9c8a74", core=.05, ink=9, R=30)

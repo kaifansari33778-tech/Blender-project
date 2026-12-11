@@ -16,6 +16,8 @@ ROOT = os.path.abspath(os.path.join(BUILD, ".."))
 SHOTS = [1, 2, 3, 4, 5, 6, 9, 10, 11, 39, 40, 41, 59, 60]
 PARTS = os.path.join(BUILD, "out", "parts")
 OUT = os.path.join(ROOT, "sheets")
+# the local timing overrides (shots_A.py header): where each fix lands, so the sheet shows it
+EXTRA = {1: [50], 2: [100, 112], 6: [553, 559], 10: [952, 963], 60: [5852, 5864]}
 
 def swaps():
     d = {}
@@ -80,7 +82,7 @@ def main():
             g = x.max(axis=2)
             if (g[:4].max(axis=1) < 10).any() or (g[-4:].max(axis=1) < 10).any() or (g[:, :4].max(axis=0) < 10).any() or (g[:, -4:].max(axis=0) < 10).any():
                 blackrows.append(s.f0 + i)
-        want = sorted({s.f0 + 3, (s.f0 + s.f1) // 2, s.f1 - 4} | {f for f in sw.get(sid, []) if s.f0 <= f < s.f1})
+        want = sorted({s.f0 + 3, (s.f0 + s.f1) // 2, s.f1 - 4} | {f for f in sw.get(sid, []) + EXTRA.get(sid, []) if s.f0 <= f < s.f1})
         for f in want:
             x = fr[min(len(fr) - 1, f - s.f0)]; rgb = cv2.cvtColor(x, cv2.COLOR_BGR2RGB)
             bl = U.blacks(rgb); fg = U.flat_gate(rgb)

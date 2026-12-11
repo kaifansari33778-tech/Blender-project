@@ -1026,11 +1026,14 @@ def s60_old(stt):
     return [p]
 def s60_jupan(stt):
     yrs, hi = stt; x, y, w = JUP60; p = Plane()
+    # the holding arm goes BEHIND the frame (MAJ-05: nothing over the rods); only its ball hand shows, gripping the right end bar
+    MC.sleeve(p, (FIG60[0] + 150, FIG60[1] + 330), (x + w * .5, y + 60), LF, s60_rd(), 50, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"])
     jupan_hi(p, x, y, w, LF, s60_rd(), yrs, 10, [(1, 3)] if hi else None)
-    MC.sleeve(p, (FIG60[0] + 150, FIG60[1] + 330), (x + w * .5, y + 30), LF, s60_rd(), 50, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"])
+    MC.ball(p, x + w * .5, y + 60, 50, LF, s60_rd())
     return [p]
 def s60_hand(stt):
-    p = Plane(); MC.sleeve(p, (FIG60[0] + 120, FIG60[1] + 300), (stt[0], stt[1]), LF, s60_rd(), 48, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"]); return [p]
+    """the counting hand comes up from BELOW the jupan (MAJ-05): the sleeve rises from his lap, so the bead it pushes is never covered"""
+    p = Plane(); MC.sleeve(p, (stt[0] - 110, stt[1] + 520), (stt[0], stt[1]), LF, s60_rd(), 48, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"], bend=.08); return [p]
 
 S60 = Shot(60, s60_bg, dict(old=s60_old, jupan=s60_jupan, hand=s60_hand), s60_L, dict(old=0, jupan=(2, False)), median=44, keep=dict(old=.55))
 
@@ -1043,7 +1046,7 @@ def shot60(c, f, st):
     hx, hy_ = jup_push(x, y, w, yrs, hr=48, gap=1.15)       # the thumb from BELOW the bead it pushes up, never over it (MAJ-05)
     items = [("old", 0, dict(dy=ch(st, "old", "dy"))),
              ("jupan", (yrs, 5861 <= f < 5867), dict(dy=ly + ch(st, "old", "dy") * .5)),
-             ("hand", (int(hx), int(hy_)), dict(dy=ly))]
+             ("hand", (int(hx), int(hy_)), dict(dy=ly + ch(st, "old", "dy") * .5))]
     def after(c):
         s = pass_r("p60", cam1, "sunrise", cairn=True)["sun"]
         glow_add(c, s[0], s[1], 600, (1, .8, .52), .18 * light_ch(st, "warm", 0.0))

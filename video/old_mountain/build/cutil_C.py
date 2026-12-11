@@ -26,6 +26,7 @@ def neutral_darks(img, knee=.2, k=.85):
 def raw_of(st):
     """the composed picture before the light pass: st = dict(layers=[(Plane, opts)], L=..., occl=..., keep=[mask...])"""
     img = D.compose(st["layers"])
+    if st.get("expo"): img = img * float(st["expo"])     # a whole-picture light step (the room dims)
     sh = st.get("shade")                       # (y0, y1, rgb, k): a soft cool multiply across a band (caption field, shadowed ground)
     if sh is not None:
         y0, y1, col, k = sh[:4]; ds = sh[4] if len(sh) > 4 else 0.0
