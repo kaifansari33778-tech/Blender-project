@@ -91,7 +91,7 @@ def arm(hand, hr, sh="near", bend=.2, hold=None, **k):
 
 
 # ====================================================================================== 7: CURB LOW - the car glides in, Max in cloud pyjamas
-F7_STOP = 660                        # 'picked' (657) + 3: the car stops (eased 26 f from the cut, a small settle)
+F7_STOP = 661                        # beats: the car arrives on 'picked' (657), 661: the car stops (eased 26 f from the cut, a small settle)
 F7_BLINK = (684,)
 M7 = dict(hx=470, hy=730, r=135, yaw=-24)
 
@@ -127,8 +127,8 @@ def shot7(c, f, st):
 
 
 # ====================================================================================== 8: PASSENGER SIDE - 4:00, BEATS flops in on 'a.m.'
-F8_FLOP = 718                         # 'a.m.' starts 720: the flop lands 2 f before (G3b)
-F8_SET = 722                          # the 4 f settle: squashed into the seat, then settled
+F8_FLOP = 720                         # beats: BEATS flops in on 'a.m.' (720)
+F8_SET = 724                          # the 4 f settle: squashed into the seat, then settled
 F8_BLINK = (706, 760)
 M8 = dict(hx=610, hy=690, r=140, yaw=28)
 B8P = dict(hx=840, hy=905, r=150, yaw=-30)
@@ -191,20 +191,22 @@ def night_band(k=.55):
 
 
 # ---------------------------------------------------------------------------------------- 27: SHELTER SIDE - Theo is there on 'night'
-F27_ARRIVE = 2639                  # 'night' 2640 (vowel 2640): the latched entrance 1 f early
+F27_ARRIVE = 2639                  # beats: Theo's latched entrance on 'night' (2640)
+F27_LOOK = 2642                    # beats: Max's head lifts (reaction)
 F27_BLINK = (2600, 2655)
 L27 = dict(head=C.HM, xy=(300, 690), r=125, yaw=-62, pitch=-2, f=1300.0)
 M27 = dict(hx=300, hy=690, r=125, yaw=26)
 T27 = dict(hx=790, hy=600, r=140, yaw=-30)
 
-def s27_build(arrive=False, blink=False):
+def s27_build(arrive=False, blink=False, look=None):
+    look = arrive if look is None else look
     s = set_of(C.shelter, tuple(sorted(L27.items())))
     m = M27
     def mx(p):
-        if arrive: sp = SP(eyes="closed" if blink else "open", lid=.25, brows="up", mouth="flat", look=(.75, -.1))
+        if look: sp = SP(eyes="closed" if blink else "open", lid=.25, brows="up", mouth="flat", look=(.75, -.1))
         else: sp = SP(eyes="closed" if blink else "half", lid=.5, brows="sad", mouth="flat", look=(.1, .7))
-        hy = m["hy"] - (6 if arrive else 0)
-        return C.person("max", p, s, m["hx"], hy, m["r"], yaw=m["yaw"] + (14 if arrive else 0), pitch=-4 if arrive else 10, spec=sp, look="worn", hood=True,
+        hy = m["hy"] - (6 if look else 0)
+        return C.person("max", p, s, m["hx"], hy, m["r"], yaw=m["yaw"] + (14 if look else 0), pitch=-4 if look else 10, spec=sp, look="worn", hood=True,
                         snow=.3, bottom=U.chest_up(hy, m["r"]),
                         arms=[arm((m["hx"] + 40, hy + 2.55 * m["r"]), .3 * m["r"], sh="near", bend=.25, hold=phone_lap(m["r"], s["fig_L"], (1, -.3))),
                               arm((m["hx"] - 70, hy + 2.65 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
@@ -222,12 +224,12 @@ def s27_build(arrive=False, blink=False):
     layers.append(s["front"])
     return build(layers_of(*layers), s["L"], figs=figs, shade=night_band(.5), lift=[(1880, 1990, (.12, .14, .2), .5), (-60, 40, (.12, .14, .2), .4)])
 
-B27 = CU.ShotBake("s27", {"alone": lambda: s27_build(), "alone_bl": lambda: s27_build(blink=True), "arrive": lambda: s27_build(True),
+B27 = CU.ShotBake("s27", {"alone": lambda: s27_build(), "alone_bl": lambda: s27_build(blink=True), "arrive0": lambda: s27_build(True, look=False), "arrive": lambda: s27_build(True),
                           "arrive_bl": lambda: s27_build(True, True)}, ref="arrive", median=30.0)
 
 def shot27(c, f, st):
-    k = ladder(f, [(F27_ARRIVE, "arrive")], "alone")
-    if blinking(f, F27_BLINK): k += "_bl"
+    k = ladder(f, [(F27_ARRIVE, "arrive0"), (F27_LOOK, "arrive")], "alone")
+    if k != "arrive0" and blinking(f, F27_BLINK): k += "_bl"
     with U.cam(c, st, (0, -5)):
         FC.put(c, B27.item(k))
         snowfall(c, f, n=60, seed=27, size=(2, 5), alpha=.6)
@@ -272,7 +274,7 @@ def shot28(c, f, st):
 
 
 # ---------------------------------------------------------------------------------------- 29: KEY LOW CLOSE - the spare key on its rope-cord loop
-F29 = dict(set=2757, away=2765, closed=2773)       # 'key.' 2756 (+4 in the beats): the key lands in his palm on the word
+F29 = dict(set=2761, away=2765, closed=2775)       # beats: key in_palm 2761, Max hand_closed 2765 (Theo's hand withdraws, gone by 2775)
 F29_BLINK = (2795,)
 L29 = dict(head=C.HM, xy=(470, 560), r=150, yaw=-12, pitch=14, f=1300.0)
 M29 = dict(hx=470, hy=560, r=150, yaw=6)
@@ -285,13 +287,13 @@ def s29_build(step="reach", blink=False):
     def mx(p):
         sp = SP(eyes="closed" if blink else "half", lid=.35, brows="up", mouth="flat", look=(.15, .85))
         def keyhold(p_, h):
-            if step == "closed": FC.key_loop(p_, h[0] + 10, h[1] - 22, 170, ang=-12, L=L, rd=rd)
+            if step in ("away", "closed"): FC.key_loop(p_, h[0] + 10, h[1] - 22, 170, ang=-12, L=L, rd=rd)
         return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=24, spec=sp, look="worn", hood=False, snow=.15,
                         bottom=U.chest_up(m["hy"], m["r"]),
                         arms=[arm(PALM, .34 * m["r"], sh="near", bend=.3, hold=keyhold), arm((m["hx"] - 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
     pm, am = fig(mx); figs = [pm]; layers = [s["back"], pm]
     key = Plane()
-    if step in ("set", "away"):
+    if step == "set":
         FC.key_loop(key, PALM[0] + 30, PALM[1] - 150, 170, ang=-8, L=L, rd=rd)          # resting in his palm, the loop up
     if th_hand is not None:
         hp = Plane()
@@ -328,7 +330,7 @@ def shot43(c, f, st):
 
 
 # ---------------------------------------------------------------------------------------- 44: BENCH OTS - an orange on 'real'
-F44 = dict(pass_=4194, took=4204)       # 'real.' 4192 (vowel 4197); sincere: the hand moves on the word
+F44 = dict(pass_=4196, took=4199)       # 'real.' 4192 (vowel 4197); sincere: the hand moves on the word
 F44_BLINK = (4170, 4232)
 L44 = dict(head=C.HM, xy=(380, 680), r=130, yaw=-95, pitch=-4, f=1600.0)
 M44 = dict(hx=380, hy=680, r=130, yaw=-28)

@@ -1128,7 +1128,11 @@ def rope_state(frays=0, cobwebs=False, slack=False, snow=0.0, knot=False):
     """frays 0..6 (one fat tuft per friend who let go, in FRIENDS order), cobwebs between the tufts, slack on the grass, snow 0..1,
     knot = the end tied round Theo's waist is in frame"""
     assert 0 <= frays <= FRAYS_MAX and 0.0 <= snow <= 1.0
-    return dict(frays=frays, cobwebs=bool(cobwebs), slack=bool(slack), snow=float(snow), knot=bool(knot))
+    cw = 3 if cobwebs is True else int(cobwebs or 0)      # cobweb stages: 1 = webs on the first two tufts (cobweb1), 2 = a web on every
+    assert 0 <= cw <= 3                                   # tuft (cobweb2), 3 or True = webs + the sagging threads between them (cobwebs)
+    return dict(frays=frays, cobwebs=cw, slack=bool(slack), snow=float(snow), knot=bool(knot))
+ROPE_DRAWINGS = dict(taut_f0=rope_state(0), frays1=rope_state(1), frays2=rope_state(2), frays3=rope_state(3), frays4=rope_state(4),
+                     frays5=rope_state(5), frays6=rope_state(6), cobweb1=rope_state(6, 1), cobweb2=rope_state(6, 2), cobwebs=rope_state(6, 3))
 
 # ====================================================================== the shared layouts: camera and light-state names (A builds them)
 ROPE_CAMS = ("R_CAM", "TOE_CAM", "LINE_FRONT", "FAR_END", "FAR_OTS", "BANK_HIGH", "LOW_WATER", "ROPE_HIGH", "THEO_LOW", "KNOT_CLOSE")
@@ -2069,17 +2073,18 @@ def rope(p, path_pts, w, L=(-.4, -.5, .75), rd=(1, -.3), state=None, held=(), w1
         x, y, tx, ty, u = at_len(tus[j] * tot); ww = wid(u)
         out_tufts.append((x, y))
         fray_tuft(p, x, y, tx, ty, ww, seed=seed + j, px=tuft_px * max(.62, min(1.3, ww / 27.0)), ink=ink)
-    if st["cobwebs"] and len(out_tufts) >= 1:
-        for j, (x, y) in enumerate(out_tufts):
+    cw = 3 if st["cobwebs"] is True else int(st["cobwebs"] or 0)
+    if cw and len(out_tufts) >= 1:
+        for j, (x, y) in enumerate(out_tufts[:2] if cw == 1 else out_tufts):
             ww = wid(tus[j])
             web(p, x, y - ww * .9, max(14, ww * 1.6), seed=seed + j)
-            if j + 1 < len(out_tufts):
+            if cw >= 3 and j + 1 < len(out_tufts):
                 x2, y2 = out_tufts[j + 1]; ww2 = wid(tus[j + 1])
                 for k in range(3):
                     off = ww * (1.0 + .6 * k); sagk = (25 + 18 * k) * max(.3, ww / 27)
                     p.stroke([(x, y - off), ((x + x2) / 2, (y + y2) / 2 - (off + ww2 * (1 + .6 * k)) / 2 + sagk), (x2, y2 - ww2 * (1.0 + .6 * k))],
                              max(1.0, ww * .06), max(1.0, ww2 * .06), PAL["cobweb"], alpha=.75 - .15 * k, taper=(.05, .05))
-        if spider and out_tufts:
+        if spider and out_tufts and cw >= 2:
             x, y = out_tufts[0]; ww = wid(tus[0]); s_ = max(5, ww * .35)
             sx, sy = x + ww * .4, y - ww * 1.25
             p.stroke([(sx, sy - s_ * 3), (sx, sy)], max(1, s_ * .08), max(1, s_ * .08), PAL["cobweb"], alpha=.8, taper=(0, 0))
@@ -2716,20 +2721,24 @@ class _Layout:
 # NOTE the Cam convention: looking along +z, world +x is screen LEFT.
 BANK_H = 1.0
 POND_FAR = -26.0                 # the far shore of the pond (a low grass bank at y .35 beyond it)
-LINE_DIR = unit(v3(.62, 0, 1.0))  # the line of seven along the bank top, from the lip away to the willow
-LIP = v3(-.35, BANK_H, .42)      # where the rope comes over the bank lip (R_CAM: just right of Max's hands)
-MAX_HANG = v3(.25, .42, -.38)    # Max's chest while he hangs on the bank face (his trainers braced on the mud, hands up at the lip)
 def _zedge(x): return .18 * np.sin(np.asarray(x, np.float64) * .37 + 1.1) + .06 * np.sin(np.asarray(x, np.float64) * 1.3)
+LINE_DIR = unit(v3(.697, 0, .717))      # the line of seven along the bank top, from the lip away to the willow (R_CAM: up-left)
+N_IN = unit(v3(-.717, 0, .697))         # level, at right angles to the line, inland (away from the pond); -N_IN = toward the pond
+LIP = v3(0.0, BANK_H, float(_zedge(0.0)) + .33)    # where the rope comes over the bank lip (R_CAM about x 560, y 600)
+MAX_HEAD = LIP + v3(.32, -.55, -.4)     # Max hanging on the bank face: his head (R_CAM about x 340, y 840), hands up at the lip
+MAX_HANG = MAX_HEAD + v3(-.02, -.3, .05)  # his chest
+MAX_FEET = v3(.28, .3, float(_zedge(.28)) - .02 + .29 * .52)   # his trainers braced on the muddy face
+MAX_STAND = LIP + v3(.25, 0, .25)       # Max standing dry on the bank top by the lip (45, 52)
 def station(i):
     """the rope stations on the bank top: 0..5 = the six (FRIENDS order, gym nearest the lip), 6 = Theo at the willow end"""
     d = 1.55 + 1.35 * i if i < 6 else 10.6
     return LIP + LINE_DIR * d
-WILLOW = LIP + LINE_DIR * 12.2 + v3(-1.6, 0, 1.2)
-DUCK = v3(-1.15, 0.0, -1.55)
+WILLOW = station(6) + LINE_DIR * .6 - N_IN * .7
+DUCK = v3(-1.0, 0.0, -1.1)
 ROPE_SUN = {   # tod -> sun direction (world, TO the sun), colour, strength, sky stops (top, mid, horizon), ambient, haze
-    "golden":      dict(sun=(.55, .16, .82), col="#ffcf8a", k=1.0, sky=("#7d9ab8", "#f0c890", "#ffe4b0"), amb="#8a8aa8", haze="#ffdcaa", snow=0.0),
-    "golden_snow": dict(sun=(.55, .16, .82), col="#ffd8a0", k=.9, sky=("#8aa0bc", "#ecc8a0", "#fbe6c8"), amb="#9a9ab4", haze="#f4e2cc", snow=1.0),
-    "timelapse":   dict(sun=(.55, .16, .82), col="#ffcf8a", k=1.0, sky=("#7d9ab8", "#f0c890", "#ffe4b0"), amb="#8a8aa8", haze="#ffdcaa", snow=0.0),
+    "golden":      dict(sun=None, col="#ffcf8a", k=1.0, sky=("#7d9ab8", "#f0c890", "#ffe4b0"), amb="#8a8aa8", haze="#ffdcaa", snow=0.0),
+    "golden_snow": dict(sun=None, col="#ffd8a0", k=.9, sky=("#8aa0bc", "#ecc8a0", "#fbe6c8"), amb="#9a9ab4", haze="#f4e2cc", snow=1.0),
+    "timelapse":   dict(sun=None, col="#ffcf8a", k=1.0, sky=("#7d9ab8", "#f0c890", "#ffe4b0"), amb="#8a8aa8", haze="#ffdcaa", snow=0.0),
 }
 
 class RopeWorld(_Layout):
@@ -2744,18 +2753,20 @@ class RopeWorld(_Layout):
     front (rgb, a) = layout pieces nearer than front_depth to draw OVER the figures (reeds, fronds), sky_mask, water_mask).
     pts: lip, max_hang, st0..st6 (stations), willow, duck, line_far, lip_l, lip_r. world points: station(i), LIP, MAX_HANG, WILLOW, DUCK.
     rope_path(cam, world_pts) -> screen points; RopeWorld.pt(cam, P)."""
-    CAMS = {  # name: (eye, target, f, sun override or None, cx, cy)
-        "R_CAM":      ((-1.95, .34, -3.55), (1.1, 1.45, 2.6), 1020.0, None),
-        "TOE_CAM":    ((.05, .1, -1.35), (.2, .55, .3), 1150.0, None),
-        "LINE_FRONT": ((-.95, 1.62, 1.05), (1.6, 1.5, 3.4), 1050.0, None),
-        "FAR_END":    ((5.4, 1.05, 8.3), (6.6, 1.75, 10.6), 1000.0, None),
-        "FAR_OTS":    ((7.6, 2.95, 11.1), (1.9, .9, 3.5), 1050.0, (-.5, .2, -.84)),
-        "BANK_HIGH":  ((4.2, 4.4, 6.2), (1.0, .8, 1.5), 900.0, (-.45, .18, -.88)),
-        "LOW_WATER":  ((-1.6, .22, -2.3), (.05, .95, .2), 1050.0, None),
-        "ROPE_HIGH":  ((8.4, 5.6, 12.6), (2.8, .9, 3.6), 820.0, (-.5, .2, -.84)),
-        "THEO_LOW":   ((6.0, 1.25, 9.0), (6.8, 2.35, 10.55), 950.0, None),
-        "KNOT_CLOSE": ((5.9, 1.35, 9.0), (7.0, 1.45, 10.7), 1100.0, None),
+    _S6 = station(6)
+    CAMS = {  # name: (eye, target, f, sun override or None = behind the target as seen from the eye)
+        "R_CAM":      ((-1.25, .21, -2.10), (1.84, .21, 4.04), 1295.0, None),
+        "TOE_CAM":    ((0.0, .10, -1.10), (.2, .32, .30), 1000.0, None),
+        "LINE_FRONT": (tuple(station(0) - N_IN * 1.7 + v3(0, 1.3, 0)), tuple(station(0) + LINE_DIR * .5 + v3(0, 1.25, 0)), 1000.0, None),
+        "FAR_END":    (tuple(_S6 - LINE_DIR * 2.4 - N_IN * .6 + v3(0, .3, 0)), tuple(_S6 + v3(0, 1.5, 0)), 1000.0, None),
+        "FAR_OTS":    (tuple(_S6 + LINE_DIR * .5 + N_IN * .3 + v3(0, 2.3, 0)), tuple(LIP + LINE_DIR * 3.0), 1000.0, None),
+        "BANK_HIGH":  (tuple(LIP + LINE_DIR * 7.0 + N_IN * 3.0 + v3(0, 4.5, 0)), tuple(LIP + LINE_DIR * 2.5), 900.0, None),
+        "LOW_WATER":  ((-.2, .12, -1.0), tuple(MAX_HEAD + v3(0, .2, 0)), 1000.0, None),
+        "ROPE_HIGH":  (tuple(_S6 + LINE_DIR * 2.5 + N_IN * 1.0 + v3(0, 5.5, 0)), tuple(LIP + LINE_DIR * 1.0), 820.0, None),
+        "THEO_LOW":   (tuple(_S6 - LINE_DIR * 1.3 - N_IN * .4 + v3(0, .35, 0)), tuple(_S6 + v3(0, 1.9, 0)), 950.0, None),
+        "KNOT_CLOSE": (tuple(_S6 - LINE_DIR * 1.1 - N_IN * .3 + v3(0, 1.0, 0)), tuple(_S6 + v3(0, 1.1, 0)), 1100.0, None),
     }
+    del _S6
 
     @staticmethod
     def cam(name, cx=540.0, cy=960.0, zoom=1.0):
@@ -2794,7 +2805,10 @@ class RopeWorld(_Layout):
                show_duck=False, phase=0.0, lily=True):
         S = dict(ROPE_SUN[tod])
         sv = sun or getattr(cam, "sun", None)
-        if sv is not None: S["sun"] = sv
+        if sv is None:      # the depthlight rule: the low sun BEHIND the subject, a little off-axis so it never sits dead behind a head
+            fh = unit(v3(cam.fwd[0], 0, cam.fwd[2])); fh = rotv(fh, v3(0, 1, 0), 14)
+            sv = tuple(fh * .985 + v3(0, .17, 0))
+        S["sun"] = sv
         if tod == "timelapse":       # one swing of the light: never under 45 % of golden in linear light
             S["k"] = 1.0 - .5 * math.sin(math.pi * phase)
         S["k"] *= sun_k
@@ -2955,7 +2969,8 @@ class RopeWorld(_Layout):
         occl = np.clip(np.maximum(occl, back.a), 0, 1)
         sx, sy = cam.pt(cam.e + sd * 100) if (sd @ cam.fwd) > 0 else (-9999.0, -9999.0)
         hz_y = cam.pt(cam.e + unit(v3(cam.fwd[0], 0, cam.fwd[2])) * 300)[1]
-        pts = dict(lip=self.pt(cam, LIP), max_hang=self.pt(cam, MAX_HANG), willow=self.pt(cam, WILLOW), duck=self.pt(cam, DUCK),
+        pts = dict(lip=self.pt(cam, LIP), max_hang=self.pt(cam, MAX_HANG), max_head=self.pt(cam, MAX_HEAD), max_feet=self.pt(cam, MAX_FEET),
+                   max_stand=self.pt(cam, MAX_STAND), willow=self.pt(cam, WILLOW), duck=self.pt(cam, DUCK),
                    line_far=self.pt(cam, LIP + LINE_DIR * 12), willow_top=self.pt(cam, WILLOW + v3(0, 5.2, 0)))
         for i in range(7): pts["st%d" % i] = self.pt(cam, station(i))
         L = dict(core=[], glow=[], haze=[[int(hz_y - 260), int(hz_y + 140), tuple(np.array(D.C(S["haze"]), float) * 1.0), .18]], vig=.14)

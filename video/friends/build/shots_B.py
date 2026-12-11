@@ -44,12 +44,32 @@ def _beats():
             return _BEATS.get("d", {})
     return _BEATS.get("d", {})
 
+_SWL = {}
+def _swaplist():
+    """the Choreographer's swap list (work/choreo/swaps_full.txt): the authority for every latch frame (lead, 2026-12-11)"""
+    import re
+    pth = os.path.join(ROOT, "work", "choreo", "swaps_full.txt")
+    try: mt = os.path.getmtime(pth)
+    except OSError: return {}
+    if _SWL.get("mt") != mt:
+        d = {}
+        for ln in open(pth, encoding="utf-8"):
+            m = re.match(r"^(\d+):\s*(.*)$", ln.strip())
+            if not m: continue
+            for part in m.group(2).split(";"):
+                q = re.match(r"\s*(\d+)\s+(\w+):\s*(\w+)\s*->\s*(\w+)", part)
+                if q: d[(m.group(1), q.group(2), q.group(4))] = int(q.group(1))
+        _SWL["d"] = d; _SWL["mt"] = mt
+    return _SWL["d"]
+
 def act(st, actor):
     return (st.get("actors") or {}).get(actor) or {}
 
 def swap_frame(st, actor, target, default):
     """global frame where `target` comes on screen for an actor in the beats: a stepped key {'drawing': target}, or the .5 point of a
     drawing -> drawing_b = target blend ramp. Falls back to `default`."""
+    lst = _swaplist().get((str(st.get("id")), actor, target))
+    if lst is not None: return lst
     sh = _beats().get(str(st.get("id")))
     if not sh: return default
     keys = ((sh.get("actors") or {}).get(actor) or {}).get("keys") or []
@@ -204,7 +224,7 @@ def _run(sid, c, f, st):
 
 SHOTS = {}
 def register(sid, build, states, pick=None, live=None, draw=None, screen=None, drift=(0.0, -.3), **kw):
-    SPEC[sid] = dict(build=build, states=list(states), live=live, screen=screen, **kw)
+    SPEC[sid] = dict(build=build, states=list(states or []), live=live, screen=screen, **kw)
     if pick: SPEC[sid]["pick"] = pick
     if draw: SPEC[sid]["draw"] = draw
     DRIFT[str(sid)] = drift
@@ -381,7 +401,120 @@ def _s16_live(c, f, st):
     if SNOW16 is None: SNOW16 = B.snow_items("s16", alpha=.9)
     B.draw_snow(c, SNOW16, f, speed=(1.6, 2.6, 4.0), alpha=(.55, .7, .5))
 
-register(16, _s16_build, [("a", {})], live=_s16_live, median=26, drift=(0.0, .25))
+def blink_pick(actor, base="a"):
+    """state name: base, or base + '_k' on the beats' blink frames"""
+    def pick(st, f):
+        return base + ("_k" if is_blink(st, actor, f) else "")
+    return pick
+
+register(16, _s16_build, [("a", {}), ("a_k", dict(blink=True))], pick=blink_pick("max"), live=_s16_live, median=26, drift=(0.0, .25))
+
+
+# ============================================================================================================================
+# 17 PHONE_OTS: past Max's near shoulder: his cheek, eye and hood edge big at the near left, turned to the phone; the phone in his
+# ball hand big at the right, its blank cold glow; one tap of the other ball on 'group' (an eased channel), the screen pulses
+# (A's heads do not turn past 3/4, so the 'over the shoulder' is a near profile: the face stays in the shot)
+# ============================================================================================================================
+S17_HEAD = (150, 640, 250); S17_PH = (735, 890, 250)
+S17_L = (.7, .25, .65); S17_RD = (-.8, -.6, 0)
+def _s17_build(blink=None, tap=False, only=None):
+    lens = SH.cam("PHONE_OTS")
+    back, front, Lp, res = set_render(SH, lens, "night", focus=lens.depth((-.6, .98, 2.2)) * 3.0, k=1.6, lamp=.7)
+    back.multiply(box_(0, 0, W, H), (.62, .66, .78))
+    hx, hy, r = S17_HEAD; px, py, pw = S17_PH
+    fig = Plane(); fig.ink_k = 1.1; tapl = Plane()
+    ph = lambda p_, h_: FC.phone(p_, px, py, pw, ang=-6, L=S17_L, rd=S17_RD, face="up", glow=1.0)
+    hold = dict(sh="near", hand=(px + pw * .05, py + pw * .95), hr=r * .34, bend=-.25, hold=ph)
+    sp = spec(eyes="closed" if blink else "half", look=(.8, .5), mouth="flat", brows="sad", lid=.45)
+    an = MAXF(fig, hx, hy, r, 62, -4, sp, S17_L, S17_RD, 17, hood=True, arms=[hold], bottom=4.5)
+    phone_glow_face(fig, hx, hy, r, k=.5)
+    fig.add(ellipse(hx + r * .55, hy + r * .2, r * .7, r * .9), PAL["phone_glow"], alpha=.35, blur=r * .3, clip=fig.a)
+    # the tapping ball (the far hand) over the screen's lower half; tap=True draws it pressed in
+    tx, ty = px - pw * .2 + (pw * .06 if tap else 0), py + pw * .3 - (pw * .12 if tap else 0)
+    form(tapl, ellipse(tx, ty, r * .3, r * .3), "#f6f1ea", light=S17_L, ink=11, R=r * .3, rim=FC.RIM, rim_dir=S17_RD, rim_px=5)
+    _log("disc", tx, ty, r * .3); _log("box", px - pw * .5, py - pw, px + pw * .5, py + pw)
+    Lp["glow"].append((px, py, pw * 1.4, (.66, .78, 1.0), .5))
+    if only == "notap": tapl = Plane()
+    return finish_planes(back, [fig, tapl], Lp, front)
+
+def _s17_pick(st, f):
+    tap = chan(st, "max", "thumb.tap", f) >= .5
+    return ("t" if tap else "a") + ("_k" if is_blink(st, "max", f) else "")
+
+def _s17_screen(c, f, st): pass
+
+def _s17_live(c, f, st):
+    pu = chan(st, "phone", "pulse", f)
+    if pu > .01:
+        px, py, pw = S17_PH
+        pt = skia.Paint(AntiAlias=True, Color=skia.Color4f(.8, .9, 1.0, .22 * pu), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 30))
+        c.drawRoundRect(skia.Rect(px - pw * .45, py - pw * .9, px + pw * .45, py + pw * .9), 30, 30, pt)
+    B.draw_snow(c, SNOW16 or _snow16(), f, speed=(1.4, 2.2, 3.4), alpha=(.25, .35, .3))
+
+def _snow16():
+    global SNOW16
+    SNOW16 = SNOW16 or B.snow_items("s16", alpha=.9); return SNOW16
+
+register(17, _s17_build, [("a", {}), ("a_k", dict(blink=True)), ("t", dict(tap=True)), ("t_k", dict(tap=True, blink=True))], pick=_s17_pick,
+         live=_s17_live, median=24, drift=(-.35, 0.0))
+
+
+# ============================================================================================================================
+# 18 FACE_GLOW: Max's face close, three-quarter front-left, hood up, eyes down, lids heavy, lit ONLY by the phone from below; the
+# night black-blue with soft flakes; the phone's top edge low right; ONE plain bubble "I'm not okay" eases up from the phone to rest at
+# (680, 560). The camera does not move. The band 1290-1440 holds the dark night and his dark jacket (red OKAY 1609-1674).
+# ============================================================================================================================
+S18_HEAD = (420, 720, 165); S18_PH = (735, 1125, 140); S18_BUB = (690, 560, 420)
+S18_L = (.2, .85, .5); S18_RD = (.6, .8, 0)
+def _s18_build(blink=None, part="all"):
+    lens = SH.cam("FACE_GLOW")
+    back, front, Lp, res = set_render(SH, lens, "night", focus=.4, k=2.2, lamp=0.0)
+    back.multiply(box_(0, 0, W, H), (.34, .37, .48))
+    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None] * np.ones((1, W), np.float32)
+    back.rgb[:] = back.rgb * (1 - .35 * np.clip((yy - .55) * 2.5, 0, 1))[..., None]
+    hx, hy, r = S18_HEAD; px, py, pw = S18_PH
+    fig = Plane(); fig.ink_k = 1.0
+    sp = spec(eyes="half", look=(.35, .9), mouth="flat", brows="sad", lid=.93 if blink else .55)
+    arm = dict(sh="near", hand=(px - pw * .1, py + pw * .7), hr=r * .32, bend=-.2, hold=lambda p_, h_: FC.phone(p_, px, py, pw, ang=-10, L=S18_L, rd=S18_RD, face="up", glow=1.0))
+    an = MAXF(fig, hx, hy, r, 24, -6, sp, S18_L, S18_RD, 18, hood=True, arms=[arm], bottom=9.0)
+    phone_glow_face(fig, hx, hy, r, k=.55)
+    # everything above the face's middle falls into the dark (lit only from below)
+    up = np.clip((hy + r * .1 - np.arange(H, dtype=np.float32)[:, None]) / (r * 1.6), 0, 1) * np.ones((1, W), np.float32)
+    fig.rgb[:] = fig.rgb * (1 - .55 * up[..., None])
+    # and the jacket falls off into the night away from the phone: dark under y 1200 (the band under the red OKAY stays < 40)
+    yy_ = np.arange(H, dtype=np.float32)[:, None]
+    dn = np.clip((yy_ - 1020) / 260.0, 0, 1) * np.ones((1, W), np.float32)
+    ph_ = np.exp(-(((np.arange(W, dtype=np.float32)[None, :] - px) / 260.0) ** 2 + ((yy_ - py) / 220.0) ** 2))
+    kd = (.94 * dn * (1 - .45 * ph_))[..., None]
+    fig.rgb[:] = fig.rgb * (1 - kd) + fig.a[..., None] * kd * np.float32([.035, .045, .08]) * 1.6
+    Lp["glow"].append((px, py - pw * .6, pw * 1.6, (.62, .76, 1.0), .55))
+    _log("box", px - pw * .5, py - pw, px + pw * .5, py + pw)
+    bub = Plane()
+    bx, by, bw = S18_BUB
+    FC.bubble(bub, bx, by, bw, L=(.1, .6, .8), rd=S18_RD, kind="plain", tail=-1)
+    _log("box", bx - bw / 2, by - bw * .2, bx + bw / 2, by + bw * .2)
+    if part == "nobub": bub = Plane()
+    return finish_planes(back, [fig, bub], Lp, front)
+
+def _s18_draw(c, f, st, S, name):
+    B.put(c, S[name])
+    fs = swap_frame(st, "bubble", "shown", 1608)
+    if True:
+        if f >= fs:
+            u = chan(st, "bubble", "rise", f - (fs - 1607), 1.0)     # the rise runs from the swap (lead: shown 1608, rests 1620)
+            # it eases up from behind the phone (clipped above the phone's top edge) to rest
+            dy = (1 - u) * (S18_PH[1] - S18_PH[2] - S18_BUB[1])
+            c.save(); c.clipRect(skia.Rect(0, 0, W, S18_PH[1] - S18_PH[2] + 4))
+            B.put(c, S["bub"], dy=dy); c.restore()
+
+def _s18_pick(st, f): return "a" + ("_k" if is_blink(st, "max", f) else "")
+
+def _s18_live(c, f, st):
+    B.draw_snow(c, _snow16(), f, speed=(.9, 1.5, 2.4), alpha=(.18, .25, .2))
+
+register(18, _s18_build, None, pick=_s18_pick, draw=_s18_draw, live=_s18_live, median=16, drift=(0.0, 0.0), toe=(.2, 1.3, .03),
+         jobs=[(dict(part="nobub"), {"a": "full"}), (dict(part="nobub", blink=True), {"a_k": "full"}),
+               (dict(), {"bub": ("fig1", None, ())})])
 
 
 # ============================================================================================================================ CLI
