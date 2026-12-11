@@ -875,9 +875,49 @@ register(20, _s20_build, [("base", {})], draw=_s20_draw, median=30, drift=(0.0, 
 S21_L = (.25, -.3, .9); S21_RD = (1, -.2, 0)          # the door at the right of frame: light from the right, slightly from the head end
 # (lead review of sheet B) TOPDOWN_LOCK at phone size made the face 20% and the jupan 15% of the width: the countdown is the gag, so G3
 # is pushed in: face ~37% at y 270-670, the jupan across his chest ~56% at y ~830-1040, his hands on it. Locked, no push in the shot.
-S21_LOCK = ((540, 470), 200, (540, 925), .32)      # A's redrawn jupan is ~.8 w tall: w 345 -> y ~790-1060 (lead: w 300-360)
+S21_LOCK = ((540, 470), 200, (540, 925), .39)      # (critic MAJ-05) w 420: x 330-750, y ~752-1098; face y 270-670; band clear      # A's redrawn jupan is ~.8 w tall: w 345 -> y ~790-1060 (lead: w 300-360)
 S21_DIM = {21: 1.0, 22: .9, 23: .8}                    # dimmer each line (linear light share of shot 21)
 S21_BOWL = {21: (985, 1560, 12, 1.0), 22: (990, 1580, -18, 1.0), 23: (980, 1550, 30, 1.0)}   # a fresh bowl each line: (x, y, spoon turn, steam)
+
+_MOVED = {}
+def moved_beads(x, y, w, ang, s0, s1, tilt=0.0):
+    """(critic MAJ-05) the beads that move between two jupan states, read off A's own bead anchors: [(x, y)] in their NEW place"""
+    key = (x, y, w, ang, tuple(s0), tuple(s1), tilt)
+    if key not in _MOVED:
+        a = MC.jupan(Plane(), x, y, w, ang, state=MC.jupan_state(*s0), tilt=tilt) or {}
+        b = MC.jupan(Plane(), x, y, w, ang, state=MC.jupan_state(*s1), tilt=tilt) or {}
+        bb = b.get("beads") or []
+        idx = [k for k, (p_, q) in enumerate(zip(a.get("beads") or [], bb)) if math.hypot(p_[0] - q[0], p_[1] - q[1]) > 2]
+        _MOVED[key] = dict(pts=[(bb[k][0], bb[k][1]) for k in idx], hi=[(k // 5, k % 5) for k in idx], beam=b.get("beam"), beads=bb)
+    return _MOVED[key]
+
+def clack_at(p, info):
+    """A's bead_clack above the beam at each moved rod (lead: 6 frames from the spoken frame, with the hi= ring)"""
+    bm = info.get("beam"); bb = info.get("beads") or []
+    for rod in sorted(set(r_ for r_, b_ in info["hi"])):
+        x = bb[rod * 5][0] if len(bb) > rod * 5 else None
+        if x is not None and bm: MC.bead_clack(p, x, bm[0][1] - 46, 30)
+
+def bead_hi(c, f, f0, pts, bw, n=6):
+    """(critic MAJ-05 / lead) the moved bead(s) flash: a warm ring for n frames from f0, fading; two clack ticks (f0 and f0+3, 2 f each)"""
+    if not (f0 <= f < f0 + n): return
+    k = 1.0 - (f - f0) / float(n)
+    for (x, y) in pts:
+        pt = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=max(4.0, bw * .09), Color=skia.Color4f(1, .8, .35, .9 * k))
+        c.drawOval(skia.Rect.MakeXYWH(x - bw * .62, y - bw * .36, bw * 1.24, bw * .72), pt)
+        glow = skia.Paint(AntiAlias=True, Color=skia.Color4f(1, .85, .45, .35 * k)); glow.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, bw * .2))
+        c.drawOval(skia.Rect.MakeXYWH(x - bw * .6, y - bw * .34, bw * 1.2, bw * .68), glow)
+        if f - f0 in (0, 1, 3, 4):
+            tk = skia.Paint(AntiAlias=True, StrokeWidth=max(3.0, bw * .06), Color=skia.Color4f(1, 1, .95, .95), StrokeCap=skia.Paint.kRound_Cap)
+            for a in ((-150, -120) if f - f0 < 2 else (-60, -30)):
+                ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+                c.drawLine(x + ca * bw * .75, y + sa * bw * .45, x + ca * bw * 1.05, y + sa * bw * .65, tk)
+
+def finger(p, x0, y0, x1, y1, wd):
+    """one finger coming in from the side (a skin capsule with an ink edge): the ball hand stays beside the jupan's end"""
+    p.stroke([(x0, y0), (x1, y1)], wd + 7, wd + 7, "#2a2024", taper=(0, 0))
+    p.stroke([(x0, y0), (x1, y1)], wd, wd, "#f6efe6", taper=(0, 0))
+    p.flat(ellipse(x1 - 2, y1, wd * .55, wd * .55), "#f6efe6")
 
 def mat_paint(back, x0, y0, x1, y1, seed=0, lines=3):
     """(flat gate) A's white yo seen from above clips to one tone: paint variation, a little below white, its quilting lines"""
@@ -922,7 +962,8 @@ def bed_topdown_body(fig, L, rd, sid, spec, blink=False):
     MC.over(fig, q)
     return (hx, hy, r)
 
-def bed_hands(p, L, rd, pose, sid, nudge=None):
+S21_COUNT = {21: ((2.7, 0), (3, 0)), 22: ((3, 0), (2, 11)), 23: ((2, 11), (2, 10))}     # (before, after) the flick
+def bed_hands(p, L, rd, pose, sid, nudge=None, hi=False):
     """the jupan on his chest with his ball hands: pose 'fold' (both folded on its lower edge), 'flick' (the right hand up at the counted
     bead, one finger-less push), 'sweep' (the right arm across his chest, the hand at the far end of the rod)"""
     (hx, hy), r, (jx, jy), pw = S21_LOCK
@@ -931,28 +972,24 @@ def bed_hands(p, L, rd, pose, sid, nudge=None):
     if pose == "fold": y_, m_ = {21: (2.7, 0), 22: (3, 0), 23: (2, 11)}[sid]       # before the move: 21's third bead not quite home
     else: y_, m_ = yrs
     if pose == "after": pose = "fold"
-    an = jupan(p, jx, jy, w, 0, L, rd, years=y_, months=m_)      # across his chest, the counted end at the left (his right hand side)
-    bx0, by0, bx1, by1 = an.get("box") or (jx - w / 2, jy - w * .2, jx + w / 2, jy + w * .2)
+    mvi = moved_beads(jx, jy, w, 0, *S21_COUNT[sid])
+    an = jupan(p, jx, jy, w, 0, L, rd, years=y_, months=m_, **(dict(hi=mvi["hi"]) if hi else {}))   # across his chest
+    if hi: clack_at(p, mvi)
+    bx0, by0, bx1, by1 = an.get("box") or (jx - w / 2, jy - w * .4, jx + w / 2, jy + w * .4)
     hr = r * .3
-    low = by1 + hr * .15                       # the hands sit on the jupan's lower edge (the band stays clear below ~1150)
-    if pose == "fold":
-        for (dx, a) in ((-.3, 115), (.3, 65)):
-            sleeve_hand(p, jx + dx * w, low, hr, L, rd, ang=a)
-    else:
-        sleeve_hand(p, jx + .3 * w, low, hr, L, rd, ang=65)                # one hand stays on the frame
-        bx, by = an.get("hand_at") or (jx - w * .3, jy)       # the next years bead (A's anchor)
-        if pose == "flick":     # the right hand on the counted bead, pushing it home to the left
-            sleeve_hand(p, bx + hr * .15, max(by + hr * 1.25, by1 + hr * .2), hr, L, rd, ang=-80)    # pushing up from below the rod
-            MC.bead_clack(p, bx + hr * .9, by - hr * .5, s=44)
-        else:   # sweep: the hand drawn along the rod from the right end to the counted beads
-            ex_ = bx1 + hr * .7
-            sleeve_hand(p, ex_, by + hr * .2, hr, L, rd, ang=-5)               # the hand swept off the jupan's right end
-            for k_ in range(3):
-                p.stroke([(bx + hr * .6, by - hr * (.5 - k_ * .5)), (ex_ - hr * 1.2, by - hr * (.5 - k_ * .5))], 4, 1, "#fff6e0", alpha=.7)
-            MC.bead_clack(p, bx - hr * .9, by - hr * .2, s=44)
+    hy_ = (by0 + by1) / 2 + hr * .4
+    # (critic MAJ-05) the ball hands rest BESIDE the jupan's two ends, never over the beads
+    sleeve_hand(p, bx0 - hr * .75, hy_, hr, L, rd, ang=150)
+    sleeve_hand(p, bx1 + hr * .75, hy_, hr, L, rd, ang=30)
+    if pose in ("flick", "sweep"):      # one finger in along the crossbeam to just beside the bead that moves
+        beam = an.get("beam") or [(bx0, jy), (bx1, jy)]
+        by_ = beam[0][1]
+        mv = mvi["pts"]
+        tx = max(q[0] for q in mv) if mv else jx
+        finger(p, bx1 + hr * .2, by_, tx + w * .11, by_, max(12, w * .035))
     return an
 
-def _s21_build(sid=21, pose="fold", blink=None, part="all"):
+def _s21_build(sid=21, pose="fold", blink=None, part="all", hi=False):
     back, fig, hands = Plane(), Plane(), Plane(); fig.ink_k = 1.05; hands.ink_k = 1.05
     dim = S21_DIM[sid]
     bed_topdown_set(back, fig, S21_L, S21_RD, sid, dim)
@@ -960,7 +997,7 @@ def _s21_build(sid=21, pose="fold", blink=None, part="all"):
     bed_topdown_body(fig, S21_L, S21_RD, sid, spec, blink=bool(blink))
     bx, by, sp, stm = S21_BOWL[sid]
     MC.soban(back, bx, by, 300, S21_L, S21_RD, view=.95, bowl=True, steam=0.0)
-    bed_hands(hands, S21_L, S21_RD, pose, sid)
+    bed_hands(hands, S21_L, S21_RD, pose, sid, hi=hi)
     Lp = B.lit(glows=[(1180, 700, 900, (.88, .92, 1.0), .35 * dim)], haze=[(0, 1920, "#c8d4e8", .03)], vig=.3, vig_col=(.05, .05, .07),
                bloom=(.82, .2, (.9, .94, 1.0)), motes=dict(box=(640, 100, 1080, 1500), n=50, seed=sid, col="#e8eef8", k=.4))
     layers = [(back, dict(blur=1.2)), (fig, {}), (hands, {})]
@@ -972,7 +1009,7 @@ def _bed_draw(sid, swap_actor, swap_to, dflt, move):
         fb = swap_frame(st, swap_actor, "bed_topdown_flat", f0 + move)
         if fb <= f0: fb = f0 + move
         nm = "fold"
-        if f0 <= f < fb: nm = "move"
+        if f0 <= f < fb: nm = "move_hi" if f < f0 + 6 else "move"      # (lead/critic MAJ-05) A's hi= ring + clack for 6 f
         elif f >= fb: nm = "after"
         B.put(c, S[nm])
     return draw
@@ -984,6 +1021,8 @@ def _bed_screen(c, f, st):
 
 def _s21_live_for(sid):
     bx, by, sp, stm = S21_BOWL[sid]
+    (hx_, hy_), r_, (jx_, jy_), pw_ = S21_LOCK
+    act_, to_, df_ = {21: ("old", "bed_topdown_flick", 1976), 22: ("old", "bed_topdown_sweep", 2121), 23: ("old", "bed_topdown_flick", 2271)}[sid]
     def live(c, f, st):
         B.steam(c, f, bx, by - 20, h=260, n=4, alpha=.22 * stm, seed=sid, w=26)
         motes(c, f, (640, 100, 1080, 1500), n=10, seed=sid, col=(.92, .95, 1.0), alpha=.4)
@@ -992,6 +1031,7 @@ def _s21_live_for(sid):
 for _sid, _mv, _act, _to, _df, _n in ((21, "flick", "old", "bed_topdown_flick", 1984, 12), (22, "sweep", "old", "bed_topdown_sweep", 2114, 16),
                                      (23, "flick", "old", "bed_topdown_flick", 2266, 10)):
     _jobs = [(dict(sid=_sid, pose="fold"), {"fold": "full"}), (dict(sid=_sid, pose=_mv), {"move": "full"}),
+             (dict(sid=_sid, pose=_mv, hi=True), {"move_hi": "full"}),
              (dict(sid=_sid, pose="after"), {"after": "full"})]
     register(_sid, _s21_build, [("fold", {})], draw=_bed_draw(_sid, _act, _to, _df, _n), live=_s21_live_for(_sid), median=31,
              fixed=(.03, 1.25), drift=(0.0, 0.0), deep=.03, neutral=1.0, jobs=_jobs, deps=(bed_topdown_set, bed_topdown_body, bed_hands), cam_lock=1.0,
@@ -1070,7 +1110,8 @@ def _s27_build(door=0.0, blink=None):
 
 def _s27_draw(c, f, st, S, name):
     f0 = swap_frame(st, "door", "open", 2647)
-    seq_draw(c, S, [(st["f0"], "d0"), (f0 - 4, "d1"), (f0 - 1, "d2"), (f0 + 2, "d3"), (f0 + 5, "d4")], f, n=3)
+    # (critic MIN-03) latch swaps only: the door seen sliding in three drawings, then the boy is there (no dissolve, no ghost)
+    seq_draw(c, S, [(st["f0"], "d0"), (f0 - 4, "d1"), (f0 - 2, "d2"), (f0 + 1, "d3"), (f0 + 4, "d4")], f, n=0)
 
 register(27, _s27_build, [("d0", dict(door=0.0)), ("d1", dict(door=.25)), ("d2", dict(door=.5)), ("d3", dict(door=.78)), ("d4", dict(door=1.0))],
          draw=_s27_draw, deep_each=True, median=30, drift=(0.0, -.2), deep=.018, neutral=1.0)
@@ -1303,7 +1344,9 @@ for _sid in (31, 32, 33):
 # 34: TIER4_LOW - from the old man's pillow, low: the boy holds the jupan out at arm's length toward the lens; the door blazes white-gold
 # ============================================================================================================================
 S34_L = (-.2, -.2, .95); S34_RD = (0, -1, 0)
-def _s34_build(blaze=0, blink=None, mouth="shut"):
+S34_JUP = (470, 930, 500, -6, .35)
+S34_PUSH = 3267          # (critic MAJ-05) on "-ice": three more beads go up: 3 -> 6 years
+def _s34_build(blaze=0, blink=None, mouth="shut", six=1, hi=False):
     back, boyp, near = Plane(), Plane(), Plane(); boyp.ink_k = 1.15; near.ink_k = 1.2
     tod = "tier4" if blaze else "tier3"
     back.flat(box_(-40, 1000, W + 40, H + 40), "#4a3c30")       # the near floor under everything (the room's floor stops short at the bottom)
@@ -1311,8 +1354,15 @@ def _s34_build(blaze=0, blink=None, mouth="shut"):
     hx, hy, r = 650, 560, 150
     spec = MC.HSPEC(eyes="closed" if blink else "half", lid=.35, mouth=dict(open="open", mid="talk").get(mouth, "smirk"), look=(-.2, .5),
                     brows="smug")
-    jx, jy, jw = 470, 930, 500
-    jf = lambda p_: jupan(p_, jx, jy, jw, -6, S34_L, S34_RD, years=6, months=0, tilt=.35)
+    jx, jy, jw, ja, jt = S34_JUP
+    def jf(p_):
+        mvi = moved_beads(jx, jy, jw, ja, (3, 0), (6, 0), jt)
+        an_j = jupan(p_, jx, jy, jw, ja, S34_L, S34_RD, years=6 if six else 3, months=0, tilt=jt, **(dict(hi=mvi["hi"]) if hi else {})) or {}
+        if hi: clack_at(p_, mvi)
+        if not six:          # the finger ready beside the beads at the jupan's right end, along the beam
+            bm = an_j.get("beam")
+            if bm: finger(p_, bm[1][0] + 10, bm[1][1], bm[1][0] - jw * .12, bm[1][1], 16)
+        return an_j
     arms = [dict(sh="near", hand=(jx + jw * .42, jy + 30), hr=r * .34, bend=.15), dict(sh="far", hand=(hx + 190, 1165), hr=r * .3, bend=-.25)]
     an_b = boy(boyp, hx, hy, r, -28, -14, spec, S34_L, S34_RD, legs="cross", bottom=3.4, arms=arms, jupan=jf, tilt=4, braid_side=1)
     B.face_fill(boyp, hx, hy, r, col="#fff0d8", k=.3)
@@ -1336,13 +1386,18 @@ def _s34_build(blaze=0, blink=None, mouth="shut"):
 
 def _s34_draw(c, f, st, S, name):
     """the door's tier3 -> tier4 ease (beats 3265-3277, the tier light .85 -> 1) under the boy's TWICE? mouth track"""
-    t = max(0.0, min(1.0, (light_val(st, "tier", f, .85) - .85) / .15))
+    t = max(0.0, min(1.0, (light_val(st, "tier", f, .85) - .85) / .15)) if f >= S34_PUSH else 0.0
     m = mouth_at(st, "boy", f) or "shut"
-    a = "a_" + m if "a_" + m in S else "a_shut"; b = "b_" + m if "b_" + m in S else "b_shut"
+    pre = "p_" if f < S34_PUSH else "a_"           # p_: three years on the jupan (before the push); a_/b_: six
+    a = pre + m if pre + m in S else (pre + "shut" if pre + "shut" in S else "a_shut"); b = "b_" + m if "b_" + m in S else "b_shut"
+    if S34_PUSH <= f < S34_PUSH + 6:       # (lead) A's hi= ring + clack on the three new beads for 6 f
+        a = a + "_hi" if a + "_hi" in S else a; b = b + "_hi" if b + "_hi" in S else b
     blend_draw(c, S, a, b, t)
 
 register(34, _s34_build, [("a_shut", dict(blaze=0))], draw=_s34_draw, deep_each=True,
-         jobs=[(dict(blaze=0, mouth=m), {"a_" + m: "full"}) for m in ("open", "mid", "shut")] +
+         jobs=[(dict(blaze=0, mouth=m, six=0), {"p_" + m: "full"}) for m in ("open", "shut")] +
+              [(dict(blaze=0, mouth=m), {"a_" + m: "full"}) for m in ("mid", "shut")] +
+              [(dict(blaze=0, mouth="mid", hi=True), {"a_mid_hi": "full"}), (dict(blaze=1, mouth="mid", hi=True), {"b_mid_hi": "full"})] +
               [(dict(blaze=1, mouth=m), {"b_" + m: "full"}) for m in ("mid", "shut")], median=38, drift=(0.0, -.15), deep=.03, neutral=1.0)
 
 
@@ -1452,12 +1507,9 @@ def flying_quilt(p, cx, cy, k, shape, L, rd):
     form(p, poly(lin), "#f1ede4", light=L, shade="#b8b4c0", core=.0, grad=.6, ink=9, R=60)
     m = B.quilt_cover(p, [(x, y) for x, y in o], L, rd, ink=10, R=min(w, h) * .4, seed=370 + shape)
     cm = m.full()
-    for u in np.linspace(.2, .8, 4):          # the stitch grid: lines across the flap, both ways
-        xs = cx - w / 2 + w * u
-        p.stroke([(xs, cy - h * .45), (xs + w * .02, cy + h * .45)], 4, 4, mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.7, clip=cm)
-    for v in (-.18, .18):
-        p.stroke([(cx - w * .48, cy + h * v + h * amp * math.sin(v * 5)), (cx + w * .48, cy + h * v - h * amp * math.sin(v * 5))], 4, 4,
-                 mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.7, clip=cm)
+    # (critic MIN-02) no grid: the bed quilt's own two quilting seams only (quilt_cover's motif and paint carry the rest)
+    for v in (-.12, .14):
+        p.stroke([(cx - w * .46, cy + h * v), (cx + w * .46, cy + h * v + h * amp)], 5, 4, mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.6, clip=cm)
     for u in (.33, .62):                    # the flap's folds: a dark trough and a lit crest
         xs = cx - w / 2 + w * u
         p.stroke([(xs, cy - h * .5), (xs + w * .05, cy + h * .5)], 26, 10, "#6a2008", alpha=.3, clip=cm, taper=(.3, .3), blur=8)
@@ -1504,7 +1556,7 @@ def _s37_build(state="fling", shape=0, blink=None):
                vig_col=(.04, .03, .05), bloom=(.75, .35, (1, .9, .68)))
     if state == "quilt":
         layers = [(back, dict(blur=2.0)), (q, {})]
-        return layers, Lp, q.a, dict(back=back, q=q), []
+        return layers, Lp, q.a, dict(back=back, q=q), [("q", .85)]      # (critic MIN-02) the painted persimmon kept: same orange as the bed
     layers = [(back, dict(blur=2.0)), (fig, {}), (boyp, {})]
     return layers, Lp, np.maximum(fig.a, boyp.a), dict(back=back, fig=fig, boy=boyp), [("fig", .75), ("boy", .8)]
 

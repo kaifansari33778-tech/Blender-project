@@ -7,7 +7,20 @@ light state) + figures painted from mountain_cast, the depthlight light pass and
 state, clamped: black point <= .05), each layer finished over the bg and cut to its own alpha, so the moves (the roll path, the stick's
 cartwheel, the jupan's fall) are placed per frame. A smooth toe on luminance (toe_curve) sets the deep neutral blacks. Drawings come
 from beats_full.json (drawing -> drawing_b at blend >= .5, latched); eased channels are read per frame; the camera is the beats' own
-(scenelib.camera). grade.SHOT_MOUNTAIN[shot] is None (baked here)."""
+(scenelib.camera). grade.SHOT_MOUNTAIN[shot] is None (baked here).
+
+LOCAL TIMING OVERRIDES (Critic review v1, lead 2026-12-11; beats_full.json is NOT edited - B and C work from it in parallel):
+  shot 1  (MAJ-01)  the old man's and the stick's channels are read 12 frames AHEAD (retimed()): the trip drawing lands on f50 (was 62),
+                    the stick's cartwheel flight is the same path, 12 frames earlier (f50-74).
+  shot 10 (MAJ-02)  the jupan's channels are read 19 frames ahead: the hand enters ~f952, the beads latch at THREE on f963 (was ~976);
+                    the count highlight + 2 clack ticks on f963-968; the pushing hand sits BESIDE the frame, never over the rods.
+  shot 6  (MAJ-03)  the cheek drain is a 2-step latch: half-drained on f553, fully drained on f559 (was one swap at 573); the cloud
+                    light is read 20 frames ahead (under way at 553, full ~560).
+  shot 60 (MAJ-05)  a push-in on the jupan for the last flick: 1.0 -> 1.75 over f5844-5852, held to f5878, out by f5892 (the jupan is
+                    ~65 % of the width); the moving bead (years units, lower bead 3) gets the highlight + ticks on f5861-5866; the thumb
+                    pushes from below, never over the bead.
+  shot 2  (MIN-04)  the fall is keyed here per frame (no hang): an accelerating plank fall onto the stone f87-112, a 2-frame squash at
+                    the contact (f112-113), a small settle, then lying across the stone (the beats' path channel is not used)."""
 import os, sys, math, json, hashlib, glob
 import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +57,19 @@ def _belled(fn):
 OLD = _belled(MC.old_man)
 _layer_v = "bell1" + MC._deep_src(_belled) + MC._deep_src(_make_flared)    # the layers' figures go through these: their edits re-bake
 VIL = _belled(MC.villager)
+
+def retimed(st, f, shifts):
+    """LOCAL TIMING OVERRIDE (see the header): a copy of st whose actors in `shifts` {actor: frames ahead} (and 'light' if given) are read
+    from the beats at f + shift, clamped inside the same shot. Returns (st2, g) with g the shifted frame of the first actor."""
+    f0, f1 = int(st.get("f0", 0)), int(st.get("f1", f + 1))
+    st2 = dict(st); st2["actors"] = dict(st.get("actors") or {}); g = f
+    for i, (aid, d) in enumerate(shifts.items()):
+        gg = max(f0, min(f1 - 1, f + d))
+        if i == 0: g = gg
+        s = tl_state(gg)
+        if aid == "light": st2["light"] = s.get("light")
+        else: st2["actors"][aid] = (s.get("actors") or {}).get(aid)
+    return st2, g
 
 _TLX = [None]
 def tl_state(f):
@@ -386,13 +412,14 @@ def s1_fg(stt):
 S1 = Shot(1, s1_bg, dict(old=s1_old, stick=s1_stick, fg=s1_fg), s1_L, dict(old=(False, False)), median=44, keep=dict(old=.55))
 
 def shot1(c, f, st):
-    trip = swap(st, "old", "trip_34FR_low", 62, f)
+    st, g = retimed(st, f, dict(old=12, stick=12))          # MAJ-01: the trip lands on f50
+    trip = swap(st, "old", "trip_34FR_low", 62, g)
     items = []
     if trip:
         items.append(("old", (True, False), dict(dy=ch(st, "old", "dy"), rot=8 * pop(st, "old"), scale=pop(st, "old"), about=(FIG1[0], FIG1[1] + 420))))
     else:
         items.append(("old", (False, False), dict(dy=ch(st, "old", "dy"))))
-    if swap(st, "stick", "cartwheel", 62, f):
+    if swap(st, "stick", "cartwheel", 62, g):
         t = ch(st, "stick", "arc", 0.0)
         x = lerp(HAND1[0], 1250, t); y = lerp(HAND1[1] - 60, -200, t) - 520 * t * (1 - t)
         items.append(("stick", 0, dict(dx=x - 540, dy=y - 700, rot=-28 + ch(st, "stick", "rot_add"), about=(540, 700))))
@@ -445,8 +472,20 @@ def shot2(c, f, st):
     items = []
     a = ch(st, "stick", "arc", 0.0)
     items.append(("stick", 0, dict(dx=lerp(-300, 520, a), dy=lerp(-40, -120, a) - 160 * a * (1 - a), rot=ch(st, "stick", "rot_add"), about=(540, 400))))
-    items.append(("old", 0, dict(dx=lerp(-120, 0, t), dy=lerp(-260, 0, t), rot=rot * .55, about=pivot)))
-    items.append(("stone", 0))
+    # MIN-04 (local override): an accelerating plank fall onto the stone, keyed per frame here, no hang. From the trip (pitched toward
+    # the lens, still in the air) he goes over like a plank about his feet: the head swings right and down onto the far side of the
+    # stone (head stays above the band), a 2-frame squash on contact, a small settle, then he lies across it.
+    u = clamp01((f - 87) / 25.0)                      # contact at f112
+    if f < 112:
+        ang = -22 + 104 * u * u; dy = lerp(-260, 0, u * u); dx = lerp(-60, -150, u)
+        kw = dict(dx=dx, dy=dy, rot=ang, about=pivot)
+    else:
+        e = f - 112
+        ang = 82 - 7 * math.exp(-e / 4.0) * math.sin(e * .9)        # the settle
+        kw = dict(dx=-150, dy=0, rot=ang, about=pivot)
+        if e < 2: kw.update(sx=1.08, sy=.9)
+    items.append(("old", 0, kw))
+    if f < 102: items.append(("stone", 0))                # once he is over it, the stone is behind him
     j = ch(st, "jupan", "path", 0.0)
     items.append(("jupan", 0, dict(dx=lerp(-60, 120, j), dy=lerp(-80, -40, j) - 120 * j * (1 - j), rot=ch(st, "jupan", "rot_add") * .3, about=(700, 760))))
     items.append(("fg", 0))
@@ -642,16 +681,23 @@ def s6_bg(): return pass_r("p6", cam6, "afternoon_warm")["img"]
 def s6_L():
     L = dict(pass_r("p6", cam6, "afternoon_warm")["L"]); L["vig"] = .2; return L
 def s6_old(stt):
-    white, = stt; p = Plane(); hx, hy, r = FIG6
-    OLD(p, hx, hy, r, yaw=22, pitch=-6, spec=HSPEC(eyes="wide" if white else "half", mouth="flat" if white else "o", lid=0.0, look=(-.1, -.1)), L=LF,
+    """white: 0 pink | 1 half-drained (the first latch, the eyes already wide) | 2 drained (MAJ-03: two hard steps, never a dissolve)"""
+    white, = stt; white = int(white); p = Plane(); hx, hy, r = FIG6; yaw, pitch = 22, -6
+    OLD(p, hx, hy, r, yaw=yaw, pitch=pitch, spec=HSPEC(eyes="wide" if white else "half", mouth="flat" if white else "o", lid=0.0, look=(-.1, -.1)), L=LF,
                rd=rd_to((hx, hy), pass_r("p6", cam6, "afternoon_warm")["sun"]), cheeks="drained" if white else "pink", clothes="outdoor",
                bottom=U.chest_up(hy, r), grass=True, brows="lifted" if white else "calm", arms=[])
+    if white == 1:                     # the cheek ovals at half strength over the drained head (same place and size as the cast's)
+        hm = rast(ellipse(hx, hy, r * .97, r * .97)).full()
+        for sg in (-1, 1):
+            x, y, z = MC.on_ball(hx, hy, r, sg * 42, -22, yaw, pitch)
+            if z > .2: p.flat(ellipse(x, y, r * .13 * z ** .7, r * .085), PAL["cheek_pink"], alpha=.42, clip=hm, blur=max(1, r * .012))
     return [p]
 
-S6 = Shot(6, s6_bg, dict(old=s6_old), s6_L, dict(old=(False,)), median=42, keep=dict(old=.55))
+S6 = Shot(6, s6_bg, dict(old=s6_old), s6_L, dict(old=(0,)), median=42, keep=dict(old=.55))
 
 def shot6(c, f, st):
-    items = [("old", (swap(st, "old", "close_white_34FR", 573, f),))]        # latched swap, no dissolve
+    st, g = retimed(st, f, dict(light=20))                    # MAJ-03: the cloud light under way at 553
+    items = [("old", (2 if f >= 559 else 1 if f >= 553 else 0,))]        # two hard latches (553 half, 559 full), no dissolve
     def after(c):
         k = light_ch(st, "cloud", 0.0)
         wash(c, (.62, .7, .86), .42 * k)
@@ -687,13 +733,28 @@ def cam10(): return MC.Pass.cam("SHADOW_CLOSE", cy=1300)
 FIG10 = (540, 600, 260)
 JUP10 = (540, 980, 440)
 
-def jup_push(x, y, w, yrs, hr=56):
+def jup_push(x, y, w, yrs, hr=56, gap=.7):
     """where a thumb pushes the next years bead up to the beam (the jupan's own geometry, ang 0: rod 1, under the next bead)"""
     bt = w * .05; pc = (w - 2 * bt) / 5; bh = pc * .94 * .5; pitch = bh * 1.14; bmt = bh * .55
     hgt = 7 * pitch + bmt + 2 * bt; beam1 = -hgt / 2 + bt + 2 * pitch + bmt
     k = int(min(3, max(0, math.floor(yrs)))); fk = yrs - math.floor(yrs)
-    v = beam1 + pitch * (k + 1.5 - fk) + bh * .5 + hr * .7
+    v = beam1 + pitch * (k + 1.5 - fk) + bh * .5 + hr * gap
     return (x - w / 2 + bt + pc * 1.5, y + v)
+
+def jupan_hi(p, x, y, w, L, rd, yrs, months, hi):
+    """the jupan with the count highlight (MAJ-05): the ring round the moved bead(s) and 2 clack ticks just above them at the beam"""
+    a = MC.jupan(p, x, y, w, 0, L, rd, state=dict(years=yrs, months=months, second=0), hi=hi)
+    if hi:
+        rod, b = hi[0]; bx = a["beads"][rod * 5 + b][0]
+        MC.bead_clack(p, bx + w * .09, a["beam"][0][1] - w * .035, max(18, w * .07))
+    return a
+
+def jup_side(x, y, w, yrs, hr=56):
+    """the counting hand BESIDE the frame (MAJ-05: never over the rods), at the height of the bead being pushed up"""
+    bt = w * .05; pc = (w - 2 * bt) / 5; bh = pc * .94 * .5; pitch = bh * 1.14; bmt = bh * .55
+    hgt = 7 * pitch + bmt + 2 * bt; beam1 = -hgt / 2 + bt + 2 * pitch + bmt
+    k = int(min(3, max(0, math.floor(yrs)))); fk = yrs - math.floor(yrs)
+    return (x - w / 2 - hr * .8, y + beam1 + pitch * (k + 1.5 - fk))
 
 def s10_bg():
     """the shadowed sky is one flat blue: a gentle top-down gradient (deeper at the top) breaks it"""
@@ -704,24 +765,25 @@ def s10_L():
     L = dict(pass_r("p10", cam10, "afternoon_shadow", hill_shadow=1.0)["L"]); L["vig"] = .24
     L["haze"] = list(L.get("haze", [])); return L
 def s10_old(stt):
-    yrs, = stt; p = Plane(); hx, hy, r = FIG10; x, y, w = JUP10
+    yrs, hi = stt; p = Plane(); hx, hy, r = FIG10; x, y, w = JUP10
     Lq = (-.3, -.2, .9)
     OLD(p, hx, hy, r, yaw=-24, pitch=-18, spec=HSPEC(eyes="half", mouth="flat", lid=0.0, look=(0, .8)), L=Lq, rd=(.2, -1),
                cheeks="drained", health="shaken", clothes="outdoor", bottom=U.chest_up(hy, r), sash_jupan=False, brows="sad",
-               jupan=lambda p_: MC.jupan(p_, x, y, w, 0, Lq, (.2, -1), state=dict(years=yrs, months=0, second=0)),
-               arms=[dict(sh="left", hand=(jup_push(x, y, w, yrs) if 0 < yrs < 3 else (x - w * .53, y + 20)), hr=56, bend=.25),
+               jupan=lambda p_: jupan_hi(p_, x, y, w, Lq, (.2, -1), yrs, 0, [(1, 1), (1, 2), (1, 3)] if hi else None),
+               arms=[dict(sh="left", hand=(jup_side(x, y, w, yrs) if 0 < yrs < 3 else (x - w * .53, y + 20)), hr=56, bend=.25),
                      dict(sh="right", hand=(x + w * .53, y + 20), hr=56, bend=-.25)])
     p.multiply(poly([(-40, 1150), (W + 40, 1110), (W + 40, H + 40), (-40, H + 40)]), (.26, .3, .46), alpha=1.0, blur=70)   # his jacket in the hill's cool shadow
     return [p]
 def s10_hand(stt):
     p = Plane(); MC.ball(p, stt[0], stt[1], 54, (-.3, -.2, .9), (.2, -1)); return [p]
 
-S10 = Shot(10, s10_bg, dict(old=s10_old, hand=s10_hand), s10_L, dict(old=(0,)), median=38, keep=dict(old=.5))
+S10 = Shot(10, s10_bg, dict(old=s10_old, hand=s10_hand), s10_L, dict(old=(0, False)), median=38, keep=dict(old=.5))
 
 def shot10(c, f, st):
+    st, g = retimed(st, f, dict(jupan=19))                    # MAJ-02: the beads latch at three on f963
     b = clamp01(mix_of(st, "jupan", "y3"))
     yrs = round(b * 3 * 4) / 4.0
-    items = [("old", (yrs,), dict(dy=ch(st, "old", "dy")))]
+    items = [("old", (yrs, yrs >= 3 and 963 <= f < 969), dict(dy=ch(st, "old", "dy")))]
     frame(c, st, S10, items)
 
 # ====================================================================== SHOT 11: FOOT_HIGH. The hill's long shadow slides over him.
@@ -963,14 +1025,14 @@ def s60_old(stt):
                arms=[dict(sh="far", hand=(hx - 200, hy + 560), hr=48, front=False)])
     return [p]
 def s60_jupan(stt):
-    yrs, = stt; x, y, w = JUP60; p = Plane()
-    MC.jupan(p, x, y, w, 0, LF, s60_rd(), state=dict(years=yrs, months=10, second=0))
+    yrs, hi = stt; x, y, w = JUP60; p = Plane()
+    jupan_hi(p, x, y, w, LF, s60_rd(), yrs, 10, [(1, 3)] if hi else None)
     MC.sleeve(p, (FIG60[0] + 150, FIG60[1] + 330), (x + w * .5, y + 30), LF, s60_rd(), 50, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"])
     return [p]
 def s60_hand(stt):
     p = Plane(); MC.sleeve(p, (FIG60[0] + 120, FIG60[1] + 300), (stt[0], stt[1]), LF, s60_rd(), 48, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"]); return [p]
 
-S60 = Shot(60, s60_bg, dict(old=s60_old, jupan=s60_jupan, hand=s60_hand), s60_L, dict(old=0, jupan=(2,)), median=44, keep=dict(old=.55))
+S60 = Shot(60, s60_bg, dict(old=s60_old, jupan=s60_jupan, hand=s60_hand), s60_L, dict(old=0, jupan=(2, False)), median=44, keep=dict(old=.55))
 
 def shot60(c, f, st):
     lift = ch(st, "old", "lift", 0.0)
@@ -978,15 +1040,25 @@ def shot60(c, f, st):
     yrs = 2 + round(b * 4) / 4.0
     ly = -60 * lift
     x, y, w = JUP60
-    hx, hy_ = jup_push(x, y, w, yrs, hr=48)                 # the thumb under the bead it pushes up to the beam (the redrawn jupan)
+    hx, hy_ = jup_push(x, y, w, yrs, hr=48, gap=1.15)       # the thumb from BELOW the bead it pushes up, never over it (MAJ-05)
     items = [("old", 0, dict(dy=ch(st, "old", "dy"))),
-             ("jupan", (yrs,), dict(dy=ly + ch(st, "old", "dy") * .5)),
+             ("jupan", (yrs, 5861 <= f < 5867), dict(dy=ly + ch(st, "old", "dy") * .5)),
              ("hand", (int(hx), int(hy_)), dict(dy=ly))]
     def after(c):
         s = pass_r("p60", cam1, "sunrise", cairn=True)["sun"]
         glow_add(c, s[0], s[1], 600, (1, .8, .52), .18 * light_ch(st, "warm", 0.0))
         wash(c, (1.0, .93, .84), .25 * light_ch(st, "warm", 0.0))
-    frame(c, st, S60, items, after)
+    # MAJ-05 push-in on the jupan for the last flick: 1.75x about the jupan, in over 5844-5852, held, out by 5892
+    k = 0.0
+    if 5844 <= f < 5852: k = U.ease_io((f - 5844) / 8.0)
+    elif 5852 <= f < 5878: k = 1.0
+    elif 5878 <= f < 5892: k = 1 - U.ease_io((f - 5878) / 14.0)
+    s = 1 + .75 * k
+    if s > 1.0005:
+        c.save(); c.translate(x, y - 40 * k); c.scale(s, s); c.translate(-x, -y)
+        frame(c, st, S60, items, after); c.restore()
+    else:
+        frame(c, st, S60, items, after)
 
 
 SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5, 6: shot6, 9: shot9, 10: shot10, 11: shot11,
