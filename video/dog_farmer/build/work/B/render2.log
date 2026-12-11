@@ -47,3 +47,136 @@ Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf"
 00:46:06 part 867-995: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
 00:46:06 part 667-794: 127/127 frames, 108.7 ms/frame (shot 93.6, grade 0.0, caption 1.8, pipe+encode wait 13.2), eta 0 s
 00:46:10 part 667-794: done, 127 frames in 18.1 s (142.4 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p00667_00794.mp4
+00:46:48 part 867-995: 128/128 frames, 324.6 ms/frame (shot 317.4, grade 0.0, caption 1.4, pipe+encode wait 5.7), eta 0 s
+00:46:50 part 867-995: done, 128 frames in 44.3 s (346.2 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p00867_00995.mp4
+00:46:51 run: all parts finished in 59 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:46:51 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:46:51 part 1192-1251: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:46:51 part 1192-1251: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:46:51 part 1192-1251: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:46:51 part 1192-1251: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1192-1251: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:46:51 part 1192-1251: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:46:51 part 1251-1338: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:46:51 part 1251-1338: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:46:51 part 1251-1338: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:46:51 part 1251-1338: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:46:51 part 1251-1338: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:46:51 part 1251-1338: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:46:56 part 1192-1251: 59/59 frames, 87.7 ms/frame (shot 64.4, grade 0.0, caption 1.1, pipe+encode wait 21.9), eta 0 s
+00:46:57 part 1251-1338: 87/87 frames, 62.4 ms/frame (shot 44.5, grade 0.0, caption 1.2, pipe+encode wait 16.5), eta 0 s
+00:47:01 part 1251-1338: done, 87 frames in 9.7 s (111.0 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p01251_01338.mp4
+00:47:02 part 1192-1251: done, 59 frames in 10.8 s (183.8 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p01192_01251.mp4
+00:47:02 run: all parts finished in 12 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:47:02 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:47:03 part 1458-1562: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:47:03 part 1458-1562: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:47:03 part 1458-1562: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:47:03 part 1458-1562: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:47:03 part 1458-1562: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:47:03 part 1458-1562: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:47:07 part 1458-1562: 104/104 frames, 40.6 ms/frame (shot 22.4, grade 0.0, caption 1.5, pipe+encode wait 16.5), eta 0 s
+00:47:10 part 1458-1562: done, 104 frames in 6.5 s (62.6 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p01458_01562.mp4
+00:47:10 run: all parts finished in 7 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:47:10 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:47:10 part 2001-2112: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:47:10 part 2001-2112: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:47:10 part 2001-2112: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:47:10 part 2001-2112: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:47:10 part 2001-2112: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:47:10 part 2001-2112: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:47:14 part 2001-2112: 111/111 frames, 33.6 ms/frame (shot 18.4, grade 0.0, caption 1.1, pipe+encode wait 13.9), eta 0 s
+00:47:16 part 2001-2112: done, 111 frames in 5.5 s (49.7 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p02001_02112.mp4
+00:47:16 run: all parts finished in 6 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:47:16 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:47:17 part 2218-2360: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:47:17 part 2218-2360: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:47:17 part 2218-2360: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:47:17 part 2218-2360: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:47:17 part 2218-2360: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:47:17 part 2218-2360: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:47:23 part 2218-2360: 142/142 frames, 41.7 ms/frame (shot 25.9, grade 0.0, caption 1.7, pipe+encode wait 13.9), eta 0 s
+00:47:24 part 2218-2360: done, 142 frames in 7.6 s (53.4 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p02218_02360.mp4
+00:47:24 run: all parts finished in 8 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:47:24 run: PASS: every part rendered
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+Fontconfig warning: "/usr/share/fontconfig/conf.avail/05-reset-dirs-sample.conf", line 6: unknown element "reset-dirs"
+00:47:25 part 3207-3332: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:47:25 part 3207-3332: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:47:25 part 3207-3332: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:47:25 part 3207-3332: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3207-3332: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:47:25 part 3207-3332: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:47:25 part 3068-3207: shot list: /home/user/Blender-project/video/dog_farmer/shotlist_full.json; beats: /home/user/Blender-project/video/dog_farmer/beats_full.json; end card end from 5516
+00:47:25 part 3068-3207: shots_A: 11 shots ['1', '16', '17', '18', '19', '2', '3', '4', '5', '52', '6']
+00:47:25 part 3068-3207: shots_B: 20 shots [10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 28, 29, 30, 31, 32, 33, 34, 7, 8, 9]
+00:47:25 part 3068-3207: shots_C: 21 shots [24, 25, 26, 27, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 24 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 25 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 26 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 27 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 35 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 49 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 50 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: WARNING shot 51 also defined in an earlier file; shots_C_yard wins
+00:47:25 part 3068-3207: shots_C_yard: 8 shots [24, 25, 26, 27, 35, 49, 50, 51]
+00:47:25 part 3068-3207: shot end (end card, from frame 5516): no shot function, using the standard end card (scenelib.end_card)
+00:47:34 part 3207-3332: 125/125 frames, 69.8 ms/frame (shot 38.5, grade 0.0, caption 1.9, pipe+encode wait 29.4), eta 0 s
+00:47:35 part 3068-3207: 139/139 frames, 69.9 ms/frame (shot 37.3, grade 0.0, caption 2.2, pipe+encode wait 30.2), eta 0 s
+00:47:38 part 3068-3207: done, 139 frames in 12.9 s (92.7 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p03068_03207.mp4
+00:47:38 part 3207-3332: done, 125 frames in 13.4 s (107.4 ms/frame) -> /home/user/Blender-project/video/dog_farmer/build/out/parts/p03207_03332.mp4
+00:47:39 run: all parts finished in 14 s -> /home/user/Blender-project/video/dog_farmer/build/out/parts
+00:47:39 run: PASS: every part rendered
