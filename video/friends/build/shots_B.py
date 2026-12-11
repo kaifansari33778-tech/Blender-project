@@ -480,7 +480,7 @@ register(17, _s17_build, [("a", {}), ("a_k", dict(blink=True)), ("t", dict(tap=T
 # night black-blue with soft flakes; the phone's top edge low right; ONE plain bubble "I'm not okay" eases up from the phone to rest at
 # (680, 560). The camera does not move. The band 1290-1440 holds the dark night and his dark jacket (red OKAY 1609-1674).
 # ============================================================================================================================
-S18_HEAD = (420, 720, 165); S18_PH = (735, 1060, 120); S18_BUB = (690, 560, 420)
+S18_HEAD = (380, 760, 228); S18_PH = (790, 1110, 130); S18_BUB = (782, 838, 350)   # face close (lead): r 228; the bubble rests by the phone
 S18_L = (.2, .85, .5); S18_RD = (.6, .8, 0)
 def _s18_build(blink=None, part="all"):
     lens = SH.cam("FACE_GLOW")
@@ -491,7 +491,7 @@ def _s18_build(blink=None, part="all"):
     hx, hy, r = S18_HEAD; px, py, pw = S18_PH
     fig = Plane(); fig.ink_k = 1.0
     sp = spec(eyes="half", look=(.35, .9), mouth="flat", brows="sad", lid=.93 if blink else .55)
-    arm = dict(sh="near", hand=(px - pw * .1, py + pw * .7), hr=r * .32, bend=-.2, hold=lambda p_, h_: FC.phone(p_, px, py, pw, ang=-10, L=S18_L, rd=S18_RD, face="up", glow=1.0))
+    arm = dict(sh="near", hand=(px - pw * .1, py + pw * .42), hr=r * .3, bend=-.2, hold=lambda p_, h_: FC.phone(p_, px, py, pw, ang=-10, L=S18_L, rd=S18_RD, face="up", glow=1.0))
     an = MAXF(fig, hx, hy, r, 24, -6, sp, S18_L, S18_RD, 18, hood=True, arms=[arm], bottom=9.0)
     phone_glow_face(fig, hx, hy, r, k=.55)
     # everything above the face's middle falls into the dark (lit only from below)
@@ -501,7 +501,8 @@ def _s18_build(blink=None, part="all"):
     yy_ = np.arange(H, dtype=np.float32)[:, None]
     dn = np.clip((yy_ - 1020) / 260.0, 0, 1) * np.ones((1, W), np.float32)
     ph_ = np.exp(-(((np.arange(W, dtype=np.float32)[None, :] - px) / 260.0) ** 2 + ((yy_ - py) / 220.0) ** 2))
-    kd = (.94 * dn * (1 - .45 * ph_))[..., None]
+    ph_ = ph_ * np.clip((1250 - yy_) / 80.0, 0, 1)      # the phone's warmth on the jacket stops above the band (the red OKAY field)
+    kd = (.96 * dn * (1 - .45 * ph_))[..., None]
     fig.rgb[:] = fig.rgb * (1 - kd) + fig.a[..., None] * kd * np.float32([.035, .045, .08]) * 1.6
     Lp["glow"].append((px, py - pw * .6, pw * 1.6, (.62, .76, 1.0), .55))
     _log("box", px - pw * .5, py - pw, px + pw * .5, py + pw)
@@ -901,6 +902,9 @@ register(15, _s15_build, [("a", {}), ("s", dict(door=1.0)), ("x", dict(door=1.0,
 # the other end. 936: Max heaves a step (cheeks puffed, effort ticks); 939: Theo's hand regrips higher
 # ============================================================================================================================
 SW = B.Stairwell()
+S10_CAM = dict(pitch=10, yaw=20)     # lower pitch, turned: the landing sits right of Max's head, clear of the sofa
+S10_STEPS = 8                        # a short flight: the landing is in the frame
+S10_BOBA = (-.45, .3)                # BOBA on the landing: world x, metres behind the top nosing
 S10_L = (-.2, -.7, .7); S10_RD = (.8, -.5, 0)
 def sofa(p, pts, L, rd, col="#b8863a"):
     a, b_, c_, d_ = pts
@@ -911,17 +915,22 @@ def sofa(p, pts, L, rd, col="#b8863a"):
     return m
 
 def _s10_build(heave=False, regrip=False, blink=None):
-    cm = dict(B.Stairwell.CAMS["STAIRS_LOW"]); lens = SW.cam("STAIRS_LOW")
-    back, front, Lp, res = set_render(SW, lens, "warm", focus=lens.depth(cm["head"]), k=.8)
+    cm = dict(B.Stairwell.CAMS["STAIRS_LOW"]); cm.update(S10_CAM)
+    lens = SW.frame(cm["head"], cm["xy"], cm["r"], cm["yaw"], cm["pitch"], cm["f"])
+    back, front, Lp, res = set_render(SW, lens, "warm", focus=lens.depth(cm["head"]), k=.8, n=S10_STEPS)
     fig = Plane(); fig.ink_k = 1.1
-    # BOBA on the landing, small, the pot plant in his arms, looking back down
-    bx, by, br = 230, 330, 74
-    SIXF("boba", fig, bx, by, br, 20, 14, spec(eyes="open", mouth="smile", look=(.3, .6)), S10_L, S10_RD, 10, pose="carry",
-         holds=(FC.prop_hold("pot_plant", -br * .9, br * .2, br * 1.6), None), prop=False, legs="stand", ground=by + br * 6.6)
+    # BOBA standing ON the landing (lead: not floating in front of the wall): a short flight of S10_STEPS, his feet on the landing
+    # boards behind the top nosing, projected through the shot lens; a contact shadow under his shoes on the back plate
+    top = S10_STEPS * B.Stairwell.STEP_H; zt = 1.0 + S10_STEPS * B.Stairwell.STEP_D
+    PB = (S10_BOBA[0], top + 6.6 * .16, zt + S10_BOBA[1])
+    bx, by, br = SW.head_at(lens, PB); gx, gy = lens.pt((S10_BOBA[0], top, zt + S10_BOBA[1]))
+    back.add(ellipse(gx, gy + br * .05, br * 1.5, br * .32), "#2a1810", alpha=.55, blur=br * .2)
+    SIXF("boba", fig, bx, by, br, 32, 10, spec(eyes="open", mouth="smile", look=(-.5, .6)), S10_L, S10_RD, 10, pose="carry",
+         holds=(FC.prop_hold("pot_plant", -br * .9, br * .2, br * 1.6), None), prop=False, legs="stand", ground=gy)
     hx, hy = cm["xy"]; r = cm["r"]
     if heave: hy -= 4
     # the sofa's centre line from his near shoulder up the stair to the top edge; half width .62 r
-    P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([1060.0, -200.0])
+    P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([900.0, -200.0])
     dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]]) * r * .95
     lo = P0 - nv - dv * r * .5          # the underside near him (his hands push up on it)
     h1 = tuple(lo + dv * r * .15 - nv * .05); h2 = tuple(lo + dv * r * .95 - nv * .05)

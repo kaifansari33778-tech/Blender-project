@@ -1027,11 +1027,11 @@ class Stairwell(Set):
     MAX_HEAD = (0.0, 1.62, 1.05)       # Max at the foot, the sofa end on his shoulder
     CAMS = dict(STAIRS_LOW=dict(head=(0.0, 1.62, 1.05), xy=(520, 760), r=145, yaw=8, pitch=22, f=1150.0))
     TOD = ("warm",)
-    def build(self, tod="warm", seed=0):
+    def build(self, tod="warm", seed=0, n=13):
+        """n: the number of steps to the landing (shot 10 uses a short flight of 8 so the landing, and BOBA on it, are in the frame)"""
         w = QWorld(amb=(.36, .3, .28))
         x0, x1 = -.62, .62
         w.quad((-1, 0, -2), (2, 0, 0), (0, 0, 3.0), tiles(400, 600, 3, 4, "#8a7a6a", "#6a5a4a", seed + 1))
-        n = 13
         for i in range(n):          # each step: a tread (wood) and a riser (painted)
             z0 = 1.0 + i * self.STEP_D; y0 = i * self.STEP_H
             w.quad((x0, y0 + self.STEP_H, z0), (x1 - x0, 0, 0), (0, -self.STEP_H, 0), solid(300, 50, "#d8c8b0", .06, seed + i), ink=2.0)

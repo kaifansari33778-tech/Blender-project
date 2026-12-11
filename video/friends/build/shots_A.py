@@ -117,7 +117,7 @@ class Shot:
             self._prm = KP.json("prm%s" % self.n, mk, self.src, repr(self.ref), self.median)
         return self._prm
     def bg(self):
-        def mk(): return toe_curve(FC.finish(self.raw_bg(), self.L_of(), self.prm(), self.occl(), self.chroma), self.toe)
+        def mk(): return U.neutral_darks(toe_curve(FC.finish(self.raw_bg(), self.L_of(), self.prm(), self.occl(), self.chroma), self.toe), .22, .9)
         return KP.kept("s%s_bg" % self.n, mk, self.src, self.prm(), repr(self.toe))
     def layer(self, nm, stt):
         def mk():
@@ -127,7 +127,7 @@ class Shot:
             for p in pls: a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
             fin = FC.finish(img, self.L_of(), self.prm(), self.occl(), self.chroma)
             if nm in self.keep: fin = FC.keep_mix(fin, img, a, keep=self.keep[nm], prm=self.prm())
-            fin = toe_curve(fin, self.toe)
+            fin = U.neutral_darks(toe_curve(fin, self.toe), .22, .9)     # dog_farmer: tinted floors fail; every dark goes to its own grey
             return FC.sprite_of(fin, np.clip(a * 1.01, 0, 1))
         return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
                        repr(self.keep.get(nm)), repr(self.toe), _layer_v)
@@ -563,10 +563,14 @@ GYM3 = (640, 600, 145)
 SELF3 = (300, 560, 98)
 ROPE3 = [(-60, 930), (200, 880), (470, 840), (760, 820), (1140, 800)]
 
-def willow_shade(p, y0=900, k=.5):
+def willow_shade(p, y0=900, k=.6):
     """the willow's cool shade across the chests (the caption field under LET GO: luma under 90)"""
     yy = np.arange(H, dtype=np.float32)[:, None]; t = np.clip((yy - y0) / 300.0, 0, 1) * k
     p.rgb *= (1 - t[..., None] * (1 - np.array((.38, .5, .62), np.float32)))
+    # leaf dapple: cool sky light through the willow, soft blobs, so the dark legs and aprons are never one flat field
+    n = cv2.resize(np.random.default_rng(31).random((24, 14)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    n = (cv2.GaussianBlur(n, (0, 0), 30) - .5) * 4 * np.clip((yy - y0) / 300.0, 0, 1)
+    p.rgb = np.maximum(p.rgb + (p.a * n)[..., None] * np.array((.035, .05, .07), np.float32), 0)
 
 def selfie3(stt):
     pl = plLF(); p = Plane(); hx, hy, r = SELF3; rd = rd_to((hx, hy), pl["sun"])
