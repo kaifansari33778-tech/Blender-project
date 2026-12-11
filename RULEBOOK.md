@@ -983,3 +983,14 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Keep continuity props (the collar) across a cut even when the next shot is drawn by another artist.
 - Check the caption band through the shot camera, push included, on every frame; gags belong above y 1280.
 - The cast owner's later edits to the cast change its hash and invalidate other artists' bakes: freeze the cast once two artists are rendering, or make only pure additions.
+
+## old_mountain (2026-12-11) - lessons
+- No cross-dissolves between poses, ever: latch swaps only. Every sheet script runs a ghost scan (large changed area at one partial alpha) as well as the pop scan. Entrances (a figure arriving at a door) are latches too: door drawings, then the figure whole.
+- A running prop (the jupan) must be tested at 270x480 at its real on-screen size before anyone renders. Hands sit BESIDE the prop; one finger enters from the side; the changed bead gets a 6-frame glow ring plus clack ticks (jupan(hi=...)). The final flick gets its own push-in (prop 60%+ of width).
+- When a shared prop is redrawn (new aspect ratio), every artist re-checks its boxes against faces and the caption band, then re-renders --force.
+- Key gags land 0-3 frames BEFORE the stressed vowel, not after the caption. Check the beats' keys against words.json before rendering; overrides go in the shot file, not beats_full.json, when artists work in parallel.
+- A montage payoff needs the hero big (face 30%+), a new angle per shot, and a readable change within 0-3 frames of each repeated word. A small boy in front of a tiny hero kills the payoff.
+- "Lying on his back" from above: straight legs, soles to camera, arms flat, a pressed-grass dent and contact shadow, blades flying on contact. Bent splayed knees read as a squat.
+- White captions on white cloth: shade the band (luma under 90 behind the text), measured on real frames at the push.
+- Edge black rows come from fitting the black level to the camera area; lift the darks in each shot's own shade colour on the finished frame.
+- Continuity of costume: no prop the character never owns (the straw hat).
