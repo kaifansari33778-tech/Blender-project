@@ -299,13 +299,13 @@ def dust_puff(c, x, y, k, s=60, col=(.78, .64, .46)):
 CAM1 = "KEN_IN_LOW"; TOD1 = "dusk_violet"
 CAM1Z = zcam(CAM1, 1.45, 544, -20)    # pushed in: the gate, step and lamp above him, the farmer chest-up
 FARM1 = (770, 1050, 200)
-DOG1 = dict(x=240, y=1170, s=160, yaw=-140, pitch=6)
+DOG1 = dict(x=240, y=1170, s=160, yaw=-128, pitch=6)
 HAND1 = (500, 760)
 STACK1 = (1000, 1790, 420)
 
 def s1_dog_draw(p, ears="normal", eyes="open", tail=0.0, an=False):
     return DC.dog(p, DOG1["x"], DOG1["y"], DOG1["s"], yaw=DOG1["yaw"], pitch=DOG1["pitch"], L=LF, rd=(.45, -1), body="fed15", collar="strip",
-                  pose="lie", head_yaw=-38, head_pitch=-4, ears=ears, eyes=eyes, look=(.5, -.4), tail="ground", wag=tail * .35, pips="flat")
+                  pose="lie", head_yaw=-62, head_pitch=-4, ears=ears, eyes=eyes, look=(.5, -.4), tail="ground", wag=tail * .35, pips="flat")
 
 def s1_anch():
     def mk():
@@ -433,7 +433,7 @@ def shot2(c, f, st):
 # ====================================================================== SHOT 3: SNAP_PROFILE. BIT.
 CAM3 = "SNAP_PROFILE"; TOD3 = "dusk_violet"
 DOG3 = dict(x=430, y=770, s=210)
-FARM3 = (830, 1075, 195)
+FARM3 = (830, 1010, 195)
 BITE3 = (545, 850)          # the clamp: the ball hand in the jaws, near the frame centre
 HR3 = 78
 JAW3 = .3
@@ -474,7 +474,8 @@ def s3_farmer(stt):
     p = Plane(); hx, hy, r = FARM3
     DC.farmer(p, hx, hy, r, -30, 6, HSPEC(mouth="open", eyes="wide", lid=0.0, look=(-.85, -.25)), LF, (.5, -1), scarf="torn",
               bottom=chest_up(hy, r), hunch=.2, brows="up", sleeves="down",
-              arms=[dict(sh="near", hand=BITE3, hr=HR3, bend=-.22, front=True)])
+              arms=[dict(sh="near", hand=BITE3, hr=HR3, bend=-.22, front=True),
+                    dict(sh="far", hand=(hx + 40, hy + 360), hr=HR3 * .95, bend=.35, front=True)])   # the other hand flies to his chest
     return [p]
 
 def s3_dog(stt):
@@ -550,8 +551,8 @@ def shot4(c, f, st):
 
 
 # ====================================================================== SHOT 5: the hand insert. The neat oval of dents; G1 he blows on it.
-HAND5 = (500, 660, 175)
-FACE5 = (720, 1080, 200)
+HAND5 = (370, 950, 165)     # close insert: the arm in frame is under ~1.6 head heights
+FACE5 = (750, 1000, 190)
 
 def s5_bg():
     img = yard(CAM4, TOD4)["img"]
@@ -576,7 +577,7 @@ def s5_hand(stt):
     tooth dents across the back of the hand, two deeper marks below it, the skin pinked round them"""
     p = Plane(); x, y, r = HAND5
     # the sleeve runs to a smaller hand inside the big one, so the big ball overlaps the cuff (the hand comes out of the sleeve)
-    DC.sleeve(p, (40, 2080), (x, y - r * .1), LF, (.6, -1), r * .62, ink=14, w=r * .66, bend=.08, rim=RIM, col=PAL["farmer_shirt"],
+    DC.sleeve(p, (-90, 1500), (x, y - r * .1), LF, (.6, -1), r * .62, ink=14, w=r * .66, bend=.08, rim=RIM, col=PAL["farmer_shirt"],
               shade=PAL["farmer_shirt_sh"])
     DC.ball(p, x, y, r, LF, (.6, -1), ink=14)
     m = rast(ellipse(x, y, r, r * .97)).full()
@@ -599,7 +600,7 @@ def s5_hand(stt):
         p.ink(e, 2, INK_W, alpha=.55)
     return [p]
 
-S5 = Shot(5, s5_bg, dict(face=s5_face, hand=s5_hand), s5_L, dict(face="look", hand=0), median=42, keep=dict(face=.6, hand=.5), toe=(.52, 7.0, .026))
+S5 = Shot(5, s5_bg, dict(face=s5_face, hand=s5_hand), s5_L, dict(face="look", hand=0), median=42, keep=dict(face=.6, hand=.5), toe=(.58, 8.5, .022))
 
 def shot5(c, f, st):
     d = on_screen(st, "farmer", "hand_insert_34FL")
@@ -664,7 +665,7 @@ DOGX = 300
 DOG16 = dict(x=DOGX - 50, y=1060, s=110)
 DOG17 = dict(x=DOGX - 40, y=1080, s=104)
 DOG18 = dict(x=DOGX - 80, y=1150, s=104)
-BOWL16 = (420, 1590, 350)
+BOWL16 = (360, 1100, 320)      # the lick-and-skid gag sits above the caption band
 CRATE = (440, 1540, 380)
 
 def ev_bg(tod): return yard(CAM16, tod)["img"]
@@ -697,8 +698,8 @@ def s16_dog(stt):
     d, blinked = stt
     p = Plane()
     if d == "lick":
-        DC.dog(p, BOWL16[0] - 20, BOWL16[1] - 170, 110, yaw=-55, pitch=10, L=LF, rd=(.3, -1), body="fed0", pose="eat", mouth="lick", eyes="closed", ears="forward",
-               pips="raised", tail="up", wag=.5)
+        DC.dog(p, BOWL16[0] - 120, BOWL16[1] - 200, 122, yaw=-30, pitch=10, L=LF, rd=(.3, -1), body="fed0", pose="chin", collar="strip", head_yaw=-20,
+               head_pitch=-15, mouth="lick", jaw=.35, tongue=True, eyes="closed", ears="forward", pips="raised", tail="up", wag=.5)
     else:
         vy, cu = SPIN[d]
         DC.dog(p, DOG16["x"], DOG16["y"], DOG16["s"], yaw=vy, pitch=8, L=LF, rd=(.3, -1), body="fed0", pose="stand", curve=cu, mouth="joy", jaw=.5,
@@ -709,9 +710,9 @@ def s16_dog(stt):
 def s16_farmer(stt):
     blinked = stt
     p = Plane(); hx, hy, r = FARM16
-    DC.farmer(p, hx, hy, r, -26, 10, HSPEC(mouth="smile", eyes="closed" if blinked else "open", look=(-.6, .35)), LF, (-.4, -1), scarf="torn",
-              bottom=chest_up(hy, r), hunch=.35, brows="soft",
-              arms=[dict(sh="near", hand=(hx - 300, hy + 470), hr=64, bend=-.25), dict(sh="far", hand=(hx + 90, hy + 720), hr=64, bend=.1, front=False)])
+    DC.farmer(p, hx, hy, r, -26, 10, HSPEC(mouth="smile", eyes="closed" if blinked else "open", lid=0.0, look=(-.6, .35)), LF, (-.4, -1), scarf="torn",
+              bottom=chest_up(hy, r), hunch=.35, brows="up",
+              arms=[dict(sh="near", hand=(hx - 230, hy + 560), hr=64, bend=-.25), dict(sh="far", hand=(hx + 90, hy + 720), hr=64, bend=.1, front=False)])
     return [p]
 
 S16 = Shot(16, s16_bg, dict(props=s16_props, bowl=s16_bowl, dog=s16_dog, farmer=s16_farmer), s16_L,
@@ -821,10 +822,18 @@ def shot18(c, f, st):
 
 
 # ====================================================================== SHOT 19: FLOOR_BOWL. Every last bite; the NOSE-PUSH.
-CAM19 = "FLOOR_BOWL"; TOD19 = "dusk_violet"
-BOWL19 = (600, 985, 300)
-DOG19 = dict(x=330, y=760, s=150)
-FARM19 = (860, 330, 120)
+CAM19 = zcam("FLOOR_BOWL", 1.2, 540, -300); TOD19 = "dusk_violet"   # the floor (and the bowl) a little higher: above the caption band
+DOG19 = dict(x=310, y=950, s=195)       # ONE dog lying behind the bowl (as in 52): head (dog() anchors the HEAD) over the rim, collar at the neck
+FARM19 = (870, 960, 180)                # chest-up beyond the bowl, the napkin on his forearm
+BOWL19 = (590, 1110, 420)
+
+def s19_dog_draw(p, mode="lick0", eyes_up=False):
+    kw = dict(yaw=-30, pitch=10, L=LF, rd=(.5, -1), body="fed15", pose="chin", collar="strip", head_yaw=-20, head_pitch=-15, tail="up", wag=.4)
+    if mode in ("lick0", "lick1"):
+        return DC.dog(p, DOG19["x"], DOG19["y"], DOG19["s"], mouth="lick", jaw=.2 if mode == "lick1" else .35, tongue=True, eyes="half", lid=.25,
+                      ears="forward", pips="flat", look=(.7, .6), **kw)
+    return DC.dog(p, DOG19["x"], DOG19["y"], DOG19["s"], mouth="closed", eyes="up" if eyes_up else "open", lid=.1, ears="normal", pips="up",
+                  look=(.7, -1) if eyes_up else (.7, .5), **kw)
 
 def s19_bg(): return yard(CAM19, TOD19)["img"]
 def s19_L():
@@ -832,33 +841,28 @@ def s19_L():
 
 def s19_bowl(stt):
     p = Plane(); x, y, w = BOWL19
-    DC.contact(p, x, y + w * .3, w * .55, 24, alpha=.75, blur=10)
+    DC.contact(p, x, y + w * .3, w * .55, 26, alpha=.75, blur=10)
     DC.bowl(p, x, y, w, el=.42, state="empty", L=LF, rd=(.3, -1))
     return [p]
 
 def s19_dog(stt):
     mode, eyes_up = stt
-    p = Plane()
-    if mode in ("lick0", "lick1"):
-        DC.dog(p, DOG19["x"] + 40, DOG19["y"] + 60, DOG19["s"], yaw=-50, pitch=16, L=LF, rd=(.4, -1), body="fed15", pose="eat", mouth="lick",
-               jaw=.25 if mode == "lick1" else .4, tongue=True, eyes="half", lid=.2, ears="forward", pips="flat", look=(.4, .7), tail="up")
-    else:   # the nose-push, then the eyes up to him
-        DC.dog(p, DOG19["x"] + 70, DOG19["y"] + 50, DOG19["s"], yaw=-50, pitch=16, L=LF, rd=(.4, -1), body="fed15", pose="push", mouth="closed",
-               eyes="up" if eyes_up else "open", lid=.1, ears="normal", pips="up", look=(.7, -1) if eyes_up else (.4, .6), tail="up")
+    p = Plane(); s19_dog_draw(p, mode, eyes_up); coat_sheen(p, seed=19)
     return [p]
 
 def s19_farmer(stt):
     falter, blinked = stt
     p = Plane(); hx, hy, r = FARM19
-    spec = HSPEC(mouth="flat" if falter else "smile", eyes="closed" if blinked else "open", lid=.25, look=(-.6, .8))
+    spec = HSPEC(mouth="flat" if falter else "smile", eyes="closed" if blinked else "open", lid=.25, look=(-.7, .8))
     def basin_hold(q_, h):
-        DC.basin(q_, h[0] + 20, h[1] - 10, 200, lift=0.0, tilt=10, L=LF, rd=(-.3, -1))
-    DC.farmer(p, hx, hy, r, -30, 26, spec, LF, (-.4, -1), scarf="napkin", bottom=3.9, legs="kneel", ground=hy + r * 6.6, hunch=.4, brows="worried" if falter else "soft",
-              arms=[dict(sh="near", hand=(hx - 120, hy + 560), hr=44, bend=-.2, napkin=True, napkin_at=.5),
-                    dict(sh="far", hand=(hx + 130, hy + 330), hr=44, bend=.2, hold=basin_hold)])
+        DC.basin(q_, h[0] + 24, h[1] - 14, 250, lift=0.0, tilt=10, L=LF, rd=(-.3, -1))
+    DC.farmer(p, hx, hy, r, -34, 22, spec, LF, (-.4, -1), scarf="napkin", bottom=chest_up(hy, r), hunch=.35,
+              brows="worried" if falter else "soft",
+              arms=[dict(sh="near", hand=(hx - 190, hy + 560), hr=60, bend=-.35, napkin=True, napkin_at=.5),
+                    dict(sh="far", hand=(hx + 120, hy - 60), hr=64, bend=.25, hold=basin_hold)])
     return [p]
 
-S19 = Shot(19, s19_bg, dict(bowl=s19_bowl, dog=s19_dog, farmer=s19_farmer), s19_L, dict(bowl=0, dog=("lick0", False), farmer=(False, False)),
+S19 = Shot(19, s19_bg, dict(bowl=s19_bowl, farmer=s19_farmer, dog=s19_dog), s19_L, dict(bowl=0, dog=("lick0", False), farmer=(False, False)),
            median=40, keep=dict(dog=.84, farmer=.6), toe=(.42, 5.0, .03))
 
 def shot19(c, f, st):
@@ -869,8 +873,8 @@ def shot19(c, f, st):
     else:
         chew = ch(st, "dog", "chew", 0.0); mode = "lick1" if (chew % 1.0) >= .5 else "lick0"; eu = False
     fd = on_screen(st, "farmer", "knee_face_corner_34L")
-    items = [("bowl", 0, dict(dx=push)), ("dog", (mode, eu), dict(dx=push * .8, dy=ch(st, "dog", "dy", 0.0), scale=pop(st, "dog"), about=(DOG19["x"], 1100))),
-             ("farmer", ("falter" in fd, blink(st, "farmer")), dict(dy=ch(st, "farmer", "dy", 0.0)))]
+    items = [("bowl", 0, dict(dx=push)), ("farmer", ("falter" in fd, blink(st, "farmer")), dict(dy=ch(st, "farmer", "dy", 0.0))),
+             ("dog", (mode, eu), dict(dx=push * .8, dy=ch(st, "dog", "dy", 0.0), scale=pop(st, "dog"), about=(DOG19["x"], DOG19["y"] + 200)))]
     frame(c, st, S19, items)
 
 
