@@ -85,10 +85,11 @@ def grain(p, box, seed=0, n=160, dark="#3a2418", light="#d8b080"):
                  alpha=r_.uniform(.25, .55), clip=cl, taper=(.2, .4))
     p.multiply(ellipse((x0 + x1) / 2, y1, (x1 - x0) * .7, (y1 - y0) * .55), "#2a2030", alpha=.45, blur=120, clip=cl)
 
-def sky_bands(bg, y1=620, n_cl=7):
+def sky_bands(bg, y1=620, n_cl=7, step=85):
     """moonlit sky: banded haze, lighter toward the hills, thin cloud strokes - never one flat field (a mottle there reads as blobs)"""
-    for i, yy in enumerate(range(-60, y1, 85)):                            # moonlit sky: banded haze, lighter toward the hills, never one flat field
-        bg.add(poly([(-60, yy), (1140, yy), (1140, yy + 85), (-60, yy + 85)]), (.22 + i * .02, .26 + i * .025, .46 + i * .03), alpha=.25 + i * .04, blur=30)
+    for i, yy in enumerate(range(-60, y1, step)):                            # moonlit sky: banded haze, lighter toward the hills, never one flat field
+        j_ = i * step / 85
+        bg.add(poly([(-60, yy), (1140, yy), (1140, yy + step), (-60, yy + step)]), (.22 + j_ * .02, .26 + j_ * .025, .46 + j_ * .03), alpha=.25 + j_ * .04, blur=step * .35)
     for j in range(n_cl):                                                      # thin moonlit cloud strokes across the top
         y_ = 60 + j * 70 + (j % 2) * 25; x_ = -100 + (j * 233) % 700
         bg.stroke([(x_, y_), (x_ + 380, y_ - 14), (x_ + 760, y_ + 6)], 26, 10, "#6c78a8", alpha=.45, blur=10)       # moonlit sky haze: the plate is flat black up there
@@ -138,7 +139,7 @@ def s24_build(pose="covered"):
     dp = Plane(); pr = Plane(); fp = Plane()
     inspect = pose == "inspect"
     hx, hy, r_ = 600, 560, 205                       # chest-up: the head ~38 % of the width, the vest runs off the bottom
-    bx, by, bw = 520, 1130, 360                      # the bowl with the one bone, big, lower-middle, above the caption band
+    bx, by, bw = 520, 1030, 360                      # the bowl with the one bone, big, lower-middle, above the caption band (the push ends at 1.07)
     if pose == "covered":
         bx_, by_ = bx, by + 6
         def hold_basin(q, h): pass
@@ -155,6 +156,7 @@ def s24_build(pose="covered"):
            eyes="half" if inspect else "open", pips="one" if inspect else "flat", look=(.8, .3), tail="ground")
     top = DC.crate(pr, bx, by + 70, 640, h=900, el=.12, L=LF, rd=(.5, -1))["top"]
     grain(pr, (int(bx - 330), int(top[1] + 60), int(bx + 330), 1940), seed=241)
+    band_shadow(pr, 1180, 1520, .6)                  # the crate front under the caption goes cool and dark: the red BONE needs a dark field
     DC.cloth(pr, bx, top[1] - 4, 560, el=.12, L=LF, rd=(.5, -1))
     DC.contact(pr, bx, by + bw * .3, bw * .6, 20, alpha=.7, blur=10)
     DC.bowl(pr, bx, by, bw, el=.36, state="bone", L=LF, rd=(.5, -1))
@@ -164,7 +166,7 @@ def s24_build(pose="covered"):
     layers = [(bg, {}), (fp, {}), (dp, {}), (pr, {})]
     return layers, Lof(r, .35, extra=(MOON,)), occl(dp, fp, pr), np.maximum(dp.a, fp.a)
 
-def _s24(): return ystates("z24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift", v=3)
+def _s24(): return ystates("z24", s24_build, {"covered": dict(), "lift": dict(pose="lift"), "inspect": dict(pose="inspect")}, "lift", v=4)
 
 def shot24(c, f, st):
     S = _s24()
@@ -233,9 +235,9 @@ def s27_build(pose="snap"):
     floor_detail(bg, 360, 27, n=2400, k=1.0); band_shadow(bg, 1150, 1700, .45)
     fp = Plane(); dp = Plane(); hp = Plane()
     snap = pose == "snap"
-    hx, hy, r_ = 770, 500, 220                       # chest-up, the whole head inside the safe box (cap top ~ y 235)
+    hx, hy, r_ = 770, 560, 220                       # chest-up; cap top ~ y 296, still >= 210 at the shot's 1.13 push about cy 860
     sp = HS(eyes="wide" if snap else "open", lid=0 if snap else .3, mouth="o" if snap else "flat", look=(-.7, .7))
-    sky_bands(bg, 340, 4)
+    sky_bands(bg, 420, 6, step=40)
     if snap:
         gx, gy, ds = 560, 1000, 200                  # the bite point near frame centre; the dog big from the lower left
         dx, dy = gx + .59 * ds - 235 / 200 * ds, gy - .59 * ds - 74 / 200 * ds
@@ -245,7 +247,7 @@ def s27_build(pose="snap"):
         DC.dog(dp, dx, dy, ds, rd=rdir(dx, dy, lamp), body="fed15", **kw)
         DC.ball(hp, gx, gy, 66, LF, (.3, -1))        # his hand caught between the jaws, over the dark of the mouth
         hp.multiply(ellipse(gx - 10, gy - 44, 70, 22), (.25, .2, .25), alpha=.6, blur=6)   # the upper teeth's shadow on it
-        DC.bone(hp, 860, 1220, 200, 58, L=LF, rd=(.3, -1))                 # tumbling out of the hand
+        DC.bone(hp, 900, 1110, 200, 58, L=LF, rd=(.3, -1))                 # tumbling out of the hand, above the caption band
         layers = [(bg, dict(blur=1.5)), (fp, {}), (dp, {}), (hp, {})]
     else:
         DC.dog(dp, 250, 1120, 150, yaw=-40, pitch=10, L=LF, rd=rdir(250, 1080, lamp), body="fed15", pose="guard", ears="back",
@@ -257,7 +259,7 @@ def s27_build(pose="snap"):
         layers = [(bg, dict(blur=1.5)), (dp, {}), (hp, {}), (fp, {})]
     return layers, Lof(r, .7, dark=True), occl(fp, dp), np.maximum(dp.a, fp.a)
 
-def _s27(): return ystates("z27", s27_build, {"snap": dict(), "back": dict(pose="back")}, "snap", v=3)
+def _s27(): return ystates("z27", s27_build, {"snap": dict(), "back": dict(pose="back")}, "snap", v=4)
 
 def shot27(c, f, st):
     S = _s27()
@@ -338,7 +340,7 @@ def s50_build(pose="look"):
     sp = HS(eyes="open", lid=.5 if not down else .62, mouth="flat", look=(-.8, .1) if not down else (-.3, 1))
     DC.farmer(fp, hx, hy, r_, -24 if not down else -14, 4 if not down else 24, sp, LF, rdir(hx, hy, lamp), scarf="bandage",
               bottom=6.8, hunch=.35, brows="worried",
-              arms=[dict(sh="left", hand=(470, 1130), hr=78, bend=.3, bandage=True), dict(sh="right", hand=(690, 1190), hr=74, bend=-.3)])
+              arms=[dict(sh="left", hand=(470, 1060), hr=78, bend=.3, bandage=True), dict(sh="right", hand=(690, 1110), hr=74, bend=-.3)])
     fp.multiply(ellipse(hx, 1980, 520, 560), (.25, .24, .34), alpha=.75, blur=160, clip=fp.a)   # his lap falls into the step's shadow
     for k_ in range(9):                                              # the vest's knit folds where he slumps
         y_ = 1350 + k_ * 62; fp.stroke([(hx - 230 + (k_ % 3) * 30, y_), (hx, y_ + 26), (hx + 230 - (k_ % 2) * 40, y_ - 8)], 10, 4, "#2a1c14", alpha=.25, clip=fp.a, blur=6)
@@ -346,7 +348,7 @@ def s50_build(pose="look"):
     layers = [(bg, dict(blur=2.5)), (fp, {})]
     return layers, Lof(r, .7), occl(fp), fp.a
 
-def _s50(): return ystates("z50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look", v=3)
+def _s50(): return ystates("z50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look", v=4)
 
 def shot50(c, f, st):
     S = _s50()

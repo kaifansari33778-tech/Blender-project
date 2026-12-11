@@ -1,5 +1,5 @@
 """ymulti.py out.jpg 'fn:kw' ... - several yard drawings through the finish in ONE process, half-size tiles + gate numbers"""
-import sys, os, time, traceback
+import sys, os, os, time, traceback
 B = "/home/user/Blender-project/video/dog_farmer/build"; sys.path.insert(0, B); out = os.path.abspath(sys.argv[1]); os.chdir(B)
 import numpy as np, cv2
 import shots_C_yard as S, cast_C as C
@@ -9,7 +9,7 @@ for a in sys.argv[2:]:
     fn, kw = a.split(":", 1); t = time.time()
     try:
         ly, L, oc = getattr(S, fn)(**eval("dict(%s)" % kw))[:3]
-        img, prm = C.finish(ly, L, S.NG, occl=oc)
+        img, prm = C.finish(ly, L, getattr(S, os.environ.get("YG", "NG")), occl=oc)
         bk = np.clip(np.percentile(img.reshape(-1, 3)[::7], 2, axis=0) - .045, 0, .45); img = np.clip((img - bk) / (1 - bk), 0, 1)
         u8 = (img * 255).astype(np.uint8); g, fm = flat_gate(u8, True); y = u8 @ np.array([.299, .587, .114])
         print(a, "flat %.2f%%" % g, "p.5 %.1f" % np.percentile(y, .5), "chp2", np.percentile(u8.reshape(-1, 3), 2, axis=0).round(1), "mean %.1f" % y.mean(), "%.0fs" % (time.time() - t), flush=True)
