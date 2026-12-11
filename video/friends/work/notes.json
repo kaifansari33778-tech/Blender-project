@@ -1,0 +1,154 @@
+{
+ "sections": [
+  [
+   "Hook: the rope, they let go",
+   1,
+   2
+  ],
+  [
+   "Who Max was",
+   3,
+   5
+  ],
+  [
+   "The fall: job, apartment, the message",
+   6,
+   8
+  ],
+  [
+   "The silence: read, a heart, soon",
+   9,
+   12
+  ],
+  [
+   "Theo",
+   13,
+   16
+  ],
+  [
+   "Back on his feet: the group chat wakes up",
+   17,
+   19
+  ],
+  [
+   "The lesson",
+   20,
+   25
+  ],
+  [
+   "The question",
+   26,
+   27
+  ],
+  [
+   "Call to action (end card)",
+   28,
+   28
+  ]
+ ],
+ "asked": [
+  [
+   "let go (they let go)",
+   [
+    11,
+    12
+   ]
+  ],
+  [
+   "one by one",
+   [
+    13,
+    14,
+    15
+   ]
+  ],
+  [
+   "heart (One sent a heart)",
+   [
+    80
+   ]
+  ],
+  [
+   "Soon never came",
+   [
+    89,
+    90,
+    91
+   ]
+  ],
+  [
+   "Theo (Except for Theo)",
+   [
+    94
+   ]
+  ],
+  [
+   "Theo (Theo drove him)",
+   [
+    125
+   ]
+  ],
+  [
+   "you owe me",
+   [
+    137,
+    138,
+    139
+   ]
+  ],
+  [
+   "woke up",
+   [
+    154,
+    155
+   ]
+  ],
+  [
+   "called Theo",
+   [
+    163,
+    164
+   ]
+  ],
+  [
+   "let go (won't let go)",
+   [
+    208,
+    209
+   ]
+  ]
+ ],
+ "red_why": {
+  "11": "LET GO (with GO): the hook, the friends drop the rope; back it with the dark gap below the climber or a night sky",
+  "12": "see LET",
+  "69": "I'M NOT OKAY (BIG line): Max's message; the phone screen behind must be dark-mode or the room dark, not a white chat bubble",
+  "89": "SOON (SOON NEVER CAME): the irony of the empty chat; dark phone or night window",
+  "178": "REAL: the lesson's punch; cool or dark field",
+  "207": "WON'T LET GO (BIG line): Theo's hand holding the rope, bookend of LET GO; dark gap or night sky behind"
+ },
+ "gap_note": "Over 0.9 s only the lead's beats: after 'one by one.', 'I'm not okay.', 'Soon never came.' (about 1.1 s), 'Bro, party Saturday?' (1.0 s) and the breath before 'Your good days' (about 0.95 s); each has a picture on it.",
+ "caption_note": "Every caption word is one spoken word. Counts in digits (caption rule 7): 7 FRIENDS, 4 A.M. (points kept, as the lead asked), 2 PEOPLE, 3 MONTHS, 10 FRIENDS; 'one' stays a word everywhere (pronoun or idiom: ONE BY ONE, THE ONE WHO, ONE SENT A HEART). If the lead wants SEVEN / TWO / THREE spelled out, change work/captions_src.txt and rerun work/build.py; nothing else moves. Groups are 2-3 words except BRO (alone: BRO PARTY SATURDAY? measures 802 px, over the 800 limit, and is never shrunk), and TO THE GROUP CHAT and AND A SPARE KEY (4: a preposition or article is never split from its noun). LET GO is one red term (two red words in one phrase). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.",
+ "voice": [
+  "- Voice **v2 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched (83.722 s); decoded once to work/voice_48k.wav (48 kHz mono). work/narration_v1.wav is the same voice with no inserts (83.950 s); every word time was made on v1 and carried to v2 through the exact insert table (work/v1to2.py: 0 samples lag at 11 points).",
+  "- Raw recording: mono 44.1 kHz mp3, -15.0 LUFS (as two-channel), true peak -0.3 dBTP, loudness range 3.6 LU; pause floor -85 to -95 dB: no noise reduction. No click at the end.",
+  "- Chain (work/clean_chain.txt, work/loud.py): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +5.5 dB, limiter -3 dB -> clean.wav; head trim 47 ms; ten room-tone inserts (work/tighten.py, work/inserts.json) -> tight.wav; slow levelling (dynaudnorm 300 ms frames, 7-frame window, max gain x4) and a slow 3:1 compressor from -22 dB (attack 300 ms, release 2 s), both to keep the loudness range under 3 LU with the long beats; +8 dB, limiter -3.2 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear**. No speed change. Cross-correlation tight.wav vs narration.wav: 0 samples lag.",
+  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -1.7 dBTP, loudness range 2.8 LU** (ffmpeg ebur128; loudnorm reads -13.99 / -1.67 / 2.70). Room tone in the beats -91 to -93 dB after the levelling.",
+  "- No pause was shortened and nothing was cut. Each join is a 10 ms crossfade into a repeated 60 ms of room tone from the quietest point of that same pause (-87 to -105 dB before the gain), placed before any breath and at least 30 ms before the next sound. Targets are WORD gaps (word end to next word start, lesson 34), measured on v1; the gap table shows them after the word ends were re-measured on v2 (within 30 ms). The lead's five beats were taken at the lead's lengths; the Memer's meme_plan.md section 7 asked for eight: P1-P4 and P6 taken (P6 at 0.95 s word gap), P5 (came. 0.90) and P7 (Saturday? 0.90) replaced by the lead's longer beats, P8 (Theo. 1.20) replaced by the lead's 'short breath' (0.95)."
+ ],
+ "method": [
+  "- Text = the approved script (28 sentences, 227 words). Both small.en transcripts of v1 (with and without a prompt) match it word for word except '4am' for '4 a.m.'; neither skipped 23.7-29.9 s (the rough file's gap): 'He sent one message to the group chat: I'm not okay. Two people read it and said nothing. One sent a heart.' is aligned like every other line.",
+  "- All 41 pauses of 0.17 s or more were named by transcribing the clip on each side (work/edges.py, lesson 31; work/named_pauses.txt); all agree with the script.",
+  "- Chunked forced alignment (small.en, find_alignment) between the 41 named pauses (work/chunks_auto.py, work/fa.py); chunk-first words at the end of the silent run, or on the voicing after a breath (nine breaths: The, He, The, the, He, Theo, Find, You, and 'The one who came').",
+  "- Front-cut test on every word 2-227 (work/frontstep.py, step_a.json): 61 words moved 10-130 ms later. Back-cut test (new, work/backcut.py, step_b.json, step_b2.json: the clip ending at the start must not hold the word): 5 words moved 20-40 ms earlier.",
+  "- Closure scan (work/closures.py), novelty scan (work/latecheck.py), and a new quiet-run scan (work/quietscan.py: a pause under -40 dB that ends after a word's start). The aligner on this voice put many words on the previous word's tail across short pauses and closures, up to 290 ms early ('Soon | never', 'interview, | and', 'later, | Max'); the front-cut test passed several of them (lesson 33). Every word was then read on 1.6 s spectrogram strips of the whole file (work/specs/rev0-5.png) plus 30 zoomed sheets: 57 starts set by hand (work/hand.json, work/mkmanual.py).",
+  "- Times carried v1 -> v2 by the insert table; word ends re-measured on v2 (fix_ends.py, end_trim.py).",
+  "- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early."
+ ],
+ "listen": [
+  "- The ten inserted pauses (join table), most of all the three 1.1 s beats after 'one by one.', 'I'm not okay.' and 'Soon never came.', the 1.0 s after 'Bro, party Saturday?', and the 0.95 s inside the quoted 'woke up. / Bro, party Saturday?' (the Memer's P6: a beat or a stumble?). Each is room tone.",
+  "- Any click or thump at the ten joins (10 ms crossfades).",
+  "- The slow levelling (dynaudnorm + slow compressor, added to keep the loudness range under 3 LU): any pumping, or the room noise rising in the long beats?",
+  "- Breaths before 'The one who came', 'He sent', 'The rest wrote', 'the one they', 'He showed up', 'Theo drove', 'Find the one', 'You need one': they are in the recording; too loud after the gain?",
+  "- Sibilance on 'Seven', 'slipped', 'sent', 'Soon', 'suddenly', 'Saturday', 'safe', 'stories' after the de-esser and two compressors: harsh or lisping?"
+ ]
+}

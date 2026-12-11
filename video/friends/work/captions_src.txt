@@ -1,4 +1,5 @@
 # friends captions: 2-3 word groups (lead), one phrase per line, '*' = red word, '^' = line enlarged 1.5x.
+# 'BRO' stands alone: 'BRO PARTY SATURDAY?' measures 802 px (limit 800); never shrink (rule 10).
 # Counts in digits (caption rule 7): 7, 4 A.M., 2, 3, 10. "one" stays a word (pronoun / idiom). 4 A.M. keeps its points (lead).
 7 FRIENDS
 HELD THE ROPE
@@ -36,7 +37,7 @@ A HEART
 THE REST WROTE
 LET'S CATCH UP
 SOON BRO
-^*SOON NEVER CAME
+*SOON NEVER CAME
 EXCEPT FOR THEO
 THE QUIET ONE
 THE ONE THEY
@@ -60,7 +61,8 @@ ON HIS FEET
 AND SUDDENLY
 THE GROUP CHAT
 WOKE UP
-BRO PARTY SATURDAY?
+BRO
+PARTY SATURDAY?
 MAX JUST SMILED
 AND CALLED THEO
 YOUR GOOD DAYS

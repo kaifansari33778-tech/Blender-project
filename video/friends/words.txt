@@ -1,0 +1,229 @@
+Friends narration.wav (v2 (locked 2026-12-11: recorded pauses kept, no cuts; ten room-tone inserts: the lead's beats after 'one by one.', 'I'm not okay.', 'Soon never came.' (1.10 s word gaps), after 'Bro, party Saturday?' (1.00) and the breath before 'Your good days' (0.95); the Memer's picture pauses after 'go,' (0.70), 'bill.' (0.78), '4 a.m.' (0.70), 'bro.' (0.90), 'woke up.' (0.95)))  |  227 words  |  87.450 s  |  5247 frames at 60 fps
+no.  sent  frame   start    end     word            caption        how timed
+  1  s1       0    0.000   0.435  Seven           7              acoustic onset (end of the silent run)
+  2  s1      25    0.435   0.890  friends         FRIENDS        set by hand on the spectrogram
+  3  s1      52    0.890   1.180  held            HELD           front-cut test (first clean clip - 10 ms), onset refined
+  4  s1      70    1.180   1.360  the             THE            forced alignment (small.en, chunked)
+  5  s1      81    1.360   1.800  rope.           ROPE           forced alignment (small.en, chunked)
+  6  s2     132    2.223   2.323  The             THE            acoustic onset (end of the silent run)
+  7  s2     138    2.323   2.583  moment          MOMENT         forced alignment (small.en, chunked)
+  8  s2     154    2.583   2.903  Max             MAX            forced alignment (small.en, chunked)
+  9  s2     173    2.903   3.490  slipped,        SLIPPED        forced alignment (small.en, chunked)
+ 10  s2     223    3.740   3.840  they            THEY           acoustic onset (end of the silent run)
+ 11  s2     229    3.840   4.105  let             LET            forced alignment (small.en, chunked)
+ 12  s2     245    4.105   4.480  go,             GO             aligner, then moved to the acoustic onset after a dip (+85 ms)
+ 13  s2     312    5.210   5.670  one             ONE            acoustic onset (end of the silent run)
+ 14  s2     339    5.670   5.820  by              BY             set by hand on the spectrogram
+ 15  s2     348    5.820   6.190  one.            ONE            front-cut test (first clean clip - 10 ms), onset refined
+ 16  s3     439    7.328   7.642  Max             MAX            acoustic onset (end of the silent run)
+ 17  s3     458    7.642   7.798  was             WAS            set by hand on the spectrogram CHECK IN ROUGH REEL
+ 18  s3     467    7.798   7.948  the             THE            front-cut test (first clean clip - 10 ms), onset refined
+ 19  s3     476    7.948   8.148  one             ONE            forced alignment (small.en, chunked)
+ 20  s3     488    8.148   8.507  who             WHO            forced alignment (small.en, chunked)
+ 21  s3     509    8.507   8.999  always          ALWAYS         set by hand on the spectrogram
+ 22  s3     539    8.999   9.148  paid            PAID           set by hand on the spectrogram
+ 23  s3     548    9.148   9.348  the             THE            forced alignment (small.en, chunked)
+ 24  s3     560    9.348   9.740  bill.           BILL           forced alignment (small.en, chunked)
+ 25  s4     632   10.552  10.612  The             THE            acoustic onset (end of the silent run)
+ 26  s4     636   10.612  10.752  one             ONE            forced alignment (small.en, chunked)
+ 27  s4     644   10.752  10.971  who             WHO            forced alignment (small.en, chunked)
+ 28  s4     657   10.971  11.227  picked          PICKED         aligner, then moved to the acoustic onset after a dip (+39 ms)
+ 29  s4     673   11.227  11.342  you             YOU            front-cut test (first clean clip - 10 ms), onset refined
+ 30  s4     680   11.342  11.512  up              UP             set by hand on the spectrogram
+ 31  s4     690   11.512  11.672  at              AT             forced alignment (small.en, chunked)
+ 32  s4     699   11.672  12.022  4               4              forced alignment (small.en, chunked)
+ 33  s4     720   12.022  12.400  a.m.            A.M.           front-cut test (first clean clip - 10 ms), onset refined CHECK IN ROUGH REEL
+ 34  s5     786   13.113  13.193  The             THE            set by hand on the spectrogram
+ 35  s5     791   13.193  13.353  one             ONE            forced alignment (small.en, chunked)
+ 36  s5     800   13.353  13.546  who             WHO            forced alignment (small.en, chunked)
+ 37  s5     812   13.546  13.763  came            CAME           aligner, then moved to the acoustic onset after a dip (+33 ms)
+ 38  s5     825   13.763  13.933  to              TO             set by hand on the spectrogram
+ 39  s5     840   14.008  14.303  every           EVERY          set by hand on the spectrogram
+ 40  s5     857   14.303  14.970  birthday,       BIRTHDAY       front-cut test (first clean clip - 10 ms), onset refined
+ 41  s5     914   15.256  15.496  every           EVERY          acoustic onset (end of the silent run)
+ 42  s5     929   15.496  16.090  move,           MOVE           forced alignment (small.en, chunked)
+ 43  s5     982   16.379  16.589  every           EVERY          acoustic onset (end of the silent run)
+ 44  s5     994   16.589  17.260  heartbreak.     HEARTBREAK     front-cut test (first clean clip - 10 ms), onset refined
+ 45  s6    1080   18.010  18.553  Then,           THEN           acoustic onset (end of the silent run)
+ 46  s6    1112   18.553  18.750  one             ONE            set by hand on the spectrogram
+ 47  s6    1124   18.750  19.380  winter,         WINTER         forced alignment (small.en, chunked)
+ 48  s6    1176   19.618  19.908  Max             MAX            acoustic onset (end of the silent run)
+ 49  s6    1194   19.908  20.248  lost            LOST           set by hand on the spectrogram
+ 50  s6    1214   20.248  20.431  his             HIS            front-cut test (first clean clip - 10 ms), onset refined
+ 51  s6    1225   20.431  20.860  job.            JOB            aligner, then moved to the acoustic onset after a dip (+33 ms)
+ 52  s7    1283   21.394  21.494  A               A              acoustic onset (end of the silent run)
+ 53  s7    1289   21.494  21.664  month           MONTH          forced alignment (small.en, chunked)
+ 54  s7    1299   21.664  22.160  later,          LATER          front-cut test (first clean clip - 10 ms), onset refined
+ 55  s7    1340   22.357  22.437  he              HE             acoustic onset (end of the silent run)
+ 56  s7    1345   22.437  22.713  lost            LOST           forced alignment (small.en, chunked)
+ 57  s7    1362   22.713  22.867  his             HIS            set by hand on the spectrogram CHECK IN ROUGH REEL
+ 58  s7    1371   22.867  23.430  apartment.      APARTMENT      front-cut test (first clean clip - 10 ms), onset refined
+ 59  s8    1439   23.993  24.092  He              HE             set by hand on the spectrogram
+ 60  s8    1445   24.092  24.302  sent            SENT           front-cut test (first clean clip - 10 ms), onset refined
+ 61  s8    1457   24.302  24.672  one             ONE            forced alignment (small.en, chunked)
+ 62  s8    1479   24.672  25.042  message         MESSAGE        front-cut test (first clean clip - 10 ms), onset refined CHECK IN ROUGH REEL
+ 63  s8    1502   25.042  25.282  to              TO             forced alignment (small.en, chunked)
+ 64  s8    1516   25.282  25.415  the             THE            set by hand on the spectrogram
+ 65  s8    1524   25.415  25.643  group           GROUP          aligner, then moved to the acoustic onset after a dip (+13 ms)
+ 66  s8    1538   25.643  25.970  chat:           CHAT           aligner, then moved to the acoustic onset after a dip (+61 ms)
+ 67  s8    1592   26.543  26.723  I'm             I'M            acoustic onset (end of the silent run)
+ 68  s8    1602   26.723  26.903  not             NOT            forced alignment (small.en, chunked)
+ 69  s8    1613   26.903  27.510  okay.           OKAY           forced alignment (small.en, chunked)
+ 70  s9    1717   28.638  28.850  Two             2              acoustic onset (end of the silent run)
+ 71  s9    1730   28.850  29.208  people          PEOPLE         aligner, then moved to the acoustic onset after a dip (+52 ms)
+ 72  s9    1752   29.208  29.358  read            READ           front-cut test (first clean clip - 10 ms), onset refined
+ 73  s9    1761   29.358  29.608  it              IT             forced alignment (small.en, chunked)
+ 74  s9    1781   29.696  29.818  and             AND            set by hand on the spectrogram
+ 75  s9    1788   29.818  29.998  said            SAID           forced alignment (small.en, chunked)
+ 76  s9    1799   29.998  30.490  nothing.        NOTHING        forced alignment (small.en, chunked)
+ 77  s10   1855   30.938  31.248  One             ONE            acoustic onset (end of the silent run)
+ 78  s10   1874   31.248  31.478  sent            SENT           front-cut test (first clean clip - 10 ms), onset refined
+ 79  s10   1888   31.478  31.601  a               A              forced alignment (small.en, chunked)
+ 80  s10   1895   31.601  31.960  heart.          HEART          set by hand on the spectrogram
+ 81  s11   1946   32.451  32.534  The             THE            set by hand on the spectrogram
+ 82  s11   1951   32.534  32.804  rest            REST           forced alignment (small.en, chunked)
+ 83  s11   1967   32.804  33.114  wrote,          WROTE          set by hand on the spectrogram
+ 84  s11   2009   33.496  33.696  let's           LET'S          acoustic onset (end of the silent run)
+ 85  s11   2021   33.696  33.886  catch           CATCH          forced alignment (small.en, chunked)
+ 86  s11   2032   33.886  34.036  up              UP             front-cut test (first clean clip - 10 ms), onset refined
+ 87  s11   2041   34.036  34.351  soon,           SOON           forced alignment (small.en, chunked)
+ 88  s11   2060   34.351  34.650  bro.            BRO            set by hand on the spectrogram
+ 89  s12   2133   35.566  36.116  Soon            SOON           acoustic onset (end of the silent run)
+ 90  s12   2170   36.187  36.522  never           NEVER          set by hand on the spectrogram
+ 91  s12   2190   36.522  36.880  came.           CAME           set by hand on the spectrogram
+ 92  s13   2279   38.002  38.322  Except          EXCEPT         acoustic onset (end of the silent run)
+ 93  s13   2298   38.322  38.492  for             FOR            aligner, then moved to the acoustic onset after a dip (+60 ms)
+ 94  s13   2309   38.492  39.030  Theo,           THEO           set by hand on the spectrogram
+ 95  s13   2361   39.362  39.464  the             THE            acoustic onset (end of the silent run)
+ 96  s13   2367   39.464  39.792  quiet           QUIET          aligner, then moved to the acoustic onset after a dip (+22 ms)
+ 97  s13   2387   39.792  40.100  one,            ONE            front-cut test (first clean clip - 10 ms), onset refined
+ 98  s13   2430   40.518  40.588  the             THE            set by hand on the spectrogram
+ 99  s13   2434   40.588  40.758  one             ONE            forced alignment (small.en, chunked)
+100  s13   2445   40.758  40.988  they            THEY           front-cut test (first clean clip - 10 ms), onset refined
+101  s13   2458   40.988  41.298  always          ALWAYS         set by hand on the spectrogram
+102  s13   2477   41.298  41.735  forgot          FORGOT         front-cut test (first clean clip - 10 ms), onset refined
+103  s13   2503   41.735  41.868  to              TO             aligner, then moved to the acoustic onset after a dip (+107 ms)
+104  s13   2511   41.868  42.330  invite.         INVITE         forced alignment (small.en, chunked)
+105  s14   2573   42.898  43.032  He              HE             set by hand on the spectrogram
+106  s14   2581   43.032  43.292  showed          SHOWED         front-cut test (first clean clip - 10 ms), onset refined
+107  s14   2597   43.292  43.498  up              UP             front-cut test (first clean clip - 10 ms), onset refined
+108  s14   2609   43.498  43.662  that            THAT           aligner, then moved to the acoustic onset after a dip (+36 ms)
+109  s14   2619   43.662  44.022  same            SAME           aligner, then moved to the acoustic onset after a dip (+20 ms)
+110  s14   2640   44.022  44.432  night           NIGHT          forced alignment (small.en, chunked)
+111  s14   2670   44.518  44.696  with            WITH           set by hand on the spectrogram
+112  s14   2681   44.696  45.353  groceries       GROCERIES      aligner, then moved to the acoustic onset after a dip (+54 ms)
+113  s14   2720   45.353  45.462  and             AND            set by hand on the spectrogram CHECK IN ROUGH REEL
+114  s14   2727   45.462  45.562  a               A              forced alignment (small.en, chunked)
+115  s14   2733   45.562  45.943  spare           SPARE          forced alignment (small.en, chunked)
+116  s14   2756   45.943  46.270  key.            KEY            set by hand on the spectrogram
+117  s15   2816   46.952  47.185  Max             MAX            acoustic onset (end of the silent run)
+118  s15   2830   47.185  47.518  slept           SLEPT          aligner, then moved to the acoustic onset after a dip (-7 ms)
+119  s15   2850   47.518  47.682  on              ON             front-cut test (first clean clip - 10 ms), onset refined
+120  s15   2860   47.682  47.843  his             HIS            set by hand on the spectrogram
+121  s15   2870   47.843  48.052  couch           COUCH          aligner, then moved to the acoustic onset after a dip (+31 ms)
+122  s15   2882   48.052  48.332  for             FOR            forced alignment (small.en, chunked)
+123  s15   2899   48.332  48.583  three           3              forced alignment (small.en, chunked)
+124  s15   2914   48.583  49.290  months.         MONTHS         set by hand on the spectrogram
+125  s16   2980   49.685  50.012  Theo            THEO           set by hand on the spectrogram
+126  s16   3000   50.012  50.272  drove           DROVE          front-cut test (first clean clip - 10 ms), onset refined
+127  s16   3015   50.272  50.471  him             HIM            front-cut test (first clean clip - 10 ms), onset refined
+128  s16   3027   50.471  50.611  to              TO             aligner, then moved to the acoustic onset after a dip (+49 ms)
+129  s16   3040   50.678  51.012  every           EVERY          set by hand on the spectrogram
+130  s16   3060   51.012  51.703  interview,      INTERVIEW      front-cut test (first clean clip - 10 ms), onset refined
+131  s16   3101   51.703  51.822  and             AND            set by hand on the spectrogram
+132  s16   3108   51.822  52.042  not             NOT            forced alignment (small.en, chunked)
+133  s16   3122   52.042  52.422  once            ONCE           forced alignment (small.en, chunked)
+134  s16   3144   52.422  52.662  did             DID            forced alignment (small.en, chunked)
+135  s16   3159   52.662  52.822  he              HE             forced alignment (small.en, chunked)
+136  s16   3168   52.822  53.230  say,            SAY            forced alignment (small.en, chunked)
+137  s16   3204   53.412  53.612  you             YOU            acoustic onset (end of the silent run)
+138  s16   3216   53.612  53.862  owe             OWE            forced alignment (small.en, chunked)
+139  s16   3231   53.862  54.190  me.             ME             front-cut test (first clean clip - 10 ms), onset refined
+140  s17   3286   54.777  54.877  A               A              acoustic onset (end of the silent run)
+141  s17   3292   54.877  55.057  year            YEAR           forced alignment (small.en, chunked)
+142  s17   3302   55.057  55.610  later,          LATER          forced alignment (small.en, chunked)
+143  s17   3341   55.703  56.008  Max             MAX            set by hand on the spectrogram
+144  s17   3360   56.008  56.263  was             WAS            set by hand on the spectrogram CHECK IN ROUGH REEL
+145  s17   3375   56.263  56.487  back            BACK           set by hand on the spectrogram
+146  s17   3388   56.487  56.627  on              ON             front-cut test (first clean clip - 10 ms), onset refined
+147  s17   3397   56.627  56.747  his             HIS            set by hand on the spectrogram
+148  s17   3404   56.747  57.120  feet,           FEET           set by hand on the spectrogram
+149  s17   3444   57.412  57.532  and             AND            acoustic onset (end of the silent run)
+150  s17   3451   57.532  58.120  suddenly,       SUDDENLY       forced alignment (small.en, chunked)
+151  s17   3490   58.188  58.308  the             THE            set by hand on the spectrogram
+152  s17   3498   58.308  58.580  group           GROUP          set by hand on the spectrogram
+153  s17   3514   58.580  58.860  chat            CHAT           aligner, then moved to the acoustic onset after a dip (+68 ms)
+154  s17   3531   58.860  59.142  woke            WOKE           aligner, then moved to the acoustic onset after a dip (+68 ms)
+155  s17   3548   59.142  59.420  up.             UP             front-cut test (first clean clip - 10 ms), onset refined
+156  s18   3623   60.393  60.790  Bro,            BRO            acoustic onset (end of the silent run)
+157  s18   3655   60.936  61.212  party           PARTY          acoustic onset (end of the silent run)
+158  s18   3672   61.212  61.730  Saturday?       SATURDAY?      set by hand on the spectrogram
+159  s19   3764   62.747  62.967  Max             MAX            acoustic onset (end of the silent run)
+160  s19   3777   62.967  63.247  just            JUST           forced alignment (small.en, chunked)
+161  s19   3794   63.247  63.850  smiled,         SMILED         forced alignment (small.en, chunked)
+162  s19   3853   64.230  64.374  and             AND            acoustic onset (end of the silent run)
+163  s19   3861   64.374  64.634  called          CALLED         aligner, then moved to the acoustic onset after a dip (+44 ms)
+164  s19   3877   64.634  65.070  Theo.           THEO           aligner, then moved to the acoustic onset after a dip (+44 ms)
+165  s20   3962   66.048  66.274  Your            YOUR           acoustic onset (end of the silent run)
+166  s20   3975   66.274  66.479  good            GOOD           set by hand on the spectrogram
+167  s20   3988   66.479  66.778  days            DAYS           set by hand on the spectrogram
+168  s20   4006   66.778  67.058  show            SHOW           front-cut test (first clean clip - 10 ms), onset refined
+169  s20   4023   67.058  67.228  you             YOU            set by hand on the spectrogram
+170  s20   4033   67.228  67.508  who's           WHO'S          forced alignment (small.en, chunked)
+171  s20   4050   67.508  67.910  fun.            FUN            forced alignment (small.en, chunked)
+172  s21   4098   68.321  68.524  Your            YOUR           acoustic onset (end of the silent run)
+173  s21   4110   68.524  68.794  bad             BAD            set by hand on the spectrogram
+174  s21   4127   68.794  69.211  days            DAYS           set by hand on the spectrogram
+175  s21   4152   69.211  69.451  show            SHOW           front-cut test (first clean clip - 10 ms), onset refined
+176  s21   4166   69.451  69.621  you             YOU            set by hand on the spectrogram
+177  s21   4176   69.621  69.891  who's           WHO'S          forced alignment (small.en, chunked)
+178  s21   4192   69.891  70.350  real.           REAL           front-cut test (first clean clip - 10 ms), onset refined
+179  s22   4251   70.861  71.129  Some            SOME           acoustic onset (end of the silent run)
+180  s22   4267   71.129  71.431  people          PEOPLE         set by hand on the spectrogram
+181  s22   4285   71.431  71.701  only            ONLY           front-cut test (first clean clip - 10 ms), onset refined
+182  s22   4301   71.701  72.059  hold            HOLD           forced alignment (small.en, chunked)
+183  s22   4323   72.059  72.201  the             THE            set by hand on the spectrogram
+184  s22   4331   72.201  72.464  rope            ROPE           forced alignment (small.en, chunked)
+185  s22   4347   72.464  72.621  when            WHEN           aligner, then moved to the acoustic onset after a dip (+43 ms)
+186  s22   4356   72.621  72.801  you're          YOU'RE         forced alignment (small.en, chunked)
+187  s22   4367   72.801  73.191  already         ALREADY        forced alignment (small.en, chunked)
+188  s22   4390   73.191  73.730  safe.           SAFE           front-cut test (first clean clip - 10 ms), onset refined
+189  s23   4449   74.164  74.470  Find            FIND           set by hand on the spectrogram
+190  s23   4467   74.470  74.600  the             THE            front-cut test (first clean clip - 10 ms), onset refined
+191  s23   4475   74.600  74.790  one             ONE            forced alignment (small.en, chunked)
+192  s23   4486   74.790  75.000  who             WHO            front-cut test (first clean clip - 10 ms), onset refined
+193  s23   4499   75.000  75.300  holds           HOLDS          forced alignment (small.en, chunked)
+194  s23   4517   75.300  75.501  it              IT             forced alignment (small.en, chunked)
+195  s23   4529   75.501  75.670  while           WHILE          aligner, then moved to the acoustic onset after a dip (+21 ms)
+196  s23   4539   75.670  75.860  you're          YOU'RE         front-cut test (first clean clip - 10 ms), onset refined
+197  s23   4551   75.860  76.400  falling.        FALLING        forced alignment (small.en, chunked)
+198  s24   4616   76.943  77.033  You             YOU            acoustic onset (end of the silent run)
+199  s24   4621   77.033  77.243  don't           DON'T          front-cut test (first clean clip - 10 ms), onset refined
+200  s24   4634   77.243  77.499  need            NEED           forced alignment (small.en, chunked)
+201  s24   4649   77.499  77.813  10              10             set by hand on the spectrogram
+202  s24   4668   77.813  78.430  friends.        FRIENDS        front-cut test (first clean clip - 10 ms), onset refined
+203  s25   4727   78.799  78.918  You             YOU            set by hand on the spectrogram
+204  s25   4734   78.918  79.088  need            NEED           front-cut test (first clean clip - 10 ms), onset refined
+205  s25   4744   79.088  79.538  one             ONE            forced alignment (small.en, chunked)
+206  s25   4771   79.538  79.808  who             WHO            front-cut test (first clean clip - 10 ms), onset refined CHECK IN ROUGH REEL
+207  s25   4788   79.808  80.148  won't           WON'T          forced alignment (small.en, chunked) CHECK IN ROUGH REEL
+208  s25   4808   80.148  80.385  let             LET            forced alignment (small.en, chunked)
+209  s25   4822   80.385  80.730  go.             GO             aligner, then moved to the acoustic onset after a dip (+97 ms)
+210  s26   4898   81.642  81.772  Who             WHO            acoustic onset (end of the silent run)
+211  s26   4905   81.772  81.994  held            HELD           front-cut test (first clean clip - 10 ms), onset refined
+212  s26   4919   81.994  82.102  the             THE            set by hand on the spectrogram
+213  s26   4925   82.102  82.297  rope            ROPE           forced alignment (small.en, chunked)
+214  s26   4937   82.297  82.502  for             FOR            aligner, then moved to the acoustic onset after a dip (+15 ms)
+215  s26   4949   82.502  82.830  you?            YOU?           forced alignment (small.en, chunked)
+216  s27   4993   83.225  83.395  Tell            TELL           acoustic onset (end of the silent run)
+217  s27   5003   83.395  83.485  me              ME             set by hand on the spectrogram
+218  s27   5008   83.485  83.565  in              IN             forced alignment (small.en, chunked)
+219  s27   5013   83.565  83.624  the             THE            forced alignment (small.en, chunked)
+220  s27   5016   83.624  84.210  comments.       COMMENTS       set by hand on the spectrogram
+221  s28   5069   84.495  84.899  Follow          FOLLOW         acoustic onset (end of the silent run)
+222  s28   5093   84.899  85.455  UNLEARN         UNLEARN        set by hand on the spectrogram
+223  s28   5126   85.455  85.635  for             FOR            forced alignment (small.en, chunked)
+224  s28   5137   85.635  85.925  more            MORE           forced alignment (small.en, chunked)
+225  s28   5155   85.925  86.325  stories         STORIES        front-cut test (first clean clip - 10 ms), onset refined
+226  s28   5179   86.325  86.589  like            LIKE           front-cut test (first clean clip - 10 ms), onset refined
+227  s28   5194   86.589  86.980  this.           THIS           set by hand on the spectrogram

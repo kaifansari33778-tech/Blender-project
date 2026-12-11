@@ -70,5 +70,77 @@
 "131": [
 49.28,
 "and (interview, and): 'interview' ends 49.08, breath 49.09-49.26, voicing 49.280 (s132.png); aligner 290 ms early"
+],
+"2": [
+0.435,
+"friends: 'Seven' n to 0.43, f noise from 0.435; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"17": [
+6.98,
+"was (Max was): 'Max' voiced to 6.83, ks noise 6.88-6.98, 'was' from 6.98 (uncertain); read on the whole-file review strips (specs/rev0-5.png)"
+],
+"46": [
+17.195,
+"one (Then, one): long n of 'Then' to 17.10, dip, voicing 17.195 (both transcripts 17.12-17.14); read on the whole-file review strips (specs/rev0-5.png)"
+],
+"49": [
+18.55,
+"lost (Max lost): ks of 'Max' 18.45-18.55, l from 18.55; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"57": [
+21.355,
+"his (lost his): st of 'lost' 21.28-21.34, h from 21.355 (uncertain); read on the whole-file review strips (specs/rev0-5.png)"
+],
+"88": [
+32.555,
+"bro: 'soon' n to 32.55, b burst 32.555; aligner 100 ms early; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"113": [
+42.93,
+"and (groceries and): z of 'groceries' 42.80-42.92, dip, 'and' 42.93 (uncertain); read on the whole-file review strips (specs/rev0-5.png)"
+],
+"124": [
+46.16,
+"months (three months): 'ee' to 46.15, m voicing from 46.16; aligner 130 ms late; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"144": [
+53.585,
+"was (Max was): ks of 'Max' 53.50-53.58, 'was' from 53.585 (uncertain); read on the whole-file review strips (specs/rev0-5.png)"
+],
+"158": [
+58.355,
+"Saturday: 'party' to 58.33, s from 58.355; aligner 80 ms early; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"166": [
+62.77,
+"good: g closure 62.66-62.77, burst 62.77; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"167": [
+62.975,
+"days: d closure 62.90-62.97, burst 62.975; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"173": [
+65.02,
+"bad: b closure 64.92-65.02, burst 65.02; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"174": [
+65.29,
+"days: d closure 65.22-65.28, burst 65.29; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"180": [
+67.625,
+"people: 'Some' m to 67.61, p burst 67.625; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"183": [
+68.555,
+"the (hold the): dip 68.52-68.55, voicing 68.555; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"212": [
+78.49,
+"the (held the): d closure, voicing 78.49; read on the whole-file review strips (specs/rev0-5.png)"
+],
+"220": [
+80.12,
+"comments: k burst 80.12; aligner 40 ms late; read on the whole-file review strips (specs/rev0-5.png)"
 ]
 }

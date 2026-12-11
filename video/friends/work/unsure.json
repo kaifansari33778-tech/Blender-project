@@ -1,0 +1,10 @@
+{
+"17": "was (Max was): the ks of 'Max' and the w of 'was' overlap; up to 2 frames either way",
+"33": "a.m. (4 a.m.): 'four a' run together, aligner time; up to 2 frames",
+"57": "his (lost his): set after the st of 'lost'; up to 2 frames",
+"62": "message (one message): voiced run 'one m-'; aligner time, up to 2 frames",
+"113": "and (groceries and a): after the z; up to 2 frames",
+"144": "was (Max was): as word 17",
+"206": "who (one who won't): h hidden in the voiced run; aligner time",
+"207": "won't: aligner time; up to 2 frames"
+}

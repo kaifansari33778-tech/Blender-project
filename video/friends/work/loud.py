@@ -1,5 +1,5 @@
 import json, re, subprocess, sys
-subprocess.run(["ffmpeg","-v","error","-y","-i","tight.wav","-af","acompressor=threshold=-26dB:ratio=2.5:attack=20:release=400:knee=6:makeup=1,volume=10.9dB,alimiter=limit=-3.2dB:attack=5:release=50:level=false:latency=true,pan=stereo|c0=c0|c1=c0","-c:a","pcm_s24le","tight_st.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","tight.wav","-af","dynaudnorm=f=300:g=7:p=0.5:m=4,acompressor=threshold=-22dB:ratio=3:attack=300:release=2000:knee=6:makeup=1,volume=8dB,alimiter=limit=-3.2dB:attack=5:release=50:level=false:latency=true,pan=stereo|c0=c0|c1=c0","-c:a","pcm_s24le","tight_st.wav"],check=True)
 src,dst="tight_st.wav",sys.argv[1] if len(sys.argv)>1 else __import__("os").environ.get("NARR","narration_v1.wav"); I,TP,LRA=-14.0,-1.5,11.0
 base=f"loudnorm=I={I}:TP={TP}:LRA={LRA}"
 p1=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",src,"-af",base+":print_format=json","-f","null","-"],capture_output=True,text=True)

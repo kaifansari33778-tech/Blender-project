@@ -114,7 +114,7 @@ for l in NOTES["voice"]: A(l)
 A("\n| # | Kind | Raw time s | Length s | Join at s (narration.wav) | Frame | Between | Pause was s | Pause now s | Why |\n|---|---|---|---|---|---|---|---|---|---|")
 J=pe["joins"]; PP=pe["pauses"]
 for n,j in enumerate(J):
-    p=min(PP,key=lambda p:abs(p["raw_t"]-j["raw_s"]) if p["raw_t"]<=j["raw_s"] else 99)
+    p=min(PP,key=lambda p:abs(p["raw_t"]-j["raw_s"]))
     A("| J%d | %s | %.3f | %s%.3f | %.3f | %d | %s | %.3f | %.3f | %s |"%(n+1,j["kind"],j["raw_s"],"+" if j["kind"]=="insert" else "-",j["len_s"],j["tight_s"],int(j["tight_s"]*60),p["between"].replace("|","/"),p["was"],p["now"],p["kind"]))
 A(f'\nHead: {pe["head_trim_s"]*1000:.0f} ms of silence removed. Total inserted {sum(j["len_s"] for j in J if j["kind"]=="insert"):.3f} s, total cut {sum(j["len_s"] for j in J if j["kind"]=="cut"):.3f} s. Every other pause is as recorded (pause lengths above are silent runs under -45 dB on the cleaned file, 5 ms windows).\n')
 A("## Frames the lead asked for\n")

@@ -1,5 +1,137 @@
 {
  "head_trim_s": 0.04670833333333333,
- "pauses": [],
- "joins": []
+ "pauses": [
+  {
+   "raw_t": 4.703,
+   "kind": "clause + Memer P1: the first release and the fray tuft read before the ripple",
+   "between": "go, | one",
+   "was": 0.395,
+   "now": 0.803
+  },
+  {
+   "raw_t": 6.29,
+   "kind": "sentence + BEAT after 'one by one.' (lead): the last hand lets go, Max falls",
+   "between": "one. | Max",
+   "was": 0.975,
+   "now": 1.229
+  },
+  {
+   "raw_t": 9.311,
+   "kind": "sentence + Memer P2: the six frozen in their dodges, Max's card up",
+   "between": "bill. | The",
+   "was": 0.425,
+   "now": 0.896
+  },
+  {
+   "raw_t": 11.564,
+   "kind": "sentence + Memer P3: BEATS flops in, the slipper read",
+   "between": "a.m. | The",
+   "was": 0.345,
+   "now": 0.57
+  },
+  {
+   "raw_t": 26.558,
+   "kind": "sentence + BEAT after 'I'm not okay.' (lead): the message hangs unanswered",
+   "between": "okay. | Two",
+   "was": 0.765,
+   "now": 1.203
+  },
+  {
+   "raw_t": 33.274,
+   "kind": "sentence + Memer P4: the synced jab and the pocketing",
+   "between": "bro. | Soon",
+   "was": 0.79,
+   "now": 0.976
+  },
+  {
+   "raw_t": 35.296,
+   "kind": "sentence + BEAT after 'Soon never came.' (lead; Memer P5 asked 0.90): the empty chat before Theo",
+   "between": "came. | Except",
+   "was": 0.75,
+   "now": 1.191
+  },
+  {
+   "raw_t": 57.325,
+   "kind": "sentence + Memer P6: the phone hops through the cobweb before 'Bro, party Saturday?'",
+   "between": "up. | Bro,",
+   "was": 0.59,
+   "now": 1.024
+  },
+  {
+   "raw_t": 59.236,
+   "kind": "sentence + BEAT after 'Bro, party Saturday?' (lead; Memer P7 0.90): the invitation sits before Max's smile",
+   "between": "Saturday? | Max",
+   "was": 0.66,
+   "now": 1.061
+  },
+  {
+   "raw_t": 62.239,
+   "kind": "section + short BREATH before 'Your good days' (lead; Memer P8 asked 1.20)",
+   "between": "Theo. | Your",
+   "was": 0.8,
+   "now": 1.046
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 4.79,
+   "len_s": 0.408,
+   "tight_s": 4.743
+  },
+  {
+   "kind": "insert",
+   "raw_s": 6.435,
+   "len_s": 0.254,
+   "tight_s": 6.796
+  },
+  {
+   "kind": "insert",
+   "raw_s": 9.395,
+   "len_s": 0.471,
+   "tight_s": 10.01
+  },
+  {
+   "kind": "insert",
+   "raw_s": 11.49,
+   "len_s": 0.225,
+   "tight_s": 12.576
+  },
+  {
+   "kind": "insert",
+   "raw_s": 26.545,
+   "len_s": 0.438,
+   "tight_s": 27.856
+  },
+  {
+   "kind": "insert",
+   "raw_s": 33.385,
+   "len_s": 0.186,
+   "tight_s": 35.134
+  },
+  {
+   "kind": "insert",
+   "raw_s": 35.385,
+   "len_s": 0.441,
+   "tight_s": 37.32
+  },
+  {
+   "kind": "insert",
+   "raw_s": 57.4,
+   "len_s": 0.434,
+   "tight_s": 59.776
+  },
+  {
+   "kind": "insert",
+   "raw_s": 59.47,
+   "len_s": 0.401,
+   "tight_s": 62.28
+  },
+  {
+   "kind": "insert",
+   "raw_s": 62.305,
+   "len_s": 0.246,
+   "tight_s": 65.516
+  }
+ ]
 }

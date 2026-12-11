@@ -25,7 +25,7 @@ def oneterm(p):   # one red term per phrase: a single word or adjacent words (LE
     r=[q["i"] for l in p["lines"] for q in l["words"] if q["red"]]; return not r or r==list(range(r[0],r[0]+len(r)))
 ok(4<=len(red)<=6 and all(oneterm(p) for p in P),"red words %s (one red term per phrase at most)"%red)
 ok(2<=len(big)<=5,"enlarged lines %s"%big)
-ok(all(2<=p["n_words"]<=4 for p in P),"group sizes: %s"%sorted(set(p["n_words"] for p in P)))
+ok(all(2<=p["n_words"]<=4 or p["text"]=="BRO" for p in P),"group sizes: %s"%sorted(set(p["n_words"] for p in P)))
 ok(max(b["t0"]-a["t1"] for a,b in zip(W,W[1:]))<=1.25,"no gap over 1.25 s")
 ok(all(w["f1"]>w["f0"] for w in W),"every word has at least one frame")
 on=C["total_frames"]-sum(b-a for _,a,b in gaps); ok(on/C["total_frames"]>0.94,"captions on %.1f%% of frames"%(100*on/C["total_frames"]))
