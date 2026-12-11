@@ -42,6 +42,23 @@ def swapped(st, actor, names, frame, f):
     if st.get("beats") and known and any(n in d or n in db for n in names): return False
     return f >= frame
 
+_LATCH = {}
+_TL = []
+def latched(st, actor, names, frame, f):
+    """swapped(), but held: True from the FIRST frame of the shot where the swap lands, on every frame after it (an overshoot key that
+    dips back under .5 popped the old drawing back for one frame - critic MOT-01). The landing frame stays where the beats put it."""
+    f0, f1 = int(st.get("f0", 0)), int(st.get("f1", 0))
+    key = (f0, actor, tuple(names), frame)
+    if key not in _LATCH:
+        if not _TL:
+            import timeline as T
+            _TL.append(T.Timeline())
+        first = None
+        for g in range(f0, max(f0 + 1, f1)):
+            if swapped(_TL[0].state(g), actor, names, frame, g): first = g; break
+        _LATCH[key] = max(first, frame) if first is not None else frame     # never earlier than the shot's own landing frame
+    return f >= _LATCH[key]
+
 def blend_of(st, actor, name):
     a = (st.get("actors") or {}).get(actor) or {}
     if str(a.get("drawing_b") or "") == name: return max(0.0, min(1.0, float(a.get("blend") or 0.0)))
@@ -69,7 +86,7 @@ def front_alpha(layers, blur_k=1.0):
         a = a + x * (1 - a)
     return np.clip(a, 0, 1)
 
-def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None, keep=.75, deep=False):
+def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=None, split=False, fixed=None, extra=None, keep=.75, deep=False, bk_box=None):
     """{key: kwargs}: one finished picture per key; ONE grade measured on the reference key (default the first) and fixed"""
     def make():
         out = {}; keys = list(grid); bk = None
@@ -94,12 +111,17 @@ def step_states(name, builder, grid, deps, v=1, median=34.0, ref=None, cap_med=N
                 # (fish critic GRADE-01) the black point per channel, measured once on the reference drawing: the darkest 2 % of each
                 # channel lands near 12/255, so the blacks are deep and neutral (not lifted brown); the same levels for every drawing
                 if bk is None:
-                    bk = np.clip(np.percentile(img.reshape(-1, 3)[::7], 2, axis=0) - .045, 0, .45).astype(np.float32)
+                    if bk_box:      # measure where the shot camera shows (critic GRADE-01): no vignetted edges, no caption band rows
+                        x0, y0, x1, y1 = bk_box; reg = img[y0:y1, x0:x1]
+                        reg = np.concatenate([reg[:max(0, 1290 - y0)], reg[max(0, 1440 - y0):]], 0)
+                        bk = np.clip(np.percentile(reg.reshape(-1, 3)[::5], 2, axis=0) - .03, 0, .45).astype(np.float32)
+                    else:
+                        bk = np.clip(np.percentile(img.reshape(-1, 3)[::7], 2, axis=0) - .045, 0, .45).astype(np.float32)
                 img = np.clip((img - bk) / (1 - bk), 0, 1)
             out[k] = C.rgba8(img)
             if split: out[k + "__front"] = C.sprite_of(img, front_alpha(ly), pad=3)
         return out
-    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra), keep=keep, **(dict(deep=2) if deep else {}))
+    return C.kept(name, make, deps=deps, v=v, fixed=repr(fixed), extra=repr(extra) + (repr(bk_box) if bk_box else ""), keep=keep, **(dict(deep=2) if deep else {}))
 
 def source_tag(c, st, f, oid):
     """screen-fixed tag: on from its entrance (at_frame, slid in 10 f) or from the cut (from_cut); drawn OUTSIDE the camera"""
@@ -108,6 +130,8 @@ def source_tag(c, st, f, oid):
         if ov.get("id") == oid:
             text = ov.get("text")
             if o and o.get("on"): p = float(o.get("p", 1.0) or 0.0)
+            if o is not None:   # readable by the shot's first word: slid in over 8 f from the cut (the beats' ramp lands ~30 f late, critic MIN-01)
+                p = max(p or 0.0, prog(f, int(st.get("f0", f)), 8))
             elif ov.get("from_cut"): p = 1.0
             elif ov.get("at_frame") is not None: p = prog(f, int(ov["at_frame"]), 10) if f >= int(ov["at_frame"]) else 0.0
     if not text or not p or p <= 0: return

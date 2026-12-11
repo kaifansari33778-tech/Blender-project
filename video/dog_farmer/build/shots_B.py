@@ -149,7 +149,8 @@ def shot_states(sid):
     if ref:
         jobs.sort(key=lambda j: 0 if list(j[1])[0] == ref else 1)
     return B.bake("s%s%s" % (sid, "pv" if PREVIEW and not cast_ready() else ""), sp["build"], jobs, median=sp.get("median", 34.0),
-                  fixed=sp.get("fixed"), toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", True), deps=tuple(sp.get("deps", ())) + (farmer, dog), v=sp.get("v", 1))
+                  fixed=sp.get("fixed"), toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", True), deps=tuple(sp.get("deps", ())) + (farmer, dog), v=sp.get("v", 1),
+                  neutral=sp.get("neutral", 0.0))
 
 def ladder_state(st, f, ladder, first):
     """ladder: [(actor, target drawing, default frame, state name)] in story order; the last whose swap frame <= f is on"""
@@ -164,6 +165,8 @@ def run(sid, c, f, st):
 def _run(sid, c, f, st):
     sp = SPEC[sid]; S = shot_states(sid)
     name = sp["pick"](st, f) if "pick" in sp else sp["states"][0][0]
+    for a_ in sp.get("blinks", ()):
+        if is_blink(st, a_, f) and "%s_bl_%s" % (name, a_) in S: name = "%s_bl_%s" % (name, a_); break
     live = sp.get("live")
     with cam(c, st):
         if "draw" in sp: sp["draw"](c, f, st, S, name)
@@ -172,8 +175,10 @@ def _run(sid, c, f, st):
     if sp.get("screen"): sp["screen"](c, f, st)
 
 SHOTS = {}
-def register(sid, build, states, pick=None, live=None, draw=None, drift=(0.0, -.35), **kw):
-    SPEC[sid] = dict(build=build, states=states, live=live, **kw)
+def register(sid, build, states, pick=None, live=None, draw=None, drift=(0.0, -.35), blinks=(), **kw):
+    """blinks: actors whose beats blinks (3 f) get their own baked state per drawing state (builder kwarg blink=actor), MOT-05 / MIN-04"""
+    states = list(states) + [("%s_bl_%s" % (n, a_), dict(k_, blink=a_)) for a_ in blinks for n, k_ in states]
+    SPEC[sid] = dict(build=build, states=states, live=live, blinks=tuple(blinks), **kw)
     if pick: SPEC[sid]["pick"] = pick
     if draw: SPEC[sid]["draw"] = draw
     DRIFT[str(sid)] = drift
@@ -191,7 +196,7 @@ def L3(x, y, z): return D.norm3((x, y, z))
 K_L = (.55, -.45, .7)          # the oil lamp behind his left shoulder (screen right), fill from the front
 K_RD = (1, -.6, 0)
 
-def _s20_build(look="bread"):
+def _s20_build(look="bread", blink=None):
     back, front, fig = Plane(), Plane(), Plane(); fig.ink_k = 1.1
     def yard_dog(pl):
         # the plump dog lying by his empty bowl, far, face toward the door (A's figure)
@@ -201,6 +206,7 @@ def _s20_build(look="bread"):
     hx, hy, r = 640, 640, 150
     spec = DC.HSPEC(eyes="half", mouth="flat", look=(-.1, .3), lid=.45) if look == "bread" else DC.HSPEC(eyes="open", mouth="o", look=(.55, -.5), lid=.1)
     brows = "worried" if look == "bread" else "up"
+    if blink == "farmer": spec = dict(spec, eyes="closed")
     pitch = 14 if look == "bread" else -10; yaw = 24 if look == "bread" else 34
     bread = lambda p_, h_: B.bread_heel(p_, h_[0] + r * .1, h_[1] - r * .3, r * .62, K_L, ang=-25, rd=K_RD)
     fa = farmer(fig, hx, hy, r, yaw, pitch, spec, K_L, K_RD, scarf="torn", bottom=4.6, brows=brows,
@@ -221,7 +227,7 @@ def _s20_pick(st, f):
 def _s20_live(c, f, st):
     motes(c, f, (560, 150, 1060, 900), n=10, seed=20, col=(1, .82, .55), src=(880, 360))
 
-register(20, _s20_build, [("bread", dict(look="bread")), ("look", dict(look="tin"))], pick=_s20_pick, live=_s20_live,
+register(20, _s20_build, [("bread", dict(look="bread")), ("look", dict(look="tin"))], pick=_s20_pick, live=_s20_live, blinks=("farmer",),
          median=30, fixed=(.04, 1.15), drift=(0.0, -.3))
 
 
@@ -306,7 +312,7 @@ register(21, _s21_build, [("tip", dict(pose="tip")), ("peer", dict(pose="peer"))
 
 # ---------------------------------------------------------------------- 22: the waiting set; the dog expectant; the farmer in the doorway, empty-handed
 S22_L = (.45, -.45, .75); S22_RD = (1, -.5, 0)          # the house lamp beside the door: behind the dog, to the farmer's side
-def _s22_build(tilt=0):
+def _s22_build(tilt=0, blink=None):
     pl = yard(eye=(-.2, .6, 2.6), target=(.3, .85, 6.0), f=1150.0, tod="night_moon", door=1.0, lamp=1.0); back = img_plane(pl["img"])
     wet_ground(back, 1180, seed=22, k=.35)
     sp, fp, dp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
@@ -318,6 +324,7 @@ def _s22_build(tilt=0):
     else:          # hands open, turned out a little from his sides: nothing
         arms = [dict(sh="left", hand=(hx - 125, hy + 205), bend=.3, hr=r * .32), dict(sh="right", hand=(hx + 127, hy + 207), bend=-.3, hr=r * .32)]
         spec = DC.HSPEC(eyes="open", mouth="frown", look=(-.6, .4), lid=.2)
+    if blink == "farmer": spec = dict(spec, eyes="closed")
     fa = farmer(fp, hx, hy, r, 12, 4, spec, S22_L, S22_RD, scarf="torn", bottom=7.0, brows="worried", arms=arms)
     B.face_fill(fp, hx, hy, r, col="#ffd9a8", k=.35)
     eye_light(fp, [fa.get("eye_l"), fa.get("eye_r")], r * .2, k=.6)
@@ -328,7 +335,7 @@ def _s22_build(tilt=0):
     contact_from(back, sp.a, dy=10, blur=12, k=.7)
     # front: the plump dog sitting up, three-quarter profile to the right, face toward the house
     an = dog(dp, 330, 660, 118, -58, 2, S22_L, S22_RD, body="fed15", collar="strip", pose="sit", ears="perk" if tilt else "forward",
-             eyes="open", lid=.05, look=(.7, -.15), pips="raised" if tilt else "up", mouth="closed", tail="mid",
+             eyes="closed" if blink == "dog" else "open", lid=.05, look=(.7, -.15), pips="raised" if tilt else "up", mouth="closed", tail="mid",
              head_yaw=(-14 if tilt else 0), head_pitch=(-10 if tilt else -4))
     eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 26)
     contact_from(back, dp.a, dy=12, blur=16, k=.75)
@@ -343,7 +350,8 @@ def _s22_pick(st, f):
 def _s22_live(c, f, st):
     motes(c, f, (640, 420, 1060, 1000), n=10, seed=22, col=(1, .85, .55))
 
-register(22, _s22_build, [("a", dict(tilt=0)), ("b", dict(tilt=1))], pick=_s22_pick, live=_s22_live, median=30, drift=(.2, 0.0))
+register(22, _s22_build, [("a", dict(tilt=0)), ("b", dict(tilt=1))], pick=_s22_pick, live=_s22_live, median=30, drift=(.2, 0.0),
+         blinks=("dog", "farmer"), deep=.02, neutral=1.0)
 
 
 # ---------------------------------------------------------------------- 23: the larder corner, on one knee at the crock
@@ -547,8 +555,9 @@ S7_L = (.25, -.55, .75); S7_RD = (.2, -1, 0)
 def _s7_build(eye="half"):
     pl = road("ROAD_LOW")
     back = img_plane(pl["img"]); dp = Plane(); dp.ink_k = 1.1
-    an = dog(dp, 470, 700, 265, -32, 6, S7_L, S7_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
-             eyes="half" if eye == "half" else "open", lid=.55 if eye == "half" else .3, pips="up", mouth="closed", tail="tucked")
+    # (critic CHAR-01) the cast's thin_wet body side-on: pointed muzzle, ribs, thin legs; the head sunk low over the paws
+    an = dog(dp, 560, 660, 180, -75, 10, S7_L, S7_RD, body="thin_wet", collar="none", pose="lie", ears="plastered",
+             eyes="half" if eye == "half" else "open", lid=.55 if eye == "half" else .3, pips="up", mouth="closed", tail="tucked", head_pitch=28)
     B.wet_sheen(dp, S7_L, k=.45, seed=7)
     for (px_, py_, rx_, ry_) in ((200, 1500, 230, 50), (800, 1600, 260, 60), (430, 1760, 300, 70)):
         puddle(back, px_, py_, rx_, ry_, seed=px_)
@@ -575,8 +584,8 @@ def _s8_build():
     for (px_, py_, rx_, ry_) in ((260, 330, 220, 70), (840, 260, 200, 60)):
         puddle(back, px_, py_, rx_, ry_, sky=(.75, .78, .85), k=.8, seed=px_)
     dp = Plane(); dp.ink_k = 1.2
-    an = dog(dp, 500, 700, 380, -30, 35, S8_L, S8_RD, body="thin_wet", collar="none", pose="chin", ears="plastered", eyes="half", lid=.55,
-             pips="up", mouth="closed", tail="tucked")
+    an = dog(dp, 500, 500, 240, -60, 30, S8_L, S8_RD, body="thin_wet", collar="none", pose="lie", ears="plastered", eyes="half", lid=.55,
+             pips="up", mouth="closed", tail="tucked", head_pitch=30)
     B.wet_sheen(dp, S8_L, k=.55, seed=8)
     r_ = np.random.default_rng(8)
     for _ in range(40):          # rain beads sitting on the black fur
@@ -602,8 +611,8 @@ def _s9_build(shiver=0):
     back.flat(edge, "#c8ccd0", alpha=.55); B.tex(back, rast(edge).full(), k=.35, seed=9)
     puddle(back, 700, 1180, 220, 90, sky=(.7, .74, .82), k=.8, seed=19)
     dp = Plane(); dp.ink_k = 1.1
-    an = dog(dp, 500, 760, 150, -40, 55, S9_L, S9_RD, body="thin_wet", collar="none", pose="chin", at="chest", ears="plastered", eyes="half",
-             lid=.5, pips="up", tail="tucked", curve=1.5, shiver=shiver)
+    an = dog(dp, 620, 680, 150, -90, 55, S9_L, S9_RD, body="thin_wet", collar="none", pose="side", at="chest", ears="plastered", eyes="half",
+             lid=.5, pips="up", tail="tucked", shiver=shiver, roll=-60)
     B.wet_sheen(dp, S9_L, k=.5, seed=9 + shiver)
     contact_from(back, dp.a, dy=12, blur=12, k=.75)
     Lp = merge_L(pl["L"], vig=.24)
@@ -707,12 +716,12 @@ def _s12_pick(st, f):
     return "b" if ((f - 1192) // 12) % 2 else "a"
 
 register(12, _s12_build, [("a", dict(step=0)), ("b", dict(step=1))], pick=_s12_pick,
-         live=road_live(splash_box=(0, 1500, 1080, 1920)), median=32, drift=(.6, 0.0), deep=.005)
+         live=road_live(splash_box=(0, 1500, 1080, 1920)), median=32, drift=(.6, 0.0), deep=.005, neutral=1.0)
 
 
 # ---------------------------------------------------------------------- 13: high at the doorstep, the first bowl of bread by lamplight
 S13_L = (-.2, -.7, .6); S13_RD = (0, -1, 0)
-def _s13_build(eat=0):
+def _s13_build(eat=0, blink=None):
     back = Plane(); back.flat(box_(-10, -10, W + 10, H + 10), "#141820")
     # beyond the step's edge: the dark wet yard far below, a little mud texture and the lamp's spill on it
     back.grad(box_(-10, -10, W + 10, 400), [(0, "#0e1220"), (1, "#242a36")], (540, 0), (540, 400))
@@ -723,18 +732,19 @@ def _s13_build(eat=0):
     B.light_paint(back, back.a, 520, 820, 760, "#ffb070", k=.55)                              # the lamp's warm pool on the boards
     dp, bp, hp = Plane(), Plane(), Plane(); dp.ink_k = 1.1
     # the head turned three-quarter to us at the bowl rim (sheet v1: every shot has a face): one eye and the snout show, ears down
-    an = dog(dp, 400, 790, 205, -40, 42, S13_L, S13_RD, body="thin_wet", collar="none", pose="chin", ears="plastered",
-             eyes="open", lid=.28 if not eat else .36, look=(.5, .45), pips="up", mouth="closed" if not eat else "eat", head_yaw=25,
-             head_pitch=-10 if not eat else -4, tail="tucked")
+    an = dog(dp, 430, 690, 205, -60, 30, S13_L, S13_RD, body="thin_wet", collar="none", pose="lie", ears="plastered",
+             eyes="closed" if blink == "dog" else "open", lid=.28 if not eat else .36, look=(.5, .45), pips="up",
+             mouth="closed" if not eat else "eat", head_pitch=24 if not eat else 34, tail="tucked")
     B.wet_sheen(dp, S13_L, k=.4, seed=13)
     eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 30, k=.9)
     contact_from(back, dp.a, dy=12, blur=14, k=.75)
-    DC.bowl(bp, 745, 985, 300, el=.45, state="bread", L=S13_L, rd=S13_RD)
+    DC.bowl(bp, 730, 1000, 300, el=.45, state="bread", L=S13_L, rd=S13_RD)
     contact_from(back, bp.a, dy=10, blur=10, k=.75)
     # the farmer: his right hand from the right edge resting on the rim; his knee in patched trousers and the wet scarf soft at the edge
-    kn = spline([(1180, 1050), (980, 1120), (900, 1350), (930, 1640), (1180, 1760)], t=.7)
-    form(hp, kn, DC.FARM["trousers"], light=S13_L, shade="#24221e", core=.05, ink=10, R=160)
+    kn = spline([(1180, 1060), (1010, 1130), (950, 1350), (970, 1640), (1180, 1760)], t=.7)
+    form(hp, kn, DC.FARM["trousers"], light=S13_L, shade="#24221e", core=.05, ink=10, R=120, rim=DC.RIM, rim_dir=(-.6, -1), rim_px=10)
     B.tex(hp, rast(kn).full(), k=.25, seed=133)
+    hp.stroke([(1030, 1180), (1000, 1380), (1015, 1600)], 5, 2, "#1c1a16", alpha=.7, clip=rast(kn).full())     # the trouser crease
     DC.scarf_shoulder(hp, 1150, 860, 150, -60, S13_L, S13_RD, state="whole", wet=1.0)
     DC.sleeve(hp, (1180, 770), (900, 945), S13_L, S13_RD, 44, bend=-.12, roll=.55)
     Lp = B.lit(glows=[(540, 60, 620, (1, .7, .35), .45), (560, 880, 520, (1, .72, .42), .25)], haze=[(0, 420, "#ffb070", .05)],
@@ -749,7 +759,8 @@ def _s13_live(c, f, st):
     B.rain(c, f, box=(0, 0, 1080, 420), alpha=.9, lit=(540, 120, 500, (1, .75, .4)))     # the rain curtain off the eave, lit gold
     B.drops(c, f, [(120, 400), (380, 410), (700, 405), (960, 398)], period=36, fall=180, col=(1, .9, .7))
 
-register(13, _s13_build, [("a", dict(eat=0)), ("eat", dict(eat=1))], pick=_s13_pick, live=_s13_live, median=30, drift=(0.0, .25))
+register(13, _s13_build, [("a", dict(eat=0)), ("eat", dict(eat=1))], pick=_s13_pick, live=_s13_live, median=30, drift=(0.0, .25),
+         blinks=("dog",))
 
 
 # ---------------------------------------------------------------------- 14: under the eave, tying the torn strip as a collar
@@ -825,15 +836,37 @@ def parcel(p, x, y, w, L, rd=None, open_=1.0):
     DC.meat_strip(p, x, y, w * .62, ang=-14, L=L, rd=rd)
     return m
 
-def _s15_build(ears=0):
+def _s15_build(ears=0, blink=None):
     pl = yard(eye=(1.6, 1.45, 4.9), target=(.6, .55, 2.2), f=1000.0, tod="day_gold"); back = img_plane(pl["img"])
     boards(back, 760, vp=(540, -900), n=7, seed=15, col="#7a5a3a")
     B.light_paint(back, back.a, 300, 900, 700, "#ffc080", k=.35)
     dp, mp, kn = Plane(), Plane(), Plane(); dp.ink_k = 1.05
-    an = dog(dp, 540, 470, 150, 10, -4, S15_L, S15_RD, body="recovering", collar="strip", pose="sit", ears="perk" if ears else "normal",
-             eyes="wide" if ears else "open", look=(0, .6), pips="raised" if ears else "flat", mouth="pant" if ears else "closed", tail="up")
+    # (critic CONT-01) the chin lifted so the strip collar tied in 14 shows at the neck, drawn IN FRONT of the mesh
+    an = dog(dp, 540, 430, 150, 10, -4, S15_L, S15_RD, body="recovering", collar="strip", pose="sit", ears="perk" if ears else "normal",
+             eyes="closed" if blink == "dog" else ("wide" if ears else "open"), look=(0, .6), pips="raised" if ears else "flat",
+             mouth="pant" if ears else "closed", tail="up", head_pitch=-18)
     eye_light(dp, [an.get("eye_l"), an.get("eye_r")], 26)
+    # (CONT-01) the cast puts the strip behind the lifted chin, so the band shows here: drawn round the neck just under
+    # the chin, the same red-check strip as shot 14, ~32 px deep, the knot and two frayed ends on his left
+    chy = int((an.get("chin") or (540, 500))[1]) + 14
+    row = np.nonzero(an["mask"][min(chy + 16, H - 1)] > .5)[0]
+    if len(row):
+        nl, nr = row[0] + 6, row[-1] - 6
+        if nr - nl > 340: nl, nr = 540 - 170, 540 + 170
+        mid = (nl + nr) / 2
+        pts = [(nl + (nr - nl) * t, chy + 8 + 22 * math.sin(math.pi * t)) for t in np.linspace(0, 1, 24)]
+        band = D.taper_poly(pts, 38, 38, taper=(.05, .05), n=60)
+        DC.cloth_form(dp, band, S15_L, S15_RD, (mid, chy + 20), 20, 15, ink=5, R=12)
+        kx, ky = nl + (nr - nl) * .8, chy + 4 + 22 * math.sin(math.pi * .8) + 4
+        DC.cloth_form(dp, ellipse(kx, ky, 17, 14), S15_L, S15_RD, (kx, ky), 30, 10, ink=5, R=8)
+        for sg in (-1, 1):
+            e = D.taper_poly([(kx, ky), (kx + sg * 14, ky + 22), (kx + sg * 18, ky + 36)], 11, 7, taper=(0, .2))
+            DC.cloth_form(dp, e, S15_L, S15_RD, (kx, ky), 10, 10, ink=4, R=4)
+        an["collar"] = (mid, chy + 20)
     DC.mesh_screen(mp, box_(-20, 150, W + 20, 760), cell=46, ang=0.0, w=3.0, alpha=.8)
+    cx_, cy_ = an.get("collar") or (540, 600)          # the collar reads in front of the mesh: the wires fade off across the neck band
+    hole = 1 - cv2.GaussianBlur(rast(ellipse(cx_, cy_, 130, 45)).full(), (0, 0), 8) * .85
+    mp.rgb *= hole[..., None]; mp.a *= hole
     # his two thighs coming at the lens from the frame bottom, the knees under the parcel; patched work trousers
     tr, trs = DC.FARM["trousers"], "#26241f"
     for (base, knee, w0, w1, sd) in (((60, 2050), (330, 1090), 640, 400, 151), ((1020, 2050), (760, 1080), 640, 400, 152)):
@@ -844,8 +877,8 @@ def _s15_build(ears=0):
             t_ = .35 + k_ * .18; fx, fy = base[0] + (knee[0] - base[0]) * t_, base[1] + (knee[1] - base[1]) * t_
             kn.stroke([(fx - w0 * .3, fy + 10), (fx, fy - 8), (fx + w0 * .28, fy + 14)], 4, 1.5, trs, alpha=.45, clip=rast(th).full())
     parcel(kn, 545, 950, 460, S15_L, S15_RD)
-    for (sh_, hd) in (((-80, 1500), (285, 975)), ((1160, 1500), (810, 965))):
-        DC.sleeve(kn, sh_, hd, S15_L, S15_RD, 48, bend=.15, roll=.5)
+    for (sh_, hd) in (((20, 1330), (285, 975)), ((1060, 1330), (810, 965))):     # (MIN-03) short arms, the sleeve to the wrist
+        DC.sleeve(kn, sh_, hd, S15_L, S15_RD, 48, bend=.15, roll=None)
     Lp = merge_L(pl["L"], vig=.18)
     return [(back, dict(blur=2.2)), (dp, dict(blur=.8)), (mp, dict(blur=2.0)), (kn, {})], Lp, np.maximum(dp.a, kn.a), dict(back=back, dog=dp, knee=kn), [("dog", .8)]
 
@@ -855,12 +888,13 @@ def _s15_pick(st, f):
 def _s15_live(c, f, st):
     motes(c, f, (100, 200, 1000, 900), n=14, seed=15, col=(1, .9, .6))
 
-register(15, _s15_build, [("a", dict(ears=0)), ("b", dict(ears=1))], pick=_s15_pick, live=_s15_live, median=40, drift=(0.0, .3))
+register(15, _s15_build, [("a", dict(ears=0)), ("b", dict(ears=1))], pick=_s15_pick, live=_s15_live, median=40, drift=(0.0, .3),
+         blinks=("dog",))
 
 
 # ====================================================================== MEMORY SHOTS (29-31): a source drawing, the drain baked in steps
 MEM_STEPS = 9
-def memory_states(sid, src_build, src_kw, ref_fixed, median=34.0, toe=(.16, 1.2, .03), deps=(), deep=True):
+def memory_states(sid, src_build, src_kw, ref_fixed, median=34.0, toe=(.16, 1.2, .03), deps=(), deep=True, neutral=0.0):
     """the source drawing finished with ITS shot's grade, then memory_pass at t = 0 .. 1 in MEM_STEPS steps, each kept"""
     def mk(t):
         def fn():
@@ -868,12 +902,13 @@ def memory_states(sid, src_build, src_kw, ref_fixed, median=34.0, toe=(.16, 1.2,
             img, prm = B.finish(layers, Lp, list(ref_fixed) if ref_fixed else None, median=median, occl=occl, toe=toe,
                                 keep=[(planes[k], v) for k, v in keep if k in planes])
             img = B.deep_black(img, deep)          # the same per-shot black level as the source shot's bake (fish GRADE-01)
-            return B.memory_pass(img, t), None
+            out = B.neutral_darks(B.memory_pass(img, t), neutral, knee=.25)
+            return (B.deep_black(out, .015) if neutral else out), None      # (GRADE-01) neutral floor, then the black point set again
         return fn
     out = {}
     for i in range(MEM_STEPS):
         t = i / (MEM_STEPS - 1)
-        out[i] = B.KEEP.kept("m%s_%d%s" % (sid, i, "pv" if PREVIEW and not cast_ready() else ""), mk(t), DC._deep_src(src_build) + "".join(DC._deep_src(d) for d in deps), repr(src_kw), repr(ref_fixed), t, repr(toe), repr(deep))
+        out[i] = B.KEEP.kept("m%s_%d%s" % (sid, i, "pv" if PREVIEW and not cast_ready() else ""), mk(t), DC._deep_src(src_build) + "".join(DC._deep_src(d) for d in deps), repr(src_kw), repr(ref_fixed), t, repr(toe), repr(deep), neutral)
     return out
 
 def memory_draw(c, S, t, dx=0.0, dy=0.0):
@@ -957,7 +992,7 @@ def _s31_build():
     return [(back, dict(blur=3.0)), (fp, {}), (gr, dict(blur=3.5))], Lp, np.maximum(fp.a, gr.a), dict(back=back, farmer=fp, straw=gr), [("farmer", .75)]
 
 MEM = {}
-def register_memory(sid, src_build, src_kw, dflt, src_sid=None, dur=40, drift=(0.0, -.2), median=34.0, toe=(.16, 1.2, .03), deep=True):
+def register_memory(sid, src_build, src_kw, dflt, src_sid=None, dur=40, drift=(0.0, -.2), median=34.0, toe=(.16, 1.2, .03), deep=True, neutral=0.0):
     DRIFT[str(sid)] = drift
     def fn(c, f, st):
         with fast_blur(): _fn(c, f, st)
@@ -965,7 +1000,7 @@ def register_memory(sid, src_build, src_kw, dflt, src_sid=None, dur=40, drift=(0
         if sid not in MEM:
             sp = SPEC.get(src_sid, {})
             MEM[sid] = memory_states(sid, src_build, src_kw, sp.get("fixed"), median=sp.get("median", median), toe=sp.get("toe", toe),
-                                     deep=sp.get("deep", deep))
+                                     deep=sp.get("deep", deep), neutral=sp.get("neutral", neutral))
         f0 = swap_frame(st, "memory", "drain", dflt)
         with cam(c, st): memory_draw(c, MEM[sid], (f - f0) / float(dur))
     fn.__name__ = "shot%s" % sid
@@ -973,7 +1008,7 @@ def register_memory(sid, src_build, src_kw, dflt, src_sid=None, dur=40, drift=(0
 
 register_memory(29, _s11_build, {}, 3020, src_sid=11)
 register_memory(30, _s13_build, dict(eat=1), 3114, src_sid=13, drift=(0.0, .2))
-register_memory(31, _s31_build, {}, 3275, median=34.0, drift=(0.0, -.25))
+register_memory(31, _s31_build, {}, 3275, median=34.0, drift=(0.0, -.25), deep=.02, neutral=1.0)
 
 
 # ---------------------------------------------------------------------- 32: low at the open gate, chin on paws, the untouched bone

@@ -162,7 +162,15 @@ def apply_black(img, bk):
 def deep_black(img, deep=True):
     return apply_black(img, black_level(img, deep)) if deep else img
 
-def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True):
+def neutral_darks(img, k=1.0, knee=.16):
+    """(critic GRADE-01) the floor of the picture neutral: below the knee each pixel's colour is pulled toward its own grey, fully at
+    black, none at the knee, so the darkest 2 % carry no magenta or blue lift. Mids and lights keep their tint."""
+    if not k: return img
+    y = img @ np.float32([.299, .587, .114])
+    w = (np.clip(1 - y / knee, 0, 1) ** 1.5 * k)[..., None]
+    return (img * (1 - w) + y[..., None] * w).astype(np.float32)
+
+def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True, neutral=0.0):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, None | box, [tags in front])})]; the FIRST job is the grade reference.
     builder(**kw) -> (layers, Lp, occl, planes{tag: Plane}, keep[(tag, k)]). Returns {key: (skia image, (x0, y0))}, all kept."""
     deps = tuple(deps) + (builder,)
@@ -177,6 +185,7 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
                 if bk is None:
                     bk = black_level(img, deep); print("bake %s black level %s" % (name, np.round(bk, 3)))
                 img = apply_black(img, bk)
+            img = neutral_darks(img, neutral)
             if prm is None: prm = prm2; print("bake %s prm %s" % (name, [round(float(x), 3) for x in prm]))
             for key, spec in ex.items():
                 if spec == "full": out[key] = (img, None, (0, 0)); continue
@@ -198,7 +207,7 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
         def fn(k=k):
             r = get_all()[k]
             return r if r[1] is not None else (r[0], None)
-        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median, deep)
+        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median, deep, neutral)
     return res
 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):

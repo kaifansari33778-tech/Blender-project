@@ -55,7 +55,7 @@ def tag(c, st, f):
     for ov in st["shot"].get("overlays", []) or []:
         if ov.get("kind") == "source_tag": U.source_tag(c, st, f, ov["id"])
 
-def on(st, aid, names, frame, f): return U.swapped(st, aid, names, frame, f)
+def on(st, aid, names, frame, f): return U.latched(st, aid, names, frame, f)   # held from the landing frame on (MOT-01)
 
 def floor_detail(p, y0, seed=0, n=900, col="#c8a860", moon=(.35, .42, .7), k=1.0, y1=1980):
     """the night floor below y0 painted back in: a cool moon wash, mottled boards, loose straw (A's plate goes near-black there)"""
@@ -229,7 +229,15 @@ def shot26(c, f, st):
 
 
 # ================================================================================ 27: the bite (OTS_FARMER_HIGH, the darkest frame)
-def s27_build(pose="snap"):
+BONE27 = [(2748 + 2 * k, (600 + (330 - 600) * (k / 9), 1060 + (1660 - 1060) * (k / 9) ** 2, 58 - 70 * (k / 9))) for k in range(10)] + \
+         [(2768, (318, 1618, -16)), (2770, (330, 1660, 10))]          # the bone falls from the bitten hand (t^2, 2748 -> 2766), one small bounce, rests in the straw
+def bone27(f):
+    k = 0
+    for i, (g, _) in enumerate(BONE27):
+        if f >= g: k = i
+    return k
+
+def s27_build(pose="snap", bone=None):
     r = yard("OTS_FARMER_HIGH", "night_moon", lamp=LAMP_K); lamp = r["lamp_xy"]
     bg = bg_of(r); bg.multiply(poly([(-40, -40), (1120, -40), (1120, 1980), (-40, 1980)]), (.7, .72, .85), alpha=.5)
     floor_detail(bg, 360, 27, n=2400, k=1.0); band_shadow(bg, 1150, 1700, .45)
@@ -247,7 +255,8 @@ def s27_build(pose="snap"):
         DC.dog(dp, dx, dy, ds, rd=rdir(dx, dy, lamp), body="fed15", **kw)
         DC.ball(hp, gx, gy, 66, LF, (.3, -1))        # his hand caught between the jaws, over the dark of the mouth
         hp.multiply(ellipse(gx - 10, gy - 44, 70, 22), (.25, .2, .25), alpha=.6, blur=6)   # the upper teeth's shadow on it
-        DC.bone(hp, 900, 1110, 200, 58, L=LF, rd=(.3, -1))                 # tumbling out of the hand, above the caption band
+        bx_, by_, ba_ = BONE27[bone if bone is not None else len(BONE27) - 1][1]
+        DC.bone(hp, bx_, by_, 200, ba_, L=LF, rd=(.3, -1))                 # on its keyed fall from the hand (MOT-02)
         layers = [(bg, dict(blur=1.5)), (fp, {}), (dp, {}), (hp, {})]
     else:
         DC.dog(dp, 250, 1120, 150, yaw=-40, pitch=10, L=LF, rd=rdir(250, 1080, lamp), body="fed15", pose="guard", ears="back",
@@ -259,14 +268,16 @@ def s27_build(pose="snap"):
         layers = [(bg, dict(blur=1.5)), (dp, {}), (hp, {}), (fp, {})]
     return layers, Lof(r, .7, dark=True), occl(fp, dp), np.maximum(dp.a, fp.a)
 
-def _s27(): return ystates("z27", s27_build, {"snap": dict(), "back": dict(pose="back")}, "snap", v=4)
+def _s27():
+    g = {"snap%d" % k: dict(bone=k) for k in range(len(BONE27))}; g["back"] = dict(pose="back")
+    return ystates("z27", s27_build, g, "snap0", v=5)
 
 def shot27(c, f, st):
     S = _s27()
-    k = "back" if on(st, "farmer", ("hand_back",), 2802, f) else "snap"
+    k = "back" if on(st, "farmer", ("hand_back",), 2802, f) else "snap%d" % bone27(f)
     with U.cam(c, st, drift=(0, 8)):
         sh = 0.0
-        if k == "snap" and f < 2760: sh = 6 * math.sin(f * 2.1) * (2760 - f) / 12          # the snap's jolt
+        if k != "back" and f < 2760: sh = 6 * math.sin(f * 2.1) * (2760 - f) / 12          # the snap's jolt
         C.put(c, S[k], dx=sh, dy=-sh * .5)
     tag(c, st, f)
 

@@ -25,7 +25,7 @@ def grab(f):
 
 C_IDS = {24, 25, 26, 27} | set(range(35, 52))
 C_SHOTS = [s for s in tl.shots if str(s.id) in {str(i) for i in C_IDS}]
-frames = [((s.f0 + s.f1) // 2, "%s mid" % s.id) for s in C_SHOTS]
+frames = [((s.f0 + s.f1) // 2, "%s mid" % s.id) for s in C_SHOTS] + [(s.f0 + 3, "%s f0+3" % s.id) for s in C_SHOTS] + [(s.f1 - 3, "%s f1-3" % s.id) for s in C_SHOTS]
 SWAPS = [(2490, "24 lift"), (2530, "24 inspect"), (2625, "25 ears"), (2712, "26 lip"), (2802, "27 back"), (3682, "35 down"),
          (3750, "36 sharp"), (3885, "37 reach"), (3992, "38 bliss"), (4068, "39 squint"), (4122, "39 heart"), (4225, "40 jolt"),
          (4324, "41 nod"), (4430, "42 fade"), (4493, "43 place"), (4530, "43 slide"), (4560, "43 flat"), (4646, "44 set"),
@@ -40,10 +40,13 @@ for f, lab in frames:
     else:
         rgb = im[..., ::-1].copy()
         g, _ = flat_gate(rgb)
-        y = rgb.astype(np.float32) @ np.array([.299, .587, .114], np.float32)
-        p05 = float(np.percentile(y, .5)); ch = np.percentile(rgb.reshape(-1, 3), 2, axis=0)
+        # the critic's measure (GRADE-01): caption band rows and the tag row left out; luma p0.5 and the mean RGB of the darkest 2 %
+        keep = np.ones(1920, bool); keep[1290:1440] = False; keep[180:290] = False
+        px = rgb[keep].reshape(-1, 3).astype(np.float32)
+        y = px @ np.array([.299, .587, .114], np.float32)
+        p05 = float(np.percentile(y, .5)); ch = px[y <= np.percentile(y, 2)].mean(axis=0)
         ok = g < 4 and p05 <= 13 and (ch < 20).all()
-        rows_txt.append("f%-5d %-12s flat %5.2f%%  luma p0.5 %5.1f  mean %5.1f  ch p2 %s  %s" % (f, lab, g, p05, y.mean(), ch.round(1), "PASS" if ok else "FAIL"))
+        rows_txt.append("f%-5d %-12s flat %5.2f%%  luma p0.5 %5.1f  mean %5.1f  dark2%% RGB %s  %s" % (f, lab, g, p05, y.mean(), ch.round(1), "PASS" if ok else "FAIL"))
     t = cv2.resize(im, (270, 480), interpolation=cv2.INTER_AREA)
     t = np.vstack([t, np.full((34, 270, 3), 20, np.uint8)])
     cv2.putText(t, "f%d %s" % (f, lab), (6, 504), cv2.FONT_HERSHEY_SIMPLEX, .5, (240, 240, 240), 1, cv2.LINE_AA)

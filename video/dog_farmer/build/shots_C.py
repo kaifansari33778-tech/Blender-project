@@ -47,10 +47,12 @@ def occl_of(*planes, k=None):
 def soft_rim(pl, d, col, w=12, k=.7):
     D.silhouette_rim(pl, d, col, width=w, k=k)
 
+BK_BOX = (60, 230, 1020, 1690)   # the black point measured where the push shows (the vignetted edges are cropped away), band rows left out
 KGRADE = (.03, 1.15)    # fixed grade for the bright kitchen: the median fit lifts the black to .2-.3 there (murky)
 
-def states(name, build, grid, deps, ref, median=40.0, keep=.5, v=2, fixed=KGRADE):
-    return U.step_states(name, build, grid, deps=tuple(deps) + (kitchen, C.KITCHEN.paint), v=v, median=median, ref=ref, keep=keep, deep=True, fixed=fixed)
+def states(name, build, grid, deps, ref, median=40.0, keep=.5, v=2, fixed=KGRADE, bk_box=None):
+    return U.step_states(name, build, grid, deps=tuple(deps) + (kitchen, C.KITCHEN.paint), v=v, median=median, ref=ref, keep=keep, deep=True, fixed=fixed,
+                         bk_box=bk_box)
 
 def steam(c, f, x, y, s=1.0, seed=0, a=.35, h=240, n=3, warm=(1, .97, .9)):
     """live curls of steam rising from (x, y)"""
@@ -68,7 +70,9 @@ def steam(c, f, x, y, s=1.0, seed=0, a=.35, h=240, n=3, warm=(1, .97, .9)):
         c.drawPath(pa, pt)
 
 def drawing_on(st, aid, names, frame, f):
-    return U.swapped(st, aid, names, frame, f)
+    """latched: once the landing frame is reached the new drawing holds on every frame (an overshoot key dipping under .5 popped
+    the old drawing back for one frame at 3995 and 4070 - critic MOT-01)"""
+    return U.latched(st, aid, names, frame, f)
 
 def tag(c, st, f):
     for ov in st["shot"].get("overlays", []) or []:
@@ -87,7 +91,7 @@ MX, MY, MR = 812, 468, 102          # the mother's head
 def _son_table(sp, pl, L, rd, look, pitch=6, yaw=26, hunch=0.0, hdx=0.0, hdy=0.0):
     return C.son(sp, SX, SY, SR, yaw, pitch, look, L, rd, rimc=RIM_AM, ink=12, hunch=hunch, head_dx=hdx, head_dy=hdy)
 
-def table_build(morning=1, son="base", mom="slide", tif=("tiers1", (700, 1235)), empty=None, blink=False, mblink=False):
+def table_build(morning=1, son="base", mom="slide", tif=("tiers1", (700, 1235)), empty=None, blink=False, mblink=False, cool_band=False):
     """one drawing of the locked table. son: base | reach | phone_up | nod | take | palm_out | palm_full | slide1..3;
     mom: slide | smile | watch | fade | hold | place | flat; tif: (kind, (x, ybase)); empty: (x, ybase) of yesterday's empty tiffin"""
     cool = {1: 0.0, 2: .35, 3: .7, 4: 1.0}[morning]
@@ -176,6 +180,8 @@ def table_build(morning=1, son="base", mom="slide", tif=("tiers1", (700, 1235)),
     if mom == "place": C.ball(hands, tif[1][0] + 50, tif[1][1] - 150, MR * .3, LF, rdm)
     if mom == "hold":
         pass
+    if cool_band:           # 43's red EXPECTED: a cool dark field on the table under the caption (critic MIN-02: luma < 60, B >= R)
+        tab = tab.copy(); tab.multiply(poly([(-40, 1110), (1120, 1110), (1120, 1580), (-40, 1580)]), (.30, .38, .92), alpha=.88, blur=40)
     layers = [(bg, dict(blur=1.6)), (mid, dict(blur=.9)), (cnt, dict(blur=1.0)), (mfr, dict(blur=.6)), (sonp, {}), (tab, {}), (fr, {}), (pr, {}), (hands, {})]
     L = kp["L"]
     return layers, L, occl_of(sonp, mid, fr, k=(1, .7, 1)), np.maximum(np.maximum(sonp.a, mid.a), fr.a)
@@ -189,7 +195,7 @@ def s36_build(son="phone", sharp=False, blink=False):
     bg, cnt, tab = kp["bg"], kp["counter"], kp["table"]
     far = Plane(); mid = Plane(); fr = Plane()
     # the son, far, soft: three-quarter front-right, the phone in his hands
-    sx, sy, sr = 250, 650, 100
+    sx, sy, sr = 200, 630, 120           # larger and near-sharp: a readable second face (critic STAGE-01)
     rds = C.rim_dir(sx, sy, src)
     sp = HS(lid=.45, look=(-.2, .9), mouth="flat") if son == "phone" else HS(brows="raised", look=(.6, -.1), mouth="o", lid=.05)
     if blink: sp = dict(sp, eyes="closed")
@@ -198,7 +204,7 @@ def s36_build(son="phone", sharp=False, blink=False):
     C.phone(far, sx + 45, sy + 235, 48, 20, LF, rds)
     C.ball(far, sx + 20, sy + 255, sr * .3, LF, rds, ink=8)
     # the mother: face high at the right edge, three-quarter front-left, her arm out to the tiffin
-    mx, my, mr = 975, 420, 160
+    mx, my, mr = 700, 590, 165           # her whole face inside x 60-960 and clear of the tag row through the 1.07-1.17 push about (420, 900)
     rdm = C.rim_dir(mx, my, src)
     mo = C.mother(mid, mx, my, mr, -38, 10, HS(eyes="happy", mouth="smile", brows="up", look=(-.6, .5)), LF, rdm, rimc=RIM_AM, ink=12, bottom=4.0)
     soft_rim(mid, (-1, -.3), RIM_AM, 12, .8)
@@ -208,13 +214,13 @@ def s36_build(son="phone", sharp=False, blink=False):
     C.ball(fr, top[0] + 6, top[1] + 4, mr * .3, LF, rdm, ink=10)
     soft_rim(fr, (-1, -.4), RIM_AM, 10, .8)
     fb = .8 if sharp else 0.0
-    layers = [(bg, dict(blur=3.0 if not sharp else 1.6)), (far, dict(blur=4.5 if not sharp else .6)), (tab, dict(blur=fb)), (mid, dict(blur=fb)),
+    layers = [(bg, dict(blur=3.0 if not sharp else 1.6)), (far, dict(blur=1.6 if not sharp else .5)), (tab, dict(blur=fb)), (mid, {}),
               (fr, dict(blur=fb))]
     return layers, kp["L"], occl_of(mid, fr, far), np.maximum(mid.a, fr.a)
 
 def _s36():
     g = {"base": dict(), "sharp": dict(sharp=True), "look": dict(son="look", sharp=True)}
-    return states("s36", s36_build, g, (s36_build,), "base", keep=.5)
+    return states("s36", s36_build, g, (s36_build,), "base", keep=.5, v=3, bk_box=BK_BOX)
 
 def shot36(c, f, st):
     S = _s36()
@@ -279,7 +285,8 @@ def _s43():
          "slide2": dict(morning=4, son="slide2", mom="smile", tif=T0, empty=(E0[0] + 24, E0[1])),
          "slide3": dict(morning=4, son="slide3", mom="smile", tif=T0, empty=(E0[0] + 34, E0[1])),
          "flat": dict(morning=4, son="slide3", mom="flat", tif=T0, empty=(E0[0] + 34, E0[1]))}
-    return states("s43", table_build, g, (table_build, _son_table), "base", keep=.5)
+    for k in g: g[k]["cool_band"] = True
+    return states("s43", table_build, g, (table_build, _son_table), "base", keep=.5, v=3)
 
 def shot43(c, f, st):
     S = _s43()
@@ -554,7 +561,7 @@ def s46_build(blink=False):
     return layers, L, occl_of(sonp, fr), np.maximum(sonp.a, fr.a)
 
 def _s46():
-    return states("s46", s46_build, {"base": dict(), "bl": dict(blink=True)}, (s46_build,), "base", median=40, keep=.5)
+    return states("s46", s46_build, {"base": dict(), "bl": dict(blink=True)}, (s46_build,), "base", median=40, keep=.5, v=3, bk_box=(60, 100, 1020, 1600))
 
 def shot46(c, f, st):
     S = _s46()
