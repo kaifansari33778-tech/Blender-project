@@ -32,6 +32,9 @@ CHANGES (newest last):
                        and the _Box engine with Bistro, Car (interior + CURB_LOW exterior), MaxFlat (+ STEPS_OUT), TheoFlat, NewFlat
                        (+ STEPS_LOW / DOOR_KEY). draw_face: spec eye_k scales the eyes. PAL beats_sequin #c8ccd4 -> #9ea4b4 (never
                        near-white cloth under a white caption). CAST_READY / ROPE_READY / SETS_READY = True. FROZEN from here.
+  A 2026-12-11 (after) RopeWorld only (A's own set): the willow redrawn (crown higher, frond curtain), bank face strata/roots/stones and
+                       the grass overhang along the lip, calmer grass noise, THEO_LOW / KNOT_CLOSE / ROPE_HIGH lenses moved, WILLOW moved
+                       back. No change to any people, prop, rope or box-room output.
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   max_hero(p, hx, hy, r, yaw, pitch, spec, L, rd, look='warm', pose=..., arms=[...], hood=False, holds=None, keyring=None, **hooks)
@@ -2848,7 +2851,7 @@ def station(i):
     """the rope stations on the bank top: 0..5 = the six (FRIENDS order, gym nearest the lip), 6 = Theo at the willow end"""
     d = 1.55 + 1.35 * i if i < 6 else 10.6
     return LIP + LINE_DIR * d
-WILLOW = station(6) + LINE_DIR * .6 - N_IN * .7
+WILLOW = station(6) + LINE_DIR * 2.2 - N_IN * .3
 DUCK = v3(-1.0, 0.0, -1.1)
 ROPE_SUN = {   # tod -> sun direction (world, TO the sun), colour, strength, sky stops (top, mid, horizon), ambient, haze
     "golden":      dict(sun=None, col="#ffcf8a", k=1.0, sky=("#7d9ab8", "#f0c890", "#ffe4b0"), amb="#8a8aa8", haze="#ffdcaa", snow=0.0),
@@ -2877,9 +2880,9 @@ class RopeWorld(_Layout):
         "FAR_OTS":    (tuple(_S6 + LINE_DIR * .5 + N_IN * .3 + v3(0, 2.3, 0)), tuple(LIP + LINE_DIR * 3.0), 1000.0, None),
         "BANK_HIGH":  (tuple(LIP + LINE_DIR * 7.0 + N_IN * 3.0 + v3(0, 4.5, 0)), tuple(LIP + LINE_DIR * 2.5), 900.0, None),
         "LOW_WATER":  ((-.2, .12, -1.0), tuple(MAX_HEAD + v3(0, .2, 0)), 1000.0, None),
-        "ROPE_HIGH":  (tuple(_S6 + LINE_DIR * 2.5 + N_IN * 1.0 + v3(0, 5.5, 0)), tuple(LIP + LINE_DIR * 1.0), 820.0, None),
-        "THEO_LOW":   (tuple(_S6 - LINE_DIR * 1.3 - N_IN * .4 + v3(0, .35, 0)), tuple(_S6 + v3(0, 1.9, 0)), 950.0, None),
-        "KNOT_CLOSE": (tuple(_S6 - LINE_DIR * 1.1 - N_IN * .3 + v3(0, 1.0, 0)), tuple(_S6 + v3(0, 1.1, 0)), 1100.0, None),
+        "ROPE_HIGH":  (tuple(_S6 + LINE_DIR * .8 - N_IN * 2.2 + v3(0, 5.0, 0)), tuple(LIP + LINE_DIR * 2.0), 820.0, None),
+        "THEO_LOW":   (tuple(_S6 + N_IN * 1.5 - LINE_DIR * .4 + v3(0, .45, 0)), tuple(_S6 + v3(0, 1.95, 0)), 950.0, None),
+        "KNOT_CLOSE": (tuple(_S6 + N_IN * 1.15 - LINE_DIR * .3 + v3(0, 1.1, 0)), tuple(_S6 + v3(0, 1.15, 0)), 1100.0, None),
     }
     del _S6
 
@@ -2917,7 +2920,7 @@ class RopeWorld(_Layout):
         return col
 
     def render(self, cam, tod="golden", rope=None, footprints=0, snow=None, sun=None, sun_k=1.0, front_depth=None, willow=True, reeds=True,
-               show_duck=False, phase=0.0, lily=True):
+               show_duck=False, phase=0.0, lily=True, lipgrass=True):
         S = dict(ROPE_SUN[tod])
         sv = sun or getattr(cam, "sun", None)
         if sv is None:      # the depthlight rule: the low sun BEHIND the subject, a little off-axis so it never sits dead behind a head
@@ -2979,19 +2982,19 @@ class RopeWorld(_Layout):
         gm = (mat == 2) | (mat == 4)
         if gm.any():
             g0, g1, g2 = (np.array(D.C(c), np.float32) for c in (PAL["grass_gold"], PAL["grass_sh"], "#cfd070"))
-            alb = g0 * (1 - .55 * n_a[..., None]) + g1 * (.55 * n_a[..., None])
+            alb = g0 * (1 - .35 * n_a[..., None]) + g1 * (.35 * n_a[..., None])
             alb = alb * (.86 + .22 * n_b[..., None])
             dist = np.clip(best / 30.0, 0, 1)
             streak = _vn(xx * .9 / (1 + best * .02), yy * .12 / (1 + best * .02), 11)
             alb = alb * (1 + (streak[..., None] - .5) * .32 * (1 - dist[..., None]))
-            alb = alb + (g2 - alb) * (np.clip(n_c - .55, 0, 1)[..., None] * 1.2 * (1 - dist[..., None]))
+            alb = alb + (g2 - alb) * (np.clip(n_c - .6, 0, 1)[..., None] * .45 * (1 - dist[..., None]))
             sh = np.ones((H, W), np.float32)
             if willow:
                 wc = WILLOW + v3(0, 3.6, 0)
                 v = wc.astype(np.float32) - P; tt = (v * sd).sum(-1); q = v - sd * tt[..., None]
                 dd = np.sqrt((q ** 2).sum(-1))
                 sh = np.where(tt > 0, 1 - .62 * (1 - D.smoothstep(2.6, 3.6, dd + .5 * _vn(Px * 2, Pz * 2, 8))), 1)
-            lit = amb * .55 + sun_col * (.55 * sh)[..., None] + sun_col * .35 * (n_c[..., None] > .6) * sh[..., None]
+            lit = amb * .55 + sun_col * (.62 * sh)[..., None]
             col = alb * lit * 1.25
             if snow_k > 0:
                 sn = np.clip((_vn(Px * 2.2, Pz * 2.2, 13) - .35) * 3.0, 0, 1) * snow_k
@@ -3001,7 +3004,9 @@ class RopeWorld(_Layout):
         # ---- the bank face: mud, roots, a grass lip; in the bank's own shade (the sun is behind it)
         fm = mat == 3
         if fm.any():
-            mud = np.array(D.C(PAL["bank_mud"]), np.float32) * (.78 + .3 * n_b[..., None]) * (.9 + .2 * _vn(Px * 9, Py * 20, 21)[..., None])
+            strata = _vn(Px * .8, Py * 14.0, 21) * .6 + _vn(Px * 6.0, Py * 30.0, 22) * .4
+            streak = _vn(Px * 22.0, Py * 1.5, 23)
+            mud = np.array(D.C(PAL["bank_mud"]), np.float32) * (.62 + .5 * strata[..., None]) * (.85 + .3 * streak[..., None])
             lip = D.smoothstep(BANK_H - .14, BANK_H - .02, Py)[..., None]
             gr = np.array(D.C(PAL["grass_sh"]), np.float32) * (.85 + .3 * n_c[..., None])
             alb = mud * (1 - lip) + gr * lip
@@ -3059,7 +3064,7 @@ class RopeWorld(_Layout):
                 if abs(rx_ - .3) < 1.0: continue          # a gap where Max hangs
                 z0 = float(_zedge(rx_)) - .08 - .35 * ((i * 7) % 3) / 2
                 P0 = v3(rx_ + .3 * math.sin(i * 2.3), 0, z0)
-                if cam.depth(P0) > .15: objs.append((cam.depth(P0), "reeds", (P0, i)))
+                if cam.depth(P0) > 1.6: objs.append((cam.depth(P0), "reeds", (P0, i)))
         if lily:
             for i in range(14):
                 P0 = v3(-7 + 1.3 * i + .6 * math.sin(i * 3.1), 0.0, float(_zedge(-7 + 1.3 * i)) - 1.2 - 2.4 * ((i * 5) % 4) / 3)
@@ -3068,6 +3073,7 @@ class RopeWorld(_Layout):
             P0 = station(i)
             if cam.depth(P0) > .3: objs.append((cam.depth(P0) + 50, "prints", (P0, i)))   # flat on the ground: under everything else
         if show_duck and cam.depth(DUCK) > .3: objs.append((cam.depth(DUCK), "duck", DUCK))
+        if lipgrass: objs.append((1e5, "bankface", None))
         objs.sort(key=lambda o: -o[0])
         for dep, kind, arg in objs:
             pl = front if (0 < dep < fd and kind != "prints") else back
@@ -3075,6 +3081,7 @@ class RopeWorld(_Layout):
             elif kind == "reeds": self._reeds(pl, cam, arg[0], arg[1], S, Lc, rdc)
             elif kind == "lily": self._lily(pl, cam, arg[0], arg[1], S)
             elif kind == "prints": self._prints(pl, cam, arg[0], arg[1], snow_k)
+            elif kind == "bankface": self._bankface(pl, cam, S, snow_k)
             elif kind == "duck":
                 xy = cam.pt(arg); s_ = cam.rad(arg, .5)
                 duck(pl, xy[0], xy[1], s_, Lc, rdc, look="down", facing=1)
@@ -3105,24 +3112,62 @@ class RopeWorld(_Layout):
         form(pl, tr, "#4a3a2e", light=Lc, shade="#241a16", core=.1, grad=.8, rim=S["col"], rim_dir=rdc, rim_px=max(2, rr * .04), ink=max(2, rr * .05), ink_col=INK_W, R=rr * .2)
         for k in range(3):
             pl.stroke([(base[0] + rr * (-.1 + .1 * k), base[1] - rr * .2), (top[0] + rr * (-.05 + .08 * k), top[1] + rr * .5)], max(1.5, rr * .02), 1, "#1e1612", alpha=.6, taper=(.2, .3))
-        c = cam.pt(P0 + v3(.5, 3.9, .2)); cr = cam.rad(P0, 2.9)
+        c = cam.pt(P0 + v3(.5, 4.6, .2)); cr = cam.rad(P0, 2.4)
         r_ = np.random.default_rng(12)
-        for k in range(9):
-            q = (c[0] + r_.uniform(-1, 1) * cr * .8, c[1] + r_.uniform(-.5, .4) * cr * .6)
-            e = ellipse(q[0], q[1], cr * r_.uniform(.45, .7), cr * r_.uniform(.32, .45))
-            form(pl, e, mix(PAL["willow"], "#2a3a20", r_.uniform(0, .4)), light=Lc, shade=PAL["willow_sh"], core=.1, grad=.8, rim=S["col"], rim_dir=rdc,
-                 rim_px=max(3, cr * .05), ink=max(2, cr * .02), ink_col=mix(PAL["willow_sh"], "#101008", .5), R=cr * .4)
-        for k in range(110):
-            x0 = c[0] + r_.uniform(-1.1, 1.1) * cr; y0 = c[1] + r_.uniform(-.2, .5) * cr
-            ln = cr * r_.uniform(.9, 1.9); sw = r_.uniform(-.12, .12) * cr
-            col = mix(PAL["willow"], "#d8d070" if r_.random() < .35 else PAL["willow_sh"], r_.uniform(.1, .6))
-            pts = [(x0, y0), (x0 + sw * .5, y0 + ln * .5), (x0 + sw, y0 + ln)]
-            pl.stroke(pts, max(2, cr * .05), max(1, cr * .012), mix(col, "#1a2010", .45), taper=(.1, .5))
-            pl.stroke([(x + cr * .005, y) for x, y in pts], max(1.5, cr * .03), max(1, cr * .008), col, taper=(.1, .5))
+        crown = []
+        for k in range(16):       # the crown: soft lumps, dark inside, warm-rimmed toward the low sun
+            q = (c[0] + r_.uniform(-1, 1) * cr * .85, c[1] + r_.uniform(-.55, .35) * cr * .55)
+            crown.append(ellipse(q[0], q[1], cr * r_.uniform(.3, .5), cr * r_.uniform(.22, .32), rot=r_.uniform(-20, 20)))
+        shp = crown[0]
+        for e_ in crown[1:]: shp = D.path_union(shp, e_)
+        form(pl, shp, PAL["willow"], light=Lc, shade=PAL["willow_sh"], core=.05, grad=.9, rim=S["col"], rim_dir=rdc,
+             rim_px=max(3, cr * .04), ink=max(2, cr * .012), ink_col=mix(PAL["willow_sh"], "#101008", .5), R=cr * .5)
+        for k in range(26):       # leaf clusters inside the crown (texture, not outlines)
+            q = (c[0] + r_.uniform(-1, 1) * cr * .8, c[1] + r_.uniform(-.5, .3) * cr * .5)
+            pl.stroke([(q[0] - cr * .12, q[1]), (q[0], q[1] + cr * .06), (q[0] + cr * .12, q[1])], max(2, cr * .03), max(1, cr * .01),
+                      mix(PAL["willow"], "#d8d070", r_.uniform(0, .5)), alpha=.55, taper=(.3, .3))
+        for k in range(240):      # the hanging curtain of fronds, long and thin, gold at the sun side
+            x0 = c[0] + r_.uniform(-1.0, 1.0) * cr * .95; y0 = c[1] + r_.uniform(-.1, .3) * cr
+            ln = cr * r_.uniform(.6, 1.25); sw = r_.uniform(-.06, .06) * cr
+            lit_ = r_.random() < .3
+            col = mix(PAL["willow"], "#e0d878" if lit_ else PAL["willow_sh"], r_.uniform(.2, .6))
+            pts = [(x0, y0), (x0 + sw * .4, y0 + ln * .5), (x0 + sw, y0 + ln)]
+            pl.stroke(pts, max(1.5, cr * .022), max(1, cr * .006), mix(col, "#1a2010", .5), taper=(.05, .6))
+            pl.stroke([(x + cr * .003, y) for x, y in pts], max(1, cr * .014), max(1, cr * .004), col, taper=(.05, .6))
         if snow_k > 0:
             for k in range(14):
                 q = (c[0] + r_.uniform(-.9, .9) * cr, c[1] - cr * r_.uniform(.25, .4))
                 pl.flat(ellipse(q[0], q[1], cr * .12, cr * .04), PAL["snow"], alpha=.85 * snow_k)
+
+    def _bankface(self, pl, cam, S, snow_k):
+        """the bank face drawn: roots hanging from the lip, a few stones and mud strata, and the grass overhang tufts along the lip
+        (back-lit gold at their tips); skipped where the lens looks down on the bank (the top hides the face)"""
+        if cam.e[1] > BANK_H + .4: return
+        r_ = np.random.default_rng(41)
+        for x in np.arange(-6.0, 9.0, .11):
+            ze = float(_zedge(x)) - .02 + .29 * (BANK_H + .22)
+            P0 = v3(x, BANK_H, ze); dep = cam.depth(P0)
+            if dep < .2: continue
+            a = cam.pt(P0); s_ = cam.rad(P0, .16)
+            if not (-200 < a[0] < W + 200): continue
+            for k in range(2):
+                hx_ = r_.uniform(-.6, .6) * s_; hy_ = -r_.uniform(.4, 1.0) * s_
+                col = mix(PAL["grass_sh"], PAL["grass_gold"], r_.uniform(.2, .8))
+                pts = [(a[0] + r_.uniform(-.2, .2) * s_, a[1] + s_ * .25), (a[0] + hx_ * .5, a[1] + hy_ * .5), (a[0] + hx_, a[1] + hy_)]
+                pl.stroke(pts, max(2, s_ * .14), max(1, s_ * .03), mix(col, "#1a2010", .55), taper=(0, .8))
+                pl.stroke(pts, max(1.5, s_ * .09), max(1, s_ * .02), col, taper=(0, .8))
+                pl.stroke(pts[1:], max(1, s_ * .05), max(1, s_ * .015), S["col"], alpha=.6, taper=(0, .8))
+            if r_.random() < .28:      # a root hanging down the face
+                L_ = cam.rad(P0, r_.uniform(.15, .4)); w_ = max(1.5, s_ * .05)
+                pts = [(a[0], a[1] + s_ * .1), (a[0] + r_.uniform(-.3, .3) * L_, a[1] + L_ * .5), (a[0] + r_.uniform(-.5, .5) * L_, a[1] + L_)]
+                pl.stroke(pts, w_ * 1.6, w_ * .4, "#2a1c14", alpha=.8, taper=(0, .8)); pl.stroke(pts, w_, w_ * .3, "#7a5a3e", alpha=.7, taper=(0, .8))
+            if r_.random() < .08:      # a stone in the mud
+                Q = v3(x, r_.uniform(.1, .7), 0); Q[2] = float(_zedge(x)) - .02 + .29 * (Q[1] + .22) - .02
+                c = cam.pt(Q); rr = cam.rad(Q, r_.uniform(.04, .09))
+                if cam.depth(Q) > .2:
+                    form(pl, ellipse(c[0], c[1], rr, rr * .7), "#7a7064", light=(0, -.6, .6), shade="#3a342e", ink=max(1.5, rr * .12), ink_col=INK_W, R=rr * .5)
+            if snow_k > 0 and r_.random() < .5 * snow_k:
+                pl.flat(ellipse(a[0], a[1] - s_ * .2, s_ * .5, s_ * .18), PAL["snow"], alpha=.9)
 
     def _reeds(self, pl, cam, P0, i, S, Lc, rdc):
         r_ = np.random.default_rng(100 + i)
