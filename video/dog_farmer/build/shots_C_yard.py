@@ -352,14 +352,16 @@ def s50_build(pose="look"):
     DC.farmer(fp, hx, hy, r_, -24 if not down else -14, 4 if not down else 24, sp, LF, rdir(hx, hy, lamp), scarf="bandage",
               bottom=6.8, hunch=.35, brows="worried",
               arms=[dict(sh="left", hand=(470, 1060), hr=78, bend=.3, bandage=True), dict(sh="right", hand=(690, 1110), hr=74, bend=-.3)])
-    fp.multiply(ellipse(hx, 1980, 520, 560), (.25, .24, .34), alpha=.75, blur=160, clip=fp.a)   # his lap falls into the step's shadow
+    fp.multiply(ellipse(hx, 1980, 520, 560), (.25, .24, .34), alpha=.5, blur=160, clip=fp.a)   # his lap falls into the step's shadow
+    for k_ in range(6):                                                  # the knit carries on down into the shadow
+        y_ = 1660 + k_ * 50; fp.stroke([(hx - 220, y_ + (k_ % 2) * 14), (hx + 10, y_ + 30), (hx + 230, y_ - 6)], 9, 4, "#4a3424", alpha=.45, clip=fp.a, blur=4)
     for k_ in range(9):                                              # the vest's knit folds where he slumps
         y_ = 1350 + k_ * 62; fp.stroke([(hx - 230 + (k_ % 3) * 30, y_), (hx, y_ + 26), (hx + 230 - (k_ % 2) * 40, y_ - 8)], 10, 4, "#2a1c14", alpha=.25, clip=fp.a, blur=6)
     rim_light(fp, (.3, -1), col="#ffd8a8", w=6, a=.5)               # the door lamp behind him: a thin warm rim only
     layers = [(bg, dict(blur=2.5)), (fp, {})]
     return layers, Lof(r, .7), occl(fp), fp.a
 
-def _s50(): return ystates("z50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look", v=4)
+def _s50(): return ystates("z50", s50_build, {"look": dict(), "down": dict(pose="down")}, "look", v=5)
 
 def shot50(c, f, st):
     S = _s50()

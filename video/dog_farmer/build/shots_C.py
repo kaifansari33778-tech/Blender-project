@@ -181,7 +181,7 @@ def table_build(morning=1, son="base", mom="slide", tif=("tiers1", (700, 1235)),
     if mom == "hold":
         pass
     if cool_band:           # 43's red EXPECTED: a cool dark field on the table under the caption (critic MIN-02: luma < 60, B >= R)
-        tab = tab.copy(); tab.multiply(poly([(-40, 1110), (1120, 1110), (1120, 1580), (-40, 1580)]), (.30, .38, .92), alpha=.88, blur=40)
+        tab = tab.copy(); tab.multiply(poly([(-40, 1110), (1120, 1110), (1120, 1580), (-40, 1580)]), (.24, .32, 1.0), alpha=.9, blur=40)
     layers = [(bg, dict(blur=1.6)), (mid, dict(blur=.9)), (cnt, dict(blur=1.0)), (mfr, dict(blur=.6)), (sonp, {}), (tab, {}), (fr, {}), (pr, {}), (hands, {})]
     L = kp["L"]
     return layers, L, occl_of(sonp, mid, fr, k=(1, .7, 1)), np.maximum(np.maximum(sonp.a, mid.a), fr.a)
@@ -213,8 +213,10 @@ def s36_build(son="phone", sharp=False, blink=False):
     C.arm(fr, "mother", mo["sh_l"], (top[0] + 6, top[1] + 4), LF, rdm, mr, rimc=RIM_AM, ink=12, bend=-.22, roll=.5)
     C.ball(fr, top[0] + 6, top[1] + 4, mr * .3, LF, rdm, ink=10)
     soft_rim(fr, (-1, -.4), RIM_AM, 10, .8)
+    flo = Plane()                        # the maroon floor under the table was the frame's darkest red (critic GRADE-01): a neutral shadow over it
+    flo.flat(poly([(-40, 1470), (1120, 1470), (1120, 1980), (-40, 1980)]), "#1e2024", alpha=.62, blur=50)
     fb = .8 if sharp else 0.0
-    layers = [(bg, dict(blur=3.0 if not sharp else 1.6)), (far, dict(blur=1.6 if not sharp else .5)), (tab, dict(blur=fb)), (mid, {}),
+    layers = [(bg, dict(blur=3.0 if not sharp else 1.6)), (far, dict(blur=1.6 if not sharp else .5)), (tab, dict(blur=fb)), (flo, {}), (mid, {}),
               (fr, dict(blur=fb))]
     return layers, kp["L"], occl_of(mid, fr, far), np.maximum(mid.a, fr.a)
 
