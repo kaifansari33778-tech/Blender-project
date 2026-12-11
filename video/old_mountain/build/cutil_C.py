@@ -28,7 +28,11 @@ def raw_of(st):
     img = D.compose(st["layers"])
     sh = st.get("shade")                       # (y0, y1, rgb, k): a soft cool multiply across a band (caption field, shadowed ground)
     if sh is not None:
-        y0, y1, col, k = sh; m = np.zeros((H, W), np.float32); m[y0:y1] = 1; m = cv2.GaussianBlur(m, (0, 0), 40)[..., None] * k
+        y0, y1, col, k = sh[:4]; ds = sh[4] if len(sh) > 4 else 0.0
+        m = np.zeros((H, W), np.float32); m[y0:y1] = 1; m = cv2.GaussianBlur(m, (0, 0), 40)[..., None] * k
+        if ds:                                 # desaturate first: a warm prop (the orange quilt) under a red word must go cool, not brown
+            lum = (img @ np.array([.299, .587, .114], np.float32))[..., None]
+            img = img + (lum - img) * (m / max(k, 1e-3)) * ds
         img = img * (1 - m + m * np.asarray(col, np.float32))
     return img
 

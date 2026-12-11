@@ -1809,3 +1809,8 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
   test (work/C/bandkeys.py reads the jupan box from the anchor) after any cast change, then re-render with --force.
 - **`render.py run` without --force after a cast change** re-renders exactly the parts whose bake key moved and skips the rest: run it on
   every range once more after the forced shots so no part is left from the old cast.
+- **A red word over a warm prop: desaturate, then cool and darken, and run the shadow to the frame bottom.** 50's orange quilt and 51's
+  white robe sat in the band: a plain cool multiply left the field at luma 100-130 with red > blue (popscan FAIL). Desaturating inside the
+  band first (`shade = (y0, y1, rgb, k, desat)`) fixed the hue, but a band-only stripe read as a blue bar across the picture; running it
+  from y ~1050 to the frame bottom reads as the lower frame in shadow. The shot's own grade fit then lifted the field again (it re-centres
+  the median): give such a shot a set grade (`fixed=`) and re-measure the field, not just the stills.

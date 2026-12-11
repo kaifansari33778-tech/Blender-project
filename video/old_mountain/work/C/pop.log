@@ -1,5 +1,1 @@
 out-and-back pops in C shots: none
-red-word field 50 CRUSH above: mean RGB [160.6 121.2 103.8] luma 131.0  FAIL
-red-word field 50 CRUSH below: mean RGB [107.9  73.2  59.3] luma 82.0  FAIL
-red-word field 51 FREE above: mean RGB [100.5 102.8 107.6] luma 102.7  FAIL
-red-word field 51 FREE below: mean RGB [63.3 66.2 78. ] luma 66.7  FAIL

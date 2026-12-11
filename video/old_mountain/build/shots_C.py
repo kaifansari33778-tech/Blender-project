@@ -959,7 +959,7 @@ def s50_build(door_k=1.0):
     under = bed_floor(s, None)                     # the yo and begae under him; the quilt over his body
     po, _ = fig(old); pt, _ = fig(top)
     d = assemble(s, [under, po], top=[bed, pt], extra_glow=[(260, 1780, 620, "#5a6c94", .35, 1.4)])   # the cool door light on the near floor
-    d["shade"] = (1230, 1520, (.42, .48, .68), .7)                       # DARK COOL field for the red CRUSH
+    d["shade"] = (1130, 2000, (.14, .18, .42), .88, .9)                   # DARK COOL field for the red CRUSH (the quilt desaturated in it)
     return d
 
 B50 = CU.ShotBake("s50", {"d%d" % i: (lambda i=i: s50_build(1 - i / 3.0)) for i in range(4)}, ref="d0", median=30.0)
@@ -981,11 +981,13 @@ def s51_build(door=.5):
                     arms=[])
     po, _ = fig(old)
     d = assemble(s, [po], extra_glow=[(g["hx"] + 80, g["hy"] - 120, 640, "#fff0c8", .3 * door, 1.6)])
-    d["L"]["glow"] = list(d["L"]["glow"]) + [(g["hx"] - 220, g["hy"] + 220, 520, "#ffe0b0", .14, 2.0)]   # front fill from the room
-    d["shade"] = (1200, 1560, (.36, .42, .6), .75)                       # the floor in COOL DARK shadow behind the red FREE
+    d["L"]["glow"] = list(d["L"]["glow"]) + [(g["hx"] - 220, g["hy"] + 120, 420, "#ffe0b0", .1, 2.0),
+                                             (300, 1900, 700, "#4a5c8c", .45, 1.3)]     # the door's sky light on the near floor   # front fill from the room
+    d["shade"] = (1020, 2000, (.1, .13, .36), .92, .9)                   # the floor (and his robe) in COOL DARK shadow behind the red FREE
     return d
 
-B51 = CU.ShotBake("s51", {"o%d" % i: (lambda i=i: s51_build(lerp(.5, 1.0, TS[i]))) for i in range(5)}, ref="o4", median=40.0)
+B51 = CU.ShotBake("s51", {"o%d" % i: (lambda i=i: s51_build(lerp(.5, 1.0, TS[i]))) for i in range(5)}, ref="o4", median=40.0,
+                  fixed=(.05, 1.15))     # a set grade: the fit brightened the band field under FREE
 
 def shot51(c, f, st):
     k = stepk(st, f, "door", ["open_full"], 5016)

@@ -411,7 +411,7 @@ def shot2(c, f, st):
     j = ch(st, "jupan", "path", 0.0)
     items.append(("jupan", 0, dict(dx=lerp(-60, 120, j), dy=lerp(-80, -40, j) - 120 * j * (1 - j), rot=ch(st, "jupan", "rot_add") * .3, about=(700, 760))))
     items.append(("fg", 0))
-    frame(c, st, S2, items, after=lambda c_: wash(c_, (.78, .86, 1.0), .6, grad=(600, 1920)))   # the near path's warm darks cooled to neutral
+    frame(c, st, S2, items, after=lambda c_: (wash(c_, (.8, .9, 1.0), .45), wash(c_, (.78, .86, 1.0), .5, grad=(600, 1920))))   # the near path's warm darks cooled to neutral
     tag_folk(c, st, f)
 
 # ====================================================================== SHOT 3 / 40: SLOPE_HIGH. The log roll toward the lens.
@@ -431,7 +431,7 @@ def s3_stick(stt): return [stick_plane(540, 400, 560, 0)]
 
 def roll_fg(stt):
     """the slope seen from high has no near darks: a strip of near grass in cool shade across the bottom corner"""
-    p = Plane(); grass_fg(p, 1450, 1920, seed=33, col="#22322a", lit="#4a6440", dens=.7); return [p]
+    p = Plane(); grass_fg(p, 1450, 1920, seed=33, col="#121a16", lit="#3a5034", dens=.8); return [p]
 
 S3 = Shot(3, s3_bg, dict(old=s3_old, jupan=s3_jupan, stick=s3_stick, fg=roll_fg), s3_L, dict(old=(0,)), median=42, keep=dict(old=.55))
 
@@ -522,7 +522,10 @@ def shot4(c, f, st):
 def cam5(): return MC.Pass.cam("FOOT_SIT", cy=1050)
 FIG5 = (560, 620, 140)
 
-def s5_bg(): return pass_r("p5", cam5, "afternoon_warm")["img"]
+def s5_bg():
+    """a gentle top-down ramp so the open sky is not one flat blue (the flat gate)"""
+    img = pass_r("p5", cam5, "afternoon_warm")["img"]
+    return np.clip(img * np.linspace(.86, 1.04, H, dtype=np.float32)[:, None, None], 0, 1)
 def s5_L():
     L = dict(pass_r("p5", cam5, "afternoon_warm")["L"]); L["vig"] = .18
     L["haze"] = list(L.get("haze", [])) + [[1240, 1920, [.18, .22, .2], .22]]; return L
@@ -537,7 +540,7 @@ def s5_old(stt):
                arms=[dict(sh="near", hand=(hx - 150, hy + 500), hr=46, bend=.1), dict(sh="far", hand=(hx + 170, hy + 500), hr=46, bend=-.1)])
     return [p]
 def s5_fg(stt):
-    p = Plane(); grass_fg(p, 1250, 1920, seed=5, dens=.8); return [p]
+    p = Plane(); grass_fg(p, 1250, 1920, seed=5, dens=1.0); return [p]
 
 S5 = Shot(5, s5_bg, dict(old=s5_old, fg=s5_fg), s5_L, dict(old=(False,)), median=42, keep=dict(old=.55))
 
