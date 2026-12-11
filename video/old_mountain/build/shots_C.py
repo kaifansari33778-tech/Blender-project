@@ -111,7 +111,7 @@ def s52_build(t=0.0, blink=False):
     m, w = M52, W52
     def man(p):
         hy = m["hy"] + 14 * t; r = m["r"]
-        hand = lerp2((m["hx"] + .78 * r, m["hy"] + 1.6 * r), (m["hx"] + .55 * r, m["hy"] + 1.92 * r), t)
+        hand = lerp2((m["hx"] + .78 * r, m["hy"] + 1.6 * r), (m["hx"] + .55 * r, m["hy"] + 1.72 * r), t)
         spec = HS(eyes="closed" if blink else ("open" if t < .5 else "half"), brows="up" if t < .5 else "sad", mouth="flat",
                   look=lerp2((.25, 0), (.1, .5), t), lid=.05 + .25 * t)
         def hold(p_, h):
@@ -323,6 +323,11 @@ def steam(c, f, st, x, y):
 def from_render(r, rim="#ffd8a0"):
     """A's layout render -> my set dict: the plate as the back plane, its light rig, a figure key from the front and a rim toward its sun"""
     img = np.clip(np.asarray(r["img"], np.float32), 0, 1)
+    if r.get("occl") is not None:          # the sky: a soft cloud-light breakup so a big sky is never one flat colour (flat gate)
+        sky = np.clip(1 - np.asarray(r["occl"], np.float32), 0, 1)
+        if sky.mean() > .05:
+            n = C.vnoise((H, W), 220, 11, 3); ramp = np.linspace(-1, 1, W, dtype=np.float32)[None, :] * np.linspace(1, .3, H, dtype=np.float32)[:, None]
+            img = np.clip(img * (1 + (.045 * n + .05 * ramp) * sky)[..., None], 0, 1)
     L = dict(r.get("L") or {})
     sun = tuple(r.get("sun_xy") or r.get("sun") or r.get("lamp_xy") or (540, 300))[:2]
     return dict(back=[(CU.plane_from(img), {})], front=[], L=L, fig_L=tuple(r.get("fig_L", (-.3, -.45, .85))), rim=r.get("rim", rim),
@@ -821,7 +826,7 @@ def s47_build(turn=0.0, blink=False):
         def jp(p_): jup(p_, jx, jy, 1.9 * r, -6, s, state=MC.jupan_state(12, 12, 0))
         sp = HS(eyes="closed" if blink else "half", brows="calm", mouth="smile", look=(-.2, .5), lid=.2)
         return olds(p, g["hx"], g["hy"], r, g["yaw"], 6, sp, s, cheeks="returned", health="strong", age="later", clothes="later",
-                    legs="cross", jupan=jp,
+                    legs="cross", bottom=3.4, jupan=jp,
                     arms=[dict(sh="near", hand=(jx - .2 * r, jy - .15 * r), hr=.3 * r, bend=.2),
                           dict(sh="far", hand=(jx + .95 * r, jy + .1 * r), hr=.3 * r, bend=-.2, front=False)])
     pg, _ = fig(grown); po, _ = fig(old)
@@ -853,7 +858,7 @@ def s48_build(tod):
                     health="strong", age="later", clothes="later", bottom=U.chest_up(g["hy"], r), stick=(sx, g["hy"] + 1.6 * r, sx + .1 * r, 2000),
                     arms=[dict(sh="near", hand=(sx, g["hy"] + 1.8 * r), hr=.3 * r, bend=.2)])
     po, _ = fig(old)
-    d = assemble(s, [po]); d["shade"] = (1440, 2000, (.4, .45, .6), .75)     # the near stream in shade: the band field and the darks
+    d = assemble(s, [po]); d["shade"] = (1440, 2000, (.5, .55, .7), .5)     # the near stream in shade: the band field and the darks
     return d
 
 B48 = CU.ShotBake("s48", {n: (lambda t=t: s48_build(t)) for n, t in SEASONS}, ref="summer", median=38.0)

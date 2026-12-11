@@ -166,7 +166,7 @@ def neutral_darks(img, k=1.0, knee=.16):
     w = (np.clip(1 - y / knee, 0, 1) ** 1.5 * k)[..., None]
     return (img * (1 - w) + y[..., None] * w).astype(np.float32)
 
-def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True, neutral=0.0):
+def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True, neutral=0.0, deep_each=False):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, None | box, [tags in front])})]; the FIRST job is the grade reference.
     builder(**kw) -> (layers, Lp, occl, planes{tag: Plane}, keep[(tag, k)]). Returns {key: (skia image, (x0, y0))}, all kept."""
     deps = tuple(deps) + (builder,)
@@ -180,7 +180,9 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
             if deep:   # (fish GRADE-01) one per-channel black level for the whole shot, measured on the reference state
                 if bk is None:
                     bk = black_level(img, deep); print("bake %s black level %s" % (name, np.round(bk, 3)))
-                img = apply_black(img, bk)
+                # deep_each: a light change baked as states (the door flooding open, the blaze) lifts the inks with it; each
+                # state then takes its own black level ON TOP of the shot's (never shallower), so the inks stay at the floor
+                img = apply_black(img, np.maximum(bk, black_level(img, deep)) if deep_each else bk)
             img = neutral_darks(img, neutral)
             if prm is None: prm = prm2; print("bake %s prm %s" % (name, [round(float(x), 3) for x in prm]))
             for key, spec in ex.items():
@@ -203,7 +205,7 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
         def fn(k=k):
             r = get_all()[k]
             return r if r[1] is not None else (r[0], None)
-        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median, deep, neutral)
+        res[k] = KEEP.kept("%s_%s" % (name, k), fn, src, v, repr(jobs), repr(fixed), repr(toe), median, deep, neutral, deep_each)
     return res
 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):

@@ -136,7 +136,7 @@ def shot_states(sid):
         jobs.sort(key=lambda j: 0 if list(j[1])[0] == ref else 1)
     return B.bake("s%s%s" % (sid, "" if getattr(MC, "CAST_READY", False) else ("wip" if cast_ready() else "pv")), _with_keys(sp["build"]), jobs, median=sp.get("median", 34.0),
                   fixed=sp.get("fixed"), toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", True), deps=tuple(sp.get("deps", ())) + (sp["build"], old_man, boy, son, dil, girl, jupan, lying), v=(sp.get("v", 1), shot_consts(sid)),
-                  neutral=sp.get("neutral", 0.0))
+                  neutral=sp.get("neutral", 0.0), deep_each=sp.get("deep_each", False))
 
 def ladder_state(st, f, ladder, first):
     """ladder: [(actor, target drawing, default frame, state name)] in story order; the last whose swap frame <= f is on"""
@@ -183,7 +183,7 @@ def screen_glow(c, x, y, r, col, alpha):
     if alpha <= .003: return
     sh = skia.GradientShader.MakeRadial(skia.Point(x, y), r, [skia.Color4f(col[0], col[1], col[2], min(1.0, alpha)).toColor(),
                                                                skia.Color4f(col[0], col[1], col[2], 0).toColor()])
-    pt = skia.Paint(Shader=sh); pt.setBlendMode(skia.BlendMode.kScreen)
+    pt = skia.Paint(Shader=sh); pt.setBlendMode(skia.BlendMode.kSoftLight)     # soft light: lifts the mids, the inks stay black
     c.drawRect(skia.Rect.MakeXYWH(0, 0, W, H), pt)
 
 def blend_draw(c, S, a, b, t):
@@ -1008,7 +1008,10 @@ def _s25_build(blink=None):
                   S25_L, S25_RD, ink=11, R=300, seed=251, seams=[[(-40, 1500), (1120, 1480)]])
     jupan(q, hx + 60, 1085, 560, 6, S25_L, S25_RD, years=2, months=10)
     q.multiply(box_(-60, 1000, W + 60, H + 40), (.36, .38, .5), alpha=0.46, blur=90)
+    q.add(ellipse(560, 1760, 420, 260), "#d08050", alpha=.12, blur=120)      # a faint warm bounce low on the quilt (flat gate)
     MC.over(fig, q)
+    fig.multiply(box_(-60, -60, W + 60, H + 40), (.62, .64, .8), alpha=.45)     # the darkest frame of the story: the whole picture down a step
+    back.multiply(box_(-60, -60, W + 60, H + 40), (.62, .64, .8), alpha=.35)
     Lp = B.lit(glows=[(hx + 200, -100, 820, (.78, .84, 1.0), .3)], haze=[(0, 600, "#9aa6c4", .05)], vig=.42, vig_col=(.03, .03, .05),
                bloom=(.85, .15, (.9, .94, 1.0)))
     layers = [(back, dict(blur=4.0)), (fig, {})]
@@ -1047,7 +1050,7 @@ def _s27_build(door=0.0, blink=None):
                   S27_L, S27_RD, ink=10, R=140, seed=271, seams=[[(40, 1140), (hx - 60, 1150)]])
     fig.multiply(box_(-60, 1180, W + 60, H + 40), (.4, .42, .56), alpha=0.43, blur=90)
     floor_shadow(back, 1250, k=.7)
-    dg = door_glow(an, tod, 1.1 if door > 0 else .6)
+    dg = door_glow(an, tod, .9 if door > 0 else .6)
     Lp = B.lit(core=dg["core"], glows=dg["glow"], haze=[(0, 1000, "#e8d8c0" if door > 0 else "#b8c4dc", .06)], vig=.3, vig_col=(.04, .04, .06),
                bloom=(.78, .3, (1, .88, .66)))
     layers = [(back, dict(blur=2.0)), (boyp, dict(blur=.8)), (fig, {})]
@@ -1058,7 +1061,7 @@ def _s27_draw(c, f, st, S, name):
     seq_draw(c, S, [(st["f0"], "d0"), (f0 - 4, "d1"), (f0 - 1, "d2"), (f0 + 2, "d3"), (f0 + 5, "d4")], f, n=3)
 
 register(27, _s27_build, [("d0", dict(door=0.0)), ("d1", dict(door=.25)), ("d2", dict(door=.5)), ("d3", dict(door=.78)), ("d4", dict(door=1.0))],
-         draw=_s27_draw, median=30, drift=(0.0, -.2), deep=.03, neutral=1.0)
+         draw=_s27_draw, deep_each=True, median=30, drift=(0.0, -.2), deep=.03, neutral=1.0)
 
 
 # ============================================================================================================================
@@ -1267,7 +1270,7 @@ def _tier_screen(c, f, st):
     """the tier's light step (beats `tier`, 10 f on the swap, held): a warm screen glow from the door over the boy"""
     t0 = light_val(st, "tier", int(st.get("f0", f)), 0.0)
     d = light_val(st, "tier", f, t0) - t0
-    screen_glow(c, 760, 420, 980, (1.0, .9, .7), 1.1 * d)
+    screen_glow(c, 760, 420, 980, (1.0, .86, .6), min(1.0, 2.2 * d))
 
 S31_SWAP = {31: ("boy", "tier1_beads_up", 3040, "beads"), 32: ("boy", "tier2_show", 3119, "show"), 33: ("boy", "tier3_clever", 3219, "clever")}
 S31_SPAN = {31: (3010, 3096), 32: (3097, 3175), 33: (3176, 3254)}
@@ -1298,12 +1301,13 @@ def _s34_build(blaze=0, blink=None, mouth="shut"):
     B.quilt_cover(near, [(-60, 1380), (200, 1330), (420, 1420), (560, 1600), (600, 1980), (-60, 1980)], S34_L, S34_RD, ink=10, R=200, seed=341)
     near.multiply(box_(-60, 1200, 1140, H + 40), (.32, .36, .52), alpha=.75, blur=40)
     floor_shadow(back, 1160, k=.82, col=(.3, .36, .55))          # DARK COOL floor under the red TWICE?
-    dg = door_glow(an, tod, 1.2 if blaze else .9)
+    back.multiply(box_(-60, 1200, W + 60, 1560), (.3, .36, .58), alpha=.6, blur=70)    # the band itself dark and cool (the red word reads)
+    dg = door_glow(an, tod, 1.0 if blaze else .9)
     rays = None
     if blaze:
         m = np.zeros((H, W), np.float32); m[:1110, 230:990] = 1
         rays = dict(src=(hx, hy - 40), mask=m, k=.5, length=.55, tint=(1, .9, .62))
-    Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(hx, hy - 80, 520, (1, .9, .62), .45 if blaze else .3)], haze=[(0, 1100, "#fff0d0", .08)],
+    Lp = B.lit(core=dg["core"], glows=dg["glow"] + [(hx, hy - 80, 520, (1, .9, .62), .34 if blaze else .3)], haze=[(0, 1100, "#fff0d0", .08)],
                rays=rays, vig=.3, vig_col=(.03, .03, .06), bloom=(.72, .45 if blaze else .32, (1, .9, .68)))
     layers = [(back, dict(blur=3.0)), (boyp, {}), (near, dict(blur=6.0))]
     return layers, Lp, np.maximum(boyp.a, near.a), dict(back=back, boy=boyp, near=near), [("boy", .8)]
@@ -1315,7 +1319,7 @@ def _s34_draw(c, f, st, S, name):
     a = "a_" + m if "a_" + m in S else "a_shut"; b = "b_" + m if "b_" + m in S else "b_shut"
     blend_draw(c, S, a, b, t)
 
-register(34, _s34_build, [("a_shut", dict(blaze=0))], draw=_s34_draw,
+register(34, _s34_build, [("a_shut", dict(blaze=0))], draw=_s34_draw, deep_each=True,
          jobs=[(dict(blaze=0, mouth=m), {"a_" + m: "full"}) for m in ("open", "mid", "shut")] +
               [(dict(blaze=1, mouth=m), {"b_" + m: "full"}) for m in ("mid", "shut")], median=38, drift=(0.0, -.15), deep=.03, neutral=1.0)
 

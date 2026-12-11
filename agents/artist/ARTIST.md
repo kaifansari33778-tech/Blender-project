@@ -1766,3 +1766,20 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **Ray-march holes:** grazing rays over a gentle slope need a minimum step that grows with distance (.02 + .006 t), plus a half-res pass that seeds the full-res one (eroded, so no ray starts past a ridge). Check: count unhit pixels below each column's first hit (must be 0).
 - **A sun below the skyline must not glow on the grass:** when the projected sun lands on terrain, move the glow to the skyline above it.
 - **Layout objects need caps:** stroke counts that scale with projected size (bark, needles, straw) went into the thousands for a tree next to the lens, and a render hung for 15 minutes. Cap every count, and skip trees whose top is behind or over the lens (a top-down lens).
+- **A light step drawn over the finished frame must not use screen or plus:** they lift the inks with the mids (31: p0.5 9 -> 19 once the tier glow came up). Use soft light, which leaves black at black.
+- **A shot whose baked states carry a light change** (27's door flooding open, 34's blaze) **lifts its inks in the bright states when the black level is measured on the first state only** (ch2% 26-37). Opt in to `deep_each`: each state also takes its own black level, never shallower than the shot's. The grade prm stays one per shot.
+- **The red peak word needs its field checked on the rendered frame:** after the floor lifts, 34's band went mid grey-tan behind TWICE?. Put a dark cool multiply on the band itself.
+- **"The darkest frame" is relative:** check it against the other shots' means. 25 measured 83 while 19's night measured 59, so 25 needed the whole picture taken down a step.
+- **A layout camera that does not frame the shot list's picture: make my own lens, never fake it.** DOOR_HALF put the mat's head end
+  0.75 m under the lens (a giant pillow, the head at the frame bottom). `Room.cam_at(eye, target, f, cy=...)` with the eye on the room's
+  west side found the shot list's picture (head (352, 840), the door at the upper right) in four numeric tries of the projected pts, before
+  any render. The principal point (cy) moves the picture up without the repeated rows a plate shift leaves.
+- **Floor props from an oblique lens: paint them top-down and warp by the floor homography**, with the four source points well inside the
+  view (a canvas corner behind the lens projects to -9999 and wrecks the homography). Paint only the prop's own area.
+- **A big plain sky fails the flat gate after the grade** (A's smooth gradient skies: 6-16 %). A soft value-noise light breakup (4.5 %) plus
+  a diagonal ramp on the plate's sky (1 - occl) fixes it without visible texture.
+- **A dying light must not go to black.** Animating the room's door_glow to 0 crushed 18 % of shot 50 to (0, 0, 0); the beats asked "mean
+  kept above 30". Fade it to half and let the cool shade band do the rest.
+- **Read the beats before timing anything.** The Choreographer's swaps land 2-12 f off the shot list's frames, the push-ins go to 1.08-1.13
+  (47 starts at 1.558), blinks and light channels (sunset, season, dark, sun, dim) are per frame: `stepk()` snaps the beats' blend to the
+  eased in-betweens on threes and latches it; `lightv()` reads the light channels.
