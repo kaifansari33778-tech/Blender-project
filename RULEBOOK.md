@@ -971,3 +971,15 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - Check the caption band on every artist sheet at the largest camera scale: hands, props and chins drifted into y 1290-1440 in 11 shots.
 - Red caption words need a cool or dark field behind them; red on a red-orange rug vanished.
 - Close-up beats (clam, sniff) ran the hero to 72-93% of frame width; accepted as close-up framing, flagged as a known weak point.
+
+## dog_farmer (2026-12-11) - lessons
+- Push in to chest-up on every story shot: full-length figures left the lower 40% as empty floor in A's and C's first passes. Test: no boots or knees in frame, floor-only rows below y 1440 under 25%.
+- A peak beat must show the action itself: the jaw visibly clamped on the hand, near frame centre, with the victim's whole face in frame.
+- Body states must match the words: "dying, skin and bones" needs the thin body (ribs, hips) from a view where the silhouette shows it.
+- The cast's `eat` pose at a three-quarter or profile view reads as a second head coming out of the chest; use the lying chin-over-bowl pose.
+- Latch pose swaps: once a swap lands, hold the new drawing on every frame. One-frame pop-backs slipped through in shots 38 and 39; run a pop scan before the join.
+- A falling prop needs its fall drawn frame by frame, not a jump to its resting place.
+- Measure blacks on the area the camera shows, and neutralise tinted darks (pull each dark pixel toward its own grey); red- or blue-tinted floors failed in shots 12, 22, 36 and 46.
+- Keep continuity props (the collar) across a cut even when the next shot is drawn by another artist.
+- Check the caption band through the shot camera, push included, on every frame; gags belong above y 1280.
+- The cast owner's later edits to the cast change its hash and invalidate other artists' bakes: freeze the cast once two artists are rendering, or make only pure additions.
