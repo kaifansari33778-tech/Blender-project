@@ -31,6 +31,9 @@ CHANGES (newest last):
                        Now 5 rods across the frame, 1 upper bead over a heavy crossbeam + 4 below, fat bicone wood beads (~1/6 of w),
                        counted beads against the beam; years on rods 0-1 (tens, units), months on rods 3-4. The frame is now about
                        .8 w tall (was .36 w): re-check the box against faces and the caption band. New anchor: beam. fallback ignored.
+  A 2026-12-11 13:50   ADDITION (lead, MAJ-05): jupan(..., hi=None): hi=(rod, bead) or a list of them draws the count highlight, a pale
+                       warm-yellow glow ring round that bead (bead 0 = upper, 1..4 = lower from the beam). Default None = unchanged
+                       output. Pair it with bead_clack() ticks for ~6 frames on the frame the count is spoken.
 
 API TO BUILD (A; names fixed by the shot list, ../shotlist_full.json + ../artist_requests.md):
   old_man(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks='pink', health='well', age='now', clothes='outdoor', stains=0,
@@ -1905,7 +1908,7 @@ def wristband(p, x, y, hr, L=(-.4, -.5, .75), rd=(1, -.3), ink=8):
 
 
 # ====================================================================== THE JUPAN (the running device)
-def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, second=False, ink=None, rim=RIM, tilt=0.0, fallback=None, **hooks):
+def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, second=False, ink=None, rim=RIM, tilt=0.0, fallback=None, hi=None, **hooks):
     """the old man's wooden abacus (jupan), NO characters or marks on it. (x, y) its centre, w its width in px (the long side), ang its turn
     on screen (degrees, clockwise). REDRAWN 2026-12-11 (lead: the 12-bead rods read as a ladder): FIVE rods across the frame, each with ONE
     upper bead above a heavy crossbeam and FOUR below it; fat bicone beads (diamond profile) about 1/6 of the width, warm wood with a
@@ -1914,6 +1917,9 @@ def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, secon
     MONTHS (tens, units). state = jupan_state(years, months, ...); floats slide the next bead part-way (2.5 = the third bead half-way to
     the beam: the flick in-betweens). second=True: the second jupan (paler new wood). tilt: the frame seen tipped away (0 flat .. .6).
     fallback: accepted for the old signature, no longer used. Height = about .8 w.
+    hi=(rod, bead) or a list of them: the COUNT HIGHLIGHT, a pale warm-yellow glow ring round that bead (rod 0..4; bead 0 = the upper bead,
+    1..4 = the lower beads from the beam down), drawn over everything; show it for ~6 frames on the frame the count is spoken, with
+    bead_clack() ticks. Default None = no highlight (unchanged output).
     Returns dict(beads=[(x, y, rod, i)] (rod 'y' | 'm' | '-'), ends=[(x, y)] (the two side bars), box=(x0, y0, x1, y1), hand_at=(x, y)
     (the next years bead to move), beam=[(x, y), (x, y)] (the crossbeam's ends))."""
     st = state or jupan_state(0, 0)
@@ -1961,15 +1967,16 @@ def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, secon
     yv, mv = float(st["years"]), float(st["months"])
     vals = [math.floor(yv / 10), yv - 10 * math.floor(yv / 10), 0.0, math.floor(mv / 10), mv - 10 * math.floor(mv / 10)]
     names = ["y", "y", "-", "m", "m"]
+    loc = []                                                       # each bead's (u, v) in the frame's own coordinates
     out = dict(beads=[], ends=[T(-hw, 0), T(hw, 0)], box=None, hand_at=None, beam=[T(-hw, (beam0 + beam1) / 2), T(hw, (beam0 + beam1) / 2)])
     for k, u in enumerate(us):
         up, lo = digit(vals[k])
         v_up = (beam0 - pitch * 1.5) + pitch * up                  # rest at the top, counted against the beam
-        out["beads"].append(bead(u, v_up) + (names[k], 0))
+        out["beads"].append(bead(u, v_up) + (names[k], 0)); loc.append((u, v_up))
         for b in range(4):
             fk = min(1.0, max(0.0, lo - b))
             v_c = beam1 + pitch * (b + .5); v_r = beam1 + pitch * (b + 1.5)
-            out["beads"].append(bead(u, v_r + (v_c - v_r) * fk) + (names[k], b + 1))
+            out["beads"].append(bead(u, v_r + (v_c - v_r) * fk) + (names[k], b + 1)); loc.append((u, v_r + (v_c - v_r) * fk))
         if k == 1:
             b_next = int(min(3, max(0, math.floor(lo))))
             out["hand_at"] = T(u, beam1 + pitch * (b_next + 1.5))
@@ -1979,6 +1986,21 @@ def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, secon
         bar = poly([T(u0, v0), T(u1, v0), T(u1, v1), T(u0, v1)])
         form(p, bar, frame, light=L, shade=_sh(frame, .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .75, R=R_)
         p.stroke([T(u0 + bt * .3, v0 + (v1 - v0) * .3), T(u1 - bt * .3, v0 + (v1 - v0) * .3)], max(1, w * .004), max(1, w * .004), mix(frame, "#e8c890", .35), alpha=.4)
+    if hi:
+        his = [hi] if isinstance(hi[0], (int, np.integer)) else list(hi)
+        groups = {}
+        for rod_i, bead_i in his:
+            idx = int(rod_i) * 5 + int(bead_i)
+            if 0 <= idx < len(loc): groups.setdefault(int(rod_i), []).append(loc[idx])
+        for rod_i, pts_ in groups.items():                         # one rounded ring round the highlighted beads of each rod
+            u0 = pts_[0][0]; va, vb_ = min(q[1] for q in pts_), max(q[1] for q in pts_)
+            rx, ry = bw * .64, bh * .82
+            ring = [T(u0 + rx * math.cos(a_), vb_ + ry * math.sin(a_)) for a_ in np.linspace(0, math.pi, 31)] + \
+                   [T(u0 + rx * math.cos(a_), va + ry * math.sin(a_)) for a_ in np.linspace(math.pi, 2 * math.pi, 31)]
+            ring = ring + ring[:2]
+            p.stroke(ring, max(4, bh * .5), max(4, bh * .5), "#fff0a0", alpha=.55, taper=(0, 0), blur=max(2, bh * .25))
+            p.stroke(ring, max(2, bh * .14), max(2, bh * .14), "#fff6c8", alpha=.95, taper=(0, 0))
+        out["hi"] = his
     xs = [T(u, v)[0] for u in (-hw, hw) for v in (-hh, hh)]; ys = [T(u, v)[1] for u in (-hw, hw) for v in (-hh, hh)]
     out["box"] = (min(xs), min(ys), max(xs), max(ys))
     return out
