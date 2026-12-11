@@ -1,0 +1,55 @@
+# friends swap frames (Choreographer, work/choreo/make_beats_full.py). Frame = the first frame drawing B is on screen: blend 0 on the frame before,
+# 1 (or the settle value) on this frame, never in between (hard latch, no dissolve). Layer moves (`part.channel` 0-1) and per-frame paths are in beats_full.json marks.
+
+1: 81 line: tug_heroic -> tug_peak [blend 1.06 -> 1 by 89]; 84 max: hang_brace_34FR_low -> hang_grin_34FR_low (reaction)
+2: 185 feet: braced_on_bank -> dangle [blend 1.06 -> 1 by 193]; 188 duck: stand_ankle_profile -> look_up (reaction) [blend 1.04 -> 1 by 194]
+3: 245 gym: tug_34FL_eye -> shake_shaker [blend 1.06 -> 1 by 253]; 245 rope: taut_f0 -> frays1 (tuft)
+4: 328 rope: frays1 -> frays2 (stage); 328 selfie: tug -> selfie_turn [blend 1.06 -> 1 by 334]; 340 rope: frays2 -> frays3 (stage); 340 suit: tug -> call_walk [blend 1.06 -> 1 by 346]; 354 boba: tug -> crouch_cup [blend 1.06 -> 1 by 360]; 354 rope: frays3 -> frays4 (stage); 370 gamer: tug -> console [blend 1.06 -> 1 by 376]; 370 rope: frays4 -> frays5 (stage); 386 beats: tug -> dance [blend 1.06 -> 1 by 392]; 386 rope: frays5 -> frays6; 402 max: hang_brace_34FR_low -> drop_oh
+5: none (held drawings; layer moves, loops and the camera only)
+6: 562 folder: in_hand_top -> landed (contact); 562 six: booth_laugh_high -> dodge_all [blend 1.06 -> 1 by 570]
+7: none (held drawings; layer moves, loops and the camera only)
+8: 720 beats: offscreen -> flop_seat [blend 1.04 -> 1 by 724]; 724 max: pyjamas_wheel_34FR -> pyjamas_wheel_free (reaction)
+9: 841 max: offscreen_right -> cake_carry_34FL (entrance)
+10: 936 max: sofa_strain_34F_low -> heave_step; 939 theo: sleeve_only -> sleeve_regrip (reaction)
+11: none (held drawings; layer moves, loops and the camera only)
+12: none (held drawings; layer moves, loops and the camera only)
+13: 1220 door: open -> swing_half (stage); 1226 door: swing_half -> shut
+14: 1347 max: box_sit_photo_high -> box_sit_photo_down
+15: 1387 door: ajar -> shut
+16: none (held drawings; layer moves, loops and the camera only)
+17: none (held drawings; layer moves, loops and the camera only)
+18: 1608 bubble: hidden -> shown (entrance)
+19: none (held drawings; layer moves, loops and the camera only)
+20: 1799 phone: glow_floor -> face_down
+21: 1911 selfie: mirror_pose_rear -> mirror_turn_back (reaction)
+22: none (held drawings; layer moves, loops and the camera only)
+23: 2062 beats: panel_dance -> jab [blend 1.06 -> 1 by 2070]; 2062 boba: panel_cafe -> jab [blend 1.06 -> 1 by 2070]; 2062 gym: panel_curl -> jab [blend 1.06 -> 1 by 2070]; 2108 beats: jab -> pocket; 2108 boba: jab -> pocket; 2108 gym: jab -> pocket
+24: 2160 rope: frays6 -> cobweb1 (stage); 2166 rope: cobweb1 -> cobweb2 (stage); 2172 rope: cobweb2 -> cobwebs; 2196 ducklings: offscreen_reeds -> look_up [blend 1.04 -> 1 by 2202]
+25: 2309 branch: over_face -> swing1 (stage); 2313 branch: swing1 -> swing2 (stage); 2317 branch: swing2 -> aside; 2368 theo: brace_rope_34FL_low -> brace_face_light
+26: 2492 theo: ots_rear_left_high -> ots_regrip
+27: 2639 theo: offscreen -> arrive_bags (entrance); 2642 max: bench_alone_34FR -> look_up (reaction)
+28: none (held drawings; layer moves, loops and the camera only)
+29: 2761 key: loop -> in_palm (contact); 2765 max: look_down_key_34F -> hand_closed (reaction)
+30: none (held drawings; layer moves, loops and the camera only)
+31: 2908 calendar: page1 -> flip1 (stage); 2908 stack: short -> step1 (stage); 2914 calendar: flip1 -> flip2 (stage); 2914 stack: step1 -> step2 (stage); 2920 calendar: flip2 -> flip3; 2920 stack: step2 -> tall
+32: none (held drawings; layer moves, loops and the camera only)
+33: none (held drawings; layer moves, loops and the camera only)
+34: 3222 theo: edge_smile -> coffee_give; 3225 max: wallet_lap_34FL_high -> coffee_hold (reaction)
+35: none (held drawings; layer moves, loops and the camera only)
+36: 3404 max: door_key_34FL -> door_key_turned; 3407 door: shut -> ajar (stage); 3410 door: ajar -> open
+37: none (held drawings; layer moves, loops and the camera only)
+38: 3533 phone: hop_cycle_on2 -> web_torn [blend 1.06 -> 1 by 3539]; 3547 max: mug_34FL -> turn_look [blend 1.04 -> 1 by 3553]
+39: 3654 six: window_hats_grin -> blowers_half (stage); 3657 six: blowers_half -> blowers_out [blend 1.06 -> 1 by 3665]; 3675 selfie: window_popper_ready -> popper [blend 1.04 -> 1 by 3681]
+40: 3798 max: close_polite_34FR_low -> smile_half (stage); 3804 max: smile_half -> warm_smile
+41: 3867 six: window_blowers_out_soft -> blowers_droop (stage)
+42: 4055 six: cake_laugh -> cheer
+43: none (held drawings; layer moves, loops and the camera only)
+44: 4196 theo: ots_rear_right_bench -> ots_orange_given; 4199 max: sit_look_34FL -> orange_hold (reaction)
+45: none (held drawings; layer moves, loops and the camera only)
+46: none (held drawings; layer moves, loops and the camera only)
+47: 4508 theo: brace_rope_34FL_low -> brace_deep
+48: 4553 max: hang_34FL_from_water -> slip_drop; 4559 max: slip_drop -> caught (contact); 4563 duck: stand_ankle_profile -> look_up (reaction)
+49: none (held drawings; layer moves, loops and the camera only)
+50: 4746 theo: low_rope_34FR -> plant_lean
+51: 4809 theo: knot_waist_34FL -> pat_knot; 4825 knot: tied -> cinched; 4825 theo: pat_knot -> haul
+52: none (held drawings; layer moves, loops and the camera only)

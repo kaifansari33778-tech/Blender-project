@@ -1,0 +1,2816 @@
+{
+ "shots": 52,
+ "missing_shots": [],
+ "beats": 76,
+ "changes": 80,
+ "moves": 65,
+ "drawings": 211,
+ "timeline_warnings": [],
+ "evaluation_errors": [],
+ "landing_problems": [],
+ "gags_not_0_3_before_vowel": [],
+ "gags_in_quiet_zone": [],
+ "ghost_frames": [],
+ "ghost_count": 0,
+ "pop_backs": [],
+ "latch_breaks": [],
+ "overshoot_in_quiet": [],
+ "overshoot_swaps_in_calm": [],
+ "windups_in_quiet": [],
+ "shake_frames": [],
+ "size_keys_on_actors": [],
+ "px_steps_over_8": [],
+ "light_ramps_fall_back": [],
+ "edge_moves": [],
+ "edge_exempt": {
+  "2 feet": "the mud plop lands 23 f before the cut: it is the end of the fall started on 'slipped' (no new start)",
+  "4 rope": "the run and the stop are one beat with BEATS's exit (the stop 37 f before the cut)",
+  "4 max": "the drop is the end of the run",
+  "11 theo": "the hand is in the opening picture; its push starts 10 f after the cut so it arrives on 'heart-BREAK' (HEART S 999 is 17 f after the cut)",
+  "19 suit": "the eyes' return (4 f) completes the one glance and starts 17 f before the cut",
+  "38 phone": "the cut is on 'woke' (lead): the phone is hopping across the cut and tears the web 2 f after it",
+  "41 six": "the droop ripple (3 f a blower) starts 14 f after the cut so its last blower lands on 'THE-o'",
+  "47 theo": "'HOLDS' (S 4509) is 20 f before the cut: the brace is the word; its lean starts 31 f before the cut",
+  "51 theo": "'won't let go' is 'won't' 6 f after the cut; the pat ('let') and the haul ('go') are 16 f apart: the lead's two actions"
+ },
+ "blinks_on_noblink_faces": [],
+ "blinks_badly_placed": [],
+ "breath_out_of_range": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "camera_only_over_21pct": {},
+ "accents_under_60f": [],
+ "r_cam_first_frames": {
+  "1": [
+   1.0,
+   0
+  ],
+  "4": [
+   1.0,
+   0
+  ],
+  "24": [
+   1.0,
+   0
+  ],
+  "45": [
+   1.0,
+   0
+  ],
+  "52": [
+   1.0,
+   0
+  ]
+ },
+ "match_38_39": {
+  "last38": 1.076782,
+  "first39": 1.077626,
+  "step": 0.000844,
+  "about": [
+   540,
+   700,
+   540.0,
+   700.0
+  ]
+ },
+ "shot18_scales": [
+  1.05
+ ],
+ "drawings_added": [
+  [
+   "1",
+   "max",
+   "hang_grin_34FR_low"
+  ],
+  [
+   "4",
+   "rope",
+   "frays2"
+  ],
+  [
+   "4",
+   "rope",
+   "frays4"
+  ],
+  [
+   "8",
+   "max",
+   "pyjamas_wheel_free"
+  ],
+  [
+   "9",
+   "max",
+   "cake_carry_34FL"
+  ],
+  [
+   "10",
+   "theo",
+   "sleeve_regrip"
+  ],
+  [
+   "13",
+   "door",
+   "swing_half"
+  ],
+  [
+   "14",
+   "max",
+   "box_sit_photo_down"
+  ],
+  [
+   "18",
+   "bubble",
+   "shown"
+  ],
+  [
+   "21",
+   "selfie",
+   "mirror_turn_back"
+  ],
+  [
+   "23",
+   "boba",
+   "pocket"
+  ],
+  [
+   "23",
+   "gym",
+   "pocket"
+  ],
+  [
+   "23",
+   "beats",
+   "pocket"
+  ],
+  [
+   "24",
+   "rope",
+   "cobweb2"
+  ],
+  [
+   "24",
+   "rope",
+   "cobweb1"
+  ],
+  [
+   "25",
+   "branch",
+   "swing2"
+  ],
+  [
+   "25",
+   "theo",
+   "brace_face_light"
+  ],
+  [
+   "25",
+   "branch",
+   "swing1"
+  ],
+  [
+   "26",
+   "theo",
+   "ots_regrip"
+  ],
+  [
+   "29",
+   "key",
+   "in_palm"
+  ],
+  [
+   "29",
+   "max",
+   "hand_closed"
+  ],
+  [
+   "31",
+   "stack",
+   "step2"
+  ],
+  [
+   "31",
+   "calendar",
+   "flip2"
+  ],
+  [
+   "31",
+   "calendar",
+   "flip1"
+  ],
+  [
+   "31",
+   "stack",
+   "step1"
+  ],
+  [
+   "36",
+   "max",
+   "door_key_turned"
+  ],
+  [
+   "39",
+   "six",
+   "blowers_half"
+  ],
+  [
+   "40",
+   "max",
+   "smile_half"
+  ],
+  [
+   "44",
+   "theo",
+   "ots_orange_given"
+  ],
+  [
+   "44",
+   "max",
+   "orange_hold"
+  ],
+  [
+   "48",
+   "max",
+   "slip_drop"
+  ],
+  [
+   "51",
+   "theo",
+   "haul"
+  ],
+  [
+   "51",
+   "theo",
+   "pat_knot"
+  ]
+ ],
+ "gag_table": [
+  {
+   "shot": "1",
+   "gag": "G1",
+   "actor": "line",
+   "word": "rope.",
+   "key": 81,
+   "vowel": 84,
+   "editor_vowel": 82,
+   "early": 3,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "2",
+   "gag": "G1",
+   "actor": "feet",
+   "word": "slipped,",
+   "key": 185,
+   "vowel": 186,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "3",
+   "gag": "G1",
+   "actor": "gym",
+   "word": "go,",
+   "key": 245,
+   "vowel": 248,
+   "editor_vowel": 246,
+   "early": 3,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "3",
+   "gag": "G1",
+   "actor": "rope",
+   "word": "go,",
+   "key": 245,
+   "vowel": 248,
+   "editor_vowel": 246,
+   "early": 3,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "selfie",
+   "word": "",
+   "key": 328,
+   "vowel": null,
+   "editor_vowel": null,
+   "early": null,
+   "early_vs_editor": null,
+   "rule": "free"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "suit",
+   "word": "by",
+   "key": 340,
+   "vowel": 341,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "boba",
+   "word": "one.",
+   "key": 354,
+   "vowel": 355,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "gamer",
+   "word": "",
+   "key": 370,
+   "vowel": null,
+   "editor_vowel": null,
+   "early": null,
+   "early_vs_editor": null,
+   "rule": "free"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "beats",
+   "word": "",
+   "key": 386,
+   "vowel": null,
+   "editor_vowel": null,
+   "early": null,
+   "early_vs_editor": null,
+   "rule": "free"
+  },
+  {
+   "shot": "4",
+   "gag": "G1",
+   "actor": "max",
+   "word": "",
+   "key": 402,
+   "vowel": null,
+   "editor_vowel": null,
+   "early": null,
+   "early_vs_editor": null,
+   "rule": "free"
+  },
+  {
+   "shot": "6",
+   "gag": "G2",
+   "actor": "six",
+   "word": "bill.",
+   "key": 562,
+   "vowel": 563,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "6",
+   "gag": "G2",
+   "actor": "folder",
+   "word": "bill.",
+   "key": 562,
+   "vowel": 563,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "7",
+   "gag": "G3b",
+   "actor": "car",
+   "word": "picked",
+   "key": 661,
+   "vowel": 662,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "8",
+   "gag": "G3b",
+   "actor": "beats",
+   "word": "a.m.",
+   "key": 720,
+   "vowel": 721,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "22",
+   "gag": "G4",
+   "actor": "gym",
+   "word": "wrote,",
+   "key": 1971,
+   "vowel": 1972,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "23",
+   "gag": "G4",
+   "actor": "gym",
+   "word": "bro.",
+   "key": 2062,
+   "vowel": 2063,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "23",
+   "gag": "G4",
+   "actor": "beats",
+   "word": "bro.",
+   "key": 2062,
+   "vowel": 2063,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "23",
+   "gag": "G4",
+   "actor": "boba",
+   "word": "bro.",
+   "key": 2062,
+   "vowel": 2063,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "24",
+   "gag": "G4",
+   "actor": "rope",
+   "word": "never",
+   "key": 2172,
+   "vowel": 2175,
+   "editor_vowel": 2172,
+   "early": 3,
+   "early_vs_editor": 0,
+   "rule": "gag"
+  },
+  {
+   "shot": "24",
+   "gag": "G4",
+   "actor": "ducklings",
+   "word": "came.",
+   "key": 2196,
+   "vowel": 2197,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "38",
+   "gag": "G5",
+   "actor": "phone",
+   "word": "woke",
+   "key": 3533,
+   "vowel": 3536,
+   "editor_vowel": 3534,
+   "early": 3,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "38",
+   "gag": "G5",
+   "actor": "max",
+   "word": "up.",
+   "key": 3547,
+   "vowel": 3548,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "39",
+   "gag": "G5",
+   "actor": "six",
+   "word": "party",
+   "key": 3657,
+   "vowel": 3658,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "39",
+   "gag": "G5",
+   "actor": "selfie",
+   "word": "Saturday?",
+   "key": 3675,
+   "vowel": 3677,
+   "editor_vowel": 3676,
+   "early": 2,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "40",
+   "gag": "G6b",
+   "actor": "max",
+   "word": "smiled,",
+   "key": 3804,
+   "vowel": 3805,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "41",
+   "gag": "G6b",
+   "actor": "six",
+   "word": "Theo.",
+   "key": 3882,
+   "vowel": 3884,
+   "editor_vowel": 3883,
+   "early": 2,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  }
+ ],
+ "shot_stats": {
+  "1": {
+   "frames": 132,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11669,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  },
+  "2": {
+   "frames": 91,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07758,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "3": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07585,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "4": {
+   "frames": 127,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11224,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  },
+  "5": {
+   "frames": 70,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05822,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "6": {
+   "frames": 123,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.10695,
+    "z1": 1.0,
+    "about": [
+     540,
+     820
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.26
+   }
+  },
+  "7": {
+   "frames": 67,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05689,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "8": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07413,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "9": {
+   "frames": 128,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10875,
+    "about": [
+     620,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "10": {
+   "frames": 68,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.5,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.05778,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "11": {
+   "frames": 98,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08416,
+    "about": [
+     540,
+     780
+    ],
+    "direction": "push",
+    "pct_per_s": 5.21
+   }
+  },
+  "12": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08012,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "13": {
+   "frames": 107,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.09141,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "14": {
+   "frames": 88,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0759,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "15": {
+   "frames": 68,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.05698,
+    "z1": 1.0,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "16": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05408,
+    "about": [
+     530,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "17": {
+   "frames": 90,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07709,
+    "z1": 1.0,
+    "about": [
+     620,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.2
+   }
+  },
+  "18": {
+   "frames": 125,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.6,
+   "drift_min_px": 0.645,
+   "drift_mean_px": 0.645,
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.05,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "special",
+    "pct_per_s": null
+   }
+  },
+  "19": {
+   "frames": 64,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05355,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.1
+   }
+  },
+  "20": {
+   "frames": 74,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.06292,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "21": {
+   "frames": 91,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0765,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.1
+   }
+  },
+  "22": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.05272,
+    "z1": 1.0,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "23": {
+   "frames": 124,
+   "still_pct": 0.0,
+   "camera_only_pct": 9.7,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10957,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  },
+  "24": {
+   "frames": 146,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12916,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  },
+  "25": {
+   "frames": 151,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12651,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "26": {
+   "frames": 143,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.11622,
+    "z1": 1.0,
+    "about": [
+     600,
+     640
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.91
+   }
+  },
+  "27": {
+   "frames": 97,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0816,
+    "about": [
+     560,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.1
+   }
+  },
+  "28": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0527,
+    "z1": 1.0,
+    "about": [
+     520,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "29": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.2,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07283,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.33
+   }
+  },
+  "30": {
+   "frames": 66,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05603,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "31": {
+   "frames": 98,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08365,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "32": {
+   "frames": 121,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10121,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "33": {
+   "frames": 103,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08606,
+    "z1": 1.0,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.06
+   }
+  },
+  "34": {
+   "frames": 82,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.2,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07066,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "35": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07483,
+    "z1": 1.0,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "36": {
+   "frames": 76,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06626,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push",
+    "pct_per_s": 5.3
+   }
+  },
+  "37": {
+   "frames": 80,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07003,
+    "about": [
+     500,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.32
+   }
+  },
+  "38": {
+   "frames": 92,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07678,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "39": {
+   "frames": 141,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07763,
+    "z1": 1.19575,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "40": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07585,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "41": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09113,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "42": {
+   "frames": 136,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11642,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "43": {
+   "frames": 54,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04623,
+    "about": [
+     530,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "44": {
+   "frames": 99,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08451,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "45": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08462,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  },
+  "46": {
+   "frames": 102,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08923,
+    "z1": 1.0,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.3
+   }
+  },
+  "47": {
+   "frames": 80,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06663,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "48": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07416,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "49": {
+   "frames": 111,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0977,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.33
+   }
+  },
+  "50": {
+   "frames": 61,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05063,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "51": {
+   "frames": 110,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.8,
+   "drift_min_px": 0.658,
+   "drift_mean_px": 0.658,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12,
+    "about": [
+     540,
+     880
+    ],
+    "direction": "push",
+    "pct_per_s": 6.61
+   }
+  },
+  "52": {
+   "frames": 171,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.15143,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push",
+    "pct_per_s": 5.34
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "rope.",
+   "S": 84,
+   "ED": 82,
+   "rule": "gag",
+   "planned": 81,
+   "shown": 81,
+   "window": [
+    81,
+    82
+   ],
+   "gag": "G1",
+   "actor": "line",
+   "kind": "swap",
+   "what": "G1 set-up: the whole line heaves back on 'ROPE' (wind-up 6 f sinking 4 px, latch, blend 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "1",
+   "word": "rope.",
+   "S": 84,
+   "ED": 82,
+   "rule": "react",
+   "planned": 84,
+   "shown": 84,
+   "window": [
+    82,
+    85
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max's grin widens (3 f after the heave)",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "slipped,",
+   "S": 186,
+   "ED": null,
+   "rule": "gag",
+   "planned": 185,
+   "shown": 185,
+   "window": [
+    183,
+    186
+   ],
+   "gag": "G1",
+   "actor": "feet",
+   "kind": "swap",
+   "what": "G1: the trainers skid off the bank face on 'SLIPPED' (latch, 1.06 -> 1 over 8 f); the mud clump starts falling the same frame",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "slipped,",
+   "S": 186,
+   "ED": null,
+   "rule": "react",
+   "planned": 188,
+   "shown": 188,
+   "window": [
+    186,
+    189
+   ],
+   "gag": null,
+   "actor": "duck",
+   "kind": "swap",
+   "what": "the duck looks up (3 f after the skid, small settle)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "go,",
+   "S": 248,
+   "ED": 246,
+   "rule": "gag",
+   "planned": 245,
+   "shown": 245,
+   "window": [
+    245,
+    246
+   ],
+   "gag": "G1",
+   "actor": "gym",
+   "kind": "swap",
+   "what": "G1: GYM lets go on 'GO' (wind-up 6 f, latch, 1.06 -> 1 over 8 f) to shake his shaker",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "go,",
+   "S": 248,
+   "ED": 246,
+   "rule": "gag",
+   "planned": 245,
+   "shown": 245,
+   "window": [
+    245,
+    246
+   ],
+   "gag": "G1",
+   "actor": "rope",
+   "kind": "swap",
+   "what": "the first fray tuft bursts on the same frame (latched); the rope slides 8 px (out_cubic 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 328,
+   "shown": 328,
+   "window": [
+    327,
+    329
+   ],
+   "gag": "G1",
+   "actor": "selfie",
+   "kind": "swap",
+   "what": "G1 ripple: SELFIE lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "by",
+   "S": 341,
+   "ED": null,
+   "rule": "gag",
+   "planned": 340,
+   "shown": 340,
+   "window": [
+    338,
+    341
+   ],
+   "gag": "G1",
+   "actor": "suit",
+   "kind": "swap",
+   "what": "G1 ripple: SUIT lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "one.",
+   "S": 355,
+   "ED": null,
+   "rule": "gag",
+   "planned": 354,
+   "shown": 354,
+   "window": [
+    352,
+    355
+   ],
+   "gag": "G1",
+   "actor": "boba",
+   "kind": "swap",
+   "what": "G1 ripple: BOBA lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 370,
+   "shown": 370,
+   "window": [
+    369,
+    371
+   ],
+   "gag": "G1",
+   "actor": "gamer",
+   "kind": "swap",
+   "what": "G1 ripple: GAMER lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 386,
+   "shown": 386,
+   "window": [
+    385,
+    387
+   ],
+   "gag": "G1",
+   "actor": "beats",
+   "kind": "swap",
+   "what": "G1 ripple: BEATS lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 402,
+   "shown": 402,
+   "window": [
+    401,
+    403
+   ],
+   "gag": "G1",
+   "actor": "max",
+   "kind": "swap",
+   "what": "G1: the rope STOPS DEAD in one frame (no overshoot, no settle: the joke is the snap); Max on drop_oh, 20 px lower, 'oh'",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "bill.",
+   "S": 563,
+   "ED": null,
+   "rule": "gag",
+   "planned": 562,
+   "shown": 562,
+   "window": [
+    560,
+    563
+   ],
+   "gag": "G2",
+   "actor": "six",
+   "kind": "swap",
+   "what": "G2: the folder lands and all six snap into their excuse poses on the SAME frame (wind-up 6 f, latch, 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "bill.",
+   "S": 563,
+   "ED": null,
+   "rule": "gag",
+   "planned": 562,
+   "shown": 562,
+   "window": [
+    560,
+    563
+   ],
+   "gag": "G2",
+   "actor": "folder",
+   "kind": "swap",
+   "what": "the folder lands (contact, no bounce)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "picked",
+   "S": 662,
+   "ED": null,
+   "rule": "gag",
+   "planned": 661,
+   "shown": 661,
+   "window": [
+    659,
+    662
+   ],
+   "gag": "G3b",
+   "actor": "car",
+   "kind": "chan",
+   "what": "G3b set-up: the car glides in from the right and stops on 'PICKED' (out_cubic 12 f), a 3 px suspension dip",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "a.m.",
+   "S": 721,
+   "ED": null,
+   "rule": "gag",
+   "planned": 720,
+   "shown": 720,
+   "window": [
+    718,
+    721
+   ],
+   "gag": "G3b",
+   "actor": "beats",
+   "kind": "swap",
+   "what": "G3b: BEATS flops into the passenger seat on 'a.m.' (latched entrance, 1.04 -> 1 over 4 f), already holding the mug",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "a.m.",
+   "S": 721,
+   "ED": null,
+   "rule": "react",
+   "planned": 724,
+   "shown": 724,
+   "window": [
+    721,
+    724
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max lets go of the mug (4 f after)",
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "birthday,",
+   "S": 866,
+   "ED": null,
+   "rule": "beat",
+   "planned": 865,
+   "shown": 865,
+   "window": [
+    863,
+    866
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "Max arrives with the lit cake on 'BIRTH-day' (slide 24 f out_cubic, no overshoot); the candle glow arrives with him",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "move,",
+   "S": 937,
+   "ED": null,
+   "rule": "beat",
+   "planned": 936,
+   "shown": 936,
+   "window": [
+    934,
+    937
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max heaves the sofa up one step (latched, a 4 px lift settling in 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "move,",
+   "S": 937,
+   "ED": null,
+   "rule": "react",
+   "planned": 939,
+   "shown": 939,
+   "window": [
+    937,
+    940
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "the green sleeve's hand shifts its grip (3 f after)",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1004,
+   "shown": 1004,
+   "window": [
+    1003,
+    1005
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "chan",
+   "what": "the green-sleeved hand slides the tissue box in from the left edge (12 f out_cubic) arriving on 'break' (1005)",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "winter,",
+   "S": 1129,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1128,
+   "shown": 1128,
+   "window": [
+    1126,
+    1129
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the light starts to go from late warm to blue-grey (20 f) and the snow thickens (40 f)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "job.",
+   "S": 1229,
+   "ED": 1226,
+   "rule": "beat",
+   "planned": 1226,
+   "shown": 1226,
+   "window": [
+    1226,
+    1226
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "swap",
+   "what": "the glass door swings shut (open -> swing_half 6 f before -> shut on the vowel, latched); the lobby light goes out (12 f)",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "lost",
+   "S": 1348,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1347,
+   "shown": 1347,
+   "window": [
+    1345,
+    1348
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "he lays the photo face down into the box (forearm layer eased 12 f, at rest latched on the vowel); the light patch reaches night blue",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1387,
+   "shown": 1387,
+   "window": [
+    1386,
+    1388
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "swap",
+   "what": "the door clicks shut (latched) on the t of a-PAR-tment (S 1383 is 12 f after the cut); the hall light goes (12 f)",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "group",
+   "S": 1528,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1527,
+   "shown": 1527,
+   "window": [
+    1525,
+    1528
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "his thumb taps the screen once (5 f down, 6 f up); the glow pulses (4 f up, 12 f down)",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1620,
+   "shown": 1620,
+   "window": [
+    1619,
+    1621
+   ],
+   "gag": null,
+   "actor": "bubble",
+   "kind": "chan",
+   "what": "ONE plain bubble eases up from behind the phone and rests (12 f in_out, no pop, no bounce); then nothing new",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "read",
+   "S": 1753,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1752,
+   "shown": 1752,
+   "window": [
+    1750,
+    1753
+   ],
+   "gag": null,
+   "actor": "suit",
+   "kind": "chan",
+   "what": "the watch lights and the glance icon arrives on 'READ' (10 f in_out); his eyes flick down 2 f after and back 10 f later (pupil slides)",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "nothing.",
+   "S": 1802,
+   "ED": 1799,
+   "rule": "beat",
+   "planned": 1799,
+   "shown": 1799,
+   "window": [
+    1799,
+    1799
+   ],
+   "gag": null,
+   "actor": "phone",
+   "kind": "swap",
+   "what": "she turns the phone face down with one ball hand (latched); eyes to the phone 3 f before, back to the console after",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "heart.",
+   "S": 1902,
+   "ED": 1901,
+   "rule": "beat",
+   "planned": 1900,
+   "shown": 1900,
+   "window": [
+    1899,
+    1901
+   ],
+   "gag": null,
+   "actor": "phone",
+   "kind": "chan",
+   "what": "one tap; the small heart floats up and arrives on 'HEART' (10 f in_out), fades 12 f later",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "heart.",
+   "S": 1902,
+   "ED": 1901,
+   "rule": "free",
+   "planned": 1911,
+   "shown": 1911,
+   "window": [
+    1910,
+    1912
+   ],
+   "gag": null,
+   "actor": "selfie",
+   "kind": "swap",
+   "what": "she turns back to her reflection (latched head drawing, 11 f after)",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "wrote,",
+   "S": 1972,
+   "ED": null,
+   "rule": "gag",
+   "planned": 1971,
+   "shown": 1971,
+   "window": [
+    1969,
+    1972
+   ],
+   "gag": "G4",
+   "actor": "gym",
+   "kind": "chan",
+   "what": "G4 set-up: the curl reaches its top and the phone thumb jabs once without a look (3 f out_cubic)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "bro.",
+   "S": 2063,
+   "ED": null,
+   "rule": "gag",
+   "planned": 2062,
+   "shown": 2062,
+   "window": [
+    2060,
+    2063
+   ],
+   "gag": "G4",
+   "actor": "gym",
+   "kind": "swap",
+   "what": "G4: GYM jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2108,
+   "shown": 2108,
+   "window": [
+    2107,
+    2109
+   ],
+   "gag": null,
+   "actor": "gym",
+   "kind": "swap",
+   "what": "GYM pockets the phone (synced, 46 f after the jab)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "bro.",
+   "S": 2063,
+   "ED": null,
+   "rule": "gag",
+   "planned": 2062,
+   "shown": 2062,
+   "window": [
+    2060,
+    2063
+   ],
+   "gag": "G4",
+   "actor": "beats",
+   "kind": "swap",
+   "what": "G4: BEATS jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2108,
+   "shown": 2108,
+   "window": [
+    2107,
+    2109
+   ],
+   "gag": null,
+   "actor": "beats",
+   "kind": "swap",
+   "what": "BEATS pockets the phone (synced, 46 f after the jab)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "bro.",
+   "S": 2063,
+   "ED": null,
+   "rule": "gag",
+   "planned": 2062,
+   "shown": 2062,
+   "window": [
+    2060,
+    2063
+   ],
+   "gag": "G4",
+   "actor": "boba",
+   "kind": "swap",
+   "what": "G4: BOBA jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2108,
+   "shown": 2108,
+   "window": [
+    2107,
+    2109
+   ],
+   "gag": null,
+   "actor": "boba",
+   "kind": "swap",
+   "what": "BOBA pockets the phone (synced, 46 f after the jab)",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "never",
+   "S": 2175,
+   "ED": 2172,
+   "rule": "gag",
+   "planned": 2172,
+   "shown": 2172,
+   "window": [
+    2172,
+    2172
+   ],
+   "gag": "G4",
+   "actor": "rope",
+   "kind": "swap",
+   "what": "G4 payoff: the cobwebs complete on 'NEV-er' (stages latched 12 f and 6 f before); the light swings once (30 f); snow begins",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "came.",
+   "S": 2197,
+   "ED": null,
+   "rule": "gag",
+   "planned": 2196,
+   "shown": 2196,
+   "window": [
+    2194,
+    2197
+   ],
+   "gag": "G4",
+   "actor": "ducklings",
+   "kind": "swap",
+   "what": "three ducklings paddle in (latched entrance, 1.04 -> 1 over 6 f) and look up at Max on 'CAME'",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "Theo,",
+   "S": 2319,
+   "ED": 2318,
+   "rule": "beat",
+   "planned": 2317,
+   "shown": 2317,
+   "window": [
+    2316,
+    2318
+   ],
+   "gag": null,
+   "actor": "branch",
+   "kind": "swap",
+   "what": "the willow branch swings aside (3 latched drawings, 4 f apart) and the gold light finds his face (14 f)",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "quiet",
+   "S": 2369,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2368,
+   "shown": 2368,
+   "window": [
+    2366,
+    2369
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "he turns his face a little into the light (a 3 px eased lift 12 f, then the latched drawing; no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "forgot",
+   "S": 2493,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2492,
+   "shown": 2492,
+   "window": [
+    2490,
+    2493
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "he resets his grip once (latched hand drawing); the snow slides off the rope (in_cubic 16 f)",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "night",
+   "S": 2641,
+   "ED": 2640,
+   "rule": "beat",
+   "planned": 2639,
+   "shown": 2639,
+   "window": [
+    2638,
+    2640
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "THEO is there at the right edge (latched entrance, whole, no slide)",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "night",
+   "S": 2641,
+   "ED": 2640,
+   "rule": "react",
+   "planned": 2642,
+   "shown": 2642,
+   "window": [
+    2640,
+    2643
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max's head lifts toward him (latched, 3 f after)",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "key.",
+   "S": 2762,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2761,
+   "shown": 2761,
+   "window": [
+    2759,
+    2762
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "chan",
+   "what": "Theo's hand sets the key into Max's palm (12 f in_out) and withdraws 12 f later",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "key.",
+   "S": 2762,
+   "ED": null,
+   "rule": "react",
+   "planned": 2765,
+   "shown": 2765,
+   "window": [
+    2762,
+    2765
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max's hand closes round the key (latched, 4 f after)",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "three",
+   "S": 2909,
+   "ED": 2909,
+   "rule": "beat",
+   "planned": 2908,
+   "shown": 2908,
+   "window": [
+    2906,
+    2909
+   ],
+   "gag": null,
+   "actor": "calendar",
+   "kind": "swap",
+   "what": "the first of three calendar flips lands on 'THREE' (latched, 6 f apart), the stack grows in step, the window goes day-night three times",
+   "ok": true
+  },
+  {
+   "shot": "32",
+   "word": "interview,",
+   "S": 3061,
+   "ED": null,
+   "rule": "beat",
+   "planned": 3060,
+   "shown": 3060,
+   "window": [
+    3058,
+    3061
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "Max straightens his borrowed tie (hand layer, 10 f in_out) as an office building slides past",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "once",
+   "S": 3132,
+   "ED": null,
+   "rule": "beat",
+   "planned": 3131,
+   "shown": 3131,
+   "window": [
+    3129,
+    3132
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "Max's hand with the open wallet comes in from the near right (10 f in_out)",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "owe",
+   "S": 3223,
+   "ED": 3216,
+   "rule": "beat",
+   "planned": 3222,
+   "shown": 3222,
+   "window": [
+    3220,
+    3223
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "Theo's hand pushes the wallet back and gives the coffee (latched hand drawing, a 10 f eased follow-through)",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "owe",
+   "S": 3223,
+   "ED": 3216,
+   "rule": "react",
+   "planned": 3225,
+   "shown": 3225,
+   "window": [
+    3223,
+    3226
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max holds the coffee (latched, 3 f after)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 3404,
+   "shown": 3404,
+   "window": [
+    3403,
+    3405
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "the key turns (latched, 6 f before the door: the lead-in, the door is the beat)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "feet,",
+   "S": 3411,
+   "ED": null,
+   "rule": "beat",
+   "planned": 3410,
+   "shown": 3410,
+   "window": [
+    3408,
+    3411
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "swap",
+   "what": "the door swings open (ajar 3 f before, open on the vowel, latched); warm light across his face (14 f)",
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "woke",
+   "S": 3536,
+   "ED": 3534,
+   "rule": "gag",
+   "planned": 3533,
+   "shown": 3533,
+   "window": [
+    3533,
+    3534
+   ],
+   "gag": "G5",
+   "actor": "phone",
+   "kind": "swap",
+   "what": "G5: the phone hops THROUGH its cobweb on 'WOKE' (latched, 1.06 -> 1 over 6 f; hopping across the cut), the spider drops",
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "up.",
+   "S": 3548,
+   "ED": null,
+   "rule": "gag",
+   "planned": 3547,
+   "shown": 3547,
+   "window": [
+    3545,
+    3548
+   ],
+   "gag": "G5",
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max's head turns to it on 'UP' (latched, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "party",
+   "S": 3658,
+   "ED": null,
+   "rule": "gag",
+   "planned": 3657,
+   "shown": 3657,
+   "window": [
+    3655,
+    3658
+   ],
+   "gag": "G5",
+   "actor": "six",
+   "kind": "swap",
+   "what": "G5: six blowers unroll in sync, landed on 'PAR-ty' (half 3 f before, out on L; 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "Saturday?",
+   "S": 3677,
+   "ED": 3676,
+   "rule": "gag",
+   "planned": 3675,
+   "shown": 3675,
+   "window": [
+    3674,
+    3676
+   ],
+   "gag": "G5",
+   "actor": "selfie",
+   "kind": "swap",
+   "what": "G5: SELFIE fires the confetti popper on 'SAT-ur-day' (1.04 -> 1 over 6 f); confetti falls 54 f",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "smiled,",
+   "S": 3805,
+   "ED": null,
+   "rule": "gag",
+   "planned": 3804,
+   "shown": 3804,
+   "window": [
+    3802,
+    3805
+   ],
+   "gag": "G6b",
+   "actor": "max",
+   "kind": "swap",
+   "what": "G6b set-up: the small warm smile lands on 'SMILED' (smile_half 6 f before, warm_smile on L, latched, no overshoot); the mug lifts 10 f",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "Theo.",
+   "S": 3884,
+   "ED": 3883,
+   "rule": "gag",
+   "planned": 3882,
+   "shown": 3882,
+   "window": [
+    3881,
+    3883
+   ],
+   "gag": "G6b",
+   "actor": "six",
+   "kind": "chanstep",
+   "what": "G6b: the six blowers droop in a ripple left to right, 3 f apart, the last one landing on 'THE-o'; one hat slides over BOBA's glasses",
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "fun.",
+   "S": 4057,
+   "ED": 4056,
+   "rule": "beat",
+   "planned": 4055,
+   "shown": 4055,
+   "window": [
+    4054,
+    4056
+   ],
+   "gag": null,
+   "actor": "six",
+   "kind": "swap",
+   "what": "the candles go out in a puff (4 f) and the table cheers on 'FUN' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 4108,
+   "shown": 4108,
+   "window": [
+    4107,
+    4109
+   ],
+   "gag": null,
+   "actor": "tag_rozer",
+   "kind": "overlay",
+   "what": "source tag 'R\u00f6zer et al., 2020' slides in from the left edge (10 f, out_cubic) from the lead's frame 4098",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "real.",
+   "S": 4199,
+   "ED": 4197,
+   "rule": "beat",
+   "planned": 4196,
+   "shown": 4196,
+   "window": [
+    4196,
+    4197
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "Theo's hand passes Max an orange (hand layer 10 f in_out, then the latched open hand); Max takes it 3 f after",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "real.",
+   "S": 4199,
+   "ED": 4197,
+   "rule": "react",
+   "planned": 4199,
+   "shown": 4199,
+   "window": [
+    4197,
+    4200
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "Max holds the orange (latched)",
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "hold",
+   "S": 4303,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4302,
+   "shown": 4302,
+   "window": [
+    4300,
+    4303
+   ],
+   "gag": null,
+   "actor": "six",
+   "kind": "chan",
+   "what": "the six lift the slack rope a little together (12 f in_out), smiling for a photo",
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "safe.",
+   "S": 4403,
+   "ED": 4390,
+   "rule": "beat",
+   "planned": 4402,
+   "shown": 4402,
+   "window": [
+    4400,
+    4403
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "Max lifts his hand to shade his eyes (arm layer 10 f in_out)",
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "holds",
+   "S": 4509,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4508,
+   "shown": 4508,
+   "window": [
+    4506,
+    4509
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "the rope comes taut (8 f) and he sets his heels and leans back (eased 4 px, then the latched brace, no snap)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "falling.",
+   "S": 4561,
+   "ED": 4560,
+   "rule": "beat",
+   "planned": 4559,
+   "shown": 4559,
+   "window": [
+    4558,
+    4560
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "swap",
+   "what": "the drop: one rigid drawing 40 px down in 6 f (t^2), the rope catches him on 'FALL-ing' (caught, no settle); the duck looks up 4 f after",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "falling.",
+   "S": 4561,
+   "ED": 4560,
+   "rule": "react",
+   "planned": 4563,
+   "shown": 4563,
+   "window": [
+    4560,
+    4563
+   ],
+   "gag": null,
+   "actor": "duck",
+   "kind": "swap",
+   "what": "the duck looks up (latched)",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 4626,
+   "shown": 4626,
+   "window": [
+    4625,
+    4627
+   ],
+   "gag": null,
+   "actor": "tag_dunbar",
+   "kind": "overlay",
+   "what": "source tag 'Dunbar, 2018' slides in from the left edge (10 f, out_cubic) from the lead's frame 4616",
+   "ok": true
+  },
+  {
+   "shot": "50",
+   "word": "one",
+   "S": 4747,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4746,
+   "shown": 4746,
+   "window": [
+    4744,
+    4747
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "he plants his boots and leans back (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "let",
+   "S": 4810,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4809,
+   "shown": 4809,
+   "window": [
+    4807,
+    4810
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "on 'LET' Theo pats the knot (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "go.",
+   "S": 4826,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4825,
+   "shown": 4825,
+   "window": [
+    4823,
+    4826
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "swap",
+   "what": "on 'GO' he hauls once and the knot cinches (latched, no overshoot); the key starts its pendulum",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "go.",
+   "S": 4826,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4825,
+   "shown": 4825,
+   "window": [
+    4823,
+    4826
+   ],
+   "gag": null,
+   "actor": "knot",
+   "kind": "swap",
+   "what": "the knot cinches",
+   "ok": true
+  },
+  {
+   "shot": "52",
+   "word": "rope",
+   "S": 4927,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4926,
+   "shown": 4926,
+   "window": [
+    4924,
+    4927
+   ],
+   "gag": null,
+   "actor": "max",
+   "kind": "chan",
+   "what": "Max lifts the rope's end toward the lens (arm layer 12 f in_out, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "52",
+   "word": "comments.",
+   "S": 5023,
+   "ED": 5022,
+   "rule": "beat",
+   "planned": 5021,
+   "shown": 5021,
+   "window": [
+    5020,
+    5022
+   ],
+   "gag": null,
+   "actor": "theo",
+   "kind": "chan",
+   "what": "Theo's hand rests on Max's shoulder (arm layer 12 f in_out); both hold to the card",
+   "ok": true
+  }
+ ]
+}

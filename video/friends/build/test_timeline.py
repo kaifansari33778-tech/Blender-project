@@ -122,7 +122,11 @@ P2 = os.path.join(OUT, "test_beats_bad.json")
 json.dump({"shots": {"1": {"actors": {"x": {"keys": "not a list"}}}, "2": {"loops": [{"target": "camera"}]}}}, open(P2, "w"))
 tl2 = Timeline(shotlist=PS, beats=P2)
 check("malformed shot 1 falls back", tl2.state(100)["beats"], False)
-check("shot 2 loop missing fields falls back at state()", tl2.state(320)["beats"], False)
+import contextlib, io
+_buf = io.StringIO()
+with contextlib.redirect_stdout(_buf): _st2 = tl2.state(320)               # the malformed fixture warns by design
+check("shot 2 loop missing fields falls back at state()", _st2["beats"], False)
+check("malformed fixture warned (expected)", "beats evaluation failed" in _buf.getvalue(), True)
 open(P2, "w").write('{"shots": {"1": ')
 check("half-written beats.json: defaults", Timeline(shotlist=PS, beats=P2).state(10)["beats"], False)
 # placeholder when there is no shot list
@@ -132,5 +136,18 @@ check("placeholder: ends with the end card", (tlp.shots[-1].id, tlp.shots[-1].f0
 _W = json.load(open(os.path.join(os.path.dirname(HERE), "words.json"), encoding="utf-8"))
 _NS = len({w["sentence"] for w in _W})                     # Army: the last sentence is the CTA ("Follow for more.") on the end card
 check(f"placeholder: one shot per sentence before the CTA ({_NS - 1}) + end", len(tlp.shots), _NS)
-for w in tl.warn[:6]: print("WARN", w)
+for w in tl.warn[:6]: print("EXPECTED (fixture)", w)          # the fixture's gaps and its 30 px / 30 f shake are there to test the warnings
+
+# Choreographer 2026-12-11: the REAL shot list + beats_full.json (FRIENDS_BEATS if set) must load and evaluate every frame with NO warning
+_ROOT = os.path.dirname(HERE)
+_RB = os.environ.get("FRIENDS_BEATS") or os.path.join(_ROOT, "beats_full.json")
+_RS = os.path.join(_ROOT, "shotlist_full.json")
+if os.path.exists(_RB) and os.path.exists(_RS):
+    _buf = io.StringIO()
+    with contextlib.redirect_stdout(_buf):
+        tlr = Timeline(shotlist=_RS, beats=_RB)
+        _n = sum(1 for f in range(tlr.total) if tlr.state(f)["beats"]) if hasattr(tlr, "total") else sum(1 for f in range(TOTAL_DEFAULT) if tlr.state(f)["beats"])
+    check(f"real beats ({os.path.basename(_RB)}): no warnings", tlr.warn, [])
+    check("real beats: story frames evaluated through the beats", _n >= END_CARD_FROM - 1, True)
+    for w in tlr.warn[:10]: print("WARN (real)", w)
 print("ALL PASS" if not bad else f"{bad} FAILED")

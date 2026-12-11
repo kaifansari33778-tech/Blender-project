@@ -330,3 +330,15 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **pan_x is px of the whole picture** (scenelib), not 0-1: a 2.4x panorama is 0 -> -1512. A 1512 px track in 69 f peaks at 33 px a frame, 50x the reference's drift pans: key a `blur` hint with the pan speed.
 - **Mouth flap from the voice:** treat a 2 f dip under -30 dB as voiced (consonants), or every syllable resets the open/mid alternation and 'open' holds 16-24 f.
 - Reference strips are still not on disk (agents/choreographer/work and reference/shorts missing); peak beats were checked from per-frame timeline dumps against 05-reference-motion-measured.md.
+
+## 27. Friends (2026-12-11): lessons
+
+- **Every swap on a figure is a hard latch:** the frame before at blend 0, the landing frame at 1 + overshoot (1.06 for gags, 1.04 small, none in quiet zones), settling to 1 in 6-8 f. Never 0 < blend < 1 for even one frame. The ghost scan fails it, and the friends CONTRACT bans pose_b/blend dissolves on figures.
+- **Two vowel readings:** the gag lands at min(hand vowel, Editor vowel) - 1 and must be 0-3 f before BOTH. When the two readings are 3 f apart (for example 'job' 1229/1226), land 3 f before the later one, which puts it ON the earlier one. When they are more than 3 f apart (for example 'owe' 3223/3216, 'safe' 4403/4390), the Editor's frame is the word start, not the vowel, so the hand reading decides. Write the reason into the checker, not only the generator.
+- **A lead-in is not a word beat** (the key turns 6 f before the door opens on 'feet'): mark it free, so the checker does not demand that it sits on the vowel.
+- **Blinks:** none on strain or effort drawings (heave_step was added to NOBLINK); none within 15 f of a cut. Move the blink before the effort.
+- **A held drawing with only the camera moving** for more than 21% of a shot is a dead hold, even when the drift passes. Give it one loop. A half breath (a 70 f gap) is not a breath because the period check fails, so use a labelled bob on zeros.
+- **A px step at a latch is placement, not a jump:** a drawing drawn 40 px lower carries its own dy reset on the swap frame. The checker skips steps on frames where the on-screen drawing changes. Gravity drops (t^2) are listed in PX_OK by name.
+- **A "warning" the lead quotes may come from the test fixture.** The 30 px / 30 f shake in test_timeline is the test's own deliberate case. Label fixture warnings EXPECTED. Add a real-beats test that loads shotlist_full + beats_full and asserts tl.warn == [].
+- **Accent spacing under 60 f** is allowed only with a written reason in the checker (CLOSE_OK): a slip-fall-catch counts as one accent; the lead's two actions on adjacent words can be closer.
+- Reference strips are still not on disk (agents/choreographer/work missing). Peak beats were checked from per-frame timeline evaluation against the measured numbers (land 0-3 f early, 8 f settle, 6% overshoot).

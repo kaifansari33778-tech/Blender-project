@@ -1,0 +1,9122 @@
+{
+ "meta": {
+  "fps": 60,
+  "on": 1,
+  "shotlist": "shotlist_full.json",
+  "shotlist_version": "full-v1 (built on the Memer's meme_plan.md G1, G2, G3b, G4, G5, G6b + the running device THE ROPE, and the lead's decisions of 2026-12-11: a low bank over a shallow duck pond, one locked camera in golden light, at most five visits; 'I'm not okay' one plain bubble on dark, no zoom, no gag; no chat screens; no gag on the job, the apartment, the message, the Theo reveal, the groceries, 'you owe me' or the lesson; two tags (Rözer et al., 2020; Dunbar, 2018); Max coral, Theo forest green with a beanie, the six one mark and one prop each; Theo planted at the edge of the birthday, the move and the heartbreak; no ten people for '10 friends'; Theo tied to the rope at the waist; standard UNLEARN card from 5069 with no CTA captions)",
+  "frames": [
+   0,
+   5246
+  ],
+  "end_card": 5069,
+  "made_by": "Choreographer, work/choreo/make_beats_full.py, 2026-12-11",
+  "quiet_shots": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30",
+   "31",
+   "32",
+   "33",
+   "34",
+   "42",
+   "43",
+   "44",
+   "45",
+   "46",
+   "47",
+   "48",
+   "49",
+   "50",
+   "51",
+   "52"
+  ],
+  "quiet_frames": [
+   [
+    1080,
+    1946
+   ],
+   [
+    2279,
+    3286
+   ],
+   [
+    3962,
+    5069
+   ]
+  ],
+  "rules": "every drawing change is a HARD LATCH: drawing -> drawing_b with blend 0 on L-1 and 1 (or 1.04-1.06 settling to 1 over 4-8 f) ON L; blend is never strictly between 0 and 1 (no dissolve, no ghost); B holds on every frame after L. Small moves are eased layer channels (`part.channel` 0-1). Gags land 1 f before the earlier of the hand-read vowel and the Editor's vowel (0-3 f before both); quiet zones 1080-1945, 2279-3285, 3962-5068: no overshoot, no wind-up, no gag. No shake. Linear camera drift >= 0.5 px a frame on every shot (18: no zoom, a 1.05 tilt); breath 2-3 px / 120-150 f; blinks 3 f; each shot's `marks` lists its exact landing frames"
+ },
+ "shots": {
+  "1": {
+   "camera": [
+    {
+     "f": 0,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 131,
+     "ease": "linear",
+     "scale": 1.116693,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 0,
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "hang_brace_34FR_low",
+       "drawing_b": "hang_brace_34FR_low",
+       "blend": 0.0
+      },
+      {
+       "f": 83,
+       "drawing": "hang_brace_34FR_low",
+       "drawing_b": "hang_grin_34FR_low",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 84,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "Max's grin widens, 3 f after the heave"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 34,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "line": {
+     "on": 1,
+     "on_from": 0,
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "tug_heroic",
+       "drawing_b": "tug_heroic",
+       "blend": 0.0
+      },
+      {
+       "f": 74,
+       "dy": 0.0
+      },
+      {
+       "f": 80,
+       "dy": 4.0,
+       "ease": "out_cubic",
+       "why": "the line sinks forward before the heave: dy +4.0 px over 6 f"
+      },
+      {
+       "f": 80,
+       "drawing": "tug_heroic",
+       "drawing_b": "tug_peak",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 81,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 81,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'ROPE': the heave"
+      },
+      {
+       "f": 89,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 0,
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "hidden_willow",
+       "drawing_b": "hidden_willow",
+       "blend": 0.0
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 0,
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "taut_f0",
+       "drawing_b": "taut_f0",
+       "blend": 0.0
+      }
+     ]
+    },
+    "duck": {
+     "on": 1,
+     "on_from": 0,
+     "keys": [
+      {
+       "f": 0,
+       "drawing": "stand_ankle_down",
+       "drawing_b": "stand_ankle_down",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 0,
+     "f1": 132,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:line",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 0,
+     "f1": 73,
+     "why": "breath (smooth px), period 120.0 f",
+     "phase": -3.822271
+    },
+    {
+     "target": "actor:line",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 90,
+     "f1": 132,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "actor:line",
+     "channel": "shaker.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 44,
+     "f0": 0,
+     "f1": 132,
+     "why": "GYM's shaker swings on its strap (about 10 deg)"
+    },
+    {
+     "target": "actor:duck",
+     "channel": "dabble",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 0,
+     "f1": 132,
+     "why": "the duck's slow head dip"
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 0,
+     "f1": 132,
+     "why": "water ripples"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 0,
+     "f1": 132,
+     "why": "willow leaves"
+    }
+   ],
+   "f0": 0,
+   "f1": 132,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 81,
+     "actor": "line",
+     "to": "tug_peak",
+     "word": "rope.",
+     "S": 84,
+     "editor_vowel": 82,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "G1 set-up: the whole line heaves back on 'ROPE' (wind-up 6 f sinking 4 px, latch, blend 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 84,
+     "actor": "max",
+     "to": "hang_grin_34FR_low",
+     "word": "rope.",
+     "S": 84,
+     "editor_vowel": 82,
+     "rule": "react",
+     "what": "Max's grin widens (3 f after the heave)"
+    }
+   ]
+  },
+  "2": {
+   "camera": [
+    {
+     "f": 132,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 222,
+     "ease": "linear",
+     "scale": 1.077576,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "feet": {
+     "on": 1,
+     "on_from": 132,
+     "keys": [
+      {
+       "f": 132,
+       "drawing": "braced_on_bank",
+       "drawing_b": "braced_on_bank",
+       "blend": 0.0,
+       "mud.on": 0.0,
+       "mud.fall": 0.0,
+       "mud.plop": 0.0
+      },
+      {
+       "f": 184,
+       "drawing": "braced_on_bank",
+       "drawing_b": "dangle",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 184,
+       "mud.on": 0.0
+      },
+      {
+       "f": 185,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'SLIPPED': the trainers skid off"
+      },
+      {
+       "f": 185,
+       "mud.on": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 185,
+       "mud.fall": 0.0,
+       "ease": "linear",
+       "why": "the mud clump falls on its drawn path (gravity t^2), into the water beside the duck"
+      },
+      {
+       "f": 186,
+       "mud.fall": 0.0051,
+       "ease": "linear"
+      },
+      {
+       "f": 187,
+       "mud.fall": 0.02041,
+       "ease": "linear"
+      },
+      {
+       "f": 188,
+       "mud.fall": 0.04592,
+       "ease": "linear"
+      },
+      {
+       "f": 189,
+       "mud.fall": 0.08163,
+       "ease": "linear"
+      },
+      {
+       "f": 190,
+       "mud.fall": 0.12755,
+       "ease": "linear"
+      },
+      {
+       "f": 191,
+       "mud.fall": 0.18367,
+       "ease": "linear"
+      },
+      {
+       "f": 192,
+       "mud.fall": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 193,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 193,
+       "mud.fall": 0.32653,
+       "ease": "linear"
+      },
+      {
+       "f": 194,
+       "mud.fall": 0.41327,
+       "ease": "linear"
+      },
+      {
+       "f": 195,
+       "mud.fall": 0.5102,
+       "ease": "linear"
+      },
+      {
+       "f": 196,
+       "mud.fall": 0.61735,
+       "ease": "linear"
+      },
+      {
+       "f": 197,
+       "mud.fall": 0.73469,
+       "ease": "linear"
+      },
+      {
+       "f": 198,
+       "mud.fall": 0.86224,
+       "ease": "linear"
+      },
+      {
+       "f": 198,
+       "mud.plop": 0.0
+      },
+      {
+       "f": 199,
+       "mud.fall": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 199,
+       "mud.plop": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 211,
+       "mud.plop": 2.0,
+       "ease": "out_cubic"
+      }
+     ]
+    },
+    "duck": {
+     "on": 1,
+     "on_from": 132,
+     "keys": [
+      {
+       "f": 132,
+       "drawing": "stand_ankle_profile",
+       "drawing_b": "stand_ankle_profile",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 184,
+       "pupil": 0.0
+      },
+      {
+       "f": 187,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the duck's eye dots go up first (3 f)"
+      },
+      {
+       "f": 187,
+       "drawing": "stand_ankle_profile",
+       "drawing_b": "look_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 188,
+       "blend": 1.04,
+       "ease": "step",
+       "why": "the duck looks up at the skid (3 f after)"
+      },
+      {
+       "f": 194,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 132,
+     "keys": [
+      {
+       "f": 132,
+       "drawing": "shadow_only",
+       "drawing_b": "shadow_only",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:feet",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 132,
+     "f1": 184,
+     "why": "breath (smooth px), period 120.0 f",
+     "phase": -2.722714
+    },
+    {
+     "target": "actor:duck",
+     "channel": "dabble",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 90.0,
+     "f0": 132,
+     "f1": 183,
+     "why": "the duck's slow head dip",
+     "phase": -3.560472
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 132,
+     "f1": 223,
+     "why": "water ripples"
+    },
+    {
+     "target": "bg:reeds",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 132,
+     "f1": 223,
+     "why": "reeds sway"
+    }
+   ],
+   "f0": 132,
+   "f1": 223,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 185,
+     "actor": "feet",
+     "to": "dangle",
+     "word": "slipped,",
+     "S": 186,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "G1: the trainers skid off the bank face on 'SLIPPED' (latch, 1.06 -> 1 over 8 f); the mud clump starts falling the same frame"
+    },
+    {
+     "f": 188,
+     "actor": "duck",
+     "to": "look_up",
+     "word": "slipped,",
+     "S": 186,
+     "rule": "react",
+     "what": "the duck looks up (3 f after the skid, small settle)"
+    }
+   ]
+  },
+  "3": {
+   "camera": [
+    {
+     "f": 223,
+     "scale": 1.075852,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 311,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "gym": {
+     "on": 1,
+     "on_from": 223,
+     "keys": [
+      {
+       "f": 223,
+       "drawing": "tug_34FL_eye",
+       "drawing_b": "tug_34FL_eye",
+       "blend": 0.0
+      },
+      {
+       "f": 238,
+       "dy": 0.0
+      },
+      {
+       "f": 244,
+       "dy": 3.0,
+       "ease": "out_cubic",
+       "why": "GYM squeezes in before he lets go: dy +3.0 px over 6 f"
+      },
+      {
+       "f": 244,
+       "drawing": "tug_34FL_eye",
+       "drawing_b": "shake_shaker",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 245,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 245,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'GO': GYM lets go for his shaker"
+      },
+      {
+       "f": 253,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "selfie": {
+     "on": 1,
+     "on_from": 223,
+     "keys": [
+      {
+       "f": 223,
+       "drawing": "tug_back",
+       "drawing_b": "tug_back",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 248,
+       "pupil": 0.0
+      },
+      {
+       "f": 254,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "SELFIE's sideways glance (eye dots, 3 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 237,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 223,
+     "keys": [
+      {
+       "f": 223,
+       "drawing": "taut_f0",
+       "drawing_b": "taut_f0",
+       "blend": 0.0,
+       "dx": 0.0
+      },
+      {
+       "f": 244,
+       "drawing": "taut_f0",
+       "drawing_b": "frays1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 245,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the tuft appears in the same frame the hands leave"
+      },
+      {
+       "f": 245,
+       "dx": 0.0
+      },
+      {
+       "f": 253,
+       "dx": 8.0,
+       "ease": "out_cubic",
+       "why": "the rope slides 8 px past SELFIE's hands"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:gym",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 223,
+     "f1": 223,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:gym",
+     "channel": "shake",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 10.0,
+     "f0": 254,
+     "f1": 312,
+     "why": "the shaker shakes at his ear (5 f a stroke)"
+    },
+    {
+     "target": "actor:selfie",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 223,
+     "f1": 312,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "shade",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 223,
+     "f1": 312,
+     "why": "the willow's moving shade"
+    }
+   ],
+   "f0": 223,
+   "f1": 312,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 245,
+     "actor": "gym",
+     "to": "shake_shaker",
+     "word": "go,",
+     "S": 248,
+     "editor_vowel": 246,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "G1: GYM lets go on 'GO' (wind-up 6 f, latch, 1.06 -> 1 over 8 f) to shake his shaker"
+    },
+    {
+     "f": 245,
+     "actor": "rope",
+     "to": "frays1",
+     "word": "go,",
+     "S": 248,
+     "editor_vowel": 246,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "the first fray tuft bursts on the same frame (latched); the rope slides 8 px (out_cubic 8 f)"
+    }
+   ]
+  },
+  "4": {
+   "camera": [
+    {
+     "f": 312,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 438,
+     "ease": "linear",
+     "scale": 1.112239,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "actors": {
+    "selfie": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "tug",
+       "drawing_b": "tug",
+       "blend": 0.0
+      },
+      {
+       "f": 327,
+       "drawing": "tug",
+       "drawing_b": "selfie_turn",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 328,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "exit 2 of 6: selfie lets go (hand open, the excuse prop up)"
+      },
+      {
+       "f": 334,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "suit": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "tug",
+       "drawing_b": "tug",
+       "blend": 0.0
+      },
+      {
+       "f": 339,
+       "drawing": "tug",
+       "drawing_b": "call_walk",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 340,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "exit 3 of 6: suit lets go (hand open, the excuse prop up)"
+      },
+      {
+       "f": 346,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "boba": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "tug",
+       "drawing_b": "tug",
+       "blend": 0.0
+      },
+      {
+       "f": 353,
+       "drawing": "tug",
+       "drawing_b": "crouch_cup",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 354,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "exit 4 of 6: boba lets go (hand open, the excuse prop up)"
+      },
+      {
+       "f": 360,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "gamer": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "tug",
+       "drawing_b": "tug",
+       "blend": 0.0
+      },
+      {
+       "f": 369,
+       "drawing": "tug",
+       "drawing_b": "console",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 370,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "exit 5 of 6: gamer lets go (hand open, the excuse prop up)"
+      },
+      {
+       "f": 376,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "beats": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "tug",
+       "drawing_b": "tug",
+       "blend": 0.0
+      },
+      {
+       "f": 385,
+       "drawing": "tug",
+       "drawing_b": "dance",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 386,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "exit 6 of 6: beats lets go (hand open, the excuse prop up)"
+      },
+      {
+       "f": 392,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "hang_brace_34FR_low",
+       "drawing_b": "hang_brace_34FR_low",
+       "blend": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 387,
+       "dy": 0.0,
+       "ease": "linear",
+       "why": "Max slides down with the running rope (t^2)"
+      },
+      {
+       "f": 388,
+       "dy": 0.09184,
+       "ease": "linear"
+      },
+      {
+       "f": 389,
+       "dy": 0.36735,
+       "ease": "linear"
+      },
+      {
+       "f": 390,
+       "dy": 0.82653,
+       "ease": "linear"
+      },
+      {
+       "f": 391,
+       "dy": 1.46939,
+       "ease": "linear"
+      },
+      {
+       "f": 392,
+       "dy": 2.29592,
+       "ease": "linear"
+      },
+      {
+       "f": 393,
+       "dy": 3.30612,
+       "ease": "linear"
+      },
+      {
+       "f": 394,
+       "dy": 4.5,
+       "ease": "linear"
+      },
+      {
+       "f": 395,
+       "dy": 5.87755,
+       "ease": "linear"
+      },
+      {
+       "f": 396,
+       "dy": 7.43878,
+       "ease": "linear"
+      },
+      {
+       "f": 397,
+       "dy": 9.18367,
+       "ease": "linear"
+      },
+      {
+       "f": 398,
+       "dy": 11.11224,
+       "ease": "linear"
+      },
+      {
+       "f": 399,
+       "dy": 13.22449,
+       "ease": "linear"
+      },
+      {
+       "f": 400,
+       "dy": 15.52041,
+       "ease": "linear"
+      },
+      {
+       "f": 401,
+       "dy": 18.0,
+       "ease": "linear"
+      },
+      {
+       "f": 401,
+       "drawing": "hang_brace_34FR_low",
+       "drawing_b": "drop_oh",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 402,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the rope STOPS DEAD: one frame, no settle"
+      },
+      {
+       "f": 402,
+       "dy": 0.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "frays1",
+       "drawing_b": "frays1",
+       "blend": 0.0,
+       "dx": 0.0
+      },
+      {
+       "f": 327,
+       "drawing": "frays1",
+       "drawing_b": "frays2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 328,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "a fray tuft per exit, latched"
+      },
+      {
+       "f": 339,
+       "drawing": "frays2",
+       "drawing_b": "frays3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 340,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 353,
+       "drawing": "frays3",
+       "drawing_b": "frays4",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 354,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 369,
+       "drawing": "frays4",
+       "drawing_b": "frays5",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 370,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 385,
+       "drawing": "frays5",
+       "drawing_b": "frays6",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 386,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 387,
+       "dx": 6.0,
+       "ease": "linear",
+       "why": "the rope RUNS toward the far end after the last exit (accelerating)"
+      },
+      {
+       "f": 388,
+       "dx": 6.24,
+       "ease": "linear"
+      },
+      {
+       "f": 389,
+       "dx": 6.96,
+       "ease": "linear"
+      },
+      {
+       "f": 390,
+       "dx": 8.16,
+       "ease": "linear"
+      },
+      {
+       "f": 391,
+       "dx": 9.84,
+       "ease": "linear"
+      },
+      {
+       "f": 392,
+       "dx": 12.0,
+       "ease": "linear"
+      },
+      {
+       "f": 393,
+       "dx": 14.64,
+       "ease": "linear"
+      },
+      {
+       "f": 394,
+       "dx": 17.76,
+       "ease": "linear"
+      },
+      {
+       "f": 395,
+       "dx": 21.36,
+       "ease": "linear"
+      },
+      {
+       "f": 396,
+       "dx": 25.44,
+       "ease": "linear"
+      },
+      {
+       "f": 397,
+       "dx": 30.0,
+       "ease": "linear"
+      },
+      {
+       "f": 398,
+       "dx": 35.04,
+       "ease": "linear"
+      },
+      {
+       "f": 399,
+       "dx": 40.56,
+       "ease": "linear"
+      },
+      {
+       "f": 400,
+       "dx": 46.56,
+       "ease": "linear"
+      },
+      {
+       "f": 401,
+       "dx": 53.04,
+       "ease": "linear"
+      },
+      {
+       "f": 402,
+       "dx": 60.0,
+       "ease": "linear"
+      }
+     ]
+    },
+    "gym": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "shake_shaker_far",
+       "drawing_b": "shake_shaker_far",
+       "blend": 0.0
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "hidden_willow",
+       "drawing_b": "hidden_willow",
+       "blend": 0.0
+      }
+     ]
+    },
+    "duck": {
+     "on": 1,
+     "on_from": 312,
+     "keys": [
+      {
+       "f": 312,
+       "drawing": "look_up",
+       "drawing_b": "look_up",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 312,
+     "f1": 386,
+     "why": "breath (smooth px), period 130.0 f",
+     "phase": -3.576582
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 403,
+     "f1": 439,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "actor:gym",
+     "channel": "shake",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 10,
+     "f0": 312,
+     "f1": 439,
+     "why": "the shaker shakes"
+    },
+    {
+     "target": "actor:beats",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 24.0,
+     "f0": 395,
+     "f1": 439,
+     "why": "BEATS dances: bob 3 px, 12 f a step"
+    },
+    {
+     "target": "actor:suit",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 30.0,
+     "f0": 345,
+     "f1": 439,
+     "why": "SUIT's walking bob (on the spot, far)"
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 312,
+     "f1": 439,
+     "why": "water ripples"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 312,
+     "f1": 439,
+     "why": "willow leaves"
+    }
+   ],
+   "f0": 312,
+   "f1": 439,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 328,
+     "actor": "selfie",
+     "to": "selfie_turn",
+     "rule": "free",
+     "gag": "G1",
+     "what": "G1 ripple: SELFIE lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame"
+    },
+    {
+     "f": 340,
+     "actor": "suit",
+     "to": "call_walk",
+     "word": "by",
+     "S": 341,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "G1 ripple: SUIT lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame"
+    },
+    {
+     "f": 354,
+     "actor": "boba",
+     "to": "crouch_cup",
+     "word": "one.",
+     "S": 355,
+     "rule": "gag",
+     "gag": "G1",
+     "what": "G1 ripple: BOBA lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame"
+    },
+    {
+     "f": 370,
+     "actor": "gamer",
+     "to": "console",
+     "rule": "free",
+     "gag": "G1",
+     "what": "G1 ripple: GAMER lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame"
+    },
+    {
+     "f": 386,
+     "actor": "beats",
+     "to": "dance",
+     "rule": "free",
+     "gag": "G1",
+     "what": "G1 ripple: BEATS lets go (latch, 1.06 -> 1 over 6 f) with the excuse prop up; a tuft on the rope the same frame"
+    },
+    {
+     "f": 402,
+     "actor": "max",
+     "to": "drop_oh",
+     "rule": "free",
+     "gag": "G1",
+     "what": "G1: the rope STOPS DEAD in one frame (no overshoot, no settle: the joke is the snap); Max on drop_oh, 20 px lower, 'oh'"
+    }
+   ]
+  },
+  "5": {
+   "camera": [
+    {
+     "f": 439,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 508,
+     "ease": "linear",
+     "scale": 1.05822,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 439,
+     "keys": [
+      {
+       "f": 439,
+       "drawing": "story_arms_wide_34FL",
+       "drawing_b": "story_arms_wide_34FL",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 479,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       443,
+       "open"
+      ],
+      [
+       449,
+       "mid"
+      ],
+      [
+       455,
+       "open"
+      ],
+      [
+       461,
+       "mid"
+      ],
+      [
+       467,
+       "shut"
+      ],
+      [
+       471,
+       "mid"
+      ],
+      [
+       477,
+       "open"
+      ],
+      [
+       483,
+       "mid"
+      ],
+      [
+       489,
+       "open"
+      ],
+      [
+       495,
+       "shut"
+      ],
+      [
+       499,
+       "open"
+      ],
+      [
+       505,
+       "mid"
+      ],
+      [
+       507,
+       "shut"
+      ]
+     ]
+    },
+    "six": {
+     "on": 1,
+     "on_from": 439,
+     "keys": [
+      {
+       "f": 439,
+       "drawing": "booth_laugh",
+       "drawing_b": "booth_laugh",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "rot_add",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 36.0,
+     "f0": 439,
+     "f1": 509,
+     "why": "the story gesture: a 1 deg rock"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 439,
+     "f1": 509,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 16,
+     "f0": 439,
+     "f1": 509,
+     "why": "the table's laugh bob, 8 f a bounce"
+    },
+    {
+     "target": "bg:candle",
+     "channel": "flicker",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 24,
+     "f0": 439,
+     "f1": 509,
+     "why": "candle flicker"
+    }
+   ],
+   "f0": 439,
+   "f1": 509,
+   "quiet": false
+  },
+  "6": {
+   "camera": [
+    {
+     "f": 509,
+     "scale": 1.106946,
+     "cx": 540,
+     "cy": 820
+    },
+    {
+     "f": 631,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 820
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 509,
+     "keys": [
+      {
+       "f": 509,
+       "drawing": "card_up_beam_34F_high",
+       "drawing_b": "card_up_beam_34F_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 531,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 596,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "six": {
+     "on": 1,
+     "on_from": 509,
+     "keys": [
+      {
+       "f": 509,
+       "drawing": "booth_laugh_high",
+       "drawing_b": "booth_laugh_high",
+       "blend": 0.0
+      },
+      {
+       "f": 555,
+       "dy": 0.0
+      },
+      {
+       "f": 561,
+       "dy": 4.0,
+       "ease": "out_cubic",
+       "why": "the six lean in: dy +4.0 px over 6 f"
+      },
+      {
+       "f": 561,
+       "drawing": "booth_laugh_high",
+       "drawing_b": "dodge_all",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 562,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 562,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'BILL': all six snap to their excuse poses on the SAME frame"
+      },
+      {
+       "f": 570,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "folder": {
+     "on": 1,
+     "on_from": 509,
+     "keys": [
+      {
+       "f": 509,
+       "drawing": "in_hand_top",
+       "drawing_b": "in_hand_top",
+       "blend": 0.0,
+       "lower": 0.0,
+       "drop": 0.0
+      },
+      {
+       "f": 525,
+       "lower": 0.0
+      },
+      {
+       "f": 537,
+       "lower": 1.0,
+       "ease": "out_cubic",
+       "why": "'always': the waiter's hand brings the folder down from the top edge (12 f)"
+      },
+      {
+       "f": 557,
+       "drop": 0.0,
+       "ease": "linear",
+       "why": "the last drop onto the table (t^2, 4 f)"
+      },
+      {
+       "f": 558,
+       "drop": 0.0625,
+       "ease": "linear"
+      },
+      {
+       "f": 559,
+       "drop": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 560,
+       "drop": 0.5625,
+       "ease": "linear"
+      },
+      {
+       "f": 561,
+       "drop": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 561,
+       "drawing": "in_hand_top",
+       "drawing_b": "landed",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 562,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'BILL': the folder lands"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 509,
+     "f1": 632,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 16.0,
+     "f0": 509,
+     "f1": 546,
+     "why": "laugh bob, stops on a zero 16 f before the bill",
+     "phase": -14.529866
+    },
+    {
+     "target": "bg:candle",
+     "channel": "flicker",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 24,
+     "f0": 509,
+     "f1": 632,
+     "why": "candle flicker"
+    }
+   ],
+   "f0": 509,
+   "f1": 632,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 562,
+     "actor": "six",
+     "to": "dodge_all",
+     "word": "bill.",
+     "S": 563,
+     "rule": "gag",
+     "gag": "G2",
+     "what": "G2: the folder lands and all six snap into their excuse poses on the SAME frame (wind-up 6 f, latch, 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 562,
+     "actor": "folder",
+     "to": "landed",
+     "word": "bill.",
+     "S": 563,
+     "rule": "gag",
+     "gag": "G2",
+     "what": "the folder lands (contact, no bounce)"
+    }
+   ]
+  },
+  "7": {
+   "camera": [
+    {
+     "f": 632,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 760
+    },
+    {
+     "f": 698,
+     "ease": "linear",
+     "scale": 1.056889,
+     "cx": 520,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "car": {
+     "on": 1,
+     "on_from": 632,
+     "keys": [
+      {
+       "f": 632,
+       "drawing": "arrive",
+       "drawing_b": "arrive",
+       "blend": 0.0,
+       "enter": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 649,
+       "enter": 0.0
+      },
+      {
+       "f": 661,
+       "enter": 1.0,
+       "ease": "out_cubic",
+       "why": "'PICKED': the car glides in and stops"
+      },
+      {
+       "f": 661,
+       "dy": 0.0
+      },
+      {
+       "f": 664,
+       "dy": 3.0,
+       "ease": "out_cubic"
+      },
+      {
+       "f": 671,
+       "dy": 0.0,
+       "ease": "in_out_cubic",
+       "why": "the suspension dips 3 px and settles"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 632,
+     "keys": [
+      {
+       "f": 632,
+       "drawing": "pyjamas_window_34FL",
+       "drawing_b": "pyjamas_window_34FL",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 677,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 671,
+     "f1": 699,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "bg:glow",
+     "channel": "pulse",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 632,
+     "f1": 699,
+     "why": "the club door's pink-purple glow pulse"
+    },
+    {
+     "target": "bg:rain",
+     "channel": "drip",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 632,
+     "f1": 699,
+     "why": "wet curb shimmer"
+    }
+   ],
+   "f0": 632,
+   "f1": 699,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 661,
+     "actor": "car",
+     "ch": "enter",
+     "word": "picked",
+     "S": 662,
+     "rule": "gag",
+     "gag": "G3b",
+     "what": "G3b set-up: the car glides in from the right and stops on 'PICKED' (out_cubic 12 f), a 3 px suspension dip"
+    }
+   ]
+  },
+  "8": {
+   "camera": [
+    {
+     "f": 699,
+     "scale": 1.074128,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 785,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "beats": {
+     "on": 1,
+     "on_from": 699,
+     "keys": [
+      {
+       "f": 699,
+       "drawing": "offscreen",
+       "drawing_b": "offscreen",
+       "blend": 0.0
+      },
+      {
+       "f": 719,
+       "drawing": "offscreen",
+       "drawing_b": "flop_seat",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 720,
+       "blend": 1.04,
+       "ease": "step",
+       "why": "'a.m.': BEATS flops in, whole in one drawing"
+      },
+      {
+       "f": 724,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 699,
+     "keys": [
+      {
+       "f": 699,
+       "drawing": "pyjamas_wheel_34FR",
+       "drawing_b": "pyjamas_wheel_34FR",
+       "blend": 0.0
+      },
+      {
+       "f": 723,
+       "drawing": "pyjamas_wheel_34FR",
+       "drawing_b": "pyjamas_wheel_free",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 724,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "Max lets go of the mug (4 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 713,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 754,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "clock": {
+     "on": 1,
+     "on_from": 699,
+     "keys": [
+      {
+       "f": 699,
+       "drawing": "4:00",
+       "drawing_b": "4:00",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 699,
+     "f1": 786,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:beats",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 20.0,
+     "f0": 725,
+     "f1": 786,
+     "why": "still dancing in her seat: head bob 2.5 px, 10 f a beat"
+    },
+    {
+     "target": "bg:streetlight",
+     "channel": "pass",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 699,
+     "f1": 786,
+     "why": "street light sliding over the dashboard"
+    }
+   ],
+   "f0": 699,
+   "f1": 786,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 720,
+     "actor": "beats",
+     "to": "flop_seat",
+     "word": "a.m.",
+     "S": 721,
+     "rule": "gag",
+     "gag": "G3b",
+     "what": "G3b: BEATS flops into the passenger seat on 'a.m.' (latched entrance, 1.04 -> 1 over 4 f), already holding the mug"
+    },
+    {
+     "f": 724,
+     "actor": "max",
+     "to": "pyjamas_wheel_free",
+     "word": "a.m.",
+     "S": 721,
+     "rule": "react",
+     "what": "Max lets go of the mug (4 f after)"
+    }
+   ]
+  },
+  "9": {
+   "camera": [
+    {
+     "f": 786,
+     "scale": 1.0,
+     "cx": 620,
+     "cy": 760
+    },
+    {
+     "f": 913,
+     "ease": "linear",
+     "scale": 1.108747,
+     "cx": 620,
+     "cy": 760
+    }
+   ],
+   "light": [
+    {
+     "f": 786,
+     "candle": 0.0
+    },
+    {
+     "f": 845,
+     "candle": 0.0
+    },
+    {
+     "f": 865,
+     "ease": "in_out_cubic",
+     "candle": 1.0,
+     "why": "the candle glow rises on the faces"
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 786,
+     "keys": [
+      {
+       "f": 786,
+       "drawing": "offscreen_right",
+       "drawing_b": "offscreen_right",
+       "blend": 0.0,
+       "enter": 0.0
+      },
+      {
+       "f": 840,
+       "drawing": "offscreen_right",
+       "drawing_b": "cake_carry_34FL",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 841,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the cake drawing latches on off the right edge (enter 0 = outside the frame)"
+      },
+      {
+       "f": 841,
+       "enter": 0.0
+      },
+      {
+       "f": 865,
+       "enter": 1.0,
+       "ease": "out_cubic",
+       "why": "'BIRTH-day': Max carries the cake in from the right"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 887,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "selfie": {
+     "on": 1,
+     "on_from": 786,
+     "keys": [
+      {
+       "f": 786,
+       "drawing": "cheeks_gasp",
+       "drawing_b": "cheeks_gasp",
+       "blend": 0.0
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 786,
+     "keys": [
+      {
+       "f": 786,
+       "drawing": "plates_back_small",
+       "drawing_b": "plates_back_small",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 816,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 12.0,
+     "f0": 841,
+     "f1": 865,
+     "why": "carry step bob 2 px, ends on a zero as he stops"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 865,
+     "f1": 914,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:selfie",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 786,
+     "f1": 914,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 140.0,
+     "f0": 786,
+     "f1": 914,
+     "why": "breath (smooth px), period 140.0 f"
+    },
+    {
+     "target": "bg:candles",
+     "channel": "flicker",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 20,
+     "f0": 786,
+     "f1": 914,
+     "why": "the candles flicker"
+    }
+   ],
+   "f0": 786,
+   "f1": 914,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 865,
+     "actor": "max",
+     "ch": "enter",
+     "word": "birthday,",
+     "S": 866,
+     "rule": "beat",
+     "what": "Max arrives with the lit cake on 'BIRTH-day' (slide 24 f out_cubic, no overshoot); the candle glow arrives with him"
+    }
+   ]
+  },
+  "10": {
+   "camera": [
+    {
+     "f": 914,
+     "scale": 1.057776,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 981,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 914,
+     "keys": [
+      {
+       "f": 914,
+       "drawing": "sofa_strain_34F_low",
+       "drawing_b": "sofa_strain_34F_low",
+       "blend": 0.0
+      },
+      {
+       "f": 935,
+       "drawing": "sofa_strain_34F_low",
+       "drawing_b": "heave_step",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 936,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'MOVE': the heave (latched; warm: no overshoot)"
+      },
+      {
+       "f": 936,
+       "dy": -4.0
+      },
+      {
+       "f": 942,
+       "dy": 0.0,
+       "ease": "out_cubic",
+       "why": "the 4 px lift settles down in 6 f (position only)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 924,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 914,
+     "keys": [
+      {
+       "f": 914,
+       "drawing": "sleeve_only",
+       "drawing_b": "sleeve_only",
+       "blend": 0.0
+      },
+      {
+       "f": 938,
+       "drawing": "sleeve_only",
+       "drawing_b": "sleeve_regrip",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 939,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the sleeve's hand re-grips, 3 f after"
+      }
+     ]
+    },
+    "boba": {
+     "on": 1,
+     "on_from": 914,
+     "keys": [
+      {
+       "f": 914,
+       "drawing": "plant_carry_rear",
+       "drawing_b": "plant_carry_rear",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 914,
+     "f1": 914,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 943,
+     "f1": 982,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "actor:boba",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30.0,
+     "f0": 914,
+     "f1": 982,
+     "why": "BOBA's climb bob 2 px"
+    }
+   ],
+   "f0": 914,
+   "f1": 982,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 936,
+     "actor": "max",
+     "to": "heave_step",
+     "word": "move,",
+     "S": 937,
+     "rule": "beat",
+     "what": "Max heaves the sofa up one step (latched, a 4 px lift settling in 6 f)"
+    },
+    {
+     "f": 939,
+     "actor": "theo",
+     "to": "sleeve_regrip",
+     "word": "move,",
+     "S": 937,
+     "rule": "react",
+     "what": "the green sleeve's hand shifts its grip (3 f after)"
+    }
+   ]
+  },
+  "11": {
+   "camera": [
+    {
+     "f": 982,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 780
+    },
+    {
+     "f": 1079,
+     "ease": "linear",
+     "scale": 1.084157,
+     "cx": 540,
+     "cy": 780
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 982,
+     "keys": [
+      {
+       "f": 982,
+       "drawing": "hand_edge_tissues",
+       "drawing_b": "hand_edge_tissues",
+       "blend": 0.0,
+       "push": 0.0
+      },
+      {
+       "f": 992,
+       "push": 0.0
+      },
+      {
+       "f": 1004,
+       "push": 1.0,
+       "ease": "out_cubic",
+       "why": "the hand slides the tissue box in, arriving on 'break'"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 982,
+     "keys": [
+      {
+       "f": 982,
+       "drawing": "floor_spoon_34FR_high",
+       "drawing_b": "floor_spoon_34FR_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1032,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "gamer": {
+     "on": 1,
+     "on_from": 982,
+     "keys": [
+      {
+       "f": 982,
+       "drawing": "floor_cry",
+       "drawing_b": "floor_cry",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 982,
+     "f1": 1080,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:gamer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30.0,
+     "f0": 982,
+     "f1": 1080,
+     "why": "a slow sob, 2 px, 15 f a sob"
+    },
+    {
+     "target": "bg:fridge",
+     "channel": "hum",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 982,
+     "f1": 1080,
+     "why": "the fridge light's faint flicker"
+    }
+   ],
+   "f0": 982,
+   "f1": 1080,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 1004,
+     "actor": "theo",
+     "ch": "push",
+     "rule": "free",
+     "what": "the green-sleeved hand slides the tissue box in from the left edge (12 f out_cubic) arriving on 'break' (1005)"
+    }
+   ]
+  },
+  "12": {
+   "camera": [
+    {
+     "f": 1080,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 1175,
+     "ease": "linear",
+     "scale": 1.080123,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "light": [
+    {
+     "f": 1080,
+     "winter": 0.0,
+     "snow": 0.2
+    },
+    {
+     "f": 1128,
+     "winter": 0.0,
+     "snow": 0.2
+    },
+    {
+     "f": 1148,
+     "ease": "in_out_cubic",
+     "winter": 1.0,
+     "why": "late warm -> blue-grey (linear light, >= 45 %)"
+    },
+    {
+     "f": 1168,
+     "ease": "in_out_cubic",
+     "snow": 1.0,
+     "why": "the snow thickens"
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 1080,
+     "keys": [
+      {
+       "f": 1080,
+       "drawing": "window_profile",
+       "drawing_b": "window_profile",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1100,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 1080,
+     "f1": 1176,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1080,
+     "f1": 1176,
+     "why": "snow falling"
+    }
+   ],
+   "f0": 1080,
+   "f1": 1176,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1128,
+     "actor": "light",
+     "ch": "winter",
+     "word": "winter,",
+     "S": 1129,
+     "rule": "beat",
+     "what": "the light starts to go from late warm to blue-grey (20 f) and the snow thickens (40 f)"
+    }
+   ]
+  },
+  "13": {
+   "camera": [
+    {
+     "f": 1176,
+     "scale": 1.091407,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 1282,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "light": [
+    {
+     "f": 1176,
+     "lobby_off": 0.0
+    },
+    {
+     "f": 1226,
+     "lobby_off": 0.0
+    },
+    {
+     "f": 1238,
+     "ease": "in_out_cubic",
+     "lobby_off": 1.0,
+     "why": "the lobby's warm light goes out"
+    }
+   ],
+   "actors": {
+    "door": {
+     "on": 1,
+     "on_from": 1176,
+     "keys": [
+      {
+       "f": 1176,
+       "drawing": "open",
+       "drawing_b": "open",
+       "blend": 0.0
+      },
+      {
+       "f": 1219,
+       "drawing": "open",
+       "drawing_b": "swing_half",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1220,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'JOB': the door swings shut in latched drawings"
+      },
+      {
+       "f": 1225,
+       "drawing": "swing_half",
+       "drawing_b": "shut",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1226,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 1176,
+     "keys": [
+      {
+       "f": 1176,
+       "drawing": "box_walk_34FL_low",
+       "drawing_b": "box_walk_34FL_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1194,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30.0,
+     "f0": 1176,
+     "f1": 1283,
+     "why": "slow walk bob 2 px, 15 f a step"
+    },
+    {
+     "target": "actor:max",
+     "channel": "step",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 1176,
+     "f1": 1283,
+     "why": "2 step drawings, 15 f each"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1176,
+     "f1": 1283,
+     "why": "snow"
+    }
+   ],
+   "f0": 1176,
+   "f1": 1283,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1226,
+     "actor": "door",
+     "to": "shut",
+     "word": "job.",
+     "S": 1229,
+     "editor_vowel": 1226,
+     "rule": "beat",
+     "what": "the glass door swings shut (open -> swing_half 6 f before -> shut on the vowel, latched); the lobby light goes out (12 f)"
+    }
+   ]
+  },
+  "14": {
+   "camera": [
+    {
+     "f": 1283,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 1370,
+     "ease": "linear",
+     "scale": 1.075895,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "light": [
+    {
+     "f": 1283,
+     "night": 0.0
+    },
+    {
+     "f": 1298,
+     "night": 0.0
+    },
+    {
+     "f": 1347,
+     "ease": "in_out_cubic",
+     "night": 1.0,
+     "why": "the window patch reaches night blue as the photo goes down"
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 1283,
+     "keys": [
+      {
+       "f": 1283,
+       "drawing": "box_sit_photo_high",
+       "drawing_b": "box_sit_photo_high",
+       "blend": 0.0,
+       "photo.lay": 0.0
+      },
+      {
+       "f": 1335,
+       "photo.lay": 0.0
+      },
+      {
+       "f": 1346,
+       "drawing": "box_sit_photo_high",
+       "drawing_b": "box_sit_photo_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1347,
+       "photo.lay": 1.0,
+       "ease": "in_out_cubic",
+       "why": "he lays the photo face down"
+      },
+      {
+       "f": 1347,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the photo at rest face down (latched)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1303,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 1283,
+     "f1": 1371,
+     "why": "breath (smooth px), period 135.0 f"
+    }
+   ],
+   "f0": 1283,
+   "f1": 1371,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1347,
+     "actor": "max",
+     "to": "box_sit_photo_down",
+     "word": "lost",
+     "S": 1348,
+     "rule": "beat",
+     "what": "he lays the photo face down into the box (forearm layer eased 12 f, at rest latched on the vowel); the light patch reaches night blue"
+    }
+   ]
+  },
+  "15": {
+   "camera": [
+    {
+     "f": 1371,
+     "scale": 1.056977,
+     "cx": 540,
+     "cy": 720
+    },
+    {
+     "f": 1438,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 720
+    }
+   ],
+   "light": [
+    {
+     "f": 1371,
+     "hall_off": 0.0
+    },
+    {
+     "f": 1387,
+     "hall_off": 0.0
+    },
+    {
+     "f": 1399,
+     "ease": "in_out_cubic",
+     "hall_off": 1.0,
+     "why": "the warm hall light is gone"
+    }
+   ],
+   "actors": {
+    "door": {
+     "on": 1,
+     "on_from": 1371,
+     "keys": [
+      {
+       "f": 1371,
+       "drawing": "ajar",
+       "drawing_b": "ajar",
+       "blend": 0.0
+      },
+      {
+       "f": 1386,
+       "drawing": "ajar",
+       "drawing_b": "shut",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1387,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the door clicks shut on the t of 'a-par-Tment'"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 1371,
+     "keys": [
+      {
+       "f": 1371,
+       "drawing": "steps_duffel_34FL_low",
+       "drawing_b": "steps_duffel_34FL_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1407,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 1371,
+     "f1": 1439,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "bg:breath_cloud",
+     "channel": "puff",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 70,
+     "f0": 1371,
+     "f1": 1439,
+     "why": "breath clouds"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1371,
+     "f1": 1439,
+     "why": "snow"
+    }
+   ],
+   "f0": 1371,
+   "f1": 1439,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1387,
+     "actor": "door",
+     "to": "shut",
+     "rule": "free",
+     "what": "the door clicks shut (latched) on the t of a-PAR-tment (S 1383 is 12 f after the cut); the hall light goes (12 f)"
+    }
+   ]
+  },
+  "16": {
+   "camera": [
+    {
+     "f": 1439,
+     "scale": 1.0,
+     "cx": 530,
+     "cy": 800
+    },
+    {
+     "f": 1501,
+     "ease": "linear",
+     "scale": 1.05408,
+     "cx": 530,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 1439,
+     "keys": [
+      {
+       "f": 1439,
+       "drawing": "bench_phone_34FL_high",
+       "drawing_b": "bench_phone_34FL_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1469,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 1439,
+     "f1": 1502,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1439,
+     "f1": 1502,
+     "why": "snow drift"
+    },
+    {
+     "target": "bg:glow",
+     "channel": "pulse",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1439,
+     "f1": 1502,
+     "why": "the phone glow breathes"
+    }
+   ],
+   "f0": 1439,
+   "f1": 1502,
+   "quiet": true
+  },
+  "17": {
+   "camera": [
+    {
+     "f": 1502,
+     "scale": 1.077087,
+     "cx": 620,
+     "cy": 800
+    },
+    {
+     "f": 1591,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 620,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 1502,
+     "keys": [
+      {
+       "f": 1502,
+       "drawing": "ots_phone_rear_right",
+       "drawing_b": "ots_phone_rear_right",
+       "blend": 0.0,
+       "thumb.tap": 0.0
+      },
+      {
+       "f": 1522,
+       "thumb.tap": 0.0
+      },
+      {
+       "f": 1527,
+       "thumb.tap": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'GROUP': one tap"
+      },
+      {
+       "f": 1527,
+       "thumb.tap": 1.0
+      },
+      {
+       "f": 1533,
+       "thumb.tap": 0.0,
+       "ease": "in_out_cubic",
+       "why": "and up again"
+      }
+     ]
+    },
+    "phone": {
+     "on": 1,
+     "on_from": 1502,
+     "keys": [
+      {
+       "f": 1502,
+       "drawing": "glow",
+       "drawing_b": "glow",
+       "blend": 0.0,
+       "pulse": 0.0
+      },
+      {
+       "f": 1527,
+       "pulse": 0.0
+      },
+      {
+       "f": 1531,
+       "pulse": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1531,
+       "pulse": 1.0
+      },
+      {
+       "f": 1543,
+       "pulse": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 1502,
+     "f1": 1592,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 1502,
+     "f1": 1592,
+     "why": "snow drift"
+    }
+   ],
+   "f0": 1502,
+   "f1": 1592,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1527,
+     "actor": "max",
+     "ch": "thumb.tap",
+     "word": "group",
+     "S": 1528,
+     "rule": "beat",
+     "what": "his thumb taps the screen once (5 f down, 6 f up); the glow pulses (4 f up, 12 f down)"
+    }
+   ]
+  },
+  "18": {
+   "camera": [
+    {
+     "f": 1592,
+     "scale": 1.05,
+     "cx": 540,
+     "cy": 960,
+     "pan_y": 40.0
+    },
+    {
+     "f": 1716,
+     "ease": "linear",
+     "scale": 1.05,
+     "cx": 540,
+     "cy": 960,
+     "pan_y": -40.0
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 1592,
+     "keys": [
+      {
+       "f": 1592,
+       "drawing": "face_glow_34FL",
+       "drawing_b": "face_glow_34FL",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1650,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "bubble": {
+     "on": 1,
+     "on_from": 1592,
+     "keys": [
+      {
+       "f": 1592,
+       "drawing": "hidden",
+       "drawing_b": "hidden",
+       "blend": 0.0,
+       "rise": 0.0
+      },
+      {
+       "f": 1607,
+       "drawing": "hidden",
+       "drawing_b": "shown",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1608,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the bubble latches on behind the phone"
+      },
+      {
+       "f": 1608,
+       "rise": 0.0
+      },
+      {
+       "f": 1620,
+       "rise": 1.0,
+       "ease": "in_out_cubic",
+       "why": "it eases up from behind the phone and rests (no pop, no bounce)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 150.0,
+     "f0": 1592,
+     "f1": 1717,
+     "why": "breath (smooth px), period 150.0 f"
+    }
+   ],
+   "f0": 1592,
+   "f1": 1717,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1620,
+     "actor": "bubble",
+     "ch": "rise",
+     "rule": "free",
+     "what": "ONE plain bubble eases up from behind the phone and rests (12 f in_out, no pop, no bounce); then nothing new"
+    }
+   ]
+  },
+  "19": {
+   "camera": [
+    {
+     "f": 1717,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 1780,
+     "ease": "linear",
+     "scale": 1.053552,
+     "cx": 560,
+     "cy": 720
+    }
+   ],
+   "light": [
+    {
+     "f": 1717,
+     "watch": 0.0
+    },
+    {
+     "f": 1742,
+     "watch": 0.0
+    },
+    {
+     "f": 1746,
+     "ease": "in_out_cubic",
+     "watch": 1.0,
+     "why": "the watch lights"
+    }
+   ],
+   "actors": {
+    "suit": {
+     "on": 1,
+     "on_from": 1717,
+     "keys": [
+      {
+       "f": 1717,
+       "drawing": "desk_call_34FR",
+       "drawing_b": "desk_call_34FR",
+       "blend": 0.0,
+       "icon.rise": 0.0,
+       "icon.on": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 1741,
+       "icon.on": 0.0
+      },
+      {
+       "f": 1742,
+       "icon.on": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 1742,
+       "icon.rise": 0.0
+      },
+      {
+       "f": 1752,
+       "icon.rise": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the glance icon floats up from the watch (10 f)"
+      },
+      {
+       "f": 1753,
+       "pupil": 0.0
+      },
+      {
+       "f": 1756,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "his eyes flick down to it"
+      },
+      {
+       "f": 1762,
+       "pupil": 1.0
+      },
+      {
+       "f": 1766,
+       "pupil": 0.0,
+       "ease": "in_out_cubic",
+       "why": "and back to the call"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1729,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       1719,
+       "open"
+      ],
+      [
+       1725,
+       "mid"
+      ],
+      [
+       1731,
+       "open"
+      ],
+      [
+       1737,
+       "mid"
+      ],
+      [
+       1743,
+       "shut"
+      ],
+      [
+       1747,
+       "mid"
+      ],
+      [
+       1753,
+       "open"
+      ],
+      [
+       1759,
+       "mid"
+      ],
+      [
+       1765,
+       "open"
+      ],
+      [
+       1771,
+       "shut"
+      ],
+      [
+       1775,
+       "open"
+      ],
+      [
+       1779,
+       "shut"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:suit",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 1717,
+     "f1": 1781,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "bg:screen",
+     "channel": "flicker",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 1717,
+     "f1": 1781,
+     "why": "monitor glow"
+    }
+   ],
+   "f0": 1717,
+   "f1": 1781,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1752,
+     "actor": "suit",
+     "ch": "icon.rise",
+     "word": "read",
+     "S": 1753,
+     "rule": "beat",
+     "what": "the watch lights and the glance icon arrives on 'READ' (10 f in_out); his eyes flick down 2 f after and back 10 f later (pupil slides)"
+    }
+   ]
+  },
+  "20": {
+   "camera": [
+    {
+     "f": 1781,
+     "scale": 1.062923,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 1854,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "gamer": {
+     "on": 1,
+     "on_from": 1781,
+     "keys": [
+      {
+       "f": 1781,
+       "drawing": "floor_console_34FL_high",
+       "drawing_b": "floor_console_34FL_high",
+       "blend": 0.0,
+       "pupil": 0.0
+      },
+      {
+       "f": 1796,
+       "pupil": 0.0
+      },
+      {
+       "f": 1798,
+       "pupil": 1.0,
+       "ease": "in_out_cubic",
+       "why": "she glances at the phone (eye dots 3 f before the swap)"
+      },
+      {
+       "f": 1805,
+       "pupil": 1.0
+      },
+      {
+       "f": 1809,
+       "pupil": 0.0,
+       "ease": "in_out_cubic",
+       "why": "and back to the console"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1827,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "phone": {
+     "on": 1,
+     "on_from": 1781,
+     "keys": [
+      {
+       "f": 1781,
+       "drawing": "glow_floor",
+       "drawing_b": "glow_floor",
+       "blend": 0.0
+      },
+      {
+       "f": 1798,
+       "drawing": "glow_floor",
+       "drawing_b": "face_down",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1799,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'NOTH-ing': face down"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:gamer",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 1781,
+     "f1": 1855,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "bg:tv",
+     "channel": "flicker",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 40,
+     "f0": 1781,
+     "f1": 1855,
+     "why": "the screen's violet flicker"
+    }
+   ],
+   "f0": 1781,
+   "f1": 1855,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1799,
+     "actor": "phone",
+     "to": "face_down",
+     "word": "nothing.",
+     "S": 1802,
+     "editor_vowel": 1799,
+     "rule": "beat",
+     "what": "she turns the phone face down with one ball hand (latched); eyes to the phone 3 f before, back to the console after"
+    }
+   ]
+  },
+  "21": {
+   "camera": [
+    {
+     "f": 1855,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 1945,
+     "ease": "linear",
+     "scale": 1.076502,
+     "cx": 560,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "selfie": {
+     "on": 1,
+     "on_from": 1855,
+     "keys": [
+      {
+       "f": 1855,
+       "drawing": "mirror_pose_rear",
+       "drawing_b": "mirror_pose_rear",
+       "blend": 0.0
+      },
+      {
+       "f": 1910,
+       "drawing": "mirror_pose_rear",
+       "drawing_b": "mirror_turn_back",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 1911,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "she turns back to the mirror"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1869,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "phone": {
+     "on": 1,
+     "on_from": 1855,
+     "keys": [
+      {
+       "f": 1855,
+       "drawing": "in_hand",
+       "drawing_b": "in_hand",
+       "blend": 0.0,
+       "tap": 0.0,
+       "heart.rise": 0.0,
+       "heart.alpha": 0.0
+      },
+      {
+       "f": 1889,
+       "heart.alpha": 0.0
+      },
+      {
+       "f": 1890,
+       "tap": 0.0
+      },
+      {
+       "f": 1890,
+       "heart.alpha": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 1890,
+       "heart.rise": 0.0
+      },
+      {
+       "f": 1894,
+       "tap": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1894,
+       "tap": 1.0
+      },
+      {
+       "f": 1898,
+       "tap": 0.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 1900,
+       "heart.rise": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the heart floats up (10 f)"
+      },
+      {
+       "f": 1914,
+       "heart.alpha": 1.0
+      },
+      {
+       "f": 1926,
+       "heart.alpha": 0.0,
+       "ease": "in_cubic",
+       "why": "and fades (12 f)"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:selfie",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 1855,
+     "f1": 1946,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "bg:ringlight",
+     "channel": "shimmer",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 1855,
+     "f1": 1946,
+     "why": "ring light shimmer"
+    }
+   ],
+   "f0": 1855,
+   "f1": 1946,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 1900,
+     "actor": "phone",
+     "ch": "heart.rise",
+     "word": "heart.",
+     "S": 1902,
+     "editor_vowel": 1901,
+     "rule": "beat",
+     "what": "one tap; the small heart floats up and arrives on 'HEART' (10 f in_out), fades 12 f later"
+    },
+    {
+     "f": 1911,
+     "actor": "selfie",
+     "to": "mirror_turn_back",
+     "word": "heart.",
+     "S": 1902,
+     "editor_vowel": 1901,
+     "rule": "free",
+     "what": "she turns back to her reflection (latched head drawing, 11 f after)"
+    }
+   ]
+  },
+  "22": {
+   "camera": [
+    {
+     "f": 1946,
+     "scale": 1.052725,
+     "cx": 540,
+     "cy": 720
+    },
+    {
+     "f": 2008,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "gym": {
+     "on": 1,
+     "on_from": 1946,
+     "keys": [
+      {
+       "f": 1946,
+       "drawing": "curl_phone_34FR_low",
+       "drawing_b": "curl_phone_34FR_low",
+       "blend": 0.0,
+       "jab": 0.0
+      },
+      {
+       "f": 1968,
+       "jab": 0.0
+      },
+      {
+       "f": 1971,
+       "jab": 1.0,
+       "ease": "out_cubic",
+       "why": "'WROTE': one jab without a look"
+      },
+      {
+       "f": 1971,
+       "jab": 1.0
+      },
+      {
+       "f": 1977,
+       "jab": 0.0,
+       "ease": "in_out_cubic"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1988,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:gym",
+     "channel": "curl",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 36.0,
+     "f0": 1946,
+     "f1": 2009,
+     "why": "the curl: one rep each 36 f (the arm layer about the elbow), the top on the jab",
+     "phase": -2.792527
+    },
+    {
+     "target": "actor:gym",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 1946,
+     "f1": 2009,
+     "why": "breath (smooth px), period 120.0 f"
+    }
+   ],
+   "f0": 1946,
+   "f1": 2009,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 1971,
+     "actor": "gym",
+     "ch": "jab",
+     "word": "wrote,",
+     "S": 1972,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "G4 set-up: the curl reaches its top and the phone thumb jabs once without a look (3 f out_cubic)"
+    }
+   ]
+  },
+  "23": {
+   "camera": [
+    {
+     "f": 2009,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 2132,
+     "ease": "linear",
+     "scale": 1.109567,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "actors": {
+    "gym": {
+     "on": 1,
+     "on_from": 2009,
+     "keys": [
+      {
+       "f": 2009,
+       "drawing": "panel_curl",
+       "drawing_b": "panel_curl",
+       "blend": 0.0,
+       "bubble.rise": 0.0,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2055,
+       "dy": 0.0
+      },
+      {
+       "f": 2061,
+       "dy": 3.0,
+       "ease": "out_cubic",
+       "why": "the thumbs lift: dy +3.0 px over 6 f"
+      },
+      {
+       "f": 2061,
+       "drawing": "panel_curl",
+       "drawing_b": "jab",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2061,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2062,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'BRO': all three jab send on the SAME frame"
+      },
+      {
+       "f": 2062,
+       "bubble.on": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "bubble.rise": 0.0
+      },
+      {
+       "f": 2070,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2070,
+       "bubble.rise": 1.0,
+       "ease": "out_cubic",
+       "why": "three identical blank bubbles rise (8 f)"
+      },
+      {
+       "f": 2107,
+       "drawing": "jab",
+       "drawing_b": "pocket",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2108,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "all three pocket the phones together, no glance"
+      }
+     ]
+    },
+    "beats": {
+     "on": 1,
+     "on_from": 2009,
+     "keys": [
+      {
+       "f": 2009,
+       "drawing": "panel_dance",
+       "drawing_b": "panel_dance",
+       "blend": 0.0,
+       "bubble.rise": 0.0,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2055,
+       "dy": 0.0
+      },
+      {
+       "f": 2061,
+       "dy": 3.0,
+       "ease": "out_cubic",
+       "why": "the thumbs lift: dy +3.0 px over 6 f"
+      },
+      {
+       "f": 2061,
+       "drawing": "panel_dance",
+       "drawing_b": "jab",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2061,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2062,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'BRO': all three jab send on the SAME frame"
+      },
+      {
+       "f": 2062,
+       "bubble.on": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "bubble.rise": 0.0
+      },
+      {
+       "f": 2070,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2070,
+       "bubble.rise": 1.0,
+       "ease": "out_cubic",
+       "why": "three identical blank bubbles rise (8 f)"
+      },
+      {
+       "f": 2107,
+       "drawing": "jab",
+       "drawing_b": "pocket",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2108,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "all three pocket the phones together, no glance"
+      }
+     ]
+    },
+    "boba": {
+     "on": 1,
+     "on_from": 2009,
+     "keys": [
+      {
+       "f": 2009,
+       "drawing": "panel_cafe",
+       "drawing_b": "panel_cafe",
+       "blend": 0.0,
+       "bubble.rise": 0.0,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2055,
+       "dy": 0.0
+      },
+      {
+       "f": 2061,
+       "dy": 3.0,
+       "ease": "out_cubic",
+       "why": "the thumbs lift: dy +3.0 px over 6 f"
+      },
+      {
+       "f": 2061,
+       "drawing": "panel_cafe",
+       "drawing_b": "jab",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2061,
+       "bubble.on": 0.0
+      },
+      {
+       "f": 2062,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'BRO': all three jab send on the SAME frame"
+      },
+      {
+       "f": 2062,
+       "bubble.on": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2062,
+       "bubble.rise": 0.0
+      },
+      {
+       "f": 2070,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 2070,
+       "bubble.rise": 1.0,
+       "ease": "out_cubic",
+       "why": "three identical blank bubbles rise (8 f)"
+      },
+      {
+       "f": 2107,
+       "drawing": "jab",
+       "drawing_b": "pocket",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2108,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "all three pocket the phones together, no glance"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:gym",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2009,
+     "f1": 2050,
+     "why": "each panel's own loop (curl / dance / sip), identical phase in all three, stops on a zero 12 f before the jab",
+     "phase": -10.733775
+    },
+    {
+     "target": "actor:gym",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2114,
+     "f1": 2133,
+     "why": "the loops again after the pocket"
+    },
+    {
+     "target": "actor:gym",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 70.0,
+     "f0": 2071,
+     "f1": 2106,
+     "why": "the held jab sinks 1.5 px and comes back while the bubble waits (one slow dip, on zeros)"
+    },
+    {
+     "target": "actor:beats",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2009,
+     "f1": 2050,
+     "why": "each panel's own loop (curl / dance / sip), identical phase in all three, stops on a zero 12 f before the jab",
+     "phase": -10.733775
+    },
+    {
+     "target": "actor:beats",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2114,
+     "f1": 2133,
+     "why": "the loops again after the pocket"
+    },
+    {
+     "target": "actor:beats",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 70.0,
+     "f0": 2071,
+     "f1": 2106,
+     "why": "the held jab sinks 1.5 px and comes back while the bubble waits (one slow dip, on zeros)"
+    },
+    {
+     "target": "actor:boba",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2009,
+     "f1": 2050,
+     "why": "each panel's own loop (curl / dance / sip), identical phase in all three, stops on a zero 12 f before the jab",
+     "phase": -10.733775
+    },
+    {
+     "target": "actor:boba",
+     "channel": "loop",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 24.0,
+     "f0": 2114,
+     "f1": 2133,
+     "why": "the loops again after the pocket"
+    },
+    {
+     "target": "actor:boba",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 70.0,
+     "f0": 2071,
+     "f1": 2106,
+     "why": "the held jab sinks 1.5 px and comes back while the bubble waits (one slow dip, on zeros)"
+    }
+   ],
+   "f0": 2009,
+   "f1": 2133,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 2062,
+     "actor": "gym",
+     "to": "jab",
+     "word": "bro.",
+     "S": 2063,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "G4: GYM jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 2062,
+     "actor": "beats",
+     "to": "jab",
+     "word": "bro.",
+     "S": 2063,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "G4: BEATS jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 2062,
+     "actor": "boba",
+     "to": "jab",
+     "word": "bro.",
+     "S": 2063,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "G4: BOBA jabs send on 'BRO' (the same frame in all three panels; wind-up 6 f, latch, 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 2108,
+     "actor": "gym",
+     "to": "pocket",
+     "rule": "free",
+     "what": "GYM pockets the phone (synced, 46 f after the jab)"
+    },
+    {
+     "f": 2108,
+     "actor": "beats",
+     "to": "pocket",
+     "rule": "free",
+     "what": "BEATS pockets the phone (synced, 46 f after the jab)"
+    },
+    {
+     "f": 2108,
+     "actor": "boba",
+     "to": "pocket",
+     "rule": "free",
+     "what": "BOBA pockets the phone (synced, 46 f after the jab)"
+    }
+   ]
+  },
+  "24": {
+   "camera": [
+    {
+     "f": 2133,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 2278,
+     "ease": "linear",
+     "scale": 1.129164,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "light": [
+    {
+     "f": 2133,
+     "lapse": 0.0,
+     "snow": 0.0
+    },
+    {
+     "f": 2154,
+     "lapse": 0.0,
+     "snow": 0.0
+    },
+    {
+     "f": 2184,
+     "ease": "in_out_cubic",
+     "lapse": 1.0,
+     "why": "the time-lapse light swings once (day - dusk - day phase 0-1)"
+    },
+    {
+     "f": 2202,
+     "ease": "in_out_cubic",
+     "snow": 0.4,
+     "why": "snow begins"
+    }
+   ],
+   "actors": {
+    "rope": {
+     "on": 1,
+     "on_from": 2133,
+     "keys": [
+      {
+       "f": 2133,
+       "drawing": "frays6",
+       "drawing_b": "frays6",
+       "blend": 0.0
+      },
+      {
+       "f": 2159,
+       "drawing": "frays6",
+       "drawing_b": "cobweb1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2160,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "cobwebs spin in 3 latched stages"
+      },
+      {
+       "f": 2165,
+       "drawing": "cobweb1",
+       "drawing_b": "cobweb2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2166,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2171,
+       "drawing": "cobweb2",
+       "drawing_b": "cobwebs",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2172,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "ducklings": {
+     "on": 1,
+     "on_from": 2133,
+     "keys": [
+      {
+       "f": 2133,
+       "drawing": "offscreen_reeds",
+       "drawing_b": "offscreen_reeds",
+       "blend": 0.0
+      },
+      {
+       "f": 2195,
+       "drawing": "offscreen_reeds",
+       "drawing_b": "look_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2196,
+       "blend": 1.04,
+       "ease": "step",
+       "why": "'CAME': the ducklings are there (latched entrance)"
+      },
+      {
+       "f": 2202,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2133,
+     "keys": [
+      {
+       "f": 2133,
+       "drawing": "hang_calm_34FR_low",
+       "drawing_b": "hang_calm_34FR_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2155,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 2236,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 2133,
+     "keys": [
+      {
+       "f": 2133,
+       "drawing": "hidden_willow",
+       "drawing_b": "hidden_willow",
+       "blend": 0.0
+      }
+     ]
+    },
+    "duck": {
+     "on": 1,
+     "on_from": 2133,
+     "keys": [
+      {
+       "f": 2133,
+       "drawing": "look_up",
+       "drawing_b": "look_up",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 140.0,
+     "f0": 2133,
+     "f1": 2279,
+     "why": "breath (smooth px), period 140.0 f"
+    },
+    {
+     "target": "actor:ducklings",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 40.0,
+     "f0": 2203,
+     "f1": 2279,
+     "why": "paddling bob"
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 2133,
+     "f1": 2279,
+     "why": "ripples"
+    },
+    {
+     "target": "bg:snowfall",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2172,
+     "f1": 2279,
+     "why": "snow"
+    }
+   ],
+   "f0": 2133,
+   "f1": 2279,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 2172,
+     "actor": "rope",
+     "to": "cobwebs",
+     "word": "never",
+     "S": 2175,
+     "editor_vowel": 2172,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "G4 payoff: the cobwebs complete on 'NEV-er' (stages latched 12 f and 6 f before); the light swings once (30 f); snow begins"
+    },
+    {
+     "f": 2196,
+     "actor": "ducklings",
+     "to": "look_up",
+     "word": "came.",
+     "S": 2197,
+     "rule": "gag",
+     "gag": "G4",
+     "what": "three ducklings paddle in (latched entrance, 1.04 -> 1 over 6 f) and look up at Max on 'CAME'"
+    }
+   ]
+  },
+  "25": {
+   "camera": [
+    {
+     "f": 2279,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 2429,
+     "ease": "linear",
+     "scale": 1.12651,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "light": [
+    {
+     "f": 2279,
+     "face_gold": 0.0
+    },
+    {
+     "f": 2317,
+     "face_gold": 0.0
+    },
+    {
+     "f": 2331,
+     "ease": "in_out_cubic",
+     "face_gold": 1.0,
+     "why": "the gold light finds his face"
+    }
+   ],
+   "actors": {
+    "branch": {
+     "on": 1,
+     "on_from": 2279,
+     "keys": [
+      {
+       "f": 2279,
+       "drawing": "over_face",
+       "drawing_b": "over_face",
+       "blend": 0.0
+      },
+      {
+       "f": 2308,
+       "drawing": "over_face",
+       "drawing_b": "swing1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2309,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'THE-o': the branch swings aside in latched drawings"
+      },
+      {
+       "f": 2312,
+       "drawing": "swing1",
+       "drawing_b": "swing2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2313,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2316,
+       "drawing": "swing2",
+       "drawing_b": "aside",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2317,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 2279,
+     "keys": [
+      {
+       "f": 2279,
+       "drawing": "brace_rope_34FL_low",
+       "drawing_b": "brace_rope_34FL_low",
+       "blend": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 2356,
+       "dy": 0.0
+      },
+      {
+       "f": 2367,
+       "drawing": "brace_rope_34FL_low",
+       "drawing_b": "brace_face_light",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2368,
+       "dy": -3.0,
+       "ease": "in_out_cubic",
+       "why": "his head lifts 3 px into the light (eased)"
+      },
+      {
+       "f": 2368,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'QUI-et': the face into the light"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2398,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 2279,
+     "keys": [
+      {
+       "f": 2279,
+       "drawing": "frays6",
+       "drawing_b": "frays6",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2279,
+     "f1": 2354,
+     "why": "breath (smooth px), period 135.0 f",
+     "phase": -3.490659
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2369,
+     "f1": 2430,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snowfall",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2279,
+     "f1": 2430,
+     "why": "snow"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2279,
+     "f1": 2430,
+     "why": "willow"
+    }
+   ],
+   "f0": 2279,
+   "f1": 2430,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 2317,
+     "actor": "branch",
+     "to": "aside",
+     "word": "Theo,",
+     "S": 2319,
+     "editor_vowel": 2318,
+     "rule": "beat",
+     "what": "the willow branch swings aside (3 latched drawings, 4 f apart) and the gold light finds his face (14 f)"
+    },
+    {
+     "f": 2368,
+     "actor": "theo",
+     "to": "brace_face_light",
+     "word": "quiet",
+     "S": 2369,
+     "rule": "beat",
+     "what": "he turns his face a little into the light (a 3 px eased lift 12 f, then the latched drawing; no overshoot)"
+    }
+   ]
+  },
+  "26": {
+   "camera": [
+    {
+     "f": 2430,
+     "scale": 1.116218,
+     "cx": 600,
+     "cy": 640
+    },
+    {
+     "f": 2572,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 600,
+     "cy": 640
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 2430,
+     "keys": [
+      {
+       "f": 2430,
+       "drawing": "ots_rear_left_high",
+       "drawing_b": "ots_rear_left_high",
+       "blend": 0.0
+      },
+      {
+       "f": 2491,
+       "drawing": "ots_rear_left_high",
+       "drawing_b": "ots_regrip",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2492,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'for-GOT': one grip reset"
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 2430,
+     "keys": [
+      {
+       "f": 2430,
+       "drawing": "frays6",
+       "drawing_b": "frays6",
+       "blend": 0.0,
+       "snow.slide": 0.0
+      },
+      {
+       "f": 2492,
+       "snow.slide": 0.0
+      },
+      {
+       "f": 2508,
+       "snow.slide": 1.0,
+       "ease": "in_cubic",
+       "why": "snow slides off the rope near his hands"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2430,
+     "keys": [
+      {
+       "f": 2430,
+       "drawing": "far_head_hands",
+       "drawing_b": "far_head_hands",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2430,
+     "f1": 2573,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 140.0,
+     "f0": 2430,
+     "f1": 2573,
+     "why": "breath (smooth px), period 140.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:snowfall",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2430,
+     "f1": 2573,
+     "why": "snow"
+    }
+   ],
+   "f0": 2430,
+   "f1": 2573,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 2492,
+     "actor": "theo",
+     "to": "ots_regrip",
+     "word": "forgot",
+     "S": 2493,
+     "rule": "beat",
+     "what": "he resets his grip once (latched hand drawing); the snow slides off the rope (in_cubic 16 f)"
+    }
+   ]
+  },
+  "27": {
+   "camera": [
+    {
+     "f": 2573,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 720
+    },
+    {
+     "f": 2669,
+     "ease": "linear",
+     "scale": 1.081603,
+     "cx": 560,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 2573,
+     "keys": [
+      {
+       "f": 2573,
+       "drawing": "offscreen",
+       "drawing_b": "offscreen",
+       "blend": 0.0
+      },
+      {
+       "f": 2638,
+       "drawing": "offscreen",
+       "drawing_b": "arrive_bags",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2639,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'NIGHT': Theo is there"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2647,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2573,
+     "keys": [
+      {
+       "f": 2573,
+       "drawing": "bench_alone_34FR",
+       "drawing_b": "bench_alone_34FR",
+       "blend": 0.0
+      },
+      {
+       "f": 2641,
+       "drawing": "bench_alone_34FR",
+       "drawing_b": "look_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2642,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "Max's head lifts (3 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2593,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 2573,
+     "f1": 2670,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2640,
+     "f1": 2670,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snowfall",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2573,
+     "f1": 2670,
+     "why": "snow drift"
+    }
+   ],
+   "f0": 2573,
+   "f1": 2670,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 2639,
+     "actor": "theo",
+     "to": "arrive_bags",
+     "word": "night",
+     "S": 2641,
+     "editor_vowel": 2640,
+     "rule": "beat",
+     "what": "THEO is there at the right edge (latched entrance, whole, no slide)"
+    },
+    {
+     "f": 2642,
+     "actor": "max",
+     "to": "look_up",
+     "word": "night",
+     "S": 2641,
+     "editor_vowel": 2640,
+     "rule": "react",
+     "what": "Max's head lifts toward him (latched, 3 f after)"
+    }
+   ]
+  },
+  "28": {
+   "camera": [
+    {
+     "f": 2670,
+     "scale": 1.052702,
+     "cx": 520,
+     "cy": 720
+    },
+    {
+     "f": 2732,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 720
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 2670,
+     "keys": [
+      {
+       "f": 2670,
+       "drawing": "sit_bags_34FL_low",
+       "drawing_b": "sit_bags_34FL_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2706,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2670,
+     "keys": [
+      {
+       "f": 2670,
+       "drawing": "sit_look_34FR",
+       "drawing_b": "sit_look_34FR",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2688,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2670,
+     "f1": 2733,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 2670,
+     "f1": 2733,
+     "why": "breath (smooth px), period 120.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:snowfall",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2670,
+     "f1": 2733,
+     "why": "snow"
+    }
+   ],
+   "f0": 2670,
+   "f1": 2733,
+   "quiet": true
+  },
+  "29": {
+   "camera": [
+    {
+     "f": 2733,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "f": 2815,
+     "ease": "linear",
+     "scale": 1.072828,
+     "cx": 540,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 2733,
+     "keys": [
+      {
+       "f": 2733,
+       "drawing": "hand_key",
+       "drawing_b": "hand_key",
+       "blend": 0.0,
+       "hand.reach": 0.0
+      },
+      {
+       "f": 2749,
+       "hand.reach": 0.0
+      },
+      {
+       "f": 2761,
+       "hand.reach": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the hand sets the key into Max's palm"
+      },
+      {
+       "f": 2773,
+       "hand.reach": 1.0
+      },
+      {
+       "f": 2785,
+       "hand.reach": 0.0,
+       "ease": "in_out_cubic",
+       "why": "and withdraws, empty"
+      }
+     ]
+    },
+    "key": {
+     "on": 1,
+     "on_from": 2733,
+     "keys": [
+      {
+       "f": 2733,
+       "drawing": "loop",
+       "drawing_b": "loop",
+       "blend": 0.0
+      },
+      {
+       "f": 2760,
+       "drawing": "loop",
+       "drawing_b": "in_palm",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2761,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the key is in Max's palm (contact)"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2733,
+     "keys": [
+      {
+       "f": 2733,
+       "drawing": "look_down_key_34F",
+       "drawing_b": "look_down_key_34F",
+       "blend": 0.0
+      },
+      {
+       "f": 2764,
+       "drawing": "look_down_key_34F",
+       "drawing_b": "hand_closed",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2765,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "his hand closes round it (4 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2743,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 2733,
+     "f1": 2816,
+     "why": "breath (smooth px), period 130.0 f"
+    }
+   ],
+   "f0": 2733,
+   "f1": 2816,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 2761,
+     "actor": "theo",
+     "ch": "hand.reach",
+     "word": "key.",
+     "S": 2762,
+     "rule": "beat",
+     "what": "Theo's hand sets the key into Max's palm (12 f in_out) and withdraws 12 f later"
+    },
+    {
+     "f": 2765,
+     "actor": "max",
+     "to": "hand_closed",
+     "word": "key.",
+     "S": 2762,
+     "rule": "react",
+     "what": "Max's hand closes round the key (latched, 4 f after)"
+    }
+   ]
+  },
+  "30": {
+   "camera": [
+    {
+     "f": 2816,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 2881,
+     "ease": "linear",
+     "scale": 1.056027,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 2816,
+     "keys": [
+      {
+       "f": 2816,
+       "drawing": "asleep_couch_side",
+       "drawing_b": "asleep_couch_side",
+       "blend": 0.0
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 2816,
+     "keys": [
+      {
+       "f": 2816,
+       "drawing": "lamp_stand_34FL",
+       "drawing_b": "lamp_stand_34FL",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2840,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 3.0,
+     "period": 150.0,
+     "f0": 2816,
+     "f1": 2882,
+     "why": "breath (smooth px), period 150.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 135.0,
+     "f0": 2816,
+     "f1": 2882,
+     "why": "breath (smooth px), period 135.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:lamp",
+     "channel": "glow",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 2816,
+     "f1": 2882,
+     "why": "the lamp's warm glow breathes"
+    }
+   ],
+   "f0": 2816,
+   "f1": 2882,
+   "quiet": true
+  },
+  "31": {
+   "camera": [
+    {
+     "f": 2882,
+     "scale": 1.083646,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 2979,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "light": [
+    {
+     "f": 2882,
+     "cycle": 0.0
+    },
+    {
+     "f": 2902,
+     "cycle": 0.0
+    },
+    {
+     "f": 2926,
+     "ease": "linear",
+     "cycle": 3.0,
+     "why": "three day-night cycles in the window, 8 f each (artist: brightness by the fraction; >= 45 % at night)"
+    }
+   ],
+   "actors": {
+    "calendar": {
+     "on": 1,
+     "on_from": 2882,
+     "keys": [
+      {
+       "f": 2882,
+       "drawing": "page1",
+       "drawing_b": "page1",
+       "blend": 0.0
+      },
+      {
+       "f": 2907,
+       "drawing": "page1",
+       "drawing_b": "flip1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2908,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'THREE': three latched flips 6 f apart"
+      },
+      {
+       "f": 2913,
+       "drawing": "flip1",
+       "drawing_b": "flip2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2914,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2919,
+       "drawing": "flip2",
+       "drawing_b": "flip3",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2920,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "stack": {
+     "on": 1,
+     "on_from": 2882,
+     "keys": [
+      {
+       "f": 2882,
+       "drawing": "short",
+       "drawing_b": "short",
+       "blend": 0.0
+      },
+      {
+       "f": 2907,
+       "drawing": "short",
+       "drawing_b": "step1",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2908,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the stack grows with the flips"
+      },
+      {
+       "f": 2913,
+       "drawing": "step1",
+       "drawing_b": "step2",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2914,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2919,
+       "drawing": "step2",
+       "drawing_b": "tall",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 2920,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 2882,
+     "keys": [
+      {
+       "f": 2882,
+       "drawing": "table_write_34F_high",
+       "drawing_b": "table_write_34F_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2942,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "write",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 18,
+     "f0": 2882,
+     "f1": 2980,
+     "why": "writing: the pen hand layer wiggles (9 f a stroke)"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 2882,
+     "f1": 2980,
+     "why": "breath (smooth px), period 130.0 f"
+    }
+   ],
+   "f0": 2882,
+   "f1": 2980,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 2908,
+     "actor": "calendar",
+     "to": "flip1",
+     "word": "three",
+     "S": 2909,
+     "editor_vowel": 2909,
+     "rule": "beat",
+     "what": "the first of three calendar flips lands on 'THREE' (latched, 6 f apart), the stack grows in step, the window goes day-night three times"
+    }
+   ]
+  },
+  "32": {
+   "camera": [
+    {
+     "f": 2980,
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 700
+    },
+    {
+     "f": 3100,
+     "ease": "linear",
+     "scale": 1.101208,
+     "cx": 560,
+     "cy": 700
+    }
+   ],
+   "travel": [
+    {
+     "target": "street",
+     "f0": 2980,
+     "f1": 3100
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 2980,
+     "keys": [
+      {
+       "f": 2980,
+       "drawing": "passenger_tie_34FL",
+       "drawing_b": "passenger_tie_34FL",
+       "blend": 0.0,
+       "tie.fix": 0.0
+      },
+      {
+       "f": 3050,
+       "tie.fix": 0.0
+      },
+      {
+       "f": 3060,
+       "tie.fix": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'IN-ter-view': he straightens the tie"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3010,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 2980,
+     "keys": [
+      {
+       "f": 2980,
+       "drawing": "drive_34FR",
+       "drawing_b": "drive_34FR",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3080,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 2980,
+     "f1": 3101,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 2980,
+     "f1": 3101,
+     "why": "breath (smooth px), period 135.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "actor:theo",
+     "channel": "rot_add",
+     "kind": "sine",
+     "amp": 0.5,
+     "period": 120,
+     "f0": 2980,
+     "f1": 3101,
+     "why": "the wheel's small corrections (0.5 deg)"
+    }
+   ],
+   "f0": 2980,
+   "f1": 3101,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 3060,
+     "actor": "max",
+     "ch": "tie.fix",
+     "word": "interview,",
+     "S": 3061,
+     "rule": "beat",
+     "what": "Max straightens his borrowed tie (hand layer, 10 f in_out) as an office building slides past"
+    }
+   ]
+  },
+  "33": {
+   "camera": [
+    {
+     "f": 3101,
+     "scale": 1.086064,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3203,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 3101,
+     "keys": [
+      {
+       "f": 3101,
+       "drawing": "hand_wallet_offscreen",
+       "drawing_b": "hand_wallet_offscreen",
+       "blend": 0.0,
+       "hand.in": 0.0
+      },
+      {
+       "f": 3121,
+       "hand.in": 0.0
+      },
+      {
+       "f": 3131,
+       "hand.in": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'ONCE': the wallet comes in"
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 3101,
+     "keys": [
+      {
+       "f": 3101,
+       "drawing": "drive_profile_L",
+       "drawing_b": "drive_profile_L",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3161,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 3101,
+     "f1": 3204,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:road",
+     "channel": "pass",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 3101,
+     "f1": 3204,
+     "why": "road light passing"
+    }
+   ],
+   "f0": 3101,
+   "f1": 3204,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 3131,
+     "actor": "max",
+     "ch": "hand.in",
+     "word": "once",
+     "S": 3132,
+     "rule": "beat",
+     "what": "Max's hand with the open wallet comes in from the near right (10 f in_out)"
+    }
+   ]
+  },
+  "34": {
+   "camera": [
+    {
+     "f": 3204,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 800
+    },
+    {
+     "f": 3285,
+     "ease": "linear",
+     "scale": 1.070661,
+     "cx": 540,
+     "cy": 800
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 3204,
+     "keys": [
+      {
+       "f": 3204,
+       "drawing": "edge_smile",
+       "drawing_b": "edge_smile",
+       "blend": 0.0,
+       "hand.push": 0.0
+      },
+      {
+       "f": 3221,
+       "drawing": "edge_smile",
+       "drawing_b": "coffee_give",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3222,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'OWE': the wallet back, the coffee given"
+      },
+      {
+       "f": 3222,
+       "hand.push": 0.0
+      },
+      {
+       "f": 3232,
+       "hand.push": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the push follows through (eased 10 f)"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3204,
+     "keys": [
+      {
+       "f": 3204,
+       "drawing": "wallet_lap_34FL_high",
+       "drawing_b": "wallet_lap_34FL_high",
+       "blend": 0.0
+      },
+      {
+       "f": 3224,
+       "drawing": "wallet_lap_34FL_high",
+       "drawing_b": "coffee_hold",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3225,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "Max holds the coffee (3 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3252,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3204,
+     "f1": 3286,
+     "why": "breath (smooth px), period 130.0 f"
+    }
+   ],
+   "f0": 3204,
+   "f1": 3286,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 3222,
+     "actor": "theo",
+     "to": "coffee_give",
+     "word": "owe",
+     "S": 3223,
+     "editor_vowel": 3216,
+     "rule": "beat",
+     "what": "Theo's hand pushes the wallet back and gives the coffee (latched hand drawing, a 10 f eased follow-through)"
+    },
+    {
+     "f": 3225,
+     "actor": "max",
+     "to": "coffee_hold",
+     "word": "owe",
+     "S": 3223,
+     "editor_vowel": 3216,
+     "rule": "react",
+     "what": "Max holds the coffee (latched, 3 f after)"
+    }
+   ]
+  },
+  "35": {
+   "camera": [
+    {
+     "f": 3286,
+     "scale": 1.074835,
+     "cx": 540,
+     "cy": 720
+    },
+    {
+     "f": 3374,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 720
+    }
+   ],
+   "travel": [
+    {
+     "target": "steps",
+     "f0": 3286,
+     "f1": 3374
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 3286,
+     "keys": [
+      {
+       "f": 3286,
+       "drawing": "steps_up_34FR_low",
+       "drawing_b": "steps_up_34FR_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3330,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30.0,
+     "f0": 3286,
+     "f1": 3375,
+     "why": "climb bob 2 px, 15 f a step"
+    },
+    {
+     "target": "actor:max",
+     "channel": "step",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 3286,
+     "f1": 3375,
+     "why": "2 climb drawings, 15 f each"
+    },
+    {
+     "target": "bg:leaves",
+     "channel": "dapple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 100,
+     "f0": 3286,
+     "f1": 3375,
+     "why": "leaf dapple"
+    }
+   ],
+   "f0": 3286,
+   "f1": 3375,
+   "quiet": false
+  },
+  "36": {
+   "camera": [
+    {
+     "f": 3375,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 860
+    },
+    {
+     "f": 3450,
+     "ease": "linear",
+     "scale": 1.066262,
+     "cx": 540,
+     "cy": 860
+    }
+   ],
+   "light": [
+    {
+     "f": 3375,
+     "warm": 0.0
+    },
+    {
+     "f": 3410,
+     "warm": 0.0
+    },
+    {
+     "f": 3424,
+     "ease": "in_out_cubic",
+     "warm": 1.0,
+     "why": "warm light across his face"
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 3375,
+     "keys": [
+      {
+       "f": 3375,
+       "drawing": "door_key_34FL",
+       "drawing_b": "door_key_34FL",
+       "blend": 0.0
+      },
+      {
+       "f": 3403,
+       "drawing": "door_key_34FL",
+       "drawing_b": "door_key_turned",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3404,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the key turns"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3434,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "door": {
+     "on": 1,
+     "on_from": 3375,
+     "keys": [
+      {
+       "f": 3375,
+       "drawing": "shut",
+       "drawing_b": "shut",
+       "blend": 0.0
+      },
+      {
+       "f": 3406,
+       "drawing": "shut",
+       "drawing_b": "ajar",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3407,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'FEET': the door swings open (latched)"
+      },
+      {
+       "f": 3409,
+       "drawing": "ajar",
+       "drawing_b": "open",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3410,
+       "blend": 1.0,
+       "ease": "step"
+      }
+     ]
+    },
+    "key": {
+     "on": 1,
+     "on_from": 3375,
+     "keys": [
+      {
+       "f": 3375,
+       "drawing": "ring_swing",
+       "drawing_b": "ring_swing",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3375,
+     "f1": 3451,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:key",
+     "channel": "swing",
+     "kind": "sine",
+     "amp": 6.0,
+     "period": 44,
+     "f0": 3375,
+     "f1": 3451,
+     "why": "the rope-loop key's small pendulum (+-6 deg, 44 f)"
+    }
+   ],
+   "f0": 3375,
+   "f1": 3451,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 3404,
+     "actor": "max",
+     "to": "door_key_turned",
+     "rule": "free",
+     "what": "the key turns (latched, 6 f before the door: the lead-in, the door is the beat)"
+    },
+    {
+     "f": 3410,
+     "actor": "door",
+     "to": "open",
+     "word": "feet,",
+     "S": 3411,
+     "rule": "beat",
+     "what": "the door swings open (ajar 3 f before, open on the vowel, latched); warm light across his face (14 f)"
+    }
+   ]
+  },
+  "37": {
+   "camera": [
+    {
+     "f": 3451,
+     "scale": 1.0,
+     "cx": 500,
+     "cy": 900
+    },
+    {
+     "f": 3530,
+     "ease": "linear",
+     "scale": 1.070035,
+     "cx": 500,
+     "cy": 900
+    }
+   ],
+   "actors": {
+    "phone": {
+     "on": 1,
+     "on_from": 3451,
+     "keys": [
+      {
+       "f": 3451,
+       "drawing": "face_down_dust_cobweb",
+       "drawing_b": "face_down_dust_cobweb",
+       "blend": 0.0
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3451,
+     "keys": [
+      {
+       "f": 3451,
+       "drawing": "coffee_hum_34FR",
+       "drawing_b": "coffee_hum_34FR",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3481,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       3457,
+       "mid"
+      ],
+      [
+       3465,
+       "shut"
+      ],
+      [
+       3469,
+       "mid"
+      ],
+      [
+       3477,
+       "shut"
+      ],
+      [
+       3481,
+       "shut"
+      ],
+      [
+       3485,
+       "shut"
+      ],
+      [
+       3489,
+       "mid"
+      ],
+      [
+       3497,
+       "shut"
+      ],
+      [
+       3501,
+       "mid"
+      ],
+      [
+       3509,
+       "shut"
+      ],
+      [
+       3513,
+       "mid"
+      ],
+      [
+       3521,
+       "shut"
+      ],
+      [
+       3525,
+       "mid"
+      ],
+      [
+       3527,
+       "shut"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:phone",
+     "channel": "spider.bob",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 3451,
+     "f1": 3531,
+     "why": "the spider's tiny bob on its thread"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 40.0,
+     "f0": 3451,
+     "f1": 3531,
+     "why": "Max's hum bob 2 px"
+    },
+    {
+     "target": "bg:steam",
+     "channel": "rise",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 50,
+     "f0": 3451,
+     "f1": 3531,
+     "why": "coffee steam"
+    }
+   ],
+   "f0": 3451,
+   "f1": 3531,
+   "quiet": false
+  },
+  "38": {
+   "camera": [
+    {
+     "f": 3531,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3622,
+     "ease": "linear",
+     "scale": 1.076782,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "phone": {
+     "on": 1,
+     "on_from": 3531,
+     "keys": [
+      {
+       "f": 3531,
+       "drawing": "hop_cycle_on2",
+       "drawing_b": "hop_cycle_on2",
+       "blend": 0.0,
+       "hop": 10.239999999999998,
+       "spider.drop": 0.0
+      },
+      {
+       "f": 3531,
+       "hop": 10.24,
+       "ease": "linear"
+      },
+      {
+       "f": 3532,
+       "hop": 5.76,
+       "ease": "linear"
+      },
+      {
+       "f": 3532,
+       "drawing": "hop_cycle_on2",
+       "drawing_b": "web_torn",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3533,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3533,
+       "blend": 1.06,
+       "ease": "step",
+       "why": "'WOKE': the phone hops through its cobweb"
+      },
+      {
+       "f": 3533,
+       "spider.drop": 0.0,
+       "ease": "linear",
+       "why": "the spider drops out on its thread (t^2)"
+      },
+      {
+       "f": 3534,
+       "hop": 4.896,
+       "ease": "linear"
+      },
+      {
+       "f": 3534,
+       "spider.drop": 0.00694,
+       "ease": "linear"
+      },
+      {
+       "f": 3535,
+       "hop": 8.704,
+       "ease": "linear"
+      },
+      {
+       "f": 3535,
+       "spider.drop": 0.02778,
+       "ease": "linear"
+      },
+      {
+       "f": 3536,
+       "hop": 11.424,
+       "ease": "linear"
+      },
+      {
+       "f": 3536,
+       "spider.drop": 0.0625,
+       "ease": "linear"
+      },
+      {
+       "f": 3537,
+       "hop": 13.056,
+       "ease": "linear"
+      },
+      {
+       "f": 3537,
+       "spider.drop": 0.11111,
+       "ease": "linear"
+      },
+      {
+       "f": 3538,
+       "hop": 13.6,
+       "ease": "linear"
+      },
+      {
+       "f": 3538,
+       "spider.drop": 0.17361,
+       "ease": "linear"
+      },
+      {
+       "f": 3539,
+       "hop": 13.056,
+       "ease": "linear"
+      },
+      {
+       "f": 3539,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3539,
+       "spider.drop": 0.25,
+       "ease": "linear"
+      },
+      {
+       "f": 3540,
+       "hop": 11.424,
+       "ease": "linear"
+      },
+      {
+       "f": 3540,
+       "spider.drop": 0.34028,
+       "ease": "linear"
+      },
+      {
+       "f": 3541,
+       "hop": 8.704,
+       "ease": "linear"
+      },
+      {
+       "f": 3541,
+       "spider.drop": 0.44444,
+       "ease": "linear"
+      },
+      {
+       "f": 3542,
+       "hop": 4.896,
+       "ease": "linear"
+      },
+      {
+       "f": 3542,
+       "spider.drop": 0.5625,
+       "ease": "linear"
+      },
+      {
+       "f": 3543,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3543,
+       "spider.drop": 0.69444,
+       "ease": "linear"
+      },
+      {
+       "f": 3544,
+       "hop": 4.162,
+       "ease": "linear"
+      },
+      {
+       "f": 3544,
+       "spider.drop": 0.84028,
+       "ease": "linear"
+      },
+      {
+       "f": 3545,
+       "hop": 7.398,
+       "ease": "linear"
+      },
+      {
+       "f": 3545,
+       "spider.drop": 1.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3546,
+       "hop": 9.71,
+       "ease": "linear"
+      },
+      {
+       "f": 3547,
+       "hop": 11.098,
+       "ease": "linear"
+      },
+      {
+       "f": 3548,
+       "hop": 11.56,
+       "ease": "linear"
+      },
+      {
+       "f": 3549,
+       "hop": 11.098,
+       "ease": "linear"
+      },
+      {
+       "f": 3550,
+       "hop": 9.71,
+       "ease": "linear"
+      },
+      {
+       "f": 3551,
+       "hop": 7.398,
+       "ease": "linear"
+      },
+      {
+       "f": 3552,
+       "hop": 4.162,
+       "ease": "linear"
+      },
+      {
+       "f": 3553,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3554,
+       "hop": 3.537,
+       "ease": "linear"
+      },
+      {
+       "f": 3555,
+       "hop": 6.289,
+       "ease": "linear"
+      },
+      {
+       "f": 3556,
+       "hop": 8.254,
+       "ease": "linear"
+      },
+      {
+       "f": 3557,
+       "hop": 9.433,
+       "ease": "linear"
+      },
+      {
+       "f": 3558,
+       "hop": 9.826,
+       "ease": "linear"
+      },
+      {
+       "f": 3559,
+       "hop": 9.433,
+       "ease": "linear"
+      },
+      {
+       "f": 3560,
+       "hop": 8.254,
+       "ease": "linear"
+      },
+      {
+       "f": 3561,
+       "hop": 6.289,
+       "ease": "linear"
+      },
+      {
+       "f": 3562,
+       "hop": 3.537,
+       "ease": "linear"
+      },
+      {
+       "f": 3563,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3564,
+       "hop": 3.007,
+       "ease": "linear"
+      },
+      {
+       "f": 3565,
+       "hop": 5.345,
+       "ease": "linear"
+      },
+      {
+       "f": 3566,
+       "hop": 7.016,
+       "ease": "linear"
+      },
+      {
+       "f": 3567,
+       "hop": 8.018,
+       "ease": "linear"
+      },
+      {
+       "f": 3568,
+       "hop": 8.352,
+       "ease": "linear"
+      },
+      {
+       "f": 3569,
+       "hop": 8.018,
+       "ease": "linear"
+      },
+      {
+       "f": 3570,
+       "hop": 7.016,
+       "ease": "linear"
+      },
+      {
+       "f": 3571,
+       "hop": 5.345,
+       "ease": "linear"
+      },
+      {
+       "f": 3572,
+       "hop": 3.007,
+       "ease": "linear"
+      },
+      {
+       "f": 3573,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3574,
+       "hop": 2.556,
+       "ease": "linear"
+      },
+      {
+       "f": 3575,
+       "hop": 4.544,
+       "ease": "linear"
+      },
+      {
+       "f": 3576,
+       "hop": 5.963,
+       "ease": "linear"
+      },
+      {
+       "f": 3577,
+       "hop": 6.815,
+       "ease": "linear"
+      },
+      {
+       "f": 3578,
+       "hop": 7.099,
+       "ease": "linear"
+      },
+      {
+       "f": 3579,
+       "hop": 6.815,
+       "ease": "linear"
+      },
+      {
+       "f": 3580,
+       "hop": 5.963,
+       "ease": "linear"
+      },
+      {
+       "f": 3581,
+       "hop": 4.544,
+       "ease": "linear"
+      },
+      {
+       "f": 3582,
+       "hop": 2.556,
+       "ease": "linear"
+      },
+      {
+       "f": 3583,
+       "hop": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 3584,
+       "hop": 2.172,
+       "ease": "linear"
+      },
+      {
+       "f": 3585,
+       "hop": 3.862,
+       "ease": "linear"
+      },
+      {
+       "f": 3586,
+       "hop": 5.069,
+       "ease": "linear"
+      },
+      {
+       "f": 3587,
+       "hop": 5.793,
+       "ease": "linear"
+      },
+      {
+       "f": 3588,
+       "hop": 6.034,
+       "ease": "linear"
+      },
+      {
+       "f": 3589,
+       "hop": 5.793,
+       "ease": "linear"
+      },
+      {
+       "f": 3590,
+       "hop": 5.069,
+       "ease": "linear"
+      },
+      {
+       "f": 3591,
+       "hop": 0.0,
+       "ease": "linear"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3531,
+     "keys": [
+      {
+       "f": 3531,
+       "drawing": "mug_34FL",
+       "drawing_b": "mug_34FL",
+       "blend": 0.0
+      },
+      {
+       "f": 3546,
+       "drawing": "mug_34FL",
+       "drawing_b": "turn_look",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3547,
+       "blend": 1.04,
+       "ease": "step",
+       "why": "'UP': Max turns to the phone"
+      },
+      {
+       "f": 3553,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:phone",
+     "channel": "buzz",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 4,
+     "f0": 3531,
+     "f1": 3592,
+     "why": "the buzz rattle, 4 f"
+    },
+    {
+     "target": "actor:phone",
+     "channel": "spider.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 40.0,
+     "f0": 3546,
+     "f1": 3623,
+     "why": "the spider swings on its thread"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3531,
+     "f1": 3623,
+     "why": "breath (smooth px), period 130.0 f"
+    }
+   ],
+   "f0": 3531,
+   "f1": 3623,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 3533,
+     "actor": "phone",
+     "to": "web_torn",
+     "word": "woke",
+     "S": 3536,
+     "editor_vowel": 3534,
+     "rule": "gag",
+     "gag": "G5",
+     "what": "G5: the phone hops THROUGH its cobweb on 'WOKE' (latched, 1.06 -> 1 over 6 f; hopping across the cut), the spider drops"
+    },
+    {
+     "f": 3547,
+     "actor": "max",
+     "to": "turn_look",
+     "word": "up.",
+     "S": 3548,
+     "rule": "gag",
+     "gag": "G5",
+     "what": "Max's head turns to it on 'UP' (latched, 1.04 -> 1 over 6 f)"
+    }
+   ]
+  },
+  "39": {
+   "camera": [
+    {
+     "f": 3623,
+     "scale": 1.077626,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3763,
+     "ease": "linear",
+     "scale": 1.195753,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "six": {
+     "on": 1,
+     "on_from": 3623,
+     "keys": [
+      {
+       "f": 3623,
+       "drawing": "window_hats_grin",
+       "drawing_b": "window_hats_grin",
+       "blend": 0.0
+      },
+      {
+       "f": 3647,
+       "dy": 0.0
+      },
+      {
+       "f": 3653,
+       "dy": 4.0,
+       "ease": "out_cubic",
+       "why": "the six suck in a breath: dy +4.0 px over 6 f"
+      },
+      {
+       "f": 3653,
+       "drawing": "window_hats_grin",
+       "drawing_b": "blowers_half",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3654,
+       "dy": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3654,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'PAR-ty': six blowers unroll in sync"
+      },
+      {
+       "f": 3656,
+       "drawing": "blowers_half",
+       "drawing_b": "blowers_out",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3657,
+       "blend": 1.06,
+       "ease": "step"
+      },
+      {
+       "f": 3665,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "selfie": {
+     "on": 1,
+     "on_from": 3623,
+     "keys": [
+      {
+       "f": 3623,
+       "drawing": "window_popper_ready",
+       "drawing_b": "window_popper_ready",
+       "blend": 0.0,
+       "confetti": 0.0
+      },
+      {
+       "f": 3674,
+       "drawing": "window_popper_ready",
+       "drawing_b": "popper",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3675,
+       "blend": 1.04,
+       "ease": "step",
+       "why": "'SAT-ur-day': the popper fires"
+      },
+      {
+       "f": 3675,
+       "confetti": 0.0,
+       "ease": "linear",
+       "why": "confetti falls on drawn paths"
+      },
+      {
+       "f": 3676,
+       "confetti": 0.0067,
+       "ease": "linear"
+      },
+      {
+       "f": 3677,
+       "confetti": 0.01385,
+       "ease": "linear"
+      },
+      {
+       "f": 3678,
+       "confetti": 0.02145,
+       "ease": "linear"
+      },
+      {
+       "f": 3679,
+       "confetti": 0.02949,
+       "ease": "linear"
+      },
+      {
+       "f": 3680,
+       "confetti": 0.03798,
+       "ease": "linear"
+      },
+      {
+       "f": 3681,
+       "blend": 1.0,
+       "ease": "in_out_cubic"
+      },
+      {
+       "f": 3681,
+       "confetti": 0.04691,
+       "ease": "linear"
+      },
+      {
+       "f": 3682,
+       "confetti": 0.05629,
+       "ease": "linear"
+      },
+      {
+       "f": 3683,
+       "confetti": 0.06612,
+       "ease": "linear"
+      },
+      {
+       "f": 3684,
+       "confetti": 0.07639,
+       "ease": "linear"
+      },
+      {
+       "f": 3685,
+       "confetti": 0.08711,
+       "ease": "linear"
+      },
+      {
+       "f": 3686,
+       "confetti": 0.09827,
+       "ease": "linear"
+      },
+      {
+       "f": 3687,
+       "confetti": 0.10988,
+       "ease": "linear"
+      },
+      {
+       "f": 3688,
+       "confetti": 0.12193,
+       "ease": "linear"
+      },
+      {
+       "f": 3689,
+       "confetti": 0.13443,
+       "ease": "linear"
+      },
+      {
+       "f": 3690,
+       "confetti": 0.14738,
+       "ease": "linear"
+      },
+      {
+       "f": 3691,
+       "confetti": 0.16077,
+       "ease": "linear"
+      },
+      {
+       "f": 3692,
+       "confetti": 0.17461,
+       "ease": "linear"
+      },
+      {
+       "f": 3693,
+       "confetti": 0.18889,
+       "ease": "linear"
+      },
+      {
+       "f": 3694,
+       "confetti": 0.20362,
+       "ease": "linear"
+      },
+      {
+       "f": 3695,
+       "confetti": 0.21879,
+       "ease": "linear"
+      },
+      {
+       "f": 3696,
+       "confetti": 0.23441,
+       "ease": "linear"
+      },
+      {
+       "f": 3697,
+       "confetti": 0.25048,
+       "ease": "linear"
+      },
+      {
+       "f": 3698,
+       "confetti": 0.26699,
+       "ease": "linear"
+      },
+      {
+       "f": 3699,
+       "confetti": 0.28395,
+       "ease": "linear"
+      },
+      {
+       "f": 3700,
+       "confetti": 0.30135,
+       "ease": "linear"
+      },
+      {
+       "f": 3701,
+       "confetti": 0.3192,
+       "ease": "linear"
+      },
+      {
+       "f": 3702,
+       "confetti": 0.3375,
+       "ease": "linear"
+      },
+      {
+       "f": 3703,
+       "confetti": 0.35624,
+       "ease": "linear"
+      },
+      {
+       "f": 3704,
+       "confetti": 0.37543,
+       "ease": "linear"
+      },
+      {
+       "f": 3705,
+       "confetti": 0.39506,
+       "ease": "linear"
+      },
+      {
+       "f": 3706,
+       "confetti": 0.41514,
+       "ease": "linear"
+      },
+      {
+       "f": 3707,
+       "confetti": 0.43567,
+       "ease": "linear"
+      },
+      {
+       "f": 3708,
+       "confetti": 0.45664,
+       "ease": "linear"
+      },
+      {
+       "f": 3709,
+       "confetti": 0.47805,
+       "ease": "linear"
+      },
+      {
+       "f": 3710,
+       "confetti": 0.49991,
+       "ease": "linear"
+      },
+      {
+       "f": 3711,
+       "confetti": 0.52222,
+       "ease": "linear"
+      },
+      {
+       "f": 3712,
+       "confetti": 0.54498,
+       "ease": "linear"
+      },
+      {
+       "f": 3713,
+       "confetti": 0.56818,
+       "ease": "linear"
+      },
+      {
+       "f": 3714,
+       "confetti": 0.59182,
+       "ease": "linear"
+      },
+      {
+       "f": 3715,
+       "confetti": 0.61591,
+       "ease": "linear"
+      },
+      {
+       "f": 3716,
+       "confetti": 0.64045,
+       "ease": "linear"
+      },
+      {
+       "f": 3717,
+       "confetti": 0.66543,
+       "ease": "linear"
+      },
+      {
+       "f": 3718,
+       "confetti": 0.69086,
+       "ease": "linear"
+      },
+      {
+       "f": 3719,
+       "confetti": 0.71674,
+       "ease": "linear"
+      },
+      {
+       "f": 3720,
+       "confetti": 0.74306,
+       "ease": "linear"
+      },
+      {
+       "f": 3721,
+       "confetti": 0.76982,
+       "ease": "linear"
+      },
+      {
+       "f": 3722,
+       "confetti": 0.79703,
+       "ease": "linear"
+      },
+      {
+       "f": 3723,
+       "confetti": 0.82469,
+       "ease": "linear"
+      },
+      {
+       "f": 3724,
+       "confetti": 0.85279,
+       "ease": "linear"
+      },
+      {
+       "f": 3725,
+       "confetti": 0.88134,
+       "ease": "linear"
+      },
+      {
+       "f": 3726,
+       "confetti": 0.91034,
+       "ease": "linear"
+      },
+      {
+       "f": 3727,
+       "confetti": 0.93978,
+       "ease": "linear"
+      },
+      {
+       "f": 3728,
+       "confetti": 0.96967,
+       "ease": "linear"
+      },
+      {
+       "f": 3729,
+       "confetti": 1.0,
+       "ease": "linear"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3623,
+     "keys": [
+      {
+       "f": 3623,
+       "drawing": "mug_turned_34FL",
+       "drawing_b": "mug_turned_34FL",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3623,
+     "f1": 3764,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 3623,
+     "f1": 3623,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 30.0,
+     "f0": 3666,
+     "f1": 3764,
+     "why": "the six bounce a little with the blowers"
+    }
+   ],
+   "f0": 3623,
+   "f1": 3764,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 3657,
+     "actor": "six",
+     "to": "blowers_out",
+     "word": "party",
+     "S": 3658,
+     "rule": "gag",
+     "gag": "G5",
+     "what": "G5: six blowers unroll in sync, landed on 'PAR-ty' (half 3 f before, out on L; 1.06 -> 1 over 8 f)"
+    },
+    {
+     "f": 3675,
+     "actor": "selfie",
+     "to": "popper",
+     "word": "Saturday?",
+     "S": 3677,
+     "editor_vowel": 3676,
+     "rule": "gag",
+     "gag": "G5",
+     "what": "G5: SELFIE fires the confetti popper on 'SAT-ur-day' (1.04 -> 1 over 6 f); confetti falls 54 f"
+    }
+   ]
+  },
+  "40": {
+   "camera": [
+    {
+     "f": 3764,
+     "scale": 1.075852,
+     "cx": 560,
+     "cy": 760
+    },
+    {
+     "f": 3852,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 560,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 3764,
+     "keys": [
+      {
+       "f": 3764,
+       "drawing": "close_polite_34FR_low",
+       "drawing_b": "close_polite_34FR_low",
+       "blend": 0.0,
+       "mug.lift": 0.0
+      },
+      {
+       "f": 3797,
+       "drawing": "close_polite_34FR_low",
+       "drawing_b": "smile_half",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3798,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'SMILED': the smile over two latched drawings"
+      },
+      {
+       "f": 3803,
+       "drawing": "smile_half",
+       "drawing_b": "warm_smile",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3804,
+       "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 3804,
+       "mug.lift": 0.0
+      },
+      {
+       "f": 3814,
+       "mug.lift": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the mug lifts a little toward the window"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3780,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "six": {
+     "on": 1,
+     "on_from": 3764,
+     "keys": [
+      {
+       "f": 3764,
+       "drawing": "window_soft",
+       "drawing_b": "window_soft",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3764,
+     "f1": 3853,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 1.5,
+     "period": 30,
+     "f0": 3764,
+     "f1": 3853,
+     "why": "the soft party bounce behind"
+    }
+   ],
+   "f0": 3764,
+   "f1": 3853,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 3804,
+     "actor": "max",
+     "to": "warm_smile",
+     "word": "smiled,",
+     "S": 3805,
+     "rule": "gag",
+     "gag": "G6b",
+     "what": "G6b set-up: the small warm smile lands on 'SMILED' (smile_half 6 f before, warm_smile on L, latched, no overshoot); the mug lifts 10 f"
+    }
+   ]
+  },
+  "41": {
+   "camera": [
+    {
+     "f": 3853,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 3961,
+     "ease": "linear",
+     "scale": 1.091126,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "six": {
+     "on": 1,
+     "on_from": 3853,
+     "keys": [
+      {
+       "f": 3853,
+       "drawing": "window_blowers_out_soft",
+       "drawing_b": "window_blowers_out_soft",
+       "blend": 0.0,
+       "droop": 0.0,
+       "hat.slide": 0.0
+      },
+      {
+       "f": 3866,
+       "drawing": "window_blowers_out_soft",
+       "drawing_b": "blowers_droop",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 3866,
+       "droop": 0.0
+      },
+      {
+       "f": 3867,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the droop ripple starts (the first blower)"
+      },
+      {
+       "f": 3867,
+       "droop": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 3870,
+       "droop": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 3873,
+       "droop": 3.0,
+       "ease": "step"
+      },
+      {
+       "f": 3876,
+       "droop": 4.0,
+       "ease": "step"
+      },
+      {
+       "f": 3879,
+       "droop": 5.0,
+       "ease": "step"
+      },
+      {
+       "f": 3882,
+       "droop": 6.0,
+       "ease": "step"
+      },
+      {
+       "f": 3886,
+       "hat.slide": 0.0
+      },
+      {
+       "f": 3892,
+       "hat.slide": 1.0,
+       "ease": "in_cubic",
+       "why": "one hat slides over BOBA's glasses"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3853,
+     "keys": [
+      {
+       "f": 3853,
+       "drawing": "phone_walk_34FL",
+       "drawing_b": "phone_walk_34FL",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3903,
+       "frames": 3,
+       "half": false
+      }
+     ],
+     "mouth": [
+      [
+       3906,
+       "open"
+      ],
+      [
+       3912,
+       "mid"
+      ],
+      [
+       3918,
+       "open"
+      ],
+      [
+       3924,
+       "mid"
+      ],
+      [
+       3930,
+       "shut"
+      ],
+      [
+       3934,
+       "mid"
+      ],
+      [
+       3940,
+       "open"
+      ],
+      [
+       3946,
+       "mid"
+      ],
+      [
+       3952,
+       "open"
+      ],
+      [
+       3956,
+       "shut"
+      ]
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 30.0,
+     "f0": 3853,
+     "f1": 3962,
+     "why": "walk bob 2 px, 15 f a step (on threes)"
+    },
+    {
+     "target": "actor:max",
+     "channel": "step",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 30,
+     "f0": 3853,
+     "f1": 3962,
+     "why": "2 step drawings, 15 f each"
+    }
+   ],
+   "f0": 3853,
+   "f1": 3962,
+   "quiet": false,
+   "marks": [
+    {
+     "f": 3882,
+     "actor": "six",
+     "ch": "droop",
+     "word": "Theo.",
+     "S": 3884,
+     "editor_vowel": 3883,
+     "rule": "gag",
+     "gag": "G6b",
+     "what": "G6b: the six blowers droop in a ripple left to right, 3 f apart, the last one landing on 'THE-o'; one hat slides over BOBA's glasses"
+    }
+   ]
+  },
+  "42": {
+   "camera": [
+    {
+     "f": 3962,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 4097,
+     "ease": "linear",
+     "scale": 1.116415,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "light": [
+    {
+     "f": 3962,
+     "candles_out": 0.0
+    },
+    {
+     "f": 4051,
+     "candles_out": 0.0
+    },
+    {
+     "f": 4055,
+     "ease": "in_out_cubic",
+     "candles_out": 1.0,
+     "why": "the candles go out in a puff (4 f)"
+    }
+   ],
+   "actors": {
+    "six": {
+     "on": 1,
+     "on_from": 3962,
+     "keys": [
+      {
+       "f": 3962,
+       "drawing": "cake_laugh",
+       "drawing_b": "cake_laugh",
+       "blend": 0.0
+      },
+      {
+       "f": 4054,
+       "drawing": "cake_laugh",
+       "drawing_b": "cheer",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4055,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'FUN': the table cheers"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 3962,
+     "keys": [
+      {
+       "f": 3962,
+       "drawing": "blow_candles_34F_low",
+       "drawing_b": "blow_candles_34F_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 3992,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 3962,
+     "f1": 4098,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 16.0,
+     "f0": 3962,
+     "f1": 4045,
+     "why": "laugh bob, stops on a zero before the cheer",
+     "phase": -32.594024
+    },
+    {
+     "target": "bg:smoke",
+     "channel": "curl",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 60,
+     "f0": 4055,
+     "f1": 4098,
+     "why": "candle smoke curls"
+    }
+   ],
+   "f0": 3962,
+   "f1": 4098,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4055,
+     "actor": "six",
+     "to": "cheer",
+     "word": "fun.",
+     "S": 4057,
+     "editor_vowel": 4056,
+     "rule": "beat",
+     "what": "the candles go out in a puff (4 f) and the table cheers on 'FUN' (latched, no overshoot)"
+    }
+   ]
+  },
+  "43": {
+   "camera": [
+    {
+     "f": 4098,
+     "scale": 1.0,
+     "cx": 530,
+     "cy": 800
+    },
+    {
+     "f": 4151,
+     "ease": "linear",
+     "scale": 1.04623,
+     "cx": 530,
+     "cy": 800
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_rozer",
+     "type": "source_tag",
+     "text": "Rözer et al., 2020",
+     "f_in": 4098,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 4152
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 4098,
+     "keys": [
+      {
+       "f": 4098,
+       "drawing": "bench_phone_34FL_high",
+       "drawing_b": "bench_phone_34FL_high",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4122,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 4098,
+     "f1": 4152,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 4098,
+     "f1": 4152,
+     "why": "snow drift"
+    }
+   ],
+   "f0": 4098,
+   "f1": 4152,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4108,
+     "actor": "tag_rozer",
+     "rule": "free",
+     "what": "source tag 'Rözer et al., 2020' slides in from the left edge (10 f, out_cubic) from the lead's frame 4098"
+    }
+   ]
+  },
+  "44": {
+   "camera": [
+    {
+     "f": 4152,
+     "scale": 1.084509,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 4250,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_rozer",
+     "type": "source_tag",
+     "text": "Rözer et al., 2020",
+     "f_in": 4152,
+     "in": {
+      "kind": "static"
+     },
+     "f_out": 4251
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 4152,
+     "keys": [
+      {
+       "f": 4152,
+       "drawing": "ots_rear_right_bench",
+       "drawing_b": "ots_rear_right_bench",
+       "blend": 0.0,
+       "hand.pass": 0.0
+      },
+      {
+       "f": 4186,
+       "hand.pass": 0.0
+      },
+      {
+       "f": 4195,
+       "drawing": "ots_rear_right_bench",
+       "drawing_b": "ots_orange_given",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4196,
+       "hand.pass": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'REAL': he passes Max an orange"
+      },
+      {
+       "f": 4196,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the orange leaves his hand"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 4152,
+     "keys": [
+      {
+       "f": 4152,
+       "drawing": "sit_look_34FL",
+       "drawing_b": "sit_look_34FL",
+       "blend": 0.0
+      },
+      {
+       "f": 4198,
+       "drawing": "sit_look_34FL",
+       "drawing_b": "orange_hold",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4199,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "Max takes it (3 f after)"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4168,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 4152,
+     "f1": 4251,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 4152,
+     "f1": 4251,
+     "why": "breath (smooth px), period 135.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:snow",
+     "channel": "fall",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 120,
+     "f0": 4152,
+     "f1": 4251,
+     "why": "snow"
+    }
+   ],
+   "f0": 4152,
+   "f1": 4251,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4196,
+     "actor": "theo",
+     "to": "ots_orange_given",
+     "word": "real.",
+     "S": 4199,
+     "editor_vowel": 4197,
+     "rule": "beat",
+     "what": "Theo's hand passes Max an orange (hand layer 10 f in_out, then the latched open hand); Max takes it 3 f after"
+    },
+    {
+     "f": 4199,
+     "actor": "max",
+     "to": "orange_hold",
+     "word": "real.",
+     "S": 4199,
+     "editor_vowel": 4197,
+     "rule": "react",
+     "what": "Max holds the orange (latched)"
+    }
+   ]
+  },
+  "45": {
+   "camera": [
+    {
+     "f": 4251,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 4346,
+     "ease": "linear",
+     "scale": 1.084625,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "actors": {
+    "six": {
+     "on": 1,
+     "on_from": 4251,
+     "keys": [
+      {
+       "f": 4251,
+       "drawing": "slack_photo_row",
+       "drawing_b": "slack_photo_row",
+       "blend": 0.0,
+       "lift": 0.0
+      },
+      {
+       "f": 4290,
+       "lift": 0.0
+      },
+      {
+       "f": 4302,
+       "lift": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'HOLD': they lift the slack rope a little, together"
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4251,
+     "keys": [
+      {
+       "f": 4251,
+       "drawing": "slack",
+       "drawing_b": "slack",
+       "blend": 0.0,
+       "lift": 0.0
+      },
+      {
+       "f": 4290,
+       "lift": 0.0
+      },
+      {
+       "f": 4302,
+       "lift": 1.0,
+       "ease": "in_out_cubic"
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 4251,
+     "keys": [
+      {
+       "f": 4251,
+       "drawing": "stand_bank_34FR_low",
+       "drawing_b": "stand_bank_34FR_low",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4271,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 4326,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 4251,
+     "f1": 4347,
+     "why": "breath (smooth px), period 130.0 f"
+    },
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 4251,
+     "f1": 4347,
+     "why": "breath (smooth px), period 120.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 4251,
+     "f1": 4347,
+     "why": "ripples"
+    }
+   ],
+   "f0": 4251,
+   "f1": 4347,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4302,
+     "actor": "six",
+     "ch": "lift",
+     "word": "hold",
+     "S": 4303,
+     "rule": "beat",
+     "what": "the six lift the slack rope a little together (12 f in_out), smiling for a photo"
+    }
+   ]
+  },
+  "46": {
+   "camera": [
+    {
+     "f": 4347,
+     "scale": 1.089233,
+     "cx": 540,
+     "cy": 860
+    },
+    {
+     "f": 4448,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 860
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 4347,
+     "keys": [
+      {
+       "f": 4347,
+       "drawing": "far_stand_shade",
+       "drawing_b": "far_stand_shade",
+       "blend": 0.0,
+       "hand.lift": 0.0
+      },
+      {
+       "f": 4392,
+       "hand.lift": 0.0
+      },
+      {
+       "f": 4402,
+       "hand.lift": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'SAFE': he shades his eyes"
+      }
+     ]
+    },
+    "six": {
+     "on": 1,
+     "on_from": 4347,
+     "keys": [
+      {
+       "f": 4347,
+       "drawing": "slack_high_row",
+       "drawing_b": "slack_high_row",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4373,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4347,
+     "keys": [
+      {
+       "f": 4347,
+       "drawing": "slack",
+       "drawing_b": "slack",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:six",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 4347,
+     "f1": 4449,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 140.0,
+     "f0": 4347,
+     "f1": 4449,
+     "why": "breath (smooth px), period 140.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:grass",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 100,
+     "f0": 4347,
+     "f1": 4449,
+     "why": "grass"
+    }
+   ],
+   "f0": 4347,
+   "f1": 4449,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4402,
+     "actor": "max",
+     "ch": "hand.lift",
+     "word": "safe.",
+     "S": 4403,
+     "editor_vowel": 4390,
+     "rule": "beat",
+     "what": "Max lifts his hand to shade his eyes (arm layer 10 f in_out)"
+    }
+   ]
+  },
+  "47": {
+   "camera": [
+    {
+     "f": 4449,
+     "scale": 1.0,
+     "cx": 520,
+     "cy": 700
+    },
+    {
+     "f": 4528,
+     "ease": "linear",
+     "scale": 1.066629,
+     "cx": 520,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 4449,
+     "keys": [
+      {
+       "f": 4449,
+       "drawing": "brace_rope_34FL_low",
+       "drawing_b": "brace_rope_34FL_low",
+       "blend": 0.0,
+       "dx": 0.0
+      },
+      {
+       "f": 4498,
+       "dx": 0.0
+      },
+      {
+       "f": 4507,
+       "drawing": "brace_rope_34FL_low",
+       "drawing_b": "brace_deep",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4508,
+       "dx": -4.0,
+       "ease": "in_out_cubic",
+       "why": "he sinks back 4 px (eased)"
+      },
+      {
+       "f": 4508,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'HOLDS': the deep brace"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4467,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4449,
+     "keys": [
+      {
+       "f": 4449,
+       "drawing": "taut",
+       "drawing_b": "taut",
+       "blend": 0.0,
+       "pull": 0.0
+      },
+      {
+       "f": 4500,
+       "pull": 0.0
+      },
+      {
+       "f": 4508,
+       "pull": 1.0,
+       "ease": "in_out_cubic",
+       "why": "the rope comes taut over his shoulder"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 4449,
+     "f1": 4496,
+     "why": "breath (smooth px), period 120.0 f",
+     "phase": -2.460914
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 4509,
+     "f1": 4509,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4449,
+     "f1": 4529,
+     "why": "willow"
+    }
+   ],
+   "f0": 4449,
+   "f1": 4529,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4508,
+     "actor": "theo",
+     "to": "brace_deep",
+     "word": "holds",
+     "S": 4509,
+     "rule": "beat",
+     "what": "the rope comes taut (8 f) and he sets his heels and leans back (eased 4 px, then the latched brace, no snap)"
+    }
+   ]
+  },
+  "48": {
+   "camera": [
+    {
+     "f": 4529,
+     "scale": 1.074161,
+     "cx": 540,
+     "cy": 760
+    },
+    {
+     "f": 4615,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 760
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 4529,
+     "keys": [
+      {
+       "f": 4529,
+       "drawing": "hang_34FL_from_water",
+       "drawing_b": "hang_34FL_from_water",
+       "blend": 0.0,
+       "dy": 0.0
+      },
+      {
+       "f": 4552,
+       "drawing": "hang_34FL_from_water",
+       "drawing_b": "slip_drop",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4553,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "his feet slip: the rigid drop drawing"
+      },
+      {
+       "f": 4553,
+       "dy": 0.0,
+       "ease": "linear",
+       "why": "drops 40 px down its path (t^2, 6 f)"
+      },
+      {
+       "f": 4554,
+       "dy": 1.6,
+       "ease": "linear"
+      },
+      {
+       "f": 4555,
+       "dy": 6.4,
+       "ease": "linear"
+      },
+      {
+       "f": 4556,
+       "dy": 14.4,
+       "ease": "linear"
+      },
+      {
+       "f": 4557,
+       "dy": 25.6,
+       "ease": "linear"
+      },
+      {
+       "f": 4558,
+       "dy": 40.0,
+       "ease": "linear"
+      },
+      {
+       "f": 4558,
+       "drawing": "slip_drop",
+       "drawing_b": "caught",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4559,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'FALL-ing': the rope catches him; he stops (no bounce)"
+      },
+      {
+       "f": 4559,
+       "dy": 0.0,
+       "ease": "step"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4543,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "duck": {
+     "on": 1,
+     "on_from": 4529,
+     "keys": [
+      {
+       "f": 4529,
+       "drawing": "stand_ankle_profile",
+       "drawing_b": "stand_ankle_profile",
+       "blend": 0.0
+      },
+      {
+       "f": 4562,
+       "drawing": "stand_ankle_profile",
+       "drawing_b": "look_up",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4563,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the duck looks up"
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4529,
+     "keys": [
+      {
+       "f": 4529,
+       "drawing": "taut",
+       "drawing_b": "taut",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 4529,
+     "f1": 4529,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 120.0,
+     "f0": 4560,
+     "f1": 4616,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 4529,
+     "f1": 4616,
+     "why": "ripples"
+    }
+   ],
+   "f0": 4529,
+   "f1": 4616,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4559,
+     "actor": "max",
+     "to": "caught",
+     "word": "falling.",
+     "S": 4561,
+     "editor_vowel": 4560,
+     "rule": "beat",
+     "what": "the drop: one rigid drawing 40 px down in 6 f (t^2), the rope catches him on 'FALL-ing' (caught, no settle); the duck looks up 4 f after"
+    },
+    {
+     "f": 4563,
+     "actor": "duck",
+     "to": "look_up",
+     "word": "falling.",
+     "S": 4561,
+     "editor_vowel": 4560,
+     "rule": "react",
+     "what": "the duck looks up (latched)"
+    }
+   ]
+  },
+  "49": {
+   "camera": [
+    {
+     "f": 4616,
+     "scale": 1.097696,
+     "cx": 540,
+     "cy": 900
+    },
+    {
+     "f": 4726,
+     "ease": "linear",
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 900
+    }
+   ],
+   "overlays": [
+    {
+     "id": "tag_dunbar",
+     "type": "source_tag",
+     "text": "Dunbar, 2018",
+     "f_in": 4616,
+     "in": {
+      "kind": "slide",
+      "frames": 10,
+      "overshoot": 0.0,
+      "from": "left",
+      "ease": "out_cubic"
+     },
+     "f_out": 4727
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 4616,
+     "keys": [
+      {
+       "f": 4616,
+       "drawing": "brace_high_near",
+       "drawing_b": "brace_high_near",
+       "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4656,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "max": {
+     "on": 1,
+     "on_from": 4616,
+     "keys": [
+      {
+       "f": 4616,
+       "drawing": "far_hang",
+       "drawing_b": "far_hang",
+       "blend": 0.0
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4616,
+     "keys": [
+      {
+       "f": 4616,
+       "drawing": "frays6",
+       "drawing_b": "frays6",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 4616,
+     "f1": 4727,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.0,
+     "period": 140.0,
+     "f0": 4616,
+     "f1": 4727,
+     "why": "breath (smooth px), period 140.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:grass",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 100,
+     "f0": 4616,
+     "f1": 4727,
+     "why": "grass"
+    }
+   ],
+   "f0": 4616,
+   "f1": 4727,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4626,
+     "actor": "tag_dunbar",
+     "rule": "free",
+     "what": "source tag 'Dunbar, 2018' slides in from the left edge (10 f, out_cubic) from the lead's frame 4616"
+    }
+   ]
+  },
+  "50": {
+   "camera": [
+    {
+     "f": 4727,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 700
+    },
+    {
+     "f": 4787,
+     "ease": "linear",
+     "scale": 1.050626,
+     "cx": 540,
+     "cy": 700
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 4727,
+     "keys": [
+      {
+       "f": 4727,
+       "drawing": "low_rope_34FR",
+       "drawing_b": "low_rope_34FR",
+       "blend": 0.0
+      },
+      {
+       "f": 4745,
+       "drawing": "low_rope_34FR",
+       "drawing_b": "plant_lean",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4746,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'ONE': plant and lean"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4766,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4727,
+     "keys": [
+      {
+       "f": 4727,
+       "drawing": "taut",
+       "drawing_b": "taut",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 0.0,
+     "period": 120,
+     "f0": 4727,
+     "f1": 4727,
+     "why": "(too short for a breath)"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 120.0,
+     "f0": 4747,
+     "f1": 4788,
+     "why": "breath (smooth px), period 120.0 f"
+    },
+    {
+     "target": "bg:clouds",
+     "channel": "drift",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 200,
+     "f0": 4727,
+     "f1": 4788,
+     "why": "the gold clouds' slow drift"
+    }
+   ],
+   "f0": 4727,
+   "f1": 4788,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4746,
+     "actor": "theo",
+     "to": "plant_lean",
+     "word": "one",
+     "S": 4747,
+     "rule": "beat",
+     "what": "he plants his boots and leans back (latched, no overshoot)"
+    }
+   ]
+  },
+  "51": {
+   "camera": [
+    {
+     "f": 4788,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 880
+    },
+    {
+     "f": 4897,
+     "ease": "linear",
+     "scale": 1.12,
+     "cx": 540,
+     "cy": 880
+    }
+   ],
+   "actors": {
+    "theo": {
+     "on": 1,
+     "on_from": 4788,
+     "keys": [
+      {
+       "f": 4788,
+       "drawing": "knot_waist_34FL",
+       "drawing_b": "knot_waist_34FL",
+       "blend": 0.0
+      },
+      {
+       "f": 4808,
+       "drawing": "knot_waist_34FL",
+       "drawing_b": "pat_knot",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4809,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'LET': he pats the knot"
+      },
+      {
+       "f": 4824,
+       "drawing": "pat_knot",
+       "drawing_b": "haul",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4825,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "'GO': he hauls once"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4800,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "knot": {
+     "on": 1,
+     "on_from": 4788,
+     "keys": [
+      {
+       "f": 4788,
+       "drawing": "tied",
+       "drawing_b": "tied",
+       "blend": 0.0
+      },
+      {
+       "f": 4824,
+       "drawing": "tied",
+       "drawing_b": "cinched",
+       "blend": 0.0,
+       "ease": "step"
+      },
+      {
+       "f": 4825,
+       "blend": 1.0,
+       "ease": "step",
+       "why": "the knot cinches with the haul"
+      }
+     ]
+    },
+    "key": {
+     "on": 1,
+     "on_from": 4788,
+     "keys": [
+      {
+       "f": 4788,
+       "drawing": "carabiner_swing",
+       "drawing_b": "carabiner_swing",
+       "blend": 0.0,
+       "swing": 0.0
+      },
+      {
+       "f": 4825,
+       "swing": 0.0,
+       "ease": "linear",
+       "why": "the key swings into the light on its loop: a damped pendulum (30 f period, 14 deg, decay 16 f), every frame"
+      },
+      {
+       "f": 4826,
+       "swing": 2.73441,
+       "ease": "linear"
+      },
+      {
+       "f": 4827,
+       "swing": 5.02521,
+       "ease": "linear"
+      },
+      {
+       "f": 4828,
+       "swing": 6.82208,
+       "ease": "linear"
+      },
+      {
+       "f": 4829,
+       "swing": 8.10266,
+       "ease": "linear"
+      },
+      {
+       "f": 4830,
+       "swing": 8.87037,
+       "ease": "linear"
+      },
+      {
+       "f": 4831,
+       "swing": 9.15111,
+       "ease": "linear"
+      },
+      {
+       "f": 4832,
+       "swing": 8.98956,
+       "ease": "linear"
+      },
+      {
+       "f": 4833,
+       "swing": 8.44491,
+       "ease": "linear"
+      },
+      {
+       "f": 4834,
+       "swing": 7.58654,
+       "ease": "linear"
+      },
+      {
+       "f": 4835,
+       "swing": 6.4897,
+       "ease": "linear"
+      },
+      {
+       "f": 4836,
+       "swing": 5.23147,
+       "ease": "linear"
+      },
+      {
+       "f": 4837,
+       "swing": 3.8871,
+       "ease": "linear"
+      },
+      {
+       "f": 4838,
+       "swing": 2.52684,
+       "ease": "linear"
+      },
+      {
+       "f": 4839,
+       "swing": 1.21339,
+       "ease": "linear"
+      },
+      {
+       "f": 4840,
+       "swing": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 4841,
+       "swing": -1.07081,
+       "ease": "linear"
+      },
+      {
+       "f": 4842,
+       "swing": -1.9679,
+       "ease": "linear"
+      },
+      {
+       "f": 4843,
+       "swing": -2.67156,
+       "ease": "linear"
+      },
+      {
+       "f": 4844,
+       "swing": -3.17305,
+       "ease": "linear"
+      },
+      {
+       "f": 4845,
+       "swing": -3.47369,
+       "ease": "linear"
+      },
+      {
+       "f": 4846,
+       "swing": -3.58363,
+       "ease": "linear"
+      },
+      {
+       "f": 4847,
+       "swing": -3.52036,
+       "ease": "linear"
+      },
+      {
+       "f": 4848,
+       "swing": -3.30708,
+       "ease": "linear"
+      },
+      {
+       "f": 4849,
+       "swing": -2.97093,
+       "ease": "linear"
+      },
+      {
+       "f": 4850,
+       "swing": -2.5414,
+       "ease": "linear"
+      },
+      {
+       "f": 4851,
+       "swing": -2.04867,
+       "ease": "linear"
+      },
+      {
+       "f": 4852,
+       "swing": -1.52221,
+       "ease": "linear"
+      },
+      {
+       "f": 4853,
+       "swing": -0.98952,
+       "ease": "linear"
+      },
+      {
+       "f": 4854,
+       "swing": -0.47517,
+       "ease": "linear"
+      },
+      {
+       "f": 4855,
+       "swing": -0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 4856,
+       "swing": 0.41934,
+       "ease": "linear"
+      },
+      {
+       "f": 4857,
+       "swing": 0.77064,
+       "ease": "linear"
+      },
+      {
+       "f": 4858,
+       "swing": 1.0462,
+       "ease": "linear"
+      },
+      {
+       "f": 4859,
+       "swing": 1.24258,
+       "ease": "linear"
+      },
+      {
+       "f": 4860,
+       "swing": 1.36032,
+       "ease": "linear"
+      },
+      {
+       "f": 4861,
+       "swing": 1.40337,
+       "ease": "linear"
+      },
+      {
+       "f": 4862,
+       "swing": 1.37859,
+       "ease": "linear"
+      },
+      {
+       "f": 4863,
+       "swing": 1.29507,
+       "ease": "linear"
+      },
+      {
+       "f": 4864,
+       "swing": 1.16343,
+       "ease": "linear"
+      },
+      {
+       "f": 4865,
+       "swing": 0.99523,
+       "ease": "linear"
+      },
+      {
+       "f": 4866,
+       "swing": 0.80227,
+       "ease": "linear"
+      },
+      {
+       "f": 4867,
+       "swing": 0.59611,
+       "ease": "linear"
+      },
+      {
+       "f": 4868,
+       "swing": 0.3875,
+       "ease": "linear"
+      },
+      {
+       "f": 4869,
+       "swing": 0.18608,
+       "ease": "linear"
+      },
+      {
+       "f": 4870,
+       "swing": 0.0,
+       "ease": "linear"
+      },
+      {
+       "f": 4871,
+       "swing": -0.16421,
+       "ease": "linear"
+      },
+      {
+       "f": 4872,
+       "swing": -0.30179,
+       "ease": "linear"
+      },
+      {
+       "f": 4873,
+       "swing": 0.0,
+       "ease": "step"
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 4788,
+     "f1": 4898,
+     "why": "breath (smooth px), period 130.0 f"
+    }
+   ],
+   "f0": 4788,
+   "f1": 4898,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4809,
+     "actor": "theo",
+     "to": "pat_knot",
+     "word": "let",
+     "S": 4810,
+     "rule": "beat",
+     "what": "on 'LET' Theo pats the knot (latched, no overshoot)"
+    },
+    {
+     "f": 4825,
+     "actor": "theo",
+     "to": "haul",
+     "word": "go.",
+     "S": 4826,
+     "rule": "beat",
+     "what": "on 'GO' he hauls once and the knot cinches (latched, no overshoot); the key starts its pendulum"
+    },
+    {
+     "f": 4825,
+     "actor": "knot",
+     "to": "cinched",
+     "word": "go.",
+     "S": 4826,
+     "rule": "beat",
+     "what": "the knot cinches"
+    }
+   ]
+  },
+  "52": {
+   "camera": [
+    {
+     "f": 4898,
+     "scale": 1.0,
+     "cx": 540,
+     "cy": 960
+    },
+    {
+     "f": 5068,
+     "ease": "linear",
+     "scale": 1.151434,
+     "cx": 540,
+     "cy": 960
+    }
+   ],
+   "actors": {
+    "max": {
+     "on": 1,
+     "on_from": 4898,
+     "keys": [
+      {
+       "f": 4898,
+       "drawing": "offer_rope_34F_low",
+       "drawing_b": "offer_rope_34F_low",
+       "blend": 0.0,
+       "arm.lift": 0.0
+      },
+      {
+       "f": 4914,
+       "arm.lift": 0.0
+      },
+      {
+       "f": 4926,
+       "arm.lift": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'ROPE': he lifts the rope's end toward the lens"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4958,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "theo": {
+     "on": 1,
+     "on_from": 4898,
+     "keys": [
+      {
+       "f": 4898,
+       "drawing": "stand_knot_34FR",
+       "drawing_b": "stand_knot_34FR",
+       "blend": 0.0,
+       "hand.rest": 0.0
+      },
+      {
+       "f": 5009,
+       "hand.rest": 0.0
+      },
+      {
+       "f": 5021,
+       "hand.rest": 1.0,
+       "ease": "in_out_cubic",
+       "why": "'COM-ments': his hand rests on Max's shoulder"
+      }
+     ],
+     "blinks": [
+      {
+       "f": 4980,
+       "frames": 3,
+       "half": false
+      }
+     ]
+    },
+    "rope": {
+     "on": 1,
+     "on_from": 4898,
+     "keys": [
+      {
+       "f": 4898,
+       "drawing": "end_in_hand",
+       "drawing_b": "end_in_hand",
+       "blend": 0.0
+      }
+     ]
+    }
+   },
+   "loops": [
+    {
+     "target": "actor:max",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 135.0,
+     "f0": 4898,
+     "f1": 5069,
+     "why": "breath (smooth px), period 135.0 f"
+    },
+    {
+     "target": "actor:theo",
+     "channel": "dy",
+     "kind": "sine",
+     "amp": 2.5,
+     "period": 130.0,
+     "f0": 4898,
+     "f1": 5069,
+     "why": "breath (smooth px), period 130.0 f",
+     "phase": 3.141593
+    },
+    {
+     "target": "bg:water",
+     "channel": "ripple",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 80,
+     "f0": 4898,
+     "f1": 5069,
+     "why": "ripples"
+    },
+    {
+     "target": "bg:willow",
+     "channel": "sway",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4898,
+     "f1": 5069,
+     "why": "willow"
+    }
+   ],
+   "f0": 4898,
+   "f1": 5069,
+   "quiet": true,
+   "marks": [
+    {
+     "f": 4926,
+     "actor": "max",
+     "ch": "arm.lift",
+     "word": "rope",
+     "S": 4927,
+     "rule": "beat",
+     "what": "Max lifts the rope's end toward the lens (arm layer 12 f in_out, no overshoot)"
+    },
+    {
+     "f": 5021,
+     "actor": "theo",
+     "ch": "hand.rest",
+     "word": "comments.",
+     "S": 5023,
+     "editor_vowel": 5022,
+     "rule": "beat",
+     "what": "Theo's hand rests on Max's shoulder (arm layer 12 f in_out); both hold to the card"
+    }
+   ]
+  }
+ }
+}
