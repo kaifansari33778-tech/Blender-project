@@ -3,7 +3,7 @@
 # in [t0-0.15, t0+0.04]; a boundary clearly stronger than the one at t0 and over 40 ms before it is flagged for the spectrogram.
 import json, numpy as np, aio
 x,sr=aio.read("../narration.wav",16000)
-W=json.load(open("final_words_snap_pass1.json")); CH=json.load(open("chunks.json")); first={ws[0] for ws in CH["ch_words"]}
+W=json.load(open("final_words_snap_pass2.json")); CH=json.load(open("chunks.json")); first={ws[0] for ws in CH["ch_words"]}
 hop=80; n=400
 fr=np.lib.stride_tricks.sliding_window_view(np.pad(x,(n//2,n//2)),n)[::hop]*np.hanning(n)
 S=np.log(np.abs(np.fft.rfft(fr,512,axis=1))[:,4:160]**2+1e-8)

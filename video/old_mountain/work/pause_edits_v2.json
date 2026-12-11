@@ -1,0 +1,397 @@
+{
+ "head_trim_s": 0.09695833333333333,
+ "pauses": [
+  {
+   "raw_t": 2.3,
+   "kind": "clause",
+   "between": "stone | and",
+   "was": 0.4,
+   "now": 0.4
+  },
+  {
+   "raw_t": 4.6,
+   "kind": "sentence",
+   "between": "hill. | He",
+   "was": 0.565,
+   "now": 0.565
+  },
+  {
+   "raw_t": 6.8,
+   "kind": "clause + Memer P1 (lead): the fall onto his back lands",
+   "between": "back, | and",
+   "was": 0.52,
+   "now": 0.6
+  },
+  {
+   "raw_t": 8.15,
+   "kind": "clause, before the reveal",
+   "between": "up, | his",
+   "was": 0.335,
+   "now": 0.335
+  },
+  {
+   "raw_t": 10.0,
+   "kind": "sentence + BEAT after the face goes white (lead): the white face holds before the rule is told",
+   "between": "white. | Everyone",
+   "was": 0.695,
+   "now": 1.1
+  },
+  {
+   "raw_t": 13.3,
+   "kind": "sentence",
+   "between": "hill. | Fall",
+   "was": 0.58,
+   "now": 0.58
+  },
+  {
+   "raw_t": 14.79,
+   "kind": "clause",
+   "between": "once, | and",
+   "was": 0.32,
+   "now": 0.32
+  },
+  {
+   "raw_t": 17.7,
+   "kind": "sentence",
+   "between": "live. | He",
+   "was": 0.735,
+   "now": 0.735
+  },
+  {
+   "raw_t": 19.8,
+   "kind": "sentence",
+   "between": "shaking. | He",
+   "was": 0.505,
+   "now": 0.505
+  },
+  {
+   "raw_t": 21.35,
+   "kind": "clause",
+   "between": "bed, | and",
+   "was": 0.48,
+   "now": 0.48
+  },
+  {
+   "raw_t": 22.9,
+   "kind": "sentence",
+   "between": "up. | He",
+   "was": 0.635,
+   "now": 0.635
+  },
+  {
+   "raw_t": 24.3,
+   "kind": "sentence",
+   "between": "eating. | He",
+   "was": 0.455,
+   "now": 0.455
+  },
+  {
+   "raw_t": 25.8,
+   "kind": "sentence",
+   "between": "talking. | His",
+   "was": 0.545,
+   "now": 0.545
+  },
+  {
+   "raw_t": 27.7,
+   "kind": "sentence",
+   "between": "him. | Nothing",
+   "was": 0.455,
+   "now": 0.455
+  },
+  {
+   "raw_t": 29.1,
+   "kind": "sentence",
+   "between": "worked. | Every",
+   "was": 0.625,
+   "now": 0.625
+  },
+  {
+   "raw_t": 31.05,
+   "kind": "clause",
+   "between": "there, | counting.",
+   "was": 0.265,
+   "now": 0.265
+  },
+  {
+   "raw_t": 31.95,
+   "kind": "sentence, into the countdown",
+   "between": "counting. | Three",
+   "was": 0.59,
+   "now": 0.59
+  },
+  {
+   "raw_t": 33.35,
+   "kind": "sentence (countdown) + Memer P2 (lead): 'Three years' holds",
+   "between": "years. | Two",
+   "was": 0.495,
+   "now": 0.9
+  },
+  {
+   "raw_t": 35.35,
+   "kind": "sentence (countdown) + Memer P3 (lead)",
+   "between": "months. | Two",
+   "was": 0.485,
+   "now": 0.9
+  },
+  {
+   "raw_t": 37.05,
+   "kind": "sentence (end of countdown) + Memer P4 (lead)",
+   "between": "ten. | And",
+   "was": 0.62,
+   "now": 0.9
+  },
+  {
+   "raw_t": 38.53,
+   "kind": "clause",
+   "between": "day | he",
+   "was": 0.305,
+   "now": 0.305
+  },
+  {
+   "raw_t": 39.9,
+   "kind": "section: the boy arrives (recorded 0.83 s, kept)",
+   "between": "weaker. | Then",
+   "was": 0.825,
+   "now": 0.825
+  },
+  {
+   "raw_t": 43.1,
+   "kind": "sentence",
+   "between": "visit. | He",
+   "was": 0.51,
+   "now": 0.51
+  },
+  {
+   "raw_t": 44.65,
+   "kind": "sentence",
+   "between": "too. | He",
+   "was": 0.535,
+   "now": 0.535
+  },
+  {
+   "raw_t": 48.1,
+   "kind": "sentence, before the question",
+   "between": "question. | If",
+   "was": 0.635,
+   "now": 0.635
+  },
+  {
+   "raw_t": 50.95,
+   "kind": "clause",
+   "between": "years, | how",
+   "was": 0.46,
+   "now": 0.46
+  },
+  {
+   "raw_t": 53.4,
+   "kind": "sentence + BEAT after the question, Memer P5 (lead: 0.90 s, replaces the earlier 1.2 s ask)",
+   "between": "twice? | The",
+   "was": 0.595,
+   "now": 0.9
+  },
+  {
+   "raw_t": 55.85,
+   "kind": "sentence",
+   "between": "wide. | He",
+   "was": 0.385,
+   "now": 0.385
+  },
+  {
+   "raw_t": 57.35,
+   "kind": "clause (breath)",
+   "between": "blanket, | walked",
+   "was": 0.085,
+   "now": 0.085
+  },
+  {
+   "raw_t": 60.8,
+   "kind": "sentence + Memer P6 (lead): the first fall plays out",
+   "between": "fall. | He",
+   "was": 0.46,
+   "now": 0.9
+  },
+  {
+   "raw_t": 62.9,
+   "kind": "clause",
+   "between": "bottom, | climbed",
+   "was": 0.3,
+   "now": 0.3
+  },
+  {
+   "raw_t": 64.1,
+   "kind": "clause",
+   "between": "up, | fell",
+   "was": 0.25,
+   "now": 0.25
+  },
+  {
+   "raw_t": 65.15,
+   "kind": "clause (fall 2)",
+   "between": "again, | again",
+   "was": 0.24,
+   "now": 0.24
+  },
+  {
+   "raw_t": 65.95,
+   "kind": "clause (fall 3)",
+   "between": "again | and",
+   "was": 0.165,
+   "now": 0.165
+  },
+  {
+   "raw_t": 67.65,
+   "kind": "clause",
+   "between": "again, | laughing",
+   "was": 0.22,
+   "now": 0.22
+  },
+  {
+   "raw_t": 69.9,
+   "kind": "section + Memer P7 (lead 1.2 s): the turn to the sincere ending",
+   "between": "time. | He",
+   "was": 0.54,
+   "now": 1.2
+  },
+  {
+   "raw_t": 72.4,
+   "kind": "sentence + BREATH before the turn (lead): a short breath before 'The hill never changed.'",
+   "between": "life. | The",
+   "was": 0.46,
+   "now": 0.75
+  },
+  {
+   "raw_t": 74.05,
+   "kind": "sentence",
+   "between": "changed. | Only",
+   "was": 0.415,
+   "now": 0.415
+  },
+  {
+   "raw_t": 76.55,
+   "kind": "section: the lesson",
+   "between": "did. | The",
+   "was": 0.655,
+   "now": 0.655
+  },
+  {
+   "raw_t": 79.2,
+   "kind": "clause",
+   "between": "person | and",
+   "was": 0.24,
+   "now": 0.24
+  },
+  {
+   "raw_t": 80.5,
+   "kind": "sentence",
+   "between": "another. | A",
+   "was": 0.47,
+   "now": 0.47
+  },
+  {
+   "raw_t": 82.9,
+   "kind": "clause",
+   "between": "up | and",
+   "was": 0.26,
+   "now": 0.26
+  },
+  {
+   "raw_t": 85.4,
+   "kind": "sentence",
+   "between": "morning. | A",
+   "was": 0.5,
+   "now": 0.5
+  },
+  {
+   "raw_t": 87.7,
+   "kind": "clause",
+   "between": "career | and",
+   "was": 0.21,
+   "now": 0.21
+  },
+  {
+   "raw_t": 89.2,
+   "kind": "sentence",
+   "between": "business. | So",
+   "was": 0.49,
+   "now": 0.49
+  },
+  {
+   "raw_t": 91.8,
+   "kind": "clause",
+   "between": "counting, | climb",
+   "was": 0.39,
+   "now": 0.39
+  },
+  {
+   "raw_t": 93.05,
+   "kind": "clause",
+   "between": "up | and",
+   "was": 0.265,
+   "now": 0.265
+  },
+  {
+   "raw_t": 94.9,
+   "kind": "sentence, before the call to action",
+   "between": "again. | Follow",
+   "was": 0.69,
+   "now": 0.69
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 7.055,
+   "len_s": 0.08,
+   "tight_s": 6.958
+  },
+  {
+   "kind": "insert",
+   "raw_s": 10.285,
+   "len_s": 0.405,
+   "tight_s": 10.268
+  },
+  {
+   "kind": "insert",
+   "raw_s": 33.55,
+   "len_s": 0.405,
+   "tight_s": 33.938
+  },
+  {
+   "kind": "insert",
+   "raw_s": 35.535,
+   "len_s": 0.415,
+   "tight_s": 36.328
+  },
+  {
+   "kind": "insert",
+   "raw_s": 37.3,
+   "len_s": 0.28,
+   "tight_s": 38.508
+  },
+  {
+   "kind": "insert",
+   "raw_s": 53.62,
+   "len_s": 0.305,
+   "tight_s": 55.108
+  },
+  {
+   "kind": "insert",
+   "raw_s": 60.97,
+   "len_s": 0.44,
+   "tight_s": 62.763
+  },
+  {
+   "kind": "insert",
+   "raw_s": 70.145,
+   "len_s": 0.66,
+   "tight_s": 72.378
+  },
+  {
+   "kind": "insert",
+   "raw_s": 72.59,
+   "len_s": 0.29,
+   "tight_s": 75.483
+  }
+ ]
+}

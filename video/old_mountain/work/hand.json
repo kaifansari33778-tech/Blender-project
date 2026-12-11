@@ -1,0 +1,70 @@
+{
+"4": [
+0.885,
+"tripped: 'man' voiced to 0.833, t closure 0.835-0.885, burst 0.885 (specs/k/g00) [v2 time 0.885, mapped to v3]"
+],
+"16": [
+5.258,
+"flat: 'landed' -ed release 5.15-5.19, quiet 5.23-5.26, f hiss from 5.26 (g00) [v2 time 5.258, mapped to v3]"
+],
+"87": [
+35.129,
+"and (years and eleven): z of 'years' 34.90-34.975, voicing from 34.975 (g04) [v2 time 34.975, mapped to v3]"
+],
+"93": [
+37.76,
+"ten: t closure 37.50-37.547, burst 37.548 (g05) [v2 time 37.548, mapped to v3]"
+],
+"129": [
+51.51,
+"you (gives you): 'gi' 51.02-51.12, vz hiss 51.15-51.23, 'you' voiced from 51.235 (g06); aligner 100 ms early [v2 time 51.235, mapped to v3]"
+],
+"134": [
+53.365,
+"do (many do): d closure 53.06-53.09, burst 53.09 (g07) [v2 time 53.090, mapped to v3]"
+],
+"139": [
+53.965,
+"fall (you fall twice): f hiss from 53.69 (g07); aligner 43 ms late [v2 time 53.690, mapped to v3]"
+],
+"177": [
+68.773,
+"again (third): d of 'and' closure 68.337-68.383, vowel from 68.385 (g09) [v2 time 68.385, mapped to v3]"
+],
+"210": [
+83.111,
+"free: f hiss from 82.62 (g11) [v2 time 82.620, mapped to v3]"
+],
+"73": [
+27.383,
+"begged: 'family' -ly glide to 27.05, b closure murmur 27.05-27.22, silence, b burst 27.297 (L08); aligner 260 ms early (the prompted pass heard the murmur as 'He') [v2 time 27.297, mapped to v3]"
+],
+"109": [
+44.125,
+"visit (to visit): t closure 43.835-43.85, v from 43.85; clips open on 'visit' from 43.85 (one clip at 43.88 still heard 'to'); aligner 90 ms late [v2 time 43.850, mapped to v3]"
+],
+"186": [
+73.996,
+"a (lived a long): d closure 73.47-73.50, release into the vowel 73.505 (L05) [v2 time 73.505, mapped to v3]"
+],
+"199": [
+79.056,
+"the (read the rule): d closure 78.47-78.565, dh from 78.565 (L06) [v2 time 78.565, mapped to v3]"
+],
+"203": [
+80.624,
+"same: s hiss from 80.133 (L06) [v2 time 80.133, mapped to v3]"
+],
+"248": [
+97.321,
+"the (read the rule): d closure 96.755-96.83, dh from 96.83 (L07) [v2 time 96.830, mapped to v3]"
+],
+"51": [
+17.411,
+"live (to live): F2 of 'to' falls to 17.32; clips open on 'Live' from 17.33, 'to live' at 17.30 (specs/k/L00) [v2 time 17.325, mapped to v3]"
+],
+"252": [
+99.406,
+"UNLEARN: 'Follow' voiced to 98.86, dip 98.87-98.91, onset 98.915 (specs/k/unlearn.png); aligner 100 ms early inside 'Follow' (lesson 32) [v2 time 98.915, mapped to v3]"
+]
+}

@@ -1,0 +1,13 @@
+{
+"9": "rolled (and rolled): one voiced run, no visible boundary; aligner time kept; up to 2 frames",
+"38": "hill (this hill): the h is inside the s of 'this'; set at the end of the hiss; up to 2 frames",
+"41": "it (on it once): never opened cleanly in the front-cut test; aligner time kept; up to 2-3 frames",
+"51": "live (to live): set at the F2 change 17.325; clips at 17.30 still say 'to live'; at most 2 frames early",
+"88": "eleven (and eleven months): one voiced run; up to 2 frames",
+"109": "visit (came to visit): clips open on 'visit' from 43.85, one clip at 43.88 still heard 'to'; up to 2 frames",
+"133": "many (how many): never opened cleanly; set at the nasal onset; 1-2 frames",
+"161": "fall (let himself fall): the f of 'himself' and of 'fall' are one 210 ms hiss (61.82-62.03); start set at the hiss so the caption is never late; the vowel 'all' starts at the vowel frame: use that for the hit",
+"174": "again 1 (fell again): 'fell a-' is one voiced run; set at the F2 change; up to 2-3 frames",
+"201": "did. (the rule did): never opened cleanly; voiced run after 'rule'; up to 2 frames",
+"252": "UNLEARN: set by hand after the dip at 98.87-98.91 (all aligners put it 100 ms early inside 'Follow', lesson 32)"
+}

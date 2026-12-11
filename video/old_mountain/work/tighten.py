@@ -1,4 +1,4 @@
-# old_mountain voice (from dog_farmer): no cuts; three room-tone inserts, the lead's beats (after 'white.', after 'twice?', before 'The hill never changed.'); keep 98-103 s.
+# old_mountain voice (from dog_farmer): no cuts; v2: nine room-tone inserts: the lead's beats after 'white.' and before 'The hill never changed.' + the Memer's P1-P7 (lead, 2026-12-11; keep 100-102 s). v3: P1-P7 topped up so the WORD gap (word end to next start, timing.md) hits the lead's target; the run under -45 dB is longer than the word gap by 50-100 ms.
 # Pause runs at -45 dB, 5 ms windows (pauses_clean.txt), each named by whisper on the clip either side (edges.py, lesson 31).
 import aio, numpy as np, json
 raw,sr=aio.read("clean.wav"); x=raw
@@ -17,7 +17,7 @@ def run_at(t):
 T={
  2.300:("clause","stone | and",None),
  4.600:("sentence","hill. | He",None),
- 6.800:("clause","back, | and",None),
+ 6.800:("clause + Memer P1 (lead): the fall onto his back lands","back, | and",0.686),
  8.150:("clause, before the reveal","up, | his",None),
  10.000:("sentence + BEAT after the face goes white (lead): the white face holds before the rule is told","white. | Everyone",1.10),
  13.300:("sentence","hill. | Fall",None),
@@ -32,25 +32,25 @@ T={
  29.100:("sentence","worked. | Every",None),
  31.050:("clause","there, | counting.",None),
  31.950:("sentence, into the countdown","counting. | Three",None),
- 33.350:("sentence (countdown)","years. | Two",None),
- 35.350:("sentence (countdown)","months. | Two",None),
- 37.050:("sentence","ten. | And",None),
+ 33.350:("sentence (countdown) + Memer P2 (lead): 'Three years' holds","years. | Two",0.968),
+ 35.350:("sentence (countdown) + Memer P3 (lead)","months. | Two",0.958),
+ 37.050:("sentence (end of countdown) + Memer P4 (lead)","ten. | And",0.963),
  38.530:("clause","day | he",None),
  39.900:("section: the boy arrives (recorded 0.83 s, kept)","weaker. | Then",None),
  43.100:("sentence","visit. | He",None),
  44.650:("sentence","too. | He",None),
  48.100:("sentence, before the question","question. | If",None),
  50.950:("clause","years, | how",None),
- 53.400:("sentence + BEAT after the question (lead): the question lands before the eyes go wide","twice? | The",1.20),
+ 53.400:("sentence + BEAT after the question, Memer P5 (lead: 0.90 s, replaces the earlier 1.2 s ask)","twice? | The",0.950),
  55.850:("sentence","wide. | He",None),
  57.350:("clause (breath)","blanket, | walked",None),
- 60.800:("sentence","fall. | He",None),
+ 60.800:("sentence + Memer P6 (lead): the first fall plays out","fall. | He",0.963),
  62.900:("clause","bottom, | climbed",None),
  64.100:("clause","up, | fell",None),
  65.150:("clause (fall 2)","again, | again",None),
  65.950:("clause (fall 3)","again | and",None),
  67.650:("clause","again, | laughing",None),
- 69.900:("section: the happy end","time. | He",None),
+ 69.900:("section + Memer P7 (lead 1.2 s): the turn to the sincere ending","time. | He",1.303),
  72.400:("sentence + BREATH before the turn (lead): a short breath before 'The hill never changed.'","life. | The",0.75),
  74.050:("sentence","changed. | Only",None),
  76.550:("section: the lesson","did. | The",None),

@@ -1,0 +1,257 @@
+  1 s1  An           -1.77  -10.4 dB   126 Hz 0.12 s 
+  2 s1  old           2.20   -8.6 dB   219 Hz 0.28 s *
+  3 s1  man           2.58   -8.4 dB   169 Hz 0.48 s *
+  4 s1  tripped      -0.20  -10.0 dB   144 Hz 0.34 s 
+  5 s1  on           -0.22   -9.0 dB   128 Hz 0.12 s 
+  6 s1  a            -2.63  -10.9 dB   103 Hz 0.12 s 
+  7 s1  stone         1.41   -9.5 dB   119 Hz 0.70 s 
+  8 s1  and          -2.49  -11.5 dB  None Hz 0.12 s 
+  9 s1  rolled       -0.60   -9.9 dB   106 Hz 0.34 s 
+ 10 s1  down         -0.21   -9.7 dB   114 Hz 0.35 s 
+ 11 s1  a            -1.97  -11.2 dB  None Hz 0.18 s 
+ 12 s1  grassy        2.85  -10.4 dB   333 Hz 0.49 s *
+ 13 s1  hill.         1.05   -9.4 dB  None Hz 0.43 s 
+ 14 s2  He            0.37   -9.1 dB   123 Hz 0.10 s 
+ 15 s2  landed        2.04   -9.5 dB   140 Hz 0.34 s *
+ 16 s2  flat          1.29  -10.1 dB   126 Hz 0.42 s 
+ 17 s2  on           -2.07  -13.4 dB  None Hz 0.24 s 
+ 18 s2  his          -1.58  -12.6 dB  None Hz 0.21 s 
+ 19 s2  back,        -0.43  -12.5 dB  None Hz 0.43 s 
+ 20 s2  and          -0.16  -10.0 dB  None Hz 0.10 s 
+ 21 s2  when          1.33   -9.9 dB   155 Hz 0.12 s 
+ 22 s2  he           -2.52  -10.7 dB    90 Hz 0.10 s 
+ 23 s2  sat          -0.99  -10.5 dB   103 Hz 0.25 s 
+ 24 s2  up,          -0.36  -12.3 dB   133 Hz 0.36 s 
+ 25 s2  his           0.00  -10.4 dB  None Hz 0.19 s 
+ 26 s2  face          1.29   -9.7 dB   121 Hz 0.40 s 
+ 27 s2  went         -0.98  -12.1 dB  None Hz 0.27 s 
+ 28 s2  white.        2.76  -11.1 dB   158 Hz 0.57 s *
+ 29 s3  Everyone      2.80   -9.1 dB   160 Hz 0.44 s *
+ 30 s3  in           -0.62  -11.2 dB   155 Hz 0.18 s 
+ 31 s3  his          -0.96   -9.1 dB   103 Hz 0.16 s 
+ 32 s3  village       0.58   -9.3 dB    98 Hz 0.43 s 
+ 33 s3  knew          2.88   -8.4 dB   177 Hz 0.30 s *
+ 34 s3  the          -0.52  -11.2 dB   156 Hz 0.19 s 
+ 35 s3  rule         -1.39  -10.5 dB   103 Hz 0.24 s 
+ 36 s3  of           -2.80  -13.6 dB  None Hz 0.20 s 
+ 37 s3  this         -0.64  -10.8 dB  None Hz 0.23 s 
+ 38 s3  hill.         0.68  -10.4 dB  None Hz 0.38 s 
+ 39 s4  Fall         -1.67  -11.2 dB    99 Hz 0.24 s 
+ 40 s4  on           -1.90  -12.0 dB   119 Hz 0.18 s 
+ 41 s4  it           -0.91  -11.5 dB   141 Hz 0.12 s 
+ 42 s4  once,         2.55  -10.1 dB   157 Hz 0.54 s *
+ 43 s4  and           0.43   -9.5 dB  None Hz 0.10 s 
+ 44 s4  you           0.78  -10.6 dB   167 Hz 0.13 s 
+ 45 s4  have         -1.15  -11.6 dB  None Hz 0.14 s 
+ 46 s4  only          2.05  -10.1 dB   172 Hz 0.29 s *
+ 47 s4  three         1.99   -9.3 dB   128 Hz 0.50 s *
+ 48 s4  years         1.15  -10.0 dB   122 Hz 0.49 s 
+ 49 s4  left          0.68  -11.0 dB   156 Hz 0.28 s 
+ 50 s4  to           -3.49  -13.9 dB  None Hz 0.06 s 
+ 51 s4  live.        -0.51  -10.5 dB    81 Hz 0.53 s 
+ 52 s5  He            0.81   -7.7 dB   102 Hz 0.12 s 
+ 53 s5  walked        0.52  -10.3 dB   115 Hz 0.30 s 
+ 54 s5  home         -0.02   -9.6 dB   103 Hz 0.35 s 
+ 55 s5  shaking.     -1.30  -10.7 dB    89 Hz 0.79 s 
+ 56 s6  He           -0.25  -10.3 dB  None Hz 0.11 s 
+ 57 s6  climbed       0.76   -9.8 dB   104 Hz 0.28 s 
+ 58 s6  into          0.28  -10.1 dB    99 Hz 0.27 s 
+ 59 s6  bed,          0.80  -10.7 dB    94 Hz 0.45 s 
+ 60 s6  and          -2.31  -12.7 dB  None Hz 0.10 s 
+ 61 s6  he           -1.88  -12.7 dB  None Hz 0.17 s 
+ 62 s6  didn't        3.28   -9.3 dB   169 Hz 0.27 s *
+ 63 s6  get          -0.35  -10.6 dB  None Hz 0.15 s 
+ 64 s6  up.          -0.33  -12.3 dB  None Hz 0.37 s 
+ 65 s7  He            0.48   -9.0 dB  None Hz 0.10 s 
+ 66 s7  stopped      -0.35  -10.2 dB   110 Hz 0.28 s 
+ 67 s7  eating.      -0.14   -9.7 dB   109 Hz 0.59 s 
+ 68 s8  He            0.49   -8.5 dB  None Hz 0.08 s 
+ 69 s8  stopped      -1.99  -11.1 dB   116 Hz 0.36 s 
+ 70 s8  talking.      1.50  -10.4 dB   155 Hz 0.61 s 
+ 71 s9  His          -0.42   -8.5 dB   121 Hz 0.19 s 
+ 72 s9  family        0.73  -10.1 dB   121 Hz 0.60 s 
+ 73 s9  begged       -0.21   -9.9 dB   127 Hz 0.32 s 
+ 74 s9  him.         -0.10  -13.9 dB   167 Hz 0.32 s 
+ 75 s10 Nothing       0.30   -9.8 dB    93 Hz 0.41 s 
+ 76 s10 worked.      -0.30  -12.8 dB  None Hz 0.56 s 
+ 77 s11 Every         2.48   -9.1 dB   146 Hz 0.35 s *
+ 78 s11 day           0.63   -9.7 dB   120 Hz 0.29 s 
+ 79 s11 he           -0.79   -9.5 dB    95 Hz 0.22 s 
+ 80 s11 lay          -1.50  -11.0 dB    91 Hz 0.27 s 
+ 81 s11 there,       -1.46  -14.3 dB  None Hz 0.42 s 
+ 82 s11 counting.     0.64  -12.3 dB  None Hz 0.61 s 
+ 83 s12 Three         1.30  -10.0 dB   102 Hz 0.34 s 
+ 84 s12 years.       -1.30  -12.9 dB    84 Hz 0.58 s 
+ 85 s13 Two           1.49   -7.9 dB   125 Hz 0.18 s 
+ 86 s13 years         0.44   -9.7 dB   119 Hz 0.39 s 
+ 87 s13 and          -0.15  -10.9 dB   159 Hz 0.11 s 
+ 88 s13 eleven       -1.24  -10.0 dB    96 Hz 0.31 s 
+ 89 s13 months.      -0.54  -10.7 dB   101 Hz 0.57 s 
+ 90 s14 Two           1.92   -8.8 dB   115 Hz 0.18 s *
+ 91 s14 years        -0.21  -10.2 dB   105 Hz 0.31 s 
+ 92 s14 and          -2.62  -10.5 dB    82 Hz 0.26 s 
+ 93 s14 ten.          0.91  -10.0 dB  None Hz 0.49 s 
+ 94 s15 And          -1.61  -10.8 dB   136 Hz 0.14 s 
+ 95 s15 every         0.54   -9.8 dB   126 Hz 0.41 s 
+ 96 s15 day           1.10   -9.3 dB   116 Hz 0.50 s 
+ 97 s15 he           -0.14   -9.8 dB  None Hz 0.13 s 
+ 98 s15 got          -1.20  -10.7 dB  None Hz 0.23 s 
+ 99 s15 weaker.       1.31  -11.0 dB   168 Hz 0.57 s 
+100 s16 Then          3.76   -8.0 dB   208 Hz 0.33 s *
+101 s16 a            -1.56  -10.4 dB   116 Hz 0.23 s 
+102 s16 young         2.41   -8.9 dB   203 Hz 0.26 s *
+103 s16 boy           2.31   -8.3 dB   177 Hz 0.27 s *
+104 s16 from         -0.46   -9.7 dB   129 Hz 0.23 s 
+105 s16 the          -1.38  -10.8 dB   156 Hz 0.14 s 
+106 s16 village      -1.72  -10.6 dB   101 Hz 0.29 s 
+107 s16 came         -2.03  -10.6 dB   103 Hz 0.23 s 
+108 s16 to           -3.28  -11.0 dB   107 Hz 0.07 s 
+109 s16 visit.        1.95   -9.1 dB   130 Hz 0.54 s *
+110 s17 He           -0.91   -9.9 dB   176 Hz 0.12 s 
+111 s17 knew          2.30   -8.5 dB   242 Hz 0.16 s *
+112 s17 the          -2.13  -10.8 dB   154 Hz 0.16 s 
+113 s17 rule         -2.04  -10.4 dB   107 Hz 0.27 s 
+114 s17 too.          2.78   -8.5 dB   189 Hz 0.44 s *
+115 s18 He            0.67   -7.9 dB   117 Hz 0.10 s 
+116 s18 sat           0.29  -10.5 dB   190 Hz 0.34 s 
+117 s18 by           -2.23  -10.9 dB    92 Hz 0.10 s 
+118 s18 the           0.51   -9.0 dB   168 Hz 0.14 s 
+119 s18 bed          -1.75  -11.3 dB   106 Hz 0.26 s 
+120 s18 and          -1.39  -10.7 dB    94 Hz 0.26 s 
+121 s18 asked        -2.18  -11.4 dB    89 Hz 0.23 s 
+122 s18 one           1.21   -9.4 dB   151 Hz 0.44 s 
+123 s18 simple        1.86   -9.2 dB   157 Hz 0.53 s *
+124 s18 question.     3.01  -11.2 dB   400 Hz 0.56 s *
+125 s19 If           -0.26   -8.8 dB   156 Hz 0.12 s 
+126 s19 falling       3.47   -8.3 dB   286 Hz 0.36 s *
+127 s19 once          3.99   -8.3 dB   249 Hz 0.63 s *
+128 s19 gives        -1.57   -9.3 dB   112 Hz 0.21 s 
+129 s19 you          -3.32  -10.1 dB    99 Hz 0.12 s 
+130 s19 three        -0.89   -9.2 dB   117 Hz 0.32 s 
+131 s19 years,       -0.96  -10.2 dB   147 Hz 0.59 s 
+132 s19 how          -0.11   -9.3 dB   211 Hz 0.14 s 
+133 s19 many          2.10   -9.1 dB   296 Hz 0.28 s *
+134 s19 do            1.40   -8.3 dB   219 Hz 0.08 s 
+135 s19 you          -0.53   -9.3 dB   190 Hz 0.12 s 
+136 s19 get          -0.66   -9.1 dB   152 Hz 0.16 s 
+137 s19 if           -1.55   -9.6 dB   152 Hz 0.16 s 
+138 s19 you          -1.04   -9.0 dB   140 Hz 0.08 s 
+139 s19 fall         -2.65  -10.5 dB   133 Hz 0.31 s 
+140 s19 twice?        2.58   -8.8 dB   219 Hz 0.63 s *
+141 s20 The          -0.11   -9.3 dB  None Hz 0.13 s 
+142 s20 old          -1.37   -9.8 dB   127 Hz 0.17 s 
+143 s20 man's         0.31   -8.9 dB   114 Hz 0.40 s 
+144 s20 eyes          0.59  -11.2 dB   233 Hz 0.43 s 
+145 s20 went         -1.52  -11.0 dB   162 Hz 0.25 s 
+146 s20 wide.         2.10   -9.4 dB   171 Hz 0.65 s *
+147 s21 He           -1.29   -9.0 dB   125 Hz 0.12 s 
+148 s21 threw         2.63   -8.0 dB   208 Hz 0.35 s *
+149 s21 off          -0.37   -9.6 dB   173 Hz 0.20 s 
+150 s21 his          -1.44   -9.6 dB   132 Hz 0.20 s 
+151 s21 blanket,      1.02  -10.3 dB   185 Hz 0.64 s 
+152 s21 walked        2.27   -8.6 dB   242 Hz 0.20 s *
+153 s21 straight      3.84   -7.9 dB   222 Hz 0.53 s *
+154 s21 back          1.65   -7.9 dB   186 Hz 0.21 s *
+155 s21 to           -0.25   -8.5 dB   151 Hz 0.11 s 
+156 s21 the          -2.05   -9.6 dB   121 Hz 0.10 s 
+157 s21 hill,        -1.37   -9.5 dB   119 Hz 0.26 s 
+158 s21 and          -2.70  -11.3 dB   116 Hz 0.38 s 
+159 s21 let          -0.71  -10.0 dB   165 Hz 0.26 s 
+160 s21 himself      -0.83   -9.7 dB   125 Hz 0.41 s 
+161 s21 fall.        -0.39  -11.0 dB  None Hz 0.62 s 
+162 s22 He           -0.92   -8.7 dB   127 Hz 0.12 s 
+163 s22 rolled       -0.15   -8.4 dB   132 Hz 0.26 s 
+164 s22 all          -4.38  -18.6 dB   181 Hz 0.11 s 
+165 s22 the          -0.29   -8.7 dB   167 Hz 0.11 s 
+166 s22 way          -0.98   -9.4 dB   130 Hz 0.17 s 
+167 s22 to           -1.26   -9.6 dB   124 Hz 0.15 s 
+168 s22 the          -1.96  -10.0 dB   100 Hz 0.12 s 
+169 s22 bottom,      -0.22  -11.5 dB  None Hz 0.45 s 
+170 s22 climbed      -0.32   -8.9 dB   124 Hz 0.31 s 
+171 s22 back         -0.47   -9.5 dB   130 Hz 0.32 s 
+172 s22 up,           0.69   -8.9 dB   175 Hz 0.35 s 
+173 s22 fell         -0.43   -9.6 dB   143 Hz 0.28 s 
+174 s22 again,        1.38   -8.6 dB   153 Hz 0.59 s 
+175 s22 again         2.12   -8.1 dB   172 Hz 0.64 s *
+176 s22 and          -1.83  -11.8 dB   150 Hz 0.13 s 
+177 s22 again         1.73   -7.5 dB   190 Hz 0.39 s *
+178 s22 and           1.00   -9.9 dB   211 Hz 0.38 s 
+179 s22 again,        1.51   -8.9 dB   152 Hz 0.66 s *
+180 s22 laughing      4.91   -8.0 dB   390 Hz 0.40 s *
+181 s22 louder        0.58   -9.3 dB   141 Hz 0.51 s 
+182 s22 every        -0.94  -13.0 dB   235 Hz 0.13 s 
+183 s22 time.         0.22  -10.6 dB   140 Hz 0.57 s 
+184 s23 He            2.01   -8.0 dB   171 Hz 0.12 s *
+185 s23 lived         1.67   -9.0 dB   163 Hz 0.29 s *
+186 s23 a            -1.85   -9.6 dB    86 Hz 0.13 s 
+187 s23 long,         0.55  -10.2 dB   129 Hz 0.53 s 
+188 s23 happy        -0.59  -10.2 dB   105 Hz 0.42 s 
+189 s23 life.        -1.80  -12.0 dB    94 Hz 0.57 s 
+190 s24 The          -0.87   -8.6 dB   107 Hz 0.10 s 
+191 s24 hill          2.35   -8.2 dB   246 Hz 0.23 s *
+192 s24 never        -1.84   -9.8 dB   109 Hz 0.26 s 
+193 s24 changed.      0.37  -10.2 dB   186 Hz 0.66 s 
+194 s25 Only          2.13   -9.0 dB   175 Hz 0.22 s *
+195 s25 the           2.09   -9.4 dB   184 Hz 0.23 s *
+196 s25 way          -0.91  -10.1 dB   118 Hz 0.17 s 
+197 s25 he           -0.36   -9.4 dB   110 Hz 0.20 s 
+198 s25 read         -1.00  -10.7 dB   106 Hz 0.30 s 
+199 s25 the          -2.43  -10.7 dB    99 Hz 0.10 s 
+200 s25 rule          1.20   -9.8 dB   153 Hz 0.30 s 
+201 s25 did.         -0.73  -13.0 dB  None Hz 0.51 s 
+202 s26 The          -0.26   -7.8 dB   119 Hz 0.07 s 
+203 s26 same          1.51   -8.5 dB   225 Hz 0.33 s *
+204 s26 news          0.97   -8.9 dB   169 Hz 0.45 s 
+205 s26 can          -1.12   -9.9 dB   170 Hz 0.21 s 
+206 s26 crush         1.26   -9.6 dB   305 Hz 0.33 s 
+207 s26 one          -1.29  -10.2 dB   103 Hz 0.40 s 
+208 s26 person        1.64  -11.0 dB   381 Hz 0.51 s *
+209 s26 and          -3.53  -11.0 dB    95 Hz 0.10 s 
+210 s26 free          0.99   -8.8 dB   200 Hz 0.35 s 
+211 s26 another.     -0.17  -10.1 dB   143 Hz 0.52 s 
+212 s27 A            -4.82  -12.7 dB   107 Hz 0.12 s 
+213 s27 diagnosis     1.83   -9.3 dB   160 Hz 0.40 s *
+214 s27 that          0.56  -10.0 dB   136 Hz 0.44 s 
+215 s27 makes         1.90   -9.1 dB   184 Hz 0.23 s *
+216 s27 one           1.00   -9.4 dB   152 Hz 0.31 s 
+217 s27 give         -0.14   -9.9 dB   135 Hz 0.31 s 
+218 s27 up           -1.82  -12.2 dB   151 Hz 0.30 s 
+219 s27 and          -2.48   -9.9 dB    99 Hz 0.12 s 
+220 s27 another       2.73   -9.7 dB   200 Hz 0.37 s *
+221 s27 start        -1.00   -9.7 dB   108 Hz 0.29 s 
+222 s27 walking      -0.49  -10.8 dB   129 Hz 0.44 s 
+223 s27 every         1.27   -9.6 dB   132 Hz 0.53 s 
+224 s27 morning.      1.47  -10.2 dB   156 Hz 0.51 s 
+225 s28 A            -1.67  -10.6 dB   111 Hz 0.12 s 
+226 s28 layoff        2.96   -9.5 dB   168 Hz 0.46 s *
+227 s28 that         -2.83  -11.3 dB    92 Hz 0.18 s 
+228 s28 ends          3.01   -8.9 dB   165 Hz 0.35 s *
+229 s28 one          -0.08  -10.1 dB   128 Hz 0.23 s 
+230 s28 career        2.54   -9.9 dB   150 Hz 0.64 s *
+231 s28 and          -2.34  -11.8 dB  None Hz 0.15 s 
+232 s28 starts       -1.98  -11.4 dB    97 Hz 0.38 s 
+233 s28 a            -0.81  -10.0 dB   117 Hz 0.11 s 
+234 s28 business.     1.20   -9.2 dB   100 Hz 0.57 s 
+235 s29 So            1.40   -8.1 dB   156 Hz 0.14 s 
+236 s29 before        0.95   -9.5 dB   147 Hz 0.33 s 
+237 s29 you           2.59   -9.2 dB   237 Hz 0.17 s *
+238 s29 lie          -0.46  -10.1 dB   130 Hz 0.22 s 
+239 s29 down         -0.73  -10.4 dB   108 Hz 0.32 s 
+240 s29 and          -1.83  -12.3 dB   158 Hz 0.16 s 
+241 s29 start        -1.73  -11.0 dB    80 Hz 0.34 s 
+242 s29 counting,    -1.85  -12.6 dB    90 Hz 0.55 s 
+243 s29 climb         2.53   -8.7 dB   193 Hz 0.30 s *
+244 s29 back          2.23   -8.9 dB   186 Hz 0.31 s *
+245 s29 up           -0.81  -11.5 dB  None Hz 0.34 s 
+246 s29 and          -1.70  -11.2 dB  None Hz 0.10 s 
+247 s29 read          0.22  -10.0 dB   129 Hz 0.35 s 
+248 s29 the          -0.43   -9.2 dB   123 Hz 0.09 s 
+249 s29 rule         -1.39  -10.8 dB   101 Hz 0.28 s 
+250 s29 again.        1.02  -10.0 dB    97 Hz 0.69 s 
+251 s30 Follow        4.10   -8.3 dB   200 Hz 0.47 s *
+252 s30 UNLEARN       0.77  -10.6 dB   134 Hz 0.59 s 
+253 s30 for          -2.27  -10.9 dB   111 Hz 0.22 s 
+254 s30 more          0.28   -9.6 dB   150 Hz 0.27 s 
+255 s30 stories      -0.41  -11.3 dB  None Hz 0.40 s 
+256 s30 like         -1.74  -11.8 dB  None Hz 0.26 s 
+257 s30 this.        -0.71  -11.6 dB  None Hz 0.41 s 

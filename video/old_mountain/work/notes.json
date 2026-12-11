@@ -1,0 +1,257 @@
+{
+"sections": [
+[
+"Hook: the fall and the rule",
+1,
+4
+],
+[
+"He gives up",
+5,
+10
+],
+[
+"The countdown",
+11,
+15
+],
+[
+"The boy's question",
+16,
+19
+],
+[
+"He falls again and again",
+20,
+22
+],
+[
+"The happy end and the turn",
+23,
+25
+],
+[
+"The lesson",
+26,
+28
+],
+[
+"The moral",
+29,
+29
+],
+[
+"Call to action (end card)",
+30,
+30
+]
+],
+"sources": [
+[
+"A Korean folktale",
+1,
+13
+],
+[
+"Gross, 1998",
+190,
+201
+],
+[
+"Crum et al., 2013",
+202,
+211
+]
+],
+"asked": [
+[
+"tripped",
+[
+4
+]
+],
+[
+"rolled",
+[
+9
+]
+],
+[
+"flat",
+[
+16
+]
+],
+[
+"white",
+[
+28
+]
+],
+[
+"Fall (Fall on it once)",
+[
+39
+]
+],
+[
+"once (Fall on it once)",
+[
+42
+]
+],
+[
+"three (only three years)",
+[
+47
+]
+],
+[
+"counting (lay there, counting)",
+[
+82
+]
+],
+[
+"Three (Three years.)",
+[
+83
+]
+],
+[
+"once (If falling once)",
+[
+127
+]
+],
+[
+"three (gives you three years)",
+[
+130
+]
+],
+[
+"how many",
+[
+132,
+133
+]
+],
+[
+"fall (if you fall twice)",
+[
+139
+]
+],
+[
+"twice",
+[
+140
+]
+],
+[
+"wide",
+[
+146
+]
+],
+[
+"blanket",
+[
+151
+]
+],
+[
+"fall (let himself fall)",
+[
+161
+]
+],
+[
+"again 1 (fell again)",
+[
+174
+]
+],
+[
+"again 2",
+[
+175
+]
+],
+[
+"again 3",
+[
+177
+]
+],
+[
+"again 4",
+[
+179
+]
+],
+[
+"laughing",
+[
+180
+]
+],
+[
+"counting (start counting)",
+[
+242
+]
+],
+[
+"again (read the rule again)",
+[
+250
+]
+],
+[
+"Follow (end card)",
+[
+251
+]
+]
+],
+"again_names": [
+"1 (fell again)",
+"2",
+"3 (and again)",
+"4 (and again)",
+"last line (read the rule again)"
+],
+"red_why": {
+"47": "the death sentence: three years left to live",
+"140": "the turn: the boy's question",
+"161": "the act: he falls on purpose",
+"206": "the lesson, the dark half",
+"210": "the lesson, the bright half"
+},
+"voice": [
+"- Voice **v3 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched; decoded once to work/voice_48k.wav (48 kHz mono). Earlier versions kept: work/narration_v1.wav (the lead's first three beats, 99.55 s; the forced alignment was run on it) and work/narration_v2.wav (the Memer's P1-P7 set on the silent runs, 101.53 s; the front-cut test and all spectrogram work were done on it). Every time was carried v1 -> v2 -> v3 through the exact insert tables (work/v1to2.py, lesson 32: 0 samples lag at nine points each step); all three are built from the same clean.wav with the same head trim and differ only inside the inserts.",
+"- Raw recording: 98.038 s, mono 44.1 kHz mp3, -14.5 LUFS (as two-channel), true peak -0.4 dBTP, loudness range 4.9 LU, no clipped samples; pause floor -86 to -99 dB: no noise reduction needed. The recording ends on a 20 ms stop click (raw 98.01-98.03 s), faded out after the tail of 'this.'.",
+"- Chain (work/clean_chain.txt): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +5.5 dB, limiter -3 dB -> clean.wav; nine room-tone inserts (work/tighten.py) -> tight.wav; second gentle compressor 2.5:1 from -26 dB, +9.8 dB, limiter -3.2 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear** (work/loud.py). No speed change. Cross-correlation tight.wav vs narration.wav: 0 samples lag.",
+"- Measured on narration.wav (stereo 48 kHz 24-bit): **-14.0 LUFS integrated, true peak -1.7 dBTP, loudness range 2.9 LU**.",
+"- No pause was shortened and nothing was cut. Each join is a 10 ms crossfade into a repeated 60 ms of room tone from the quietest point of that same pause (-91 to -96 dB), placed at least 60 ms before the next word. The lead's P1-P7 targets are WORD gaps (word end to next word start, as in the gap table): back, 0.60 s; years. months. ten. twice? fall. 0.90 s; time. 1.20 s, all met to the millisecond. 'Pause was / now' in the join table are the silent runs under -45 dB on the cleaned file, which run 50-100 ms longer than the word gaps. The beat after 'white.' (word gap 1.01 s) and the breath before 'The hill never changed.' (0.68 s) are the lead's earlier asks, lengths mine. The tail is padded to 0.5 s after the last sound."
+],
+"method": [
+"- Text = the approved script (30 sentences, 257 words); both small.en transcripts of the locked file match it word for word (the prompted pass adds a stray 'He' before 'begged': it is the voiced b closure murmur, see word 73).",
+"- Every pause of 0.17 s or more, plus two shorter ones, was named by transcribing the clip on each side of it (work/edges.py, work/edge1.py, lesson 31); all 48 names agree with the script.",
+"- Chunked forced alignment (small.en, faster-whisper find_alignment) between the 48 named pauses (work/chunks_auto.py, chunks.json); the first word of each chunk starts at the end of its silent run.",
+"- Onsets snapped to the energy rise after a dip (work/snap.py); word ends from fix_ends.py (-50 dB for 80 ms), then end_trim.py.",
+"- Front-cut test on every word 2-257 (lesson 29, work/frontstep.py, step_a.json): 61 words moved 20-120 ms later; five never opened cleanly (hill, it, stopped, many, did) and keep the aligner time.",
+"- Lesson 33 (late starts and stop bursts): closure scan (work/closures.py), novelty scan (work/latecheck.py), and zoomed spectrograms (work/specs/k/) of every word on the lead's list, the countdown, all flagged chunk starts and the strongest novelty flags. 22 starts set by hand (work/hand.json, work/mkmanual.py), among them 'tripped' (+55 ms, t burst), 'flat' (+66 ms), 'begged' (+261 ms, on the tail of 'family'), 'gives' and 'you' (+130 and +100 ms), 'walked' (after a breath), 'straight', 'fall' (you fall twice, 43 ms EARLIER), 'visit' (90 ms earlier), 'UNLEARN' (+100 ms, lesson 32).",
+"- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early."
+],
+"listen": [
+"- The nine inserted pauses (join table), most of all the 1.2 s beat after 'time.', the 1.1 s after 'white.', and the three 0.9 s countdown gaps: natural, or held dead air? Each is room tone at -91 to -96 dB.",
+"- Any click or thump at the nine joins (10 ms crossfades).",
+"- The end: the recording's stop click after 'this.' was faded out; listen that the s of 'this' is not cut.",
+"- 'His family begged him': a low murmur sits before 'begged' (the recogniser heard it as 'He'); it is in the recording.",
+"- Sibilance on 'stone', 'grassy', 'shaking', 'stopped', 'simple', 'straight', 'business', 'stories' after the de-esser and two compressors: harsh or lisping?",
+"- Overall tone after the two compressors: pumping, or breaths too loud in the pauses?"
+]
+}

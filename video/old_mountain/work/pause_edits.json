@@ -17,10 +17,10 @@
   },
   {
    "raw_t": 6.8,
-   "kind": "clause",
+   "kind": "clause + Memer P1 (lead): the fall onto his back lands",
    "between": "back, | and",
    "was": 0.52,
-   "now": 0.52
+   "now": 0.686
   },
   {
    "raw_t": 8.15,
@@ -122,24 +122,24 @@
   },
   {
    "raw_t": 33.35,
-   "kind": "sentence (countdown)",
+   "kind": "sentence (countdown) + Memer P2 (lead): 'Three years' holds",
    "between": "years. | Two",
    "was": 0.495,
-   "now": 0.495
+   "now": 0.968
   },
   {
    "raw_t": 35.35,
-   "kind": "sentence (countdown)",
+   "kind": "sentence (countdown) + Memer P3 (lead)",
    "between": "months. | Two",
    "was": 0.485,
-   "now": 0.485
+   "now": 0.958
   },
   {
    "raw_t": 37.05,
-   "kind": "sentence",
+   "kind": "sentence (end of countdown) + Memer P4 (lead)",
    "between": "ten. | And",
    "was": 0.62,
-   "now": 0.62
+   "now": 0.963
   },
   {
    "raw_t": 38.53,
@@ -185,10 +185,10 @@
   },
   {
    "raw_t": 53.4,
-   "kind": "sentence + BEAT after the question (lead): the question lands before the eyes go wide",
+   "kind": "sentence + BEAT after the question, Memer P5 (lead: 0.90 s, replaces the earlier 1.2 s ask)",
    "between": "twice? | The",
    "was": 0.595,
-   "now": 1.2
+   "now": 0.95
   },
   {
    "raw_t": 55.85,
@@ -206,10 +206,10 @@
   },
   {
    "raw_t": 60.8,
-   "kind": "sentence",
+   "kind": "sentence + Memer P6 (lead): the first fall plays out",
    "between": "fall. | He",
    "was": 0.46,
-   "now": 0.46
+   "now": 0.963
   },
   {
    "raw_t": 62.9,
@@ -248,10 +248,10 @@
   },
   {
    "raw_t": 69.9,
-   "kind": "section: the happy end",
+   "kind": "section + Memer P7 (lead 1.2 s): the turn to the sincere ending",
    "between": "time. | He",
    "was": 0.54,
-   "now": 0.54
+   "now": 1.303
   },
   {
    "raw_t": 72.4,
@@ -341,21 +341,57 @@
  "joins": [
   {
    "kind": "insert",
+   "raw_s": 7.055,
+   "len_s": 0.166,
+   "tight_s": 6.958
+  },
+  {
+   "kind": "insert",
    "raw_s": 10.285,
    "len_s": 0.405,
-   "tight_s": 10.188
+   "tight_s": 10.354
+  },
+  {
+   "kind": "insert",
+   "raw_s": 33.55,
+   "len_s": 0.473,
+   "tight_s": 34.024
+  },
+  {
+   "kind": "insert",
+   "raw_s": 35.535,
+   "len_s": 0.473,
+   "tight_s": 36.482
+  },
+  {
+   "kind": "insert",
+   "raw_s": 37.3,
+   "len_s": 0.343,
+   "tight_s": 38.72
   },
   {
    "kind": "insert",
    "raw_s": 53.62,
-   "len_s": 0.605,
-   "tight_s": 53.928
+   "len_s": 0.355,
+   "tight_s": 55.383
+  },
+  {
+   "kind": "insert",
+   "raw_s": 60.97,
+   "len_s": 0.503,
+   "tight_s": 63.088
+  },
+  {
+   "kind": "insert",
+   "raw_s": 70.145,
+   "len_s": 0.763,
+   "tight_s": 72.766
   },
   {
    "kind": "insert",
    "raw_s": 72.59,
    "len_s": 0.29,
-   "tight_s": 73.503
+   "tight_s": 75.974
   }
  ]
 }
