@@ -1226,7 +1226,7 @@ def s58_build(dim=0.0):
     def jp(p): jup(p, cx, cy, MC.TOPDOWN_LOCK["prop_w"] * 1080, 90, s, state=MC.jupan_state(2, 10, 0))
     pj, _ = fig(jp)
     d = assemble(s, [bed, pj]); d["shade"] = (1240, 1500, (.55, .58, .7), .5)
-    d["lift"] = [(120, 260, (.42, .36, .3), .1)]    # the wall top across the frame: dark wood, never a black bar
+    d["lift"] = [(120, 260, (.42, .36, .3), .1 + .1 * dim)]    # the wall top across the frame: dark wood, never a black bar
     d["L"] = dict(d["L"])
     if dim: d["L"]["vig"] = d["L"].get("vig", .16) + .15 * dim; d["expo"] = 1 - .2 * dim     # MIN-05: the grey light dims a step
     d["L"]["motes"] = dict(box=(100, 300, 980, 1200), n=40, seed=58, col="#fff4dc")
