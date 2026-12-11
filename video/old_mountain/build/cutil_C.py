@@ -25,7 +25,12 @@ def neutral_darks(img, knee=.2, k=.85):
 
 def raw_of(st):
     """the composed picture before the light pass: st = dict(layers=[(Plane, opts)], L=..., occl=..., keep=[mask...])"""
-    return D.compose(st["layers"])
+    img = D.compose(st["layers"])
+    sh = st.get("shade")                       # (y0, y1, rgb, k): a soft cool multiply across a band (caption field, shadowed ground)
+    if sh is not None:
+        y0, y1, col, k = sh; m = np.zeros((H, W), np.float32); m[y0:y1] = 1; m = cv2.GaussianBlur(m, (0, 0), 40)[..., None] * k
+        img = img * (1 - m + m * np.asarray(col, np.float32))
+    return img
 
 
 def finish_state(st, prm, bk=None, keep=.75, knee=.2):

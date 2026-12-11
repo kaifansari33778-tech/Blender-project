@@ -2139,7 +2139,7 @@ class PCam(Cam):
 
 # The pass in metres. North (+z) is UP the slope. The village lies at the foot (z < 0) along a lane that continues the footpath south;
 # the slope is a smooth S-curve to the crest at z = 70 (22 m up), hills rising on both sides (a saddle: a PASS, never a round mound).
-CREST_Z, CREST_H = 70.0, 22.0
+CREST_Z, CREST_H = 70.0, 30.0
 STONE_Z = 46.5                      # THE ONE GREY STONE: a third of the way down from the crest, in the path
 STREAM_Z = -3.5
 HOUSE = dict(x=-9.0, z=-15.0, w=7.0, d=4.2, face=1)     # the old man's house: front wall facing the lane (+x)
@@ -2161,7 +2161,7 @@ def _hp(z):
 def ground_h(x, z):
     """terrain height (m) at world (x, z): the slope profile + the saddle's sides + soft bumps + the stream channel"""
     x = np.asarray(x, np.float64); z = np.asarray(z, np.float64)
-    h = _hp(z) + .0065 * x * x * (1 + .4 * np.clip((z - 20) / 50, 0, 1)) + .0025 * np.maximum(np.abs(x) - 30, 0) ** 2
+    h = _hp(z) + .0045 * x * x * (1 + .4 * np.clip((z - 20) / 50, 0, 1)) - .0035 * np.maximum(np.abs(x) - 40, 0) ** 2 * (np.abs(x) < 140)
     h = h + .25 * np.sin(x * .31 + z * .17) * np.sin(z * .23 - x * .11) + .12 * np.sin(x * .9) * np.cos(z * .7)
     h = h - .5 * np.exp(-((z - STREAM_Z) / 1.4) ** 2)                                     # the stream bed
     h = h - .06 * np.exp(-((x - path_x(z)) / .9) ** 2) * (z > 0)                          # the trodden path
@@ -2267,35 +2267,35 @@ class Pass:
         return dirs / np.linalg.norm(dirs, axis=2, keepdims=True)
 
     def _march_core(self, e, dirs, t, alive, iters, tmax=900.0):
+        """sphere-trace-like march on a compacted list of live rays"""
         hit = np.zeros(t.shape, bool)
+        iy, ix = np.nonzero(alive); dd = dirs[iy, ix]; tt = t[iy, ix]
         for it in range(iters):
-            idx = np.nonzero(alive)
-            if not len(idx[0]): break
-            tt = t[idx]; dd = dirs[idx]
+            if not len(tt): break
             P = e[None, :] + dd * tt[:, None]
             gap = P[:, 1] - ground_h(P[:, 0], P[:, 2])
             under = gap < .004
-            hit[idx[0][under], idx[1][under]] = True
-            step = np.clip(gap * .45, .015 + tt * .002, 40.0)
-            tn = tt + step
+            hit[iy[under], ix[under]] = True; t[iy[under], ix[under]] = tt[under]
+            tn = tt + np.clip(gap * .32, .02 + tt * .006, 30.0)
             done = under | (tn > tmax) | ((dd[:, 1] > .02) & (P[:, 1] > 60))
-            t[idx] = np.where(under, tt, tn)
-            al = alive[idx]; al[done] = False; alive[idx] = al
+            keep = ~done
+            iy, ix, dd, tt = iy[keep], ix[keep], dd[keep], tn[keep]
         return t, hit
 
     def _march(self, cam):
         """ray-march the height field at half resolution, then finish each full-resolution ray from just short of its neighbours' hits"""
         e = cam.e; s = 2
         hd = self._rays(cam, H // s, W // s, s)
-        th, hh = self._march_core(e, hd, np.full((H // s, W // s), .05), np.ones((H // s, W // s), bool), 150)
+        th, hh = self._march_core(e, hd, np.full((H // s, W // s), .05), np.ones((H // s, W // s), bool), 220)
         th = np.where(hh, th, 1e4).astype(np.float32)
         th = cv2.erode(th, np.ones((3, 3), np.uint8))                     # the nearest of the neighbours: never start past a ridge
         t0 = cv2.resize(th, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float64)
         dirs = self._rays(cam, H, W, 1)
         start = np.where(t0 < 1e4, np.maximum(.05, t0 * .97 - .3), .05)
-        alive = np.ones((H, W), bool)
+        near = cv2.dilate((th < 1e4).astype(np.uint8), np.ones((5, 5), np.uint8))
+        alive = cv2.resize(near, (W, H), interpolation=cv2.INTER_NEAREST).astype(bool)     # all-sky neighbourhoods stay sky
         # rays whose neighbourhood was all sky: march them coarsely too (thin ridges), but they start at .05
-        t, hit = self._march_core(e, dirs, start.copy(), alive, 60)
+        t, hit = self._march_core(e, dirs, start.copy(), alive, 140)
         idx = np.nonzero(hit)
         if len(idx[0]):
             tt = t[idx]; dd = dirs[idx]; lo = np.maximum(.05, tt - np.clip(tt * .02, .02, 2.0)); hi = tt
@@ -2379,7 +2379,7 @@ class Pass:
                np.array(S["sun_col"], np.float32) * (ndl * S["sun_k"] * (1 - shad) * .95)[..., None])
         g = g * lit
         sky_refl = top * .55 + low * .45
-        g = np.where(strm[..., None], water * .5 + sky_refl * .55 + .06 * n2[..., None], g)
+        g = np.where(strm[..., None], water * .62 + sky_refl * .28 + .05 * n2[..., None], g)
         # haze with distance (aerial perspective)
         dist = np.where(hit, t, 1e9)
         hz = np.clip(1 - np.exp(-np.maximum(dist - 12, 0) / 75), 0, .82)[..., None]
@@ -2419,10 +2419,14 @@ class Pass:
                    porch=P_((HOUSE["x"] + HOUSE["d"] / 2 + .6, .5, HOUSE["z"])), gate=P_((-4.0, 1.0, HOUSE["z"] - 1.0)),
                    jangseung=P_((float(path_x(-9)), 1.4, -9.0)), stream=P_((float(path_x(STREAM_Z)) + 6, 0, STREAM_Z)), sun=sun_xy)
         L = dict(core=[], glow=[], haze=[])
+        sx_, sy_ = sun_xy
+        if 0 <= sx_ < W and 0 <= sy_ < H and hit[int(sy_), int(sx_)]:      # the sun is behind the hill: it glows on the skyline above it
+            sun_xy = (sx_, float(first[int(sx_)]) - 6); sky_k = sky_k * .8
+            pts["sun"] = sun_xy
         if -500 < sun_xy[0] < W + 500 and -700 < sun_xy[1] < H + 200:
             L["glow"].append((sun_xy[0], sun_xy[1], 760, tuple(D.C(S["glow"])), .42 * sky_k))
             L["core"].append((sun_xy[0], sun_xy[1], 170, (1, .9, .7), .5 * sky_k))
-        if 0 < hz_y < H: L["haze"].append((hz_y - 220, hz_y + 140, tuple(D.C(S["haze"])), .26))
+        if 60 < sky_low < H: L["haze"].append((sky_low - 160, sky_low + 90, tuple(D.C(S["haze"])), .22))
         return dict(img=np.clip(img, 0, 1.5).astype(np.float32), occl=occl, depth=self.tdepth, pts=pts, L=L, sun_xy=sun_xy, horizon=hz_y, cam=cam,
                     ground_depth=np.where(hit, dist, np.inf).astype(np.float32), shad=shad.astype(np.float32))
 
@@ -2474,8 +2478,7 @@ class Pass:
                 if cam.depth(A) < 5 or cam.depth(B) < 5: continue
                 q = [cam.pt((A[0], -20, A[2])), cam.pt(A), cam.pt(B), cam.pt((B[0], -20, B[2]))]
                 pl.flat(poly([(q[0][0] - 1, q[0][1]), (q[1][0] - 1, q[1][1]), (q[2][0] + 1, q[2][1]), (q[3][0] + 1, q[3][1])]), col)
-            # pine clumps on the nearest ridge line
-            if ring == 2:
+            if False:
                 tc = tuple(np.clip(np.array(col) * .8, 0, 1)); r_ = np.random.default_rng(seed)
                 for j in range(0, len(pts) - 1, 2):
                     A = pts[j]
@@ -2485,10 +2488,10 @@ class Pass:
                     pl.flat(ellipse(c[0], c[1] - rr * .3, rr * 1.2, rr * .7), tc)
 
     # ---------------------------------------------------------------- shaded convex 3D bodies (hull of projected samples)
-    def _blob(self, pl, cam, C, ax, col, shade=None, ink=3.0, rim=None, rot=0.0, rd=None, spec=None, n=10, light=None):
+    def _blob(self, pl, cam, C, ax, col, shade=None, ink=3.0, rim=None, rot=0.0, rd=None, spec=None, n=10, light=None, upper=False):
         pts = []
         for a in np.linspace(0, 2 * math.pi, n * 2, endpoint=False):
-            for b in np.linspace(-math.pi / 2, math.pi / 2, n):
+            for b in np.linspace(0 if upper else -math.pi / 2, math.pi / 2, n):
                 v = np.array([math.cos(b) * math.cos(a) * ax[0], math.sin(b) * ax[1], math.cos(b) * math.sin(a) * ax[2]])
                 if rot: v = _ry(v, rot)
                 P = np.asarray(C, float) + v
@@ -2555,11 +2558,12 @@ class Pass:
         # branches + needle pads (flat, layered) or the persimmon's round crown with orange fruit
         green = mix(PAL["pine_needle"], self.S["haze"], .05)
         if persimmon: green = mix("#5a6a2a", "#8a5a2a", .5 if self.S.get("season") == "autumn" else .1)
-        npads = 8 if not persimmon else 5
-        for j in range(npads):
-            t_ = .55 + .45 * j / max(1, npads - 1)
-            bx = base + np.array([lean * t_ + r_.uniform(-1.6, 1.6) * (1.1 - t_ * .6), h * t_ + r_.uniform(-.3, .4), r_.uniform(-.8, .8)])
-            pw, ph = r_.uniform(1.3, 2.4), r_.uniform(.55, .9)
+        npads = 6 if not persimmon else 5
+        for j in range(npads):     # an umbrella crown: a few broad needle clouds clustered high, the widest lowest, one on top
+            t_ = .74 + .26 * j / max(1, npads - 1)
+            sx = (2.4 - 1.6 * j / max(1, npads - 1)) * (1 if j % 2 else -1) * r_.uniform(.5, 1.0)
+            bx = base + np.array([lean * 1.05 + sx, h * t_ + r_.uniform(-.2, .3), r_.uniform(-.8, .8)])
+            pw, ph = r_.uniform(1.6, 2.6) * (1.1 - .35 * j / npads), r_.uniform(.7, 1.05)
             if persimmon: ph = pw * .7
             c = cam.pt(bx); rx = cam.rad(bx, pw); ry = cam.rad(bx, ph)
             if rx < 1: continue
@@ -2570,8 +2574,8 @@ class Pass:
                 k_ = r_.uniform(.78, 1.08) if math.sin(a_) < .2 else .95
                 q.append((c[0] + rx * k_ * math.cos(a_), c[1] - ry * k_ * max(-.55, math.sin(a_)) * (1 if math.sin(a_) > 0 else .9)))
             shp = spline(q, t=.8)
-            m = form(pl, shp, green, light=Lc, shade=_sh(green, .55), core=.05, grad=.8, rim=mix(self.S["glow"], "#ffffff", .1), rim_dir=rd,
-                     rim_px=max(1.5, ry * .25), ink=max(1, ry * .06), R=max(ry, 2))
+            m = form(pl, shp, green, light=Lc, shade=_sh(green, .6), core=.06, grad=.55, rim=mix(self.S["glow"], "#b8c870", .45), rim_dir=rd,
+                     rim_px=max(1.2, ry * .1), ink=max(1, ry * .06), R=max(ry, 2))
             if rx > 8:
                 mf = m.full()
                 for q in range(int(rx / 3)):   # needle tufts
@@ -2701,21 +2705,25 @@ class Pass:
                 self._face(pl, cam, [(sx + face * .3, y0, z - .5), (sx + face * .3, y0, z + .5), (sx + face * .3, y0 + .22, z + .5), (sx + face * .3, y0 + .22, z - .5)], PAL["stone_wall"], (face, 0, 0), ink=ink)
                 self._face(pl, cam, st, mix(PAL["stone_wall"], "#ffffff", .15), (0, 1, 0), ink=ink)
         # the rounded thatch
-        C = (x, y0 + wh + .1, z)
-        m = self._blob(pl, cam, C, (hd + .75, 1.55, hw + .8), PAL["thatch"], shade=_sh(PAL["thatch"], .45), ink=ink * 1.2, n=12)
+        C = (x, y0 + wh - .15, z)
+        # the eave's shadow band under the thatch on every wall face
+        for Pf, n in faces:
+            if np.dot(np.asarray(n, float), cam.e - np.mean(np.array(Pf), axis=0)) <= 0: continue
+            q = [np.array(Pf[3]), np.array(Pf[2]), np.array(Pf[2]) - [0, .55, 0], np.array(Pf[3]) - [0, .55, 0]]
+            if min(cam.depth(v) for v in q) > .05:
+                pl.multiply(poly([cam.pt(v) for v in q]), (.5, .45, .52), alpha=.6, blur=max(1, cam.rad(C, .08)))
+        m = self._blob(pl, cam, C, (hd + .7, 1.35, hw + .7), PAL["thatch"], shade=_sh(PAL["thatch"], .45), ink=ink * 1.2, n=12, upper=True)
         if m is not None:
             mf = m.full()
             for k in range(-4, 5):   # the straw-rope net
-                a = [cam.pt((C[0] + (hd + .7) * math.cos(b), C[1] + 1.5 * math.sin(b) + .02, C[2] + k * (hw + .6) / 4.5)) for b in np.linspace(0, math.pi, 9)]
+                a = [cam.pt((C[0] + (hd + .7) * math.cos(b), C[1] + 1.35 * math.sin(b) + .02, C[2] + k * (hw + .6) / 4.5)) for b in np.linspace(0, math.pi, 9)]
                 pl.stroke(a, max(1, ink * .5), max(1, ink * .5), _sh(PAL["thatch"], .35), alpha=.6, clip=mf, taper=(0, 0))
             for k in range(-3, 4):
-                a = [cam.pt((C[0] + k * (hd + .6) / 3.5, C[1] + 1.5 * math.sqrt(max(0, 1 - (k / 3.6) ** 2)) * math.cos(b) * .98, C[2] + (hw + .7) * math.sin(b))) for b in np.linspace(-1.5, 1.5, 9)]
+                a = [cam.pt((C[0] + k * (hd + .6) / 3.5, C[1] + 1.35 * math.sqrt(max(0, 1 - (k / 3.6) ** 2)) * math.cos(b) * .98, C[2] + (hw + .7) * math.sin(b))) for b in np.linspace(-1.5, 1.5, 9)]
                 pl.stroke(a, max(1, ink * .4), max(1, ink * .4), _sh(PAL["thatch"], .3), alpha=.5, clip=mf, taper=(0, 0))
             for k in range(int(cam.rad(C, 2) / 2)):   # straw strokes
-                q = cam.pt((C[0] + r_.uniform(-hd, hd), C[1] + r_.uniform(-.2, 1.2), C[2] + r_.uniform(-hw, hw)))
+                q = cam.pt((C[0] + r_.uniform(-hd, hd), C[1] + r_.uniform(.1, 1.2), C[2] + r_.uniform(-hw, hw)))
                 pl.stroke([q, (q[0] + r_.uniform(-2, 2), q[1] + cam.rad(C, .25))], max(1, ink * .35), 1, mix(PAL["thatch"], "#fff0c0", .4), alpha=.5, clip=mf, taper=(.2, .6))
-            # the eave's shadow on the walls
-            g = cam.pt((x, y0 + wh, z)); pl.multiply(ellipse(g[0], g[1] + cam.rad(C, .1), cam.rad(C, hw + .5), cam.rad(C, .45)), (.55, .5, .58), alpha=.55, blur=max(1, cam.rad(C, .15)))
 
     def _jangseung(self, pl, cam, P0, sg):
         """one of the pair of carved wooden guardian posts at the village entrance: a tall weathered post, a carved hat, big round eyes and a
@@ -2763,13 +2771,14 @@ class Pass:
             fr = [(x, y0, z0), (x, y0, z1), (x, y0 + .9, z1), (x, y0 + .9, z0)]
             s = self._face(pl, cam, fr, PAL["stone_wall"], (1, 0, 0), ink=ink)
             if s is None: continue
-            m = rast(s).full(); r_ = np.random.default_rng(int(z0))
+            m = rast(s).full(); r_ = np.random.default_rng(abs(int(z0 * 10)))
             for row in range(4):
                 for k in range(int((z1 - z0) / .45)):
                     zz = z0 + k * .45 + (row % 2) * .2 + r_.uniform(-.05, .05); yy = y0 + .12 + row * .22
-                    c = cam.pt((x + .01, yy, zz)); rx, ry = cam.rad((x, yy, zz), .2), cam.rad((x, yy, zz), .09)
-                    pl.flat(ellipse(c[0], c[1], rx, ry), mix(PAL["stone_wall"], "#ffffff" if r_.random() < .5 else "#3a3430", r_.uniform(.05, .2)), clip=m)
-                    pl.ink(ellipse(c[0], c[1], rx, ry), max(1, ink * .5), "#3a3430", alpha=.6, clip=m)
+                    q = [cam.pt((x + .01, yy + .09 * math.sin(u), zz + .2 * math.cos(u))) for u in np.linspace(0, 2 * math.pi, 10, endpoint=False)]
+                    sh_ = spline(q, t=.8)
+                    pl.flat(sh_, mix(PAL["stone_wall"], "#ffffff" if r_.random() < .5 else "#3a3430", r_.uniform(.05, .2)), clip=m)
+                    pl.ink(sh_, max(1, ink * .5), "#3a3430", alpha=.6, clip=m)
             top = [(x - .25, y0 + .9, z0), (x + .25, y0 + .9, z0), (x + .25, y0 + .9, z1), (x - .25, y0 + .9, z1)]
             self._face(pl, cam, top, mix(PAL["stone_wall"], "#ffffff", .1), (0, 1, 0), ink=ink)
 

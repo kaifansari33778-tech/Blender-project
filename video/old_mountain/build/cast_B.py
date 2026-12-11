@@ -581,7 +581,22 @@ def quilt_cover(pl, outline, L, rd=None, seams=(), ridge=None, rim=None, ink=9, 
     m = form(pl, shp, PAL["quilt"], light=L, shade=shade or PAL["quilt_sh"], core=.02, core_soft=3.0, grad=.7, bounce="#c86a48",
              bounce_k=.3, rim=rim or "#ffd2a0", rim_dir=rd, rim_px=9, ink=ink, R=R)
     cm = m.full()
-    tex(pl, cm, k=.1, seed=seed, tint=(1.0, .95, .9))
+    tex(pl, cm, k=.22, seed=seed, tint=(1.0, .95, .9), octaves=((6, 4, .45), (16, 11, .35), (44, 30, .2)))
+    # (flat gate) a big quilt is the frame's largest flat patch: a woven-in motif of small rings, and soft fabric folds
+    ys_, xs_ = np.nonzero(cm > .5)
+    if len(xs_):
+        x0, x1, y0, y1 = xs_.min(), xs_.max(), ys_.min(), ys_.max(); step = max(46, min(110, R * .5))
+        rng = np.random.default_rng(seed + 7)
+        for j, y in enumerate(np.arange(y0, y1 + step, step * .8)):
+            for x in np.arange(x0 + (step * .5 if j % 2 else 0), x1 + step, step):
+                pl.flat(ellipse(x, y, step * .15, step * .11), "#ffc48a", alpha=.13, clip=cm)
+                pl.flat(ellipse(x, y, step * .06, step * .045), "#8a3414", alpha=.2, clip=cm)
+        for k in range(int(max(3, (x1 - x0) * (y1 - y0) / 160000))):
+            cx, cy = rng.uniform(x0, x1), rng.uniform(y0, y1); ln = rng.uniform(120, 320); an_ = rng.uniform(0, math.pi)
+            ca, sa = math.cos(an_), math.sin(an_)
+            fold = [(cx - ca * ln / 2, cy - sa * ln / 2), (cx + ca * ln * .05 - sa * 14, cy + sa * ln * .05 + ca * 14), (cx + ca * ln / 2, cy + sa * ln / 2)]
+            pl.stroke(fold, 18, 6, "#6a2008", alpha=.22, clip=cm, taper=(.4, .4), blur=7)
+            pl.stroke([(x + L[0] * 14, y + L[1] * 14) for x, y in fold], 12, 4, "#ffc08a", alpha=.18, clip=cm, taper=(.4, .4), blur=6)
     for pts in seams:      # a quilting line: a dark stitched dip, a soft puff lit on the light side
         pl.stroke(pts, 5, 4, mix(PAL["quilt_sh"], "#3a1008", .35), alpha=.75, clip=cm, taper=(.1, .1))
         off = [(x + L[0] * 10, y + L[1] * 10) for x, y in pts]

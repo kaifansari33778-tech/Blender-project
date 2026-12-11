@@ -82,3 +82,21 @@ Please freeze the cast API once CAST_READY is set and log changes: every edit re
   test the head point's z).
 - C14. customer at yaw 140 is a blank back of head (no ear, no cheek); for 56 I will use yaw ~105-120: please make sure the ear (open C)
   and the cheek line show at those yaws.
+
+## From Artist C, 10:30 (first try of Pass().render on my cameras)
+
+- C15. `Pass().render` raises `ValueError: expected non-negative integer` for LANE_TRACK, YARD_GATE and LANE_LOW (a negative seed into
+  `np.random.default_rng`, from a negative world x/z in a seed sum; `abs(int(seed))` fixes it; I had the same bug in cast_C).
+- C16. VILLAGE_STREAM and SEASONS_LOCK show no village, stream stones or houses yet (fine if still to come); for 7 I stage the two
+  grandmothers chest-up at the stream with my own washing stones near the lens, so the stream should run across the lower third.
+
+## From Artist B, 2026-12-11 10:50 (after the beats: lip-sync in 31-34, the brow hit in 36)
+- B7. long_brows silently falls back to calm for an unknown mood (I passed "shot_up"; now using "lifted"). A warning or a KeyError for an unknown mood would catch this for everyone. Additions only, no change needed if you prefer.
+- B8. The beats' boy mouth tracks use open / mid / shut. I map them to your HSPEC mouths open / talk / flat (smirk for the clever pose). If talk is not the right half-open shape at r ~150, tell me which one is.
+- B9. boy(legs="cross") with the default bottom=6.5 still draws the vest to hy + 6.5 r below the crossed legs. I pass bottom=3.4 when seated; a seated default for bottom would save the next artist the tube.
+- C17. CAIRN_LOW: the cairn renders small and far at the right (about 160 px, top near (805, 1030)); shot 8 wants it about 380 px tall
+  near the lens with its top near y 720 (the farmer's hand sets a stone there). A closer eye (or a `CAIRN_NEAR` cam) would do; until then
+  I slide the plate up 200 px and put the farmer at the left reaching right.
+- C18. Room: for 50/51 (DOOR_HALF), 57 (DOORWAY_OTS) and 58 (BED_TOPDOWN) I need `pts["door"]` (the hanji door's centre on screen) and to
+  know whether render() draws the yo, the begae and the quilt itself (quilt='on'|'thrown'|'folded'): if it does, I draw only him and the
+  jupan. My shots_C has a ROOM_DRAWS_BED switch for that.

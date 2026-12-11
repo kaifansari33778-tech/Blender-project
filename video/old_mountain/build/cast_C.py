@@ -33,7 +33,7 @@ def fullm(shape): return rast(shape).full()
 
 def vnoise(shape, scale, seed=0, octaves=2):
     """smooth value noise in -1..1 (h, w): random grids upsampled with cubic filtering, summed over octaves"""
-    h, w = shape; r_ = np.random.default_rng(seed); out = np.zeros((h, w), np.float32); amp = 1.0; tot = 0
+    h, w = shape; r_ = np.random.default_rng(abs(int(seed))); out = np.zeros((h, w), np.float32); amp = 1.0; tot = 0
     for o in range(octaves):
         s = max(2.0, scale / (2 ** o))
         g = r_.standard_normal((int(h / s) + 3, int(w / s) + 3)).astype(np.float32)
@@ -588,3 +588,31 @@ def standin(kind, cam, tod, seed=0):
     L = light_dict(glow=[(540, hz - 80, 600, "#ffd8a0", .4, 1.6)], vig=.18)
     return dict(back=[(sky_p, {}), (g, {})], front=[], L=L, fig_L=(-.3, -.45, .85), rim="#ffd8a0", rd=lambda x, y: rdir(x, y, (540, hz - 80)),
                 standin=True, sun=(540, hz - 80))
+
+
+def cairn_fg(cx=250, top=820, w=560, seed=8):
+    """shot 8: the seonangdang stone heap near the lens at the left, rising to a top at (cx, top) where his hand sets the stone;
+    rows of rounded stones getting wider down to the frame bottom, the near rows in shade for the band"""
+    p = Plane(); r_ = np.random.default_rng(seed); y = top; row = 0
+    while y < 1990:
+        hw = w * (.22 + .78 * min(1, (y - top) / 700.0)) * .5; h_ = 120 + 20 * row
+        stones_row(p, y, y + h_, PAL["stone_grey"], seed=seed + row, n=4, lit="#ffd8a0", rd=(.3, -1, 0), x0=cx - hw, x1=cx + hw,
+                   k_dark=min(.45, .06 * row))
+        y += h_ * .72; row += 1
+    p.multiply(rect(-60, 1150, 1140, 1990), (.6, .64, .78), alpha=.4, blur=40)
+    return p
+
+def grass_fg(y_top=1180, seed=12, col=None, cool=.45):
+    """a bank of tall grass and weeds near the lens across the bottom (lane shots): dark cool masses with lit blade tips"""
+    col = col or PAL["grass_mid"]; p = Plane()
+    sh = spline([(-60, y_top + 60), (200, y_top), (480, y_top + 50), (760, y_top - 10), (1140, y_top + 40), (1140, 1990), (-60, 1990)], t=.5)
+    m = fullm(sh)
+    p.grad(sh, [(0, mix(col, "#1a2030", .3)), (1, mix(col, "#0c1018", .75))], (0, y_top), (0, 1990))
+    tex(p, m, amp=.2, scale=30, seed=seed)
+    r_ = np.random.default_rng(seed)
+    for k in range(160):
+        x = r_.uniform(-40, 1120); y = y_top + r_.uniform(-20, 300); l_ = r_.uniform(90, 260); lean = r_.uniform(-.5, .5)
+        c_ = mix(col, ["#e8e0a0", "#1a2420", "#6a8a4a"][k % 3], .45)
+        p.stroke([(x, y + l_), (x + lean * l_ * .4, y + l_ * .4), (x + lean * l_, y)], r_.uniform(6, 12), 1, c_, alpha=r_.uniform(.55, .9), taper=(0, .9))
+    p.multiply(rect(-60, y_top + 150, 1140, 1990), (.55, .6, .75), alpha=cool, blur=30)
+    return p
