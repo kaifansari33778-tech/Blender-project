@@ -1132,7 +1132,7 @@ def rope_state(frays=0, cobwebs=False, slack=False, snow=0.0, knot=False):
 # ====================================================================== the shared layouts: camera and light-state names (A builds them)
 ROPE_CAMS = ("R_CAM", "TOE_CAM", "LINE_FRONT", "FAR_END", "FAR_OTS", "BANK_HIGH", "LOW_WATER", "ROPE_HIGH", "THEO_LOW", "KNOT_CLOSE")
 ROPE_TOD = ("golden", "golden_snow", "timelapse")       # timelapse: 24 only (one swing, never under 45 % of golden in linear light)
-BISTRO_CAMS = ("BOOTH_LOW", "TABLE_HIGH", "CAKE_SIDE", "CAKE_REVERSE")
+BISTRO_CAMS = ("BOOTH_EYE", "TABLE_HIGH", "CAKE_SIDE", "CAKE_REVERSE")
 BISTRO_TOD = ("candle", "cake_dim")
 CAR_CAMS = ("CURB_LOW", "PASSENGER_SIDE", "DRIVER_SWAP", "THEO_PROFILE", "WALLET_CLOSE")
 CAR_TOD = ("club_night", "winter_day")

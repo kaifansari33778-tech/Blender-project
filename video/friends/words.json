@@ -2752,7 +2752,7 @@
 "f1": 4584,
 "sentence": 23,
 "cap": "FALLING",
-"phrase": 78,
+"phrase": 79,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": true
@@ -2766,7 +2766,7 @@
 "f1": 4621,
 "sentence": 24,
 "cap": "YOU",
-"phrase": 79,
+"phrase": 80,
 "timing": "acoustic onset (end of the silent run)",
 "check": false,
 "stress": false
@@ -2780,7 +2780,7 @@
 "f1": 4634,
 "sentence": 24,
 "cap": "DON'T",
-"phrase": 79,
+"phrase": 80,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -2794,7 +2794,7 @@
 "f1": 4649,
 "sentence": 24,
 "cap": "NEED",
-"phrase": 79,
+"phrase": 80,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": true
@@ -2808,7 +2808,7 @@
 "f1": 4668,
 "sentence": 24,
 "cap": "10",
-"phrase": 80,
+"phrase": 81,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": true
@@ -2822,7 +2822,7 @@
 "f1": 4705,
 "sentence": 24,
 "cap": "FRIENDS",
-"phrase": 80,
+"phrase": 81,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -2836,7 +2836,7 @@
 "f1": 4735,
 "sentence": 25,
 "cap": "YOU",
-"phrase": 81,
+"phrase": 82,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": false
@@ -2850,7 +2850,7 @@
 "f1": 4745,
 "sentence": 25,
 "cap": "NEED",
-"phrase": 81,
+"phrase": 82,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -2864,7 +2864,7 @@
 "f1": 4772,
 "sentence": 25,
 "cap": "ONE",
-"phrase": 82,
+"phrase": 83,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": true
@@ -2878,7 +2878,7 @@
 "f1": 4788,
 "sentence": 25,
 "cap": "WHO",
-"phrase": 82,
+"phrase": 83,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": true,
 "stress": false
@@ -2892,7 +2892,7 @@
 "f1": 4808,
 "sentence": 25,
 "cap": "WON'T",
-"phrase": 83,
+"phrase": 84,
 "timing": "forced alignment (small.en, chunked)",
 "check": true,
 "stress": true
@@ -2906,7 +2906,7 @@
 "f1": 4823,
 "sentence": 25,
 "cap": "LET",
-"phrase": 83,
+"phrase": 84,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": true
@@ -2920,7 +2920,7 @@
 "f1": 4843,
 "sentence": 25,
 "cap": "GO",
-"phrase": 83,
+"phrase": 84,
 "timing": "aligner, then moved to the acoustic onset after a dip (+97 ms)",
 "check": false,
 "stress": false
@@ -2934,7 +2934,7 @@
 "f1": 4906,
 "sentence": 26,
 "cap": "WHO",
-"phrase": 84,
+"phrase": 85,
 "timing": "acoustic onset (end of the silent run)",
 "check": false,
 "stress": false
@@ -2948,7 +2948,7 @@
 "f1": 4919,
 "sentence": 26,
 "cap": "HELD",
-"phrase": 84,
+"phrase": 85,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -2962,7 +2962,7 @@
 "f1": 4926,
 "sentence": 26,
 "cap": "THE",
-"phrase": 85,
+"phrase": 86,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": false
@@ -2976,7 +2976,7 @@
 "f1": 4937,
 "sentence": 26,
 "cap": "ROPE",
-"phrase": 85,
+"phrase": 86,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": false
@@ -2990,7 +2990,7 @@
 "f1": 4950,
 "sentence": 26,
 "cap": "FOR",
-"phrase": 86,
+"phrase": 87,
 "timing": "aligner, then moved to the acoustic onset after a dip (+15 ms)",
 "check": false,
 "stress": false
@@ -3004,7 +3004,7 @@
 "f1": 4969,
 "sentence": 26,
 "cap": "YOU?",
-"phrase": 86,
+"phrase": 87,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": true
@@ -3018,7 +3018,7 @@
 "f1": 5003,
 "sentence": 27,
 "cap": "TELL",
-"phrase": 87,
+"phrase": 88,
 "timing": "acoustic onset (end of the silent run)",
 "check": false,
 "stress": false
@@ -3032,7 +3032,7 @@
 "f1": 5009,
 "sentence": 27,
 "cap": "ME",
-"phrase": 87,
+"phrase": 88,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": false
@@ -3046,7 +3046,7 @@
 "f1": 5013,
 "sentence": 27,
 "cap": "IN",
-"phrase": 88,
+"phrase": 89,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": false
@@ -3060,7 +3060,7 @@
 "f1": 5017,
 "sentence": 27,
 "cap": "THE",
-"phrase": 88,
+"phrase": 89,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": false
@@ -3074,7 +3074,7 @@
 "f1": 5052,
 "sentence": 27,
 "cap": "COMMENTS",
-"phrase": 88,
+"phrase": 89,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": true
@@ -3088,7 +3088,7 @@
 "f1": 5093,
 "sentence": 28,
 "cap": "FOLLOW",
-"phrase": 89,
+"phrase": 90,
 "timing": "acoustic onset (end of the silent run)",
 "check": false,
 "stress": false
@@ -3102,7 +3102,7 @@
 "f1": 5127,
 "sentence": 28,
 "cap": "UNLEARN",
-"phrase": 89,
+"phrase": 90,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": true
@@ -3116,7 +3116,7 @@
 "f1": 5138,
 "sentence": 28,
 "cap": "FOR",
-"phrase": 90,
+"phrase": 91,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": false
@@ -3130,7 +3130,7 @@
 "f1": 5155,
 "sentence": 28,
 "cap": "MORE",
-"phrase": 90,
+"phrase": 91,
 "timing": "forced alignment (small.en, chunked)",
 "check": false,
 "stress": false
@@ -3144,7 +3144,7 @@
 "f1": 5179,
 "sentence": 28,
 "cap": "STORIES",
-"phrase": 91,
+"phrase": 92,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -3158,7 +3158,7 @@
 "f1": 5195,
 "sentence": 28,
 "cap": "LIKE",
-"phrase": 91,
+"phrase": 92,
 "timing": "front-cut test (first clean clip - 10 ms), onset refined",
 "check": false,
 "stress": false
@@ -3172,7 +3172,7 @@
 "f1": 5218,
 "sentence": 28,
 "cap": "THIS",
-"phrase": 91,
+"phrase": 92,
 "timing": "set by hand on the spectrogram",
 "check": false,
 "stress": false

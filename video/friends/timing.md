@@ -249,22 +249,23 @@ Capitals, built word by word in place; the phrase clears on the frame the next o
 | 75 | 4367 | 4449 | 82 | 22 | ALREADY SAFE |  | 507 |
 | 76 | 4449 | 4486 | 37 | 23 | FIND THE ONE |  | 488 |
 | 77 | 4486 | 4529 | 43 | 23 | WHO HOLDS IT |  | 517 |
-| 78 | 4529 | 4616 | 87 | 23 | WHILE YOU'RE FALLING |  | 790 |
-| 79 | 4616 | 4649 | 33 | 24 | YOU DON'T NEED |  | 584 |
-| 80 | 4649 | 4727 | 78 | 24 | 10 FRIENDS |  | 383 |
-| 81 | 4727 | 4744 | 17 | 25 | YOU NEED |  | 354 |
-| 82 | 4744 | 4788 | 44 | 25 | ONE WHO |  | 346 |
-| 83 | 4788 | 4898 | 110 | 25 | WON'T LET GO | WON'T red; WON'T LET GO BIG | 745 |
-| 84 | 4898 | 4919 | 21 | 26 | WHO HELD |  | 382 |
-| 85 | 4919 | 4937 | 18 | 26 | THE ROPE |  | 344 |
-| 86 | 4937 | 4993 | 56 | 26 | FOR YOU? |  | 345 |
-| 87 | 4993 | 5008 | 15 | 27 | TELL ME |  | 287 |
-| 88 | 5008 | 5069 | 61 | 27 | IN THE COMMENTS |  | 635 |
-| 89 | 5069 | 5126 | 57 | 28 | FOLLOW UNLEARN |  | 632 |
-| 90 | 5126 | 5155 | 29 | 28 | FOR MORE |  | 364 |
-| 91 | 5155 | 5247 | 92 | 28 | STORIES LIKE THIS |  | 624 |
+| 78 | 4529 | 4551 | 22 | 23 | WHILE YOU'RE |  | 490 |
+| 79 | 4551 | 4616 | 65 | 23 | FALLING |  | 282 |
+| 80 | 4616 | 4649 | 33 | 24 | YOU DON'T NEED |  | 584 |
+| 81 | 4649 | 4727 | 78 | 24 | 10 FRIENDS |  | 383 |
+| 82 | 4727 | 4744 | 17 | 25 | YOU NEED |  | 354 |
+| 83 | 4744 | 4788 | 44 | 25 | ONE WHO |  | 346 |
+| 84 | 4788 | 4898 | 110 | 25 | WON'T LET GO | WON'T red; WON'T LET GO BIG | 745 |
+| 85 | 4898 | 4919 | 21 | 26 | WHO HELD |  | 382 |
+| 86 | 4919 | 4937 | 18 | 26 | THE ROPE |  | 344 |
+| 87 | 4937 | 4993 | 56 | 26 | FOR YOU? |  | 345 |
+| 88 | 4993 | 5008 | 15 | 27 | TELL ME |  | 287 |
+| 89 | 5008 | 5069 | 61 | 27 | IN THE COMMENTS |  | 635 |
+| 90 | 5069 | 5126 | 57 | 28 | FOLLOW UNLEARN |  | 632 |
+| 91 | 5126 | 5155 | 29 | 28 | FOR MORE |  | 364 |
+| 92 | 5155 | 5247 | 92 | 28 | STORIES LIKE THIS |  | 624 |
 
-91 phrases; 6 red words; 2 enlarged lines; captions on screen on 96.8% of frames (167 blank frames). Every caption word is one spoken word. Counts in digits (caption rule 7): 7 FRIENDS, 4 A.M. (points kept, as the lead asked), 2 PEOPLE, 3 MONTHS, 10 FRIENDS; 'one' stays a word everywhere (pronoun or idiom: ONE BY ONE, THE ONE WHO, ONE SENT A HEART). If the lead wants SEVEN / TWO / THREE spelled out, change work/captions_src.txt and rerun work/build.py; nothing else moves. Groups are 2-3 words except BRO (alone: BRO PARTY SATURDAY? measures 802 px, over the 800 limit, and is never shrunk), and TO THE GROUP CHAT and AND A SPARE KEY (4: a preposition or article is never split from its noun). LET GO is one red term (two red words in one phrase). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.
+92 phrases; 6 red words; 2 enlarged lines; captions on screen on 96.8% of frames (167 blank frames). Every caption word is one spoken word. Counts in digits (caption rule 7): 7 FRIENDS, 4 A.M. (points kept, as the lead asked), 2 PEOPLE, 3 MONTHS, 10 FRIENDS; 'one' stays a word everywhere (pronoun or idiom: ONE BY ONE, THE ONE WHO, ONE SENT A HEART). If the lead wants SEVEN / TWO / THREE spelled out, change work/captions_src.txt and rerun work/build.py; nothing else moves. Groups are 2-3 words except BRO (alone: BRO PARTY SATURDAY? measures 802 px, over the 800 limit, and is never shrunk), and TO THE GROUP CHAT and AND A SPARE KEY (4: a preposition or article is never split from its noun). LET GO is one red term (two red words in one phrase). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.
 
 ## Words checked but still uncertain
 
