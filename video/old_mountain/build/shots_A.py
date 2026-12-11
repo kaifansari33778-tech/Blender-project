@@ -45,6 +45,13 @@ OLD = _belled(MC.old_man)
 _layer_v = "bell1" + MC._deep_src(_belled) + MC._deep_src(_make_flared)    # the layers' figures go through these: their edits re-bake
 VIL = _belled(MC.villager)
 
+_TLX = [None]
+def tl_state(f):
+    """the beats' state at another frame (contacts are read from the roll channel one and two frames back)"""
+    if _TLX[0] is None:
+        import timeline as TLM_; _TLX[0] = TLM_.Timeline()
+    return _TLX[0].state(f)
+
 LF = (-.35, -.45, .82)          # the figures' key: a soft front fill (the sun behind gives the rim)
 
 # ====================================================================== beats helpers
@@ -184,7 +191,12 @@ class Shot:
         return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
                        repr(self.keep.get(nm)), repr(self.toe), _layer_v)
 
-def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0, blur=0.0):
+def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0, blur=0.0, sx=1.0, sy=1.0):
+    if sx != 1.0 or sy != 1.0:              # a screen-space squash (contact) about the moved `about`, then the usual turn and scale
+        img, (x0, y0) = item
+        ax, ay = about or (x0 + img.width() / 2, y0 + img.height() / 2)
+        c.save(); c.translate(ax + dx, ay + dy); c.scale(sx, sy); c.translate(-ax - dx, -ay - dy)
+        put(c, item, dx, dy, alpha, scale, about, rot, blur); c.restore(); return
     if blur < .3: return MC.put(c, item, dx, dy, alpha, scale, about, rot)
     img, (x0, y0) = item
     c.save()
@@ -194,12 +206,18 @@ def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0, blur
     c.drawImage(img, x0 + dx, y0 + dy, LIN, skia.Paint(Alphaf=alpha, ImageFilter=skia.ImageFilters.Blur(blur, blur)))
     c.restore()
 
-def frame(c, st, S, items, after=None):
-    """the finished bg under the beats' camera, then items [(layer, state, dict(dx, dy, alpha, scale, about, rot, blur))] in order"""
+def frame(c, st, S, items, after=None, pan=None):
+    """the finished bg under the beats' camera, then items [(layer, state, dict(dx, dy, alpha, scale, about, rot, blur, sx, sy))] in order.
+    pan=(dx, dy, s): the bg drawn scaled s about the frame centre and shifted (a camera that follows the action across the plate)"""
     with SL.camera(c, st):
         img, _ = S.bg()
-        c.drawImageRect(img, skia.Rect.MakeLTRB(-30, -50, W + 30, H + 50), LIN)
-        c.drawImage(img, 0, 0, LIN)
+        if pan:
+            pdx, pdy, ps = pan
+            w2, h2 = W * ps / 2, H * ps / 2
+            c.drawImageRect(img, skia.Rect.MakeLTRB(W / 2 - w2 + pdx, H / 2 - h2 + pdy, W / 2 + w2 + pdx, H / 2 + h2 + pdy), LIN)
+        else:
+            c.drawImageRect(img, skia.Rect.MakeLTRB(-30, -50, W + 30, H + 50), LIN)
+            c.drawImage(img, 0, 0, LIN)
         for it in items:
             nm, stt = it[0], it[1]; kw = it[2] if len(it) > 2 else {}
             put(c, S.layer(nm, stt), **kw)
@@ -257,6 +275,27 @@ def edge_tufts(p, n=70, seed=0, col="#5a7a3a", lit="#9ab85a", L=60):
         q.stroke([(x0, y0), (x0 + math.cos(an) * ln * .5 + r_.uniform(-6, 6), y0 + math.sin(an) * ln * .5), (x0 + math.cos(an) * ln, y0 + math.sin(an) * ln)],
                  r_.uniform(5, 9), 1.2, cc, taper=(0, .85))
     return q
+
+def grass_dent(p, grow=26, k=.62, col="#1a3018"):
+    """the grass pressed flat around a body that slapped down: a darker silhouette all round it (lead), under everything"""
+    a = cv2.dilate((p.a > .3).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * grow + 1, 2 * grow + 1))).astype(np.float32)
+    a = cv2.GaussianBlur(a, (0, 0), 7) * k
+    s = Plane(); s.rgb[:] = np.array(D.C(col), np.float32) * a[..., None]; s.a[:] = a; return s
+
+def flying_blades(step, n=30, seed=332):
+    """loose grass blades thrown up by the contact (332), seen from above: out from the body's edge, turning, on twos (step 0..5)"""
+    r_ = np.random.default_rng(seed); p = Plane()
+    hx, hy = TD["head"]
+    for i in range(n):
+        a0 = r_.uniform(0, 2 * math.pi); rx, ry = r_.uniform(300, 420), r_.uniform(420, 620)
+        bx, by = hx + rx * math.cos(a0), hy + 380 + ry * math.sin(a0)
+        if not (60 < bx < 1020 and 230 < by < 1270): continue
+        d = 22 + 34 * step; L_ = r_.uniform(30, 52) * (1 + .12 * step); an = r_.uniform(0, math.pi) + step * r_.uniform(.3, .7)
+        x, y = bx + d * math.cos(a0), by + d * math.sin(a0) - 10 * step
+        if step >= 4 and i % 2: continue
+        cc = mix("#5a7a3a", "#b4c872", r_.uniform(0, 1))
+        p.stroke([(x - L_ / 2 * math.cos(an), y - L_ / 2 * math.sin(an)), (x + L_ / 2 * math.cos(an), y + L_ / 2 * math.sin(an))], 7, 2, cc, taper=(0, .7))
+    return p
 
 def ground_shadow(p, dx=16, dy=22, blur=14, k=.55, col="#1c2a1c"):
     """a lying figure's shadow on the grass, from the plane's own alpha (offset away from the light): returns a Plane to put UNDER it"""
@@ -435,13 +474,32 @@ def roll_fg(stt):
 
 S3 = Shot(3, s3_bg, dict(old=s3_old, jupan=s3_jupan, stick=s3_stick, fg=roll_fg), s3_L, dict(old=(0,)), median=42, keep=dict(old=.55))
 
-def roll_items(st, S, path, roll, start, end, s0, s1, tilt=-6.0, bounce=0.0):
-    """the rolling body: drawing from the roll angle (on twos: 4 drawings), lying across the frame, moved down the fall line and growing"""
+def roll_items(st, S, path, roll, start, end, s0, s1, tilt=-6.0, bounce=0.0, f=None):
+    """the rolling body BIG (lead: 80-95 % of the width, face 20 %+): drawing from the roll angle (on twos: 4 drawings), lying across the
+    frame near the middle while the camera pans down the slope with him (roll_pan). A ground contact (the drawing changes) squashes
+    1.12 x .88 for 2 frames. start/end/s0/s1 are kept for the old calls; the size is now fixed."""
     k = int(((roll + 45) % 360) // 90)
     t = clamp01(path); te = 1 - (1 - t) ** 1.6
-    x = lerp(start[0], end[0], te); y = lerp(start[1], end[1], te) - bounce
-    sc = lerp(s0, s1, te)
-    return ("old", (k,), dict(dx=x - ROLL_C[0], dy=y - ROLL_C[1], rot=90 + tilt, scale=sc, about=ROLL_C))
+    x = lerp(468, 456, te); y = lerp(800, 840, te) - bounce
+    kw = dict(dx=x - ROLL_C[0], dy=y - ROLL_C[1], rot=90 + tilt, scale=1.18, about=ROLL_C)
+    if f is not None and roll_contact(f, k): kw.update(sx=1.12, sy=.88)
+    return ("old", (k,), kw)
+
+def roll_k(f):
+    try:
+        a = (tl_state(f).get("actors") or {}).get("old") or {}
+        return int((((float(a.get("roll", 0.0)) // 45) * 45 + 45) % 360) // 90)
+    except Exception: return None
+
+def roll_contact(f, k):
+    """the drawing changed this frame or the frame before: the body slaps the ground"""
+    k1, k2 = roll_k(f - 1), roll_k(f - 2)
+    return (k1 is not None and k1 != k) or (k1 is not None and k2 is not None and k2 != k1)
+
+def roll_pan(path):
+    """the camera following him down the slope: the plate slides up as he comes down (the slope line stays behind him)"""
+    te = 1 - (1 - clamp01(path)) ** 1.6
+    return (lerp(-30, 30, te), lerp(150, -150, te), 1.18)
 
 def shot3(c, f, st):
     path, roll = ch(st, "old", "path"), ch(st, "old", "roll")
@@ -450,12 +508,15 @@ def shot3(c, f, st):
     a = ch(st, "stick", "arc", 0.0)
     items.append(("stick", 0, dict(dx=lerp(330, 380, a), dy=lerp(160, 760, a) - 220 * math.sin(a * math.pi * 3) ** 2, rot=ch(st, "stick", "rot_add"),
                                    scale=lerp(.45, 1.0, a), about=(540, 400))))
-    items.append(roll_items(st, S3, path, roll, (580, 760), (520, 900), .7, 1.12))
+    items.append(roll_items(st, S3, path, roll, (580, 760), (520, 900), .7, 1.12, f=f))
     j = ch(st, "jupan", "path", 0.0); hop = ch(st, "jupan", "hop", 0.0)
     te = clamp01(j)
     items.append(("jupan", 0, dict(dx=lerp(260, 0, te), dy=lerp(-90, 60, te) - hop * 2.4, rot=ch(st, "jupan", "rot_add") * .25, scale=lerp(.45, 1.15, te), about=(300, 900))))
     items.append(("fg", 0))
-    frame(c, st, S3, items)
+    pan = roll_pan(path)
+    for it in items:
+        if it[0] in ("stick", "jupan"): it[2]["dy"] = it[2].get("dy", 0) + pan[1] * .6     # the props ride the plate
+    frame(c, st, S3, items, pan=pan)
     tag_folk(c, st, f)
 
 # ====================================================================== SHOT 4: FOOT_TOPDOWN (TOPDOWN_LOCK). He rolls in, slaps down flat.
@@ -466,12 +527,28 @@ def s4_bg(): return pass_r("p4", cam4, "afternoon_warm")["img"]
 def s4_L():
     L = dict(pass_r("p4", cam4, "afternoon_warm")["L"]); L["vig"] = .2; L["glow"] = [[900, 120, 900, [1, .85, .6], .25]]; return L
 
+def flat_legs(p, hx, hy, r, sole_y=1235, apart=.75, L=LF, rd=(.5, -1)):
+    """legs lying flat seen from straight above: straight, a little apart, the feet tipped up so the straw SOLES face the lens (lead)"""
+    col, shade = PAL["hanbok_white"], PAL["hanbok_shade"]
+    for sg in (-1, 1):
+        hip = (hx + sg * r * .48, hy + r * 3.6); ank = (hx + sg * r * apart, sole_y - r * .62)
+        sh = D.taper_poly([hip, ((hip[0] + ank[0]) / 2, (hip[1] + ank[1]) / 2), ank], r * 1.0, r * .62, taper=(0, 0))
+        m = MC.form(p, sh, col, light=L, shade=shade, core=.1, grad=.7, rim=RIM, rim_dir=rd, rim_px=6, ink=12, R=r * .5)
+        p.stroke([(ank[0] - r * .3, ank[1] - r * .02), (ank[0] + r * .3, ank[1] - r * .02)], r * .18, r * .18, mix(col, "#7a7a8a", .35), taper=(0, 0))
+        fx, fy = ank[0] + sg * r * .06, sole_y - r * .22             # the sole, toe end down the frame
+        sole = spline([(fx - r * .26, fy - r * .38), (fx + r * .26, fy - r * .38), (fx + r * .3, fy + r * .05), (fx + r * .2, fy + r * .36),
+                       (fx - r * .2, fy + r * .36), (fx - r * .3, fy + r * .05)], t=.4)
+        sm = MC.form(p, sole, PAL["sandal"], light=L, shade="#8a7040", core=.1, rim=RIM, rim_dir=rd, rim_px=4, ink=10, R=r * .2).full()
+        for j in range(-3, 4):                                          # the woven straw ridges across the sole
+            p.stroke([(fx - r * .28, fy + j * r * .1), (fx + r * .28, fy + j * r * .1)], 3, 3, "#8a6a3a", alpha=.65, clip=sm, taper=(0, 0))
+        p.stroke([(fx, fy - r * .36), (fx, fy + r * .34)], 3, 3, "#7a5a2a", alpha=.5, clip=sm, taper=(0, 0))
+
 def s4_flat(p, eyes, look=(0, 0)):
     hx, hy = TD["head"]; r = TD["head_r"]
-    td_legs(p, hx, hy, r, 1215, spread=.45)
+    flat_legs(p, hx, hy, r)
     OLD(p, hx, hy, r, yaw=0, pitch=0, spec=HSPEC(eyes=eyes, mouth="o" if eyes == "swirl" else "flat", lid=0.0, look=look), L=LF, rd=(.5, -1),
                cheeks="pink", clothes="outdoor", bottom=4.0, brows="lifted", sash_jupan=False,
-               arms=[dict(sh="left", hand=(hx - 340, hy + 260), hr=46, bend=.2), dict(sh="right", hand=(hx + 340, hy + 290), hr=46, bend=-.2)])
+               arms=[dict(sh="left", hand=(hx - 430, hy + 175), hr=46, bend=.04), dict(sh="right", hand=(hx + 430, hy + 195), hr=46, bend=-.04)])
 
 def s4_old(stt):
     mode, k = stt; p = Plane()
@@ -486,7 +563,7 @@ def s4_old(stt):
         s4_flat(p, "swirl")
     else:
         s4_flat(p, "half", look=(0, .7))
-    return [ground_shadow(p, 30, 38, 18, .72, "#16241a"), p, edge_tufts(p, 90, seed=4 + len(mode))]
+    return [grass_dent(p), ground_shadow(p, 30, 38, 18, .6, "#16241a"), p, edge_tufts(p, 90, seed=4 + len(mode))]
 def s4_jupan(stt):
     p = jupan_plane(TD["chest_prop"][0], TD["chest_prop"][1], 1080 * TD["prop_w"], 0); return [ground_shadow(p, 8, 12, 8, .5, "#4a4040"), p]
 def s4_stick(stt):
@@ -495,7 +572,9 @@ def s4_clack(stt):
     p = Plane(); x, y = TD["chest_prop"]
     MC.bead_clack(p, x - 140, y - 100, 34); MC.bead_clack(p, x + 150, y - 90, 30); return [p]
 
-S4 = Shot(4, s4_bg, dict(old=s4_old, jupan=s4_jupan, stick=s4_stick, clack=s4_clack), s4_L, dict(old=("swirl", 0), jupan=0), median=44, keep=dict(old=.55))
+def s4_blades(stt): return [flying_blades(stt)]
+
+S4 = Shot(4, s4_bg, dict(old=s4_old, jupan=s4_jupan, stick=s4_stick, clack=s4_clack, blades=s4_blades), s4_L, dict(old=("swirl", 0), jupan=0), median=44, keep=dict(old=.55))
 
 def shot4(c, f, st):
     items = [("stick", 0)]
@@ -516,6 +595,7 @@ def shot4(c, f, st):
     elif fall > 0:
         sc = lerp(1.9, 1.0, fall); x, y = TD["chest_prop"]
         items.append(("jupan", 0, dict(dy=lerp(-900, 0, fall), scale=sc, about=(x, y), blur=6 * (1 - fall), rot=lerp(-25, 0, fall))))
+    if 332 <= f < 344: items.append(("blades", (f - 332) // 2))                   # loose blades thrown up by the contact, on twos
     frame(c, st, S4, items)
 
 # ====================================================================== SHOT 5: FOOT_SIT. He sits up in the grass, the jupan in his lap.
@@ -534,10 +614,15 @@ def s5_jupan_fn(p):
     MC.jupan(p, 560, 1110, 380, 0, LF, (.5, -1), state=dict(years=0, months=0, second=0))
 def s5_old(stt):
     back, = stt; p = Plane(); hx, hy, r = FIG5
-    yaw = 118 if back else -30
-    OLD(p, hx, hy, r, yaw=yaw, pitch=-14 if back else 4, spec=HSPEC(eyes="half" if not back else "open", mouth="o" if not back else "flat", lid=0.0, look=(.4, -.3)),
-               L=LF, rd=s5_rd(), cheeks="pink", clothes="outdoor", bottom=U.chest_up(hy, r), grass=True, jupan=s5_jupan_fn, sash_jupan=False,
-               arms=[dict(sh="near", hand=(hx - 150, hy + 500), hr=46, bend=.1), dict(sh="far", hand=(hx + 170, hy + 500), hr=46, bend=-.1)])
+    if not back:                       # dazed, sitting up, hands down on the jupan in his lap
+        OLD(p, hx, hy, r, yaw=-30, pitch=4, spec=HSPEC(eyes="half", mouth="o", lid=0.0, look=(.4, -.3)),
+            L=LF, rd=s5_rd(), cheeks="pink", clothes="outdoor", bottom=U.chest_up(hy, r), grass=True, jupan=s5_jupan_fn, sash_jupan=False,
+            arms=[dict(sh="near", hand=(hx - 150, hy + 500), hr=46, bend=.1), dict(sh="far", hand=(hx + 170, hy + 500), hr=46, bend=-.1)])
+    else:                              # the swap (lead): arms crossed, the face still to camera (three-quarter), worried eyes glancing back
+        OLD(p, hx, hy, r, yaw=32, pitch=-4, spec=HSPEC(eyes="wide", mouth="frown", lid=0.0, look=(.55, -.2)),
+            L=LF, rd=s5_rd(), cheeks="pink", clothes="outdoor", bottom=U.chest_up(hy, r), grass=True, jupan=s5_jupan_fn, sash_jupan=False,
+            brows="sad",
+            arms=[dict(sh="near", hand=(hx + 130, hy + 330), hr=46, bend=.35), dict(sh="far", hand=(hx - 120, hy + 300), hr=46, bend=-.35)])
     return [p]
 def s5_fg(stt):
     p = Plane(); grass_fg(p, 1250, 1920, seed=5, dens=1.0); return [p]
@@ -545,10 +630,8 @@ def s5_fg(stt):
 S5 = Shot(5, s5_bg, dict(old=s5_old, fg=s5_fg), s5_L, dict(old=(False,)), median=42, keep=dict(old=.55))
 
 def shot5(c, f, st):
-    b = mix_of(st, "old", "sit_lookback_34R")
-    items = [("old", (False,), dict(alpha=1.0))]
-    if b > .01: items.append(("old", (True,), dict(alpha=clamp01(b))))
-    items.append(("fg", 0))
+    back = swap(st, "old", "sit_lookback_34R", 458, f)        # latched: one frame old, the next new (no dissolve)
+    items = [("old", (back,)), ("fg", 0)]
     frame(c, st, S5, items)
 
 # ====================================================================== SHOT 6: FACE_CLOSE. The cheek ovals drain on 'white'.
@@ -568,9 +651,7 @@ def s6_old(stt):
 S6 = Shot(6, s6_bg, dict(old=s6_old), s6_L, dict(old=(False,)), median=42, keep=dict(old=.55))
 
 def shot6(c, f, st):
-    b = clamp01(mix_of(st, "old", "close_white_34FR"))
-    items = [("old", (False,))]
-    if b > .01: items.append(("old", (True,), dict(alpha=b)))
+    items = [("old", (swap(st, "old", "close_white_34FR", 573, f),))]        # latched swap, no dissolve
     def after(c):
         k = light_ch(st, "cloud", 0.0)
         wash(c, (.62, .7, .86), .42 * k)
@@ -724,45 +805,114 @@ def shot40(c, f, st):
     if swap(st, "old", "roll_land_bounce", 3905, f):
         b = -ch(st, "old", "dy") + 1.5 * ch(st, "old", "bob")
         it = roll_items(st, S40, 1.0, 0, (580, 760), (520, 900), .7, 1.12, bounce=b)
+        if 3905 <= f < 3907: it[2].update(sx=1.12, sy=.88)                     # the landing contact
+        pan = roll_pan(1.0)
     else:
-        it = roll_items(st, S40, ch(st, "old", "path"), (ch(st, "old", "roll") // 45) * 45, (580, 760), (520, 900), .7, 1.12)
-    frame(c, st, S40, [it, ("fg", 0)])
+        it = roll_items(st, S40, ch(st, "old", "path"), (ch(st, "old", "roll") // 45) * 45, (580, 760), (520, 900), .7, 1.12, f=f)
+        pan = roll_pan(ch(st, "old", "path"))
+    frame(c, st, S40, [it, ("fg", 0)], pan=pan)
 
-# ====================================================================== SHOT 41: CLIMB_LOW. On all fours past the jige farmer.
+# ====================================================================== SHOT 41: CLIMB_LOW. On all fours up the slope past the jige farmer.
 def cam41(): return aimed(P_(33.0, .5, .45), P_(50.0, 0, 3.0), 1000.0)
-FIG41 = (460, 820, 120)
-FARM41 = (720, 480, 95)
+def bank_y(x): return 1262.0 - .3 * x          # the near slope's top edge: it rises to the TOP RIGHT (lead)
+FARM41 = (930, 600, 60)                          # small, kind, further up the slope, standing on it (feet on bank_y)
 
 def s41_bg(): return pass_r("p41", cam41, "morning_gold")["img"]
 def s41_L():
     L = dict(pass_r("p41", cam41, "morning_gold")["L"]); L["vig"] = .18
-    L["haze"] = list(L.get("haze", [])) + [[1260, 1920, [.18, .2, .2], .22]]; return L
-def s41_old(stt):
-    k, = stt; p = Plane(); hx, hy, r = FIG41
-    reach = (0, 1, 0, -1)[k]
-    OLD(p, hx, hy, r, yaw=-30, pitch=-24, spec=HSPEC(eyes="happy", mouth="laugh", lid=0.0), L=LF,
-               rd=rd_to((hx, hy), pass_r("p41", cam41, "morning_gold")["sun"]), cheeks="returned", health="strong", clothes="bed", stains=1,
-               bottom=2.9, brows="joy",
-               arms=[dict(sh="near", hand=(hx - 250 - 40 * reach, hy + 400 - 45 * reach), hr=46, bend=.25),
-                     dict(sh="far", hand=(hx + 240 + 40 * reach, hy + 415 + 30 * reach), hr=46, bend=-.25)])
+    L["haze"] = list(L.get("haze", [])) + [[1300, 1920, [.18, .2, .2], .18]]; return L
+def s41_rd(x, y): return rd_to((x, y), pass_r("p41", cam41, "morning_gold")["sun"])
+
+def s41_bank(stt):
+    """the near grass bank he climbs: its edge rises to the top right; painted base, a darkening toward the lens, mottle, blades on the edge"""
+    p = Plane(); r_ = np.random.default_rng(41)
+    edge = [(-60, bank_y(-60))] + [(x, bank_y(x) + 10 * math.sin(x * .013)) for x in np.linspace(0, W, 10)] + [(W + 60, bank_y(W + 60))]
+    m = p.flat(spline(edge + [(W + 60, H + 80), (-60, H + 80)], t=.3), "#6e8e58"); mf = m.full()
+    for k in range(8):
+        yk = 900 + 1100 * k / 8.0
+        p.multiply(poly([(-60, yk), (W + 60, yk - 320), (W + 60, H + 80), (-60, H + 80)]), (.93, .94, .96), alpha=.6, clip=mf, blur=50)
+    for i in range(50):
+        cx, cy = r_.uniform(-40, W + 40), r_.uniform(900, H)
+        p.flat(ellipse(cx, cy, r_.uniform(50, 140), r_.uniform(18, 45), rot=-17 + r_.uniform(-8, 8)),
+               mix("#6e8e58", "#a8c070" if r_.random() < .5 else "#3a5040", r_.uniform(.15, .35)), alpha=.8, clip=mf, blur=6)
+    for i in range(420):
+        x = r_.uniform(-40, W + 40); yb = bank_y(x) + r_.uniform(10, 900); L_ = r_.uniform(40, 120)
+        an = -math.pi / 2 + r_.uniform(-.45, .45)
+        p.stroke([(x, yb), (x + L_ * .3 * math.cos(an), yb - L_ * .55), (x + L_ * .45 * math.cos(an), yb - L_)], r_.uniform(5, 11), 1.3,
+                 mix("#6e8e58", "#b0c878" if r_.random() < .6 else "#34483a", r_.uniform(.2, .6)), taper=(0, .8))
     return [p]
+
+def crawl_leg(p, hip, knee, foot, r, rd, col=None, shade=None):
+    """one baji leg bent at the knee (thigh + shin as two tapered tubes) ending in a straw sandal"""
+    col = col or PAL["hanbok_white"]; shade = shade or PAL["hanbok_shade"]
+    for a_, b_, w0, w1 in ((hip, knee, r * 1.0, r * .8), (knee, foot, r * .8, r * .55)):
+        sh = D.taper_poly([a_, ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2), b_], w0, w1, taper=(0, 0))
+        MC.form(p, sh, col, light=LF, shade=shade, core=.1, grad=.7, rim=RIM, rim_dir=rd, rim_px=6, ink=12, R=r * .4)
+    MC.sandal(p, foot[0] + r * .1, foot[1] + r * .25, r * .75, toe=1, L=LF, rd=rd)
+
+def s41_old(stt):
+    """ON ALL FOURS facing up the slope (to the right): hands planted ahead on the grass, the near knee up, the far knee down, the face
+    three-quarter to camera, determined. Drawn from parts: the torso tipped along the slope, the head upright, sleeves to the hands."""
+    k, = stt; p = Plane(); r = 78
+    reach = (0, 1, 0, -1)[k]
+    hip = (330, 1000); sho = (585, 880)
+    rd = s41_rd(*sho)
+    hand_f = (690 + 30 * reach, bank_y(690 + 30 * reach) - 30)      # far hand (behind)
+    hand_n = (640 - 30 * reach, bank_y(640 - 30 * reach) - 22)      # near hand
+    knee_d = (250, bank_y(250) - 30); foot_d = (110, bank_y(110) - 18)
+    knee_u = (470, 960 - 20 * reach); foot_u = (455, bank_y(455) - 22)
+    # far side: far leg (knee down) and far arm, behind the torso
+    crawl_leg(p, (hip[0] + 10, hip[1] - 8), knee_d, foot_d, r, rd, col=mix(PAL["hanbok_white"], "#9aa0b0", .25))
+    MC.sleeve(p, (sho[0] + 30, sho[1] - 10), hand_f, LF, rd, r * .4, col=mix(PAL["hanbok_white"], "#9aa0b0", .25), shade=PAL["hanbok_shade"], bend=-.12)
+    # the torso: a bean along the hip -> shoulder line
+    ax, ay = sho[0] - hip[0], sho[1] - hip[1]; Ln = math.hypot(ax, ay); ux, uy = ax / Ln, ay / Ln; nx, ny = -uy, ux
+    pts = []
+    for tt, hw in ((-.12, .95), (.2, 1.25), (.55, 1.3), (.9, 1.15), (1.1, .8)):
+        cx, cy = hip[0] + ax * tt, hip[1] + ay * tt
+        pts.append((cx + nx * hw * r, cy + ny * hw * r))
+    back = [(hip[0] + ax * tt - nx * hw * r, hip[1] + ay * tt - ny * hw * r) for tt, hw in ((1.1, .75), (.9, 1.0), (.55, 1.05), (.2, 1.1), (-.12, .9))]
+    body = spline(pts + back, t=.5)
+    bm = MC.form(p, body, PAL["hanbok_white"], light=LF, shade=PAL["hanbok_shade"], core=.1, grad=.8, rim=RIM, rim_dir=rd, rim_px=10, ink=13, R=r * 1.2).full()
+    p.stroke([(sho[0] - 40, sho[1] - 50), (hip[0] + 60, hip[1] - 30)], 5, 3, mix(PAL["hanbok_shade"], "#5a5a6a", .3), alpha=.5, clip=bm, taper=(.2, .4))
+    for sx_, sy_ in ((420, 960), (500, 930)):                             # grass stains from the rolling
+        p.flat(ellipse(sx_, sy_, 22, 12, rot=-20), "#7a9a50", alpha=.55, clip=bm, blur=3)
+    # near leg (knee up) and near arm in front
+    crawl_leg(p, (hip[0] + 30, hip[1] + 20), knee_u, foot_u, r, rd)
+    # the head: upright, forward of the shoulders, three-quarter to camera, determined
+    hx, hy = sho[0] + 95, sho[1] - 95
+    MC.old_head(p, hx, hy, r, 34, -6, HSPEC(eyes="open", mouth="grit", lid=.15, look=(.5, -.1)), LF, rd, cheeks="returned", health="strong",
+                brows="angry")
+    MC.sleeve(p, (sho[0] - 10, sho[1] + 20), hand_n, LF, rd, r * .42, col=PAL["hanbok_white"], shade=PAL["hanbok_shade"], bend=.15)
+    return [p]
+
 def s41_farmer(stt):
+    """small and kind (lead decision 5), now with legs: baji trousers, wrapped calves, straw sandals, standing on the slope"""
     turned, = stt; p = Plane(); hx, hy, r = FARM41
     VIL("jige_farmer", p, hx, hy, r, yaw=150 if not turned else -40, pitch=-8,
-                spec=HSPEC(eyes="wide" if turned else "open", mouth="o" if turned else "flat", brows="raised", lid=0.0), L=LF,
-                rd=rd_to((hx, hy), pass_r("p41", cam41, "morning_gold")["sun"]), bottom=U.chest_up(hy, r))
+        spec=HSPEC(eyes="wide" if turned else "open", mouth="o" if turned else "smile", brows="raised", lid=0.0), L=LF,
+        rd=s41_rd(hx, hy), bottom=4.0, legs="stand", ground=bank_y(hx) + 6)
     return [p]
-def s41_fg(stt):
-    p = Plane(); grass_fg(p, 1270, 1920, seed=41, col="#6a7c52", lit="#a8b070", dens=.6); return [p]
 
-S41 = Shot(41, s41_bg, dict(old=s41_old, farmer=s41_farmer, fg=s41_fg), s41_L, dict(old=(0,), farmer=(False,)), median=44, keep=dict(old=.55, farmer=.5))
+def s41_fg(stt):
+    """a few near blades in front along the bottom (the band's field)"""
+    p = Plane(); r_ = np.random.default_rng(141)
+    for i in range(160):
+        x = r_.uniform(-40, W + 40); yb = r_.uniform(1500, 1960); L_ = r_.uniform(80, 180); an = -math.pi / 2 + r_.uniform(-.5, .5)
+        p.stroke([(x, yb), (x + L_ * .3 * math.cos(an), yb - L_ * .55), (x + L_ * .45 * math.cos(an), yb - L_)], r_.uniform(8, 14), 1.5,
+                 mix("#56744a", "#a8c070" if r_.random() < .5 else "#2e4030", r_.uniform(.2, .6)), taper=(0, .8))
+    return [p]
+
+S41 = Shot(41, s41_bg, dict(bank=s41_bank, old=s41_old, farmer=s41_farmer, fg=s41_fg), s41_L, dict(old=(0,), farmer=(False,)), median=44,
+           keep=dict(old=.55, farmer=.5))
 
 def shot41(c, f, st):
     turned = swap(st, "jige_farmer", "turn_watch_34FR", 3980, f)
     path = ch(st, "old", "path")
     k = int(path * 16) % 4
-    items = [("farmer", (turned,), dict(scale=pop(st, "jige_farmer"), about=(FARM41[0], FARM41[1] + 300))),
-             ("old", (k,), dict(dx=lerp(40, -60, path), dy=lerp(40, -20, path) - 10 * abs(math.sin(path * 8 * math.pi)), scale=lerp(.96, 1.04, path), about=(460, 1000))),
+    dx = lerp(-70, 60, path)                                     # he climbs up the slope line: dy follows the bank's rise
+    items = [("bank", 0),
+             ("farmer", (turned,), dict(scale=pop(st, "jige_farmer"), about=(FARM41[0], bank_y(FARM41[0])))),
+             ("old", (k,), dict(dx=dx, dy=-.3 * dx - 6 * abs(math.sin(path * 8 * math.pi)), scale=.74, about=(400, bank_y(400)))),
              ("fg", 0)]
     frame(c, st, S41, items)
 
@@ -828,10 +978,10 @@ def shot60(c, f, st):
     yrs = 2 + round(b * 4) / 4.0
     ly = -60 * lift
     x, y, w = JUP60
-    hx = x - w * .32 + w * .1 * b
+    hx, hy_ = jup_push(x, y, w, yrs, hr=48)                 # the thumb under the bead it pushes up to the beam (the redrawn jupan)
     items = [("old", 0, dict(dy=ch(st, "old", "dy"))),
              ("jupan", (yrs,), dict(dy=ly + ch(st, "old", "dy") * .5)),
-             ("hand", (int(hx), int(y + 40)), dict(dy=ly - 30 * b))]
+             ("hand", (int(hx), int(hy_)), dict(dy=ly))]
     def after(c):
         s = pass_r("p60", cam1, "sunrise", cairn=True)["sun"]
         glow_add(c, s[0], s[1], 600, (1, .8, .52), .18 * light_ch(st, "warm", 0.0))

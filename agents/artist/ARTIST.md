@@ -1814,3 +1814,15 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
   band first (`shade = (y0, y1, rgb, k, desat)`) fixed the hue, but a band-only stripe read as a blue bar across the picture; running it
   from y ~1050 to the frame bottom reads as the lower frame in shadow. The shot's own grade fit then lifted the field again (it re-centres
   the median): give such a shot a set grade (`fixed=`) and re-measure the field, not just the stills.
+- **(old_mountain A, lead review) NEVER dissolve between two poses.** Shot 5 drew both drawings with the beats' blend as opacity: two
+  ghosted bodies on f456-460 (hard fail). Every drawing change is a latched swap (`swap()`), one frame old, the next new; the beats'
+  eased blend may only drive positions, never opacity. A ghost scan (every frame: a pose layer at 30-70 % or drawn in two states) is
+  now in work/A/sheet_A.py. And a swap must keep the face to camera (three-quarter at most): no blank back of the head.
+- **A body lying flat seen from above: straight legs, soles to the lens, arms out flat, a darker pressed-grass dent all round.**
+  Bent splayed knees read as a squat, whatever the shadow says.
+- **A rolling hero must fill the frame (80-95 % of the width, face 20 %+)** with the camera panning with him (the plate slides), plus a
+  1.12 x .88 squash for 2 frames on each contact. Check the head end is inside the frame at the push-in's largest scale.
+- **"On all fours" needs a slope and parts:** draw the bank (its edge rising to the top right), the torso along it, hands planted ahead
+  on the edge, one knee up, the head upright and three-quarter to camera. An upright chest-up figure with hands down reads as sitting
+  behind a ledge. A background figure needs legs and must be clearly smaller and further up.
+- (old_mountain C, shot 50) A red word over a lit room needs a dark cool field, but darkening the whole grade (fixed gamma) crushes the near floor into one flat black region and fails the flat gate. Darken the field with the shade band; then keep the near floor alive with a low cool glow pool placed right in the crushed corner (here (200,1880) r620 k .4). Measure the field and the gate together after each change: fixing one moved the other twice.

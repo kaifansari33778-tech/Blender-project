@@ -958,11 +958,12 @@ def s50_build(door_k=1.0):
         jup(p, cx + 20, cy - 10, 260, -18, s, state=MC.jupan_state(2, 10, 0))
     under = bed_floor(s, None)                     # the yo and begae under him; the quilt over his body
     po, _ = fig(old); pt, _ = fig(top)
-    d = assemble(s, [under, po], top=[bed, pt], extra_glow=[(260, 1780, 620, "#5a6c94", .35, 1.4)])   # the cool door light on the near floor
-    d["shade"] = (1130, 2000, (.14, .18, .42), .88, .9)                   # DARK COOL field for the red CRUSH (the quilt desaturated in it)
+    d = assemble(s, [under, po], top=[bed, pt], extra_glow=[(200, 1880, 620, "#5a6c94", .4, 1.4)])   # the cool door light on the near floor
+    d["shade"] = (1040, 2000, (.13, .17, .42), .9, .9)                   # DARK COOL field for the red CRUSH (the quilt desaturated in it)
     return d
 
-B50 = CU.ShotBake("s50", {"d%d" % i: (lambda i=i: s50_build(1 - i / 3.0)) for i in range(4)}, ref="d0", median=30.0)
+B50 = CU.ShotBake("s50", {"d%d" % i: (lambda i=i: s50_build(1 - i / 3.0)) for i in range(4)}, ref="d0", median=30.0,
+                  fixed=(.05, .8))     # a set grade: the fit lifted the band field under CRUSH
 
 def shot50(c, f, st):
     v = lightv(st, "dark", -1.0)

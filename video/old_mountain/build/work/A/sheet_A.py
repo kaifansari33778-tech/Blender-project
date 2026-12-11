@@ -39,7 +39,34 @@ def read_all(path):
 
 def main():
     tl = TLM.Timeline(); sw = swaps()
-    import doodle                                         # the sheet's labels use the kit's font folder (doodle.FONTS), as the frames do
+    import doodle                                         # the ghost scan (lead): run every A shot function on every frame with frame() replaced by a recorder; a frame that draws one layer in
+    # two states, or any pose layer at 30-70 % opacity, is a dissolve between poses
+    import skia, shots_A as SA
+    rec = []
+    real = SA.frame
+    SA.frame = lambda c, st, S, items, after=None, pan=None: rec.append(list(items))
+    cv = skia.Surface(SA.W, SA.H).getCanvas()
+    ghosts = []
+    try:
+        for s in tl.shots:
+            try: sid = int(s.id)
+            except (TypeError, ValueError): continue
+            if sid not in SHOTS: continue
+            for f in range(s.f0, s.f1):
+                rec.clear(); SA.SHOTS[sid](cv, f, tl.state(f))
+                for items in rec:
+                    seen = {}
+                    for it in items:
+                        nm, stt = it[0], it[1]; kw = it[2] if len(it) > 2 else {}
+                        if nm in ("fg", "blades", "clack", "bank", "grass"): continue
+                        a = float(kw.get("alpha", 1.0))
+                        if .3 <= a <= .7: ghosts.append((sid, f, nm, round(a, 2)))
+                        seen.setdefault(nm, set()).add(repr(stt))
+                    for nm, ss in seen.items():
+                        if len(ss) > 1 and nm in ("old",): ghosts.append((sid, f, nm, "two states"))
+    finally:
+        SA.frame = real
+    # the sheet's labels use the kit's font folder (doodle.FONTS), as the frames do
     font = ImageFont.truetype(os.path.join(doodle.FONTS, "arialbd.ttf"), 22)
     tiles, rows, blackrows, missing = [], [], [], []
     for s in tl.shots:
@@ -76,6 +103,7 @@ def main():
              "tiles: first+3, middle, last-3 and every swap frame.  PASS %d / %d  (luma p0.5 <= 13, darkest 2%% each < 20, tint <= 6, flat gate < 4%%)" % (npass, len(rows)),
              "black-rows scan (every frame, edge rows/cols max < 10): %s" % ("CLEAN" if not blackrows else "%d frames: %s" % (len(blackrows), blackrows[:20])),
              "pop scan (A->B->A within 3 f): %s" % ("CLEAN" if not pops else pops[:12]),
+             "ghost scan (every frame: a pose layer at 30-70 %% opacity or drawn in two states): %s" % ("CLEAN" if not ghosts else "%d: %s" % (len(ghosts), ghosts[:8])),
              "missing parts: %s" % (missing or "none")]
     for i, t in enumerate(lines): d.text((20, 20 + i * 40), t, fill=(235, 235, 235), font=font)
     for k, (sid, f, rgb, bl, fg, ok) in enumerate(tiles):
