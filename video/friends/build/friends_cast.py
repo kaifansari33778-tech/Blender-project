@@ -298,7 +298,8 @@ def draw_face(pl, hx, hy, r, yaw, pitch, spec, ink, skin=SKIN):
         x, y, z = on_ball(hx, hy, r, sg * ex_lon, e_lat, yaw, pitch)
         if z < .12 or mood in ("none", "swirl"): continue
         sq = max(.25, z)
-        rx, ry = r * .115 * sq ** .8, r * .16
+        ek = spec.get("eye_k", 1.0)
+        rx, ry = r * .115 * sq ** .8 * ek, r * .16 * ek
         if mood in ("closed", "happy", "squint"):
             bend = -1 if mood == "happy" else (1 if mood == "closed" else 0)
             pts = [(x - rx * 1.2, y + bend * ry * .25), (x, y - bend * ry * .35), (x + rx * 1.2, y + bend * ry * .25)]
