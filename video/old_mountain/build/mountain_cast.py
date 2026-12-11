@@ -294,7 +294,7 @@ def draw_face(pl, hx, hy, r, yaw, pitch, spec, ink, skin=SKIN):
     detailed = r >= 60 and mood not in ("closed", "happy", "squint")
     for sg in (-1, 1):
         x, y, z = on_ball(hx, hy, r, sg * ex_lon, e_lat, yaw, pitch)
-        if z < .12: continue
+        if z < .12 or mood in ("none", "swirl"): continue
         sq = max(.25, z)
         rx, ry = r * .115 * sq ** .8, r * .16
         if mood in ("closed", "happy", "squint"):
@@ -346,6 +346,9 @@ def draw_face(pl, hx, hy, r, yaw, pitch, spec, ink, skin=SKIN):
             pl.flat(pe, "#5a2a30", clip=hm); pl.ink(pe, lw * .9, INK)
             for sg2 in (-1, 1):
                 pl.stroke([(mx + sg2 * w * .42, my - r * .02), (mx + sg2 * w * .58, my)], lw * .6, lw * .3, INK, alpha=.8, clip=hm, taper=(.1, .5))
+        elif mt == "hum":   # a small content hum: a little round o
+            pe = ellipse(mx, my, w * .22, r * .045)
+            pl.flat(pe, "#5a2a30", clip=hm); pl.ink(pe, lw * .8, INK)
         elif mt == "frown":
             pl.stroke([(mx - w * .8, my + r * .03), (mx, my - r * .02), (mx + w * .8, my + r * .03)], lw, lw, INK, clip=hm, taper=(.25, .25))
         elif mt in ("open", "talk", "laugh", "o", "grit"):
@@ -1107,7 +1110,7 @@ MODERN = ("diag_man", "diag_woman", "layoff_woman", "customer")
 
 # ====================================================================== the jupan (running device): bead states, set by the shot list
 JUPAN_RODS = 12                                             # beads per rod: YEARS rod (big, dark) and MONTHS rod (small, light)
-JUPAN_FALLBACK = False                                      # A sets True if the 270x480 test fails (lead decision 9)
+JUPAN_FALLBACK = True                                       # A sets True if the 270x480 test fails (lead decision 9)
 def jupan_state(years=3, months=0, second=0):
     """beads counted UP: years 0..12 on the years rod, months 0..12 on the months rod, second = beads up on the SECOND jupan (montage)"""
     assert 0 <= years <= JUPAN_RODS and 0 <= months <= JUPAN_RODS and 0 <= second <= JUPAN_RODS
@@ -1130,15 +1133,14 @@ ROOM_TOD = ("day_grey", "night_lamp", "dim_grey", "cycle", "boy_day", "tier1", "
 
 
 # ============================================================================================================================
-# ====================================================================== THE CAST (Artist A builds from here)
 # ============================================================================================================================
-# ====================================================================== THE DOG CAST (Artist A builds from here)
+# ====================================================================== THE CAST (Artist A, 2026-12-11)
 # ============================================================================================================================
 ball_head = head
 
 def HSPEC(**kw):
-    """a face spec for the ball heads (draw_face): eyes open|half|closed|happy|squint|wide, lid, brows calm|angry|sad|up|raised|smug|
-    skeptic|none, brow_w (x thickness), brow_col, mouth smile|smirk|flat|frown|open|talk|laugh|o|grit|purse, look (x, y), marks"""
+    """a face spec for the ball heads (draw_face): eyes open|half|closed|happy|squint|wide|swirl|none, lid, brows calm|angry|sad|up|raised|
+    smug|skeptic|none, brow_w (x thickness), brow_col, mouth smile|smirk|flat|frown|open|talk|laugh|o|grit|purse|hum, look (x, y), marks"""
     s = dict(eyes="open", iris="#4a3022", lid=.1, brows="calm", mouth="smile", look=(0, 0), eye_lon=27, eye_lat=-2)
     s.update(kw); return s
 
@@ -1149,31 +1151,1642 @@ def ball(p, x, y, hr, L, rd=None, ink=12, rim=RIM, col=None):
     form(p, ellipse(x, y, hr, hr * .97), col or SKIN, light=L, shade=SKIN_SH, core=.2, grad=.7, bounce="#dcb49a", bounce_k=.4, rim=rim,
          rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
 
+def swirl_eyes(p, hx, hy, r, yaw, pitch, spec, ink=12):
+    """dazed: a spiral in each eye place (the hook's landing)"""
+    hm = rast(ellipse(hx, hy, r * .98, r * .98)).full()
+    for sg in (-1, 1):
+        x, y, z = on_ball(hx, hy, r, sg * spec.get("eye_lon", 27), spec.get("eye_lat", -2), yaw, pitch)
+        if z < .15: continue
+        pts = [(x + math.cos(t) * r * .016 * t * max(.4, z), y + math.sin(t) * r * .016 * t) for t in np.linspace(0, 4.4 * math.pi, 40)]
+        p.stroke(pts, max(3, r * .035), max(3, r * .035), INK, clip=hm, taper=(.1, .2))
 
 
+# ====================================================================== bodies (the fish/dog torso and sleeve, kept on-model)
+def torso(p, hx, hy, r, yaw, L, rd, col, shade, ink=13, bottom=6.5, w=1.0, lean=0.0, rim=RIM, R=None, bounce="#5a6a7a", shrug=0.0,
+          hunch=0.0, top_k=.72):
+    """the pear torso under a head at yaw; bottom in head radii (chest-up: shotutil.chest_up). Returns (full mask, path, info)."""
+    a = math.radians(yaw)
+    pts_l, pts_r = [], []
+    top = hy + r * (top_k - .32 * shrug)
+    D_ = (0.0, .22, .5, .85, 1.3, 2.2, 3.4, 4.4, 5.4, 9.0)
+    HW = (.5, .8, 1.1, 1.27, 1.28, 1.16, .98, .92, .98, 1.02)
+    span = (hy + r * bottom - top) / r
+    for t in np.linspace(0, 1, 28):
+        y = top + (hy + r * bottom - top) * t
+        dd = t * span
+        wf = r * w * float(np.interp(dd, D_, HW)) * (1 + .1 * shrug * max(0.0, 1 - dd / 2.5))
+        wd = wf * .82
+        hw = math.sqrt((wf * math.cos(a)) ** 2 + (wd * math.sin(a)) ** 2)
+        off = -math.sin(a) * r * .22 * min(1, dd / 1.2) + lean * t + hunch * r * max(0.0, 1 - dd / 2.2) * math.copysign(1, math.sin(a) if abs(math.sin(a)) > .05 else 1)
+        pts_l.append((hx + off - hw, y)); pts_r.append((hx + off + hw, y))
+    shp = spline([(hx - math.sin(a) * r * .1, top - r * .06)] + pts_r + pts_l[::-1], t=.6)
+    m = form(p, shp, col, light=L, shade=shade, core=.1, grad=.8, bounce=bounce, bounce_k=.3, rim=rim, rim_dir=rd, rim_px=12,
+             ink=ink, ao=.5, ao_r=24, R=R or r * 1.6)
+    i_sh = int(np.argmin([abs(pp[1] - (top + r * .85)) for pp in pts_l]))
+    return m.full(), shp, dict(sh_l=pts_l[i_sh], sh_r=pts_r[i_sh], fx=hx + math.sin(a) * r * .33, a=a, top=top, pts_l=pts_l, pts_r=pts_r)
 
-def _todo(name):
-    raise NotImplementedError("mountain_cast.%s: Artist A has not delivered it yet (CAST_READY = False)" % name)
+def coat_falloff(p, bm, hx, hy, r, L, bottom=6.5, k=.35):
+    """a garment is not flat: darker downward and away from the light, a warm lift on the lit shoulder"""
+    yy = np.linspace(0, 1, H, dtype=np.float32)[:, None]
+    t = np.clip((yy * H - hy - r * 1.5) / (r * max(.5, bottom - 1.5)), 0, 1)
+    p.multiply(Mask((bm * t * k).astype(np.float32), 0, 0), (.62, .58, .7))
+    p.add(ellipse(hx + (r * .7 if L[0] > 0 else -r * .7), hy + r * 1.5, r * .9, r * .55), (.22, .14, .05), alpha=.5, blur=r * .3, clip=bm)
+
+def sleeve(p, sh, hand, L, rd, hr, ink=13, w=None, bend=.18, col="#f1ece2", shade="#b9b4b8", rim=RIM, hold=None, hand_under=None,
+           wide=1.0, mouth=True, skin=SKIN, glove=None, stain=0.0, seed=0):
+    """a hanbok sleeve as ONE tube from the shoulder, widening to the wrist (wide x: the curved jeogori sleeve), a dark sleeve mouth and the
+    round ball hand (no digits). hold(p, hand): a prop drawn after the ball so it sinks into the grip; hand_under(p, hand) before the ball."""
+    sh, hand = np.array(sh, float), np.array(hand, float)
+    d = hand - sh; Ln = np.linalg.norm(d); nrm = np.array([-d[1], d[0]]) / (Ln + 1e-9)
+    el = sh + d * .5 + nrm * Ln * bend
+    w = w or hr * 1.0
+    sp = D.sample_spline([tuple(sh), tuple(el), tuple(hand)], 30)
+    end = max(.3, 1 - (hr * .8) / max(Ln, 1))
+    k = max(3, int(len(sp) * end))
+    cp = [(x, y) for x, y, _, _ in sp[:k]]
+    sl = D.path_union(D.taper_poly(cp, w * 2.0, w * 2.0 * wide, taper=(0, 0)), ellipse(cp[0][0] + (cp[1][0] - cp[0][0]) * .6, cp[0][1] + w * .45, w * 1.02, w * 1.02))
+    sm = form(p, sl, col, light=L, shade=shade, core=.12, grad=.75, rim=rim, rim_dir=rd, rim_px=7, ink=ink, R=w, bounce="#8a96b0", bounce_k=.25)
+    smf = sm.full()
+    # cloth: two pull folds along the sleeve and a hang fold under it (white on white needs them)
+    for j, t0 in enumerate((.35, .62)):
+        x, y, tx, ty = sp[int(k * t0)]; nx, ny = -ty, tx
+        p.stroke([(x + nx * w * .7, y + ny * w * .7), (x + tx * w * .5 - nx * w * .1, y + ty * w * .5 - ny * w * .1)], ink * .45, 1, mix(shade, "#3a3040", .3),
+                 alpha=.65, clip=smf, taper=(.1, .7))
+    if stain > 0:
+        r_ = np.random.default_rng(seed + 7)
+        for _ in range(int(2 * stain)):
+            x, y, _, _ = sp[int(k * r_.uniform(.3, .9))]
+            p.multiply(ellipse(x + r_.uniform(-w, w) * .5, y, w * r_.uniform(.5, .9), w * r_.uniform(.25, .45), rot=r_.uniform(0, 180)), PAL["grass_stain"], alpha=.75, blur=2, clip=smf)
+    x, y, tx, ty = sp[k - 1]; nx, ny = -ty, tx
+    if mouth:
+        p.flat(ellipse(x + tx * w * .05, y + ty * w * .05, w * .85 * wide, w * .34, rot=math.degrees(math.atan2(ny, nx))), "#1a1014", alpha=.6, clip=None)
+    if hand_under: hand_under(p, tuple(hand))
+    bl = ellipse(hand[0], hand[1], hr, hr * .97)
+    if glove:
+        form(p, bl, glove, light=L, shade=mix(glove, "#000000", .45), core=.15, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
+    else:
+        form(p, bl, skin, light=L, shade=SKIN_SH, core=.2, grad=.7, bounce="#dcb49a", bounce_k=.4, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .9, R=hr)
+    if hold: hold(p, tuple(hand))
+    return dict(el=tuple(el), hand=tuple(hand), path=[(q_[0], q_[1]) for q_ in sp], hr=hr)
+
+def _anchors(hx, hy, r, yaw, shrug=0.0):
+    a = math.radians(yaw); cb = math.cos(a); s = math.sin(a)
+    shy = hy + r * (1.35 - .35 * shrug)
+    sg = math.copysign(1, s) if abs(s) > .02 else 1
+    return dict(near=(hx + sg * r * 1.05 * max(.35, abs(cb)) + s * r * .1, shy), far=(hx - sg * r * 1.05 * max(.35, abs(cb)) - s * r * .35, shy),
+                left=(hx - r * 1.12 * max(.4, abs(cb)) - s * r * .2, shy), right=(hx + r * 1.12 * max(.4, abs(cb)) - s * r * .2, shy))
+
+def _yx(hx, r, yaw, u):
+    """screen x of a body-front point u (head radii, + = the figure's left = screen right at yaw 0) at a yaw"""
+    a = math.radians(yaw); return hx + u * r * math.cos(a) + math.sin(a) * r * .55
+
+
+# ====================================================================== hanbok pieces (jeogori collar, goreum ribbon, folds, stains, chima)
+def jeogori(p, bm, hx, hy, r, yaw, L, rd, col, ink=12, rim=RIM, collar=None, ribbon=None, hem=None, women=False, back=False, seed=0):
+    """the jeogori's front: the git collar band crossing from the figure's right shoulder to the left chest with its white dongjeong strip,
+    the goreum ribbon tied at the crossing (two long ends hanging), fold shadows. hem: y (head radii) of a women's short jeogori hem."""
+    a = math.radians(yaw); cb = math.cos(a)
+    collar = collar or mix(col, "#2a2230", .22); ribbon = ribbon or collar
+    if back or cb < -.15: return
+    def X(u): return _yx(hx, r, yaw, u)
+    y0 = hy + r * .78
+    tip = (X(.42), hy + r * (2.0 if women else 2.35))
+    # the far lapel (under): from the figure's left neck down to the centre
+    lap2 = [(X(.3), y0 + r * .02), (X(.05), hy + r * 1.55), (X(-.05), hy + r * 1.62), (X(.18), y0)]
+    p.flat(spline(lap2, t=.4), mix(col, "#000000", .25), clip=bm)
+    band = spline([(X(-.42), y0 - r * .02), (X(-.22), y0 - r * .06), tip, (X(.36), tip[1] + r * .2), (X(-.36), y0 + r * .2)], t=.35)
+    form(p, band, collar, light=L, shade=_sh(collar, .35), core=.1, grad=.6, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .6, R=r * .12, clip=bm)
+    # the white dongjeong strip along the upper edge of the band
+    p.stroke([(X(-.4), y0 + r * .02), (X(-.05), y0 + r * .5), (tip[0] - r * .08 * cb, tip[1] - r * .1)], r * .09, r * .07, "#faf8f2", clip=bm, taper=(0, .3))
+    p.stroke([(X(-.4), y0 + r * .02), (X(-.05), y0 + r * .5), (tip[0] - r * .08 * cb, tip[1] - r * .1)], r * .015, r * .012, INK_W, alpha=.5, clip=bm, taper=(0, .3))
+    # goreum: a small loop and two long ends
+    kx, ky = tip[0] + r * .02, tip[1] + r * .1
+    for (dx1, dy1, wd, ln) in ((.06, .8, .27, 1.0), (.36, .66, .24, .9)):
+        e = [(kx, ky), (kx + r * dx1 * .5 * cb, ky + r * dy1 * .5), (kx + r * dx1 * cb, ky + r * dy1 * ln)]
+        p.stroke(e, r * wd * 1.15, r * wd * .9, _sh(ribbon, .35), clip=bm, taper=(0, .15))
+        p.stroke(e, r * wd, r * wd * .8, ribbon, clip=bm, taper=(0, .15))
+    lp = D.path_union(ellipse(kx + r * .16 * cb, ky - r * .04, r * .2, r * .12, rot=-25), ellipse(kx - r * .1 * cb, ky - r * .02, r * .14, r * .1, rot=20))
+    form(p, lp, ribbon, light=L, shade=_sh(ribbon, .4), core=.15, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .5, R=r * .1)
+    p.flat(ellipse(kx, ky, r * .07, r * .06), _sh(ribbon, .3))
+    # pull folds from the arms and a roll under the chest
+    for (u0, v0, u1, v1) in ((-.95, 1.6, -.45, 2.2), (.95, 1.7, .5, 2.4), (-.75, 2.6, -.2, 2.9), (.85, 2.9, .45, 3.3)):
+        p.stroke([(X(u0), hy + r * v0), (X((u0 + u1) / 2) + r * .05, hy + r * (v0 + v1) / 2 + r * .05), (X(u1), hy + r * v1)], r * .055, r * .01,
+                 mix(col, "#2a2040", .45), alpha=.55, clip=bm, taper=(.1, .8))
+        p.stroke([(X(u0) + r * .03, hy + r * v0 - r * .04), (X(u1) + r * .03, hy + r * v1 - r * .04)], r * .03, r * .005, mix(col, "#fff4dc", .5),
+                 alpha=.45, clip=bm, taper=(.1, .8))
+    if hem is not None:   # women's short jeogori: its hem across the chest, the chima under it
+        yh = hy + r * hem
+        p.multiply(poly([(hx - r * 3, yh), (hx + r * 3, yh - r * .1), (hx + r * 3, yh + r * .25), (hx - r * 3, yh + r * .35)]), (.7, .66, .76), alpha=.6, blur=r * .05, clip=bm)
+
+def stains(p, bm, hx, hy, r, n, seed=0, bottom=6.5):
+    """grass stains on white cotton (n 0..STAINS_MAX): smears and streaks that grow with each roll"""
+    if n <= 0: return
+    r_ = np.random.default_rng(seed + 31)
+    k = {1: 2, 2: 5, 3: 11}.get(int(n), 11)
+    for i in range(k):
+        x = hx + r_.uniform(-1.1, 1.1) * r; y = hy + r * r_.uniform(1.4, min(bottom, 5.0))
+        ln = r * r_.uniform(.35, .9); an = r_.uniform(-.5, .5)
+        pts = [(x - ln * math.cos(an), y - ln * math.sin(an) * .4), (x, y + r * .04), (x + ln * math.cos(an), y + ln * math.sin(an) * .4)]
+        p.stroke(pts, r * r_.uniform(.1, .2), r * .04, PAL["grass_stain"], alpha=.62, clip=bm, taper=(.3, .5), blur=1.5)
+        p.stroke(pts[:2], r * .05, r * .02, mix(PAL["grass_stain"], "#2a3a1a", .4), alpha=.45, clip=bm, taper=(.3, .6))
+
+def bottari_back(p, hx, hy, r, yaw, L, rd, ink=12, rim=RIM, side=1):
+    """the cloth bundle on his back, its top over the far shoulder (drawn BEFORE the torso)"""
+    a = math.radians(yaw)
+    cx = hx - side * r * 1.0 * max(.4, abs(math.cos(a))) - math.sin(a) * r * .5; cy = hy + r * 1.2
+    sh = spline([(cx - r * .9, cy + r * .3), (cx - r * .7, cy - r * .55), (cx, cy - r * .8), (cx + r * .7, cy - r * .5), (cx + r * .9, cy + r * .4), (cx, cy + r * .6)], t=.8)
+    m = form(p, sh, PAL["bottari"], light=L, shade=_sh(PAL["bottari"], .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=8, ink=ink, R=r * .8)
+    for j in range(3):   # a plain woven check, faint
+        p.stroke([(cx - r * .7, cy - r * .35 + j * r * .3), (cx + r * .7, cy - r * .25 + j * r * .3)], r * .03, r * .03, _sh(PAL["bottari"], .2), alpha=.4, clip=m.full())
+    p.stroke([(cx - r * .2, cy - r * .7), (cx + r * .1, cy - r * 1.05), (cx + r * .35, cy - r * .7)], r * .12, r * .08, PAL["bottari"], taper=(.2, .4))
+
+def bottari_strap(p, bm, hx, hy, r, yaw, L, rd, ink=12, rim=RIM):
+    """the bundle's knotted cloth ends across his chest"""
+    a = math.radians(yaw); X = lambda u: _yx(hx, r, yaw, u)
+    s = [(X(-1.0), hy + r * 1.15), (X(-.2), hy + r * 1.85), (X(.75), hy + r * 2.5)]
+    p.stroke(s, r * .2, r * .2, _sh(PAL["bottari"], .3), clip=bm, taper=(0, 0)); p.stroke(s, r * .16, r * .16, PAL["bottari"], clip=bm, taper=(0, 0))
+    form(p, ellipse(X(-.2), hy + r * 1.85, r * .2, r * .14, rot=30), PAL["bottari"], light=L, shade=_sh(PAL["bottari"], .45), rim=rim, rim_dir=rd,
+         rim_px=3, ink=ink * .6, R=r * .1, clip=bm)
+
+def sash(p, bm, hx, hy, r, yaw, L, rd, y=4.15, col="#d8d2c4", ink=12, rim=RIM, jupan_end=False):
+    """a cloth sash round the waist; jupan_end: the wooden end of the jupan tucked in it (the plant)"""
+    X = lambda u: _yx(hx, r, yaw, u)
+    band = poly([(hx - r * 2, hy + r * (y - .17)), (hx + r * 2, hy + r * (y - .22)), (hx + r * 2, hy + r * (y + .17)), (hx - r * 2, hy + r * (y + .2))])
+    form(p, band, col, light=L, shade=_sh(col, .35), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=0, R=r * .2, clip=bm)
+    p.ink(band, ink * .5, INK_W, alpha=.6, clip=bm)
+    if jupan_end:
+        x0 = X(.35); yy = hy + r * (y - .45)
+        fr = poly([(x0, yy), (x0 + r * .75, yy - r * .1), (x0 + r * .78, yy + r * .45), (x0 + r * .02, yy + r * .52)])
+        form(p, fr, PAL["jupan_frame"], light=L, shade=_sh(PAL["jupan_frame"], .4), core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .15)
+        for j in range(4):
+            bx = x0 + r * (.15 + .17 * j); by = yy + r * .2
+            form(p, ellipse(bx, by, r * .075, r * .1), PAL["bead_year"], light=L, shade="#0e0a0a", core=.1, rim=PAL["bead_hi"], rim_dir=rd, rim_px=2, ink=ink * .3, R=r * .05)
+        low = poly([(x0 - r * .1, hy + r * (y - .02)), (x0 + r * .9, hy + r * (y - .05)), (x0 + r * .9, hy + r * (y + .2)), (x0 - r * .1, hy + r * (y + .2))])
+        form(p, low, col, light=L, shade=_sh(col, .35), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .4, R=r * .2, clip=bm)
+
+
+# ====================================================================== heads: the old man's (manggeon, topknot, long white brows, goatee)
+def manggeon(p, hx, hy, r, yaw, pitch, L, rd, ink=12, rim=RIM, hair="#a9a4a8", topknot=True, lo=23, hi=38):
+    """grey hair combed up to a TOPKNOT (sangtu) held by the black horsehair headband (manggeon): band from lat lo to hi all round,
+    its fine mesh, the small ties at the back"""
+    g = sphere_grid(hx, hy, r, yaw, pitch, 1.015)
+    hm = region_mask(g, lambda lon, lat: D.smoothstep(hi - 2, hi + 1, lat))
+    form_m(p, hm, hair, light=L, shade=mix(hair, "#5a5060", .45), core=.12, grad=.7, rim=rim, rim_dir=rd, rim_px=max(3, r * .04), ink=ink * .55, R=r * .3)
+    hmf = hm.full()
+    for lon in range(-80, 81, 16):   # combed-up lines
+        a0 = on_ball(hx, hy, r * 1.015, lon, hi + 3, yaw, pitch); a1 = on_ball(hx, hy, r * 1.015, lon * .5, 74, yaw, pitch)
+        if a0[2] > .1: p.stroke([a0[:2], a1[:2]], max(2, r * .022), 1, mix(hair, "#2a2030", .55), alpha=.7, clip=hmf, taper=(.2, .6))
+    g2 = sphere_grid(hx, hy, r, yaw, pitch, 1.05)
+    bm = region_mask(g2, lambda lon, lat: D.smoothstep(lo - 1.5, lo + 1.5, lat) * (1 - D.smoothstep(hi - 1.5, hi + 1.5, lat)))
+    form_m(p, bm, PAL["headband"], light=L, shade="#060508", core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=max(3, r * .035), ink=ink * .7, R=r * .2,
+           spec=(.12, 14))
+    bmf = bm.full()
+    for lon in range(-170, 180, 7):   # the horsehair mesh: fine lighter diagonals
+        a0 = on_ball(hx, hy, r * 1.05, lon, lo + 2, yaw, pitch); a1 = on_ball(hx, hy, r * 1.05, lon + 6, hi - 2, yaw, pitch)
+        if a0[2] > .1 and a1[2] > .1:
+            p.stroke([a0[:2], a1[:2]], max(1.2, r * .01), max(1.2, r * .01), "#4a4652", alpha=.6, clip=bmf, taper=(0, 0))
+    for lat in (lo + 2.5, hi - 2.5):
+        pts = [on_ball(hx, hy, r * 1.05, lon, lat, yaw, pitch) for lon in range(-180, 181, 10)]
+        seg = [q_[:2] for q_ in pts if q_[2] > .05]
+        if len(seg) > 3: p.stroke(seg, max(1.5, r * .014), max(1.5, r * .014), "#3a3640", alpha=.8, clip=bmf, taper=(0, 0))
+    # ties at the back (seen when the head turns away)
+    for sg in (-1, 1):
+        t0 = on_ball(hx, hy, r * 1.05, 180 + sg * 8, (lo + hi) / 2, yaw, pitch)
+        if t0[2] > .05:
+            p.stroke([t0[:2], (t0[0] + sg * r * .1, t0[1] + r * .35)], r * .05, r * .03, PAL["headband"], taper=(.1, .4))
+    if topknot:
+        c0 = head_pt(hx, hy, r, 0, 1.1, -.08, yaw, pitch)
+        tk = ellipse(c0[0], c0[1] - r * .06, r * .17, r * .21)
+        form(p, tk, hair, light=L, shade=mix(hair, "#5a5060", .5), core=.15, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=r * .18)
+        p.stroke([(c0[0] - r * .18, c0[1] + r * .06), (c0[0] + r * .18, c0[1] + r * .04)], r * .07, r * .07, "#3a3036", taper=(0, 0))
+        p.stroke([(c0[0] - r * .2, c0[1] - r * .1), (c0[0] + r * .2, c0[1] - r * .13)], r * .04, r * .035, "#6a4a2a", taper=(.1, .1))   # the pin (dongot)
+        p.stroke([(c0[0] - r * .08, c0[1] - r * .26), (c0[0] + r * .04, c0[1] - r * .05)], r * .025, 1, mix(hair, "#4a4050", .5), alpha=.6)
+
+def long_brows(p, hx, hy, r, yaw, pitch, mood="calm", col=None, ink=12, length=1.0):
+    """LONG DROOPING WHITE BROWS that hang past the eye corners; mood calm | sad | up (lifted, parted) | lifted (fright) | angry | joy"""
+    col = col or PAL["brow_white"]
+    hm = rast(ellipse(hx, hy, r * 1.02, r * 1.02)).full()
+    dl = {"calm": (0, 0, 0), "sad": (4, -2, -4), "up": (6, 6, 4), "lifted": (9, 9, 7), "angry": (-5, 1, 2), "joy": (3, 4, 1)}.get(mood, (0, 0, 0))
+    for sg in (-1, 1):
+        pts = [on_ball(hx, hy, r, sg * lo, la, yaw, pitch) for lo, la in ((8, 16 + dl[0]), (26, 18 + dl[1]), (44, 14 + dl[2]), (50 + 4 * length, 2 + dl[2] - 6 * length), (52 + 6 * length, -10 + dl[2] - 8 * length))]
+        if pts[1][2] < .08: continue
+        xy = [q_[:2] for q_ in pts if q_[2] > -.05]
+        if len(xy) < 3: continue
+        zz = max(.35, pts[1][2])
+        p.stroke([(x + r * .008, y + r * .012) for x, y in xy], r * .19 * zz, r * .07, INK_W, alpha=.85, taper=(.3, .9))
+        p.stroke(xy, r * .16 * zz, r * .05, mix(col, "#6a6070", .55), taper=(.3, .9))
+        p.stroke([(x - r * .01, y - r * .015) for x, y in xy], r * .12 * zz, r * .035, col, taper=(.3, .9))
+        for j in range(3):   # hair strands
+            p.stroke([(x, y - r * .03 + j * r * .03) for x, y in xy[1:]], max(1.5, r * .012), 1, "#a8a0a8", alpha=.6, taper=(.2, .7))
+
+def moustache_goatee(p, hx, hy, r, yaw, pitch, L, rd, ink=12, rim=RIM, col=None, goatee=1.0, grass=False):
+    """a long thin drooping white moustache flat on the face and a thin white goatee hanging below the chin"""
+    col = col or PAL["beard_white"]; sh = mix(col, "#6a6274", .5)
+    for sg in (-1, 1):
+        pts = [on_ball(hx, hy, r * 1.01, sg * lo, la, yaw, pitch) for lo, la in ((3, -23), (16, -27), (28, -35), (32, -49))]
+        if pts[1][2] < .1: continue
+        xy = [q_[:2] for q_ in pts if q_[2] > 0]
+        p.stroke(xy, r * .07, r * .02, sh, taper=(.2, .9)); p.stroke([(x, y - r * .01) for x, y in xy], r * .05, r * .012, col, taper=(.2, .9))
+    c = on_ball(hx, hy, r, 0, -55, yaw, pitch)
+    if c[2] > .05 and goatee > 0:
+        cl = on_ball(hx, hy, r, -13, -50, yaw, pitch); cr = on_ball(hx, hy, r, 13, -50, yaw, pitch)
+        tip = (c[0] + r * .05, c[1] + r * .62 * goatee)
+        g = spline([cl[:2], (c[0] - r * .1, c[1] + r * .2), tip, (c[0] + r * .12, c[1] + r * .2), cr[:2], (c[0], c[1] - r * .04)], t=.6)
+        m = form(p, g, col, light=L, shade=sh, core=.15, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .5, R=r * .1)
+        for j in (-1, 0, 1):
+            p.stroke([(c[0] + j * r * .06, c[1] + r * .05), (tip[0] + j * r * .02, tip[1] - r * .08)], max(1.5, r * .014), 1, "#9a92a0", alpha=.7, clip=m.full(), taper=(.2, .5))
+        if grass:
+            for j in (-1, 1):
+                p.stroke([(c[0] + j * r * .08, c[1] + r * .25), (c[0] + j * r * .22, c[1] + r * .05)], r * .03, r * .01, "#5f8a34", taper=(.1, .6))
+
+def old_head(p, hx, hy, r, yaw, pitch, spec, L, rd, cheeks="pink", health="well", age="now", ink=13, rim=RIM, brows=None, grass=False):
+    """the old man's head: white ball, flat face, LONG DROOPING WHITE BROWS, thin moustache + goatee, heavy lids, pink cheek ovals
+    (cheeks pink | drained | returned), grey topknot under the black manggeon. health frail: hollow cheek lines, heavy lids, limp brows."""
+    spec = HSPEC(**(spec or {})); spec.setdefault("lid", .3); spec["brows"] = "none"; spec.setdefault("mouth_lat", -40)
+    marks = list(spec.get("marks", ()))
+    if health == "frail": marks += ["cheekline"]; spec["lid"] = max(spec.get("lid", .3), .45)
+    spec["marks"] = tuple(marks)
+    eyes = spec.get("eyes")
+    sp2 = dict(spec)
+    if eyes in ("swirl", "none"): sp2["eyes"] = "none"
+    head(p, hx, hy, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp2, face=False)
+    hair = "#d4d0d2" if age == "later" else "#a9a4a8"
+    if cheeks in ("pink", "returned"):
+        hm = rast(ellipse(hx, hy, r * .97, r * .97)).full()
+        for sg in (-1, 1):
+            x, y, z = on_ball(hx, hy, r, sg * 42, -22, yaw, pitch)
+            if z > .2:
+                p.flat(ellipse(x, y, r * .13 * z ** .7, r * .085), PAL["cheek_pink"], alpha=.85, clip=hm, blur=max(1, r * .012))
+    if health == "frail":
+        hm = rast(ellipse(hx, hy, r * .97, r * .97)).full()
+        for sg in (-1, 1):
+            x, y, z = on_ball(hx, hy, r, sg * 30, -14, yaw, pitch)
+            if z > .2: p.multiply(ellipse(x + sg * r * .06, y + r * .08, r * .1 * z, r * .16), (.82, .8, .88), alpha=.8, blur=r * .04, clip=hm)
+    draw_face(p, hx, hy, r, yaw, pitch, sp2, ink)
+    if eyes == "swirl": swirl_eyes(p, hx, hy, r, yaw, pitch, spec, ink)
+    long_brows(p, hx, hy, r, yaw, pitch, brows or {"frail": "sad", "strong": "up"}.get(health, "calm"), ink=ink, length=1.25 if age == "later" else 1.0)
+    moustache_goatee(p, hx, hy, r, yaw, pitch, L, rd, ink, rim, goatee=1.25 if age == "later" else 1.0, grass=grass)
+    manggeon(p, hx, hy, r, yaw, pitch, L, rd, ink, rim, hair=hair)
+    return dict(crown=head_pt(hx, hy, r, 0, 1.3, 0, yaw, pitch)[:2], chin=on_ball(hx, hy, r, 0, -60, yaw, pitch)[:2],
+                eye_l=on_ball(hx, hy, r, 27, -2, yaw, pitch)[:2], eye_r=on_ball(hx, hy, r, -27, -2, yaw, pitch)[:2])
+
+
+# ====================================================================== legs: baji trousers tied at the ankle, straw sandals or bare feet
+def sandal(p, x, y, r, toe=1, L=(-.4, -.5, .75), rd=(1, -.3), ink=12, rim=RIM, bare=False, front=False):
+    """a straw sandal (jipsin) with its woven ridges, or a bare foot; front=True: seen from the toe end"""
+    if front:
+        sh = ellipse(x, y - r * .18, r * .42, r * .24)
+    else:
+        sh = spline([(x - r * .45 * toe, y - r * .32), (x + r * .25 * toe, y - r * .42), (x + r * .62 * toe, y - r * .2), (x + r * .65 * toe, y), (x - r * .5 * toe, y)], t=.45)
+    if bare:
+        form(p, sh, SKIN, light=L, shade=SKIN_SH, core=.2, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .8, R=r * .2); return
+    m = form(p, sh, PAL["sandal"], light=L, shade=_sh(PAL["sandal"], .4), core=.12, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .8, R=r * .2)
+    for j in range(5):
+        xx = x - r * .35 * toe + j * r * .2 * toe
+        p.stroke([(xx, y - r * .38), (xx + r * .04 * toe, y - r * .03)], max(1.5, r * .03), max(1.5, r * .03), _sh(PAL["sandal"], .35), alpha=.7, clip=m.full())
+
+def baji_legs(p, hx, hy, r, yaw, L, rd, pose="stand", col="#efeae0", shade="#b4b0b8", ink=12, rim=RIM, ground=None, feet="sandal", spread=0.0, child=False):
+    """baji trousers: wide legs that narrow to a band at the ankle (haengjeon), straw sandals or bare feet. pose stand | sit_out (seated
+    on the ground, legs out toward the yaw side) | kneel | cross (cross-legged). Drawn BEFORE the torso."""
+    a = math.radians(yaw); s = math.sin(a); sg = 1 if s >= 0 else -1
+    k = .8 if child else 1.0
+    gy = ground if ground is not None else hy + r * (6.6 * k if not child else 5.2)
+    hip = hy + r * (3.9 if not child else 3.1)
+    def leg(pts, w0, w1):
+        sh = D.taper_poly(pts, w0, w1, taper=(0, 0))
+        m = form(p, sh, col, light=L, shade=shade, core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=6, ink=ink, R=w0 * .5, bounce="#8a96b0", bounce_k=.25)
+        x, y = pts[len(pts) // 2]
+        p.stroke([(x - w0 * .3, y - w0 * .3), (x + w0 * .1, y + w0 * .2)], ink * .5, 1, mix(shade, "#3a3040", .3), alpha=.6, clip=m.full(), taper=(.1, .7))
+        e = pts[-1]
+        p.stroke([(e[0] - w1 * .55, e[1] - w1 * .2), (e[0] + w1 * .55, e[1] - w1 * .3)], w1 * .35, w1 * .35, mix(col, "#7a7a8a", .35), taper=(0, 0))
+        return m
+    bare = feet == "bare"
+    if pose == "stand":
+        for k_, dx in ((-1, -.5 - spread), (1, .5 + spread)):
+            x = hx + dx * r - s * r * .2
+            leg([(x, hip), (x + k_ * r * .1, hip + (gy - hip) * .55), (x + k_ * r * .02, gy - r * .45)], r * 1.0, r * .52)
+            sandal(p, x + k_ * r * .02, gy, r * .95, toe=sg if abs(s) > .2 else 1, L=L, rd=rd, ink=ink, rim=rim, bare=bare, front=abs(s) <= .2)
+    elif pose == "sit_out":
+        seat = hip + r * .3
+        for j, dx in enumerate((-.45, .45)):
+            x = hx + dx * r * max(.4, abs(math.cos(a)))
+            knee = (x + sg * r * 1.5, seat - r * (.35 if j else .2)); ft = (x + sg * r * 3.0, seat + r * .25)
+            leg([(x, seat), knee, ft], r * 1.05, r * .55)
+            sandal(p, ft[0] + sg * r * .2, ft[1] + r * .3, r * .9, toe=sg, L=L, rd=rd, ink=ink, rim=rim, bare=bare)
+    elif pose == "kneel":
+        kx = hx + sg * r * .9; ky = gy - r * .4
+        leg([(hx - sg * r * .3, hip), (hx - sg * r * .1, ky), (hx - sg * r * 1.6, gy - r * .3)], r * 1.0, r * .6)
+        leg([(hx + sg * r * .3, hip), (kx, hip - r * .1), (kx + sg * r * .2, gy - r * .45)], r * 1.05, r * .6)
+        sandal(p, kx + sg * r * .2, gy, r * .9, toe=sg, L=L, rd=rd, ink=ink, rim=rim, bare=bare)
+    elif pose == "cross":
+        seat = hip + r * .2
+        for sgx in (-1, 1):
+            knee = (hx + sgx * r * 1.7, seat + r * .1); ft = (hx - sgx * r * .4, seat + r * .55)
+            leg([(hx + sgx * r * .3, seat - r * .2), knee, ft], r * 1.05, r * .6)
+            sandal(p, ft[0], ft[1] + r * .3, r * .7, toe=-sgx, L=L, rd=rd, ink=ink, rim=rim, bare=bare)
+    if pose in ("stand", "kneel"):
+        contact(p, hx - s * r * .2, gy, r * 1.4, r * .22, alpha=.55, blur=r * .15)
+
+
+# ====================================================================== a generic hanbok person (the body builder every figure uses)
+def person(p, hx, hy, r, yaw, pitch, L, rd, head_fn, top, top_sh, collar=None, ribbon=None, chima=None, chima_sh=None, vest=None,
+           arms=(), bottom=6.5, w=1.0, hunch=0.0, shrug=0.0, lean=0.0, ink=13, rim=RIM, legs=None, leg_col=None, leg_sh=None, ground=None,
+           feet="sandal", back_fn=None, front_fn=None, stains_n=0, sash_kw=None, women=False, seed=0, wide=1.15, child=False, modern=None):
+    """the shared body: legs (optional) -> back items -> far arms -> torso (top colour; chima under a short women's jeogori) -> the jeogori
+    front (collar, goreum, folds) or a modern top -> stains, sash, vest -> near arms -> head (head_fn(p, hx2, hy2) -> anchors).
+    arms: dict(sh='near'|'far'|'left'|'right'|(x,y), hand=(x,y), hr, bend, hold, hand_under, front=True, before_head=True, w)."""
+    a = math.radians(yaw); s = math.sin(a)
+    anchors = _anchors(hx, hy, r * w, yaw, shrug)
+    arm_out = []
+    def do_arm(ar):
+        shp = ar.get("sh", "near"); shp = anchors[shp] if isinstance(shp, str) else shp
+        info = sleeve(p, shp, ar["hand"], L, rd, ar.get("hr", r * .3), ink=ink, w=ar.get("w", r * .32), bend=ar.get("bend", .18), rim=rim,
+                      col=ar.get("col", top), shade=ar.get("shade", top_sh), hold=ar.get("hold"), hand_under=ar.get("hand_under"),
+                      wide=ar.get("wide", wide), stain=stains_n * .8, seed=seed + len(arm_out))
+        arm_out.append(info)
+    if legs: baji_legs(p, hx, hy, r, yaw, L, rd, legs, leg_col or top, leg_sh or top_sh, ink, rim, ground, feet, child=child)
+    if back_fn: back_fn(p)
+    for ar in arms:
+        if not ar.get("front", True): do_arm(ar)
+    bot = bottom
+    if chima:
+        cb_, _, _ = torso(p, hx, hy, r, yaw, L, rd, chima, chima_sh or _sh(chima, .4), ink, bottom, w * 1.04, lean, rim, shrug=shrug, hunch=hunch)
+        coat_falloff(p, cb_, hx, hy, r, L, bottom, k=.3)
+        for j in range(-2, 3):   # chima pleats falling from the high waist
+            x0 = _yx(hx, r, yaw, j * .4)
+            p.stroke([(x0, hy + r * 2.6), (x0 + j * r * .12, hy + r * bottom)], r * .06, r * .1, _sh(chima, .35), alpha=.5, clip=cb_, taper=(.4, 0))
+        bot = 2.9
+    bm, shp, info = torso(p, hx, hy, r, yaw, L, rd, top, top_sh, ink, bot, w, lean, rim, shrug=shrug, hunch=hunch, bounce="#8a96b0")
+    coat_falloff(p, bm, hx, hy, r, L, bot, k=.22)
+    if modern: modern(p, bm)
+    else: jeogori(p, bm, hx, hy, r, yaw, L, rd, top, ink, rim, collar, ribbon, hem=2.6 if chima else None, women=bool(chima), seed=seed)
+    if vest:
+        vm = bm * rast(spline([(_yx(hx, r, yaw, -1.6), hy + r * 1.05), (_yx(hx, r, yaw, -.35), hy + r * .95), (_yx(hx, r, yaw, .05), hy + r * 2.6),
+                               (_yx(hx, r, yaw, .45), hy + r * .95), (_yx(hx, r, yaw, 1.6), hy + r * 1.05), (_yx(hx, r, yaw, 1.8), hy + r * 9),
+                               (_yx(hx, r, yaw, -1.8), hy + r * 9)], t=.2)).full()
+        form_m(p, Mask(vm, 0, 0), vest, light=L, shade=_sh(vest, .45), core=.1, grad=.75, rim=rim, rim_dir=rd, rim_px=10, ink=ink * .8, R=r * 1.4)
+        for j in (-1, 1):
+            p.flat(ellipse(_yx(hx, r, yaw, .1 * j + .05), hy + r * (2.9 + .5 * (j + 1)), r * .06, r * .06), _sh(vest, .55))
+    stains(p, bm, hx, hy, r, stains_n, seed, bot)
+    if sash_kw is not None: sash(p, bm, hx, hy, r, yaw, L, rd, ink=ink, rim=rim, **sash_kw)
+    p.multiply(ellipse(hx + s * r * .1, hy + r * (.95 - .3 * shrug), r * .75, r * .3), (.55, .5, .62), alpha=.55, blur=r * .08, clip=bm)
+    if front_fn: front_fn(p, bm)
+    for ar in arms:
+        if ar.get("front", True) and ar.get("before_head", True): do_arm(ar)
+    hx2 = hx + s * r * hunch * .35; hy2 = hy + r * hunch * .1
+    out = dict(bm=bm, torso=shp, **anchors)
+    if head_fn: out.update(head_fn(p, hx2, hy2) or {})
+    for ar in arms:
+        if ar.get("front", True) and not ar.get("before_head", True): do_arm(ar)
+    out.update(head=(hx2, hy2, r), chest=(hx, hy + r * 1.9), arms=arm_out,
+               hands=[(float(a_["hand"][0]), float(a_["hand"][1]), float(a_["hr"])) for a_ in arm_out])
+    return out
+
+
+# ====================================================================== THE OLD MAN
+OLD = dict(outdoor=(PAL["durumagi"], "#8f8e96"), bed=(PAL["hanbok_white"], PAL["hanbok_shade"]), later=(PAL["hanbok_white"], PAL["hanbok_shade"]))
 
 def old_man(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), cheeks="pink", health="well", age="now",
-            clothes="outdoor", stains=0, pose="stand", arms=(), stick=None, bundle=False, jupan=None, **hooks): _todo("old_man")
+            clothes="outdoor", stains=0, pose="stand", arms=(), stick=None, bundle=False, jupan=None, legs=None, bottom=6.5, ink=13, rim=RIM,
+            brows=None, grass=False, ground=None, feet=None, sash_jupan=None, head=True, **hooks):
+    """THE OLD MAN, chest-up by default (bottom = head radii of body; shotutil.chest_up(hy, r) runs it off the frame). About 70, small, a
+    little stooped, white ball head, LONG DROOPING WHITE BROWS, moustache and thin goatee, pink cheek ovals, grey topknot under the black
+    manggeon. Switches (CHEEKS / HEALTH / AGE / CLOTHES / STAINS_MAX): cheeks pink | drained | returned; health well | shaken | weak |
+    frail (thinner, hollow cheeks, limp brows) | strong (chin up); age now | later (whiter, longer brows and goatee, more stooped);
+    clothes outdoor (pale grey durumagi over the hanbok, a sash with the jupan's end tucked in, straw sandals) | bed (white undergarments,
+    barefoot) | later (white jeogori + a grey vest); stains 0..3 grass stains (the bed clothes in the montage).
+    pose: 'stand' (legs=None: chest-up) | any pose is a set of arms + legs: legs None | 'stand' | 'sit_out' | 'kneel' | 'cross'.
+    arms: see person(). stick=(x0, y0, x1, y1): his walking stick drawn in that line (put a hand on it); bundle=True: the bottari on his back.
+    jupan: a callable(p) drawn after the torso, before the near arms (or pass hold= on an arm). hooks: front_fn, back_fn, head_fn.
+    Returns anchors: head (hx, hy, r), crown, chin, eyes, chest, hands [(x, y, hr)], bm (torso mask), arms."""
+    top, top_sh = OLD.get(clothes, OLD["bed"])
+    w = {"frail": .9, "weak": .95}.get(health, 1.0) * (.96 if age == "later" else 1.0)
+    hunch = .25 + (.12 if age == "later" else 0) + (.1 if health in ("weak", "frail", "shaken") else 0) - (.12 if health == "strong" else 0)
+    feet = feet or ("bare" if clothes == "bed" else "sandal")
+    vest = "#7a7a80" if clothes == "later" else None
+    def hf(p_, x, y):
+        if not head: return {}
+        return old_head(p_, x, y, r, yaw, pitch, spec, L, rd, cheeks, health, age, ink, rim, brows=brows, grass=grass)
+    def back(p_):
+        if bundle: bottari_back(p_, hx, hy, r, yaw, L, rd, ink, rim)
+        if hooks.get("back_fn"): hooks["back_fn"](p_)
+    def front(p_, bm):
+        if bundle: bottari_strap(p_, bm, hx, hy, r, yaw, L, rd, ink, rim)
+        if stick is not None: walking_stick(p_, *stick, r=r, L=L, rd=rd, ink=ink, rim=rim)
+        if jupan: jupan(p_)
+        if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
+    sk = None
+    if clothes == "outdoor": sk = dict(y=4.1, col="#e2dccc", jupan_end=(sash_jupan if sash_jupan is not None else True))
+    out = person(p, hx, hy, r, yaw, pitch, L, rd, hf, top, top_sh, collar=mix(top, "#4a4a58", .35) if clothes == "outdoor" else "#e6e0d4",
+                 ribbon="#e8e2d6" if clothes != "outdoor" else "#b8b6b4", vest=vest, arms=arms, bottom=bottom, w=w, hunch=hunch, ink=ink, rim=rim,
+                 legs=legs, leg_col=PAL["hanbok_white"], leg_sh=PAL["hanbok_shade"], ground=ground, feet=feet, back_fn=back, front_fn=front,
+                 stains_n=stains, sash_kw=sk, seed=7)
+    return out
+
+def walking_stick(p, x0, y0, x1, y1, r=100, L=(-.4, -.5, .75), rd=(1, -.3), ink=12, rim=RIM):
+    """his wooden walking stick: a slightly crooked tapered staff with a knob, from (x0, y0) (the top) to (x1, y1)"""
+    mx, my = (x0 + x1) / 2 + (y1 - y0) * .03, (y0 + y1) / 2 - (x1 - x0) * .03
+    sh = D.taper_poly([(x0, y0), (mx, my), (x1, y1)], r * .13, r * .1, taper=(0, .05))
+    form(p, sh, PAL["stick"], light=L, shade=_sh(PAL["stick"], .45), core=.12, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .07)
+    form(p, ellipse(x0, y0, r * .11, r * .1), mix(PAL["stick"], "#000000", .15), light=L, shade=_sh(PAL["stick"], .5), rim=rim, rim_dir=rd, rim_px=2, ink=ink * .6, R=r * .06)
+    p.stroke([(mx - r * .02, my - r * .25), (mx + r * .02, my + r * .1)], r * .02, 1, "#3a2418", alpha=.6)
+
+
+# ====================================================================== THE BOY (and grown)
+def braid(p, x0, y0, x1, y1, r, L, rd, ink=12, rim=RIM, sway=0.0):
+    """the single long braid (daenggi-meori) with the RED DAENGGI RIBBON at its end"""
+    mx, my = (x0 + x1) / 2 + r * (.25 + sway), (y0 + y1) / 2
+    pts = D.sample_spline([(x0, y0), (mx, my), (x1, y1)], 24)
+    cp = [(a_, b_) for a_, b_, _, _ in pts]
+    sh = D.taper_poly(cp, r * .22, r * .15, taper=(0, 0))
+    m = form(p, sh, PAL["braid"], light=L, shade="#0c080a", core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .1, spec=(.15, 16))
+    for i in range(2, len(cp) - 1, 3):   # the plait: alternating ticks
+        x, y, tx, ty = pts[i]; nx, ny = -ty, tx; sg = 1 if (i // 3) % 2 else -1
+        p.stroke([(x + nx * r * .09 * sg, y + ny * r * .09 * sg), (x + tx * r * .1 - nx * r * .06 * sg, y + ty * r * .1 - ny * r * .06 * sg)], max(1.5, r * .025), 1,
+                 "#5a4a50", alpha=.8, clip=m.full(), taper=(.1, .5))
+    ex, ey = cp[-1]
+    rb = spline([(ex - r * .2, ey - r * .05), (ex + r * .2, ey - r * .08), (ex + r * .26, ey + r * .55), (ex + r * .05, ey + r * .45), (ex - r * .1, ey + r * .6), (ex - r * .22, ey + r * .1)], t=.5)
+    form(p, rb, PAL["ribbon_red"], light=L, shade=_sh(PAL["ribbon_red"], .45), core=.12, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=r * .12)
+    return m
+
+def boy_head(p, hx, hy, r, yaw, pitch, spec, L, rd, ink=13, rim=RIM, grown=False):
+    """the boy: white ball, BIG ROUND EYES, black hair parted in the middle and drawn back (grown: a topknot under a headband)"""
+    spec = HSPEC(**(spec or {})); spec.setdefault("lid", 0.0)
+    head(p, hx, hy, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=spec, face=False)
+    if grown:
+        manggeon(p, hx, hy, r, yaw, pitch, L, rd, ink, rim, hair="#2a2226")
+    else:
+        fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 60, 30 - np.abs(lon) * .12, 23 - (np.abs(lon) - 60) * .3))
+        paint_hair(p, hx, hy, r, yaw, pitch, PAL["braid"], fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.04, locks=0, seed=3, shade="#0a0608")
+        a0 = on_ball(hx, hy, r * 1.04, 0, 34, yaw, pitch); a1 = on_ball(hx, hy, r * 1.04, 0, 88, yaw, pitch)
+        if a0[2] > .1: p.stroke([a0[:2], a1[:2]], max(2, r * .022), 1, "#6a5a62", alpha=.8, taper=(.1, .3))   # the centre part
+        for lo in (-50, -30, 30, 50):
+            b0 = on_ball(hx, hy, r * 1.04, lo, 30, yaw, pitch); b1 = on_ball(hx, hy, r * 1.04, lo * 1.8, 50, yaw, pitch)
+            if b0[2] > .1: p.stroke([b0[:2], b1[:2]], max(1.5, r * .016), 1, "#6a5a62", alpha=.6, taper=(.2, .6))
+    sp = dict(spec); sp.setdefault("brows", "calm")
+    if sp.get("eye_r_k") is None: sp["eye_lon"] = sp.get("eye_lon", 25)
+    draw_face(p, hx, hy, r, yaw, pitch, sp, ink)
+    return dict(crown=head_pt(hx, hy, r, 0, 1.1, 0, yaw, pitch)[:2], chin=on_ball(hx, hy, r, 0, -60, yaw, pitch)[:2],
+                eye_l=on_ball(hx, hy, r, 27, -2, yaw, pitch)[:2], eye_r=on_ball(hx, hy, r, -27, -2, yaw, pitch)[:2])
+
 def boy(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), age="boy", pose="stand", arms=(), jupan=None,
-        under_quilt=False, **hooks): _todo("boy")
-def son(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), **hooks): _todo("son")
-def daughter_in_law(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), **hooks): _todo("daughter_in_law")
-def granddaughter(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), **hooks): _todo("granddaughter")
-def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="stand", **hooks): _todo("villager")
-def modern(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="stand", outfit=None, **hooks): _todo("modern")
-def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, second=False, **hooks): _todo("jupan")
-def quilt(p, *a, **k): _todo("quilt")
-def mat(p, *a, **k): _todo("mat (yo + begae)")
-def soban(p, *a, **k): _todo("soban")
-def prop(name, p, *a, **k): _todo("prop %s" % name)
+        under_quilt=False, legs=None, bottom=6.5, ink=13, rim=RIM, braid_side=1, braid_sway=0.0, tilt=0.0, ground=None, braid_front=True, **hooks):
+    """THE BOY (about 9): ONE LONG BRAID with the RED daenggi RIBBON (over his shoulder: braid_side +1 the screen-right side, -1 left,
+    0 hidden down his back), oatmeal jeogori, a soft brown vest, baji, straw sandals. Big round eyes; one brow higher (spec brows='skeptic'
+    = thinking). tilt: head tilt in degrees (curious ~15). age 'grown' (about 25): the same face, a topknot under a headband, taller body.
+    jupan: callable(p) drawn after the body (put the hands on it with hold= or ball()). legs: None | 'stand' | 'cross' (cross-legged) | 'kneel'.
+    under_quilt: use quilt_lump() instead (the quilt landed on him)."""
+    grown = age == "grown"
+    def hf(p_, x, y):
+        hx_ = x + math.sin(math.radians(tilt)) * r * .2
+        return boy_head(p_, hx_, y, r, yaw, pitch, spec, L, rd, ink, rim, grown)
+    def back(p_):
+        if not grown and braid_side != 0 and not braid_front:
+            a = math.radians(yaw); sx = hx + braid_side * r * .75 * max(.5, abs(math.cos(a))) + math.sin(a) * r * .2
+            braid(p_, sx, hy + r * .2, sx + braid_side * r * .55, hy + r * 3.1, r, L, rd, ink, rim, sway=braid_sway * braid_side)
+        if hooks.get("back_fn"): hooks["back_fn"](p_)
+    def front(p_, bm):
+        if not grown and braid_front and braid_side != 0:
+            a = math.radians(yaw); sx = hx + braid_side * r * .62 * max(.5, abs(math.cos(a))) + math.sin(a) * r * .25
+            braid(p_, sx, hy + r * .45, sx + braid_side * r * .25, hy + r * 2.9, r, L, rd, ink, rim, sway=braid_sway * braid_side - .2)
+        if jupan: jupan(p_)
+        if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
+    w = 1.0 if grown else .92
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["boy_jacket"], "#9c8a74", collar=mix(PAL["boy_jacket"], "#5a4030", .3),
+                  ribbon="#b8a284", vest=PAL["boy_vest"], arms=arms, bottom=bottom, w=w, hunch=0.0, ink=ink, rim=rim, legs=legs,
+                  leg_col=PAL["boy_pants"], leg_sh="#9a8e7a", ground=ground, back_fn=back, front_fn=front, seed=11, child=not grown)
+
+
+# ====================================================================== THE FAMILY (straight, sincere)
+def low_bun(p, hx, hy, r, yaw, pitch, L, rd, ink=12, rim=RIM, col="#221c20", pin=True):
+    """the low bun (jjok) at the nape with its long binyeo pin: drawn BEFORE the head ball, so it peeks out behind a turned head"""
+    a = math.radians(yaw); sg = -1 if math.sin(a) >= 0 else 1
+    cx = hx + sg * r * (.15 + .75 * abs(math.sin(a))); cy = hy + r * .55
+    sh = ellipse(cx, cy, r * .36, r * .26)
+    form(p, sh, col, light=L, shade="#08060a", core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=r * .15, spec=(.15, 14))
+    if pin: p.stroke([(cx - r * .6, cy + r * .03), (cx + r * .6, cy - r * .03)], r * .055, r * .045, "#d8c070", taper=(.1, .1))
+
+def black_hair_bun(p, hx, hy, r, yaw, pitch, L, rd, ink=12, rim=RIM, col="#221c20", bun="low", pin=True, pigtails=False):
+    """women's hair: black, parted in the middle, drawn back to a LOW BUN (jjok) at the nape with a long binyeo pin; pigtails for the girl"""
+    fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 60, 32 - np.abs(lon) * .15, 23 - (np.abs(lon) - 60) * .45))
+    paint_hair(p, hx, hy, r, yaw, pitch, col, fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.04, locks=0, seed=5, shade="#08060a")
+    a0 = on_ball(hx, hy, r * 1.04, 0, 34, yaw, pitch); a1 = on_ball(hx, hy, r * 1.04, 0, 88, yaw, pitch)
+    if a0[2] > .1: p.stroke([a0[:2], a1[:2]], max(2, r * .022), 1, "#6a5a62", alpha=.8, taper=(.1, .3))
+
+    if pigtails:
+        for sg in (-1, 1):
+            c = head_pt(hx, hy, r, sg * .9, -.2, -.3, yaw, pitch)
+            braid(p, c[0], c[1], c[0] + sg * r * .3, c[1] + r * 1.4, r * .6, L, rd, ink, rim)
+
+def son(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), legs=None, bottom=6.5, ink=13,
+        rim=RIM, **hooks):
+    """the son (about 45): topknot under a headband like his father's, black hair, a short dark moustache, worried brows, plain brown jeogori"""
+    def hf(p_, x, y):
+        sp = HSPEC(**dict(dict(brows="sad", mouth="flat", lid=.2), **(spec or {})))
+        head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+        draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+        for sg in (-1, 1):
+            pts = [on_ball(x, y, r * 1.01, sg * lo, la, yaw, pitch) for lo, la in ((3, -24), (14, -26), (22, -31))]
+            if pts[1][2] > .1: p_.stroke([q_[:2] for q_ in pts], r * .06, r * .02, "#2a2226", taper=(.2, .7))
+        manggeon(p_, x, y, r, yaw, pitch, L, rd, ink, rim, hair="#2a2226")
+        return {}
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["son_jacket"], _sh(PAL["son_jacket"], .45), arms=arms, bottom=bottom, ink=ink, rim=rim,
+                  legs=legs or (None if pose != "kneel_full" else "kneel"), leg_col="#6a5a4a", leg_sh="#3a3028", seed=21, **{k: v for k, v in hooks.items() if k in ("back_fn", "front_fn", "ground")})
+
+def daughter_in_law(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), bottom=6.5, ink=13,
+                    rim=RIM, apron=True, **hooks):
+    """the daughter-in-law (about 40): low bun with a long binyeo pin, a pale jeogori over a DARK BLUE CHIMA (high waist), a pale apron"""
+    def hf(p_, x, y):
+        sp = HSPEC(**dict(dict(brows="sad", mouth="flat", lid=.15), **(spec or {})))
+        low_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim)
+        head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+        black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim)
+        draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+        return {}
+    def front(p_, bm):
+        if apron:
+            X = lambda u: _yx(hx, r, yaw, u)
+            ap = poly([(X(-.9), hy + r * 2.75), (X(.9), hy + r * 2.7), (X(1.05), hy + r * bottom), (X(-1.05), hy + r * bottom)])
+            form(p_, ap, PAL["dil_apron"], light=L, shade="#a8a090", core=.1, rim=rim, rim_dir=rd, rim_px=6, ink=ink * .7, R=r * .9)
+        if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#e8e0d2", "#aaa2a0", collar="#7a6a8a", ribbon="#8a5a6a", chima=PAL["dil_skirt"],
+                  arms=arms, bottom=bottom, w=.95, ink=ink, rim=rim, front_fn=front, seed=23)
+
+def granddaughter(p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="kneel", arms=(), bottom=6.5, ink=13,
+                  rim=RIM, **hooks):
+    """the little granddaughter (about 5): two pigtail braids, a soft pink jeogori over a pale chima"""
+    def hf(p_, x, y):
+        sp = HSPEC(**dict(dict(brows="sad", mouth="flat", lid=0.0), **(spec or {})))
+        head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+        black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, bun=None, pigtails=True)
+        draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+        return {}
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, PAL["girl_jacket"], "#b0908e", collar="#c07a7a", ribbon="#c05a5a", chima="#e8dcc8",
+                  arms=arms, bottom=bottom, w=.85, ink=ink, rim=rim, seed=27, child=True)
+
+
+# ====================================================================== THE VILLAGERS
+def straw_hat(p, hx, hy, r, yaw, pitch, L, rd, ink=12, rim=RIM, tufts=False, wide=1.6):
+    """a wide domed straw hat (the paeraengi-like farm hat; never a conical paddy hat). tufts=True: the peddler's (bobusang) white cotton
+    tufts on each side"""
+    c = head_pt(hx, hy, r, 0, .55, 0, yaw, pitch)
+    rx, ry = r * wide, r * wide * (.22 + .3 * abs(math.sin(math.radians(pitch))))
+    brim = ellipse(c[0], c[1], rx, ry)
+    m = form(p, brim, PAL["straw_hat"], light=L, shade=_sh(PAL["straw_hat"], .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .8, R=r * .4)
+    for k in range(1, 5):
+        p.ink(ellipse(c[0], c[1], rx * k / 5, ry * k / 5), max(1.5, r * .015), _sh(PAL["straw_hat"], .3), alpha=.6)
+    cr = spline([(c[0] - r * .78, c[1]), (c[0] - r * .7, c[1] - r * .55), (c[0], c[1] - r * .75), (c[0] + r * .7, c[1] - r * .55), (c[0] + r * .78, c[1])], t=.7)
+    form(p, cr, PAL["straw_hat"], light=L, shade=_sh(PAL["straw_hat"], .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .8, R=r * .4)
+    p.stroke([(c[0] - r * .76, c[1] - r * .08), (c[0] + r * .76, c[1] - r * .08)], r * .09, r * .09, "#3a3036", taper=(0, 0))
+    p.multiply(ellipse(c[0], c[1] + r * .55, r * .9, r * .35), (.62, .56, .66), alpha=.6, blur=r * .1, clip=rast(ellipse(hx, hy, r, r)).full())
+    if tufts:
+        for sg in (-1, 1):
+            t = (c[0] + sg * r * .72, c[1] - r * .2)
+            form(p, ellipse(t[0], t[1], r * .2, r * .18), PAL["tuft_white"], light=L, shade="#b8b4b0", core=.15, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .5, R=r * .1)
+
+def jige(p, hx, hy, r, yaw, L, rd, ink=12, rim=RIM, load=True):
+    """the A-frame back carrier (jige) with a load of firewood: its two poles rise over his shoulders (drawn BEFORE the body)"""
+    a = math.radians(yaw)
+    for sg in (-1, 1):
+        x = hx + sg * r * .95 - math.sin(a) * r * .4
+        p.stroke([(x + sg * r * .1, hy - r * 1.4), (x - sg * r * .05, hy + r * 4.5)], r * .14, r * .16, PAL["jige_wood"], taper=(0, 0))
+        p.ink(D.taper_poly([(x + sg * r * .1, hy - r * 1.4), (x - sg * r * .05, hy + r * 4.5)], r * .14, r * .16, taper=(0, 0)), ink * .5, INK_W, alpha=.7)
+    if load:
+        r_ = np.random.default_rng(4)
+        for i in range(9):
+            y = hy - r * (1.15 - .15 * i); x0 = hx - r * 1.5 + r_.uniform(-.1, .1) * r
+            sh = D.taper_poly([(x0, y), (x0 + r * 3.0, y + r_.uniform(-.1, .1) * r)], r * .17, r * .17, taper=(0, 0))
+            form(p, sh, mix(PAL["jige_wood"], "#a08060", r_.uniform(0, .5)), light=L, shade="#3a2818", core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .5, R=r * .08)
+
+def villager(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="stand", arms=(), legs=None,
+             bottom=6.5, ink=13, rim=RIM, **hooks):
+    """kind in VILLAGERS: jige_farmer (straw hat, the A-frame jige with firewood, a brown jeogori) | grandma_a, grandma_b (white jeogori
+    and chima, buns) | peddler (bobusang: wide straw hat with a white cotton tuft each side, a pack frame) | child_a, child_b (small, plain).
+    Faces stay kind: astonished or cheering, never mocking."""
+    sp = HSPEC(**dict(dict(brows="calm", mouth="smile"), **(spec or {})))
+    if kind == "jige_farmer":
+        def hf(p_, x, y):
+            head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+            draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+            for sg in (-1, 1):
+                pts = [on_ball(x, y, r * 1.01, sg * lo, la, yaw, pitch) for lo, la in ((3, -24), (14, -26), (22, -31))]
+                if pts[1][2] > .1: p_.stroke([q_[:2] for q_ in pts], r * .06, r * .02, "#2a2226", taper=(.2, .7))
+            straw_hat(p_, x, y, r, yaw, pitch, L, rd, ink, rim)
+            return {}
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#9a8466", "#5a4a3a", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
+                      leg_col="#d8d0c0", leg_sh="#9a9288", back_fn=lambda p_: jige(p_, hx, hy, r, yaw, L, rd, ink, rim), seed=31)
+    if kind in ("grandma_a", "grandma_b"):
+        def hf(p_, x, y):
+            low_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, col="#c8c4c4" if kind == "grandma_a" else "#8a8488", pin=False)
+            head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=dict(sp, marks=("crow",)), face=False)
+            black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, col="#c8c4c4" if kind == "grandma_a" else "#8a8488")
+            draw_face(p_, x, y, r, yaw, pitch, dict(sp, marks=("crow",)), ink)
+            return {}
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#ece8de", "#aca8b0", collar="#c8c0b0", ribbon="#a89a8a", chima=PAL["laundry_white"] if kind == "grandma_a" else "#c8ccd4",
+                      arms=arms, bottom=bottom, w=1.02, hunch=.2, ink=ink, rim=rim, seed=33 if kind == "grandma_a" else 35)
+    if kind == "peddler":
+        def hf(p_, x, y):
+            head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+            draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+            straw_hat(p_, x, y, r, yaw, pitch, L, rd, ink, rim, tufts=True, wide=1.8)
+            return {}
+        return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#c8c0ae", "#88806e", arms=arms, bottom=bottom, ink=ink, rim=rim, legs=legs,
+                      back_fn=lambda p_: jige(p_, hx, hy, r, yaw, L, rd, ink, rim, load=False), seed=37)
+    # children
+    def hf(p_, x, y):
+        head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=dict(sp, lid=0.0), face=False)
+        if kind == "child_a":
+            fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - 28)
+            paint_hair(p_, x, y, r, yaw, pitch, PAL["braid"], fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.04, locks=0, seed=6, shade="#08060a")
+        else:
+            black_hair_bun(p_, x, y, r, yaw, pitch, L, rd, ink, rim, bun=None, pigtails=True)
+        draw_face(p_, x, y, r, yaw, pitch, dict(sp, lid=0.0), ink)
+        return {}
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, "#e0d4bc" if kind == "child_a" else "#e6cfc0", "#a09080", arms=arms, bottom=bottom,
+                  w=.85, ink=ink, rim=rim, legs=legs, leg_col="#d8ccb4", leg_sh="#9a8e7a", seed=39, child=True)
+
+
+# ====================================================================== THE MODERN FIGURES (the lesson: straight, warm)
+def modern(kind, p, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, L=(-.4, -.5, .75), rd=(1, -.3), pose="stand", outfit=None, arms=(),
+           bottom=6.5, ink=13, rim=RIM, letter=False, **hooks):
+    """kind in MODERN: diag_man (about 50, short grey hair, a grey cardigan over a pale shirt) | diag_woman (about 50, dark bob, the
+    TEAL RAIN JACKET) | layoff_woman (about 35, ponytail; outfit 'blouse' (pale blue) | 'apron' (the rust apron over it)) | customer.
+    Both diagnosis figures wear the SAME plain white wristband: pass wristband=True on an arm dict (it wraps that arm's wrist).
+    No logos, no writing anywhere."""
+    sp = HSPEC(**dict(dict(brows="calm", mouth="flat", lid=.12), **(spec or {})))
+    col, sh = {"diag_man": (PAL["cardigan"], "#4e5056"), "diag_woman": (PAL["rain_jacket"], "#16484e"),
+               "layoff_woman": (PAL["blouse"], "#8a96aa"), "customer": ("#6a7a5a", "#3a4630")}[kind]
+    hair = {"diag_man": ("#a8a4a4", 30), "diag_woman": ("#3a2a26", 20), "layoff_woman": ("#2a1e1c", 28), "customer": ("#3a3030", 30)}[kind]
+    def hf(p_, x, y):
+        head(p_, x, y, r, yaw, pitch, light=L, rim=rim, rim_dir=rd, ink=ink, spec=sp, face=False)
+        if kind == "diag_woman":
+            fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 70, 30 - np.abs(lon) * .1, -30))
+            paint_hair(p_, x, y, r, yaw, pitch, hair[0], fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.08, locks=5, seed=8)
+        else:
+            fn = lambda lon, lat: D.smoothstep(-1.5, 1.5, lat - np.where(np.abs(lon) < 60, hair[1] + 4 - np.abs(lon) * .08, hair[1] - 6))
+            paint_hair(p_, x, y, r, yaw, pitch, hair[0], fn, L, rim=rim, rim_dir=rd, ink=ink, vol=1.05, locks=5, seed=9)
+            if kind == "layoff_woman":
+                c = head_pt(x, y, r, 0, .3, -1.05, yaw, pitch)
+                if c[2] < .3: p_.stroke([(c[0], c[1]), (c[0] + r * .2, c[1] + r * .6), (c[0] + r * .1, c[1] + r * 1.1)], r * .3, r * .1, hair[0], taper=(.1, .6))
+        draw_face(p_, x, y, r, yaw, pitch, sp, ink)
+        return {}
+    def top_detail(p_, bm):
+        X = lambda u: _yx(hx, r, yaw, u)
+        if kind == "diag_man":
+            v = poly([(X(-.45), hy + r * .8), (X(.45), hy + r * .8), (X(.05), hy + r * 2.4)])
+            p_.flat(v, "#dfe4ea", clip=bm); p_.ink(v, ink * .5, INK_W, clip=bm)
+            p_.stroke([(X(.05), hy + r * 2.4), (X(.1), hy + r * 7)], ink * .5, ink * .5, INK_W, clip=bm, taper=(0, 0))
+            for j in range(4): p_.flat(ellipse(X(.18), hy + r * (2.8 + .8 * j), r * .05, r * .05), "#d8d4cc", clip=bm)
+            knit(p_, bm, (int(hx - 3 * r), int(hy + r), int(hx + 3 * r), int(min(H, hy + r * bottom))), "#3e4046", step=int(max(10, r * .13)), a=.18)
+        elif kind == "diag_woman":
+            p_.stroke([(X(0), hy + r * .9), (X(.05), hy + r * 9)], ink * .5, ink * .5, "#0e2a2e", clip=bm, taper=(0, 0))   # zip
+            hood = spline([(X(-1.0), hy + r * .95), (X(-.4), hy + r * .7), (X(.4), hy + r * .7), (X(1.0), hy + r * .95), (X(.5), hy + r * 1.25), (X(-.5), hy + r * 1.25)], t=.6)
+            form(p_, hood, col, light=L, shade=sh, core=.1, rim=rim, rim_dir=rd, rim_px=5, ink=ink * .7, R=r * .3, clip=bm)
+            p_.add(ellipse(X(-.6), hy + r * 2.2, r * .25, r * .9, rot=-15), "#ffffff", alpha=.25, blur=r * .1, clip=bm)   # the rain-cloth sheen
+        elif kind == "layoff_woman":
+            col_ = poly([(X(-.5), hy + r * .8), (X(0), hy + r * 1.4), (X(.5), hy + r * .8), (X(.45), hy + r * 1.05), (X(0), hy + r * 1.7), (X(-.45), hy + r * 1.05)])
+            p_.flat(col_, "#eef2f8", clip=bm); p_.ink(col_, ink * .5, INK_W, clip=bm)
+            if outfit == "apron":
+                ap = poly([(X(-.85), hy + r * 1.6), (X(.85), hy + r * 1.6), (X(1.1), hy + r * 9), (X(-1.1), hy + r * 9)])
+                form(p_, ap, PAL["apron_rust"], light=L, shade=_sh(PAL["apron_rust"], .45), core=.1, rim=rim, rim_dir=rd, rim_px=6, ink=ink * .7, R=r)
+                for sg in (-1, 1): p_.stroke([(X(sg * .8), hy + r * 1.62), (X(sg * .45), hy + r * .85)], r * .07, r * .07, PAL["apron_rust"], taper=(0, 0))
+        if hooks.get("front_fn"): hooks["front_fn"](p_, bm)
+    arms2 = []
+    for ar in arms:
+        ar = dict(ar); ar.setdefault("wide", 1.0)
+        if ar.get("wristband"):
+            prev = ar.get("hold")
+            def hb(p_, hand, prev=prev, hr=ar.get("hr", r * .3)):
+                wristband(p_, hand[0], hand[1] - hr * .95, hr, L, rd)
+                if prev: prev(p_, hand)
+            ar["hand_under"] = hb
+        arms2.append(ar)
+    return person(p, hx, hy, r, yaw, pitch, L, rd, hf, col, sh, arms=arms2, bottom=bottom, ink=ink, rim=rim, front_fn=top_detail,
+                  modern=lambda p_, bm: None, seed=41, wide=1.0)
+
+def wristband(p, x, y, hr, L=(-.4, -.5, .75), rd=(1, -.3), ink=8):
+    """the plain white hospital wristband (no writing)"""
+    b = ellipse(x, y, hr * .95, hr * .32)
+    form(p, b, PAL["wristband"], light=L, shade="#b8bcc4", core=.15, rim=RIM, rim_dir=rd, rim_px=2, ink=ink * .6, R=hr * .2)
+
+
+# ====================================================================== THE JUPAN (the running device)
+def jupan(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), state=None, second=False, ink=None, rim=RIM, tilt=0.0, fallback=None, **hooks):
+    """the old man's wooden abacus, NO characters on it. (x, y) its centre, w its long side in px, ang its turn on screen (degrees,
+    clockwise). Two rods run along its length: the YEARS rod (12 big dark beads) and the MONTHS rod (12 small light beads). A COUNTED bead
+    is pushed to the TOP END (the end bar at the LEFT at ang 0; ang=90 puts the counted end UP the screen, as on his chest); the counted
+    beads stand apart from the rest by a clear gap. state = jupan_state(years, months, ...) (floats slide a bead part-way: 2.5 = the third
+    bead half-way across, the flick in-betweens). second=True: the second jupan (paler new wood). tilt: the frame seen tipped away
+    (0 flat to the lens .. .6), the far bar thinner. fallback (default JUPAN_FALLBACK): ONE rod of 12 big beads, months as the next bead
+    slid part-way (months / 12 of a step).
+    Returns dict(beads=[(x, y, rod, i)], ends=[(x, y)] (the two end bars), box=(x0, y0, x1, y1), hand_at=(x, y) the counting edge)."""
+    st = state or jupan_state(0, 0)
+    fb = JUPAN_FALLBACK if fallback is None else fallback
+    ink = ink if ink is not None else max(3.0, w * .012)
+    hgt = w * (.36 if fb else .48)
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    vy = 1 - tilt * .45
+    def T(u, v): return (x + u * ca - v * vy * sa, y + u * sa + v * vy * ca)
+    wood = mix(PAL["jupan_wood"], "#c8a878", .25) if second else PAL["jupan_wood"]
+    frame = mix(PAL["jupan_frame"], "#a88050", .25) if second else PAL["jupan_frame"]
+    hw, hh = w / 2, hgt / 2
+    bt = w * .055                          # frame bar thickness
+    # the board behind the rods (dark), the frame (four bars), a lower lip for thickness
+    p.flat(poly([T(-hw, -hh + w * .02), T(hw, -hh + w * .02), T(hw, hh + w * .035), T(-hw, hh + w * .035)]), _sh(frame, .55))
+    board = mix(PAL["bead_hi"], wood, .25)     # a PALE board behind the rods, so the dark year beads read at phone size
+    p.flat(poly([T(-hw + bt, -hh + bt), T(hw - bt, -hh + bt), T(hw - bt, hh - bt), T(-hw + bt, hh - bt)]), board)
+    p.multiply(poly([T(-hw + bt, -hh + bt), T(hw - bt, -hh + bt), T(hw - bt, -hh + bt * 2.2), T(-hw + bt, -hh + bt * 2.2)]), (.7, .62, .6), alpha=.8, blur=3)
+    p.multiply(poly([T(-hw + bt, -hh + bt), T(-hw + bt * 2.4, -hh + bt), T(-hw + bt * 2.4, hh - bt), T(-hw + bt, hh - bt)]), (.75, .66, .62), alpha=.6, blur=3)
+    for (u0, v0, u1, v1) in ((-hw, -hh, hw, -hh + bt), (-hw, hh - bt, hw, hh), (-hw, -hh, -hw + bt * 1.25, hh), (hw - bt * 1.25, -hh, hw, hh)):
+        bar = poly([T(u0, v0), T(u1, v0), T(u1, v1), T(u0, v1)])
+        form(p, bar, frame, light=L, shade=_sh(frame, .45), core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=bt * .6)
+        p.stroke([T(u0 + bt * .2, (v0 + v1) / 2), T(u1 - bt * .2, (v0 + v1) / 2)], max(1, w * .004), max(1, w * .004), mix(frame, "#e8c890", .3), alpha=.35)
+    # wood grain on the end bars, no marks or characters
+    rods = ([("y", 0.0)] if fb else [("y", -hh * .42), ("m", hh * .42)])
+    inner0, inner1 = -hw + bt * 1.25, hw - bt * 1.25
+    out = dict(beads=[], ends=[T(-hw, 0), T(hw, 0)], box=None, hand_at=None)
+    for rod, v in rods:
+        p.stroke([T(inner0, v), T(inner1, v)], max(2, w * .012), max(2, w * .012), "#2a1c14", taper=(0, 0))
+        p.stroke([T(inner0, v - w * .004), T(inner1, v - w * .004)], max(1, w * .004), max(1, w * .004), "#b89060", alpha=.6, taper=(0, 0))
+        n = JUPAN_RODS
+        if rod == "y":
+            cnt = float(st["years"]) + ((float(st["months"]) / 12.0) if fb else 0.0)
+            bw = (inner1 - inner0) / (n + 3.6) if fb else (inner1 - inner0) / (n + 3.8)
+            bh = hgt * (.66 if fb else .36)
+            col, hi, sh = PAL["bead_year"], "#8a6a50", "#0a0606"
+        else:
+            cnt = float(st["months"]); bw = (inner1 - inner0) / (n + 3.8); bh = hgt * .26
+            col, hi, sh = "#b4583a", "#f0b08a", "#5a2216"     # warm red-ochre month beads (pale ones vanished on the pale board)
+        gap = (inner1 - inner0) - n * bw
+        for i in range(n):
+            # bead i (0 = nearest the top end): counted if i < cnt; a fraction slides it across the gap
+            f = min(1.0, max(0.0, cnt - i))
+            u_c = inner0 + bw * (i + .5)                  # counted place
+            u_r = inner0 + gap + bw * (i + .5)            # resting place
+            u = u_r + (u_c - u_r) * f
+            cx, cy = T(u, v)
+            bead = poly([T(u - bw * .48, v - bh * .12), T(u - bw * .3, v - bh * .5), T(u + bw * .3, v - bh * .5), T(u + bw * .48, v - bh * .12),
+                         T(u + bw * .48, v + bh * .12), T(u + bw * .3, v + bh * .5), T(u - bw * .3, v + bh * .5), T(u - bw * .48, v + bh * .12)])
+            bead = spline([T(u - bw * .48, v), T(u - bw * .26, v - bh * .5), T(u + bw * .26, v - bh * .5), T(u + bw * .48, v), T(u + bw * .26, v + bh * .5),
+                           T(u - bw * .26, v + bh * .5)], t=.35)
+            form(p, bead, col, light=L, shade=sh, core=.1, grad=.8, rim=hi, rim_dir=rd, rim_px=max(2, bw * .12), ink=ink * .55, R=bw * .4, spec=(.22, 18))
+            p.stroke([T(u - bw * .46, v), T(u + bw * .46, v)], max(1, bw * .05), max(1, bw * .05), mix(col, "#000000", .35), alpha=.5, taper=(.2, .2))
+            out["beads"].append((cx, cy, rod, i))
+        if out["hand_at"] is None:
+            k = int(min(n - 1, max(0, math.floor(cnt))))
+            out["hand_at"] = T(inner0 + gap + bw * (k + .5), v)
+    xs = [T(u, v)[0] for u in (-hw, hw) for v in (-hh, hh)]; ys = [T(u, v)[1] for u in (-hw, hw) for v in (-hh, hh)]
+    out["box"] = (min(xs), min(ys), max(xs), max(ys))
+    return out
+
+def bead_clack(p, x, y, s=30, col="#3a2a20", a=.9):
+    """the drawn clack: two small ink ticks where a bead hits the bar (never a sound)"""
+    for dx, dy in ((-1, -1), (1, -1.3)):
+        p.stroke([(x + dx * s * .4, y + dy * s * .4), (x + dx * s * 1.0, y + dy * s * 1.0)], s * .16, s * .06, col, alpha=a, taper=(.1, .6))
+
+
+# ====================================================================== props: quilt, yo + begae, soban, sandals, laundry, the modern props
+def quilt(p, x, y, w, h, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), view="top", ink=10, rim=RIM, flat=0.0, collar=True, wrinkle=.6, seed=0):
+    """the ibul: a thick padded cotton quilt in WARM PERSIMMON ORANGE, pattern-free, its white cotton collar band at the top edge.
+    view 'top' (a rounded slab seen from above, (x, y) its centre, w x h) | 'side' (a soft hump: (x, y) the middle of its base).
+    flat 0..1: thinner padding (frail: the quilt flatter). Returns the mask."""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def T(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
+    r_ = np.random.default_rng(seed)
+    if view == "top":
+        pts = [T(-w / 2 + w * .03 * r_.uniform(-1, 1), -h / 2), T(0, -h / 2 - h * .01), T(w / 2, -h / 2 + h * .02), T(w / 2 + w * .02, 0), T(w / 2 - w * .01, h / 2),
+               T(0, h / 2 + h * .015), T(-w / 2, h / 2 - h * .01), T(-w / 2 - w * .02, 0)]
+        sh = spline(pts, t=.35)
+    else:
+        sh = spline([T(-w / 2, 0), T(-w * .45, -h * .7), T(-w * .2, -h * (1 - .3 * flat)), T(w * .2, -h * (.92 - .3 * flat)), T(w * .46, -h * .6), T(w / 2, 0)], t=.5)
+    m = form(p, sh, PAL["quilt"], light=L, shade=PAL["quilt_sh"], core=.05, core_soft=3, grad=.9, rim=rim, rim_dir=rd, rim_px=10, ink=ink,
+             R=min(w, h) * (.45 - .25 * flat), bounce="#c0704a", bounce_k=.3, smooth=.4)
+    mf = m.full()
+    for i in range(int(6 * wrinkle) + 2):   # soft padding dips: a shadow and a lit ridge
+        u = r_.uniform(-.42, .42) * w; v = r_.uniform(-.4, .4) * h
+        a0 = T(u - w * .12, v - h * .03); a1 = T(u, v + h * .02); a2 = T(u + w * .12, v - h * .01)
+        p.stroke([a0, a1, a2], max(3, min(w, h) * .03), 1, PAL["quilt_sh"], alpha=.45, clip=mf, taper=(.3, .5), blur=2)
+        p.stroke([(a0[0], a0[1] - 4), (a1[0], a1[1] - 5)], max(2, min(w, h) * .015), 1, "#ffc08a", alpha=.4, clip=mf, taper=(.3, .5))
+    if collar and view == "top":
+        band = poly([T(-w / 2 - 4, -h / 2 - 4), T(w / 2 + 4, -h / 2 - 4), T(w / 2 + 4, -h / 2 + h * .11), T(-w / 2 - 4, -h / 2 + h * .1)])
+        form(p, band, "#f3efe6", light=L, shade="#b8b2b4", core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=0, R=h * .05, clip=mf)
+        p.stroke([T(-w / 2, -h / 2 + h * .105), T(w / 2, -h / 2 + h * .11)], ink * .5, ink * .5, INK_W, alpha=.6, clip=mf)
+    return m
+
+def mat(p, x, y, w, h, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), view="top", ink=8, rim=RIM, pillow=True, pillow_at=None):
+    """the YO mattress (pale cream, thin, padded edges) and the firm rectangular BEGAE pillow with embroidered round end-caps.
+    view 'top' (from above; (x, y) the yo centre, the pillow at its top end) | 'side'. Returns dict(pillow=(x, y))."""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def T(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
+    if view == "top":
+        yo = spline([T(-w / 2, -h / 2), T(w / 2, -h / 2), T(w / 2, h / 2), T(-w / 2, h / 2)], t=.12)
+        contact(p, x, y + h * .02, w * .55, h * .53, alpha=.6, blur=14)
+        m = form(p, yo, PAL["yo"], light=L, shade="#b4a88e", core=.05, core_soft=3, grad=.7, rim=rim, rim_dir=rd, rim_px=6, ink=ink, R=w * .12, flat=.6)
+        mf = m.full()
+        for j in (-1, 1):   # the stitched border
+            p.stroke([T(j * (w / 2 - w * .06), -h / 2 + h * .03), T(j * (w / 2 - w * .06), h / 2 - h * .03)], 2.5, 2.5, "#b8a888", alpha=.6, clip=mf, taper=(0, 0))
+        out = dict(pillow=pillow_at or T(0, -h / 2 + h * .1))
+        if pillow: begae(p, *out["pillow"], w * .62, ang=ang, L=L, rd=rd, ink=ink, rim=rim, view="top")
+        return out
+    yo = spline([T(-w / 2, 0), T(-w / 2, -h), T(w / 2, -h), T(w / 2, 0)], t=.2)
+    form(p, yo, PAL["yo"], light=L, shade="#b4a88e", core=.1, grad=.7, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=h)
+    out = dict(pillow=pillow_at or T(-w / 2 + w * .12, -h * 1.6))
+    if pillow: begae(p, *out["pillow"], w * .2, ang=ang, L=L, rd=rd, ink=ink, rim=rim, view="side")
+    return out
+
+def begae(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, view="top"):
+    """the firm rectangular pillow: a cream cotton bolster with ROUND EMBROIDERED END-CAPS (red ground, a plain rosette, no characters)"""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def T(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
+    hgt = w * .34
+    body = spline([T(-w / 2, -hgt / 2), T(w / 2, -hgt / 2), T(w / 2, hgt / 2), T(-w / 2, hgt / 2)], t=.25)
+    form(p, body, PAL["begae"], light=L, shade="#8a7650", core=.1, grad=.8, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=hgt * .5)
+    for sg in (-1, 1):
+        c = T(sg * w * .47, 0); er = hgt * .52
+        cap = ellipse(c[0], c[1], er * .42, er, rot=ang)
+        form(p, cap, PAL["begae_cap"], light=L, shade=_sh(PAL["begae_cap"], .4), core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=er * .3)
+        for k in range(6):   # the rosette: petals of thread
+            t = k * math.pi / 3
+            p.flat(ellipse(c[0] + math.sin(t) * er * .18 * ca, c[1] + math.cos(t) * er * .45, er * .09, er * .16, rot=ang + math.degrees(t) * .2), "#f0d080", alpha=.9)
+        p.flat(ellipse(c[0], c[1], er * .1, er * .14, rot=ang), "#3a6a8a")
+
+def soban(p, x, y, w, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, view=.35, bowl=True, steam=0.0, f=0, fresh=True, eaten=0.0):
+    """the low round tray-table (soban) with its rim and short legs, a white bowl of RICE PORRIDGE (juk) and a spoon. (x, y) the centre of
+    the table top; view = the top ellipse's height/width (.15 side-on .. 1 from above). steam 0..1 (the steam puffs move with f)."""
+    rx, ry = w / 2, w / 2 * view
+    lh = w * .28 * math.sqrt(max(0.0, 1 - view * view))
+    for sg in (-1, 1):   # legs (two visible, curved)
+        lx = x + sg * rx * .62
+        lg = spline([(lx - w * .03, y + ry * .3), (lx + w * .03, y + ry * .3), (lx + sg * w * .04 + w * .02, y + ry * .3 + lh), (lx + sg * w * .04 - w * .03, y + ry * .3 + lh)], t=.3)
+        form(p, lg, PAL["soban"], light=L, shade=_sh(PAL["soban"], .5), core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink * .7, R=w * .03)
+    contact(p, x, y + ry * .3 + lh, rx * 1.0, ry * .45 + 4, alpha=.5, blur=10)
+    side = poly([(x - rx, y), (x + rx, y), (x + rx, y + w * .05), (x - rx, y + w * .05)])
+    form(p, D.path_union(side, ellipse(x, y + w * .05, rx, ry)), _sh(PAL["soban"], .2), light=L, shade=_sh(PAL["soban"], .55), core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink, R=w * .05)
+    top = ellipse(x, y, rx, ry)
+    m = form(p, top, PAL["soban"], light=L, shade=_sh(PAL["soban"], .4), core=.05, core_soft=3, grad=.6, rim=rim, rim_dir=rd, rim_px=4, ink=ink, R=w * .5, flat=.7, spec=(.12, 12))
+    p.ink(ellipse(x, y, rx * .9, ry * .9), max(2, ink * .4), _sh(PAL["soban"], .5), alpha=.6)
+    for k in range(4):   # wood grain
+        p.stroke([(x - rx * .7, y - ry * .5 + k * ry * .32), (x + rx * .7, y - ry * .4 + k * ry * .3)], 1.5, 1.5, _sh(PAL["soban"], .3), alpha=.35, clip=m.full())
+    if bowl:
+        bw = w * .34; by = y - ry * .05
+        bb = spline([(x - bw / 2, by), (x + bw / 2, by), (x + bw * .3, by + bw * .32), (x - bw * .3, by + bw * .32)], t=.5)
+        form(p, bb, "#f2efe8", light=L, shade="#a8a4b0", core=.12, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .8, R=bw * .3)
+        p.stroke([(x - bw * .48, by + bw * .1), (x + bw * .48, by + bw * .1)], bw * .03, bw * .03, "#5a7a9a", alpha=.7)
+        p.flat(ellipse(x, by, bw / 2, bw / 2 * view), "#d8d2c8")
+        pr = ellipse(x, by + bw * .02, bw * .44, bw * .44 * view)
+        form(p, pr, PAL["porridge"], light=L, shade="#c8b898", core=.1, rim=None, ink=0, R=bw * .2, flat=.5)
+        if eaten <= 0:
+            for k in range(5):
+                p.flat(ellipse(x + (k - 2) * bw * .08, by + bw * .02 + ((k * 37) % 5 - 2) * bw * .02 * view, bw * .03, bw * .02), "#fbf8f0", alpha=.8)
+        p.ink(ellipse(x, by, bw / 2, bw / 2 * view), max(2, ink * .5), INK_W, alpha=.8)
+        sx = x + rx * .55
+        p.stroke([(sx, y + ry * .1), (sx + w * .02, y - ry * .6)], w * .02, w * .015, "#a8a8a0", taper=(0, 0))   # the spoon
+        p.flat(ellipse(sx, y + ry * .2, w * .03, w * .02), "#c8c8c0")
+        if steam > 0:
+            for k in range(3):
+                t = ((f * .012 + k / 3.0) % 1.0)
+                sx2 = x + (k - 1) * bw * .2 + math.sin(f * .05 + k) * bw * .08; sy = by - bw * .1 - t * bw * 1.4
+                p.add(ellipse(sx2, sy, bw * (.08 + .1 * t), bw * (.12 + .12 * t)), "#ffffff", alpha=steam * .4 * (1 - t) * min(1, t * 4), blur=bw * .06)
+    return m
+
+def sandals_pair(p, x, y, s, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, ang=-10, leaves=0.0, frost=0.0, seed=0):
+    """his straw sandals (jipsin) paired neatly on the step stone (the daetdol), toes out; leaves / frost collect on them (0..1)"""
+    for k, dx in ((0, -.42), (1, .42)):
+        cx = x + dx * s; ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        sh = spline([(cx - s * .25, y - s * .55), (cx + s * .25, y - s * .55), (cx + s * .3, y + s * .3), (cx, y + s * .55), (cx - s * .3, y + s * .3)], t=.6)
+        m = form(p, sh, PAL["sandal"], light=L, shade=_sh(PAL["sandal"], .4), core=.1, rim=rim, rim_dir=rd, rim_px=3, ink=ink, R=s * .2)
+        p.flat(ellipse(cx, y - s * .05, s * .17, s * .35), _sh(PAL["sandal"], .45))
+        for j in range(6):
+            p.stroke([(cx - s * .27, y - s * .45 + j * s * .17), (cx + s * .27, y - s * .45 + j * s * .17)], 2, 2, _sh(PAL["sandal"], .3), alpha=.6, clip=m.full())
+    r_ = np.random.default_rng(seed)
+    for i in range(int(leaves * 7)):
+        lx, ly = x + r_.uniform(-.8, .8) * s, y + r_.uniform(-.4, .5) * s
+        lf = ellipse(lx, ly, s * .14, s * .07, rot=r_.uniform(0, 180))
+        form(p, lf, mix("#c86a2a", "#a89a3a", r_.uniform(0, 1)), light=L, shade="#6a3a1a", rim=None, ink=ink * .4, R=s * .05)
+    if frost > 0:
+        for i in range(int(frost * 60)):
+            p.flat(ellipse(x + r_.uniform(-.8, .8) * s, y + r_.uniform(-.5, .5) * s, 2.5, 2.5), "#f4f8ff", alpha=.8)
+
+def laundry(p, x, y, s, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, bats=True):
+    """a woven laundry basket heaped with white cloth and two wooden laundry bats (bangmangi)"""
+    bk = spline([(x - s * .6, y - s * .2), (x + s * .6, y - s * .2), (x + s * .5, y + s * .3), (x - s * .5, y + s * .3)], t=.4)
+    m = form(p, bk, "#b89a62", light=L, shade="#6a5230", core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink, R=s * .2)
+    for j in range(5): p.stroke([(x - s * .55, y - s * .12 + j * s * .09), (x + s * .55, y - s * .12 + j * s * .09)], 2, 2, "#7a6038", alpha=.6, clip=m.full())
+    form(p, spline([(x - s * .55, y - s * .2), (x - s * .3, y - s * .5), (x + s * .1, y - s * .42), (x + s * .5, y - s * .55), (x + s * .58, y - s * .2)], t=.7),
+         PAL["laundry_white"], light=L, shade="#a8a8b4", core=.1, rim=rim, rim_dir=rd, rim_px=4, ink=ink * .7, R=s * .2)
+    if bats:
+        for k, dx in ((0, .3), (1, .5)):
+            bx = x + s * dx
+            p.stroke([(bx, y - s * .5), (bx + s * .15, y - s * 1.0)], s * .12, s * .1, "#a07a4a", taper=(0, .1))
+            p.ink(D.taper_poly([(bx, y - s * .5), (bx + s * .15, y - s * 1.0)], s * .12, s * .1, taper=(0, .1)), ink * .5, INK_W)
+
+def letter(p, x, y, w, ang=0.0, L=(-.4, -.5, .75), rd=(1, -.3), ink=6, rim=RIM, folded=True):
+    """the blank folded letter (no writing, no logo): a cream sheet folded in three, the fold lines in soft shadow"""
+    hgt = w * .66; ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def T(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
+    sh = poly([T(-w / 2, -hgt / 2), T(w / 2, -hgt / 2), T(w / 2, hgt / 2), T(-w / 2, hgt / 2)])
+    m = form(p, sh, PAL["letter"], light=L, shade="#b8b4b0", core=.05, rim=rim, rim_dir=rd, rim_px=3, ink=ink, R=w * .1, flat=.7)
+    if folded:
+        for v in (-hgt / 6, hgt / 6):
+            p.stroke([T(-w / 2, v), T(w / 2, v)], 2.5, 2.5, "#a8a4a0", alpha=.7, clip=m.full(), taper=(0, 0))
+            p.multiply(poly([T(-w / 2, v), T(w / 2, v), T(w / 2, v + hgt * .06), T(-w / 2, v + hgt * .06)]), (.88, .86, .9), alpha=.6, clip=m.full())
+    return m
+
+def box(p, x, y, w, L=(-.4, -.5, .75), rd=(1, -.3), ink=8, rim=RIM, stall=0.0, contents=True):
+    """the plain cardboard box (kraft, no logo) of desk things (a mug, a small plant, a desk lamp); stall 0..1 turns it into the counter
+    of a small street-food stall (a cloth over the top, paper food trays, a cloth awning above)"""
+    hgt = w * .62; d = w * .25
+    contact(p, x, y + hgt / 2, w * .62, d * .4, alpha=.6, blur=10)
+    fr = poly([(x - w / 2, y - hgt / 2), (x + w / 2, y - hgt / 2), (x + w / 2, y + hgt / 2), (x - w / 2, y + hgt / 2)])
+    tp = poly([(x - w / 2, y - hgt / 2), (x + w / 2, y - hgt / 2), (x + w / 2 - d * .6, y - hgt / 2 - d), (x - w / 2 + d * .6, y - hgt / 2 - d)])
+    if contents and stall < .5:
+        lx = x + w * .2
+        p.stroke([(lx, y - hgt / 2), (lx + w * .05, y - hgt / 2 - w * .45), (lx - w * .15, y - hgt / 2 - w * .55)], w * .03, w * .03, "#3a3a40", taper=(0, 0))
+        form(p, ellipse(lx - w * .2, y - hgt / 2 - w * .5, w * .12, w * .07, rot=20), "#3a4a5a", light=L, shade="#1a2430", rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=w * .05)
+        form(p, ellipse(x - w * .25, y - hgt / 2 - w * .12, w * .1, w * .14), "#4a7a3a", light=L, shade="#24401c", rim=rim, rim_dir=rd, rim_px=3, ink=ink * .6, R=w * .06)
+        form(p, poly([(x - w * .05, y - hgt / 2 - w * .16), (x + w * .1, y - hgt / 2 - w * .16), (x + w * .09, y - hgt / 2), (x - w * .04, y - hgt / 2)]), "#e8e4dc", light=L, shade="#a8a4a8", rim=rim, rim_dir=rd, rim_px=2, ink=ink * .6, R=w * .04)
+    form(p, tp, _sh(PAL["box_kraft"], .35), light=L, shade=_sh(PAL["box_kraft"], .6), rim=None, ink=ink * .7, R=w * .1)
+    m = form(p, fr, PAL["box_kraft"], light=L, shade=_sh(PAL["box_kraft"], .4), core=.05, rim=rim, rim_dir=rd, rim_px=5, ink=ink, R=w * .3, flat=.6)
+    p.stroke([(x - w / 2, y - hgt / 2 + hgt * .1), (x + w / 2, y - hgt / 2 + hgt * .1)], 4, 4, _sh(PAL["box_kraft"], .3), alpha=.6, clip=m.full())
+    p.stroke([(x - w * .12, y - hgt * .1), (x + w * .12, y - hgt * .1)], hgt * .1, hgt * .1, _sh(PAL["box_kraft"], .45), alpha=.8, taper=(.3, .3))   # hand hole
+    if stall > 0:
+        a = min(1.0, stall)
+        cl = poly([(x - w * .56, y - hgt / 2 - d * .2), (x + w * .56, y - hgt / 2 - d * .2), (x + w * .54, y - hgt * .1), (x - w * .54, y - hgt * .12)])
+        form(p, cl, "#e8dcc4", light=L, shade="#a89880", rim=rim, rim_dir=rd, rim_px=4, ink=ink * .7, R=w * .1, alpha=a)
+        for k in (-1, 1):
+            tx = x + k * w * .22; ty = y - hgt / 2 - d * .45
+            form(p, ellipse(tx, ty, w * .14, w * .05), "#f0ece4", light=L, shade="#b0aca8", rim=rim, rim_dir=rd, rim_px=2, ink=ink * .5, R=w * .03, alpha=a)
+            for j in range(3): p.flat(ellipse(tx + (j - 1) * w * .05, ty - w * .015, w * .03, w * .022), "#c86a3a", alpha=a)
+    return m
+
+
+def prop(name, p, *a, **k):
+    """the props by name: 'quilt', 'mat', 'begae', 'soban', 'stick' (walking_stick), 'sandals', 'laundry', 'letter', 'box', 'jige',
+    'wristband', 'jupan', 'clack'"""
+    fn = dict(quilt=quilt, mat=mat, begae=begae, soban=soban, stick=walking_stick, sandals=sandals_pair, laundry=laundry, letter=letter,
+              box=box, wristband=wristband, jupan=jupan, clack=bead_clack)[name]
+    return fn(p, *a, **k)
+
+
+# ============================================================================================================================
+# ====================================================================== THE PASS: one 3D layout (A)
+# ============================================================================================================================
+class PCam(Cam):
+    """the layouts' camera: world +x is screen RIGHT when looking north (+z); y up. up=(0, 0, 1) for a straight-down lens."""
+    def __init__(self, eye, target, up=(0, 1, 0), f=1000.0, cx=540.0, cy=960.0, roll=0.0):
+        super().__init__(eye, target, up=up, f=f, cx=cx, cy=cy, roll=roll)
+        self.r = -self.r
+
+# The pass in metres. North (+z) is UP the slope. The village lies at the foot (z < 0) along a lane that continues the footpath south;
+# the slope is a smooth S-curve to the crest at z = 70 (22 m up), hills rising on both sides (a saddle: a PASS, never a round mound).
+CREST_Z, CREST_H = 70.0, 22.0
+STONE_Z = 46.5                      # THE ONE GREY STONE: a third of the way down from the crest, in the path
+STREAM_Z = -3.5
+HOUSE = dict(x=-9.0, z=-15.0, w=7.0, d=4.2, face=1)     # the old man's house: front wall facing the lane (+x)
+def path_x(z):
+    z = np.asarray(z, np.float64)
+    return 2.6 * np.sin(z / 17.0) + 1.2 * np.sin(z / 7.3 + 1.0) * np.clip(z / 20.0, 0, 1)
+
+def _hp(z):
+    """the slope profile: flat village (z < 0), a CONCAVE climb (z ** 1.5: from anywhere on the path the crest stays in view), a rounded
+    crest at CREST_Z, then the far side falling away"""
+    z = np.asarray(z, np.float64); H0 = CREST_H / (1 + 4.5 / 64); s = 1.5 * H0 / 64
+    up = H0 * np.clip(z / 64.0, 0, 1) ** 1.5
+    d = z - 64.0
+    cap = H0 + s * d - s * d * d / 12.0
+    d2 = np.maximum(z - 76.0, 0)
+    far = H0 - s * d2 + .004 * d2 * d2
+    return np.where(z < 64, up, np.where(z < 76, cap, np.maximum(far, H0 - 14)))
+
+def ground_h(x, z):
+    """terrain height (m) at world (x, z): the slope profile + the saddle's sides + soft bumps + the stream channel"""
+    x = np.asarray(x, np.float64); z = np.asarray(z, np.float64)
+    h = _hp(z) + .0065 * x * x * (1 + .4 * np.clip((z - 20) / 50, 0, 1)) + .0025 * np.maximum(np.abs(x) - 30, 0) ** 2
+    h = h + .25 * np.sin(x * .31 + z * .17) * np.sin(z * .23 - x * .11) + .12 * np.sin(x * .9) * np.cos(z * .7)
+    h = h - .5 * np.exp(-((z - STREAM_Z) / 1.4) ** 2)                                     # the stream bed
+    h = h - .06 * np.exp(-((x - path_x(z)) / .9) ** 2) * (z > 0)                          # the trodden path
+    return h
+
+def _vnoise(x, z, seed=0, scale=1.0):
+    """smooth value noise in world (x, z), -1..1"""
+    x = np.asarray(x, np.float64) * scale + seed * 17.3; z = np.asarray(z, np.float64) * scale - seed * 9.1
+    xi, zi = np.floor(x), np.floor(z); xf, zf = x - xi, z - zi
+    def h(i, j):
+        v = np.sin(i * 127.1 + j * 311.7 + seed * 74.7) * 43758.5453
+        return (v - np.floor(v)) * 2 - 1
+    u, v = xf * xf * (3 - 2 * xf), zf * zf * (3 - 2 * zf)
+    return (h(xi, zi) * (1 - u) + h(xi + 1, zi) * u) * (1 - v) + (h(xi, zi + 1) * (1 - u) + h(xi + 1, zi + 1) * u) * v
+
+def stone_pos():
+    x = float(path_x(STONE_Z)) + .15; return (x, float(ground_h(x, STONE_Z)), STONE_Z)
+
+# light states: direction TO the sun (world), sun colour + strength, ambient (sky fill), sky top/low, glow, haze, grass tint, night
+def _sd(az, el):
+    """az: degrees from north (+z) toward east (+x); el: degrees above the horizon"""
+    a, e = math.radians(az), math.radians(el)
+    return unit(np.array([math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)]))
+PASS_SUN = {
+    "afternoon_warm":   dict(sun=_sd(-18, 9), sun_col=(1.0, .82, .56), sun_k=1.0, amb=(.5, .56, .66), sky=("#6e9cc8", "#f2d6a8"), glow="#ffd290", haze="#e8dcc4", grass=(1.0, 1.0, 1.0)),
+    "afternoon_shadow": dict(sun=_sd(-18, 4.5), sun_col=(1.0, .72, .46), sun_k=.85, amb=(.4, .47, .62), sky=("#5a80b0", "#f0c090"), glow="#ffc070", haze="#c8ccd4", grass=(.92, .96, 1.04), shadow=True),
+    "dusk_blue":        dict(sun=_sd(-30, -3), sun_col=(.6, .62, .9), sun_k=.12, amb=(.3, .34, .52), sky=("#2a3868", "#9a8aa8"), glow="#e8a088", haze="#6a7090", grass=(.8, .88, 1.1), night=.5),
+    "day_soft":         dict(sun=_sd(30, 35), sun_col=(1.0, .95, .85), sun_k=.8, amb=(.6, .64, .72), sky=("#7aa6d4", "#e4ecf0"), glow="#fff4dc", haze="#dce4e8", grass=(1.0, 1.0, 1.0)),
+    "morning_gold":     dict(sun=_sd(12, 10), sun_col=(1.0, .84, .55), sun_k=1.05, amb=(.52, .58, .7), sky=("#78a8d8", "#f8deb0"), glow="#ffe0a0", haze="#f0e4c8", grass=(1.04, 1.02, .94)),
+    "morning_high":     dict(sun=_sd(20, 24), sun_col=(1.0, .9, .7), sun_k=1.0, amb=(.56, .62, .72), sky=("#6ea0d4", "#f4e8cc"), glow="#fff0c8", haze="#eae6d8", grass=(1.02, 1.02, .96)),
+    "sunset_amber":     dict(sun=_sd(-25, 4), sun_col=(1.0, .66, .36), sun_k=.95, amb=(.48, .44, .52), sky=("#4a5a92", "#f4a058"), glow="#ffb060", haze="#f0b888", grass=(1.06, .94, .8)),
+    "dusk_years":       dict(sun=_sd(-30, 2), sun_col=(1.0, .6, .4), sun_k=.7, amb=(.42, .4, .52), sky=("#3e4a80", "#e89a72"), glow="#ffa070", haze="#c89a8a", grass=(1.0, .9, .82)),
+    "summer":           dict(sun=_sd(10, 30), sun_col=(1.0, .94, .8), sun_k=1.0, amb=(.56, .62, .72), sky=("#5a96d8", "#dceaf4"), glow="#fff6dc", haze="#dce8ec", grass=(.95, 1.08, .9)),
+    "autumn":           dict(sun=_sd(-10, 18), sun_col=(1.0, .82, .58), sun_k=.95, amb=(.54, .54, .6), sky=("#6a94c4", "#f0dcb4"), glow="#ffd8a0", haze="#e8d8c0", grass=(1.25, .88, .55), season="autumn"),
+    "winter":           dict(sun=_sd(0, 12), sun_col=(.98, .92, .86), sun_k=.7, amb=(.66, .7, .8), sky=("#8aa4c4", "#e4e8ee"), glow="#fff0e0", haze="#e4e8f0", grass=(1.0, 1.0, 1.0), season="winter"),
+    "spring":           dict(sun=_sd(15, 26), sun_col=(1.0, .94, .82), sun_k=.95, amb=(.6, .64, .72), sky=("#7eaedc", "#eef0e8"), glow="#fff4e0", haze="#e8ece6", grass=(1.0, 1.08, .9), season="spring"),
+    "sunrise":          dict(sun=_sd(8, 3), sun_col=(1.0, .74, .48), sun_k=1.0, amb=(.5, .5, .62), sky=("#5a78b4", "#f8b888"), glow="#ffc888", haze="#f0c8a8", grass=(1.04, .98, .9)),
+}
 
 class Pass:
-    """the village, the slope, the stone, the cairn, the house and porch: ONE 3D layout (A). cam(name) / render(cam, tod, **opts)"""
-    def cam(self, name): _todo("Pass.cam")
-    def render(self, cam, tod, **opts): _todo("Pass.render")
+    """THE PASS as ONE 3D layout: the village at the foot (choga houses with low stone walls, the old man's thatched house with its maru
+    porch and paper doors, onggi jars on a jangdokdae, a persimmon tree, the stream with flat washing stones, the jangseung pair at the
+    village entrance), the long grassy slope with the footpath, THE ONE GREY STONE a third of the way down, bent red pines at the edges and
+    the ridge, the seonangdang cairn and the cloth-tied tree at the crest (drawn straight), layered ridges in haze.
+    Pass.cam(name) -> PCam for PASS_CAMS; Pass().render(cam, tod, **opts) -> dict(img (H, W, 3) before the light pass, occl (H, W) all but
+    sky, depth (H, W) metres to the terrain (inf = sky), pts {name: (x, y)} (stone, stone_top, cairn, crest, house_door, porch, gate,
+    jangseung, stream, sun), L (light dict for light_pass: sun glow, haze), sun_xy, horizon, cam).
+    opts: cairn=True (False hides the shrine: shot 1 keeps the crest bare), village=True, pines=True, stone=True, sun=None (a world direction
+    to override the tod's), grass_k=1.0 (grass stroke density), shadow_band=None ((z0, z1): a cloud-shadow band across the slope) |
+    'auto', hill_shadow=None (0..1: the hill's own shadow reaches down; None = the tod's), season=None, blur=0 (px, for close shots)."""
+    CAMS = {
+        # name: (eye, target, f[, up])
+        "PATH_WALK":     ((None, .55, 37.5), (None, 9.5, 66.0), 1150.0),      # low on the path below the stone, up the slope to the crest
+        "STONE_GROUND":  ((None, .12, 45.2), (None, 3.2, 52.0), 900.0),       # lens in the grass just downhill of the stone, worm's-eye
+        "SLOPE_HIGH":    ((None, 5.5, 24.0), (None, -.6, 42.0), 1000.0),      # high, downhill, the fall line above him
+        "FOOT_TOPDOWN":  ((None, 3.2, 4.0), (None, -1.0, 4.0001), 980.0, (0, 0, 1)),   # straight down on the grass at the foot (TOPDOWN_LOCK)
+        "FOOT_SIT":      ((None, .45, 1.5), (None, 9.0, 46.0), 1050.0),       # low at the foot, the slope rising behind to the stone
+        "FACE_CLOSE":    ((None, 1.6, 1.0), (None, 4.5, 30.0), 1300.0),       # close on his face, the slope's edge and sky behind
+        "VILLAGE_STREAM": ((9.5, .7, -7.5), (2.0, 7.0, 40.0), 1000.0),        # at the stream, up the slope behind
+        "CAIRN_LOW":     ((None, .45, 66.0), (None, 2.0, 72.0), 900.0),       # low at the crest: the cairn and the cloth-tied tree
+        "STONE_REVERSE": ((None, 2.3, 50.5), (None, -2.0, 8.0), 1000.0),      # from up the slope behind the stone, down to the foot
+        "SHADOW_CLOSE":  ((None, 1.4, .5), (None, 8.0, 40.0), 1250.0),       # close at the foot in the hill's shadow
+        "FOOT_HIGH":     ((None, 4.6, 8.5), (None, -3.0, -6.0), 950.0),       # high, above and in front of him at the foot, the village roofs beyond
+        "LANE_TRACK":    ((None, 1.2, -24.0), (None, 1.6, -4.0), 1000.0),     # in the lane, looking back to the village entrance and the posts
+        "YARD_GATE":     ((-1.0, 1.1, -16.5), (-9.0, 1.6, -14.5), 950.0),     # in the lane at his yard gate: the thatched house behind
+        "LANE_LOW":      ((None, .55, -5.5), (None, 1.2, -30.0), 950.0),      # the lane from the entrance end, low, bright morning
+        "CREST_TRUST":   ((None, .45, 43.8), (None, 8.0, 50.0), 1000.0),      # low on the path below him at the stone, the sky behind
+        "CLIMB_LOW":     ((None, .5, 33.0), (None, 6.5, 52.0), 1000.0),       # low on the path, looking up the slope
+        "MONTAGE_LOCK":  ((None, 3.4, 50.0), (None, -1.0, 6.0), 1050.0),      # a high three-quarter from just above the stone, down to the foot
+        "FOOT_CROWD":    ((None, 3.6, 13.0), (None, .4, -3.0), 1000.0),       # a little up the slope, down at the foot
+        "PORCH_DUSK":    ((-3.0, 1.1, -13.2), (-8.2, .9, -15.2), 900.0),      # in his yard facing the maru porch
+        "SEASONS_LOCK":  ((5.0, 1.2, -6.5), (1.0, 9.0, 45.0), 1000.0),        # by the stream, the pass behind
+        "STONE_STAND":   ((None, 3.0, 50.5), (None, 9.0, 40.0), 1000.0),      # high three-quarter at the stone, down the slope
+        "SUNRISE_PATH":  ((None, 1.9, 49.0), (None, 7.4, 30.0), 1000.0),     # from the stone a little above, down the path (the far ridge)
+    }
+    XOFF = {"PATH_WALK": (.9, -.4), "STONE_GROUND": (-.2, .3), "SLOPE_HIGH": (.0, .0), "FOOT_TOPDOWN": (.6, .6), "FOOT_SIT": (1.6, .4),
+            "FACE_CLOSE": (.8, .6), "CAIRN_LOW": (-2.6, 2.6), "STONE_REVERSE": (.8, -.6), "SHADOW_CLOSE": (.5, .5), "FOOT_HIGH": (.4, .2),
+            "LANE_TRACK": (.0, .0), "LANE_LOW": (.0, .0), "CREST_TRUST": (-.6, .6), "CLIMB_LOW": (.4, -.2), "MONTAGE_LOCK": (2.0, -.6),
+            "FOOT_CROWD": (1.5, .0), "STONE_STAND": (-2.2, .5), "SUNRISE_PATH": (.9, -.3)}
+
+    @staticmethod
+    def cam(name, cx=540.0, cy=960.0, zoom=1.0):
+        c = Pass.CAMS[name]; e, t, f = list(c[0]), list(c[1]), c[2]; up = c[3] if len(c) > 3 else (0, 1, 0)
+        ox = Pass.XOFF.get(name, (0, 0))
+        if e[0] is None: e[0] = float(path_x(e[2])) + ox[0]
+        if t[0] is None: t[0] = float(path_x(max(t[2], -40))) + ox[1]
+        e[1] = float(ground_h(e[0], e[2])) + e[1]; t[1] = float(ground_h(t[0], t[2])) + t[1]
+        return PCam(e, t, up=up, f=f * zoom, cx=cx, cy=cy)
+
+    @staticmethod
+    def cam_at(eye, target, f=1000.0, cx=540.0, cy=960.0, roll=0.0, up=(0, 1, 0)):
+        return PCam(eye, target, up=up, f=f, cx=cx, cy=cy, roll=roll)
+
+    def __init__(self, seed=3):
+        self.seed = seed
+
+    # ---------------------------------------------------------------- the terrain (ray-marched height field)
+    def _rays(self, cam, h, w, s):
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float64)
+        xx = (xx + .5) * s - .5; yy = (yy + .5) * s - .5
+        dx = (xx - cam.cx) / cam.f; dy = -(yy - cam.cy) / cam.f
+        dirs = cam.fwd[None, None, :] + cam.r[None, None, :] * dx[..., None] + cam.u[None, None, :] * dy[..., None]
+        return dirs / np.linalg.norm(dirs, axis=2, keepdims=True)
+
+    def _march_core(self, e, dirs, t, alive, iters, tmax=900.0):
+        hit = np.zeros(t.shape, bool)
+        for it in range(iters):
+            idx = np.nonzero(alive)
+            if not len(idx[0]): break
+            tt = t[idx]; dd = dirs[idx]
+            P = e[None, :] + dd * tt[:, None]
+            gap = P[:, 1] - ground_h(P[:, 0], P[:, 2])
+            under = gap < .004
+            hit[idx[0][under], idx[1][under]] = True
+            step = np.clip(gap * .45, .015 + tt * .002, 40.0)
+            tn = tt + step
+            done = under | (tn > tmax) | ((dd[:, 1] > .02) & (P[:, 1] > 60))
+            t[idx] = np.where(under, tt, tn)
+            al = alive[idx]; al[done] = False; alive[idx] = al
+        return t, hit
+
+    def _march(self, cam):
+        """ray-march the height field at half resolution, then finish each full-resolution ray from just short of its neighbours' hits"""
+        e = cam.e; s = 2
+        hd = self._rays(cam, H // s, W // s, s)
+        th, hh = self._march_core(e, hd, np.full((H // s, W // s), .05), np.ones((H // s, W // s), bool), 150)
+        th = np.where(hh, th, 1e4).astype(np.float32)
+        th = cv2.erode(th, np.ones((3, 3), np.uint8))                     # the nearest of the neighbours: never start past a ridge
+        t0 = cv2.resize(th, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float64)
+        dirs = self._rays(cam, H, W, 1)
+        start = np.where(t0 < 1e4, np.maximum(.05, t0 * .97 - .3), .05)
+        alive = np.ones((H, W), bool)
+        # rays whose neighbourhood was all sky: march them coarsely too (thin ridges), but they start at .05
+        t, hit = self._march_core(e, dirs, start.copy(), alive, 60)
+        idx = np.nonzero(hit)
+        if len(idx[0]):
+            tt = t[idx]; dd = dirs[idx]; lo = np.maximum(.05, tt - np.clip(tt * .02, .02, 2.0)); hi = tt
+            for _ in range(10):
+                mid = (lo + hi) / 2; P = e[None, :] + dd * mid[:, None]
+                below = P[:, 1] < ground_h(P[:, 0], P[:, 2])
+                hi = np.where(below, mid, hi); lo = np.where(below, lo, mid)
+            t[idx] = hi
+        t = np.where(hit, t, np.inf)
+        return dirs, t, hit
+
+    def render(self, cam, tod="afternoon_warm", cairn=True, village=True, pines=True, stone=True, sun=None, grass_k=1.0, shadow_band=None,
+               hill_shadow=None, season=None, blur=0.0, sky_k=1.0):
+        S = dict(PASS_SUN[tod]); self.S = S; self._village_on = village; self.grass_k = grass_k
+        if sun is not None: S["sun"] = unit(np.array(sun, float))
+        season = season or S.get("season")
+        SUN = S["sun"]; e = cam.e
+        dirs, t, hit = self._march(cam)
+        # ---- sky: gradient, sun glow, cloud banks, far ridges in haze
+        el = np.clip(dirs[..., 1], -.2, 1).astype(np.float32)
+        tt_ = np.clip(el / .45, 0, 1) ** .6
+        top, low = np.array(D.C(S["sky"][0]), np.float32), np.array(D.C(S["sky"][1]), np.float32)
+        sky = low * (1 - tt_[..., None]) + top * tt_[..., None]
+        cs = np.clip(dirs @ SUN, 0, 1).astype(np.float32)
+        sky = sky + np.array(D.C(S["glow"]), np.float32) * (cs ** 40 * .6 + cs ** 6 * .28)[..., None]
+        img = sky.astype(np.float32)
+        sun_far = e + SUN * 1000
+        sun_xy = cam.pt(sun_far) if cam.depth(sun_far) > 0 else (cam.cx, -3000.0)
+        hz_y = cam.pt(e + unit(np.array([cam.fwd[0], 0, cam.fwd[2]])) * 1000)[1] if abs(cam.fwd[1]) < .97 else -5000
+        sk = Plane()
+        first = np.where(hit.any(0), hit.argmax(0), H)            # the skyline row of each column
+        sky_low = float(np.percentile(first, 25))
+        if sky_low > 160 and S.get("night", 0) < .9:
+            hb = sky_low; c0 = mix(S["sky"][0], "#ffffff", .25)
+            bands = [(int(hb * .22), max(14, hb * .035), 3, c0, mix(S["glow"], "#ffffff", .45), mix(S["sky"][0], "#3a3050", .15)),
+                     (int(hb * .5), max(18, hb * .05), 4, mix(S["sky"][0], S["sky"][1], .45), mix(S["glow"], "#ffffff", .3), mix(S["sky"][0], "#3a3050", .2)),
+                     (int(hb * .8), max(22, hb * .065), 4, mix(S["sky"][1], S["sky"][0], .35), mix(S["glow"], "#ffffff", .2), mix(S["sky"][0], "#3a3050", .25))]
+            cloud_sky(sk, sun_xy, bands, seed=self.seed + int(abs(cam.e[2])) % 7)
+        img = D.compose([(sk, dict(blur=.8))], base=img)
+        far = Plane(); self._ridges(far, cam, S)
+        hazec = tuple(np.clip(np.array(D.C(S["haze"]), np.float32), 0, 1))
+        img = D.compose([(far, {})], base=img)
+        # ---- ground: grass, the path, the stream, seasons; lit by the sun (+ the hill's own shadow), ambient, distance haze
+        P = e[None, None, :] + dirs * np.where(hit, t, 0)[..., None]
+        Px, Py, Pz = P[..., 0], P[..., 1], P[..., 2]
+        ee = .06
+        hxp = ground_h(Px + ee, Pz) - ground_h(Px - ee, Pz); hzp = ground_h(Px, Pz + ee) - ground_h(Px, Pz - ee)
+        N = np.stack([-hxp, np.full_like(hxp, 2 * ee), -hzp], -1); N /= np.linalg.norm(N, axis=2, keepdims=True)
+        ndl = np.clip(N @ SUN, 0, 1)
+        shad = np.zeros((H, W))
+        hs = S.get("shadow", False) if hill_shadow is None else hill_shadow
+        if hs:   # the terrain's own shadow: march toward the sun from each ground point
+            idx = np.nonzero(hit); Q = P[idx]; occ = np.zeros(len(Q))
+            for k in range(48):
+                d_ = .5 + k * k * .09
+                Q2 = Q + SUN[None, :] * d_
+                occ = np.maximum(occ, np.clip((ground_h(Q2[:, 0], Q2[:, 2]) - Q2[:, 1]) * 2.0, 0, 1))
+            shad[idx] = occ * (1.0 if hs is True else float(hs))
+            shad = cv2.GaussianBlur(shad.astype(np.float32), (0, 0), 2.0)
+        if shadow_band is not None:
+            z0, z1 = shadow_band
+            shad = np.maximum(shad, np.clip(np.minimum(Pz - z0, z1 - Pz) / 2.0, 0, 1) * (.6 + .4 * (_vnoise(Px, Pz, 9, .08) > -.4)) * hit)
+        n1 = _vnoise(Px, Pz, 1, .35); n2 = _vnoise(Px, Pz, 2, 1.3); n3 = _vnoise(Px, Pz, 3, .06)
+        gl, gm, gs = (np.array(D.C(PAL[k]), np.float32) for k in ("grass_lit", "grass_mid", "grass_shadow"))
+        gk = np.clip(.55 + .22 * n1 + .12 * n2 + .1 * n3, 0, 1)[..., None]
+        g = gm * (1 - gk) + gl * gk
+        if season == "autumn": g = g * np.array([1.0, .8, .5], np.float32) + np.array([.18, .1, 0], np.float32) * gk
+        g = g * np.array(S["grass"], np.float32)
+        pd = np.abs(Px - path_x(np.maximum(Pz, -60))); pw = np.where(Pz < -6, 1.6, .6) + .15 * n2
+        path = (pd < pw) & hit & (Pz < CREST_Z + 30)
+        earth = np.array(D.C(PAL["path_earth"]), np.float32) * (.85 + .18 * n2[..., None])
+        g = np.where(path[..., None], earth, g)
+        edge = (np.abs(pd - pw) < .12) & hit
+        g = np.where(edge[..., None], g * .78, g)
+        strm = (np.abs(Pz - STREAM_Z) < .75 + .2 * n2) & hit & (np.abs(Px - path_x(STREAM_Z)) > .9)
+        water = np.array(D.C(PAL["stream"]), np.float32)
+        if season == "winter":
+            snow = np.array([.92, .94, .98], np.float32) * (.9 + .08 * n2[..., None])
+            g = np.where((n1[..., None] > -.6) & ~path[..., None], snow, g * .9 + .1)
+        lit = (np.array(S["amb"], np.float32)[None, None, :] * (.75 + .25 * N[..., 1:2]) +
+               np.array(S["sun_col"], np.float32) * (ndl * S["sun_k"] * (1 - shad) * .95)[..., None])
+        g = g * lit
+        sky_refl = top * .55 + low * .45
+        g = np.where(strm[..., None], water * .5 + sky_refl * .55 + .06 * n2[..., None], g)
+        # haze with distance (aerial perspective)
+        dist = np.where(hit, t, 1e9)
+        hz = np.clip(1 - np.exp(-np.maximum(dist - 12, 0) / 75), 0, .82)[..., None]
+        g = g * (1 - hz) + np.array(D.C(S["haze"]), np.float32) * hz
+        img = np.where(hit[..., None], g.astype(np.float32), img)
+        self.tdepth = np.where(hit, (P - e) @ cam.fwd, np.inf).astype(np.float32)
+        self.ground = dict(Px=Px, Pz=Pz, hit=hit, dist=dist, shad=shad)
+        img = self._grass(img, cam, S, season)
+        # ---- objects, back to front, each cut by the terrain in front of it
+        objs = []
+        if pines: objs += self._pines(cam)
+        if village: objs += self._village(cam)
+        if stone: objs.append(("stone", stone_pos(), self._stone))
+        if cairn: objs += [("cairn", (float(path_x(CREST_Z)) + 3.2, float(ground_h(path_x(CREST_Z) + 3.2, CREST_Z)), CREST_Z + .6), self._cairn),
+                           ("tree", (float(path_x(CREST_Z)) + 6.6, float(ground_h(path_x(CREST_Z) + 6.6, CREST_Z + 1.8)), CREST_Z + 1.8), self._shrine_tree)]
+        objs = [o for o in objs if cam.depth(o[1]) > .3]
+        objs.sort(key=lambda o: -cam.depth(o[1]))
+        occl = hit.astype(np.float32)
+        for nm, P0, fn in objs:
+            d0 = cam.depth(P0)
+            if cam.rad(P0, 4.0) < 1.5: continue
+            pl = Plane(); pl.ink_k = float(np.clip(cam.rad(P0, 1.0) / 160, .35, 1.0))
+            fn(pl, cam, P0)
+            if pl.a.max() <= 0: continue
+            vis = (self.tdepth > d0 - .35 - d0 * .01).astype(np.float32)
+            vis = cv2.GaussianBlur(vis, (0, 0), .7)
+            pl.a *= vis; pl.rgb *= vis[..., None]
+            hzk = float(np.clip(1 - math.exp(-max(d0 - 12, 0) / 75), 0, .82))
+            img = D.compose([(pl, dict(haze=hzk, haze_col=hazec, blur=.5 if d0 > 40 else 0))], base=img)
+            occl = np.maximum(occl, pl.a)
+        if blur: img = cv2.GaussianBlur(img, (0, 0), blur)
+        def P_(q_):
+            return cam.pt(q_) if cam.depth(q_) > .1 else (-9999.0, -9999.0)
+        sp = stone_pos(); cx_ = float(path_x(CREST_Z))
+        pts = dict(stone=P_(sp), stone_top=P_((sp[0], sp[1] + .35, sp[2])), cairn=P_((cx_ + 3.2, float(ground_h(cx_ + 3.2, CREST_Z)) + 1.0, CREST_Z)),
+                   crest=P_((cx_, CREST_H, CREST_Z)), house_door=P_((HOUSE["x"] + HOUSE["d"] / 2, 1.0, HOUSE["z"])),
+                   porch=P_((HOUSE["x"] + HOUSE["d"] / 2 + .6, .5, HOUSE["z"])), gate=P_((-4.0, 1.0, HOUSE["z"] - 1.0)),
+                   jangseung=P_((float(path_x(-9)), 1.4, -9.0)), stream=P_((float(path_x(STREAM_Z)) + 6, 0, STREAM_Z)), sun=sun_xy)
+        L = dict(core=[], glow=[], haze=[])
+        if -500 < sun_xy[0] < W + 500 and -700 < sun_xy[1] < H + 200:
+            L["glow"].append((sun_xy[0], sun_xy[1], 760, tuple(D.C(S["glow"])), .42 * sky_k))
+            L["core"].append((sun_xy[0], sun_xy[1], 170, (1, .9, .7), .5 * sky_k))
+        if 0 < hz_y < H: L["haze"].append((hz_y - 220, hz_y + 140, tuple(D.C(S["haze"])), .26))
+        return dict(img=np.clip(img, 0, 1.5).astype(np.float32), occl=occl, depth=self.tdepth, pts=pts, L=L, sun_xy=sun_xy, horizon=hz_y, cam=cam,
+                    ground_depth=np.where(hit, dist, np.inf).astype(np.float32), shad=shad.astype(np.float32))
+
+    # ---------------------------------------------------------------- grass strokes, cloud-shadow mottle (the 4 % flat gate)
+    def _grass(self, img, cam, S, season):
+        G = self.ground; hit = G["hit"]; dist = G["dist"]
+        rng = np.random.default_rng(self.seed + 11)
+        Px, Pz = G["Px"], G["Pz"]
+        pd = np.abs(Px - path_x(np.maximum(Pz, -60)))
+        grassy = hit & (pd > .75) & (np.abs(Pz - STREAM_Z) > 1.0)
+        if season == "winter": grassy = grassy & (_vnoise(Px, Pz, 1, .35) < -.6)
+        # mottle: soft painted patches (two frequencies)
+        n = .6 * _vnoise(Px, Pz, 5, .9) + .4 * _vnoise(Px, Pz, 6, 2.6)
+        lvl = (n > -.35).astype(np.float32) + (n > .25) - .9
+        lvl = cv2.GaussianBlur(lvl.astype(np.float32), (0, 0), 1.4)
+        img = img * (1 + (.07 * lvl * hit)[..., None])
+        # strokes: blades pointing up the screen, length from the projected 8-18 cm blade
+        lite = np.zeros((H, W), np.float32); dark = np.zeros((H, W), np.float32)
+        ys, xs = np.nonzero(grassy)
+        if len(xs):
+            k = min(len(xs), int(len(xs) / 160 * self.grass_k_))
+            for i in rng.choice(len(xs), k, replace=False):
+                x, y = int(xs[i]), int(ys[i]); d = float(dist[y, x])
+                L_ = float(np.clip(cam.f * rng.uniform(.08, .2) / max(d, .3), 2, 90))
+                if L_ < 2.5: continue
+                an = -math.pi / 2 + rng.uniform(-.45, .45)
+                tgt = dark if rng.random() < .45 else lite
+                cv2.line(tgt, (x, y), (int(x + L_ * .35 * math.cos(an)), int(y + L_ * math.sin(an))), 1.0, max(1, int(min(4, L_ / 12))), cv2.LINE_AA)
+        lite = cv2.GaussianBlur(lite, (0, 0), .6); dark = cv2.GaussianBlur(dark, (0, 0), .6)
+        lc = np.array(D.C(PAL["grass_lit"]), np.float32) * np.array(S["sun_col"], np.float32) * 1.15
+        img = img * (1 - .35 * lite[..., None]) + lc * (.35 * lite[..., None]) * (1 - .6 * G["shad"][..., None])
+        img = img * (1 - .3 * dark[..., None]) + np.array(D.C(PAL["grass_shadow"]), np.float32) * .6 * (.3 * dark[..., None])
+        return img
+
+    @property
+    def grass_k_(self): return getattr(self, "grass_k", 1.0)
+
+    # ---------------------------------------------------------------- far ridges: layered silhouettes in haze
+    def _ridges(self, pl, cam, S):
+        hz = np.array(D.C(S["haze"]), np.float32); base = np.array(D.C(PAL["ridge_near"]), np.float32) * np.array(S["grass"], np.float32)
+        for ring, (R0, hgt, k, seed) in enumerate(((900, 120, .82, 2), (520, 85, .62, 4), (300, 55, .42, 7))):
+            col = tuple(np.clip(base * (1 - k) + hz * k, 0, 1))
+            pts = []
+            for a in np.linspace(0, 2 * math.pi, 240):
+                hh = hgt * (.55 + .28 * math.sin(a * 3 + seed) + .17 * math.sin(a * 7.3 + seed * 2) + .07 * math.sin(a * 19 + seed))
+                pts.append((R0 * math.sin(a), hh, R0 * math.cos(a) + 20))
+            for i in range(len(pts) - 1):
+                A, B = pts[i], pts[i + 1]
+                if cam.depth(A) < 5 or cam.depth(B) < 5: continue
+                q = [cam.pt((A[0], -20, A[2])), cam.pt(A), cam.pt(B), cam.pt((B[0], -20, B[2]))]
+                pl.flat(poly([(q[0][0] - 1, q[0][1]), (q[1][0] - 1, q[1][1]), (q[2][0] + 1, q[2][1]), (q[3][0] + 1, q[3][1])]), col)
+            # pine clumps on the nearest ridge line
+            if ring == 2:
+                tc = tuple(np.clip(np.array(col) * .8, 0, 1)); r_ = np.random.default_rng(seed)
+                for j in range(0, len(pts) - 1, 2):
+                    A = pts[j]
+                    if cam.depth(A) < 5: continue
+                    c = cam.pt(A); rr = cam.rad(A, r_.uniform(4, 9))
+                    if rr < 1.2: continue
+                    pl.flat(ellipse(c[0], c[1] - rr * .3, rr * 1.2, rr * .7), tc)
+
+    # ---------------------------------------------------------------- shaded convex 3D bodies (hull of projected samples)
+    def _blob(self, pl, cam, C, ax, col, shade=None, ink=3.0, rim=None, rot=0.0, rd=None, spec=None, n=10, light=None):
+        pts = []
+        for a in np.linspace(0, 2 * math.pi, n * 2, endpoint=False):
+            for b in np.linspace(-math.pi / 2, math.pi / 2, n):
+                v = np.array([math.cos(b) * math.cos(a) * ax[0], math.sin(b) * ax[1], math.cos(b) * math.sin(a) * ax[2]])
+                if rot: v = _ry(v, rot)
+                P = np.asarray(C, float) + v
+                if cam.depth(P) > .05: pts.append(cam.pt(P))
+        if len(pts) < 4: return None
+        shp = hull(pts)
+        Lc = light or cam.light(self.S["sun"])
+        k = float(np.clip(self.S["sun_k"], .2, 1))
+        return form(pl, shp, col, light=Lc, shade=shade or _sh(col, .45), core=.08, grad=.7, rim=rim or mix(self.S["glow"], "#ffffff", .2),
+                    rim_dir=rd or self._rd(cam, C), rim_px=max(2, cam.rad(C, min(ax) * .25)), ink=ink, R=cam.rad(C, max(ax)) * .9,
+                    bounce=mix(PAL["grass_mid"], "#a8c0a0", .3), bounce_k=.25, spec=spec)
+
+    def _rd(self, cam, C):
+        s = cam.pt(np.asarray(C, float) + self.S["sun"] * 50); c = cam.pt(C)
+        d = np.array(s) - np.array(c); n_ = np.linalg.norm(d)
+        return (float(d[0] / n_), float(d[1] / n_)) if n_ > 1e-6 else (1, -.3)
+
+    def _stone(self, pl, cam, P0):
+        """THE ONE GREY STONE: a rounded field stone half-sunk in the path, lit top, cool face, a lichen spot, a crisp contact shadow"""
+        C = (P0[0], P0[1] + .12, P0[2])
+        g = cam.pt((P0[0], P0[1], P0[2])); rr = cam.rad(P0, .42)
+        pl.multiply(ellipse(g[0], g[1] + rr * .05, rr * 1.25, max(2, rr * .32 + rr * .2 * abs(cam.fwd[1]))), (.4, .38, .42), alpha=.8, blur=max(1, rr * .08))
+        pl.a[:] = np.maximum(pl.a, 0)
+        m = self._blob(pl, cam, C, (.42, .3, .34), PAL["stone_grey"], shade=PAL["stone_dark"], ink=max(2, cam.rad(C, .02)), rot=24, n=12)
+        if m is None: return
+        mf = m.full(); r_ = np.random.default_rng(5)
+        for i in range(5):   # pits and a crack, a lichen patch
+            q = cam.pt((C[0] + r_.uniform(-.25, .25), C[1] + r_.uniform(-.05, .2), C[2] - .3))
+            pl.multiply(ellipse(q[0], q[1], rr * .06, rr * .04), (.55, .52, .58), alpha=.8, clip=mf)
+        a = cam.pt((C[0] - .2, C[1] + .1, C[2] - .3)); b = cam.pt((C[0] + .05, C[1] - .12, C[2] - .32))
+        pl.stroke([a, b], max(1.5, rr * .025), 1, "#3a383c", alpha=.7, clip=mf, taper=(.2, .5))
+        q = cam.pt((C[0] + .15, C[1] + .18, C[2] - .15))
+        pl.flat(ellipse(q[0], q[1], rr * .14, rr * .07), "#a8aa78", alpha=.55, clip=mf, blur=1)
+
+    def _pines(self, cam):
+        r_ = np.random.default_rng(21); out = []
+        spots = [(-11, 30), (-15, 44), (13, 38), (17, 52), (-9, 60), (10, 63), (-6, 74), (7, 76), (-19, 66), (21, 70), (-26, 50), (24, 30),
+                 (-22, 22), (16, 16), (-13, 9), (28, 58), (-30, 72), (4, 82), (-3, 80), (14, 80)]
+        for i, (x, z) in enumerate(spots):
+            x = x + float(path_x(z))
+            out.append(("pine%d" % i, (x, float(ground_h(x, z)), float(z)), lambda pl, cam, P0, s=i: self._pine(pl, cam, P0, s)))
+        if self._village_on:
+            out.append(("persimmon", (HOUSE["x"] + 1.0, float(ground_h(HOUSE["x"] + 1.0, HOUSE["z"] - 4.2)), HOUSE["z"] - 4.2), lambda pl, cam, P0: self._pine(pl, cam, P0, 99, persimmon=True)))
+        return out
+
+    def _pine(self, pl, cam, P0, seed, persimmon=False):
+        """a low bent KOREAN RED PINE: a leaning, crooked red-brown trunk with flaky bark and flat layered needle pads (or the persimmon)"""
+        r_ = np.random.default_rng(seed + 40)
+        h = r_.uniform(5.5, 8.0) if not persimmon else 4.2
+        lean = r_.uniform(-1.6, 1.6)
+        base = np.array(P0, float)
+        pts3 = [base, base + np.array([lean * .3, h * .35, 0]), base + np.array([lean * .9 + r_.uniform(-.5, .5), h * .7, 0]), base + np.array([lean * 1.1, h, 0])]
+        sp = [cam.pt(q) for q in pts3]
+        w0 = cam.rad(base, .22 if not persimmon else .16)
+        if w0 < .5: return
+        trunk = PAL["pine_trunk"] if not persimmon else "#5a4232"
+        tp = D.taper_poly(sp, max(1.5, w0 * 2), max(1, w0 * .9), taper=(0, .2))
+        Lc = cam.light(self.S["sun"]); rd = self._rd(cam, base)
+        tm = form(pl, tp, trunk, light=Lc, shade=_sh(trunk, .5), core=.1, grad=.7, rim=mix(self.S["glow"], "#ffffff", .2), rim_dir=rd, rim_px=max(1.5, w0 * .3), ink=max(1.2, w0 * .25), R=w0)
+        if w0 > 3:
+            for j in range(int(6 + w0)):   # flaky bark plates
+                q = sp[1][0] + r_.uniform(-.5, .5) * w0, sp[0][1] + (sp[2][1] - sp[0][1]) * r_.uniform(.1, .9)
+                pl.flat(ellipse(q[0], q[1], w0 * .3, w0 * .15), _sh(trunk, .35), alpha=.6, clip=tm.full())
+        # branches + needle pads (flat, layered) or the persimmon's round crown with orange fruit
+        green = mix(PAL["pine_needle"], self.S["haze"], .05)
+        if persimmon: green = mix("#5a6a2a", "#8a5a2a", .5 if self.S.get("season") == "autumn" else .1)
+        npads = 8 if not persimmon else 5
+        for j in range(npads):
+            t_ = .55 + .45 * j / max(1, npads - 1)
+            bx = base + np.array([lean * t_ + r_.uniform(-1.6, 1.6) * (1.1 - t_ * .6), h * t_ + r_.uniform(-.3, .4), r_.uniform(-.8, .8)])
+            pw, ph = r_.uniform(1.3, 2.4), r_.uniform(.55, .9)
+            if persimmon: ph = pw * .7
+            c = cam.pt(bx); rx = cam.rad(bx, pw); ry = cam.rad(bx, ph)
+            if rx < 1: continue
+            br = [cam.pt(base + np.array([lean * t_, h * t_ * .92, 0])), c]
+            pl.stroke(br, max(1, w0 * .55), max(1, w0 * .3), trunk, taper=(0, .3))
+            q = []
+            for a_ in np.linspace(0, 2 * math.pi, 14, endpoint=False):     # a lumpy cloud of needles, flatter underneath
+                k_ = r_.uniform(.78, 1.08) if math.sin(a_) < .2 else .95
+                q.append((c[0] + rx * k_ * math.cos(a_), c[1] - ry * k_ * max(-.55, math.sin(a_)) * (1 if math.sin(a_) > 0 else .9)))
+            shp = spline(q, t=.8)
+            m = form(pl, shp, green, light=Lc, shade=_sh(green, .55), core=.05, grad=.8, rim=mix(self.S["glow"], "#ffffff", .1), rim_dir=rd,
+                     rim_px=max(1.5, ry * .25), ink=max(1, ry * .06), R=max(ry, 2))
+            if rx > 8:
+                mf = m.full()
+                for q in range(int(rx / 3)):   # needle tufts
+                    x0 = c[0] + r_.uniform(-.8, .8) * rx; y0 = c[1] + r_.uniform(-.4, .3) * ry
+                    pl.stroke([(x0, y0), (x0 + r_.uniform(-.3, .3) * ry, y0 - ry * .35)], max(1, ry * .05), 1, mix(green, "#c8d8a0", .35), alpha=.55, clip=mf, taper=(.2, .6))
+            if persimmon and rx > 4:
+                for q in range(5):
+                    fx = c[0] + r_.uniform(-.7, .7) * rx; fy = c[1] + r_.uniform(-.5, .4) * ry
+                    pl.flat(ellipse(fx, fy, max(1.5, rx * .06), max(1.5, rx * .06)), "#e87a2a")
+        pl.multiply(ellipse(sp[0][0], sp[0][1], w0 * 6, w0 * 1.5), (.5, .5, .55), alpha=.6, blur=max(1, w0))
+
+    # ---------------------------------------------------------------- the shrine at the crest (drawn straight, with care)
+    def _cairn(self, pl, cam, P0):
+        """the SEONANGDANG cairn: a conical pile of field stones, small ones on top, laid with care"""
+        r_ = np.random.default_rng(8); base = np.array(P0, float)
+        stones = []
+        for layer in range(7):
+            R_ = 1.05 * (1 - layer / 7.5); y = layer * .2
+            n = max(1, int(9 * (1 - layer / 7)))
+            for k in range(n):
+                a = (k + r_.uniform(0, .5)) * 2 * math.pi / n + layer
+                stones.append(base + np.array([R_ * math.cos(a), y + .1, R_ * math.sin(a)]))
+        stones.sort(key=lambda q: -cam.depth(q))
+        for q in stones:
+            s_ = r_.uniform(.16, .24)
+            col = mix(PAL["cairn"], "#5a5650", r_.uniform(0, .4))
+            self._blob(pl, cam, q, (s_ * 1.2, s_ * .7, s_), col, ink=max(1, cam.rad(q, .015)), rot=r_.uniform(0, 180), n=6)
+        g = cam.pt(base); rr = cam.rad(base, 1.2)
+        pl.multiply(ellipse(g[0], g[1], rr * 1.1, rr * .3), (.5, .48, .52), alpha=.5, blur=max(1, rr * .1))
+
+    def _shrine_tree(self, pl, cam, P0):
+        """the old tree beside the cairn with WHITE and coloured CLOTH STRIPS tied to its low branches (straight, never a gag)"""
+        self._pine(pl, cam, P0, 77)
+        r_ = np.random.default_rng(12); base = np.array(P0, float)
+        cols = ["#f2ece0", "#f2ece0", "#f2ece0", "#c84a3a", "#3a6aa8", "#e8c04a", "#f2ece0"]
+        rope = [cam.pt(base + np.array([-1.3, 2.3 + .2 * math.sin(a), 0])) for a in np.linspace(0, math.pi, 2)]
+        for i in range(22):
+            x = r_.uniform(-1.6, 1.4); y = 2.4 + r_.uniform(-.3, .8)
+            A = base + np.array([x, y, r_.uniform(-.4, .4)]); B = A + np.array([r_.uniform(-.08, .08), -r_.uniform(.45, .8), 0])
+            a, b = cam.pt(A), cam.pt(B); w_ = cam.rad(A, .07)
+            if w_ < .6: continue
+            pl.stroke([a, ((a[0] + b[0]) / 2 + w_ * .6, (a[1] + b[1]) / 2), b], w_ * 2, w_ * 1.6, cols[i % len(cols)], taper=(0, .1))
+            pl.ink(D.taper_poly([a, ((a[0] + b[0]) / 2 + w_ * .6, (a[1] + b[1]) / 2), b], w_ * 2, w_ * 1.6, taper=(0, .1)), max(1, w_ * .2), INK_W, alpha=.6)
+        # the straw rope (geumjul) round the trunk
+        a, b = cam.pt(base + np.array([-.25, 1.2, -.2])), cam.pt(base + np.array([.25, 1.1, -.2]))
+        pl.stroke([a, b], max(1.2, cam.rad(base, .06)), max(1.2, cam.rad(base, .06)), "#d8c08a", taper=(0, 0))
+
+    # ---------------------------------------------------------------- the village at the foot
+    _village_on = True
+    def _village(self, cam):
+        out = []
+        houses = [(HOUSE["x"], HOUSE["z"], HOUSE["w"], HOUSE["d"], 1, True), (9.5, -13.0, 6.5, 4.0, -1, False), (-10.0, -26.0, 7.0, 4.2, 1, False),
+                  (10.5, -27.0, 6.0, 4.0, -1, False), (-11.0, -38.0, 6.8, 4.0, 1, False), (11.0, -40.0, 6.4, 4.0, -1, False),
+                  (-24.0, -20.0, 6.0, 4.0, 1, False), (25.0, -22.0, 6.5, 4.0, -1, False), (-22, -46, 6, 4, 1, False), (24, -50, 6, 4, -1, False)]
+        for i, (x, z, w, d, face, his) in enumerate(houses):
+            out.append(("house%d" % i, (x, float(ground_h(x, z)), z), lambda pl, cam, P0, w=w, d=d, face=face, his=his, s=i: self._house(pl, cam, P0, w, d, face, his, s)))
+        lx = float(path_x(-9))
+        for sg in (-1, 1):
+            out.append(("jangseung%d" % sg, (lx + sg * 2.2, float(ground_h(lx + sg * 2.2, -9.0)), -9.0), lambda pl, cam, P0, sg=sg: self._jangseung(pl, cam, P0, sg)))
+        out.append(("onggi", (HOUSE["x"] - .5, float(ground_h(HOUSE["x"] - .5, HOUSE["z"] + 3.6)), HOUSE["z"] + 3.6), self._onggi))
+        out.append(("wall", (-4.2, 0.0, HOUSE["z"]), self._yard_wall))
+        out.append(("washstones", (float(path_x(STREAM_Z)) + 6.0, float(ground_h(path_x(STREAM_Z) + 6, STREAM_Z)), STREAM_Z), self._washstones))
+        out.append(("bridge", (float(path_x(STREAM_Z)), float(ground_h(path_x(STREAM_Z), STREAM_Z)), STREAM_Z), self._bridge))
+        return out
+
+    def _face(self, pl, cam, P, col, n, ink=2.0, alpha=1.0):
+        P = [np.asarray(q, float) for q in P]
+        if min(cam.depth(q) for q in P) < .05: return None
+        c0 = np.mean(P, axis=0)
+        if np.dot(np.asarray(n, float), cam.e - c0) <= 0: return None
+        sun = max(0.0, float(np.dot(unit(n), self.S["sun"]))) * self.S["sun_k"]
+        k = np.array(self.S["amb"], np.float32) * (.8 + .2 * max(0, n[1])) + np.array(self.S["sun_col"], np.float32) * sun * .9
+        colv = tuple(np.clip(np.array(D.C(col), np.float32) * k * 1.1, 0, 1))
+        shp = poly([cam.pt(q) for q in P])
+        pl.flat(shp, colv, alpha=alpha)
+        if ink: pl.ink(shp, ink, mix(col, "#1a1014", .8), alpha=.85 * alpha)
+        return shp
+
+    def _house(self, pl, cam, P0, w, d, face, his, seed):
+        """a CHOGA: mud-and-stone walls on a stone footing, wooden posts, small hanji lattice doors, a raised maru porch along the front,
+        and the ROUNDED RICE-STRAW THATCH tied down with a net of straw rope"""
+        x, y0, z = P0; hw, hd = w / 2, d / 2; wh = 2.1
+        r_ = np.random.default_rng(seed)
+        ink = max(1.0, cam.rad(P0, .03))
+        fx = x + face * hd    # the front wall's x
+        faces = [([(x - hd, y0, z - hw), (x + hd, y0, z - hw), (x + hd, y0 + wh, z - hw), (x - hd, y0 + wh, z - hw)], (0, 0, -1)),
+                 ([(x + hd, y0, z + hw), (x - hd, y0, z + hw), (x - hd, y0 + wh, z + hw), (x + hd, y0 + wh, z + hw)], (0, 0, 1)),
+                 ([(x - hd, y0, z + hw), (x - hd, y0, z - hw), (x - hd, y0 + wh, z - hw), (x - hd, y0 + wh, z + hw)], (-1, 0, 0)),
+                 ([(x + hd, y0, z - hw), (x + hd, y0, z + hw), (x + hd, y0 + wh, z + hw), (x + hd, y0 + wh, z - hw)], (1, 0, 0))]
+        faces.sort(key=lambda f_: -cam.depth(np.mean(np.array(f_[0]), axis=0)))
+        for Pf, n in faces:
+            shp = self._face(pl, cam, Pf, PAL["mud_wall"], n, ink=ink)
+            if shp is None: continue
+            m = rast(shp).full()
+            # posts, the stone footing, a paper door + window on the front
+            for t_ in (0.0, .33, .66, 1.0):
+                A = np.array(Pf[0]) + (np.array(Pf[1]) - np.array(Pf[0])) * t_
+                pl.stroke([cam.pt(A), cam.pt(A + np.array([0, wh, 0]))], max(1, cam.rad(A, .09)), max(1, cam.rad(A, .09)), "#6a4a30", clip=m, taper=(0, 0))
+            A, B = np.array(Pf[0]), np.array(Pf[1])
+            pl.flat(poly([cam.pt(A), cam.pt(B), cam.pt(B + [0, .35, 0]), cam.pt(A + [0, .35, 0])]), mix(PAL["stone_wall"], "#000000", .15), clip=m)
+            if n[0] == face and abs(n[2]) < .5:
+                for dz in ((-hw * .55, -hw * .1), (hw * .15, hw * .55)):
+                    Q = [(fx, y0 + .55, z + dz[0]), (fx, y0 + .55, z + dz[1]), (fx, y0 + 1.85, z + dz[1]), (fx, y0 + 1.85, z + dz[0])]
+                    q = [cam.pt(np.array(v) + np.array([face * .02, 0, 0])) for v in Q]
+                    lit = mix(PAL["hanji"], "#ffe8b0", .2) if self.S.get("night", 0) > .3 and his else PAL["hanji"]
+                    pl.flat(poly(q), lit); pl.ink(poly(q), ink * 1.2, PAL["lattice"])
+                    for k in range(1, 4):
+                        a = np.array(Q[0]) + (np.array(Q[1]) - np.array(Q[0])) * k / 4
+                        pl.stroke([cam.pt(a), cam.pt(a + [0, 1.3, 0])], max(1, ink * .6), max(1, ink * .6), PAL["lattice"], taper=(0, 0))
+                    for k in range(1, 6):
+                        a = np.array(Q[0]) + (np.array(Q[3]) - np.array(Q[0])) * k / 6
+                        pl.stroke([cam.pt(a), cam.pt(a + (np.array(Q[1]) - np.array(Q[0])))], max(1, ink * .6), max(1, ink * .6), PAL["lattice"], taper=(0, 0))
+        # the maru porch and the step stone (daetdol)
+        if True:
+            px0 = fx; px1 = fx + face * .9
+            top = [(px0, y0 + .45, z - hw + .2), (px1, y0 + .45, z - hw + .2), (px1, y0 + .45, z + hw - .2), (px0, y0 + .45, z + hw - .2)]
+            fr = [(px1, y0, z - hw + .2), (px1, y0, z + hw - .2), (px1, y0 + .45, z + hw - .2), (px1, y0 + .45, z - hw + .2)]
+            self._face(pl, cam, fr, "#5a3e28", (face, 0, 0), ink=ink)
+            s = self._face(pl, cam, top, "#a8805a", (0, 1, 0), ink=ink)
+            if s is not None:
+                for k in range(1, 9):
+                    a = np.array(top[0]) + (np.array(top[3]) - np.array(top[0])) * k / 9
+                    pl.stroke([cam.pt(a), cam.pt(a + (np.array(top[1]) - np.array(top[0])))], max(1, ink * .5), max(1, ink * .5), "#6a4a30", alpha=.7, taper=(0, 0))
+            if his:
+                sx = px1 + face * .35
+                st = [(sx - .3, y0 + .22, z - .5), (sx + .3, y0 + .22, z - .5), (sx + .3, y0 + .22, z + .5), (sx - .3, y0 + .22, z + .5)]
+                self._face(pl, cam, [(sx + face * .3, y0, z - .5), (sx + face * .3, y0, z + .5), (sx + face * .3, y0 + .22, z + .5), (sx + face * .3, y0 + .22, z - .5)], PAL["stone_wall"], (face, 0, 0), ink=ink)
+                self._face(pl, cam, st, mix(PAL["stone_wall"], "#ffffff", .15), (0, 1, 0), ink=ink)
+        # the rounded thatch
+        C = (x, y0 + wh + .1, z)
+        m = self._blob(pl, cam, C, (hd + .75, 1.55, hw + .8), PAL["thatch"], shade=_sh(PAL["thatch"], .45), ink=ink * 1.2, n=12)
+        if m is not None:
+            mf = m.full()
+            for k in range(-4, 5):   # the straw-rope net
+                a = [cam.pt((C[0] + (hd + .7) * math.cos(b), C[1] + 1.5 * math.sin(b) + .02, C[2] + k * (hw + .6) / 4.5)) for b in np.linspace(0, math.pi, 9)]
+                pl.stroke(a, max(1, ink * .5), max(1, ink * .5), _sh(PAL["thatch"], .35), alpha=.6, clip=mf, taper=(0, 0))
+            for k in range(-3, 4):
+                a = [cam.pt((C[0] + k * (hd + .6) / 3.5, C[1] + 1.5 * math.sqrt(max(0, 1 - (k / 3.6) ** 2)) * math.cos(b) * .98, C[2] + (hw + .7) * math.sin(b))) for b in np.linspace(-1.5, 1.5, 9)]
+                pl.stroke(a, max(1, ink * .4), max(1, ink * .4), _sh(PAL["thatch"], .3), alpha=.5, clip=mf, taper=(0, 0))
+            for k in range(int(cam.rad(C, 2) / 2)):   # straw strokes
+                q = cam.pt((C[0] + r_.uniform(-hd, hd), C[1] + r_.uniform(-.2, 1.2), C[2] + r_.uniform(-hw, hw)))
+                pl.stroke([q, (q[0] + r_.uniform(-2, 2), q[1] + cam.rad(C, .25))], max(1, ink * .35), 1, mix(PAL["thatch"], "#fff0c0", .4), alpha=.5, clip=mf, taper=(.2, .6))
+            # the eave's shadow on the walls
+            g = cam.pt((x, y0 + wh, z)); pl.multiply(ellipse(g[0], g[1] + cam.rad(C, .1), cam.rad(C, hw + .5), cam.rad(C, .45)), (.55, .5, .58), alpha=.55, blur=max(1, cam.rad(C, .15)))
+
+    def _jangseung(self, pl, cam, P0, sg):
+        """one of the pair of carved wooden guardian posts at the village entrance: a tall weathered post, a carved hat, big round eyes and a
+        broad grin carved in the wood. Drawn straight: no gag, no lettering."""
+        base = np.array(P0, float); h = 2.6
+        a, b = cam.pt(base), cam.pt(base + [0, h, 0]); w_ = cam.rad(base, .22)
+        if w_ < .6: return
+        sh = D.taper_poly([a, b], w_ * 2, w_ * 1.8, taper=(0, 0))
+        Lc = cam.light(self.S["sun"]); rd = self._rd(cam, base)
+        m = form(pl, sh, PAL["jangseung"], light=Lc, shade=_sh(PAL["jangseung"], .5), core=.1, grad=.7, rim=mix(self.S["glow"], "#ffffff", .2), rim_dir=rd,
+                 rim_px=max(1.5, w_ * .2), ink=max(1, w_ * .1), R=w_)
+        mf = m.full()
+        hc = cam.pt(base + [0, h * .78, 0]); r0 = w_ * .9
+        cap = spline([(b[0] - r0 * 1.15, b[1] + r0 * .55), (b[0] - r0 * .9, b[1] - r0 * .3), (b[0], b[1] - r0 * .6), (b[0] + r0 * .9, b[1] - r0 * .3), (b[0] + r0 * 1.15, b[1] + r0 * .55)], t=.6)
+        form(pl, cap, "#3a2e28", light=Lc, shade="#1a1210", core=.1, rim=mix(self.S["glow"], "#ffffff", .2), rim_dir=rd, rim_px=max(1, w_ * .1), ink=max(1, w_ * .08), R=r0)
+        for s2 in (-1, 1):
+            e = (hc[0] + s2 * r0 * .42, hc[1])
+            pl.flat(ellipse(e[0], e[1], r0 * .3, r0 * .3), "#f2ece0", clip=mf); pl.flat(ellipse(e[0], e[1], r0 * .15, r0 * .15), "#2a1e18", clip=mf)
+            pl.ink(ellipse(e[0], e[1], r0 * .3, r0 * .3), max(1, w_ * .06), "#2a1e18", clip=mf)
+        pl.flat(ellipse(hc[0], hc[1] + r0 * .4, r0 * .14, r0 * .22), _sh(PAL["jangseung"], .4), clip=mf)
+        mo = spline([(hc[0] - r0 * .55, hc[1] + r0 * .85), (hc[0] + r0 * .55, hc[1] + r0 * .85), (hc[0], hc[1] + r0 * 1.2)], t=.6)
+        pl.flat(mo, "#2a1e18", clip=mf)
+        for k in (-1, 0, 1): pl.flat(ellipse(hc[0] + k * r0 * .2, hc[1] + r0 * .92, r0 * .08, r0 * .09), "#f2ece0", clip=mf)
+        for k in range(3):   # the weathered grain below the face
+            y = hc[1] + r0 * (1.8 + k * .9)
+            pl.stroke([(a[0] - w_ * .6, y), (a[0] + w_ * .5, y + w_ * .1)], max(1, w_ * .06), 1, _sh(PAL["jangseung"], .4), alpha=.6, clip=mf)
+        pl.multiply(ellipse(a[0], a[1], w_ * 2.4, w_ * .6), (.5, .48, .52), alpha=.6, blur=max(1, w_ * .3))
+
+    def _onggi(self, pl, cam, P0):
+        """a row of brown earthenware jars (onggi) on a low stone platform (jangdokdae)"""
+        base = np.array(P0, float)
+        top = [base + v for v in ((-.6, .3, -1.6), (.6, .3, -1.6), (.6, .3, 1.6), (-.6, .3, 1.6))]
+        self._face(pl, cam, top, PAL["stone_wall"], (0, 1, 0), ink=max(1, cam.rad(base, .02)))
+        for k, (dz, s) in enumerate(((-1.1, .45), (-.2, .55), (.75, .42), (1.35, .3))):
+            C = base + np.array([0, .3 + s * .9, dz])
+            m = self._blob(pl, cam, C, (s * .9, s * .95, s * .9), PAL["onggi"], shade="#2a1810", ink=max(1, cam.rad(C, .02)), spec=(.18, 16), n=10)
+            lid = C + np.array([0, s * .95, 0]); c = cam.pt(lid); rr = cam.rad(lid, s * .45)
+            pl.flat(ellipse(c[0], c[1], rr, rr * .35), "#3a2418")
+
+    def _yard_wall(self, pl, cam, P0):
+        """the low stone wall along his yard, with the gap of the yard gate"""
+        x = -4.2; ink = max(1, cam.rad(P0, .02))
+        for z0, z1 in ((HOUSE["z"] - 7.0, HOUSE["z"] - 1.6), (HOUSE["z"] + .2, HOUSE["z"] + 5.0)):
+            y0 = float(ground_h(x, (z0 + z1) / 2))
+            fr = [(x, y0, z0), (x, y0, z1), (x, y0 + .9, z1), (x, y0 + .9, z0)]
+            s = self._face(pl, cam, fr, PAL["stone_wall"], (1, 0, 0), ink=ink)
+            if s is None: continue
+            m = rast(s).full(); r_ = np.random.default_rng(int(z0))
+            for row in range(4):
+                for k in range(int((z1 - z0) / .45)):
+                    zz = z0 + k * .45 + (row % 2) * .2 + r_.uniform(-.05, .05); yy = y0 + .12 + row * .22
+                    c = cam.pt((x + .01, yy, zz)); rx, ry = cam.rad((x, yy, zz), .2), cam.rad((x, yy, zz), .09)
+                    pl.flat(ellipse(c[0], c[1], rx, ry), mix(PAL["stone_wall"], "#ffffff" if r_.random() < .5 else "#3a3430", r_.uniform(.05, .2)), clip=m)
+                    pl.ink(ellipse(c[0], c[1], rx, ry), max(1, ink * .5), "#3a3430", alpha=.6, clip=m)
+            top = [(x - .25, y0 + .9, z0), (x + .25, y0 + .9, z0), (x + .25, y0 + .9, z1), (x - .25, y0 + .9, z1)]
+            self._face(pl, cam, top, mix(PAL["stone_wall"], "#ffffff", .1), (0, 1, 0), ink=ink)
+
+    def _washstones(self, pl, cam, P0):
+        base = np.array(P0, float); r_ = np.random.default_rng(3)
+        for k in range(4):
+            C = base + np.array([k * .9 - 1.4, .02, r_.uniform(-.3, .3)])
+            self._blob(pl, cam, C, (.45, .08, .32), mix(PAL["stone_grey"], "#d8d4c8", .3), ink=max(1, cam.rad(C, .015)), rot=r_.uniform(0, 90), n=8)
+
+    def _bridge(self, pl, cam, P0):
+        base = np.array(P0, float)
+        for k in (-1, 0, 1):
+            C = base + np.array([k * .5, .05, 0])
+            self._blob(pl, cam, C, (.32, .09, 1.2), mix(PAL["stone_grey"], "#c8c0b0", .25), ink=max(1, cam.rad(C, .015)), n=8)
+
+    def render_cached(self, *a, **k): return self.render(*a, **k)
+
 
 class Room:
     """his ondol room: ONE 3D layout (A). cam(name) / render(cam, tod, door=0..1, quilt='on'|'thrown', **opts)"""

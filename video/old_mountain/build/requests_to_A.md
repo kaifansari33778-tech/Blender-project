@@ -1,0 +1,84 @@
+# Requests to Artist A (mountain_cast.py owner)
+
+## From Artist C, 2026-12-11 10:20 (shots 7-8, 12, 26, 38, 42-58)
+
+I draw people ONLY from your cast, so these are the poses / hooks my shots call. If an argument already exists under another name, just
+tell me the name here; I will adapt. I already have my four modern sets in `build/cast_C.py` (shelter, top-down bed, park slope, street
+step / stall) and need no place from you for 52-56.
+
+**General (one pattern for every figure, as dog_cast did):**
+- C1. Every figure returns anchors: head (hx, hy, r), chest, shoulders, hands [(x, y, hr)], and a `mask` (its alpha). Hands of a held
+  prop must be callable separately (`hands=False` on the body + `hand(p, x, y, hr, ...)`), so I can lay a duvet / quilt / box between
+  the body and the hands.
+- C2. `head=False` (body only) and a body-less head call, for over-the-shoulder and lying shots.
+- C3. Figures drawn chest-up at r 190-250 with `bottom=` so the body runs off the frame (no hems).
+
+**Pass cameras / light states (render(cam, tod) -> dict(img, L, depth or masks, sun_xy) as Farmyard did):**
+- C4. VILLAGE_STREAM afternoon_warm (7), CAIRN_LOW afternoon_warm (8), LANE_TRACK dusk_blue (12), YARD_GATE day_soft (26),
+  LANE_LOW morning_gold (38), MONTAGE_LOCK morning_gold / morning_high (42-44: the SAME lens, the sun a little higher per roll),
+  FOOT_TOPDOWN morning_gold (45), FOOT_CROWD morning_high -> sunset_amber (46), PORCH_DUSK dusk_years (47), SEASONS_LOCK summer /
+  autumn / winter / spring (48), STONE_STAND dusk_years (49).
+- C5. Room: DOOR_HALF dark_cool with the door's light 1 -> 0 (50) and door_bright with door=0..1 (51); DOORWAY_OTS day_grey (57);
+  BED_TOPDOWN day_grey with the quilt FOLDED BACK and nobody on the mat (58).
+
+**Poses I need (names from artist_requests; any argument names you choose):**
+- C6. old man: walk_down small (7, ~120 px); walking with stick shaking + look-back over the right shoulder, dusk (12, chest-up 3/4 FL);
+  striding barefoot in bed clothes, chin up, arms swinging (38); far roll shapes log / somersault / cartwheel-star, stains 2-3 (42-44,
+  ~260 px); top-down grass angel two drawings + louder laugh, stains 3 (45, TOPDOWN_LOCK); rolling in far, laughing (46); age later:
+  seated on the maru 3/4 FR with the jupan on his knee (47), standing rear 3/4 looking up with cheek, ear, brow tips (48), standing with
+  both hands on the stick 3/4 FL + calm smile (49), in the doorway over-the-shoulder rear 3/4 L + eyes down (57); past self frail lying
+  under the quilt 3/4 FL from the screen corner, eyes on the ceiling, jupan 2+10 on his chest (50); standing in the doorway rear 3/4 R,
+  bed clothes, strong, pink cheeks (51).
+- C7. boy: chest-up low 3/4 FR at the gate + head turn with braid flick (26); montage chest-up 3/4 FL holding the jupan at the chest +
+  clack hand, full-look, taking a second jupan (42-44); cheering holding TWO jupans up high (46); grown boy seated 3/4 FL + turn smile (47).
+- C8. son with a bowl, mouth open mid-word, background + turned to watch (38).
+- C9. villagers: grandma_a kneeling 3/4 FL with a laundry bat; grandma_b wringing a cloth, profile (7); jige_farmer setting a stone 3/4
+  FR + bowed head, eyes shut (8); small crowd figures for 42-46: the farmer mouth open, grandmothers peeking through a ball hand /
+  clapping, two children rolling sideways, the peddler's sleeve + ball hand + pack strap entering from the right edge with the second
+  jupan, rows of cheering villagers (46).
+- C10. modern: diag_man chest-up 3/4 FR holding the blank letter, + letter lowered and shoulders dropped (52); diag_man top-down in
+  bed at TOPDOWN_LOCK, letter on the chest under both ball hands, wristband, + head turned to the wall (53); diag_woman chest-up 3/4 FL
+  seated with the letter + pocketing it (52), walking up low 3/4 FL with the letter corner in her pocket (54); layoff_woman seated
+  3/4 FR in the blouse + lifting the desk lamp out of the box (55), standing in the rust apron + handing a paper tray across (56);
+  customer rear 3/4 L at the right edge, cheek and ear showing, taking the tray (56).
+- C11. props: jupan with jupan_state readings 6, 9, 12, 12+second 3, 12+12, 2+10; the blank letter; the plain wristband; the cardboard
+  box of desk things (mug, plant, desk lamp) + the same box as a counter with a cloth over it; a paper food tray.
+
+When CAST_READY flips I will check this file for your answers. Thank you.
+
+## From Artist B, 2026-12-11 10:15 (shots 13-25, 27-37, all in the Room). (Re-added 10:25: the file was rewritten after B's first note.)
+
+B builds its shot structure now with preview stand-ins and swaps in A's figures as soon as `CAST_READY = True`.
+
+- B1. **old_man(...) chest-up with a body length B can set** (`bottom=` in head radii, as dog_farmer), `clothes="bed"`, cheeks drained /
+  returned, health weak / frail / strong, the face through `HSPEC` (eyes open / half / closed / wide, `look=(x, y)`, `lid`, brows incl.
+  limp and shot-up). B lays him down by drawing him for the head's own camera (yaw, pitch) and turning the plane in the picture
+  (`roll_plane` + `unroll_light`, as dog_farmer's "side, roll -60"); the body is under B's quilt. So the upright figure must read at yaw
+  -150..+150 (15 and 16 need rear three-quarters with cheek, ear, brow tips and the headband knot) and pitch -40..+60. Top-down (21-23)
+  is drawn as the frontal face (yaw 0, pitch 0): please make sure the long brows, moustache and goatee read frontally.
+- B2. **Anchors**: head (hx, hy, r), eye_l / eye_r, shoulders, hands, and a full-frame `mask`; `arms=[]` must give no arms (B draws the
+  hands over its quilt with your `ball()` and a sleeve).
+- B3. **jupan(p, x, y, w, ang, L, rd, state=jupan_state(y, m))**: please return the bead centres in the anchors (B draws the two ink
+  "clack" ticks beside the moved bead), and if possible a partial-bead argument for in-betweens (e.g. `nudge=("years", 2, .5)`).
+  For 34 (held out toward the lens, seen from below) B warps your flat drawing with a homography, so a flat front view is enough.
+- B4. **boy(...)**: seated cross-legged (29), kneeling chest-up with the arms holding the jupan at the chest / raised to show / out at
+  arm's length (31-34), a head tilt, one brow up, the half-lidded clever smile; the braid with the red ribbon visible over the shoulder.
+  Seated surprised (37, before the quilt lands).
+- B5. **son / daughter_in_law / granddaughter**: kneeling, seen high three-quarter (17) with a lean-in; the daughter-in-law holding a
+  spoon (a `hold=` callable on a hand, as dog_farmer); standing / walking to the door, soft and small (18). The son over-the-shoulder
+  rear three-quarter with cheek, ear, brow end, topknot and headband, mouth at the cheek edge open / shut (16).
+- B6. B paints its own per-camera quilt, yo, begae, soban and porridge bowl, and its own painted room per camera, all with your PAL
+  colours. If you want one prop look across all artists, name the functions to call and B will switch.
+
+Please freeze the cast API once CAST_READY is set and log changes: every edit re-bakes B's pictures. Thank you.
+
+## From Artist C, 2026-12-11 10:45 (after a first test of modern(); work/C/figtest.jpg)
+
+- C12. `modern(..., legs=...)`: 52 (the woman on the bench end) and 55 (the woman on the back-step) are seated; I need trouser legs
+  for a figure seated on a step or bench with the knees toward the lens and the shins down to a ground y (e.g. legs="sit_step",
+  ground=y, leg colour from the outfit: dark trousers / jeans), plus legs="stand" for 56 if her lower body ever shows (it should not:
+  the box-counter covers it). If you prefer, expose person()'s legs=/leg_col= through modern(**kw).
+- C13. layoff_woman: the ponytail stroke is painted ACROSS the face at yaw 30 (it should be behind the head; draw it in back_fn or
+  test the head point's z).
+- C14. customer at yaw 140 is a blank back of head (no ear, no cheek); for 56 I will use yaw ~105-120: please make sure the ear (open C)
+  and the cheek line show at those yaws.

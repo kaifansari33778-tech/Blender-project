@@ -1,0 +1,63 @@
+# old_mountain swap frames (Choreographer, work/choreo/make_beats_full.py). Frame = the first frame drawing B is on screen (blend >= .5); eased rows give the
+# in-between's start-arrival (lerp by blend; a thresholding reader switches at the middle). Rolls (2, 3, 4, 40, 41, 42-44, 46) are per-frame `path` + `roll` keys, not swaps.
+
+1: 62 old: walk_hum_34FR_low -> trip_34FR_low; 62 stick: in_hand -> cartwheel
+2: none (held drawings; paths, loops and the camera only)
+3: none (held drawings; paths, loops and the camera only)
+4: 332 old: roll_in_topdown -> flat_back_swirl (contact); 381 jupan: falling -> landed_chest (contact); 389 old: flat_back_swirl -> flat_back_eyes_down
+5: 458 old: sit_dazed_34FL -> sit_lookback_34R (eased 451-465: blend .5 on 458, at rest 465)
+6: 573 old: close_pink_34FR -> close_white_34FR (eased 561-585: blend .5 on 573, at rest 585)
+7: none (held drawings; paths, loops and the camera only)
+8: 787 jige_farmer: place_stone_34FR -> bow_34FR (eased 781-793: blend .5 on 787, at rest 793)
+9: none (held drawings; paths, loops and the camera only)
+10: 976 jupan: held_y0 -> y3 (eased 970-982: blend .5 on 976, at rest 982)
+11: none (held drawings; paths, loops and the camera only)
+12: 1171 old: walk_shaking_34FL -> walk_lookback_34R (eased 1165-1177: blend .5 on 1171, at rest 1177)
+13: 1271 old: lie_down_34FR -> lie_quilt_chin_34FR (eased 1265-1277: blend .5 on 1271, at rest 1277)
+14: none (held drawings; paths, loops and the camera only)
+15: none (held drawings; paths, loops and the camera only)
+16: 1530 son: ots_talk -> ots_wait (eased 1525-1535: blend .5 on 1530, at rest 1535)
+17: 1636 son: kneel_34FL -> kneel_lean (eased 1630-1642: blend .5 on 1636, at rest 1642); 1639 dil: kneel_spoon_34FR -> kneel_spoon_lean (eased 1633-1645: blend .5 on 1639, at rest 1645); 1642 girl: quilt_edge -> quilt_tug (eased 1636-1648: blend .5 on 1642, at rest 1648)
+18: 1731 door: open -> shut (eased 1724-1738: blend .5 on 1731, at rest 1738)
+19: none (held drawings; paths, loops and the camera only)
+20: 1907 jupan: in_hands -> on_chest (eased 1899-1915: blend .5 on 1907, at rest 1915); 1907 old: hands_lift_jupan_high -> hands_fold_chest_high (eased 1899-1915: blend .5 on 1907, at rest 1915)
+21: 1976 old: bed_topdown_flat -> bed_topdown_flick; 1976 jupan: chest -> y3m0; 1998 old: bed_topdown_flick -> bed_topdown_flat (refold)
+22: 2121 old: bed_topdown_flat -> bed_topdown_sweep; 2121 jupan: chest -> y2m11; 2145 old: bed_topdown_sweep -> bed_topdown_flat (refold)
+23: 2271 old: bed_topdown_flat -> bed_topdown_flick; 2271 jupan: chest -> y2m10; 2293 old: bed_topdown_flick -> bed_topdown_flat (refold)
+24: none (held drawings; paths, loops and the camera only)
+25: none (held drawings; paths, loops and the camera only)
+26: 2574 boy: gate_34FR_low -> turn_house_34R (eased 2568-2580: blend .5 on 2574, at rest 2580)
+27: 2643 door: shut -> open (eased 2638-2648: blend .5 on 2643, at rest 2648); 2643 boy: offscreen -> peek_34FL (eased 2638-2648: blend .5 on 2643, at rest 2648)
+28: 2727 boy: close_34FL -> close_eyes_jupan (eased 2722-2732: blend .5 on 2727, at rest 2732)
+29: none (held drawings; paths, loops and the camera only)
+30: 2943 boy: sit_tilt_34FL -> ask_hand_34FL (eased 2937-2949: blend .5 on 2943, at rest 2949); 2957 old: pillow_near_34FR -> pillow_eyes_boy (eased 2952-2962: blend .5 on 2957, at rest 2962)
+31: 3040 boy: tier_34FL -> tier1_beads_up; 3040 jupan: in_boy_hands -> y3m0
+32: 3119 boy: tier_34FL -> tier2_show
+33: 3219 boy: tier_34FL -> tier3_clever; 3222 old: pillow_bg_34FR -> pillow_bg_lit (reaction)
+34: 3271 door: tier3_glow -> tier4_blaze (eased 3265-3277: blend .5 on 3271, at rest 3277)
+35: 3388 old: pillow_close_34FR -> pillow_eyes_jupan (eased 3383-3393: blend .5 on 3388, at rest 3393)
+36: 3438 old: bolt_upright_low_34FL -> brows
+37: 3543 quilt: flying -> on_boy; 3543 boy: seated_surprised_34FL -> under_quilt_hand_up; 3543 old: fling_quilt_34FR -> rise_one_knee_34FR
+38: 3655 son: midword_bg -> turn_watch_34L
+39: 3736 old: trust_stand_34FL_low -> trust_fall_30; 3742 old: trust_fall_30 -> trust_fall_70
+40: 3905 old: roll_laugh_cycle -> roll_land_bounce (contact)
+41: 3980 jige_farmer: walk_up_34FL -> turn_watch_34FR
+42: 4039 boy: mont_jupan_34FL -> mont_clack; 4039 jupan: boy_hands -> y9
+43: 4087 boy: mont_jupan_34FL -> mont_clack; 4087 jupan: boy_hands -> y12
+44: 4140 boy: mont_jupan_34FL -> mont_full_look; 4189 boy: mont_full_look -> mont_second_jupan; 4189 jupan: boy_hands -> y12_second3
+45: 4250 old: angel_cycle_2 -> angel_laugh_louder
+46: none (held drawings; paths, loops and the camera only)
+47: 4484 boy: grown_sit_34FL -> grown_turn_smile (eased 4477-4491: blend .5 on 4484, at rest 4491)
+48: none (held drawings; paths, loops and the camera only)
+49: 4722 old: stone_stand_later_34FL -> stone_smile_later (eased 4715-4729: blend .5 on 4722, at rest 4729)
+50: none (held drawings; paths, loops and the camera only)
+51: 5009 door: half -> open_full (eased 5002-5016: blend .5 on 5009, at rest 5016)
+52: 5115 diag_woman: hold_letter_34FL -> letter_pocket (eased 5108-5122: blend .5 on 5115, at rest 5122); 5116 diag_man: hold_letter_34FR -> letter_down (eased 5110-5122: blend .5 on 5116, at rest 5122)
+53: 5197 diag_man: topdown_bed_letter -> topdown_turn_away (eased 5191-5203: blend .5 on 5197, at rest 5203)
+54: none (held drawings; paths, loops and the camera only)
+55: 5446 layoff_woman: sit_step_blouse_34FR -> lamp_lift (eased 5440-5452: blend .5 on 5446, at rest 5452)
+56: 5524 layoff_woman: stand_apron_34FR -> apron_hand_tray (eased 5518-5530: blend .5 on 5524, at rest 5530); 5539 customer: edge_34RL -> take_tray (eased 5533-5545: blend .5 on 5539, at rest 5545)
+57: 5623 old: doorway_ots_later -> doorway_eyes_down (eased 5618-5628: blend .5 on 5623, at rest 5628)
+58: none (held drawings; paths, loops and the camera only)
+59: none (held drawings; paths, loops and the camera only)
+60: 5861 old: stone_hold_jupan_later_34FR -> flick_up_later (eased 5853-5869: blend .5 on 5861, at rest 5869); 5861 jupan: held_y2m10 -> y3m10 (eased 5853-5869: blend .5 on 5861, at rest 5869)

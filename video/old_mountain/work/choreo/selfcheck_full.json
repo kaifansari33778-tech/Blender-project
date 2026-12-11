@@ -1,0 +1,2920 @@
+{
+ "shots": 60,
+ "missing_shots": [],
+ "beats": 80,
+ "gags": [
+  [
+   62,
+   "1",
+   "G1",
+   "tripped"
+  ],
+  [
+   210,
+   "3",
+   "G1",
+   "grassy"
+  ],
+  [
+   332,
+   "4",
+   "G1",
+   "flat"
+  ],
+  [
+   381,
+   "4",
+   "G1",
+   ""
+  ],
+  [
+   1976,
+   "21",
+   "G3",
+   "Three"
+  ],
+  [
+   2121,
+   "22",
+   "G3",
+   "eleven"
+  ],
+  [
+   2271,
+   "23",
+   "G3",
+   "ten."
+  ],
+  [
+   3040,
+   "31",
+   "G4",
+   "once"
+  ],
+  [
+   3119,
+   "32",
+   "G4",
+   "years,"
+  ],
+  [
+   3219,
+   "33",
+   "G4",
+   "get"
+  ],
+  [
+   3265,
+   "34",
+   "G4",
+   "twice?"
+  ],
+  [
+   3438,
+   "36",
+   "G5b",
+   "wide."
+  ],
+  [
+   3543,
+   "37",
+   "G5b",
+   "blanket,"
+  ],
+  [
+   3655,
+   "38",
+   "G6",
+   "hill,"
+  ],
+  [
+   3742,
+   "39",
+   "G6",
+   "fall."
+  ],
+  [
+   3905,
+   "40",
+   "G6",
+   "bottom,"
+  ],
+  [
+   3980,
+   "41",
+   "G6",
+   "up,"
+  ],
+  [
+   4039,
+   "42",
+   "G6",
+   "again,"
+  ],
+  [
+   4087,
+   "43",
+   "G6",
+   "again"
+  ],
+  [
+   4140,
+   "44",
+   "G6",
+   "again"
+  ],
+  [
+   4189,
+   "44",
+   "G6",
+   "again,"
+  ],
+  [
+   4222,
+   "45",
+   "G6",
+   ""
+  ],
+  [
+   4250,
+   "45",
+   "G6",
+   "louder"
+  ]
+ ],
+ "gag_in_quiet_zone": [],
+ "gags_under_15f_in_one_shot": [],
+ "changes": 69,
+ "moves": 43,
+ "drawings": 202,
+ "drawings_added": [
+  [
+   "4",
+   "old",
+   "roll_in_topdown"
+  ],
+  [
+   "20",
+   "old",
+   "hands_fold_chest_high"
+  ],
+  [
+   "39",
+   "old",
+   "trust_fall_30"
+  ]
+ ],
+ "landing_problems": [],
+ "frames_evaluated": 6121,
+ "evaluation_errors": [],
+ "pop_backs": [],
+ "latch_breaks": [],
+ "blend_steps_over_0_6": [
+  [
+   "4",
+   "old",
+   332,
+   0.0,
+   1.0
+  ],
+  [
+   "4",
+   "jupan",
+   381,
+   0.0,
+   1.0
+  ],
+  [
+   "40",
+   "old",
+   3905,
+   0.0,
+   1.0
+  ]
+ ],
+ "state_falls_back": [],
+ "light_ramps_fall_back": [],
+ "px_steps_over_8": [
+  [
+   "40",
+   "old",
+   "dy",
+   3905,
+   -8.44
+  ],
+  [
+   "40",
+   "old",
+   "dy",
+   3909,
+   10.5
+  ]
+ ],
+ "edge_moves": [
+  [
+   "34",
+   "light",
+   "tier",
+   3265,
+   "starts lf 10, 82 f before the cut"
+  ]
+ ],
+ "edge_exempt": {
+  "1 stick": "the stick's flight runs into the cut (the hook is one continuous fall)",
+  "2 old": "falling across both cuts (the Director: no beat, the picture is complete at the cut)",
+  "2 jupan": "falling across both cuts (the Director: no beat, the picture is complete at the cut)",
+  "2 stick": "falling across both cuts (the Director: no beat, the picture is complete at the cut)",
+  "3 old": "rolling across both cuts",
+  "3 jupan": "rolling across both cuts",
+  "3 stick": "rolling across both cuts",
+  "4 old": "rolling in across the cut from 3; lands on 'FLAT'",
+  "18 family": "already leaving at the cut (the Director: they rise and leave behind him)",
+  "20 jupan": "already lowering at the cut on 'COUNT-ing' (the word starts on the cut)",
+  "20 old": "already lowering at the cut on 'COUNT-ing' (the word starts on the cut)",
+  "21 old": "the lead's word 'Three' (S 1975) is 12 f after the cut",
+  "21 jupan": "with the hand",
+  "27 door": "must arrive on 'VIS-it' (S 2649), 20 f after the cut: starts 9 f after it",
+  "27 boy": "with the door",
+  "34 door": "the lead's 'twice' vowel (S 3264) is 10 f after the cut",
+  "36 old": "the brows land on the vowel of 'WIDE' (S 3437), 8 f after the cut: the cut and the brows are one hit",
+  "37 quilt": "flung at the cut (the Director: the fling is the cut)",
+  "40 old": "rolling at the cut",
+  "41 old": "climbing at the cut",
+  "42 old": "the rolls run across the jump cuts",
+  "43 old": "the rolls run across the jump cuts",
+  "43 boy": "a jump cut on the same locked framing (nothing to re-read): 'a-GAIN' (S 4086) is 14 f after it",
+  "43 jupan": "with the boy",
+  "44 old": "the rolls run across the jump cuts",
+  "44 boy": "a jump cut on the same locked framing (nothing to re-read): 'a-GAIN' (S 4139) is 14 f after it",
+  "44 jupan": "with the boy",
+  "46 old": "rolling at the cut",
+  "59 old": "climbing at the cut"
+ },
+ "overshoot_in_quiet": [],
+ "swaps_in_quiet": [],
+ "fast_in_quiet": [],
+ "windups_in_quiet": [],
+ "blend_over_1_in_quiet": [],
+ "jolt": [
+  [
+   332,
+   [
+    0.0,
+    4.0
+   ]
+  ],
+  [
+   333,
+   [
+    0.0,
+    8.0
+   ]
+  ],
+  [
+   334,
+   [
+    0.0,
+    12.0
+   ]
+  ],
+  [
+   335,
+   [
+    0.0,
+    6.14
+   ]
+  ],
+  [
+   336,
+   [
+    0.0,
+    2.59
+   ]
+  ],
+  [
+   337,
+   [
+    0.0,
+    0.77
+   ]
+  ],
+  [
+   338,
+   [
+    0.0,
+    0.1
+   ]
+  ]
+ ],
+ "shake_outside_4": [],
+ "g3_blinks_or_overshoot": [],
+ "freeze_before_main_turn_breaks": [],
+ "matched_framings": {
+  "top-down lock 4/21/22/23/45/53/58": [
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ],
+   [
+    1.02,
+    540.0,
+    800.0
+   ]
+  ],
+  "montage 42/43/44": [
+   [
+    1.0,
+    540.0,
+    760.0
+   ],
+   [
+    1.0,
+    540.0,
+    760.0
+   ],
+   [
+    1.0,
+    540.0,
+    760.0
+   ]
+  ],
+  "55 last / 56 first": [
+   [
+    1.0,
+    560,
+    800
+   ],
+   [
+    1.0,
+    560.0,
+    800.0
+   ]
+  ],
+  "tiers 31/32/33 (1.0 / 1.05 / 1.10)": [
+   [
+    1.0,
+    600.0,
+    760.0
+   ],
+   [
+    1.05,
+    600.0,
+    760.0
+   ],
+   [
+    1.1,
+    600.0,
+    760.0
+   ]
+  ]
+ },
+ "match_problems": {},
+ "blinks_on_noblink_faces": [],
+ "size_keys_on_actors": [],
+ "shake_shots": [
+  "4"
+ ],
+ "blinks_badly_placed": [],
+ "blinks_under_90f_apart": {
+  "48": [
+   [
+    "old",
+    4609,
+    4653
+   ]
+  ],
+  "49": [
+   [
+    "old",
+    4693,
+    4779
+   ]
+  ],
+  "54": [
+   [
+    "diag_woman",
+    5262,
+    5335
+   ]
+  ],
+  "55": [
+   [
+    "layoff_woman",
+    5390,
+    5474
+   ]
+  ],
+  "60": [
+   [
+    "old",
+    5833,
+    5903
+   ]
+  ]
+ },
+ "breath_out_of_range": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "camera_only_over_21pct": {
+  "35": 28.9
+ },
+ "accents_under_60f": [
+  [
+   "4",
+   "old",
+   332,
+   389
+  ],
+  [
+   "21",
+   "old",
+   1976,
+   1998
+  ],
+  [
+   "22",
+   "old",
+   2121,
+   2145
+  ],
+  [
+   "23",
+   "old",
+   2271,
+   2293
+  ],
+  [
+   "39",
+   "old",
+   3736,
+   3742
+  ],
+  [
+   "44",
+   "boy",
+   4140,
+   4189
+  ]
+ ],
+ "tags": {
+  "tag_folk": [
+   [
+    "1",
+    0,
+    87,
+    "cut"
+   ],
+   [
+    "2",
+    87,
+    152,
+    "cut"
+   ],
+   [
+    "3",
+    152,
+    261,
+    "fade"
+   ]
+  ],
+  "tag_gross": [
+   [
+    "48",
+    4579,
+    4675,
+    "cut"
+   ],
+   [
+    "49",
+    4675,
+    4797,
+    "fade"
+   ]
+  ],
+  "tag_crum": [
+   [
+    "50",
+    4832,
+    4980,
+    "cut"
+   ],
+   [
+    "51",
+    4980,
+    5038,
+    "fade"
+   ]
+  ]
+ },
+ "timeline_warnings": [],
+ "shot_stats": {
+  "1": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 4.6,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07393,
+    "about": [
+     560,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "2": {
+   "frames": 65,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.05577,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "3": {
+   "frames": 136,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11611,
+    "about": [
+     540,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "4": {
+   "frames": 141,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.13983,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "5": {
+   "frames": 85,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.07104,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "6": {
+   "frames": 134,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10821,
+    "about": [
+     540,
+     660
+    ],
+    "direction": "push",
+    "pct_per_s": 4.88
+   }
+  },
+  "7": {
+   "frames": 102,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.08361,
+    "z1": 1.0,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.97
+   }
+  },
+  "8": {
+   "frames": 92,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0753,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "9": {
+   "frames": 82,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06826,
+    "z1": 1.0,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.06
+   }
+  },
+  "10": {
+   "frames": 99,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0854,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "11": {
+   "frames": 92,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.07785,
+    "z1": 1.0,
+    "about": [
+     560,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.13
+   }
+  },
+  "12": {
+   "frames": 117,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09797,
+    "about": [
+     500,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "13": {
+   "frames": 91,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.077,
+    "z1": 1.0,
+    "about": [
+     560,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.13
+   }
+  },
+  "14": {
+   "frames": 97,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08139,
+    "about": [
+     600,
+     780
+    ],
+    "direction": "push",
+    "pct_per_s": 5.09
+   }
+  },
+  "15": {
+   "frames": 81,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06935,
+    "z1": 1.0,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.2
+   }
+  },
+  "16": {
+   "frames": 90,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07317,
+    "about": [
+     620,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.93
+   }
+  },
+  "17": {
+   "frames": 112,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.09501,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.14
+   }
+  },
+  "18": {
+   "frames": 91,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.1,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07584,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "19": {
+   "frames": 105,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08897,
+    "about": [
+     560,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.13
+   }
+  },
+  "20": {
+   "frames": 64,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.6,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.05418,
+    "z1": 1.0,
+    "about": [
+     540,
+     820
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.16
+   }
+  },
+  "21": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.11244,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "22": {
+   "frames": 148,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.14582,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "23": {
+   "frames": 128,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.1287,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "24": {
+   "frames": 97,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.08184,
+    "z1": 1.0,
+    "about": [
+     600,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.11
+   }
+  },
+  "25": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.3,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06508,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.01
+   }
+  },
+  "26": {
+   "frames": 105,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08644,
+    "about": [
+     480,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 4.99
+   }
+  },
+  "27": {
+   "frames": 75,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06258,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "28": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07654,
+    "about": [
+     560,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "29": {
+   "frames": 72,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06007,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "30": {
+   "frames": 138,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11509,
+    "about": [
+     560,
+     740
+    ],
+    "direction": "push",
+    "pct_per_s": 5.04
+   }
+  },
+  "31": {
+   "frames": 87,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07247,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "32": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.05,
+    "z1": 1.11573,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "33": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.1,
+    "z1": 1.16573,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "34": {
+   "frames": 92,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07696,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "35": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 28.9,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06785,
+    "z1": 1.0,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.96
+   }
+  },
+  "36": {
+   "frames": 59,
+   "still_pct": 0.0,
+   "camera_only_pct": 13.6,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04673,
+    "about": [
+     520,
+     640
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "37": {
+   "frames": 90,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0753,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "38": {
+   "frames": 108,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08858,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "39": {
+   "frames": 131,
+   "still_pct": 0.0,
+   "camera_only_pct": 3.1,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.10999,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "40": {
+   "frames": 122,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.8,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10407,
+    "about": [
+     540,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "41": {
+   "frames": 69,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.05751,
+    "z1": 1.0,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.07
+   }
+  },
+  "42": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05246,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "43": {
+   "frames": 53,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.044,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "44": {
+   "frames": 97,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08122,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.08
+   }
+  },
+  "45": {
+   "frames": 86,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.09275,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "46": {
+   "frames": 106,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.08884,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "47": {
+   "frames": 165,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 1.281,
+   "drift_mean_px": 2.042,
+   "cam": {
+    "z0": 1.55791,
+    "z1": 1.0,
+    "about": [
+     560,
+     1060
+    ],
+    "direction": "pull",
+    "pct_per_s": 12.8
+   }
+  },
+  "48": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07861,
+    "about": [
+     560,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 4.96
+   }
+  },
+  "49": {
+   "frames": 157,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.13146,
+    "z1": 1.0,
+    "about": [
+     600,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.06
+   }
+  },
+  "50": {
+   "frames": 148,
+   "still_pct": 0.0,
+   "camera_only_pct": 1.4,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.12592,
+    "about": [
+     480,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "51": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.06742,
+    "z1": 1.0,
+    "about": [
+     620,
+     700
+    ],
+    "direction": "pull",
+    "pct_per_s": 4.93
+   }
+  },
+  "52": {
+   "frames": 90,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07527,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.07
+   }
+  },
+  "53": {
+   "frames": 78,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.0859,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "54": {
+   "frames": 129,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1068,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "push",
+    "pct_per_s": 5.01
+   }
+  },
+  "55": {
+   "frames": 129,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.10951,
+    "z1": 1.0,
+    "about": [
+     560,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.13
+   }
+  },
+  "56": {
+   "frames": 100,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0847,
+    "about": [
+     560,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.13
+   }
+  },
+  "57": {
+   "frames": 70,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05932,
+    "about": [
+     520,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "58": {
+   "frames": 81,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.02,
+    "z1": 1.08847,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.14
+   }
+  },
+  "59": {
+   "frames": 77,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0643,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.08
+   }
+  },
+  "60": {
+   "frames": 118,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.52,
+   "drift_mean_px": 0.52,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09996,
+    "about": [
+     500,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.13
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "tripped",
+   "S": 61,
+   "rule": "gag",
+   "planned": 62,
+   "shown": 62,
+   "window": [
+    61,
+    64
+   ],
+   "gag": "G1",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G1: the trip drawing on 'TRIP-ped' (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "1",
+   "word": "tripped",
+   "S": 61,
+   "rule": "gag",
+   "planned": 62,
+   "shown": 62,
+   "window": [
+    61,
+    64
+   ],
+   "gag": null,
+   "actor": "stick",
+   "kind": "swap",
+   "what": "the stick leaves his hand (same frame), then flies on its arc every frame",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "grassy",
+   "S": 209,
+   "rule": "gag",
+   "planned": 210,
+   "shown": 210,
+   "window": [
+    209,
+    212
+   ],
+   "gag": "G1",
+   "actor": "jupan",
+   "kind": "cross",
+   "what": "G1: the bouncing jupan overtakes him on 'GRAS-sy' (its path passes his)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "flat",
+   "S": 331,
+   "rule": "gag",
+   "planned": 332,
+   "shown": 332,
+   "window": [
+    331,
+    334
+   ],
+   "gag": "G1",
+   "actor": "old",
+   "kind": "contact",
+   "what": "G1: he slaps down flat on 'FLAT' (contact, 1 f) + the one camera jolt",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 381,
+   "shown": 381,
+   "window": [
+    380,
+    382
+   ],
+   "gag": "G1",
+   "actor": "jupan",
+   "kind": "contact",
+   "what": "G1: the jupan lands flat on his chest a beat late (the Director's 'back' + 14; it starts falling on 'BACK' S 369)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 389,
+   "shown": 389,
+   "window": [
+    388,
+    390
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "swap",
+   "what": "his eye dots roll down to it (8 f after the landing: the Director's)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "up,",
+   "S": 466,
+   "rule": "beat",
+   "planned": 465,
+   "shown": 465,
+   "window": [
+    463,
+    467
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "he turns his head and looks back up the slope at the stone (eased 14 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "white.",
+   "S": 562,
+   "rule": "beat",
+   "planned": 561,
+   "shown": 561,
+   "window": [
+    559,
+    563
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "easestart",
+   "what": "the cheeks start to drain on the vowel of 'WHITE' (24 f, slow and plain, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "white.",
+   "S": 562,
+   "rule": "beat",
+   "planned": 561,
+   "shown": 561,
+   "window": [
+    559,
+    563
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the cloud shadow starts to cool the light (30 f, linear light, held at 1)",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "hill.",
+   "S": 794,
+   "rule": "beat",
+   "planned": 793,
+   "shown": 793,
+   "window": [
+    791,
+    795
+   ],
+   "gag": null,
+   "actor": "jige_farmer",
+   "kind": "ease",
+   "what": "the stone set, he bows his head a little, eyes closed (eased 12 f, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "three",
+   "S": 983,
+   "rule": "beat",
+   "planned": 982,
+   "shown": 982,
+   "window": [
+    980,
+    984
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "ease",
+   "what": "one ball hand pushes THREE year beads up the rod (one eased 12 f sweep, no clack overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "live.",
+   "S": 1045,
+   "rule": "beat",
+   "planned": 1044,
+   "shown": 1044,
+   "window": [
+    1042,
+    1046
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the hill's long shadow starts to slide over him (eased 20 f; linear light, 45 %+ of the start)",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "shaking.",
+   "S": 1178,
+   "rule": "beat",
+   "planned": 1177,
+   "shown": 1177,
+   "window": [
+    1175,
+    1179
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "he glances back over his shoulder at the hill (eased 12 f, still walking)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "bed,",
+   "S": 1278,
+   "rule": "beat",
+   "planned": 1277,
+   "shown": 1277,
+   "window": [
+    1275,
+    1279
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "he pulls the quilt up to his chin (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "didn't",
+   "S": 1342,
+   "rule": "beat",
+   "planned": 1341,
+   "shown": 1341,
+   "window": [
+    1339,
+    1343
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the light through the door starts to fall from grey day to blue dusk (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "talking.",
+   "S": 1536,
+   "rule": "beat",
+   "planned": 1535,
+   "shown": 1535,
+   "window": [
+    1533,
+    1537
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "ease",
+   "what": "the son's mouth stops and he waits (eased 10 f, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "begged",
+   "S": 1643,
+   "rule": "beat",
+   "planned": 1642,
+   "shown": 1642,
+   "window": [
+    1640,
+    1644
+   ],
+   "gag": null,
+   "actor": "son",
+   "kind": "ease",
+   "what": "the three lean in: the son arrives on the vowel, the daughter-in-law 3 f and the girl 6 f later (eased 12 f each, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "worked.",
+   "S": 1739,
+   "rule": "beat",
+   "planned": 1738,
+   "shown": 1738,
+   "window": [
+    1736,
+    1740
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "ease",
+   "what": "the paper door slides shut (eased 14 f, arrives on the vowel); the light narrows to a strip across his eyes",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "there,",
+   "S": 1869,
+   "rule": "beat",
+   "planned": 1868,
+   "shown": 1868,
+   "window": [
+    1866,
+    1870
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "one day-night-day sweep across the floor starts (20 f, linear; the night kept above 45 % of the day)",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 1915,
+   "shown": 1915,
+   "window": [
+    1914,
+    1916
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "ease",
+   "what": "the jupan settles on his chest and both hands fold on it (moving at the cut, out_cubic, at rest on the Director's 1915)",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "Three",
+   "S": 1975,
+   "rule": "gag",
+   "planned": 1976,
+   "shown": 1976,
+   "window": [
+    1975,
+    1978
+   ],
+   "gag": "G3",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G3: one hand unfolds and gives the third year bead a small push home (2 f, no overshoot: deadpan)",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "Three",
+   "S": 1975,
+   "rule": "gag",
+   "planned": 1976,
+   "shown": 1976,
+   "window": [
+    1975,
+    1978
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads y3m0 from here (latched), two drawn ink ticks",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "eleven",
+   "S": 2120,
+   "rule": "gag",
+   "planned": 2121,
+   "shown": 2121,
+   "window": [
+    2120,
+    2123
+   ],
+   "gag": "G3",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G3: the one arm sweep: one year bead down and eleven month beads up in one move (2 f, no overshoot: deadpan)",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "eleven",
+   "S": 2120,
+   "rule": "gag",
+   "planned": 2121,
+   "shown": 2121,
+   "window": [
+    2120,
+    2123
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads y2m11 from here (latched), two drawn ink ticks",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "ten.",
+   "S": 2270,
+   "rule": "gag",
+   "planned": 2271,
+   "shown": 2271,
+   "window": [
+    2270,
+    2273
+   ],
+   "gag": "G3",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G3: ONE month bead flicked down, the smallest move of the three (2 f, no overshoot: deadpan)",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "ten.",
+   "S": 2270,
+   "rule": "gag",
+   "planned": 2271,
+   "shown": 2271,
+   "window": [
+    2270,
+    2273
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads y2m10 from here (latched), two drawn ink ticks",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "day",
+   "S": 2388,
+   "rule": "beat",
+   "planned": 2387,
+   "shown": 2387,
+   "window": [
+    2385,
+    2389
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the room starts to dim a step (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "boy",
+   "S": 2581,
+   "rule": "beat",
+   "planned": 2580,
+   "shown": 2580,
+   "window": [
+    2578,
+    2582
+   ],
+   "gag": null,
+   "actor": "boy",
+   "kind": "ease",
+   "what": "he turns toward the house (eased 12 f), the braid trailing 4 f",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "visit.",
+   "S": 2649,
+   "rule": "beat",
+   "planned": 2648,
+   "shown": 2648,
+   "window": [
+    2646,
+    2650
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "ease",
+   "what": "the door slides open and the boy's face appears (eased 10 f, arrives on the vowel); daylight floods the floor",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "rule",
+   "S": 2733,
+   "rule": "beat",
+   "planned": 2732,
+   "shown": 2732,
+   "window": [
+    2730,
+    2734
+   ],
+   "gag": null,
+   "actor": "boy",
+   "kind": "ease",
+   "what": "his eyes slide to the jupan (pupils lead, 7 f) and one brow lifts (eased 10 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "question.",
+   "S": 2950,
+   "rule": "beat",
+   "planned": 2949,
+   "shown": 2949,
+   "window": [
+    2947,
+    2951
+   ],
+   "gag": null,
+   "actor": "boy",
+   "kind": "ease",
+   "what": "the boy raises one hand by his face, the tilt deepens (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "question.",
+   "S": 2950,
+   "rule": "react",
+   "planned": 2952,
+   "shown": 2952,
+   "window": [
+    2950,
+    2953
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "reactstart",
+   "what": "the old man's eyes start to turn to him 3 f after the boy arrives (eased 10 f)",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "once",
+   "S": 3039,
+   "rule": "gag",
+   "planned": 3040,
+   "shown": 3040,
+   "window": [
+    3039,
+    3042
+   ],
+   "gag": "G4",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G4: on 'ONCE' he pushes the year beads up to THREE and sweeps the months down (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "once",
+   "S": 3039,
+   "rule": "gag",
+   "planned": 3040,
+   "shown": 3040,
+   "window": [
+    3039,
+    3042
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the beads go to 3+0 with the swap (two ink ticks)",
+   "ok": true
+  },
+  {
+   "shot": "32",
+   "word": "years,",
+   "S": 3118,
+   "rule": "gag",
+   "planned": 3119,
+   "shown": 3119,
+   "window": [
+    3118,
+    3121
+   ],
+   "gag": "G4",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G4: on 'YEARS' he raises the jupan to show it; a soft warm glow round his head (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "32",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 3097,
+   "shown": 3097,
+   "window": [
+    3096,
+    3098
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "light",
+   "what": "G4: the tier steps up on the cut on 'three' (closer framing + the light at 0.5)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "get",
+   "S": 3218,
+   "rule": "gag",
+   "planned": 3219,
+   "shown": 3219,
+   "window": [
+    3218,
+    3221
+   ],
+   "gag": "G4",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G4: on 'GET' his tilt straightens: chin level, half-lidded clever eyes, a small closed smile (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "get",
+   "S": 3218,
+   "rule": "react",
+   "planned": 3222,
+   "shown": 3222,
+   "window": [
+    3220,
+    3223
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "swap",
+   "what": "the glow reaches the old man's face (3 f after the boy)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 3176,
+   "shown": 3176,
+   "window": [
+    3175,
+    3177
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "light",
+   "what": "G4: the tier steps up on the cut on 'how many' (closer framing + the light at 0.75)",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "twice?",
+   "S": 3264,
+   "rule": "gag",
+   "planned": 3265,
+   "shown": 3265,
+   "window": [
+    3264,
+    3267
+   ],
+   "gag": "G4",
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "G4 REVEAL: the rays grow and the door goes white-gold, starting on the vowel of 'TWICE' (eased 12 f, held through the pause)",
+   "ok": true
+  },
+  {
+   "shot": "35",
+   "word": "eyes",
+   "S": 3394,
+   "rule": "beat",
+   "planned": 3393,
+   "shown": 3393,
+   "window": [
+    3391,
+    3395
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "his eye dots slide from the ceiling to the jupan (eased 10 f, arrives on the vowel)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "wide.",
+   "S": 3437,
+   "rule": "gag",
+   "planned": 3438,
+   "shown": 3438,
+   "window": [
+    3437,
+    3440
+   ],
+   "gag": "G5b",
+   "actor": "old",
+   "kind": "chan",
+   "what": "G5b MAIN TURN: the brows shoot up on the vowel of 'WIDE' (2 f, 1.08 -> 1 over 6 f), the cut 7 f before it is the hit",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "blanket,",
+   "S": 3542,
+   "rule": "gag",
+   "planned": 3543,
+   "shown": 3543,
+   "window": [
+    3542,
+    3545
+   ],
+   "gag": "G5b",
+   "actor": "quilt",
+   "kind": "swap",
+   "what": "G5b: on_boy on 'BLAN-ket' (all three on one frame)",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "blanket,",
+   "S": 3542,
+   "rule": "gag",
+   "planned": 3543,
+   "shown": 3543,
+   "window": [
+    3542,
+    3545
+   ],
+   "gag": null,
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G5b: under_quilt_hand_up on 'BLAN-ket' (all three on one frame)",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "blanket,",
+   "S": 3542,
+   "rule": "gag",
+   "planned": 3543,
+   "shown": 3543,
+   "window": [
+    3542,
+    3545
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "swap",
+   "what": "G5b: rise_one_knee_34FR on 'BLAN-ket' (all three on one frame)",
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "hill,",
+   "S": 3654,
+   "rule": "gag",
+   "planned": 3655,
+   "shown": 3655,
+   "window": [
+    3654,
+    3657
+   ],
+   "gag": "G6",
+   "actor": "son",
+   "kind": "swap",
+   "what": "G6: the son turns his whole body to watch him go (2 f, 1.05 -> 1)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 3736,
+   "shown": 3736,
+   "window": [
+    3735,
+    3737
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "swap",
+   "what": "the stiff tip starts: 30 degrees (6 f before the vowel; the Director's 3 drawings over 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "fall.",
+   "S": 3741,
+   "rule": "gag",
+   "planned": 3742,
+   "shown": 3742,
+   "window": [
+    3741,
+    3744
+   ],
+   "gag": "G6",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G6 TRUST FALL: the plank at 70 degrees on 'FALL' (1.04 -> 1 over 4 f), held through the pause",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "bottom,",
+   "S": 3904,
+   "rule": "gag",
+   "planned": 3905,
+   "shown": 3905,
+   "window": [
+    3904,
+    3907
+   ],
+   "gag": "G6",
+   "actor": "old",
+   "kind": "contact",
+   "what": "G6: he lands flat at the bottom of the frame on 'BOT-tom' and bounces once (4 f), the stain clear",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "up,",
+   "S": 3979,
+   "rule": "gag",
+   "planned": 3980,
+   "shown": 3980,
+   "window": [
+    3979,
+    3982
+   ],
+   "gag": "G6",
+   "actor": "jige_farmer",
+   "kind": "swap",
+   "what": "G6: the jige farmer turns his whole body to watch (2 f, 1.05 -> 1)",
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "again,",
+   "S": 4038,
+   "rule": "gag",
+   "planned": 4039,
+   "shown": 4039,
+   "window": [
+    4038,
+    4041
+   ],
+   "gag": "G6",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G6: mont_clack on 'a-GAIN' (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "again,",
+   "S": 4038,
+   "rule": "gag",
+   "planned": 4039,
+   "shown": 4039,
+   "window": [
+    4038,
+    4041
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads y9 (two ink ticks)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "again",
+   "S": 4086,
+   "rule": "gag",
+   "planned": 4087,
+   "shown": 4087,
+   "window": [
+    4086,
+    4089
+   ],
+   "gag": "G6",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G6: mont_clack on 'a-GAIN' (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "again",
+   "S": 4086,
+   "rule": "gag",
+   "planned": 4087,
+   "shown": 4087,
+   "window": [
+    4086,
+    4089
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads y12 (two ink ticks)",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "again",
+   "S": 4139,
+   "rule": "gag",
+   "planned": 4140,
+   "shown": 4140,
+   "window": [
+    4139,
+    4142
+   ],
+   "gag": "G6",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G6: mont_full_look on 'a-GAIN' (2 f, 1.05 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "again,",
+   "S": 4188,
+   "rule": "gag",
+   "planned": 4189,
+   "shown": 4189,
+   "window": [
+    4188,
+    4191
+   ],
+   "gag": "G6",
+   "actor": "boy",
+   "kind": "swap",
+   "what": "G6: the peddler's hand hands him a second jupan; he clacks three up on it",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "again,",
+   "S": 4188,
+   "rule": "gag",
+   "planned": 4189,
+   "shown": 4189,
+   "window": [
+    4188,
+    4191
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "swap",
+   "what": "the jupan reads 12 + 3 (two ink ticks)",
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4222,
+   "shown": 4222,
+   "window": [
+    4221,
+    4223
+   ],
+   "gag": "G6",
+   "actor": "old",
+   "kind": "cut",
+   "what": "G6: the cut on 'LAUGH-ing' (S 4224) lands him flat in the countdown pose, laughing (the lead's 4222)",
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "louder",
+   "S": 4249,
+   "rule": "gag",
+   "planned": 4250,
+   "shown": 4250,
+   "window": [
+    4249,
+    4252
+   ],
+   "gag": "G6",
+   "actor": "old",
+   "kind": "swap",
+   "what": "G6: the louder laugh on 'LOU-der' (2 f, 1.05 -> 1)",
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4338,
+   "shown": 4338,
+   "window": [
+    4337,
+    4339
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the light starts to warm to sunset amber ('TIME' + 21 = the Director's 4338; eased 30 f; held through the pause)",
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "happy",
+   "S": 4492,
+   "rule": "beat",
+   "planned": 4491,
+   "shown": 4491,
+   "window": [
+    4489,
+    4493
+   ],
+   "gag": null,
+   "actor": "boy",
+   "kind": "ease",
+   "what": "the grown boy turns to him and smiles (eased 14 f, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "never",
+   "S": 4603,
+   "rule": "beat",
+   "planned": 4602,
+   "shown": 4602,
+   "window": [
+    4600,
+    4604
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "autumn: the slope starts to turn red-gold (eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "changed.",
+   "S": 4625,
+   "rule": "beat",
+   "planned": 4624,
+   "shown": 4624,
+   "window": [
+    4622,
+    4626
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightfrom",
+   "what": "winter: snow on the slope starts (eased 14 f; season 1 -> 2)",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4589,
+   "shown": 4589,
+   "window": [
+    4588,
+    4590
+   ],
+   "gag": null,
+   "actor": "tag_gross",
+   "kind": "overlay",
+   "what": "source tag 'Gross, 1998' slides in from the left (10 f, out_cubic) from the Director's 4579",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "read",
+   "S": 4730,
+   "rule": "beat",
+   "planned": 4729,
+   "shown": 4729,
+   "window": [
+    4727,
+    4731
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "a small calm smile (eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "50",
+   "word": "crush",
+   "S": 4908,
+   "rule": "beat",
+   "planned": 4907,
+   "shown": 4907,
+   "window": [
+    4905,
+    4909
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the door's light starts to fade to cool dark (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "50",
+   "word": "",
+   "S": null,
+   "rule": "free",
+   "planned": 4842,
+   "shown": 4842,
+   "window": [
+    4841,
+    4843
+   ],
+   "gag": null,
+   "actor": "tag_crum",
+   "kind": "overlay",
+   "what": "source tag 'Crum et al., 2013' slides in from the left (10 f, out_cubic) from the Director's 4832",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "another.",
+   "S": 5017,
+   "rule": "beat",
+   "planned": 5016,
+   "shown": 5016,
+   "window": [
+    5014,
+    5018
+   ],
+   "gag": null,
+   "actor": "door",
+   "kind": "ease",
+   "what": "the door slides fully open (eased 14 f); daylight runs up the wall",
+   "ok": true
+  },
+  {
+   "shot": "52",
+   "word": "makes",
+   "S": 5123,
+   "rule": "beat",
+   "planned": 5122,
+   "shown": 5122,
+   "window": [
+    5120,
+    5124
+   ],
+   "gag": null,
+   "actor": "diag_man",
+   "kind": "ease",
+   "what": "he lowers the letter, shoulders drop; she folds hers into her pocket (both eased, landing together: the same news, two readings)",
+   "ok": true
+  },
+  {
+   "shot": "53",
+   "word": "and",
+   "S": 5204,
+   "rule": "beat",
+   "planned": 5203,
+   "shown": 5203,
+   "window": [
+    5201,
+    5205
+   ],
+   "gag": null,
+   "actor": "diag_man",
+   "kind": "ease",
+   "what": "he turns his face to the wall (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "54",
+   "word": "morning.",
+   "S": 5311,
+   "rule": "beat",
+   "planned": 5310,
+   "shown": 5310,
+   "window": [
+    5308,
+    5312
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the sun's edge starts to clear the crest behind her (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "55",
+   "word": "career",
+   "S": 5453,
+   "rule": "beat",
+   "planned": 5452,
+   "shown": 5452,
+   "window": [
+    5450,
+    5454
+   ],
+   "gag": null,
+   "actor": "layoff_woman",
+   "kind": "ease",
+   "what": "she lifts the desk lamp out of the box and looks at it (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "56",
+   "word": "business.",
+   "S": 5531,
+   "rule": "beat",
+   "planned": 5530,
+   "shown": 5530,
+   "window": [
+    5528,
+    5532
+   ],
+   "gag": null,
+   "actor": "layoff_woman",
+   "kind": "ease",
+   "what": "she hands her first order across and smiles (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "56",
+   "word": "business.",
+   "S": 5531,
+   "rule": "react",
+   "planned": 5533,
+   "shown": 5533,
+   "window": [
+    5531,
+    5534
+   ],
+   "gag": null,
+   "actor": "customer",
+   "kind": "reactstart",
+   "what": "the customer starts to take the tray 3 f after (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "57",
+   "word": "lie",
+   "S": 5629,
+   "rule": "beat",
+   "planned": 5628,
+   "shown": 5628,
+   "window": [
+    5626,
+    5630
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "his eyes drop to the empty mat (eased 10 f)",
+   "ok": true
+  },
+  {
+   "shot": "58",
+   "word": "counting,",
+   "S": 5696,
+   "rule": "beat",
+   "planned": 5695,
+   "shown": 5695,
+   "window": [
+    5693,
+    5697
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the grey light starts to dim a step (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "59",
+   "word": "up",
+   "S": 5780,
+   "rule": "beat",
+   "planned": 5779,
+   "shown": 5779,
+   "window": [
+    5777,
+    5781
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstart",
+   "what": "the sun's edge starts to break over the ridge as he reaches the stone (eased 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "60",
+   "word": "rule",
+   "S": 5850,
+   "rule": "beat",
+   "planned": 5849,
+   "shown": 5849,
+   "window": [
+    5847,
+    5851
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "chan",
+   "what": "he lifts the jupan into the light (eased 12 f)",
+   "ok": true
+  },
+  {
+   "shot": "60",
+   "word": "again.",
+   "S": 5870,
+   "rule": "beat",
+   "planned": 5869,
+   "shown": 5869,
+   "window": [
+    5867,
+    5871
+   ],
+   "gag": null,
+   "actor": "old",
+   "kind": "ease",
+   "what": "ONE year bead flicked UP, slow and sincere (eased 16 f, no overshoot), a small smile",
+   "ok": true
+  },
+  {
+   "shot": "60",
+   "word": "again.",
+   "S": 5870,
+   "rule": "beat",
+   "planned": 5869,
+   "shown": 5869,
+   "window": [
+    5867,
+    5871
+   ],
+   "gag": null,
+   "actor": "jupan",
+   "kind": "ease",
+   "what": "the jupan reads 3+10",
+   "ok": true
+  }
+ ]
+}
