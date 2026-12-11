@@ -769,11 +769,12 @@ def _s18_build(door=1.0, blink=None):
 
 def _s18_draw(c, f, st, S, name):
     f0 = swap_frame(st, "door", "shut", 1729)
-    nm = seq_draw(c, S, [(st["f0"], "open"), (f0, "half"), (f0 + 6, "shut")], f, n=6)
-    if nm == "shut" and f >= f0 + 6 and is_blink(st, "old", f): B.put(c, S["shut_bl_old"])
+    # (ghost scan) the door slides in drawings on a latch, the family gone behind it: never a dissolve
+    nm = seq_draw(c, S, [(st["f0"], "open"), (f0 - 3, "mid"), (f0, "half"), (f0 + 3, "near"), (f0 + 6, "shut")], f, n=0)
+    if nm == "shut" and is_blink(st, "old", f): B.put(c, S["shut_bl_old"])
 
-register(18, _s18_build, [("open", dict(door=1.0)), ("half", dict(door=.45)), ("shut", dict(door=0.0))], draw=_s18_draw,
-         jobs=[(dict(door=1.0), {"open": "full"}), (dict(door=.45), {"half": "full"}), (dict(door=0.0), {"shut": "full"}),
+register(18, _s18_build, [("open", dict(door=1.0)), ("mid", dict(door=.7)), ("half", dict(door=.45)), ("near", dict(door=.2)), ("shut", dict(door=0.0))], draw=_s18_draw,
+         jobs=[(dict(door=1.0), {"open": "full"}), (dict(door=.7), {"mid": "full"}), (dict(door=.45), {"half": "full"}), (dict(door=.2), {"near": "full"}), (dict(door=0.0), {"shut": "full"}),
                (dict(door=0.0, blink="old"), {"shut_bl_old": "full"})],
          median=30, drift=(0.0, -.2), deep=.03, neutral=1.0)
 
