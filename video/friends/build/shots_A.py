@@ -1,8 +1,498 @@
-"""shots_A.py - batch A of friends (Artist A (owner of friends_cast.py)). Director stub, 2026-12-11: every shot of batch A draws the placeholder card until
-the artist replaces it. Contract (CONTRACT.md): SHOTS = {shot id: draw(c, f, st)}; import friends_cast as FC read-only (only A edits it);
-kept pictures through FC.Keeper(folder=build/cache_A, files=[your own cast/helper files]) so friends_cast.py's hash keys every bake;
-pipeline helpers in shotutil.py (latched swaps, consts_key, bake_key, band_hits, blacks, flat_gate, pop_scan, ghost_scan, lift_rows,
-neutral_darks, red_field, black_rows, tag)."""
-from placeholder import shots_for
+"""shots_A.py - Artist A: friends shots 1-4 (the hook: the heroic line, the slip, the let-go ripple, the stop-dead), 24 (Soon never
+came: cobwebs, the light swings, snow, ducklings), 25-26 (THE MAIN TURN: Theo revealed at the far end, then down the empty rope) and
+45-52 (the lesson: the slack rope, Theo holds, the catch, the knot REVEAL and the LAST FRAME on frame 1's lens).
 
-SHOTS = shots_for("A")
+Every shot = a few kept pictures (one per drawing state): the RopeWorld render (friends_cast, ONE 3D layout, named camera, golden light)
++ figures and the rope painted from friends_cast, the depthlight light pass and ONE fixed grade per shot (measured on its reference
+state, clamped), each layer finished over the bg and cut to its own alpha, so moves are placed per frame. Drawings come from
+beats_full.json (latched swaps, U.latched); eased channels are read per frame; the camera is the beats' own (scenelib.camera).
+grade.SHOT_FRIENDS[shot] is None (baked here). The red words (LET GO 3, SOON 24, WON'T 51) sit on the bank's cool shade / dark jeans."""
+import os, sys, math, json, hashlib
+import numpy as np, cv2, skia
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path: sys.path.insert(0, HERE)
+import friends_cast as FC
+from friends_cast import D, Plane, ellipse, spline, poly, mix, INK_W, W, H, LIN, HSPEC, PAL
+from depthlight import form
+import scenelib as SL
+import shotutil as U
+
+KP = FC.Keeper(os.path.join(HERE, "cache_A"), "A1", files=(os.path.abspath(__file__),))
+RW = FC.RopeWorld()
+LF = (-.3, -.45, .84)            # the figures' key: a soft warm front fill (the low sun behind gives the rim)
+_layer_v = "1"
+
+# ====================================================================== beats helpers
+def act(st, aid): return (st.get("actors") or {}).get(aid) or {}
+def ch(st, aid, name, default=0.0):
+    v = act(st, aid).get(name)
+    try: return default if v is None else float(v)
+    except (TypeError, ValueError): return default
+def light_ch(st, name, default=0.0):
+    v = (st.get("light") or {}).get(name)
+    try: return default if v is None else float(v)
+    except (TypeError, ValueError): return default
+def pop(st, aid):
+    b = ch(st, aid, "blend", 1.0); return 1.0 + max(0.0, b - 1.0) * .6
+def lerp(a, b, t): return a + (b - a) * t
+def clamp01(x): return max(0.0, min(1.0, x))
+def blink(st, aid): return bool(act(st, aid).get("blink"))
+def swap(st, aid, name, frame, f): return U.latched(st, aid, [name], frame, f)
+def rd_to(a, b):
+    d = np.array(b, float) - np.array(a, float); n = np.linalg.norm(d)
+    return (float(d[0] / n), float(d[1] / n)) if n > 1e-6 else (1.0, -.3)
+def loopv(st, aid, name="dy"):
+    return ch(st, aid, name, 0.0)
+
+# ====================================================================== the RopeWorld plate, kept
+def rw_plate(name, camfn, tod="golden", **kw):
+    """the RopeWorld render for a camera fn, kept: img, occl, mat (bank / water mask), front plane; meta: pts, L, sun, horizon"""
+    def mk():
+        r = RW.render(camfn(), tod, **kw)
+        bank = ((r["mat"] == 1) | (r["mat"] == 3)).astype(np.float32)
+        fr, fa = r["front"]
+        return np.concatenate([r["img"], r["occl"][..., None], bank[..., None], fr, fa[..., None]], axis=2)
+    def mkm():
+        r = RW.render(camfn(), tod, **kw)
+        return dict(pts={k: list(map(float, v)) for k, v in r["pts"].items()}, L=json.loads(json.dumps(r["L"], default=lambda o: np.asarray(o).tolist() if hasattr(o, "shape") and o.size < 64 else None)),
+                    sun=list(map(float, r["sun_xy"])), horizon=float(r["horizon"]))
+    ex = (repr(sorted(kw.items())), tod, FC._deep_src(camfn), U.consts_key(globals()))
+    a = U.arr_cache(KP, "rw_" + name, mk, *ex)
+    m = KP.json("rw_%s_meta" % name, mkm, *ex)
+    L = dict(m["L"]); L.pop("rays", None)
+    return dict(img=a[..., :3], occl=a[..., 3], bank=a[..., 4], front=(a[..., 5:8], a[..., 8]), pts=m["pts"], L=L, sun=m["sun"], horizon=m["horizon"])
+
+def rays_of(pl, k=.3):
+    """the god-ray pass from the low sun through the sky (masked by the plate's occl)"""
+    sx, sy = pl["sun"]
+    if not (-300 < sx < W + 300 and -300 < sy < H + 300): return None
+    return dict(src=(sx, sy), mask=np.clip(1 - pl["occl"], 0, 1), k=k, length=.55, tint=(1, .82, .55))
+
+# ====================================================================== the Shot (one fixed grade, kept layers)
+def toe_curve(img, toe):
+    """part of the shot's ONE baked grade: a smooth toe on luminance below `knee` -> deep NEUTRAL darks; a floor keeps them off black"""
+    if not toe: return img
+    knee, q0 = toe[:2]; fl = toe[2] if len(toe) > 2 else .036
+    l = np.clip(D.lum(img), 1e-5, 1)
+    t = np.clip(l / knee, 1e-5, 1)
+    y = np.where(l < knee, knee * np.power(t, 1 + q0 * (1 - t) ** 2), l)
+    y = np.maximum(y, np.minimum(l, fl))
+    out = img * (y / l)[..., None]
+    n = np.clip(1 - y / (knee * .6), 0, 1)[..., None] * .85
+    out = out * (1 - n) + (out * .35 + y[..., None] * .65) * n
+    return np.clip(out, 0, 1).astype(np.float32)
+
+class Shot:
+    """bg(): raw float rgb. layers: name -> fn(state) -> list of Planes. L: light-pass dict or fn. ref: {layer: state} the reference
+    picture the ONE grade is measured on (clamped). keep: {layer: k} painted colours mixed back inside the layer's mask."""
+    def __init__(self, n, bg, layers, L, ref, median=40.0, chroma=.92, keep=None, toe=(.42, 4.0, .03)):
+        self.n, self.bgfn, self.layers, self.L, self.ref, self.median, self.chroma = n, bg, layers, L, ref, median, chroma
+        self.keep = keep or {}; self.toe = toe
+        self._bg = None; self._prm = None; self._occl = None
+        self.src = FC._deep_src(bg) + "".join(FC._deep_src(f) for f in layers.values()) + (FC._deep_src(L) if callable(L) else repr(L))[:4000]
+        self.src += U.consts_key(globals())
+    def raw_bg(self):
+        if self._bg is None: self._bg = U.arr_cache(KP, "bg%s" % self.n, self.bgfn, hashlib.sha1(self.src.encode()).hexdigest())
+        return self._bg
+    def occl(self):
+        if self._occl is None:
+            def mk():
+                a = np.zeros((H, W), np.float32)
+                for nm, stt in self.ref.items():
+                    for p in self.layers[nm](stt): a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
+                return cv2.GaussianBlur(a, (0, 0), 6)
+            self._occl = U.arr_cache(KP, "occl%s" % self.n, mk, hashlib.sha1(self.src.encode()).hexdigest(), repr(self.ref))
+        return self._occl
+    def L_of(self): return self.L() if callable(self.L) else self.L
+    def prm(self):
+        if self._prm is None:
+            def mk():
+                img = self.raw_bg()
+                for nm, stt in self.ref.items():
+                    img = D.compose([(p, {}) for p in self.layers[nm](stt)], base=img)
+                return FC.grade_clamp(FC.grade_params(FC.light_pass(img, self.L_of(), self.occl()), self.median))
+            self._prm = KP.json("prm%s" % self.n, mk, self.src, repr(self.ref), self.median)
+        return self._prm
+    def bg(self):
+        def mk(): return toe_curve(FC.finish(self.raw_bg(), self.L_of(), self.prm(), self.occl(), self.chroma), self.toe)
+        return KP.kept("s%s_bg" % self.n, mk, self.src, self.prm(), repr(self.toe))
+    def layer(self, nm, stt):
+        def mk():
+            pls = self.layers[nm](stt)
+            img = D.compose([(p, {}) for p in pls], base=self.raw_bg())
+            a = np.zeros((H, W), np.float32)
+            for p in pls: a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
+            fin = FC.finish(img, self.L_of(), self.prm(), self.occl(), self.chroma)
+            if nm in self.keep: fin = FC.keep_mix(fin, img, a, keep=self.keep[nm], prm=self.prm())
+            fin = toe_curve(fin, self.toe)
+            return FC.sprite_of(fin, np.clip(a * 1.01, 0, 1))
+        return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
+                       repr(self.keep.get(nm)), repr(self.toe), _layer_v)
+
+def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):
+    return FC.put(c, item, dx, dy, alpha, scale, about, rot)
+
+def frame(c, st, S, items, after=None, bgs=None):
+    """the finished bg under the beats' camera (bgs: [(Shot, alpha)] extra finished bgs over it: a light change), then items"""
+    with SL.camera(c, st):
+        img, _ = S.bg()
+        c.drawImageRect(img, skia.Rect.MakeLTRB(-30, -50, W + 30, H + 50), LIN)
+        c.drawImage(img, 0, 0, LIN)
+        for S2, a in bgs or ():
+            if a > .002: c.drawImage(S2.bg()[0], 0, 0, LIN, skia.Paint(Alphaf=float(min(1, a))))
+        for it in items:
+            if it is None: continue
+            nm, stt = it[0], it[1]; kw = it[2] if len(it) > 2 else {}
+            put(c, S.layer(nm, stt), **kw)
+        if after: after(c)
+
+def wash(c, col, k, mode=skia.BlendMode.kMultiply):
+    if k <= .003: return
+    pt = skia.Paint(AntiAlias=True, BlendMode=mode)
+    cc = [1 - (1 - v) * k for v in col] if mode == skia.BlendMode.kMultiply else [v * k for v in col]
+    pt.setColor4f(skia.Color4f(cc[0], cc[1], cc[2], 1))
+    c.drawRect(skia.Rect.MakeLTRB(-60, -60, W + 60, H + 60), pt)
+
+def clip_plane(p, m):
+    """cut a plane by (1 - m): the bank in front of a figure standing on the bank top"""
+    k = np.clip(1 - m, 0, 1); p.rgb *= k[..., None]; p.a *= k; return p
+
+# ====================================================================== the line of seven on R_CAM (1, 4, 24, 45, 52)
+def camR(): return RW.cam("R_CAM")
+# grips on the rope, head radius per station (FRIENDS order then Theo): the rope rises from the lip up-left through the line to the willow
+LINE_R = (96, 76, 62, 51, 43, 37, 33)
+LINE_GRIP = ((610, 520), (470, 468), (362, 430), (280, 402), (214, 381), (160, 364), (104, 350))
+LIP_R = (640, 588)                 # where the rope comes over the bank lip
+MAXR = (330, 705, 150)             # Max's head on R_CAM (hanging): the hem at the band top, dark jeans through the band
+MAX_HANDS = ((560, 585), (300, 560))
+DUCK_R = (840, 1188, 250)
+
+def line_head(i):
+    gx, gy = LINE_GRIP[i]; r = LINE_R[i]
+    return gx + .55 * r, gy - 2.05 * r, r
+
+def plR(tod="golden", **kw): return rw_plate("R_" + tod, camR, tod, **kw)
+
+def R_L(tod="golden"):
+    pl = plR(tod); L = dict(pl["L"]); L["rays"] = rays_of(pl, .28)
+    L["haze"] = list(L.get("haze", [])) + [[1180, 1920, [.10, .2, .24], .25]]
+    L["vig"] = .18; L["motes"] = dict(box=(0, 150, 1080, 900), n=40, seed=3, col="#fff0d0", k=.6)
+    return L
+
+def tug_arms(i, lean=0.0):
+    gx, gy = LINE_GRIP[i]; r = LINE_R[i]
+    return [dict(sh="near", hand=(gx + .25 * r, gy - .05 * r), hr=r * .3, bend=-.25, front=True),
+            dict(sh="far", hand=(gx - .65 * r, gy + .2 * r), hr=r * .28, bend=.15, front=False)]
+
+def line_hands(i):
+    gx, gy = LINE_GRIP[i]; r = LINE_R[i]
+    return [(gx + .25 * r, gy - .05 * r, r * .3)]
+
+FRIEND_EXIT = {   # the let-go drawings on R_CAM (shot 4): pose, yaw, spec, extra kwargs
+    "gym": dict(pose="hold", yaw=10, spec=dict(eyes="closed", mouth="smile"), extra=dict(prop=False), hold=("shaker", 1.6)),
+    "selfie": dict(pose="phone", yaw=-10, spec=dict(eyes="happy", mouth="smirk"), extra={}, hold=("ringlight_phone", 1.3)),
+    "suit": dict(pose="phone_ear", yaw=-60, spec=dict(eyes="half", mouth="talk"), extra={}),
+    "boba": dict(pose="hold", yaw=20, spec=dict(eyes="happy", mouth="purse"), extra={}, hold=("boba", 1.2), dy=.9),
+    "gamer": dict(pose="hold", yaw=15, spec=dict(eyes="squint", mouth="grit", look=(0, .8)), extra={}),
+    "beats": dict(pose="cheer", yaw=0, spec=dict(eyes="closed", mouth="laugh"), extra=dict(phones_on=True)),
+}
+
+def draw_friend(p, i, kind, state, rd, peak=False, hat=False, slack=False):
+    hx, hy, r = line_head(i)
+    if state == "tug":
+        lean = -.12 if peak else -.06
+        a = FC.friend(kind, p, hx - (6 if peak else 0) * r / 50, hy + (3 if peak else 0), r, yaw=38, pitch=-8,
+                      spec=HSPEC(eyes="squint", mouth="grit", brows="angry") if kind == "gym" else HSPEC(eyes="open", mouth="grit", brows="angry"),
+                      L=LF, rd=rd, arms=tug_arms(i), lean=lean, bottom=14.0, hat=hat)
+    elif state == "slack":
+        a = FC.friend(kind, p, hx, hy - .4 * r, r, yaw=15, pitch=-8, spec=HSPEC(eyes="happy", mouth="smile"), L=LF, rd=rd, pose="hold", bottom=14.0)
+    else:
+        d = FRIEND_EXIT[kind]; kw = dict(d["extra"])
+        if "hold" in d: kw["holds"] = (FC.prop_hold(d["hold"][0], 0, -r * .2, r * d["hold"][1] * .5), None)
+        a = FC.friend(kind, p, hx, hy + d.get("dy", 0) * r, r, yaw=d["yaw"], pitch=-6, spec=HSPEC(**d["spec"]), L=LF, rd=rd, pose=d["pose"],
+                      bottom=14.0, **kw)
+    return a
+
+def line_layer_R(stt):
+    """the line on the bank top behind the lip (cut by the bank): stt = (tuple of friend states (tug|exit|gone|slack), peak, theo_state)"""
+    states, peak, theo_st = stt
+    pl = plR(); out = []
+    for i in range(6, -1, -1):
+        p = Plane()
+        hx, hy, r = line_head(i)
+        rd = rd_to((hx, hy), pl["sun"])
+        if i == 6:
+            if theo_st == "hidden":
+                FC.theo(p, hx, hy, r, yaw=40, pitch=-8, spec=HSPEC(eyes="half", mouth="flat"), L=LF, rd=rd, arms=tug_arms(6), bottom=14.0)
+                for k in range(7):     # the willow branch over his face
+                    x0 = hx - r * 1.3 + k * r * .4
+                    p.stroke([(x0, hy - r * 1.6), (x0 + r * .2, hy), (x0 + r * .1, hy + r * 1.4)], r * .14, r * .05, mix(PAL["willow"], "#d8d070", .3 + .05 * k), taper=(.05, .5))
+                    p.stroke([(x0 - 2, hy - r * 1.6), (x0 + r * .2 - 2, hy), (x0 + r * .1 - 2, hy + r * 1.4)], r * .05, r * .02, PAL["willow_sh"], taper=(.05, .5))
+            elif theo_st == "none":
+                continue
+        else:
+            s = states[i]
+            if s == "gone": continue
+            draw_friend(p, i, FC.FRIENDS[i], s, rd, peak=peak)
+        clip_plane(p, cv2.GaussianBlur(pl["bank"], (0, 0), 1.2))
+        out.append(p)
+    return out
+
+def line_grips_R(stt):
+    """the hands that still hold, drawn over the rope"""
+    states, peak, theo_st = stt
+    pl = plR(); p = Plane(); hands = []
+    for i in range(7):
+        if i < 6 and states[i] != "tug": continue
+        if i == 6 and theo_st == "none": continue
+        hands += line_hands(i)
+    for x, y, hr in hands:
+        D.ball_hand(p, x, y, hr, light=LF, rim=FC.RIM, rim_dir=rd_to((x, y), pl["sun"]), ink=max(4, hr * .16))
+    return [p]
+
+def rope_path_R(slip=0.0):
+    pts = [(MAX_HANDS[1][0] - 70, MAX_HANDS[1][1] + 70), MAX_HANDS[1], MAX_HANDS[0], LIP_R] + [LINE_GRIP[i] for i in range(7)] + [(60, 352), (-40, 346)]
+    return pts
+
+def tufts_R():
+    """tuft fractions where each friend held (FRIENDS order): nearest path fraction to each grip, a little toward the lip"""
+    pts = D.sample_spline(rope_path_R(), 400, closed=False)
+    xy = np.array([(q[0], q[1]) for q in pts]); seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]; seg /= seg[-1]
+    out = []
+    for i in range(6):
+        gx, gy = LINE_GRIP[i]; j = int(np.argmin(np.linalg.norm(xy - (gx + 30, gy + 8), axis=1)))
+        out.append(float(seg[j]))
+    return tuple(out)
+
+def rope_layer_R(stt):
+    """stt = (frays, cobwebs, snow)"""
+    frays, cw, snow = stt
+    pl = plR(); p = Plane()
+    FC.rope(p, rope_path_R(), 34, LF, rd_to(LIP_R, pl["sun"]), state=FC.rope_state(frays, cw, False, snow), w1=12, tufts=tufts_R(), tuft_px=62, seed=7,
+            end="fray", spider=True)
+    return [p]
+
+def max_hang_R(stt):
+    """Max hanging on the bank face below the lip, chest-up big lower left: stt = (drawing, blinkd)"""
+    dr, bl = stt
+    hx, hy, r = MAXR; pl = plR(); p = Plane()
+    rd = rd_to((hx, hy), pl["sun"])
+    spec = {"brace": HSPEC(mouth="smile", eyes="open", look=(.3, -.7)), "grin": HSPEC(mouth="laugh", eyes="happy", look=(.3, -.7)),
+            "oh": HSPEC(mouth="o", eyes="wide", brows="up", look=(.4, -.9)), "calm": HSPEC(mouth="smile", eyes="half", lid=.25, look=(.3, -.7))}[dr]
+    if bl: spec = dict(spec, eyes="closed")
+    arms = [dict(sh="near", hand=MAX_HANDS[0], hr=r * .3, bend=-.2), dict(sh="far", hand=MAX_HANDS[1], hr=r * .28, bend=-.2, front=False)]
+    FC.max_hero(p, hx, hy, r, yaw=28, pitch=-14, spec=spec, L=LF, rd=rd, look="warm", arms=arms, legs="stand", ground=2500)
+    bank_shade(p, 640, 1150, .75)
+    return [p]
+
+def bank_shade(p, y0, y1, k, col=(.42, .6, .74)):
+    """the bank's cool shadow over a figure below the lip (the low sun is behind the bank): a multiply ramp from y0 (0) to y1 (k)"""
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    t = np.clip((yy - y0) / max(1, y1 - y0), 0, 1) * k
+    m = 1 - t[..., None] * (1 - np.array(col, np.float32))
+    p.rgb *= m
+
+def duck_R(stt):
+    look = stt; pl = plR(); p = Plane(); x, y, s = DUCK_R
+    FC.duck(p, x, y, s, LF, rd_to((x, y), pl["sun"]), look=look, facing=-1)
+    return [p]
+
+def fg_R(stt):
+    """near reeds at the frame edges (lens foreground) and the front plane of the layout"""
+    p = Plane(); r_ = np.random.default_rng(5)
+    for k in range(9):
+        x0 = 1040 + r_.uniform(-30, 60); top = r_.uniform(700, 1050)
+        pts = [(x0, 1960), (x0 - r_.uniform(10, 60), (top + 1960) / 2), (x0 - r_.uniform(20, 120), top)]
+        p.stroke(pts, r_.uniform(16, 26), 3, mix(PAL["reeds"], "#1a2010", .55), taper=(0, .7))
+        p.stroke([(x + 3, y) for x, y in pts], r_.uniform(10, 16), 2, mix(PAL["reeds"], "#d8c060", r_.uniform(0, .3)), taper=(0, .7))
+    return [p]
+
+def s1_bg(): return plR()["img"]
+S1 = Shot(1, s1_bg, dict(line=line_layer_R, grips=line_grips_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, fg=fg_R), lambda: R_L(),
+          dict(line=(("tug",) * 6, False, "hidden"), rope=(0, 0, 0.0), max=("brace", False), duck="down"), median=58, keep=dict(max=.5, line=.4))
+
+def shot1(c, f, st):
+    peak = swap(st, "line", "tug_peak", 81, f)
+    grin = swap(st, "max", "hang_grin_34FR_low", 84, f)
+    lstt = (("tug",) * 6, peak, "hidden")
+    sc = pop(st, "line")
+    items = [("line", lstt, dict(dy=loopv(st, "line"), scale=sc, about=(400, 600))), ("rope", (0, 0, 0.0)),
+             ("grips", lstt, dict(dy=loopv(st, "line"), scale=sc, about=(400, 600))),
+             ("duck", "down", dict(dy=ch(st, "duck", "dabble") * 3)),
+             ("max", ("grin" if grin else "brace", blink(st, "max")), dict(dy=loopv(st, "max"))), ("fg", 0)]
+    frame(c, st, S1, items)
+
+# ---------------------------------------------------------------- SHOT 4: R_CAM, the ripple of exits, then the rope stops dead
+EXIT4 = (("selfie", 328), ("suit", 340), ("boba", 354), ("gamer", 370), ("beats", 386))
+NAMES4 = dict(selfie="selfie_turn", suit="call_walk", boba="crouch_cup", gamer="console", beats="dance")
+S4 = Shot(4, s1_bg, dict(line=line_layer_R, grips=line_grips_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, fg=fg_R), lambda: R_L(),
+          dict(line=(("exit", "tug", "tug", "tug", "tug", "tug"), False, "hidden"), rope=(1, 0, 0.0), max=("brace", False), duck="up"),
+          median=58, keep=dict(max=.5, line=.4))
+
+def shot4(c, f, st):
+    states = ["exit"] + ["tug"] * 5; fr = 1
+    for kind, fr_ in EXIT4:
+        if swap(st, kind, NAMES4[kind], fr_, f): states[FC.FRIENDS.index(kind)] = "exit"; fr += 1
+    oh = swap(st, "max", "drop_oh", 402, f)
+    lstt = (tuple(states), False, "hidden")
+    items = [("line", lstt), ("rope", (fr, 0, 0.0), dict(dx=ch(st, "rope", "dx"))), ("grips", lstt),
+             ("duck", "up"), ("max", ("oh" if oh else "brace", blink(st, "max")), dict(dy=loopv(st, "max"))), ("fg", 0)]
+    frame(c, st, S4, items)
+
+SHOTS = {"1": shot1, "4": shot4}
+# ---------------------------------------------------------------- SHOT 24: R_CAM time-lapse: cobwebs, the light swings once, snow, ducklings
+def ducklings_R(stt):
+    look = stt; pl = plR(); p = Plane()
+    for k, (x, y, s) in enumerate(((760, 1300, 92), (850, 1322, 84), (930, 1296, 88))):
+        FC.duckling(p, x, y, s, LF, rd_to((x, y), pl["sun"]), look=look, facing=-1)
+    return [p]
+
+def snowcap_R(stt):
+    """snow on the bank lip, the grass and the reed heads (24: it begins to settle); the falling flakes are drawn per frame"""
+    pl = plR(); p = Plane(); r_ = np.random.default_rng(24)
+    bank = pl["bank"]; top = np.argmax(bank > .5, axis=0)
+    for x in range(-10, W + 10, 14):
+        y = top[min(W - 1, max(0, x))]
+        if y <= 0: continue
+        p.flat(ellipse(x + r_.uniform(-4, 4), y + r_.uniform(-2, 4), r_.uniform(10, 18), r_.uniform(3, 6)), PAL["snow"], alpha=.9)
+    for k in range(40):
+        x, y = r_.uniform(0, W), r_.uniform(1060, 1900)
+        p.flat(ellipse(x, y, r_.uniform(6, 16), r_.uniform(1.5, 3)), "#c8d4e0", alpha=.5)
+    return [p]
+
+def flakes(c, f, k, seed=7, n=90):
+    """falling snow, screen space: deterministic per frame"""
+    if k <= .01: return
+    r_ = np.random.default_rng(seed); pt = skia.Paint(AntiAlias=True, Color=skia.Color4f(.93, .95, 1, min(1, .9 * k / .4)))
+    for i in range(n):
+        x0, y0, sp, ph, sz = r_.uniform(0, W), r_.uniform(0, H), r_.uniform(2.0, 4.5), r_.uniform(0, 6.3), r_.uniform(2.5, 6)
+        y = (y0 + f * sp) % (H + 40) - 20; x = x0 + 18 * math.sin(f * .04 + ph)
+        c.drawCircle(x, y, sz, pt)
+
+S24 = Shot(24, s1_bg, dict(line=line_layer_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, ducklings=ducklings_R, snowcap=snowcap_R, fg=fg_R),
+           lambda: R_L(), dict(line=(("gone",) * 6, False, "hidden"), rope=(6, 3, 0.0), max=("calm", False), duck="up"), median=56, keep=dict(max=.5))
+CW24 = (("cobweb1", 2160, 1), ("cobweb2", 2166, 2), ("cobwebs", 2172, 3))
+
+def shot24(c, f, st):
+    cw = 0
+    for nm, fr_, k in CW24:
+        if swap(st, "rope", nm, fr_, f): cw = k
+    lapse = light_ch(st, "lapse", 0.0); snow = light_ch(st, "snow", 0.0)
+    snow_q = .4 if f >= 2202 else (.2 if f >= 2192 else 0.0)        # the snow on the rope settles in two latched steps
+    lstt = (("gone",) * 6, False, "hidden")
+    items = [("line", lstt), ("rope", (6, cw, snow_q)), ("duck", "up"), ("max", ("calm", blink(st, "max")), dict(dy=loopv(st, "max"))),
+             ("snowcap", 0, dict(alpha=clamp01(snow / .4))), ("fg", 0)]
+    if swap(st, "ducklings", "look_up", 2196, f) or f >= 2176:
+        t = clamp01((f - 2176) / 20.0); t = 1 - (1 - t) ** 3
+        items.insert(3, ("ducklings", "up" if swap(st, "ducklings", "look_up", 2196, f) else "down", dict(dx=(1 - t) * 420, dy=loopv(st, "ducklings"))))
+    def after(c_):
+        k = math.sin(math.pi * clamp01(lapse))          # day - dusk - day: never under 45 % of golden (linear light)
+        wash(c_, (.5, .56, .82), .42 * k)
+        flakes(c_, f, snow)
+    frame(c, st, S24, items, after=after)
+
+# ---------------------------------------------------------------- the near bank (45, 52): Max standing DRY on the bank top in the same screen spot
+def prom_R(stt):
+    """a near grassy spit of the bank in front of the lens (its lip at y ~1060): Max (and Theo) stand on it, dry; mud face, roots, the
+    waterline below; the cool shade under its lip"""
+    pl = plR(); p = Plane(); r_ = np.random.default_rng(45)
+    top = [(-60, 1040), (120, 1052), (300, 1046), (480, 1060), (640, 1072), (780, 1096), (900, 1140), (960, 1200), (900, 1236), (-60, 1236)]
+    face = poly([(-60, 1050), (960, 1050), (980, 1260), (-60, 1270)])
+    shp = spline(top, t=.6)
+    form(p, shp, PAL["bank_mud"], light=(0, -.3, .9), shade="#2a1e16", core=.0, grad=.6, ink=6, ink_col=INK_W, R=60)
+    for k in range(60):        # strata and roots
+        x = r_.uniform(-40, 920); y = r_.uniform(1080, 1220)
+        p.stroke([(x, y), (x + r_.uniform(30, 90), y + r_.uniform(-6, 6))], 3, 2, "#3a2a1e", alpha=.5, taper=(.2, .2))
+        if k % 3 == 0:
+            p.stroke([(x, 1060), (x + r_.uniform(-12, 12), 1060 + r_.uniform(30, 90))], 4, 1.5, "#2a1c14", alpha=.7, taper=(0, .8))
+    grass = spline([(-60, 1060), (-60, 1000), (200, 1004), (480, 1018), (700, 1040), (860, 1080), (930, 1130), (960, 1200), (900, 1150), (640, 1086), (300, 1074)], t=.5)
+    form(p, grass, PAL["grass_gold"], light=(0, -.8, .5), shade=PAL["grass_sh"], core=.1, grad=.7, rim=PAL["sky_gold"], rim_dir=(0, -1), rim_px=6, ink=5, ink_col=INK_W, R=30)
+    for k in range(220):       # blades along the lip, back-lit tips
+        x = r_.uniform(-40, 930); y0 = 1012 + (x / 930) ** 2 * 120 + r_.uniform(-6, 10)
+        h_ = r_.uniform(26, 70); lean = r_.uniform(-14, 14)
+        col = mix(PAL["grass_sh"], PAL["grass_gold"], r_.uniform(.2, .9))
+        p.stroke([(x, y0), (x + lean * .5, y0 - h_ * .5), (x + lean, y0 - h_)], 7, 1.5, mix(col, "#1a2010", .5), taper=(0, .8))
+        p.stroke([(x, y0), (x + lean * .5, y0 - h_ * .5), (x + lean, y0 - h_)], 4.5, 1, col, taper=(0, .8))
+    p.ink(ellipse(500, 1262, 520, 14), 3, "#d8eef0", alpha=.35)
+    return [p]
+
+def max_stand_R(stt):
+    """Max standing dry on the near bank, chest-up in the frame-1 spot: stt = (drawing, lift)"""
+    dr, lift, bl = stt
+    hx, hy, r = MAXR; pl = plR(); p = Plane(); rd = rd_to((hx, hy), pl["sun"])
+    if dr == "stand":
+        spec = HSPEC(mouth="smile", eyes="happy")
+        FC.max_hero(p, hx, hy - 40, r, yaw=22, pitch=-6, spec=spec, L=LF, rd=rd, look="warm", pose="hips", bottom=U.chest_up(hy, r))
+    else:     # offer the rope's end to the lens
+        spec = HSPEC(mouth="smile", eyes="open", look=(.2, .2))
+        if bl: spec = dict(spec, eyes="closed")
+        hand = (640 - 30 * (1 - lift), 980 + 60 * (1 - lift))
+        FC.max_hero(p, 400, 640, 160, yaw=18, pitch=-4, spec=spec, L=LF, rd=rd, look="warm", bottom=U.chest_up(640, 160),
+                    arms=[dict(sh="near", hand=hand, hr=52, bend=-.25, front=True), dict(sh="far", hand=(240, 1080), hr=48, bend=.1, front=False)])
+    return [p]
+
+def rope_end_R(stt):
+    """the rope's end in Max's hand, held out to the lens (52): the frayed end toward the lens, the rope running back to Theo's knot"""
+    lift = stt; pl = plR(); p = Plane()
+    hand = (640 - 30 * (1 - lift), 980 + 60 * (1 - lift))
+    FC.rope(p, [(900, 1150), (840, 1080), (760, 1030), (hand[0] + 20, hand[1] + 10), (hand[0] - 60, hand[1] + 40)], 40, LF, rd_to(hand, pl["sun"]),
+            state=FC.rope_state(0), w1=46, end="fray", seed=52)
+    D.ball_hand(p, hand[0], hand[1], 52, light=LF, rim=FC.RIM, rim_dir=rd_to(hand, pl["sun"]), ink=8)
+    return [p]
+
+def theo_stand_R(stt):
+    rest = stt; pl = plR(); p = Plane(); hx, hy, r = 790, 560, 132
+    rd = rd_to((hx, hy), pl["sun"])
+    FC.theo(p, hx, hy, r, yaw=-24, pitch=-4, spec=HSPEC(mouth="smile", eyes="open", brows="calm"), L=LF, rd=rd, knot=True,
+            bottom=U.chest_up(hy, r), arms=[dict(sh="far", hand=(600 + 20 * rest, 900 - 40 * rest), hr=40, bend=.2, front=False),
+                                            dict(sh="near", hand=(905, 1010), hr=40, bend=.15)])
+    return [p]
+
+def line_slack_R(stt):
+    """the six standing, smiling for a photo, holding the slack rope (45): cut by the bank like the line of 1"""
+    lift = stt; pl = plR(); out = []
+    for i in range(5, -1, -1):
+        p = Plane(); hx, hy, r = line_head(i); rd = rd_to((hx, hy), pl["sun"])
+        FC.friend(FC.FRIENDS[i], p, hx + r * .3, hy - r * .5, r, yaw=12, pitch=-6, spec=HSPEC(eyes="happy", mouth="laugh" if i % 2 else "smile"),
+                  L=LF, rd=rd, pose="hold", bottom=14.0)
+        clip_plane(p, cv2.GaussianBlur(pl["bank"], (0, 0), 1.2)); out.append(p)
+    return out
+
+def rope_slack_R(stt):
+    """the slack rope: from the six's hands it sags in loose loops down over the bank lip and lies across the near bank"""
+    lift = stt; pl = plR(); p = Plane()
+    pts = []
+    for i in range(5, -1, -1):
+        hx, hy, r = line_head(i); gx, gy = hx + r * .3, hy - r * .5 + 3.0 * r - lift * 8
+        pts.append((gx, gy))
+        if i > 0:
+            nx, ny, nr = line_head(i - 1); pts.append(((gx + nx + nr * .3) / 2, max(gy, ny) + r * 1.6))
+    pts += [(700, 640), (760, 760), (720, 900), (640, 1000), (520, 1040)]
+    FC.rope(p, pts, 14, LF, rd_to((600, 600), pl["sun"]), state=FC.rope_state(6, 0, True), w1=30, tufts=(), seed=45)
+    return [p]
+
+S45 = Shot(45, s1_bg, dict(line=line_slack_R, rope=rope_slack_R, prom=prom_R, max=max_stand_R, duck=duck_R, fg=fg_R), lambda: R_L(),
+           dict(line=0.0, rope=0.0, prom=0, max=("stand", 0.0, False)), median=56, keep=dict(max=.5, line=.4))
+
+def shot45(c, f, st):
+    lift = clamp01(ch(st, "six", "lift", 0.0))
+    lq = round(lift * 4) / 4.0
+    items = [("line", lq, dict(dy=loopv(st, "six"))), ("rope", lq), ("duck", "down"), ("prom", 0),
+             ("max", ("stand", 0.0, blink(st, "max")), dict(dy=loopv(st, "max"))), ("fg", 0)]
+    frame(c, st, S45, items)
+
+S52 = Shot(52, s1_bg, dict(line=line_layer_R, prom=prom_R, max=max_stand_R, rope=rope_end_R, theo=theo_stand_R, duck=duck_R, fg=fg_R),
+           lambda: R_L(), dict(prom=0, max=("offer", 1.0, False), rope=1.0, theo=0.0), median=56, keep=dict(max=.5, theo=.5))
+
+def shot52(c, f, st):
+    lift = clamp01(ch(st, "max", "arm.lift", 0.0)); lq = round(lift * 6) / 6.0
+    rest = clamp01(ch(st, "theo", "hand.rest", 0.0)); rq = round(rest * 4) / 4.0
+    items = [("duck", "down"), ("prom", 0), ("theo", rq, dict(dy=loopv(st, "theo"))),
+             ("max", ("offer", lq, blink(st, "max")), dict(dy=loopv(st, "max"))), ("rope", lq, dict(dy=loopv(st, "max"))), ("fg", 0)]
+    frame(c, st, S52, items)
+
+SHOTS.update({"24": shot24, "45": shot45, "52": shot52})
+
+from placeholder import shots_for as _ph
+for _k, _v in _ph("A").items():
+    SHOTS.setdefault(str(_k), _v)

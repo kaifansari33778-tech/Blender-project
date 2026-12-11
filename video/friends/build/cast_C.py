@@ -225,14 +225,16 @@ def curb(seed=7):
     tex(fac, fullm(rect(-60, 900, 1140, 1000)), amp=.12, scale=30, seed=seed + 4)
     # the wet road: dark asphalt with long pink and violet reflections of the door
     rs = rect(-60, 1000, 1140, 1990); rm = fullm(rs)
-    road.grad(rs, [(0, "#2a2232"), (1, "#16121c")], (0, 1000), (0, 1990))
+    road.grad(rs, [(0, "#3a2e44"), (1, "#3e3048")], (0, 1000), (0, 1990))
+    road.add(ellipse(540, 1880, 760, 260), "#9a6ab0", alpha=.35, blur=70)            # a wet pool of the door's light near the lens
     poster_tex(road, rm, ["#1e1826", "#2c2436", "#38304a"], scale=60, seed=seed + 5, a=.5)
     r_ = np.random.default_rng(seed + 6)
-    for k in range(40):
-        x = r_.uniform(380, 740) + r_.uniform(-200, 200) * (k % 3 == 0); y = r_.uniform(1020, 1960)
-        road.add(rect(x - r_.uniform(6, 30), y, x + r_.uniform(6, 30), y + r_.uniform(20, 70)), ["#ff7ad0", "#c08aff", "#ffc0e8"][k % 3],
-                 alpha=r_.uniform(.15, .45), blur=5, clip=rm)
-    strokes(road, rm, (-60, 1020, 1140, 1960), 50, (40, 160), (2, 4), ("#4a3e5a", "#0e0a12"), ang=(-.05, .05), a=(.3, .6), seed=seed + 7)
+    for k in range(110):
+        x = r_.uniform(380, 740) + r_.uniform(-520, 520) * (k % 2 == 0); y = r_.uniform(1020, 1960) if k % 3 else r_.uniform(1600, 1960)
+        ww = r_.uniform(3, 12)
+        road.add(spline([(x - ww, y), (x + ww, y), (x + ww * .6, y + r_.uniform(60, 180)), (x - ww * .6, y + 120)], t=.5), ["#ff7ad0", "#c08aff", "#ffc0e8"][k % 3],
+                 alpha=r_.uniform(.12, .35), blur=9, clip=rm)
+    strokes(road, rm, (-60, 1020, 1140, 1960), 140, (40, 160), (2, 5), ("#5a4a6a", "#120e16", "#7a5a8a"), ang=(-.05, .05), a=(.3, .6), seed=seed + 7)
 
     # the car (a small teal-grey hatchback, side on, the driver's window down): interior behind Max, the body over him
     ins = rect(150, 470, 1010, 1020)
@@ -262,17 +264,24 @@ def curb(seed=7):
         x = 360 + k * 70
         body.add(poly([(x, 1030), (x + 40, 1030), (x - 60, 1620), (x - 100, 1620)]), "#ff8ad8", alpha=.10 + .04 * (k % 2), blur=10, clip=dm)
     tex(body, dm, amp=.07, scale=40, seed=seed + 10)
-    body.multiply(rect(-60, 1230, 1140, 1650), (.42, .4, .55), alpha=.75, blur=30)        # the door's lower half in shade (the band field)
+    body.multiply(rect(-60, 1230, 1140, 1650), (.5, .48, .62), alpha=.6, blur=30)
+    strokes(body, dm, (-60, 1240, 1140, 1640), 60, (60, 220), (2, 4), ("#7a9aaa", "#1a2028"), ang=(-.03, .03), a=(.15, .35), seed=seed + 12)        # the door's lower half in shade (the band field)
     form(body, rect(-60, 990, 1140, 1030), mix(bc, "#000000", .3), shade=bs, light=(0, -.9, .4), core=None, grad=.5, rim="#ffc0ec",
          rim_dir=(0, -1, 0), rim_px=5, ink=8, ink_col=INK)                                 # the window sill (the rubber strip)
     form(body, spline([(60, 960), (200, 950), (215, 1060), (80, 1074)], t=.5), bc, shade=bs, light=(.3, -.6, .7), core=.05, rim="#ffa0e0",
          rim_dir=(-1, -.3, 0), rim_px=5, ink=8, ink_col=INK)                                # the wing mirror
     for cx in (120, 1080):                                                                # the wheel arches and tyres at the bottom
-        body.flat(ellipse(cx, 1720, 230, 200), "#0e0c12")
-        form(body, ellipse(cx, 1740, 190, 180), "#1c1a20", shade="#08070a", light=(0, -.6, .8), core=.2, ink=8, ink_col=INK)
+        body.flat(ellipse(cx, 1720, 230, 200), "#1e1824"); tex(body, fullm(ellipse(cx, 1720, 230, 200)), amp=.25, scale=18, seed=seed + 20)
+        form(body, ellipse(cx, 1740, 190, 180), "#36303e", shade="#141018", light=(0, -.6, .8), core=.2, rim="#ff9ae0", rim_dir=(0, -1, 0), rim_px=6, ink=8, ink_col=INK)
+        for j in range(10):                                                              # the tread
+            aa = j * math.pi / 5
+            body.stroke([(cx + 150 * math.cos(aa), 1740 + 142 * math.sin(aa)), (cx + 184 * math.cos(aa), 1740 + 174 * math.sin(aa))], 8, 8, "#120e16", alpha=.7, taper=(0, 0))
         form(body, ellipse(cx, 1740, 100, 96), "#8a8e96", shade="#3a3c42", light=(-.3, -.6, .7), core=.1, ink=6, ink_col=INK)
-    body.flat(rect(150, 1640, 1000, 1700), "#1e1a24", blur=4)
-    body.add(rect(150, 1760, 1000, 1990), "#6a5a7a", alpha=.18, blur=20)                  # its reflection on the wet road
+    body.flat(rect(310, 1640, 890, 1700), "#2a2432", blur=4); tex(body, fullm(rect(310, 1640, 890, 1700)), amp=.25, scale=14, seed=seed + 21)
+    body.add(rect(150, 1760, 1000, 1990), "#8a6a9a", alpha=.3, blur=20)
+    for k in range(14):
+        x = 200 + k * 58
+        body.add(rect(x, 1720, x + 22, 1990), ["#ff7ad0", "#c08aff"][k % 2], alpha=.18, blur=8)                  # its reflection on the wet road
     L = light_dict(glow=[(CURB_SRC[0], CURB_SRC[1], 700, "#ff7ad0", .45, 1.6), (CURB_SRC[0], CURB_SRC[1], 260, "#ffd0f0", .4, 2.0)],
                    core=[(520, 600, 300, "#ffd8a0", .18)], haze=[(0, 900, "#8a4a90", .12)], vig=.2, vig_col=(.05, .03, .07), sat=.95,
                    bloom=(.8, .3, (1, .8, .9)))
@@ -332,13 +341,14 @@ def car_in(tod="club_night", drv_x=600, seed=8):
     form(wheel, ellipse(wx, wy, 50, 80, rot=-8), "#2a2c30", shade="#0e0f12", light=(.3, -.6, .7), core=.1, ink=7, ink_col=INK)
     # the near side: the console between the seats, the passenger seat (near, right, soft) and the open door's edge
     con = spline([(300, 1300), (700, 1260), (760, 1990), (240, 1990)], t=.3)
-    fabric(front, con, "#1e1c22" if night else "#34323a", seed=seed + 5)
+    fabric(front, con, "#2e2a36" if night else "#3e3c46", seed=seed + 5)
     front.ink(con, 9, INK)
     ps = spline([(700, 1060), (1140, 1000), (1140, 1990), (640, 1990)], t=.3)
-    fabric(front, ps, "#2a2630" if night else "#423e48", seed=seed + 6)
+    fabric(front, ps, "#3a3444" if night else "#4e4a56", seed=seed + 6)
     form(front, spline([(700, 1060), (1140, 1000), (1140, 1080), (690, 1130)], t=.4), "#3a3640" if night else "#56525c", shade="#121016",
          light=(0, -.8, .6), core=.1, rim="#ffb0e8" if night else "#f0f4ff", rim_dir=(0, -1, 0), rim_px=5, ink=9, ink_col=INK)
-    front.multiply(rect(-60, 1200, 1140, 1990), (.55, .52, .6), alpha=.5, blur=40)
+    front.multiply(rect(-60, 1200, 1140, 1990), (.6, .56, .66), alpha=.35, blur=40)
+    for k in range(7): front.stroke([(260 + k * 4, 1360 + k * 80), (1140, 1300 + k * 90)], 5, 3, "#ff9ae0" if night else "#f0f4ff", alpha=.12, blur=6, taper=(.2, .2))
     form(front, poly([(1060, -60), (1140, -60), (1140, 1990), (1080, 1990)]), PAL["car_body"], shade="#1c2830", light=(-.5, -.3, .8),
          core=.1, rim="#ffb0e8" if night else "#f0f4ff", rim_dir=(-1, 0, 0), rim_px=5, ink=9, ink_col=INK)          # the door edge
     src = (840, 420) if night else (300, 380)
@@ -501,9 +511,20 @@ def theo_lamp(seed=30):
 
 
 # ====================================================================================== 31: THEO'S FLAT, COUCH_HIGH (cycle3)
-def calendar(p, x, y, w, page=0):
-    """a wall calendar: a plain picture (no numerals, no month names) over a grid of blank day boxes; page picks the picture"""
+def calendar(p, x, y, w, page=0, curl=0.0):
+    """a wall calendar: a plain picture (no numerals, no month names) over a grid of blank day boxes; page picks the picture.
+    curl 0..1: the flip drawing - last month's page torn up and over the top, its pale back showing (drawn after the new page)"""
     h = w * 1.25
+    _cal_page(p, x, y, w, h, page)
+    if curl > 0:
+        old = (page - 1) % 4; top = y - h / 2; yy = top - h * (.25 + .5 * curl)
+        bk = spline([(x - w / 2, top), (x + w / 2, top), (x + w * .56, yy + h * .08), (x + w * .1, yy - h * .04), (x - w * .5, yy + h * .1)], t=.35)
+        form(p, bk, "#ece4d2", shade="#a89c86", light=(-.3, -.6, .7), core=None, grad=.6, ink=7, ink_col=INK)
+        for j in range(3): p.stroke([(x - w * .35, top - h * (.08 + .1 * j) * curl), (x + w * .35, top - h * (.06 + .1 * j) * curl)], 3, 3, "#c8bca4", alpha=.7, taper=(0, 0))
+        p.multiply(rect(x - w / 2, top, x + w / 2, top + h * .25), (.72, .7, .74), alpha=.55, blur=12)        # the lifted page's shadow
+    p.stroke([(x - 8, y - h / 2 - 22), (x, y - h / 2 - 6), (x + 8, y - h / 2 - 22)], 4, 4, "#5a4a3a", taper=(0, 0))
+
+def _cal_page(p, x, y, w, h, page):
     form(p, rect(x - w / 2, y - h / 2, x + w / 2, y + h / 2), PAL["calendar_paper"], shade="#b8ae9a", light=(-.3, -.5, .8), core=None, grad=.4, ink=7, ink_col=INK)
     pics = [("#a8c8e8", "#e8eef2", "#7a8aa0"), ("#c8d8a8", "#88a868", "#5a7a4a"), ("#e8c8a0", "#f0a860", "#8a6a4a"), ("#a8d8c8", "#f0e890", "#4a8a6a")][page % 4]
     pr = rect(x - w * .42, y - h * .44, x + w * .42, y - h * .02); pm = fullm(pr)
@@ -514,17 +535,21 @@ def calendar(p, x, y, w, page=0):
         for j in range(4):
             bx, by = x - w * .4 + i * w * .16, y + h * .05 + j * h * .095
             p.flat(rect(bx, by, bx + w * .13, by + h * .07), "#d8d0bf")
-    p.stroke([(x - 8, y - h / 2 - 22), (x, y - h / 2 - 6), (x + 8, y - h / 2 - 22)], 4, 4, "#5a4a3a", taper=(0, 0))
 
-def theo_high(k=0, night=False, seed=31):
+def theo_high(k=0, night=False, seed=31, curl=0.0):
     """k = 0..3: the calendar page, the printout stack height and the plant size grow with k; night: the window dark, the lamp on"""
     wall, win, room = Plane(), Plane(), Plane()
     plaster(wall, rect(-60, -60, 1140, 700), mix(PAL["theo_wall"], "#3a3040", .2 if not night else .45), seed=seed)
-    calendar(wall, 230, 375, 230, page=k)
+    calendar(wall, 230, 375, 230, page=k, curl=curl)
     ws = rect(620, 110, 1040, 560); wm = fullm(ws)
     if night:
         win.grad(ws, [(0, "#121a2c"), (1, "#2a3a58")], (0, 110), (0, 560))
         building_row(win, 560, (380, 470), "#182234", "#ffd8a0", seed=seed + 1, win_p=.25, x_range=(620, 1040), m=wm)
+        win.grad(ws, [(0, "#2a3a5a"), (1, "#121a2c")], (0, 110), (0, 380), clip=wm)
+        r_s = np.random.default_rng(seed + 5)
+        for _ in range(60):
+            x_, y_ = r_s.uniform(620, 1040), r_s.uniform(110, 560); rr = r_s.uniform(2, 5)
+            win.add(ellipse(x_, y_, rr, rr), "#e6ecf2", alpha=r_s.uniform(.4, .9), clip=wm)
     else:
         win.grad(ws, [(0, "#b8cce0"), (1, "#e8eef4")], (0, 110), (0, 560))
         building_row(win, 560, (380, 470), "#8a96a6", "#f0e8d0", seed=seed + 1, win_p=.2, x_range=(620, 1040), m=wm)
@@ -557,7 +582,13 @@ def coffee_table(k=0, seed=131):
     wood(t, ts, "#8a6a4a", seed=seed, n=50)
     t.ink(ts, 10, INK)
     form(t, poly([(40, 1290), (1040, 1290), (1040, 1340), (40, 1340)]), "#5a4030", shade="#2a1c14", light=(0, -.3, .9), core=None, grad=.5, ink=9, ink_col=INK)
-    t.multiply(rect(-60, 1180, 1140, 1990), (.5, .48, .55), alpha=.5, blur=30)
+    # under the table: a striped rug and the table's legs (the floor there was one flat dark region at night)
+    rug = rect(-60, 1340, 1140, 1990); rgm = fullm(rug)
+    t.flat(rug, "#7a4a3e"); tex(t, rgm, amp=.14, scale=40, seed=seed + 3)
+    for j in range(9): t.stroke([(-60, 1380 + j * 70), (1140, 1370 + j * 70)], 12, 12, ["#c89a5a", "#3a5a6a", "#e0c8a0"][j % 3], alpha=.55, clip=rgm, taper=(0, 0))
+    for lx_ in (90, 990):
+        form(t, rect(lx_ - 22, 1330, lx_ + 22, 1560), "#5a4030", shade="#2a1c14", light=(.3, -.4, .8), core=.1, ink=7, ink_col=INK)
+    t.multiply(rect(-60, 1180, 1140, 1990), (.6, .56, .62), alpha=.4, blur=30)
     n = 3 + 4 * k
     for i in range(n):                                   # the stack beside the hand (left of the writing sheet)
         y = 1090 - i * 7
@@ -636,16 +667,15 @@ def door(open_=False, seed=36):
     # the door frame (jamb) and the door
     jamb = poly([(470, -60), (560, -60), (560, 1990), (470, 1990)])
     form(dr, jamb, "#f0e6d0", shade="#a89878", light=(.5, -.4, .75), core=.05, rim="#fff0c8", rim_dir=(1, -.2, 0), rim_px=6, ink=9, ink_col=INK)
-    lock_x = 470
-    if open_:
+    o = float(open_); x1 = 470 - 220 * o
+    if o > 0:
         gap = poly([(-60, -60), (470, -60), (470, 1990), (-60, 1990)])
         dr.grad(gap, [(0, "#ffe0a0"), (.5, "#f0b860"), (1, "#a06a38")], (0, -60), (0, 1990))
         tex(dr, fullm(gap), amp=.08, scale=80, seed=seed + 5)
-        ds = poly([(-60, -60), (250, 40), (250, 1900), (-60, 1990)])
+        ds = poly([(-60, -60), (x1, 40 * o), (x1, 1990 - 90 * o), (-60, 1990)])
     else:
         ds = poly([(-60, -60), (470, -60), (470, 1990), (-60, 1990)])
     dm = wood(dr, ds, "#3a6a7a", seed=seed + 3, vertical=True, n=50)
-    x1 = 250 if open_ else 470
     for (b, d) in ((80, 760), (830, 1700)):
         pnl = poly([(30, b), (x1 - 60, b + (20 if open_ else 0)), (x1 - 60, d - (20 if open_ else 0)), (30, d)])
         dr.multiply(pnl, (.72, .76, .82), alpha=.6, clip=dm); dr.ink(pnl, 5, INK)
@@ -655,11 +685,11 @@ def door(open_=False, seed=36):
     form(dr, rect(lx[0] - 26, lx[1] - 70, lx[0] + 26, lx[1] + 70), "#c8a050", shade="#6a4a20", light=(.4, -.5, .7), core=.1, rim="#fff0c8",
          rim_dir=(1, -.3, 0), rim_px=4, ink=6, ink_col=INK)                                      # the brass lock plate
     form(dr, ellipse(lx[0], lx[1] - 20, 16, 16), "#d8b060", shade="#7a5a20", light=(.4, -.5, .7), core=.1, ink=5, ink_col=INK)
-    src = (720, 260) if not open_ else (200, 700)
+    src = (720, 260) if o < .5 else (200, 700)
     glow = [(SUMMER_SUN[0], SUMMER_SUN[1], 760, "#ffd890", .45, 1.5), (SUMMER_SUN[0], SUMMER_SUN[1], 220, "#fff4d0", .5, 2.0)]
     core = [(560, 560, 360, "#ffe0b0", .12)]
-    if open_:
-        glow.append((200, 700, 620, "#ffc870", .45, 1.6)); core.append((560, 560, 420, "#ffc070", .22))
+    if o > 0:
+        glow.append((200, 700, 620, "#ffc870", .45 * o, 1.6)); core.append((560, 560, 420, "#ffc070", .22 * o))
     L = light_dict(glow=glow, core=core, haze=[(0, 800, "#ffe8b8", .1)], vig=.14, vig_col=(.08, .06, .05), bloom=(.8, .32, (1, .88, .62)))
     return dict(back=[(bg, dict(blur=2.2, haze=.15, haze_col="#ffe8c0")), (dr, {})], front=[], L=L, fig_L=(-.4, -.4, .82), rim="#ffd890",
                 rd=lambda x, y: rdir(x, y, SUMMER_SUN), src=SUMMER_SUN, lock=lx)
@@ -961,7 +991,9 @@ def person(who, p, s, hx, hy, r, yaw=0.0, pitch=0.0, spec=None, **kw):
     L = kw.pop("L", s["fig_L"]); rd = kw.pop("rd", s["rd"](hx, hy)[:2])
     if getattr(MC, "CAST_READY", False) or os.environ.get("C_FORCE_CAST"):
         if who == "max": return MC.max_hero(p, hx, hy, r, yaw=yaw, pitch=pitch, spec=spec, L=L, rd=rd, **kw)
-        if who == "theo": return MC.theo(p, hx, hy, r, yaw=yaw, pitch=pitch, spec=spec, L=L, rd=rd, **kw)
+        if who == "theo":
+            kw.setdefault("carab", False)            # his keys at the belt fall in the caption band under a chest-up framing
+            return MC.theo(p, hx, hy, r, yaw=yaw, pitch=pitch, spec=spec, L=L, rd=rd, **kw)
         return MC.friend(who, p, hx, hy, r, yaw=yaw, pitch=pitch, spec=spec, L=L, rd=rd, **kw)
     USED_STANDIN.append(who)
     keep = {k: kw[k] for k in ("bottom", "arms", "head", "body") if k in kw}

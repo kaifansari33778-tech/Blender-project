@@ -1292,19 +1292,25 @@ class Cafe(Set):
 # table. Diners sit at z ~2.55 (heads y ~1.03). The birthday corner (9, 42) is the same room: a small round table at x 2.4, bunting.
 # ============================================================================================================================
 class Bistro(Set):
-    TABLE_Y = .75
-    CANDLE = (0.0, .86, 1.7)
+    TABLE_Y = .62
+    CANDLE = (0.0, .69, 2.08)
     CAMS = dict(
         BOOTH_EYE=dict(eye=(0.0, 1.05, -.6), target=(0.0, 1.0, 2.6), f=1150.0, cy=860.0),
         TABLE_HIGH=dict(eye=(0.0, 2.35, .35), target=(0.0, .95, 2.3), f=1050.0, cy=900.0),
         CAKE_SIDE=dict(eye=(-.4, 1.45, -.9), target=(.4, 1.3, 2.4), f=1100.0, cy=880.0),
-        CAKE_REVERSE=dict(eye=(.0, .98, 3.9), target=(0.0, 1.02, 1.6), f=1150.0, cy=900.0),
+        CAKE_REVERSE=dict(eye=(.0, .95, 2.7), target=(0.0, 1.05, 0.0), f=1150.0, cy=900.0),
     )
     TOD = ("warm", "candle", "candle_out")
-    def build(self, tod="warm", seed=0, candle=1.0, table=True, booth=True):
+    def build(self, tod="warm", seed=0, candle=1.0, table=True, booth=True, table_tag="back", floor_front=True):
         w = QWorld(amb=(.36, .27, .22) if tod != "candle_out" else (.3, .24, .22))
         wood = PAL["bistro_wood"]
-        w.quad((-6, 0, -5), (12, 0, 0), (0, 0, 12.0), planks(1400, 1400, 14, "#5a3a26", seed + 1, vertical=True))
+        fl = planks(1400, 1400, 14, "#5a3a26", seed + 1, vertical=True)
+        if table and table_tag == "front" and floor_front:   # the floor in front of the table belongs to the front layer (figures stand behind it)
+            r_, a_ = fl; cut = int(1400 * 6.84 / 12.0)
+            w.quad((-6, 0, -5), (12, 0, 0), (0, 0, 6.84), (r_[:cut], a_[:cut]), tag="front")
+            w.quad((-6, 0, 1.84), (12, 0, 0), (0, 0, 5.16), (r_[cut:], a_[cut:]))
+        else:
+            w.quad((-6, 0, -5), (12, 0, 0), (0, 0, 12.0), fl)
         # the back wall (z 3): wainscot of vertical boards to y 1.0, warm plaster above, a picture rail
         wall_z(w, 3.0, -6, 6, 0, 1.0, lambda a, b, s_: planks(a, b, 30, wood, s_, vertical=True), seed=seed + 2)
         wall_z(w, 3.0, -6, 6, 1.0, 3.2, lambda a, b, s_: plaster(a, b, PAL["bistro_wall"], s_, k=.16), seed=seed + 3)
@@ -1315,6 +1321,14 @@ class Bistro(Set):
         wall_x(w, -3.0, -1.6, 3.0, 0, 3.2, lambda a, b, s_: plaster(a, b, PAL["bistro_wall"], s_, k=.16), seed=seed + 7)
         wall_x(w, 3.4, -1.6, 3.0, 0, 3.2, lambda a, b, s_: plaster(a, b, PAL["bistro_wall"], s_, k=.16), seed=seed + 8)
         w.quad((-6, 3.2, -1.6), (12, 0, 0), (0, 0, 4.6), planks(1200, 500, 10, "#3a2418", seed + 9))
+        # the front wall (the reverse looks at it): a window on the snowy street, art, its own string of bulbs
+        w.quad((-1.0, 2.4, -1.595), (1.6, 0, 0), (0, -1.2, 0), sky_night(300, 200, seed + 59), shade=False)
+        w.quad((-1.0, 2.4, -1.59), (1.6, 0, 0), (0, -1.2, 0), skyline(500, 380, seed + 60, density=.35, snow=.7), shade=False)
+        w.box((-1.06, 1.16, -1.62), (.66, 1.22, -1.5), dict(top=planks(300, 20, 1, wood, seed + 61), front=solid(300, 10, "#4a2a18")), ink=2.0)
+        for x in (-1.0, -.2, .6):
+            w.box((x - .03, 1.2, -1.6), (x + .03, 2.42, -1.55), dict(front=solid(10, 100, "#4a2a18", .05)), ink=2.0)
+        for i, x in enumerate((1.0, 1.9)):
+            w.quad((x + .6, 2.25, -1.585), (-.6, 0, 0), (0, -.7, 0), framed_art(200, 230, seed + 62 + i, cols=("#e8b060", "#7a5a8a", "#f0dcc0")), ink=2.0)
         # framed art and a mirror on the back wall, sconces
         for i, x in enumerate((-2.2, -.9, .5, 1.8)):
             w.quad((x, 2.3, 2.99), (.75 if i % 2 else .6, 0, 0), (0, -.55 if i % 2 else -.75, 0), framed_art(240, 220, seed + 10 + i,
@@ -1328,19 +1342,23 @@ class Bistro(Set):
             x = -3.0 + i * .26; y = 2.75 - .12 * math.sin(math.pi * ((i % 6) / 6.0))
             w.box((x - .025, y - .03, 2.9), (x + .025, y + .03, 2.95), dict(front=solid(10, 10, "#fff0c0", .01)), shade=False, ink=0)
             glows.append(((x, y, 2.9), "#ffd890", .06, .3))
+            w.box((x - .025, y - .03, -1.58), (x + .025, y + .03, -1.54), dict(back=solid(10, 10, "#fff0c0", .01)), shade=False, ink=0)
+            glows.append(((x, y, -1.56), "#ffd890", .06, .3))
         w.light((0, 2.7, 2.6), "#ffc880", 1.4, 3.0)
         if booth:   # the booth: a long padded seat and back (deep red leather with buttoned panels), wooden frame
             leather = lambda a, b, s_: tiles(a, b, max(2, a // 120), 2, "#8a2a22", "#5a1a14", s_, var=.06, sheen=.1)
             w.box((-3.0, 0, 2.35), (3.4, .46, 2.85), dict(top=leather(1400, 120, seed + 20), front=planks(1400, 100, 1, wood, seed + 21)), ink=2.5)
             w.box((-3.0, .46, 2.78), (3.4, 1.25, 2.96), dict(front=leather(1400, 220, seed + 22), top=planks(1400, 30, 1, wood, seed + 23)), ink=2.5)
         if table:   # the table: a dark wood top on a pedestal, a cloth runner, the candle in a glass
-            w.box((-1.1, .71, 1.3), (1.1, .75, 2.1), dict(top=planks(900, 330, 4, "#7a4a2c", seed + 30), front=solid(900, 20, "#4a2a18", .08)), ink=2.5)
-            w.box((-.08, 0, 1.62), (.08, .71, 1.78), dict(front=solid(30, 200, "#2a1a12", .06), left=solid(30, 200, "#2a1a12", .06)), ink=2.0)
-            w.quad((-.3, .752, 1.3), (.6, 0, 0), (0, 0, .8), fabric(200, 260, "#e8dcc8", seed + 31))
+            tt = table_tag
+            w.box((-1.4, .58, 1.85), (1.4, .62, 2.32), dict(top=planks(1100, 200, 3, "#5a3420", seed + 30), front=solid(900, 20, "#3a2214", .08)), ink=2.5, tag=tt)
+            cl = lambda a_, b_: fabric(a_, b_, "#5a2422", seed + 31, k=.16)
+            w.quad((-1.42, .6, 1.84), (2.84, 0, 0), (0, -.6, 0), cl(1100, 300), ink=2.0, tag=tt)       # the long cloth to the floor
+            w.light((0, .9, .2), "#ffb878", .9, 2.6)
             cx, cy, cz = self.CANDLE
-            w.box((cx - .045, .752, cz - .045), (cx + .045, .86, cz + .045), dict(front=glass(30, 40, tint="#e8c890", alpha=.5)[0:1] and solid(30, 40, "#d8a860", .05),
-                  top=solid(10, 10, "#fff0c0", .02)), shade=False, ink=1.5)
-            if candle > 0: w.light((cx, cy + .05, cz), PAL["candle"], 1.6 * candle, 1.4); glows.append(((cx, cy + .06, cz), PAL["candle"], .1, .7 * candle))
+            w.box((cx - .025, .622, cz - .025), (cx + .025, .69, cz + .025), dict(front=glass(30, 40, tint="#e8c890", alpha=.5)[0:1] and solid(30, 40, "#d8a860", .05),
+                  top=solid(10, 10, "#fff0c0", .02)), shade=False, ink=1.5, tag=table_tag)
+            if candle > 0: w.light((cx, cy + .05, cz), PAL["candle"], .45 * candle, .9); glows.append(((cx, cy - .02, cz), PAL["candle"], .05, .7 * candle))
         Lw = dict(glows=glows, haze=[(0, 700, "#ffcf98", .07)], vig=.22, vig_col=(.06, .03, .02), bloom=(.76, .38, (1, .84, .62)), warm=.08)
         return w, Lw
 
@@ -1349,11 +1367,11 @@ class Bistro(Set):
 # MAX'S STUDIO, BARE (14) and THE FRONT STEPS (15)
 # ============================================================================================================================
 class MaxFlat(Set):
-    CAMS = dict(BOX_SIT=dict(head=(0.0, 1.02, 2.0), xy=(540, 760), r=150, yaw=-8, pitch=-34, f=1300.0))
+    CAMS = dict(BOX_SIT=dict(head=(0.0, 1.02, 2.0), xy=(540, 700), r=185, yaw=-8, pitch=-34, f=1300.0))
     TOD = ("day", "night")
     def build(self, tod="day", seed=0):
         night = tod == "night"
-        w = QWorld(amb=(.3, .32, .38) if not night else (.14, .16, .24))
+        w = QWorld(amb=(.55, .56, .62) if not night else (.26, .29, .4))
         w.quad((-5, 0, -3), (10, 0, 0), (0, 0, 8.0), planks(1200, 1000, 12, "#8a7a68", seed + 1, vertical=True))
         wl = lambda a, b, s_: plaster(a, b, PAL["apt_grey"], s_, k=.14, stains=4)
         wall_z(w, 3.4, -5, 5, 0, 2.8, wl, holes=[(.3, 1.7, .8, 2.4)], seed=seed + 2)
@@ -1377,22 +1395,22 @@ class MaxFlat(Set):
         w.box((-.3, 0, 1.75), (.3, .42, 2.25), dict(top=cardboard(300, 260, seed + 50), front=cardboard(300, 220, seed + 51), left=cardboard(260, 220, seed + 52),
               right=cardboard(260, 220, seed + 53)), ink=2.5)
         sun = "#ffe8c8" if not night else "#6a80b0"
-        w.light((1.0, 1.8, 3.1), sun, 2.4 if not night else 1.6, 4.0)
+        w.light((1.0, 1.8, 3.1), sun, 1.5 if not night else 1.3, 4.0)
         # the window patch on the floor
-        w.quad((.1, .004, 2.1), (1.6, 0, 0), (0, 0, 1.2), glow_tex(200, 150, sun, "#000000", soft=.35, k=.35 if not night else .25), shade=False, glass=True)
+        w.light((.6, 2.6, 1.0), "#d8dce8" if not night else "#8090b8", 1.2, 4.0)
         Lw = dict(glows=[((1.0, 1.6, 3.4), sun, .9, .25)], haze=[(0, 800, "#c8d0e0" if not night else "#3a4a70", .07)], vig=.24,
                   vig_col=(.05, .05, .07), bloom=(.8, .3, (.9, .94, 1.0)), warm=.0)
         return w, Lw
 
 
 class Steps(Set):
-    CAMS = dict(STEPS_OUT=dict(head=(0.0, 1.95, 1.6), xy=(520, 700), r=150, yaw=10, pitch=16, f=1200.0))
+    CAMS = dict(STEPS_OUT=dict(head=(0.0, 1.95, 1.6), xy=(520, 700), r=150, yaw=10, pitch=4, f=1200.0))
     TOD = ("hall_on", "hall_off")
     def build(self, tod="hall_on", seed=0, door=0.0):
         """door 0 = ajar (a warm hall light spills), 1 = shut"""
         hall = 1.0 if tod == "hall_on" else 0.0
         w = QWorld(amb=(.18, .21, .3))
-        w.quad((-8, 0, -6), (16, 0, 0), (0, 0, 8.0), snow_ground(1400, 900, seed + 1, prints=4, ridges=18))
+        w.quad((-8, 0, -6), (16, 0, 0), (0, 0, 8.0), snow_ground(1400, 900, seed + 1, prints=4, ridges=18, base="#aab6ca"))
         for i in range(3):   # three stone steps up to the door
             y0 = i * .17; z0 = 1.8 + i * .3
             w.box((-1.1, y0, z0), (1.1, y0 + .17, 3.0), dict(top=snow_ground(400, 100, seed + 2 + i, ridges=2), front=solid(400, 40, "#8a8e98", .12, seed + 5 + i)), ink=2.0)
@@ -1400,12 +1418,13 @@ class Steps(Set):
         wall_z(w, 3.0, -6, 6, 0, 5.0, wb, holes=[(-.55, .55, .51, 2.6)], seed=seed + 10)
         # the door: a dark green panel door hinged at x -.55; ajar shows the warm hall
         ang = math.radians(lerp(34, 0, door))
-        dw = 1.1; P0 = np.array([-.55, .51, 3.0]); U_ = np.array([math.cos(ang) * dw, 0, -math.sin(ang) * dw])
+        dw = 1.1; P0 = np.array([-.55, .51, 3.0]); U_ = np.array([math.cos(ang) * dw, 0, math.sin(ang) * dw])
         w.quad(P0 + np.array([0, 2.09, 0]), U_, (0, -2.09, 0), planks(220, 420, 3, "#2a3a34", seed + 12, vertical=True), ink=2.5)
         w.quad((-.55, 2.6, 3.6), (1.1, 0, 0), (0, -2.09, 0), glow_tex(200, 400, "#ffd8a0", "#a87a50", soft=.4, k=.9 * hall + .05), shade=False)
         w.box((-.7, 2.6, 2.92), (.7, 2.75, 3.1), dict(front=solid(200, 20, "#8a8e98", .1), top=snow_ground(200, 30, seed + 13, ridges=1)), ink=2.0)
         if hall: w.light((0, 1.5, 3.3), "#ffcf90", 2.0 * hall, 2.0)
-        w.light((1.6, 2.9, 2.6), "#c8d8f0", 1.4, 2.0)           # a cold wall lamp
+        w.light((1.6, 2.9, 2.6), "#c8d8f0", .8, 2.0)           # a cold wall lamp
+        w.light((0, 2.2, -.5), "#8a9ac0", .7, 3.0)
         w.box((1.5, 2.8, 2.9), (1.7, 3.05, 3.0), dict(front=solid(30, 30, "#f0f4ff", .02)), shade=False, ink=1.5)
         w.light((0, 30, -20), "#5a6a90", .3, 200.0)
         w.quad((-80, 60, 60), (160, 0, 0), (0, -60, 0), sky_night(800, 400, seed + 14), shade=False)

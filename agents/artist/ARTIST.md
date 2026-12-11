@@ -1853,3 +1853,11 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **Moving white sprites cross the caption band: veil the band over everything** (a gradient to 60 % slate drawn after the sprites, outside the camera push) instead of shading the plate only.
 - **Never put another artist's range in a --force loop.** A shared machine runs A's and B's parts too; list only your own ranges, and stop only your own job.
 - **A "dims a step" is a step:** one latched swap to a state with the exposure down 20 % (cutil_C `expo`), 1 f before the word, not an eased crossfade that the grade and vignette cancel.
+
+## friends C (shots 7-8, 27-41, 43-44; 2026-12-11)
+- **A street sliding past a car window cannot carry the light pass.** Baked with the shot's L, the glow, core and vignette slide with the strip and the light swims. Bake the strip as two mirrored halves (a tile and its flip, so both joins match: seamless over 2160 px) with `strip_L` (glow, core, vig and rays removed), put them at the wrapped offset, then draw a screen-fixed radial Plus glow clipped to the window path, then the cab sprite cut as everything but that window.
+- **A rear or profile three-quarter Theo (yaw beyond about -80) is mostly a black hair block.** For an over-the-shoulder shot, -112 shows ear and cheek. For a profile, keep the eye on the near side and check it at 270x480.
+- **The cast's "near" arm is on the side the head turns toward.** With yaw < 0 (facing screen-left), "near" is the LEFT shoulder. A mug given to the near arm at the screen-right crossed the whole chest twice (shots 40, 41). Put the held prop on the arm whose shoulder is on that side.
+- **The six in a window: put their heads just above the sill.** Heads high in a big window leave long dark clipped bodies that read as columns. With heads at sill minus 3 r, the sill cuts them at the chest.
+- **Theo's carabiner keys default to his belt, and under a chest-up framing the belt is in the caption band.** Pass carab=False (cast_C.person now does it by default) unless the keys are the point of the shot.
+- **A lying sleeper: draw him upright with his arms folded onto his chest, then turn the plane.** Default pose arms turned 78 degrees stick out above the blanket like a pole.
