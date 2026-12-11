@@ -1,0 +1,74 @@
+{
+"38": [
+12.405,
+"to (came to): 'came' m to 12.39, t burst 12.41 (s39.png)"
+],
+"39": [
+12.65,
+"every (to every): quiet 12.55-12.63 after 'to', voicing 12.650 (s39.png); aligner 95 ms early"
+],
+"129": [
+48.255,
+"every (to every interview): quiet 48.17-48.25, voicing 48.255 (s129.png); aligner 75 ms early"
+],
+"227": [
+83.085,
+"this (like this): dip 83.02-83.08, th from 83.085 (s227.png)"
+],
+"30": [
+10.209,
+"back-cut test: the clip ending at the old start still held 'up'; passes at -0.02 s (work/backcut.py, step_b2.json)"
+],
+"64": [
+23.924,
+"back-cut test: the clip ending at the old start still held 'the'; passes at -0.02 s (work/backcut.py, step_b2.json)"
+],
+"147": [
+54.204,
+"back-cut test: the clip ending at the old start still held 'his'; passes at -0.02 s (work/backcut.py, step_b2.json)"
+],
+"169": [
+63.554,
+"back-cut test: the clip ending at the old start still held 'you'; passes at -0.02 s (work/backcut.py, step_b2.json)"
+],
+"176": [
+65.947,
+"back-cut test: the clip ending at the old start still held 'you'; passes at -0.04 s (work/backcut.py, step_b2.json)"
+],
+"90": [
+34.205,
+"never (Soon, never): 'Soon' decays to 34.08, 130 ms pause at -40 to -47 dB, never from 34.205 (s90.png); aligner 260 ms early, front-cut test fooled by the shared n"
+],
+"80": [
+29.805,
+"heart: h aspiration from about 29.78 after 'a', voicing 29.87; front-cut test 'Part' at -0.02, 'Heart' at 0 (r_heart.png)"
+],
+"21": [
+7.845,
+"always (who always): 'who' ends 7.73, glottal pause 7.75-7.84, voicing 7.845 (s21.png); aligner and front-cut 110 ms early"
+],
+"74": [
+27.9,
+"and (read it and): t release 27.70, quiet, voicing 27.900 (s74.png); aligner 140 ms early"
+],
+"101": [
+38.565,
+"always (they always): dip 38.50-38.56, voicing 38.565 (s101.png); aligner 90 ms early"
+],
+"111": [
+42.095,
+"with (night with): 'night' t release 41.94, quiet, w voicing 42.095 (s111.png); aligner 155 ms early"
+],
+"201": [
+73.995,
+"10 (need 10): d release then closure to 73.99, t burst 73.995 (s201.png); aligner 115 ms early"
+],
+"116": [
+43.52,
+"key: k closure to 43.52, burst 43.520 (quietscan)"
+],
+"131": [
+49.28,
+"and (interview, and): 'interview' ends 49.08, breath 49.09-49.26, voicing 49.280 (s132.png); aligner 290 ms early"
+]
+}
