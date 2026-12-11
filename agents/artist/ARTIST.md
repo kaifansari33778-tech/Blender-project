@@ -1602,3 +1602,24 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - A climb drawn as a standing person with arms up reads as broken tubes. Draw it chest-up: the gripping fist on an inked root with the root re-drawn OVER the fingers, the other hand flat on a stone, legs hidden by the wall drawn in front of the lower body. Light the sunrise as a gentle warm lift above a sharp line that stops under the chin, not an orange wash over the frame.
 - (coordinator on shot 6) A crane past a tall wall must never hold wall-only frames: compress the climb (the beats' pan_y x .45) so the frogs at the foot leave the frame just as the crowd at the rim enters.
 - A frog's smile reads from a nearly frontal, slightly HIGH view (vy about 6, vp about 10, grin .25). At three-quarter the model mouth point sits on the far jaw, and a 2D smile placed there reads as a smirk scribble.
+
+## v4 look gate (two_frogs): frogs redrawn in 2D, pit rebuilt as a real shaft
+- Mistake: the frogs were 3D ray-cast blobs with an airbrush gradient, no inner ink, tube limbs and goggle eyes. Fix: draw characters as 2D parts (work/A/frog2d.py). Every segment is its own flat fill with one hard crescent shadow (the shape minus itself shifted toward the light), a sharp white gloss and its own ink line, so every overlap and joint gets inner ink. Never lay a soft gradient over a cel fill.
+- Lid tilt sign: for an angry or determined look, the INNER end of the upper lid goes DOWN. Check the sign on one test face before building the sheet; my first pass had determined reading as worried.
+- Clip lid edges to the eyeball (about 1.06r) unless the brow is acting. Clipped to the whole eye bump, they stripe the bump.
+- Draw the throat sac as its own top layer under the open lower lip, sized at about .2-.44 of head width. Drawn with the head, the arms hide it; bigger than that, it reads as a belly.
+- Draw open mouths with the lower lip dropped in screen space, rounded (weight (1-(t/.9)^2)^1.15). Dropping it on the head ellipsoid gives a thin slab.
+- Species read by build, not colour: a round ball with tiny legs (tomato), a low wide warty body with parotoids (toad), forward glass eyes (pale), big toe pads and no lids (dart).
+- Pit mistake: a flat dirt floor in front of a wall, or a strip under the rim. Fix: a perspective cylinder (work/A/pit_v4.py) with walls about 10x frog height, light stepped by ring height (cel levels), the bottom cool, and one hard light patch only near the opening. Near-clip polygons; back-face-cull the inner wall; from above, draw the meadow with the hole cut out AFTER the interior. Hanging roots must use the same wall-facing test, or they leak through the grass.
+- From inside, the far rim is the LOWER edge of the opening. Crowd frogs there must face the camera (yaw within 15 degrees, pitch about -8). Wide yaw from below shows only bellies.
+- Long thin light streaks on a dark wall read as rain. Do not draw drips.
+- Back views of the frog rig are unreadable. For foreground crowd heads seen from above, use near-profile (yaw about 60, pitch about 40).
+
+## v4b gate fixes (two_frogs)
+- Eyes read as goggles when the lid is a darker see-through disc and a skin ring surrounds the iris. Fix: the eyeball fills the bump like a socket (r = .9R, no ring). The upper lid is an OPAQUE skin shape with one ink edge, plus a thin crease line above it when heavy. Keep a small skin lower lid. Use one catch-light only.
+- A light lid must arch to hug the ball (negative sag); only a heavy lid sags down. Otherwise every calm face looks sleepy.
+- Strained is a narrow clench (|t| <= .3 of the mouth line) with teeth and cheek ticks. A wide grit reads as a grin.
+- Mid-jump is an arc: nose up about 20 degrees, thigh back and UP, shin back and down, foot back; arms forward with spread fingers. A straight line of segments reads as a stick.
+- Pit from inside: a wide lens, or an up-angle that takes in the zenith, gives a drainpipe vortex. Use a longer lens (f about 760-1000), keep the zenith at or above the top edge, and use depth about 11 (8.5x frog height), so the far wall face, the ragged opening with sky and the floor fit in one frame.
+- Strata are a few wobbly horizontal bands, each one flat colour with one darker lower step. Never many quantised light rings. Make the radius irregular with height and angle so the hole looks dug.
+- To show the frogs standing AT THE BOTTOM, place them at their true 3D floor spots (cheat scale at most 1.5x), with mud rings and the puddle in front of them.
