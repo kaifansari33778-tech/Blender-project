@@ -186,9 +186,9 @@ def bag(kind, s_, L, rd):
 def phone_lap(r, L, rd):
     return lambda p, h: FC.phone(p, h[0] - r * .35, h[1] - r * .05, r * .36, ang=-80, L=L, rd=rd, face="down", glow=0.0)
 
-def night_band(k=.55):
+def night_band(k=.55, ds=.5):
     """the caption band's field: a cool dark multiply (REAL is red: luma < 90, r - b <= 10)"""
-    return (1230, 1500, (.42, .46, .6), k, .5)
+    return (1230, 1500, (.42, .46, .6), k, ds)
 
 
 # ---------------------------------------------------------------------------------------- 27: SHELTER SIDE - Theo is there on 'night'
@@ -334,28 +334,31 @@ def shot43(c, f, st):
 F44 = dict(pass_=4196, took=4199)       # 'real.' 4192 (vowel 4197); sincere: the hand moves on the word
 F44_BLINK = (4170, 4232)
 L44 = dict(head=C.HM, xy=(380, 680), r=130, yaw=-95, pitch=-4, f=1600.0)
-M44 = dict(hx=380, hy=680, r=130, yaw=-28)
-T44 = dict(hx=880, hy=760, r=220, yaw=-112)
+M44 = dict(hx=330, hy=700, r=138, yaw=30)            # lead review: side by side on the bench, both faces (no over-the-shoulder)
+T44 = dict(hx=770, hy=680, r=146, yaw=-30)
 
 def s44_build(step="look", blink=False):
     s = set_of(C.shelter, tuple(sorted(L44.items())))
     m, t = M44, T44; L, rd = s["fig_L"], (1, -.3)
     def mx(p):
-        sp = SP(eyes="closed" if blink else "open", lid=.3, brows="up", mouth="smile" if step == "took" else "flat", look=(.6, .1) if step != "took" else (.4, .5))
-        h = (m["hx"] + 150, m["hy"] + 2.4 * m["r"]) if step == "took" else (m["hx"] + 70, m["hy"] + 3.0 * m["r"])
-        hold = (lambda p_, h_: FC.prop("orange", p_, h_[0] + 4, h_[1] - 26, 34, L=L, rd=rd) if hasattr(FC, "orange") or True else None) if step == "took" else None
-        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=0, spec=sp, look="worn", hood=False, snow=.15, bottom=U.chest_up(m["hy"], m["r"]),
-                        arms=[arm(h, .3 * m["r"], sh="near", bend=.25, hold=(lambda p_, h_: C.orange(p_, h_[0] + 6, h_[1] - 30, 34, L, rd)) if step == "took" else None),
-                              arm((m["hx"] - 1.2 * m["r"], m["hy"] + 3.05 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
-    bags = Plane(); FC.grocery_bag(bags, 640, 1250, 250, L=L, rd=rd, kind="oranges")
+        sp = SP(eyes="closed" if blink else "open", lid=.25, brows="up", mouth="smile" if step == "took" else "flat", look=(.7, .1) if step != "took" else (.5, .6))
+        if step == "took":
+            near = arm((510, 1010), .3 * m["r"], sh="near", bend=.3, hold=lambda p_, h_: C.orange(p_, h_[0] + 4, h_[1] - 34, 36, L, rd))
+        else:
+            near = arm((m["hx"] + 90, m["hy"] + 2.9 * m["r"]), .3 * m["r"], sh="near", bend=.25)
+        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=0, spec=sp, look="worn", hood=False, snow=.15,
+                        bottom=U.chest_up(m["hy"], m["r"]), arms=[near, arm((m["hx"] - 1.25 * m["r"], m["hy"] + 3.0 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
+    bags = Plane(); FC.grocery_bag(bags, 975, 1250, 230, L=L, rd=rd, kind="oranges")
     def th(p):
-        sp = SP(eyes="open", brows="calm", mouth="smile", look=(-.5, 0))
-        hand = (600, 960) if step == "pass_" else (760, 1180)
-        hold = (lambda p_, h_: C.orange(p_, h_[0] - 20, h_[1] - 30, 36, L, rd)) if step == "pass_" else None
+        sp = SP(eyes="closed" if blink and step != "pass_" else "open", lid=.2, brows="calm", mouth="smile", look=(-.7, .2))
+        if step == "pass_":
+            near = arm((585, 990), .3 * t["r"], sh="near", bend=.3, hold=lambda p_, h_: C.orange(p_, h_[0] - 10, h_[1] - 34, 36, L, rd))
+        else:
+            near = arm((t["hx"] - 90, t["hy"] + 2.9 * t["r"]), .3 * t["r"], sh="near", bend=.25)
         return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, winter=True, snow=.5, bottom=U.chest_up(t["hy"], t["r"]),
-                        arms=[arm(hand, .3 * t["r"], sh="near", bend=.2, hold=hold)])
+                        arms=[near, arm((t["hx"] + 1.25 * t["r"], t["hy"] + 3.0 * t["r"]), .3 * t["r"], sh="far", bend=-.2)])
     pm, am = fig(mx); pt, at = fig(th)
-    return build(layers_of(s["back"], pm, bags, pt, s["front"]), s["L"], figs=[pm, pt, bags], shade=night_band(.6),
+    return build(layers_of(s["back"], bags, pt, pm, s["front"]), s["L"], figs=[pm, pt, bags], shade=night_band(.78, .9),
                  lift=[(1880, 1990, (.12, .14, .2), .5), (-60, 40, (.12, .14, .2), .4)])
 
 B44 = CU.ShotBake("s44", {"look": lambda: s44_build(), "look_bl": lambda: s44_build(blink=True), "pass_": lambda: s44_build("pass_"),
@@ -405,14 +408,14 @@ def mouth_of(hx, hy, r, yaw):
 
 SIX_COL = dict(gym="#28b8c8", selfie="#e8d040", suit="#3c6ee0", boba="#f08ab8", gamer="#9a6ad8", beats="#f09a3a")
 
-def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=None, yaw=22, hats=True):
+def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=None, yaw=22, hats=True, front_lit=None, blow_k=2.1):
     """THE SIX at the window: lay = [(kind, hx, hy, r)] back to front; blow = blower unroll 0..1 (None: no blowers); droop = {kind: 0..1};
     popper None | 'ready' | 'popped' (SELFIE's far hand); boba_hat: the hat slid down over BOBA's glasses; clip = (x0, y0, x1, y1) the window"""
-    L, out = s["fig_L"], []
+    L, out = (front_lit or s["fig_L"]), []
     droop = droop or {}
     for kind, hx, hy, r in lay:
         p = Plane(); p.ink_k = 1.3
-        rd = s["rd"](hx, hy)[:2]
+        rd = s["rd"](hx, hy)[:2] if front_lit is None else (0, -1)
         sp = SP(eyes="happy", brows="up", mouth="smile" if blow else "laugh", look=(.4, 0))
         hn = (hx + 1.05 * r, hy + 1.85 * r); hf = (hx - 1.1 * r, hy + 1.9 * r)
         hold_n = hold_f = None
@@ -424,12 +427,12 @@ def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=N
         if kind == "gamer": hold_n = lambda p_, h, r=r: FC.prop("console", p_, h[0] - r * .1, h[1] - r * .25, r * .9, ang=-10, L=L, rd=rd)
         arms = [arm(hn, .3 * r, sh="near", bend=.3, hold=hold_n), arm(hf, .3 * r, sh="far", bend=-.25, hold=hold_f)]
         C.person(kind, p, s, hx, hy, r, yaw=yaw, pitch=0, spec=sp, hat=hats and not (boba_hat and kind == "boba"), prop=True, arms=arms, bottom=4.5,
-                 phones_on=False)
+                 phones_on=False, L=L, rd=rd)
         if boba_hat and kind == "boba":                    # the hat slid down over the glasses
             FC.party_hat(p, hx + r * .05, hy + r * .55, r * .9, yaw=yaw, col=SIX_COL["boba"], L=L, rd=rd, tilt=-14)
         if blow is not None and blow > 0:
             mx_, my_ = mouth_of(hx, hy, r, yaw)
-            FC.blower(p, mx_, my_, r * 2.1, ang=-6, unroll=blow, col=SIX_COL[kind], L=L, rd=rd, droop=droop.get(kind, 0.0))
+            FC.blower(p, mx_, my_, r * blow_k, ang=-6, unroll=blow, col=SIX_COL[kind], L=L, rd=rd, droop=droop.get(kind, 0.0))
         if clip is not None:
             x0, y0, x1, y1 = clip
             clip_y(p, y0, y1)
@@ -585,7 +588,7 @@ def shot32(c, f, st):
 # ---------------------------------------------------------------------------------------- 33: THEO PROFILE - and not once (the wallet comes in)
 F33_IN = 3125; F33_EASE = 10
 F33_BLINK = (3150, 3192)
-T33 = dict(hx=560, hy=650, r=160, yaw=-82)
+T33 = dict(hx=540, hy=640, r=196, yaw=-32)          # lead review: three-quarter to camera, both eyes, face 36 % of the width
 
 def s33_build(blink=False, part="fg"):
     s = set_of(C.car_profile)
@@ -598,12 +601,12 @@ def s33_build(blink=False, part="fg"):
                   w=.42 * 150, bend=.1, hold=lambda p_, h: C.wallet(p_, h[0] - 40, h[1] - 30, 120, ang=-10, L=L, rd=(1, -.3)))
         full = s32_none = None
         def th0(p):
-            return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=SP(eyes="open", lid=.3, brows="calm", mouth="flat", look=(-.9, 0)),
+            return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=SP(eyes="open", lid=.2, brows="calm", mouth="smile", look=(-.6, 0)),
                             bottom=U.chest_up(t["hy"], t["r"]), arms=[arm((330, 1020), .3 * t["r"], sh="near", bend=.2), arm((170, 1080), .3 * t["r"], sh="far", bend=-.2)])
         pt, _ = fig(th0)
         return build(layers_of(s["back"], pt, s["wheel"], hp), s["L"], figs=[pt, hp], cut=hp.a.copy(), lift=[(1880, 1990, (.14, .14, .18), .5)])
     def th(p):
-        sp = SP(eyes="closed" if blink else "open", lid=.3, brows="calm", mouth="flat", look=(-.9, 0))
+        sp = SP(eyes="closed" if blink else "open", lid=.2, brows="calm", mouth="smile", look=(-.6, 0))
         return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, bottom=U.chest_up(t["hy"], t["r"]),
                         arms=[arm((330, 1020), .3 * t["r"], sh="near", bend=.2), arm((170, 1080), .3 * t["r"], sh="far", bend=-.2)])
     pt, _ = fig(th)
@@ -777,12 +780,14 @@ F39 = dict(half=3654, out=3657, pop=3675)
 F39_BLINK = (3705, 3745)
 M38 = dict(hx=820, hy=640, r=150)
 PH38 = (250, 950); BOWL38 = (520, 950)
-LAY39 = [("gym", 130, 700, 54), ("suit", 300, 684, 54), ("gamer", 470, 700, 54), ("selfie", 210, 808, 60), ("boba", 390, 798, 60), ("beats", 566, 808, 60)]
+LAY39 = [("gym", 140, 560, 86), ("suit", 350, 545, 86), ("gamer", 560, 560, 86), ("selfie", 225, 770, 92), ("boba", 435, 760, 92), ("beats", 630, 770, 92)]
+FRONT39 = (-.15, -.3, .94)                    # the six front-lit (a fill from the room), not dark against the sun
+M39 = dict(hx=965, hy=830, r=118)
 WIN38 = (60, 150, 720, 902)
 
-def k_max(s, look="mug", blink=False):
+def k_max(s, look="mug", blink=False, m=None):
     """Max at the right with his mug: mug (humming at it), turn (to the phone on the counter), window (to the six, brows up)"""
-    L = s["fig_L"]; m = M38; rd = (1, -.3)
+    L = s["fig_L"]; m = m or M38; rd = (1, -.3)
     yaw, sp = {"mug": (-12, SP(eyes="half", lid=.3, brows="calm", mouth="hum", look=(-.1, .6))),
                "turn": (-46, SP(eyes="open", lid=0, brows="up", mouth="flat", look=(-.8, .5))),
                "window": (-38, SP(eyes="open", lid=0, brows="raised", mouth="o", look=(-.9, -.25)))}[look]
@@ -796,6 +801,13 @@ def k_max(s, look="mug", blink=False):
     return pm
 
 def s38_build(part="bg", hop=0, torn=False, look="mug", blink=False):
+    if part == "bg39":                       # 39: Max is at the edge, so the bright tiles fill the band: a darker field under the words
+        st = s38_build("bg"); st["shade"] = (1250, 1480, (.5, .48, .58), .62, .35)
+        hd = Plane()                         # the cabinet handles and their gaps: real darks below the band (the push-in loses the others)
+        for xx in (90, 420):
+            form(hd, spline([(xx, 1550), (xx + 120, 1546), (xx + 122, 1570), (xx + 2, 1574)], t=.5), "#2a2622", shade="#0a0908", light=(0, -.6, .8), core=.2, ink=6, ink_col=C.INK)
+        hd.flat(C.rect(-60, 1448, 662, 1500), "#0e0d0e"); hd.stroke([(-60, 1449), (662, 1449)], 3, 3, "#3a3632", taper=(0, 0))   # the drawer gap
+        st["layers"] = st["layers"] + layers_of(hd); return st
     s = set_of(C.kitchen, "KITCHEN_WIDE")
     L = s["fig_L"]; rd = (1, -.3)
     bowl = Plane(); C.fruit_bowl(bowl, BOWL38[0], BOWL38[1], 200)
@@ -826,7 +838,7 @@ def s38_build(part="bg", hop=0, torn=False, look="mug", blink=False):
         pm = k_max(s, "turn")
         return build(layers_of(s["back"], s["wall"], s["counter"], bowl, pm), s["L"], figs=[pm], lift=summer_lift())
 
-_b38 = {"bg": lambda: s38_build("bg"), "ref": lambda: s38_build("ref"), "spider": lambda: s38_build("spider")}
+_b38 = {"bg": lambda: s38_build("bg"), "bg39": lambda: s38_build("bg39"), "ref": lambda: s38_build("ref"), "spider": lambda: s38_build("spider")}
 for _lk in ("mug", "turn", "window"):
     _b38["max_" + _lk] = (lambda lk=_lk: s38_build("max", look=lk)); _b38["max_%s_bl" % _lk] = (lambda lk=_lk: s38_build("max", look=lk, blink=True))
 for _h in (0, 1, 2):
@@ -835,17 +847,20 @@ for _h in (0, 1, 2):
 def s39_build(part="six", step="grin"):
     s = set_of(C.kitchen, "KITCHEN_WIDE")
     blow = {"grin": None, "half": .45, "out": 1.0, "pop": 1.0}[step]
-    six = six_planes(s, LAY39, blow=blow, popper="popped" if step == "pop" else "ready", clip=WIN38)
+    six = six_planes(s, LAY39, blow=blow, popper="popped" if step == "pop" else "ready", clip=WIN38, yaw=16, front_lit=FRONT39, blow_k=1.9)
     bowl = Plane(); C.fruit_bowl(bowl, BOWL38[0], BOWL38[1], 200)
     cut = np.zeros((H, W), np.float32)
     for p in six: cut = np.maximum(cut, p.a)
     lay = layers_of(s["back"], *six, s["wall"], s["counter"], bowl)
-    if part == "ref":
-        pm = k_max(s, "window"); return build(lay + layers_of(pm), s["L"], figs=six + [pm], lift=summer_lift())
+    if part in ("ref", "max39", "max39_bl"):
+        pm = k_max(s, "window", blink=part == "max39_bl", m=M39)
+        if part == "ref": return build(lay + layers_of(pm), s["L"], figs=six + [pm], lift=summer_lift())
+        return build(lay + layers_of(pm), s["L"], figs=[pm], cut=pm.a.copy(), lift=summer_lift())
     return build(lay, s["L"], figs=six, cut=cut, lift=summer_lift())
 
 for _st in ("grin", "half", "out", "pop"): _b38["six_" + _st] = (lambda st_=_st: s39_build("six", st_))
 _b38["ref39"] = lambda: s39_build("ref")
+_b38["max39"] = lambda: s39_build("max39"); _b38["max39_bl"] = lambda: s39_build("max39_bl")
 B38 = CU.ShotBake("s38", _b38, ref="ref", fixed=(.03, 1.12))
 
 def settle(f, f_swap, k0, f_end):
@@ -886,11 +901,11 @@ def confetti_live(c, f, f0, n=60, seed=39, box=(60, 300, 760, 700)):
 def shot39(c, f, st):
     k = ladder(f, [(F39["half"], "half"), (F39["out"], "out"), (F39["pop"], "pop")], "grin")
     sc = settle(f, F39["out"], 1.06, F39["out"] + 8) if k == "out" else settle(f, F39["pop"], 1.04, F39["pop"] + 6)
-    mk = "max_window_bl" if blinking(f, F39_BLINK) else "max_window"
+    mk = "max39_bl" if blinking(f, F39_BLINK) else "max39"
     with U.cam(c, st, (0, -3)):
-        FC.put(c, B38.item("bg"))
+        FC.put(c, B38.item("bg39"))
         FC.put(c, B38.item("six_" + k), scale=sc, about=(390, 900))
-        FC.put(c, B38.item("max_window" if mk.endswith("window") else mk))
+        FC.put(c, B38.item(mk))
         confetti_live(c, f, F39["pop"])
 
 
