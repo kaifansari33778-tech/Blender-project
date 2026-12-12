@@ -1301,14 +1301,19 @@ class Bistro(Set):
         CAKE_REVERSE=dict(eye=(.0, .95, 2.7), target=(0.0, 1.05, 0.0), f=1150.0, cy=900.0),
     )
     TOD = ("warm", "candle", "candle_out")
-    def build(self, tod="warm", seed=0, candle=1.0, table=True, booth=True, table_tag="back", floor_front=True):
+    @staticmethod
+    def candle_at(table_y=.62, table_z=(1.85, 2.32)):
+        return (0.0, table_y + .07, table_z[1] - .24)
+    def build(self, tod="warm", seed=0, candle=1.0, table=True, booth=True, table_tag="back", floor_front=True, table_y=.62, table_z=(1.85, 2.32)):
+        """table_y, table_z (near, far): a lower table pulled toward the lens keeps it to the bottom quarter of the frame (shots 5, 6)"""
+        zn, zf = table_z
         w = QWorld(amb=(.36, .27, .22) if tod != "candle_out" else (.3, .24, .22))
         wood = PAL["bistro_wood"]
         fl = planks(1400, 1400, 14, "#5a3a26", seed + 1, vertical=True)
         if table and table_tag == "front" and floor_front:   # the floor in front of the table belongs to the front layer (figures stand behind it)
-            r_, a_ = fl; cut = int(1400 * 6.84 / 12.0)
-            w.quad((-6, 0, -5), (12, 0, 0), (0, 0, 6.84), (r_[:cut], a_[:cut]), tag="front")
-            w.quad((-6, 0, 1.84), (12, 0, 0), (0, 0, 5.16), (r_[cut:], a_[cut:]))
+            r_, a_ = fl; zc = zn - .01; cut = int(1400 * (zc + 5) / 12.0)
+            w.quad((-6, 0, -5), (12, 0, 0), (0, 0, zc + 5), (r_[:cut], a_[:cut]), tag="front")
+            w.quad((-6, 0, zc), (12, 0, 0), (0, 0, 7 - zc), (r_[cut:], a_[cut:]))
         else:
             w.quad((-6, 0, -5), (12, 0, 0), (0, 0, 12.0), fl)
         # the back wall (z 3): wainscot of vertical boards to y 1.0, warm plaster above, a picture rail
@@ -1351,12 +1356,12 @@ class Bistro(Set):
             w.box((-3.0, .46, 2.78), (3.4, 1.25, 2.96), dict(front=leather(1400, 220, seed + 22), top=planks(1400, 30, 1, wood, seed + 23)), ink=2.5)
         if table:   # the table: a dark wood top on a pedestal, a cloth runner, the candle in a glass
             tt = table_tag
-            w.box((-1.4, .58, 1.85), (1.4, .62, 2.32), dict(top=planks(1100, 200, 3, "#5a3420", seed + 30), front=solid(900, 20, "#3a2214", .08)), ink=2.5, tag=tt)
+            w.box((-1.4, table_y - .04, zn), (1.4, table_y, zf), dict(top=planks(1100, 200, 3, "#5a3420", seed + 30), front=solid(900, 20, "#3a2214", .08)), ink=2.5, tag=tt)
             cl = lambda a_, b_: fabric(a_, b_, "#5a2422", seed + 31, k=.16)
-            w.quad((-1.42, .6, 1.84), (2.84, 0, 0), (0, -.6, 0), cl(1100, 300), ink=2.0, tag=tt)       # the long cloth to the floor
+            w.quad((-1.42, table_y - .02, zn - .01), (2.84, 0, 0), (0, -(table_y - .02), 0), cl(1100, 300), ink=2.0, tag=tt)       # the long cloth to the floor
             w.light((0, .9, .2), "#ffb878", .9, 2.6)
-            cx, cy, cz = self.CANDLE
-            w.box((cx - .025, .622, cz - .025), (cx + .025, .69, cz + .025), dict(front=glass(30, 40, tint="#e8c890", alpha=.5)[0:1] and solid(30, 40, "#d8a860", .05),
+            cx, cy, cz = self.candle_at(table_y, table_z)
+            w.box((cx - .025, table_y + .002, cz - .025), (cx + .025, cy, cz + .025), dict(front=glass(30, 40, tint="#e8c890", alpha=.5)[0:1] and solid(30, 40, "#d8a860", .05),
                   top=solid(10, 10, "#fff0c0", .02)), shade=False, ink=1.5, tag=table_tag)
             if candle > 0: w.light((cx, cy + .05, cz), PAL["candle"], .45 * candle, .9); glows.append(((cx, cy - .02, cz), PAL["candle"], .05, .7 * candle))
         Lw = dict(glows=glows, haze=[(0, 700, "#ffcf98", .07)], vig=.22, vig_col=(.06, .03, .02), bloom=(.76, .38, (1, .84, .62)), warm=.08)

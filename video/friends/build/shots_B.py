@@ -212,15 +212,46 @@ def shot_states(sid):
 def run(sid, c, f, st):
     with fast_blur(): _run(sid, c, f, st)
 
+_DARKPAINT = {}
+def dark_paint(sid, k):
+    """k: amplitude, or (k, y0, y1, k2): k2 more between y0 and y1 (soft edges), for one big dark field (16's shelter back panel)"""
+    """a soft low-frequency paint variation (blobs of ~50-140 px, 0..k/255) screened over the picture, attached to it inside the
+    camera: big near-black areas (night sky, black jeans, dark doorways) stop being one flat tone (flat gate < 4%), while the brights
+    barely move (screen) and the inks rise by about k/2 only. Not grain: nothing finer than ~50 px, and it never changes per frame."""
+    if sid not in _DARKPAINT:
+        if isinstance(k, (tuple, list)):
+            k0, y0, y1, k2 = k; yy = np.arange(H, dtype=np.float32)[:, None]
+            kk = k0 + k2 * np.clip(np.minimum(yy - y0, y1 - yy) / 60.0 + .5, 0, 1)
+        else: kk = float(k)
+        rng = np.random.default_rng(abs(int(sid)) * 7 + 3); acc = np.zeros((H, W), np.float32)
+        for sc, w_ in ((28, .45), (12, .35), (5, .2)):
+            g = rng.random((H // sc + 2, W // sc + 2)).astype(np.float32)
+            acc += w_ * cv2.resize(cv2.GaussianBlur(g, (0, 0), 1.0), (W, H), interpolation=cv2.INTER_CUBIC)
+        acc = (acc - acc.min()) / (acc.max() - acc.min() + 1e-6)
+        v = np.clip(acc * kk, 0, 255).astype(np.uint8)
+        rgba = np.dstack([v, v, (np.clip(acc * kk * 1.15, 0, 255)).astype(np.uint8), np.full((H, W), 255, np.uint8)])
+        _DARKPAINT[sid] = skia.Image.fromarray(np.ascontiguousarray(rgba), colorType=skia.kRGBA_8888_ColorType)
+    return _DARKPAINT[sid]
+
+def _levels_paint(off):
+    """per-channel black point (0-255 offsets): out = in * (1 + o) - o, whites kept"""
+    o = [x / 255.0 for x in off]
+    m = [1 + o[0], 0, 0, 0, -o[0], 0, 1 + o[1], 0, 0, -o[1], 0, 0, 1 + o[2], 0, -o[2], 0, 0, 0, 1, 0]
+    return skia.Paint(ColorFilter=skia.ColorFilters.Matrix(m))
+
 def _run(sid, c, f, st):
     sp = SPEC[sid]; S = shot_states(sid)
     name = sp["pick"](st, f) if "pick" in sp else sp["states"][0][0]
     if sp.get("cam_lock"): st = dict(st, camera=dict(scale=float(sp["cam_lock"]), cx=540, cy=960))
+    lv = sp.get("levels")
+    if lv: c.saveLayer(None, _levels_paint(lv))
     with cam(c, st):
         if "draw" in sp: sp["draw"](c, f, st, S, name)
         else: put_any(c, S, name)
         if sp.get("live"): sp["live"](c, f, st)
+        if sp.get("dark_paint"): c.drawImage(dark_paint(sid, sp["dark_paint"]), 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kScreen))
     if sp.get("screen"): sp["screen"](c, f, st)
+    if lv: c.restore()
 
 def put_any(c, S, name):
     """a state name, or (a, b, u): a light change between two baked lightings of the SAME drawing (never two drawings)"""
@@ -480,7 +511,7 @@ register(17, _s17_build, [("a", {}), ("a_k", dict(blink=True)), ("t", dict(tap=T
 # night black-blue with soft flakes; the phone's top edge low right; ONE plain bubble "I'm not okay" eases up from the phone to rest at
 # (680, 560). The camera does not move. The band 1290-1440 holds the dark night and his dark jacket (red OKAY 1609-1674).
 # ============================================================================================================================
-S18_HEAD = (380, 760, 228); S18_PH = (790, 1110, 130); S18_BUB = (782, 838, 350)   # face close (lead): r 228; the bubble rests by the phone
+S18_HEAD = (380, 760, 228); S18_PH = (790, 1050, 130); S18_BUB = (782, 838, 350)   # face close (lead): r 228; the bubble rests by the phone
 S18_L = (.2, .85, .5); S18_RD = (.6, .8, 0)
 def _s18_build(blink=None, part="all"):
     lens = SH.cam("FACE_GLOW")
@@ -497,6 +528,11 @@ def _s18_build(blink=None, part="all"):
     # everything above the face's middle falls into the dark (lit only from below)
     up = np.clip((hy + r * .1 - np.arange(H, dtype=np.float32)[:, None]) / (r * 1.6), 0, 1) * np.ones((1, W), np.float32)
     fig.rgb[:] = fig.rgb * (1 - .55 * up[..., None])
+    # lit ONLY by the phone (lead): the face and hood darken with distance from the phone (low right), cool in the far side
+    xx_ = np.arange(W, dtype=np.float32)[None, :]; yy0 = np.arange(H, dtype=np.float32)[:, None]
+    dph = np.sqrt((xx_ - px) ** 2 + (yy0 - (py - pw)) ** 2) / (r * 3.0)
+    ks = (.5 * np.clip(dph - .45, 0, 1))[..., None] * (yy0 < 1020)[..., None]
+    fig.rgb[:] = fig.rgb * (1 - ks) + fig.a[..., None] * ks * np.float32([.05, .07, .13])
     # and the jacket falls off into the night away from the phone: dark under y 1200 (the band under the red OKAY stays < 40)
     yy_ = np.arange(H, dtype=np.float32)[:, None]
     dn = np.clip((yy_ - 1020) / 260.0, 0, 1) * np.ones((1, W), np.float32)
@@ -549,20 +585,23 @@ def six_at(fig, S, lens, kind, P, yaw, L, rd, sid, sp=None, dy=0, **kw):
 # 5 BOOTH_EYE: across the candle at seated eye height: Max big in the middle of the booth mid-story, arms wide, laughing; three of the
 # six overlapping on each side, laughing; the table and candle in front (the front layer)
 # ============================================================================================================================
-S5_HEAD = (0.0, 1.03, 2.55); S5_LENS = dict(xy=(540, 700), r=160, yaw=0, pitch=-6, f=1300.0)
+S5_HEAD = (0.0, 1.03, 2.55); S5_LENS = dict(xy=(540, 760), r=150, yaw=0, pitch=-6, f=1300.0)
 S5_L = (-.25, -.45, .85); S5_RD = (.8, -.5, 0)
-S5_SIX = (("gym", (-1.0, 1.08, 2.66), 22), ("selfie", (-.68, 1.0, 2.6), 18), ("suit", (-.38, 1.04, 2.68), 14),
-          ("beats", (1.0, 1.06, 2.66), -22), ("gamer", (.68, .99, 2.6), -18), ("boba", (.38, 1.03, 2.68), -14))
+# lead: the table at most the bottom quarter (a lower table pulled toward the lens: far edge y ~1468), the heroes chest-up, all six faces
+# in the frame (the outer two cut by the edges). The six are placed in screen space in two overlapping rows: back row first.
+S5_TABLE = dict(table_y=.5, table_z=(1.7, 2.15))
+S5_SIX = (("gym", (70, 600, 112), 24), ("suit", (290, 545, 104), 16), ("boba", (790, 545, 104), -16), ("beats", (1010, 600, 112), -24),
+          ("selfie", (185, 725, 128), 20), ("gamer", (895, 725, 128), -20))
 def _s5_build(blink=None):
     lens = LENS(BI, S5_HEAD, S5_LENS)
-    back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S5_HEAD), k=.9, table_tag="front")
+    back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S5_HEAD), k=.9, table_tag="front", **S5_TABLE)
     fig = Plane(); fig.ink_k = 1.05
-    for kind, P, yaw in sorted(S5_SIX, key=lambda t: -abs(t[1][0])):
-        six_at(fig, BI, lens, kind, P, yaw, S5_L, S5_RD, 5, pose="hold")      # hands on the table edge, behind the cloth
+    for kind, (x, y, r), yaw in S5_SIX:
+        SIXF(kind, fig, x, y, r, yaw, -4, spec(**LAUGH), S5_L, S5_RD, 5, pose="hold", bottom=CU(y, r))
     hx, hy = S5_LENS["xy"]; r = S5_LENS["r"]
     sp = spec(eyes="closed" if blink else "happy", mouth="talk", brows="up", look=(.2, 0))
     MAXF(fig, hx, hy, r, -12, -2, sp, S5_L, S5_RD, 5, pose="wide", bottom=CU(hy, r))
-    x, y = lens.pt(BI.CANDLE); Lp["glow"].append((x, y, 220, (1.0, .8, .5), .45))
+    x, y = lens.pt(BI.candle_at(**S5_TABLE)); Lp["glow"].append((x, y, 220, (1.0, .8, .5), .45))
     return finish_planes(back, [fig], Lp, front)
 
 register(5, _s5_build, [("a", {}), ("a_k", dict(blink=True))], pick=blink_pick("max"), median=40, drift=(.25, 0.0))
@@ -574,11 +613,13 @@ register(5, _s5_build, [("a", {}), ("a_k", dict(blink=True))], pick=blink_pick("
 # and on that same frame all six snap into their dodges (GYM drinks eyes on the ceiling, SELFIE turns for a food selfie, SUIT a hand
 # to his earbud, BOBA slurps eyes shut, GAMER bends over her console, BEATS pulls her headphones on). Max keeps beaming.
 # ============================================================================================================================
-S6_HEAD = (0.0, 1.03, 2.55); S6_LENS = dict(xy=(540, 620), r=150, yaw=0, pitch=-34, f=1250.0)
+S6_HEAD = (0.0, 1.03, 2.55); S6_LENS = dict(xy=(540, 700), r=145, yaw=0, pitch=-18, f=1250.0)
 S6_L = (-.2, -.6, .75); S6_RD = (.8, -.5, 0)
-S6_SIX = (("gym", (-.95, 1.06, 2.64), 24), ("selfie", (-.64, 1.0, 2.58), 18), ("suit", (-.34, 1.03, 2.66), 12),
-          ("beats", (.95, 1.04, 2.64), -24), ("gamer", (.64, .99, 2.58), -18), ("boba", (.34, 1.02, 2.66), -12))
-S6_FOLD = (0.0, .63, 2.25)
+# lead: the table at most the bottom quarter (far edge y ~1464), the heroes chest-up, all six faces in, all six dodge on 562
+S6_TABLE = dict(table_y=.45, table_z=(1.65, 2.1))
+S6_SIX = (("gym", (75, 575, 106), 24), ("suit", (295, 520, 100), 14), ("boba", (785, 520, 100), -14), ("beats", (1005, 575, 106), -24),
+          ("selfie", (180, 715, 124), 20), ("gamer", (900, 715, 124), -20))
+S6_FOLD = (-.24, .46, 1.95)     # the folder lands on the table below the band (its top at y ~1500)
 def _s6_dodge(kind, fig, x, y, r, yaw, sid):
     L, rd = S6_L, S6_RD; cu = CU(y, r)
     if kind == "gym":
@@ -588,7 +629,8 @@ def _s6_dodge(kind, fig, x, y, r, yaw, sid):
         return SIXF(kind, fig, x, y, r, -60, 0, spec(eyes="open", mouth="smirk", look=(-.6, -.2)), L, rd, sid, pose="phone",
                     holds=(FC.prop_hold("ringlight_phone", 0, -r * .3, r * .55), None), bottom=cu)
     if kind == "suit":
-        return SIXF(kind, fig, x, y, r, yaw + 30, -4, spec(eyes="open", look=(.8, 0), mouth="talk", brows="raised"), L, rd, sid, pose="phone_ear", bottom=cu)
+        return SIXF(kind, fig, x, y - r * .45, r, yaw + 30, -4, spec(eyes="open", look=(.8, 0), mouth="talk", brows="raised"), L, rd, sid, pose="phone_ear",
+                    bottom=CU(y - r * .45, r))
     if kind == "boba":
         return SIXF(kind, fig, x, y, r, yaw, -6, spec(eyes="closed", mouth="o", brows="calm"), L, rd, sid, pose="mug",
                     holds=(FC.prop_hold("boba", 0, -r * .4, r * .7), None), bottom=cu)
@@ -603,17 +645,16 @@ def _s6_dodge(kind, fig, x, y, r, yaw, sid):
 
 def _s6_build(blink=None, dodge=False, folder="none"):
     lens = LENS(BI, S6_HEAD, S6_LENS)
-    back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S6_HEAD), k=.8, table_tag="front")
+    back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S6_HEAD), k=.8, table_tag="front", **S6_TABLE)
     fig = Plane(); fig.ink_k = 1.05
-    for kind, P, yaw in sorted(S6_SIX, key=lambda t: -abs(t[1][0])):
-        x, y, r = BI.head_at(lens, P)
+    for kind, (x, y, r), yaw in S6_SIX:
         if dodge: _s6_dodge(kind, fig, x, y, r, yaw, 6)
         else: SIXF(kind, fig, x, y, r, yaw, -10, spec(**LAUGH), S6_L, S6_RD, 6, pose="hold", bottom=CU(y, r))
     hx, hy = S6_LENS["xy"]; r = S6_LENS["r"]
     sp = spec(eyes="closed" if blink else "happy", mouth="smile", brows="up")
     card = FC.prop_hold("blank_card", 0, -r * .35, r * .8)
     arms = [dict(sh="near", hand=(hx + r * 1.15, hy + r * .55), hr=r * .3, bend=-.2, front=True, hold=card),
-            dict(sh="far", hand=(hx - r * 1.1, hy + r * 3.3), hr=r * .3, bend=.1, front=False)]
+            dict(sh="far", hand=(hx - r * 1.1, hy + r * 2.95), hr=r * .3, bend=.1, front=False)]
     MAXF(fig, hx, hy, r, 8, -14, sp, S6_L, S6_RD, 6, arms=arms, bottom=CU(hy, r))
     fp = Plane()
     fx, fy = lens.pt(S6_FOLD); fs = lens.rad(S6_FOLD, .16) * 1.2
@@ -622,10 +663,10 @@ def _s6_build(blink=None, dodge=False, folder="none"):
     elif folder == "hand":     # the waiter's dark sleeve (a sprite job: only its own keys)
         del _KEYS[:]     # the folder rides in from the top edge in his ball hand (moved per frame)
         hx2, hy2 = fx + fs * .2, fy - fs * .1
-        FC.sleeve(fp, (fx + fs * .25, -420), (hx2, hy2 - fs * .3), S6_L, S6_RD, fs * .22, w=fs * .3, bend=0.02, col="#2a2a34", shade="#14141c",
+        FC.sleeve(fp, (fx + 1250, fy - 260), (hx2, hy2 - fs * .3), S6_L, S6_RD, fs * .22, w=fs * .3, bend=0.02, col="#2a2a34", shade="#14141c",
                   hold=lambda p_, h_: FC.bill_folder(p_, fx, fy, fs, ang=-6, L=S6_L, rd=S6_RD))
     _log("box", fx - fs * .6, fy - fs * .5, fx + fs * .6, fy + fs * .5)
-    x, y = lens.pt(BI.CANDLE); Lp["glow"].append((x, y, 200, (1.0, .8, .5), .4))
+    x, y = lens.pt(BI.candle_at(**S6_TABLE)); Lp["glow"].append((x, y, 200, (1.0, .8, .5), .4))
     return finish_planes(back, [fig, fp], Lp, front)
 
 S6_UP = -520    # the folder sprite's start offset (above the top edge) and its hover before the drop
@@ -634,8 +675,10 @@ def _s6_draw(c, f, st, S, name):
     fl = swap_frame(st, "folder", "landed", 562)
     if f < fl:
         lo = chan(st, "folder", "lower", f); dr = chan(st, "folder", "drop", f)
-        dy = S6_UP * (1 - lo) - 70 * (1 - dr) * (1 if lo >= 1 else 0)
-        if lo > 0: B.put(c, S["hand"], dy=dy)
+        # the waiter's arm slides the folder in from the right edge at table height, lifts it a touch and drops it on 562 (lead: the six
+        # must read, and the folder never crosses the caption band: a sleeve from the top crossed their faces and the band)
+        dx = 760 * (1 - lo); dy = -36 * (1 - dr) * (1 if lo >= 1 else 0)
+        if lo > 0: B.put(c, S["hand"], dx=dx, dy=dy)
 
 def _s6_pick(st, f):
     d = f >= swap_frame(st, "six", "dodge_all", 562)
@@ -930,7 +973,7 @@ def _s10_build(heave=False, regrip=False, blink=None):
     hx, hy = cm["xy"]; r = cm["r"]
     if heave: hy -= 4
     # the sofa's centre line from his near shoulder up the stair to the top edge; half width .62 r
-    P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([900.0, -200.0])
+    P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([1060.0, -200.0])
     dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]]) * r * .95
     lo = P0 - nv - dv * r * .5          # the underside near him (his hands push up on it)
     h1 = tuple(lo + dv * r * .15 - nv * .05); h2 = tuple(lo + dv * r * .95 - nv * .05)
@@ -1103,7 +1146,7 @@ def _s21_build(turn=False, tap=False, blink=None, part="all"):
         x_ = corners[0][0] + 40 + i * (corners[1][0] - corners[0][0] - 80) / 8.0; y_ = corners[0][1] + 60 + 18 * math.sin(i * 1.3)
         ref.add(ellipse(x_, y_, 9, 9), "#ffe8b0", alpha=.9, blur=4)
     ref.rgb[:] = ref.rgb * np.float32([.86, .86, .94]) + np.float32([.03, .03, .05])
-    hx2, hy2, r2 = (corners[0][0] + corners[1][0]) / 2 + 10, corners[0][1] + 330, 120
+    hx2, hy2, r2 = (corners[0][0] + corners[1][0]) / 2 + 10, corners[0][1] + 280, 120   # (her reflected phone hand stays above the band)
     sp2 = spec(eyes="half", lid=.93 if blink else .3, mouth="purse" if turn else "flat", brows="raised" if turn else "calm", look=(.3, -.1) if turn else (.6, .8))
     SIXF("selfie", ref, hx2, hy2, r2, -25, -4, sp2, S21_L, S21_RD, 21, pose="phone", holds=(FC.prop_hold("ringlight_phone", 0, -r2 * .3, r2 * .55), None), bottom=CU(hy2, r2))
     ref.multiply(box_(0, 0, W, H), (.82, .84, .9))
@@ -1263,8 +1306,16 @@ def _install_stubs():
     for _k, _v in _stub("B").items():
         if int(_k) not in SHOTS: SHOTS[int(_k)] = _v
 
+# ---- flat gate and blacks on the rendered parts (2026-12-12, B takeover): near-black areas of one tone (13's night after the lobby
+# goes dark 38%, 16's roof 17%, 21's mirror frame 11%, 23's panels 5%, 14's jeans 6%, 15's doorway 4.3%) get the soft dark paint;
+# 42's darkest 2% sat at 14-18 with an olive tint: a per-channel black point brings it to neutral
+for _sid in (13, 14, 15, 16, 21, 23): SPEC[_sid]["dark_paint"] = 9
+SPEC[42]["levels"] = (9, 12, 5)
+SPEC[16]["dark_paint"] = (9, 110, 590, 16)
+
 _install_stubs()
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "still":
         still(sys.argv[2], [int(x) for x in sys.argv[3:]])
     if OVERRIDES: print("timing overrides (sid, actor, target, beats f, used f):", OVERRIDES)
+
