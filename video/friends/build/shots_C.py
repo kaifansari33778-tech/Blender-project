@@ -81,6 +81,10 @@ def tag(c, st, f):
     for ov in st["shot"].get("overlays", []) or []:
         if ov.get("kind") == "source_tag": U.tag(c, st, f, ov["id"])
 
+def LEGS(pose, hy, r, ground=None):
+    """critic FIN-03: no chin-to-frame-bottom tubes - the cast's own hem and legs (stand | walk | sit), feet on the ground at hy + 6.6 r"""
+    return dict(legs=pose, ground=ground if ground is not None else hy + 6.6 * r)
+
 def SP(**kw):
     return HS(**kw)
 
@@ -208,7 +212,7 @@ def s27_build(arrive=False, blink=False, look=None):
         else: sp = SP(eyes="closed" if blink else "half", lid=.5, brows="sad", mouth="flat", look=(.1, .7))
         hy = m["hy"] - (6 if look else 0)
         return C.person("max", p, s, m["hx"], hy, m["r"], yaw=m["yaw"] + (14 if look else 0), pitch=-4 if look else 10, spec=sp, look="worn", hood=True,
-                        snow=.3, bottom=U.chest_up(hy, m["r"]),
+                        snow=.3, **LEGS("sit", hy, m["r"]),
                         arms=[arm((m["hx"] + 40, hy + 2.55 * m["r"]), .3 * m["r"], sh="near", bend=.25, hold=phone_lap(m["r"], s["fig_L"], (1, -.3))),
                               arm((m["hx"] - 70, hy + 2.65 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
     pm, am = fig(mx); figs = [pm]
@@ -218,7 +222,7 @@ def s27_build(arrive=False, blink=False, look=None):
         t = T27
         def th(p):
             sp = SP(eyes="open", lid=.2, brows="calm", mouth="smile", look=(-.6, .1))
-            return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, winter=True, snow=.6, bottom=U.chest_up(t["hy"], t["r"]),
+            return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, winter=True, snow=.6, **LEGS("stand", t["hy"], t["r"]),
                             arms=[arm((t["hx"] - 1.25 * t["r"], t["hy"] + 2.0 * t["r"]), .3 * t["r"], sh="near", bend=.2, hold=bag("bread", 250, s["fig_L"], (1, -.3))),
                                   arm((t["hx"] + 1.3 * t["r"], t["hy"] + 2.05 * t["r"]), .3 * t["r"], sh="far", bend=-.2, hold=bag("oranges", 240, s["fig_L"], (1, -.3)))])
         pt, at = fig(th); figs.append(pt); layers.append(pt)
@@ -249,7 +253,7 @@ def s28_build(set_=False, blink=False):
     def mx(p):
         sp = SP(eyes="closed" if blink else "open", lid=.2, brows="up", mouth="flat", look=(.7, 0))
         return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=-4, spec=sp, look="worn", hood=False, snow=.2,
-                        bottom=U.chest_up(m["hy"], m["r"]),
+                        **LEGS("sit", m["hy"], m["r"]),
                         arms=[arm((m["hx"] + 60, m["hy"] + 2.9 * m["r"]), .3 * m["r"], sh="near", bend=.25), arm((m["hx"] - 60, m["hy"] + 2.95 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
     bags = Plane()
     if set_:
@@ -259,7 +263,7 @@ def s28_build(set_=False, blink=False):
         if set_: hands = [arm((585, 1040), .3 * t["r"], sh="near", bend=.25), arm((t["hx"] + 1.2 * t["r"], t["hy"] + 3.0 * t["r"]), .3 * t["r"], sh="far", bend=-.2)]
         else: hands = [arm((560, 930), .3 * t["r"], sh="near", bend=.3, hold=bag("bread", 230, s["fig_L"], (1, -.3))),
                        arm((t["hx"] + .3 * t["r"], t["hy"] + 2.0 * t["r"]), .3 * t["r"], sh="far", bend=-.25, hold=bag("oranges", 220, s["fig_L"], (1, -.3)))]
-        return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=6, spec=sp, winter=True, snow=.5, bottom=U.chest_up(t["hy"], t["r"]), arms=hands)
+        return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=6, spec=sp, winter=True, snow=.5, **LEGS("sit", t["hy"], t["r"]), arms=hands)
     pm, am = fig(mx); pt, at = fig(th)
     return build(layers_of(s["back"], pm, bags, pt, s["front"]), s["L"], figs=[pm, pt, bags], shade=night_band(.5),
                  lift=[(1880, 1990, (.12, .14, .2), .5), (-60, 40, (.12, .14, .2), .4)])
@@ -290,7 +294,7 @@ def s29_build(step="reach", blink=False):
         def keyhold(p_, h):
             if step in ("away", "closed"): FC.key_loop(p_, h[0] + 10, h[1] - 22, 170, ang=-12, L=L, rd=rd)
         return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=24, spec=sp, look="worn", hood=False, snow=.15,
-                        bottom=U.chest_up(m["hy"], m["r"]),
+                        **LEGS("sit", m["hy"], m["r"]),
                         arms=[arm(PALM, .34 * m["r"], sh="near", bend=.3, hold=keyhold), arm((m["hx"] - 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
     pm, am = fig(mx); figs = [pm]; layers = [s["back"], pm]
     key = Plane()
@@ -347,7 +351,7 @@ def s44_build(step="look", blink=False):
         else:
             near = arm((m["hx"] + 90, m["hy"] + 2.9 * m["r"]), .3 * m["r"], sh="near", bend=.25)
         return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=0, spec=sp, look="worn", hood=False, snow=.15,
-                        bottom=U.chest_up(m["hy"], m["r"]), arms=[near, arm((m["hx"] - 1.25 * m["r"], m["hy"] + 3.0 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
+                        **LEGS("sit", m["hy"], m["r"]), arms=[near, arm((m["hx"] - 1.25 * m["r"], m["hy"] + 3.0 * m["r"]), .3 * m["r"], sh="far", bend=-.2)])
     bags = Plane(); FC.grocery_bag(bags, 975, 1250, 230, L=L, rd=rd, kind="oranges")
     def th(p):
         sp = SP(eyes="closed" if blink and step != "pass_" else "open", lid=.2, brows="calm", mouth="smile", look=(-.7, .2))
@@ -355,7 +359,7 @@ def s44_build(step="look", blink=False):
             near = arm((585, 990), .3 * t["r"], sh="near", bend=.3, hold=lambda p_, h_: C.orange(p_, h_[0] - 10, h_[1] - 34, 36, L, rd))
         else:
             near = arm((t["hx"] - 90, t["hy"] + 2.9 * t["r"]), .3 * t["r"], sh="near", bend=.25)
-        return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, winter=True, snow=.5, bottom=U.chest_up(t["hy"], t["r"]),
+        return C.person("theo", p, s, t["hx"], t["hy"], t["r"], yaw=t["yaw"], pitch=0, spec=sp, winter=True, snow=.5, **LEGS("sit", t["hy"], t["r"]),
                         arms=[near, arm((t["hx"] + 1.25 * t["r"], t["hy"] + 3.0 * t["r"]), .3 * t["r"], sh="far", bend=-.2)])
     pm, am = fig(mx); pt, at = fig(th)
     return build(layers_of(s["back"], bags, pt, pm, s["front"]), s["L"], figs=[pm, pt, bags], shade=night_band(.78, .9),
@@ -408,7 +412,7 @@ def mouth_of(hx, hy, r, yaw):
 
 SIX_COL = dict(gym="#28b8c8", selfie="#e8d040", suit="#3c6ee0", boba="#f08ab8", gamer="#9a6ad8", beats="#f09a3a")
 
-def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=None, yaw=22, hats=True, front_lit=None, blow_k=2.1):
+def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=None, yaw=22, hats=True, front_lit=None, blow_k=2.1, blow_ang=None, hang=None):
     """THE SIX at the window: lay = [(kind, hx, hy, r)] back to front; blow = blower unroll 0..1 (None: no blowers); droop = {kind: 0..1};
     popper None | 'ready' | 'popped' (SELFIE's far hand); boba_hat: the hat slid down over BOBA's glasses; clip = (x0, y0, x1, y1) the window"""
     L, out = (front_lit or s["fig_L"]), []
@@ -432,7 +436,11 @@ def six_planes(s, lay, blow=0.0, droop=None, popper=None, boba_hat=False, clip=N
             FC.party_hat(p, hx + r * .05, hy + r * .55, r * .9, yaw=yaw, col=SIX_COL["boba"], L=L, rd=rd, tilt=-14)
         if blow is not None and blow > 0:
             mx_, my_ = mouth_of(hx, hy, r, yaw)
-            FC.blower(p, mx_, my_, r * blow_k, ang=-6, unroll=blow, col=SIX_COL[kind], L=L, rd=rd, droop=droop.get(kind, 0.0))
+            if blow_ang is not None and droop.get(kind, 0.0) > 0:          # 41: the drooped drawing - hanging limp from the mouth, down the chest
+                FC.blower(p, mx_, my_, r * blow_k * .75, ang=hang[kind], unroll=.95, col=SIX_COL[kind], L=L, rd=rd, droop=1.0)
+            else:
+                FC.blower(p, mx_, my_, r * blow_k, ang=(blow_ang or {}).get(kind, -6), unroll=blow, col=SIX_COL[kind], L=L, rd=rd,
+                          droop=droop.get(kind, 0.0))
         if clip is not None:
             x0, y0, x1, y1 = clip
             clip_y(p, y0, y1)
@@ -687,14 +695,14 @@ def s35_build(blink=False, part="full"):
         sp = SP(eyes="closed" if blink else "open", lid=.1, brows="calm", mouth="smile", look=(.2, -.1))
         ring = lambda p_, h: FC.key_loop(p_, h[0] + 4, h[1] + 18, 150, ang=6, L=L, rd=rd)
         return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=-10, spec=sp, look="feet",
-                        bottom=U.chest_up(m["hy"], m["r"]),
+                        **LEGS("walk", m["hy"], m["r"]),
                         arms=[arm((770, 1010), .3 * m["r"], sh="near", bend=.25, hold=ring), arm((255, 1060), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
     return build(layers_of(s["back"], s["front"], pm), s["L"], figs=[pm], cut=pm.a.copy(), lift=summer_lift(),
                  shade=(1250, 1480, (.66, .6, .66), .35, .25))
 
 B35 = CU.ShotBake("s35", {"bg": lambda: s35_build(part="bg"), "max": lambda: s35_build(), "max_bl": lambda: s35_build(True),
-                          "ref": lambda: dict(s35_build(), cut=None)}, ref="ref", fixed=(.03, 1.15))
+                          "ref": lambda: dict(s35_build(), cut=None)}, ref="ref", fixed=(.055, 1.15))
 
 def shot35(c, f, st):
     t = (f - st["f0"]) / float(st["f1"] - st["f0"])
@@ -718,7 +726,7 @@ def s36_build(step="shut", blink=False):
     def mx(p):
         warm = o > .3
         sp = SP(eyes="closed" if blink else ("happy" if warm else "open"), lid=.1, brows="up" if warm else "calm", mouth="smile", look=(-.6, .7))
-        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=12, spec=sp, look="feet", bottom=U.chest_up(m["hy"], m["r"]),
+        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=12, spec=sp, look="feet", **LEGS("stand", m["hy"], m["r"]),
                         arms=[arm((lx + 30, ly + 30), .3 * m["r"], sh="near", bend=.35), arm((m["hx"] + 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
     key = Plane()                                                             # the key in the lock, the ring and THE SPARE on its rope loop
@@ -782,7 +790,7 @@ M38 = dict(hx=820, hy=640, r=150)
 PH38 = (250, 950); BOWL38 = (520, 950)
 LAY39 = [("gym", 140, 560, 86), ("suit", 350, 545, 86), ("gamer", 560, 560, 86), ("selfie", 225, 770, 92), ("boba", 435, 760, 92), ("beats", 630, 770, 92)]
 FRONT39 = (-.15, -.3, .94)                    # the six front-lit (a fill from the room), not dark against the sun
-M39 = dict(hx=965, hy=830, r=118)
+M39 = dict(hx=880, hy=830, r=118)                     # critic FIN-12: his whole face inside x 60-1020
 WIN38 = (60, 150, 720, 902)
 
 def k_max(s, look="mug", blink=False, m=None):
@@ -794,7 +802,7 @@ def k_max(s, look="mug", blink=False, m=None):
     if blink: sp["eyes"] = "closed"
     def mx(p):
         mug = lambda p_, h: FC.mug(p_, h[0] - 10, h[1] - 30, 80, L=L, rd=rd, steam=True)
-        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=yaw, pitch=4, spec=sp, look="feet", bottom=U.chest_up(m["hy"], m["r"]),
+        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=yaw, pitch=4, spec=sp, look="feet", **LEGS("stand", m["hy"], m["r"]),
                         arms=[arm((m["hx"] - 120, m["hy"] + 2.25 * m["r"]), .3 * m["r"], sh="near", bend=.35, hold=mug),
                               arm((m["hx"] + 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
@@ -861,7 +869,7 @@ def s39_build(part="six", step="grin"):
 for _st in ("grin", "half", "out", "pop"): _b38["six_" + _st] = (lambda st_=_st: s39_build("six", st_))
 _b38["ref39"] = lambda: s39_build("ref")
 _b38["max39"] = lambda: s39_build("max39"); _b38["max39_bl"] = lambda: s39_build("max39_bl")
-B38 = CU.ShotBake("s38", _b38, ref="ref", fixed=(.03, 1.12))
+B38 = CU.ShotBake("s38", _b38, ref="ref", fixed=(.055, 1.12))
 
 def settle(f, f_swap, k0, f_end):
     if f < f_swap or f >= f_end: return 1.0
@@ -948,22 +956,25 @@ def shot40(c, f, st):
 F41_DROOP = 3867; F41_STEP = 3                         # a 3 f ripple left to right: 3867 .. 3882 (BOBA's hat on 'Theo')
 F41_BLINK = (3905,)
 M41 = dict(hx=520, hy=650, r=150, yaw=20)
-LAY41 = [("gym", 105, 690, 62), ("selfie", 240, 720, 62), ("suit", 370, 680, 58), ("boba", 690, 680, 58), ("gamer", 830, 720, 62), ("beats", 970, 690, 62)]
+LAY41 = [("gym", 80, 700, 62), ("selfie", 192, 712, 62), ("suit", 302, 700, 60), ("boba", 808, 712, 60), ("gamer", 912, 700, 62), ("beats", 1012, 712, 60)]
+BANG41 = {k: -90 for k, *_ in LAY41}                   # blowers straight UP: nothing above them, clear of every head
+HANG41 = dict(gym=62, selfie=62, suit=118, boba=62, gamer=118, beats=118)   # drooped: hanging limp down and out over the chests, away from Max
 
 def s41_build(part="bg", n=0, blink=False):
     s = set_of(C.kitchen, "TURN_WALK")
     L = s["fig_L"]; m = M41; rd = (1, -.3)
     order = [k for k, *_ in LAY41]
     droop = {k: (1.0 if i < n else 0.0) for i, k in enumerate(order)}
-    six = six_planes(s, LAY41, blow=1.0, droop=droop, popper="popped", clip=s["win"], boba_hat=n >= 6, yaw=14)
-    soft = [(p, dict(blur=3.0)) for p in six]
+    six = six_planes(s, LAY41, blow=1.0, droop=droop, popper="popped", clip=s["win"], boba_hat=n >= 6, yaw=14, front_lit=(0, -.2, .98), blow_k=3.9,
+                     blow_ang=BANG41, hang=HANG41)
+    soft = [(p, {}) for p in six]                  # sharp (critic: the droop must read at 270x480)
     base = layers_of(s["back"], *soft, s["wall"])
     if part == "bg": return build(base, s["L"], lift=summer_lift(), shade=(1250, 1480, (.5, .48, .58), .62, .35))
     def mx(p):
         sp = SP(eyes="closed" if blink else "happy", lid=.35, brows="calm", mouth="smile", look=(.1, 0))
         ph = lambda p_, h: FC.phone(p_, h[0] - 6, h[1] - 10, 58, ang=-14, L=L, rd=rd, face="down")
-        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=0, spec=sp, look="feet", bottom=U.chest_up(m["hy"], m["r"]),
-                        arms=[arm((m["hx"] + .98 * m["r"], m["hy"] + .2 * m["r"]), .3 * m["r"], sh="near", bend=.6, hold=ph),
+        return C.person("max", p, s, m["hx"], m["hy"], m["r"], yaw=m["yaw"], pitch=0, spec=sp, look="feet", **LEGS("walk", m["hy"], m["r"]),
+                        arms=[arm((m["hx"] + .98 * m["r"], m["hy"] + .2 * m["r"]), .3 * m["r"], sh="near", bend=.15, hold=ph),
                               arm((m["hx"] - 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
     return build(base + layers_of(pm), s["L"], figs=[pm], cut=pm.a.copy() if part == "max" else None, lift=summer_lift(),

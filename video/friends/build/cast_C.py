@@ -638,6 +638,7 @@ def steps(seed=35):
     for (a, b, c_, d) in ((590, 340, 850, 700), (590, 740, 850, 1110)):
         fac.multiply(rect(a, b, c_, d), (.7, .74, .8), alpha=.6); fac.ink(rect(a, b, c_, d), 5, INK)
     fac.ink(dr, 8, INK)
+    fac.flat(rect(872, 300, 892, 1150), "#0c0b0b"); fac.flat(rect(560, 1130, 880, 1150), "#0c0b0b")      # the door's gaps
     form(fac, ellipse(840, 760, 14, 14), "#d8b060", shade="#7a5a20", light=(-.3, -.5, .8), core=.1, ink=5, ink_col=INK)
     # the potted plant at the left of the door
     form(fac, poly([(360, 1150), (520, 1150), (500, 980), (380, 980)]), "#c0703a", shade="#6a3a1a", light=(.4, -.4, .8), core=.05, ink=8, ink_col=INK)
@@ -649,6 +650,7 @@ def steps(seed=35):
         form(st, rect(-60, y, 1140, y + tr), "#e8d0a8", shade="#a88a68", light=(0, -.9, .4), core=None, grad=.5, rim="#fff0c8", rim_dir=(0, -1, 0), rim_px=5, ink=8, ink_col=INK)
         rs = rect(-60, y + tr, 1140, y + tr + rh); form(st, rs, "#b89878", shade="#7a6048", light=(0, -.2, .95), core=None, grad=.5, ink=8, ink_col=INK)
         tex(st, fullm(rs), amp=.14, scale=30, seed=seed + 10 + i)
+        st.flat(rect(-60, y + tr, 1140, y + tr + 16), "#0c0b0b")                       # the shadow under each nosing
         y += tr + rh; i += 1
     st.multiply(rect(-60, 1200, 1140, 1990), (.66, .64, .74), alpha=.45, blur=40)
     L = light_dict(glow=[(SUMMER_SUN[0], SUMMER_SUN[1], 820, "#ffd890", .5, 1.5), (SUMMER_SUN[0], SUMMER_SUN[1], 240, "#fff4d0", .55, 2.0)],
@@ -667,6 +669,10 @@ def door(open_=False, seed=36):
     tree_far(bg, 980, 520, 170, seed=seed + 1)
     ps = rect(440, 700, 1140, 1990); pm = plaster(bg, ps, mix(PAL["summer_wall"], "#a08060", .1), seed=seed + 2)
     bg.multiply(rect(440, 1200, 1140, 1990), (.66, .64, .74), alpha=.5, blur=40)
+    pf = rect(440, 1420, 1140, 1990); pfm = fullm(pf)
+    bg.flat(pf, "#b89a78"); tex(bg, pfm, amp=.14, scale=30, seed=seed + 8)
+    for k in range(9): bg.stroke([(440, 1440 + k * 64), (1140, 1440 + k * 64)], 3, 3, "#7a6048", alpha=.6, clip=pfm, taper=(0, 0))
+    bg.multiply(pf, (.66, .62, .66), alpha=.45, blur=30)
     form(bg, rect(440, 680, 1140, 720), "#f0e0c0", shade="#a89070", light=(0, -.8, .6), core=None, rim="#fff0c8", rim_dir=(0, -1, 0), rim_px=4, ink=7, ink_col=INK)
     # the door frame (jamb) and the door
     jamb = poly([(470, -60), (560, -60), (560, 1990), (470, 1990)])
@@ -708,10 +714,13 @@ KCAMS = {
     "TURN_WALK": ((40, 120, 1040, 880), 880, None, 3.6, (300, 280)),
 }
 
+KFLOOR = dict(KITCHEN_WIDE=1555, TURN_WALK=1535)          # the floor line where the cast now stands on its own feet (critic FIN-03)
+
 def kitchen(cam="KITCHEN_WIDE", seed=38):
     """returns outside (sky, tree, far roofs: behind the six), wall (the wall with the window hole, frame, sill, tiles, back counter),
     counter (the near counter for 37/38/39), L for the cam. The six pop up between outside and wall."""
     (x0, y0, x1, y1), sill, ctop, bl, sun = KCAMS[cam]
+    fy = KFLOOR.get(cam, 1990)
     out, wall, cnt = Plane(), Plane(), Plane()
     summer_sky(out, (x0 - 40, y0 - 40, x1 + 40, y1 + 40), sun, seed=seed)
     building_row(out, y1 + 20, (y1 - 160, y1 - 60), "#d8b890", "#fff0d0", seed=seed + 1, win_p=.1, x_range=(x0 - 40, x1 + 40))
@@ -726,7 +735,7 @@ def kitchen(cam="KITCHEN_WIDE", seed=38):
     # the tiles below the window and the back counter (37: the coffee machine on it)
     ty0 = sill + 34
     if ty0 < 1990:
-        ts = rect(-60, ty0, 1140, 1990); tm = fullm(ts)
+        ts = rect(-60, ty0, 1140, fy); tm = fullm(ts)
         wall.flat(ts, PAL["kitchen_tile"])
         for yy in range(int(ty0), 1990, 54): wall.stroke([(-60, yy), (1140, yy)], 3, 3, "#b8a888", alpha=.6, clip=tm, taper=(0, 0))
         for yy in range(int(ty0), 1990, 54):
@@ -742,11 +751,20 @@ def kitchen(cam="KITCHEN_WIDE", seed=38):
         top = poly([(-60, ctop), (cx1, ctop), (cx1, ctop + 80), (-60, ctop + 80)])
         form(cnt, top, "#d8c4a0", shade="#8a7050", light=(0, -.9, .4), core=None, grad=.5, rim="#fff0c8", rim_dir=(0, -1, 0), rim_px=6, ink=9, ink_col=INK)
         tex(cnt, fullm(top), amp=.1, scale=50, seed=seed + 5)
-        fs = rect(-60, ctop + 80, cx1, 1990); fm = fullm(fs)
+        fs = rect(-60, ctop + 80, cx1, fy); fm = fullm(fs)
         wood(cnt, fs, "#7a8a6a", seed=seed + 6, vertical=True, n=50)
         for xx in range(140, int(cx1), 330): cnt.stroke([(xx, ctop + 90), (xx, 1990)], 5, 5, "#3a4434", alpha=.7, clip=fm, taper=(0, 0))
         cnt.multiply(fs, (.5, .52, .58), alpha=.65, blur=20)
         cnt.ink(fs, 8, INK)
+        cnt.flat(rect(-60, ctop + 80, cx1, ctop + 132), "#0b0a0b")                   # the shadow under the counter's lip (real darks above the band)
+    if fy < 1990:                                              # the floor: warm oak boards in perspective, a skirting line
+        fl = rect(-60, fy, 1140, 1990); flm = fullm(fl)
+        wood(wall, fl, "#a87a50", seed=seed + 7, n=40, amp=.12)
+        for k in range(-8, 14): wall.stroke([(540 + k * 60, fy), (540 + k * 150, 1990)], 3, 3, "#6a4a30", alpha=.55, clip=flm, taper=(0, 0))
+        wall.multiply(fl, (.62, .58, .62), alpha=.45, blur=30)
+        form(wall, rect(-60, fy - 14, 1140, fy + 4), "#e8dcc8", shade="#a89878", light=(0, -.8, .6), core=None, ink=6, ink_col=INK)
+        if ctop is not None:
+            form(cnt, rect(-60, fy - 30, 660, fy), "#4a5040", shade="#20241c", light=(0, -.6, .8), core=None, ink=6, ink_col=INK)   # the toe-kick
     L = light_dict(glow=[(sun[0], sun[1], 860, "#ffd890", .5, 1.5), (sun[0], sun[1], 260, "#fff4d0", .55, 2.0)],
                    core=[(700, 700, 420, "#ffe0b0", .12)], haze=[(y0, y1, "#ffe8b8", .12)], vig=.14, vig_col=(.08, .06, .05),
                    rays=dict(src=sun, mask=fullm(ws).astype(np.float32), k=.25, length=.5, tint=(1, .88, .62)), bloom=(.8, .3, (1, .88, .62)))
