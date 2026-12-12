@@ -917,7 +917,7 @@ def s40_build(step="polite", blink=False):
                         arms=[arm(hand, .3 * m["r"], sh="near", bend=.35, hold=mug), arm((m["hx"] + 1.35 * m["r"], m["hy"] + 3.0 * m["r"]), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
     soft = [(p, dict(blur=3.5)) for p in six]
-    return build(layers_of(s["back"], *soft, s["wall"], pm), s["L"], figs=[pm], lift=summer_lift(), shade=(1250, 1480, (.62, .56, .62), .4, .3))
+    return build(layers_of(s["back"], *soft, s["wall"], pm), s["L"], figs=[pm], lift=summer_lift(), shade=(1250, 1480, (.5, .48, .58), .62, .35))
 
 B40 = CU.ShotBake("s40", {k: (lambda k=k: s40_build(k)) for k in ("polite", "half", "warm", "lift1", "lift2", "lift3")} |
                   {"polite_bl": lambda: s40_build("polite", True), "lift3_bl": lambda: s40_build("lift3", True)}, ref="warm", fixed=(.03, 1.12))
@@ -943,7 +943,7 @@ def s41_build(part="bg", n=0, blink=False):
     six = six_planes(s, LAY41, blow=1.0, droop=droop, popper="popped", clip=s["win"], boba_hat=n >= 6, yaw=14)
     soft = [(p, dict(blur=3.0)) for p in six]
     base = layers_of(s["back"], *soft, s["wall"])
-    if part == "bg": return build(base, s["L"], lift=summer_lift(), shade=(1250, 1480, (.62, .56, .62), .4, .3))
+    if part == "bg": return build(base, s["L"], lift=summer_lift(), shade=(1250, 1480, (.5, .48, .58), .62, .35))
     def mx(p):
         sp = SP(eyes="closed" if blink else "happy", lid=.35, brows="calm", mouth="smile", look=(.1, 0))
         ph = lambda p_, h: FC.phone(p_, h[0] - 6, h[1] - 10, 58, ang=-14, L=L, rd=rd, face="down")
@@ -952,7 +952,7 @@ def s41_build(part="bg", n=0, blink=False):
                               arm((m["hx"] - 1.3 * m["r"], m["hy"] + 3.1 * m["r"]), .3 * m["r"], sh="far", bend=-.25)])
     pm, _ = fig(mx)
     return build(base + layers_of(pm), s["L"], figs=[pm], cut=pm.a.copy() if part == "max" else None, lift=summer_lift(),
-                 shade=(1250, 1480, (.62, .56, .62), .4, .3))
+                 shade=(1250, 1480, (.5, .48, .58), .62, .35))
 
 B41 = CU.ShotBake("s41", {"bg%d" % n: (lambda n=n: s41_build("bg", n)) for n in range(7)} |
                   {"max": lambda: s41_build("max"), "max_bl": lambda: s41_build("max", blink=True), "ref": lambda: s41_build("ref")},
