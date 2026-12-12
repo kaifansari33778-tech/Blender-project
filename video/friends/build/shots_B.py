@@ -244,11 +244,17 @@ def _run(sid, c, f, st):
     name = sp["pick"](st, f) if "pick" in sp else sp["states"][0][0]
     if sp.get("cam_lock"): st = dict(st, camera=dict(scale=float(sp["cam_lock"]), cx=540, cy=960))
     lv = sp.get("levels")
-    if lv: c.saveLayer(None, _levels_paint(lv))
+    if callable(lv): lv = lv(st, f)
+    if lv and max(lv) > 0: c.saveLayer(None, _levels_paint(lv))
+    else: lv = None
     with cam(c, st):
         if "draw" in sp: sp["draw"](c, f, st, S, name)
         else: put_any(c, S, name)
         if sp.get("live"): sp["live"](c, f, st)
+        if sp.get("bottom_shade"):    # (y0, k): a multiply ramp from y0 to the frame bottom (down to 1-k): no flat tone in a low body
+            y0, k = sp["bottom_shade"]; g = int(255 * (1 - k))
+            sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, H)], [skia.Color(255, 255, 255), skia.Color(g, g, min(255, g + 12))])
+            c.drawRect(skia.Rect(-200, y0, W + 200, H + 200), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kMultiply))
         if sp.get("dark_paint"): c.drawImage(dark_paint(sid, sp["dark_paint"]), 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kScreen))
     if sp.get("screen"): sp["screen"](c, f, st)
     if lv: c.restore()
@@ -1311,7 +1317,18 @@ def _install_stubs():
 # 42's darkest 2% sat at 14-18 with an olive tint: a per-channel black point brings it to neutral
 for _sid in (13, 14, 15, 16, 21, 23): SPEC[_sid]["dark_paint"] = 9
 SPEC[42]["levels"] = (9, 12, 5)
-SPEC[16]["dark_paint"] = (9, 110, 590, 16)
+# second pass on every 6th rendered frame: a stronger paint with a black point under it (the inks stay at ~11) where the near-black
+# fields still read as one tone (9's table front, 11's cupboard, 13's night, 16's panel, 20's floor, 21's black clothes)
+for _sid in (9, 11, 13, 20, 21): SPEC[_sid]["dark_paint"] = 16; SPEC[_sid]["levels"] = (5, 5, 5)
+SPEC[16]["dark_paint"] = (14, 110, 590, 16); SPEC[16]["levels"] = (4, 4, 4)
+def _s15_levels(st, f):
+    """15's lit hall (door ajar, then the hall light fading) left its darkest 2% at 20-23: a black point that fades with the hall light"""
+    u = 0.0 if f < swap_frame(st, "door", "shut", 1387) else light_val(st, "hall_off", f)
+    k = 1.0 - min(1.0, max(0.0, u))
+    return (10 * k, 12 * k, 9 * k)
+SPEC[15]["levels"] = _s15_levels
+SPEC[9]["levels"] = (12, 7, 7)     # (5 for the paint) + the cake candles warm the darkest 2% to red 22
+SPEC[9]["bottom_shade"] = (1250, .42)     # SELFIE's lavender body to the frame bottom was one tone (flat 5%)
 
 _install_stubs()
 if __name__ == "__main__":

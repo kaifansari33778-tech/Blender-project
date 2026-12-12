@@ -174,6 +174,8 @@ LINE_GRIP = ((610, 520), (470, 468), (362, 430), (280, 402), (214, 381), (160, 3
 LIP_R = (640, 588)                 # where the rope comes over the bank lip
 MAXR = (330, 705, 150)             # Max's head on R_CAM (hanging): the hem at the band top, dark jeans through the band
 MAX_HANDS = ((560, 585), (300, 560))
+ROPE_TAIL = ((60, 352), (-40, 346))
+MAX_ANKLE = 1560                   # hanging: the ankles; the trainers' toes about y 1700, the water a hand below them
 DUCK_R = (840, 1188, 250)
 
 def line_head(i):
@@ -197,12 +199,12 @@ def line_hands(i):
     gx, gy = LINE_GRIP[i]; r = LINE_R[i]
     return [(gx + .25 * r, gy - .05 * r, r * .3)]
 
-FRIEND_EXIT = {   # the let-go drawings on R_CAM (shot 4): pose, yaw, spec, extra kwargs
-    "gym": dict(pose="hold", yaw=10, spec=dict(eyes="closed", mouth="smile"), extra=dict(prop=False), hold=("shaker", 1.6)),
-    "selfie": dict(pose="phone", yaw=-10, spec=dict(eyes="happy", mouth="smirk"), extra={}, hold=("ringlight_phone", 1.3)),
-    "suit": dict(pose="phone_ear", yaw=-60, spec=dict(eyes="half", mouth="talk"), extra={}),
-    "boba": dict(pose="hold", yaw=20, spec=dict(eyes="happy", mouth="purse"), extra={}, hold=("boba", 1.2), dy=.9),
-    "gamer": dict(pose="hold", yaw=15, spec=dict(eyes="squint", mouth="grit", look=(0, .8)), extra={}),
+FRIEND_EXIT = {   # the let-go drawings on R_CAM (shot 4): hand OFF the rope, the excuse prop held UP over the lip, the body turned away
+    "gym": dict(pose="cheer", yaw=70, spec=dict(eyes="closed", mouth="smile"), extra=dict(prop=False), hold=("shaker", 1.6)),
+    "selfie": dict(pose="phone", yaw=-95, spec=dict(eyes="happy", mouth="smirk"), extra={}, hold=("ringlight_phone", 1.5)),
+    "suit": dict(pose="phone_ear", yaw=-100, spec=dict(eyes="half", mouth="talk"), extra={}),
+    "boba": dict(pose="phone", yaw=-35, spec=dict(eyes="happy", mouth="purse"), extra={}, hold=("boba", 3.2, .7)),
+    "gamer": dict(pose="phone", yaw=-95, spec=dict(eyes="squint", mouth="grit", look=(0, .8)), extra=dict(prop=False), hold=("console", 3.0, .7)),
     "beats": dict(pose="cheer", yaw=0, spec=dict(eyes="closed", mouth="laugh"), extra=dict(phones_on=True)),
 }
 
@@ -217,7 +219,7 @@ def draw_friend(p, i, kind, state, rd, peak=False, hat=False, slack=False):
         a = FC.friend(kind, p, hx, hy - .4 * r, r, yaw=15, pitch=-8, spec=HSPEC(eyes="happy", mouth="smile"), L=LF, rd=rd, pose="hold", bottom=14.0)
     else:
         d = FRIEND_EXIT[kind]; kw = dict(d["extra"])
-        if "hold" in d: kw["holds"] = (FC.prop_hold(d["hold"][0], 0, -r * .2, r * d["hold"][1] * .5), None)
+        if "hold" in d: kw["holds"] = (FC.prop_hold(d["hold"][0], 0, -r * (d["hold"][2] if len(d["hold"]) > 2 else .2), r * d["hold"][1] * .5), None)
         a = FC.friend(kind, p, hx, hy + d.get("dy", 0) * r, r, yaw=d["yaw"], pitch=-6, spec=HSPEC(**d["spec"]), L=LF, rd=rd, pose=d["pose"],
                       bottom=14.0, **kw)
     return a
@@ -260,7 +262,7 @@ def line_grips_R(stt):
     return [p]
 
 def rope_path_R(slip=0.0):
-    pts = [(MAX_HANDS[1][0] - 70, MAX_HANDS[1][1] + 70), MAX_HANDS[1], MAX_HANDS[0], LIP_R] + [LINE_GRIP[i] for i in range(7)] + [(60, 352), (-40, 346)]
+    pts = [(MAX_HANDS[1][0] - 70, MAX_HANDS[1][1] + 70), MAX_HANDS[1], MAX_HANDS[0], LIP_R] + [LINE_GRIP[i] for i in range(7)] + list(ROPE_TAIL)
     return pts
 
 def tufts_R():
@@ -281,6 +283,36 @@ def rope_layer_R(stt):
             end="fray", spider=True)
     return [p]
 
+
+def dangle_legs(q, hx, hy, r, yaw, rd, ankle_y, swing=0.0, shoes=None):
+    """Max's legs HANGING (not standing): knees a little bent toward the lens side, one foot higher, the trainers toes-down
+    (drawn side-on, then turned about the ankle), so they read as feet in the air above the water"""
+    col = PAL["max_jeans"]; shade = FC._sh(col, .45); s_ = math.sin(math.radians(yaw)); hip = hy + r * 3.9; out = []
+    for k, dx, kb, dl, ang in ((-1, -.42, .16, 0.0, -58), (1, .40, .24, -.22, -66)):
+        x = hx + dx * r - s_ * r * .2 + swing * r * .1
+        ay = ankle_y + dl * r
+        knee = (x + kb * r, hip + (ay - hip) * .48); ank = (x + .04 * r + swing * r * .12, ay)
+        form(q, D.taper_poly([(x, hip - r * .1), knee, ank], r * 1.0, r * .56, taper=(0, 0)), col, light=LF, shade=shade, core=.1, grad=.7,
+             rim=FC.RIM, rim_dir=rd, rim_px=6, ink=12, ink_col=INK_W, R=r * .5)
+        q.stroke([(knee[0] - r * .25, knee[1] - r * .1), (knee[0] + r * .15, knee[1] + r * .05)], 6, 1, mix(shade, "#1a1420", .3), alpha=.6, taper=(.1, .7))
+        sp = Plane(); FC.shoe(sp, ank[0] + r * .25, ank[1] + r * .42, r * .95, toe=1, kind="trainer", L=LF, rd=rd, ink=12, rim=FC.RIM)
+        M = cv2.getRotationMatrix2D((float(ank[0]), float(ank[1])), ang, 1.0)
+        sa = cv2.warpAffine(sp.a, M, (W, H)); sr = cv2.warpAffine(sp.rgb, M, (W, H))
+        tg = shoes if shoes is not None else q
+        tg.rgb = sr + tg.rgb * (1 - sa[..., None]); tg.a = sa + tg.a * (1 - sa)
+        ys, xs = np.nonzero(sa > .5); out.append((float(xs.mean()), float(ys.max()), float(xs.max() - xs.min())))
+    return out          # per trainer: centre x, lowest y, width (for the reflection and the gap)
+
+def reflect_R(feet, water_gap=52):
+    """the trainers' soft reflection on the water under them, a hand's width below their toes (the gap says: in the air)"""
+    p = Plane()
+    for (x, yb, w) in feet:
+        yw = yb + water_gap
+        p.flat(ellipse(x, yw + 30, w * .38, 34), "#eef2ee", alpha=.5, blur=4)
+        p.flat(ellipse(x, yw + 10, w * .55, 7), "#13202a", alpha=.35, blur=3)
+        for k in range(2): p.ink(ellipse(x, yw + 6 + 10 * k, w * (.6 + .25 * k), 5 + 3 * k), 2.5, "#d8eef0", alpha=.45 - .15 * k)
+    return p
+
 def max_hang_R(stt):
     """Max hanging on the bank face below the lip, chest-up big lower left: stt = (drawing, blinkd)"""
     dr, bl = stt
@@ -290,11 +322,16 @@ def max_hang_R(stt):
             "oh": HSPEC(mouth="o", eyes="wide", brows="up", look=(.4, -.9)), "calm": HSPEC(mouth="smile", eyes="half", lid=.25, look=(.3, -.7))}[dr]
     if bl: spec = dict(spec, eyes="closed")
     arms = [dict(sh="near", hand=MAX_HANDS[0], hr=r * .3, bend=-.2), dict(sh="far", hand=MAX_HANDS[1], hr=r * .28, bend=-.2, front=False)]
-    FC.max_hero(p, hx, hy, r, yaw=28, pitch=-14, spec=spec, L=LF, rd=rd, look="warm", arms=arms, legs="stand", ground=2500)
-    bank_shade(p, 640, 1150, .75)
-    bank_shade(p, 1180, 1320, .45, col=(.34, .44, .62))   # the hem goes cool before the band (red_field r - b)
-    bank_shade(p, 1300, 1650, .62, col=(.3, .3, .31))     # the jeans deep in the bank's shadow: the frame's true blacks
-    return [p]
+    q = Plane(); sh = Plane(); feet = dangle_legs(q, hx, hy, r, 28, rd, MAX_ANKLE, shoes=sh)   # hanging: legs in the air, trainers toes-down
+    FC.max_hero(p, hx, hy, r, yaw=28, pitch=-14, spec=spec, L=LF, rd=rd, look="warm", arms=arms, bottom=4.0)
+    for pl_ in (q, p):
+        bank_shade(pl_, 640, 1150, .75)
+        bank_shade(pl_, 1180, 1320, .45, col=(.34, .44, .62))   # the hem goes cool before the band (red_field r - b)
+    yy = np.arange(H, dtype=np.float32)[:, None]               # the jeans deep in the bank's shadow (the frame's true blacks) ...
+    t = np.clip((yy - 1300) / 200.0, 0, 1) * np.clip((min(f[1] for f in feet) - 150 - yy) / 60.0, 0, 1) * .62
+    q.rgb *= 1 - t[..., None] * (1 - np.array((.3, .3, .31), np.float32))   # ... the trainers stay white
+    sh.rgb *= np.array((.86, .88, .92), np.float32)            # the trainers in the bank's shade, still the whitest thing down there
+    return [reflect_R(feet), q, sh, p]
 
 def bank_shade(p, y0, y1, k, col=(.42, .6, .74)):
     """the bank's cool shadow over a figure below the lip (the low sun is behind the bank): a multiply ramp from y0 (0) to y1 (k)"""
@@ -369,6 +406,33 @@ def shade_low(y0=1040, y1=1300, k=.62, col=(.05, .08, .11)):
         p.a[:] = a; p.rgb[:] = a[..., None] * np.array(col, np.float32); return [p]
     return fn
 
+
+# shot 4 is the friends' beat: the same R_CAM plate, the line drawn BIGGER and receding (near faces 110+ px), Max lower and smaller
+GEOM = {
+    "std": dict(LINE_R=LINE_R, LINE_GRIP=LINE_GRIP, LIP_R=LIP_R, MAXR=MAXR, MAX_HANDS=MAX_HANDS, MAX_ANKLE=MAX_ANKLE, ROPE_TAIL=((60, 352), (-40, 346))),
+    "big": dict(LINE_R=(112, 94, 80, 68, 58, 50, 44),
+                LINE_GRIP=((740, 556), (578, 506), (431, 432), (313, 374), (218, 332), (140, 300), (76, 277)),
+                LIP_R=(690, 578), MAXR=(300, 830, 118), MAX_HANDS=((484, 736), (276, 716)), MAX_ANKLE=1590, ROPE_TAIL=((30, 270), (-60, 262))),
+}
+from contextlib import contextmanager
+@contextmanager
+def use_geom(name):
+    old = {k: globals()[k] for k in GEOM["std"] if k in globals()}
+    globals().update(GEOM[name])
+    try: yield
+    finally: globals().update(old)
+
+def geom_layer(fn, n):
+    """a layer fn whose state may carry a geometry name as element n ("std" when absent)"""
+    def w(stt):
+        g = stt[n] if len(stt) > n else "std"
+        with use_geom(g): return fn(tuple(stt[:n]))
+    w.__name__ = fn.__name__; w.__doc__ = fn.__doc__
+    return w
+
+line_layer_R = geom_layer(line_layer_R, 3); line_grips_R = geom_layer(line_grips_R, 3)
+rope_layer_R = geom_layer(rope_layer_R, 3); max_hang_R = geom_layer(max_hang_R, 2)
+
 def s1_bg(): return plR()["img"]
 S1 = Shot(1, s1_bg, dict(line=line_layer_R, grips=line_grips_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, fg=fg_R), lambda: R_L(),
           dict(line=(("tug",) * 6, False, "hidden"), rope=(0, 0, 0.0), max=("brace", False), duck="down"), median=58, keep=dict(max=.5, line=.4))
@@ -388,17 +452,17 @@ def shot1(c, f, st):
 EXIT4 = (("selfie", 328), ("suit", 340), ("boba", 354), ("gamer", 370), ("beats", 386))
 NAMES4 = dict(selfie="selfie_turn", suit="call_walk", boba="crouch_cup", gamer="console", beats="dance")
 S4 = Shot(4, s1_bg, dict(line=line_layer_R, grips=line_grips_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, fg=fg_R), lambda: R_L(),
-          dict(line=(("exit", "tug", "tug", "tug", "tug", "tug"), False, "hidden"), rope=(1, 0, 0.0), max=("brace", False), duck="up"),
+          dict(line=(("gone", "tug", "tug", "tug", "tug", "tug"), False, "hidden", "big"), rope=(1, 0, 0.0, "big"), max=("brace", False, "big"), duck="up"),
           median=58, keep=dict(max=.5, line=.4))
 
 def shot4(c, f, st):
-    states = ["exit"] + ["tug"] * 5; fr = 1
+    states = ["gone"] + ["tug"] * 5; fr = 1          # GYM already walked off with his shaker (3): the near place is the selfie's
     for kind, fr_ in EXIT4:
         if swap(st, kind, NAMES4[kind], fr_, f): states[FC.FRIENDS.index(kind)] = "exit"; fr += 1
     oh = swap(st, "max", "drop_oh", 402, f)
-    lstt = (tuple(states), False, "hidden")
-    items = [("line", lstt), ("rope", (fr, 0, 0.0), dict(dx=ch(st, "rope", "dx"))), ("grips", lstt),
-             ("duck", "up"), ("max", ("oh" if oh else "brace", blink(st, "max")), dict(dy=loopv(st, "max"))), ("fg", 0)]
+    lstt = (tuple(states), False, "hidden", "big")
+    items = [("line", lstt), ("rope", (fr, 0, 0.0, "big"), dict(dx=ch(st, "rope", "dx"))), ("grips", lstt),
+             ("duck", "up"), ("max", ("oh" if oh else "brace", blink(st, "max"), "big"), dict(dy=loopv(st, "max"))), ("fg", 0)]
     frame(c, st, S4, items)
 
 SHOTS = {"1": shot1, "4": shot4}
@@ -479,6 +543,15 @@ def prom_R(stt):
     p.ink(ellipse(500, 1262, 520, 14), 3, "#d8eef0", alpha=.35)
     return [p]
 
+def prom_cut():
+    """everything below the near spit's grass lip (and the water below its foot): a figure standing on the spit is cut there"""
+    def mk():
+        a = prom_R(0)[0].a > .5
+        cut = np.maximum.accumulate(a, axis=0).astype(np.float32)
+        cut[1236:] = 1.0
+        return cv2.GaussianBlur(cut, (0, 0), 1.5)
+    return U.arr_cache(KP, "prom_cut", mk, FC._deep_src(prom_R))
+
 def max_stand_R(stt):
     """Max standing dry on the near bank, chest-up in the frame-1 spot: stt = (drawing, lift)"""
     dr, lift, bl = stt
@@ -489,9 +562,10 @@ def max_stand_R(stt):
     else:     # offer the rope's end to the lens
         spec = HSPEC(mouth="smile", eyes="open", look=(.2, .2))
         if bl: spec = dict(spec, eyes="closed")
-        hand = (640 - 30 * (1 - lift), 980 + 60 * (1 - lift))
+        hand = (640 - 30 * (1 - lift), 940 + 50 * (1 - lift))
         FC.max_hero(p, 400, 640, 160, yaw=18, pitch=-4, spec=spec, L=LF, rd=rd, look="warm", bottom=U.chest_up(640, 160),
-                    arms=[dict(sh="near", hand=hand, hr=52, bend=-.25, front=True), dict(sh="far", hand=(240, 1080), hr=48, bend=.1, front=False)])
+                    arms=[dict(sh="near", hand=hand, hr=52, bend=-.25, front=True), dict(sh="far", hand=(250, 950), hr=48, bend=.1, front=False)])
+    clip_plane(p, prom_cut())          # he stands ON the spit: nothing of him below its lip (45/52 read as standing in the water)
     return [p]
 
 def rope_end_R(stt):
@@ -509,6 +583,7 @@ def theo_stand_R(stt):
     THEO(p, hx, hy, r, yaw=-24, pitch=-4, spec=HSPEC(mouth="smile", eyes="open", brows="calm"), L=LF, rd=rd, knot=True,
             bottom=U.chest_up(hy, r), arms=[dict(sh="far", hand=(600 + 20 * rest, 900 - 40 * rest), hr=40, bend=.2, front=False),
                                             dict(sh="near", hand=(905, 1010), hr=40, bend=.15)])
+    clip_plane(p, prom_cut())
     return [p]
 
 def line_slack_R(stt):
@@ -548,7 +623,7 @@ def shot45(c, f, st):
 S52 = Shot(52, s1_bg, dict(line=line_layer_R, prom=prom_R, max=max_stand_R, rope=rope_end_R, theo=theo_stand_R, duck=duck_R, fg=fg_R),
            lambda: R_L(), dict(prom=0, max=("offer", 1.0, False), rope=1.0, theo=0.0), median=56, keep=dict(max=.5, theo=.5))
 
-S52.layers["sil"] = sil_reeds(("l",), seed=52)
+S52.layers["sil"] = sil_reeds(("l", "r"), top=(1150, 1380), seed=52)
 def shot52(c, f, st):
     lift = clamp01(ch(st, "max", "arm.lift", 0.0)); lq = round(lift * 6) / 6.0
     rest = clamp01(ch(st, "theo", "hand.rest", 0.0)); rq = round(rest * 4) / 4.0
@@ -783,7 +858,7 @@ SHOTS.update({"2": shot2, "3": shot3, "25": shot25, "47": shot47})
 def camOT(): return RW.cam("FAR_OTS")
 def plOT(): return rw_plate("OT", camOT, "golden_snow", footprints=6)
 def OT_L():
-    pl = plOT(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .22); L["vig"] = .22; return L
+    pl = plOT(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .12); L["vig"] = .3; L["bloom"] = (.9, .15, (1, .86, .66)); return L
 
 def world_rope(cam, hand_h=1.0, near=None, far_end=None):
     """the rope's screen path through the stations at hand height, from Theo's end to the lip and down to Max"""
@@ -815,21 +890,21 @@ def rope_OT(stt):
 
 def max_far_OT(stt):
     """far_head_hands: Max small at the far edge, his head and two hands at the lip"""
-    cm = camOT(); pl = plOT(); p = Plane(); x, y = RW.pt(cm, FC.MAX_HEAD + FC.v3(0, .3, 0)); r = 20
+    cm = camOT(); pl = plOT(); p = Plane(); x, y = RW.pt(cm, FC.MAX_HEAD + FC.v3(0, .3, 0)); r = 34
     FC.max_head(p, x, y, r, yaw=-20, pitch=-20, spec=HSPEC(mouth="smile", eyes="open"), L=LF, rd=rd_to((x, y), pl["sun"]), ink=3)
-    for dx in (-22, 20): D.ball_hand(p, x + dx, y - 26, 7, light=LF, ink=2)
+    for dx in (-38, 34): D.ball_hand(p, x + dx, y - 44, 12, light=LF, ink=3)
     return [p]
 
 def theo_OT(stt):
     """over Theo's shoulder: cheek, ear and beanie big at the lower left, his ball hands on the rope at the bottom"""
-    dr = stt; pl = plOT(); p = Plane(); hx, hy, r = 250, 1660, 250; rd = rd_to((hx, hy), pl["sun"])
+    dr = stt; pl = plOT(); p = Plane(); hx, hy, r = 250, 1600, 240; rd = rd_to((hx, hy), pl["sun"])
     hands = [(400, 1800), (580, 1850)] if dr == "hold" else [(420, 1770), (540, 1880)]
-    THEO(p, hx, hy, r, yaw=-98, pitch=10, spec=HSPEC(eyes="open", mouth="flat"), L=LF, rd=rd, winter=True, snow=.6, bottom=U.chest_up(hy, r),
+    THEO(p, hx, hy, r, yaw=-72, pitch=10, spec=HSPEC(eyes="open", mouth="flat"), L=LF, rd=rd, winter=True, snow=.6, bottom=U.chest_up(hy, r),
             arms=[dict(sh="near", hand=hands[0], hr=70, bend=.2), dict(sh="far", hand=hands[1], hr=66, bend=-.2)])
     return [p]
 
 def s26_bg(): return plOT()["img"]
-S26 = Shot(26, s26_bg, dict(rope=rope_OT, maxf=max_far_OT, theo=theo_OT), OT_L, dict(rope=.4, theo="hold"), median=72, keep=dict(theo=.7), toe=(.22, 2.0, .04))   # snow: a soft toe, or the dark beanie and hair go to one black disc
+S26 = Shot(26, s26_bg, dict(rope=rope_OT, maxf=max_far_OT, theo=theo_OT), OT_L, dict(rope=.4, theo="hold"), median=60, keep=dict(theo=.7), toe=(.22, 2.0, .04))   # snow: a soft toe, or the dark beanie and hair go to one black disc
 
 S26.layers["sil"] = sil_reeds(("r",), top=(980, 1260), seed=26, n=42)
 def shot26(c, f, st):
@@ -841,51 +916,52 @@ def shot26(c, f, st):
 
 # ---------------------------------------------------------------- SHOT 46: BANK HIGH: the slack rope in S-curves, the six smiling near, Max far
 def camBH():
-    """my own lens for 46 (not the shared BANK_HIGH): further down the line and lower, so all six AND Max fit, the near friend at the right"""
-    return RW.cam_at(tuple(FC.LIP + FC.LINE_DIR * 11 + FC.N_IN * 3.5 + FC.v3(0, 5, 0)), tuple(FC.LIP + FC.LINE_DIR * 3.0), f=1080, cx=480, cy=900)
-def plBH(): return rw_plate("BH", camBH, "golden")
+    """my own lens for 46: from the grass inland, a little high, across the six to the pond; the group and Max drawn in SCREEN space
+    (the lead: push in, Max chest-up big on one side, the six a tight photo group with 90 px+ faces, the slack S on the grass)"""
+    return RW.cam_at(tuple(FC.station(2) + FC.N_IN * 4.0 + FC.v3(0, 1.9, 0)), tuple(FC.station(2) + FC.v3(0, .9, 0) - FC.N_IN * 1.0), f=900)
+def plBH(): return rw_plate("BH2", camBH, "golden")
 def BH_L():
-    pl = plBH(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .22); L["vig"] = .2; return L
+    pl = plBH(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .18); L["vig"] = .22; return L
 
-def slack_world():
-    """the slack rope's S-curves on the grass from the six (stations 5..0) to Max standing by the lip"""
-    pts = []
-    for i in range(5, -1, -1):
-        a = FC.station(i); pts.append(a + FC.v3(0, .9, 0))
-        b = FC.station(i) - FC.LINE_DIR * .65 + FC.N_IN * (.45 if i % 2 else -.45); pts.append(b + FC.v3(0, .02, 0))
-    pts.append(FC.MAX_STAND + FC.v3(0, .9, 0))
-    return pts
+# the photo group: back row (suit, boba, gamer), front row (gym, selfie, beats): (friend index, head x, head y, r)
+SIX46 = ((2, 175, 815, 50), (3, 300, 800, 50), (4, 425, 815, 50), (0, 225, 950, 60), (1, 375, 945, 58), (5, 520, 960, 56))
+MAX46 = (840, 960, 150)
+def six_hands46():
+    return [(x - .45 * r, y + 2.35 * r) for (i, x, y, r) in SIX46[3:]] + [(x + .45 * r, y + 2.35 * r) for (i, x, y, r) in SIX46[3:]]
+
+def rope_path46(lift):
+    hx, hy, r = MAX46; mh = (hx - r * 1.15, hy + r * (3.4 - 1.0 * lift))
+    fr = sorted(six_hands46())
+    return [(fr[0][0] - 60, fr[0][1] + 40)] + fr + [(fr[-1][0] + 40, fr[-1][1] + 120), (600, 1500), (440, 1620), (400, 1740), (560, 1800),
+                                                     (700, 1740), (mh[0] - 30, mh[1] + 120), mh]
 
 def rope_BH(stt):
-    cm = camBH(); pl = plBH(); p = Plane()
-    pts = [RW.pt(cm, P) for P in slack_world()]
-    FC.rope(p, pts, 34, LF, rd_to((540, 900), pl["sun"]), state=FC.rope_state(6, 0, True), w1=14, tufts=tufts_of(pts + [pts[-1], pts[-1]])[:0] or (), seed=46,
-            shadow=(10, 14, .45))
+    lift = stt; pl = plBH(); p = Plane()
+    FC.rope(p, rope_path46(lift), 30, LF, rd_to((540, 900), pl["sun"]), state=FC.rope_state(6, 0, True), w1=26, seed=46, shadow=(10, 14, .45))
     return [p]
 
 def six_BH(stt):
-    cm = camBH(); pl = plBH(); out = []
-    for i in range(5, -1, -1):
-        p = Plane(); x, y = RW.pt(cm, FC.station(i) + FC.v3(0, 1.62, 0)); r = cm.rad(FC.station(i) + FC.v3(0, 1.62, 0), .14) * 1.25
-        FC.friend(FC.FRIENDS[i], p, x, y, r, yaw=-15 + 6 * i, pitch=-28, spec=HSPEC(eyes="happy", mouth="laugh" if i % 2 else "smile"), L=LF,
-                  rd=rd_to((x, y), pl["sun"]), pose="hold", bottom=6.0, legs="stand", ground=RW.pt(cm, FC.station(i))[1])
+    pl = plBH(); out = []
+    for (i, x, y, r) in SIX46:
+        p = Plane()
+        FC.friend(FC.FRIENDS[i], p, x, y, r, yaw=12 - 8 * (i % 3), pitch=-4, spec=HSPEC(eyes="happy", mouth="laugh" if i % 2 else "smile"), L=LF,
+                  rd=rd_to((x, y), pl["sun"]), pose="hold", legs="stand", ground=y + 6.4 * r)
         out.append(p)
     return out
 
 def max_BH(stt):
-    lift = stt; cm = camBH(); pl = plBH(); p = Plane()
-    x, y = RW.pt(cm, FC.MAX_STAND + FC.v3(0, 1.7, 0)); r = cm.rad(FC.MAX_STAND + FC.v3(0, 1.7, 0), .14) * 1.25
-    arms = [dict(sh="near", hand=(x + r * (.6 - .3 * lift), y + r * (2.0 - 2.4 * lift)), hr=r * .3, bend=-.3), dict(sh="far", hand=(x - r * 1.1, y + r * 3.4), hr=r * .28, front=False)]
-    FC.max_hero(p, x, y, r, yaw=-25, pitch=-20, spec=HSPEC(mouth="smile", eyes="happy"), L=LF, rd=rd_to((x, y), pl["sun"]), look="warm", arms=arms,
-                legs="stand", ground=RW.pt(cm, FC.MAX_STAND)[1])
+    lift = stt; pl = plBH(); p = Plane(); x, y, r = MAX46
+    arms = [dict(sh="far", hand=(x - r * 1.15, y + r * (3.4 - 1.0 * lift)), hr=r * .3, bend=.3), dict(sh="near", hand=(x + r * 1.0, y + r * 3.6), hr=r * .28, front=False)]
+    FC.max_hero(p, x, y, r, yaw=-28, pitch=-4, spec=HSPEC(mouth="smile", eyes="happy"), L=LF, rd=rd_to((x, y), pl["sun"]), look="warm", arms=arms,
+                bottom=U.chest_up(y, r))
     return [p]
 
 def s46_bg(): return plBH()["img"]
-S46 = Shot(46, s46_bg, dict(rope=rope_BH, six=six_BH, max=max_BH), BH_L, dict(rope=0, six=0, max=0.0), median=66, keep=dict(six=.6, max=.5), toe=(.3, 2.5, .035))
+S46 = Shot(46, s46_bg, dict(rope=rope_BH, six=six_BH, max=max_BH), BH_L, dict(rope=0.0, six=0, max=0.0), median=58, keep=dict(six=.6, max=.5), toe=(.3, 2.5, .035))
 
 def shot46(c, f, st):
     lift = round(clamp01(ch(st, "max", "hand.lift", 0.0)) * 5) / 5.0
-    items = [("max", lift, dict(dy=loopv(st, "max"))), ("rope", 0), ("six", 0, dict(dy=loopv(st, "six")))]
+    items = [("six", 0, dict(dy=loopv(st, "six"))), ("rope", lift), ("max", lift, dict(dy=loopv(st, "max")))]
     frame(c, st, S46, items)
 
 # ---------------------------------------------------------------- SHOT 48: LOW WATER: Max slips a hand's width and the rope catches him
