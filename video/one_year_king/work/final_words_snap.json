@@ -1,0 +1,4247 @@
+[
+{
+"i": 1,
+"w": "In",
+"s": 1,
+"t0": 0.0,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+-0.3,
+-0.3,
+-0.3
+],
+"t1": 0.14,
+"raw_t0": 0.0
+},
+{
+"i": 2,
+"w": "one",
+"s": 1,
+"t0": 0.14,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+0.12,
+0.14,
+0.16
+],
+"t1": 0.38,
+"raw_t0": 0.14
+},
+{
+"i": 3,
+"w": "kingdom,",
+"s": 1,
+"t0": 0.38,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.08,
+"est": [
+0.34,
+0.36,
+0.42
+],
+"t1": 0.952,
+"raw_t0": 0.36
+},
+{
+"i": 4,
+"w": "anyone",
+"s": 1,
+"t0": 1.251,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+0.931,
+0.931,
+0.931
+],
+"t1": 1.651,
+"raw_t0": 1.251
+},
+{
+"i": 5,
+"w": "could",
+"s": 1,
+"t0": 1.651,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+1.591,
+1.631,
+1.631
+],
+"t1": 1.951,
+"raw_t0": 1.631
+},
+{
+"i": 6,
+"w": "become",
+"s": 1,
+"t0": 1.951,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+1.951,
+1.951,
+1.971
+],
+"t1": 2.291,
+"raw_t0": 1.951
+},
+{
+"i": 7,
+"w": "king.",
+"s": 1,
+"t0": 2.291,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+2.271,
+2.291,
+2.291
+],
+"t1": 2.746,
+"raw_t0": 2.291
+},
+{
+"i": 8,
+"w": "But",
+"s": 2,
+"t0": 3.107,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+2.787,
+2.787,
+2.787
+],
+"t1": 3.207,
+"raw_t0": 3.107
+},
+{
+"i": 9,
+"w": "no",
+"s": 2,
+"t0": 3.207,
+"src": "aligner median of 3",
+"spread": 0.0,
+"est": [
+3.207,
+3.207,
+3.207
+],
+"t1": 3.546,
+"raw_t0": 3.207
+},
+{
+"i": 10,
+"w": "king",
+"s": 2,
+"t0": 3.546,
+"src": "aligner, then moved to the acoustic onset after a dip (+59 ms)",
+"spread": 0.02,
+"est": [
+3.467,
+3.487,
+3.487
+],
+"t1": 3.971,
+"raw_t0": 3.487
+},
+{
+"i": 11,
+"w": "ever",
+"s": 2,
+"t0": 4.073,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+3.753,
+3.753,
+3.753
+],
+"t1": 4.323,
+"raw_t0": 4.073
+},
+{
+"i": 12,
+"w": "smiled",
+"s": 2,
+"t0": 4.323,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+4.293,
+4.313,
+4.353
+],
+"t1": 4.833,
+"raw_t0": 4.313
+},
+{
+"i": 13,
+"w": "on",
+"s": 2,
+"t0": 4.833,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+4.793,
+4.833,
+4.893
+],
+"t1": 5.093,
+"raw_t0": 4.833
+},
+{
+"i": 14,
+"w": "his",
+"s": 2,
+"t0": 5.093,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+5.093,
+5.093,
+5.113
+],
+"t1": 5.253,
+"raw_t0": 5.093
+},
+{
+"i": 15,
+"w": "last",
+"s": 2,
+"t0": 5.253,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+5.253,
+5.253,
+5.293
+],
+"t1": 5.623,
+"raw_t0": 5.253
+},
+{
+"i": 16,
+"w": "day.",
+"s": 2,
+"t0": 5.623,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+5.533,
+5.553,
+5.593
+],
+"t1": 5.986,
+"raw_t0": 5.553
+},
+{
+"i": 17,
+"w": "The",
+"s": 3,
+"t0": 6.882,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+6.562,
+6.562,
+6.562
+],
+"t1": 6.982,
+"raw_t0": 6.882
+},
+{
+"i": 18,
+"w": "rule",
+"s": 3,
+"t0": 6.982,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+6.962,
+6.982,
+7.042
+],
+"t1": 7.282,
+"raw_t0": 6.982
+},
+{
+"i": 19,
+"w": "was",
+"s": 3,
+"t0": 7.282,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+7.242,
+7.262,
+7.282
+],
+"t1": 7.562,
+"raw_t0": 7.262
+},
+{
+"i": 20,
+"w": "simple.",
+"s": 3,
+"t0": 7.562,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+7.562,
+7.562,
+7.602
+],
+"t1": 8.065,
+"raw_t0": 7.562
+},
+{
+"i": 21,
+"w": "Every",
+"s": 4,
+"t0": 8.361,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+8.041,
+8.041,
+8.041
+],
+"t1": 8.641,
+"raw_t0": 8.361
+},
+{
+"i": 22,
+"w": "year,",
+"s": 4,
+"t0": 8.641,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+8.601,
+8.641,
+8.661
+],
+"t1": 8.961,
+"raw_t0": 8.641
+},
+{
+"i": 23,
+"w": "a",
+"s": 4,
+"t0": 8.961,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+8.941,
+8.961,
+9.001
+],
+"t1": 9.221,
+"raw_t0": 8.961
+},
+{
+"i": 24,
+"w": "new",
+"s": 4,
+"t0": 9.221,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+9.221,
+9.221,
+9.301
+],
+"t1": 9.547,
+"raw_t0": 9.221
+},
+{
+"i": 25,
+"w": "king",
+"s": 4,
+"t0": 9.547,
+"src": "aligner, then moved to the acoustic onset after a dip (+66 ms)",
+"spread": 0.04,
+"est": [
+9.461,
+9.481,
+9.501
+],
+"t1": 9.741,
+"raw_t0": 9.481
+},
+{
+"i": 26,
+"w": "was",
+"s": 4,
+"t0": 9.741,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+9.741,
+9.741,
+9.801
+],
+"t1": 10.053,
+"raw_t0": 9.741
+},
+{
+"i": 27,
+"w": "chosen.",
+"s": 4,
+"t0": 10.053,
+"src": "aligner, then moved to the acoustic onset after a dip (+52 ms)",
+"spread": 0.02,
+"est": [
+10.001,
+10.001,
+10.021
+],
+"t1": 10.478,
+"raw_t0": 10.001
+},
+{
+"i": 28,
+"w": "For",
+"s": 5,
+"t0": 10.922,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+10.447,
+10.447,
+10.447
+],
+"t1": 11.067,
+"raw_t0": 10.767
+},
+{
+"i": 29,
+"w": "one",
+"s": 5,
+"t0": 11.067,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+11.027,
+11.067,
+11.087
+],
+"t1": 11.327,
+"raw_t0": 11.067
+},
+{
+"i": 30,
+"w": "year,",
+"s": 5,
+"t0": 11.327,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+11.307,
+11.327,
+11.327
+],
+"t1": 11.654,
+"raw_t0": 11.327
+},
+{
+"i": 31,
+"w": "he",
+"s": 5,
+"t0": 11.744,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+11.424,
+11.424,
+11.424
+],
+"t1": 11.874,
+"raw_t0": 11.744
+},
+{
+"i": 32,
+"w": "could",
+"s": 5,
+"t0": 11.874,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+11.844,
+11.864,
+11.864
+],
+"t1": 11.984,
+"raw_t0": 11.864
+},
+{
+"i": 33,
+"w": "have",
+"s": 5,
+"t0": 11.984,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+11.964,
+11.984,
+12.004
+],
+"t1": 12.266,
+"raw_t0": 11.984
+},
+{
+"i": 34,
+"w": "anything",
+"s": 5,
+"t0": 12.335,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+12.015,
+12.015,
+12.015
+],
+"t1": 12.715,
+"raw_t0": 12.335
+},
+{
+"i": 35,
+"w": "he",
+"s": 5,
+"t0": 12.715,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+12.675,
+12.715,
+12.715
+],
+"t1": 12.935,
+"raw_t0": 12.715
+},
+{
+"i": 36,
+"w": "wanted.",
+"s": 5,
+"t0": 12.935,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+12.915,
+12.935,
+12.955
+],
+"t1": 13.359,
+"raw_t0": 12.935
+},
+{
+"i": 37,
+"w": "Gold,",
+"s": 6,
+"t0": 13.663,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+13.343,
+13.343,
+13.343
+],
+"t1": 14.083,
+"raw_t0": 13.663
+},
+{
+"i": 38,
+"w": "feasts,",
+"s": 6,
+"t0": 14.083,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+14.063,
+14.083,
+14.103
+],
+"t1": 14.883,
+"raw_t0": 14.083
+},
+{
+"i": 39,
+"w": "palaces,",
+"s": 6,
+"t0": 14.883,
+"src": "aligner median of 3",
+"spread": 0.14,
+"est": [
+14.863,
+14.883,
+15.003
+],
+"t1": 15.07,
+"raw_t0": 14.883
+},
+{
+"i": 40,
+"w": "servants.",
+"s": 6,
+"t0": 15.683,
+"src": "aligner median of 3",
+"spread": 0.2,
+"est": [
+15.643,
+15.683,
+15.843
+],
+"t1": 16.682,
+"raw_t0": 15.683
+},
+{
+"i": 41,
+"w": "But",
+"s": 7,
+"t0": 17.101,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+16.781,
+16.781,
+16.781
+],
+"t1": 17.201,
+"raw_t0": 17.101
+},
+{
+"i": 42,
+"w": "on",
+"s": 7,
+"t0": 17.201,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+17.181,
+17.201,
+17.221
+],
+"t1": 17.341,
+"raw_t0": 17.201
+},
+{
+"i": 43,
+"w": "his",
+"s": 7,
+"t0": 17.341,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+17.321,
+17.341,
+17.361
+],
+"t1": 17.531,
+"raw_t0": 17.341
+},
+{
+"i": 44,
+"w": "last",
+"s": 7,
+"t0": 17.531,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+17.481,
+17.481,
+17.521
+],
+"t1": 17.902,
+"raw_t0": 17.481
+},
+{
+"i": 45,
+"w": "day,",
+"s": 7,
+"t0": 17.902,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+17.781,
+17.801,
+17.821
+],
+"t1": 18.184,
+"raw_t0": 17.801
+},
+{
+"i": 46,
+"w": "a",
+"s": 7,
+"t0": 18.512,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+18.139,
+18.139,
+18.139
+],
+"t1": 18.599,
+"raw_t0": 18.459
+},
+{
+"i": 47,
+"w": "boat",
+"s": 7,
+"t0": 18.599,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+18.599,
+18.599,
+18.639
+],
+"t1": 18.962,
+"raw_t0": 18.599
+},
+{
+"i": 48,
+"w": "took",
+"s": 7,
+"t0": 19.068,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+18.748,
+18.748,
+18.748
+],
+"t1": 19.233,
+"raw_t0": 19.068
+},
+{
+"i": 49,
+"w": "him",
+"s": 7,
+"t0": 19.233,
+"src": "aligner, then moved to the acoustic onset after a dip (+5 ms)",
+"spread": 0.06,
+"est": [
+19.208,
+19.228,
+19.268
+],
+"t1": 19.368,
+"raw_t0": 19.228
+},
+{
+"i": 50,
+"w": "across",
+"s": 7,
+"t0": 19.368,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+19.348,
+19.368,
+19.368
+],
+"t1": 19.668,
+"raw_t0": 19.368
+},
+{
+"i": 51,
+"w": "the",
+"s": 7,
+"t0": 19.668,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+19.608,
+19.668,
+19.708
+],
+"t1": 19.928,
+"raw_t0": 19.668
+},
+{
+"i": 52,
+"w": "sea",
+"s": 7,
+"t0": 19.928,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+19.888,
+19.928,
+19.948
+],
+"t1": 20.178,
+"raw_t0": 19.928
+},
+{
+"i": 53,
+"w": "to",
+"s": 7,
+"t0": 20.178,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+20.168,
+20.168,
+20.208
+],
+"t1": 20.408,
+"raw_t0": 20.168
+},
+{
+"i": 54,
+"w": "a",
+"s": 7,
+"t0": 20.408,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+20.388,
+20.408,
+20.428
+],
+"t1": 20.588,
+"raw_t0": 20.408
+},
+{
+"i": 55,
+"w": "wild",
+"s": 7,
+"t0": 20.588,
+"src": "aligner median of 3",
+"spread": 0.16,
+"est": [
+20.528,
+20.588,
+20.688
+],
+"t1": 20.928,
+"raw_t0": 20.588
+},
+{
+"i": 56,
+"w": "jungle",
+"s": 7,
+"t0": 20.928,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+20.888,
+20.928,
+20.968
+],
+"t1": 21.348,
+"raw_t0": 20.928
+},
+{
+"i": 57,
+"w": "island",
+"s": 7,
+"t0": 21.348,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.1,
+"est": [
+21.288,
+21.328,
+21.388
+],
+"t1": 21.891,
+"raw_t0": 21.328
+},
+{
+"i": 58,
+"w": "and",
+"s": 7,
+"t0": 22.124,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+21.804,
+21.804,
+21.804
+],
+"t1": 22.244,
+"raw_t0": 22.124
+},
+{
+"i": 59,
+"w": "left",
+"s": 7,
+"t0": 22.244,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+22.244,
+22.244,
+22.264
+],
+"t1": 22.507,
+"raw_t0": 22.244
+},
+{
+"i": 60,
+"w": "him",
+"s": 7,
+"t0": 22.507,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+22.444,
+22.444,
+22.484
+],
+"t1": 22.664,
+"raw_t0": 22.444
+},
+{
+"i": 61,
+"w": "there",
+"s": 7,
+"t0": 22.664,
+"src": "aligner median of 3",
+"spread": 0.0,
+"est": [
+22.664,
+22.664,
+22.664
+],
+"t1": 23.009,
+"raw_t0": 22.664
+},
+{
+"i": 62,
+"w": "alone.",
+"s": 7,
+"t0": 23.112,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+22.792,
+22.792,
+22.792
+],
+"t1": 23.64,
+"raw_t0": 23.112
+},
+{
+"i": 63,
+"w": "No",
+"s": 8,
+"t0": 24.057,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+23.737,
+23.737,
+23.737
+],
+"t1": 24.277,
+"raw_t0": 24.057
+},
+{
+"i": 64,
+"w": "one",
+"s": 8,
+"t0": 24.277,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+24.277,
+24.277,
+24.297
+],
+"t1": 24.457,
+"raw_t0": 24.277
+},
+{
+"i": 65,
+"w": "who",
+"s": 8,
+"t0": 24.457,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+24.457,
+24.457,
+24.477
+],
+"t1": 24.637,
+"raw_t0": 24.457
+},
+{
+"i": 66,
+"w": "went",
+"s": 8,
+"t0": 24.637,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+24.617,
+24.637,
+24.637
+],
+"t1": 24.904,
+"raw_t0": 24.637
+},
+{
+"i": 67,
+"w": "there",
+"s": 8,
+"t0": 24.904,
+"src": "aligner, then moved to the acoustic onset after a dip (+67 ms)",
+"spread": 0.04,
+"est": [
+24.817,
+24.837,
+24.857
+],
+"t1": 25.143,
+"raw_t0": 24.837
+},
+{
+"i": 68,
+"w": "ever",
+"s": 8,
+"t0": 25.339,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+25.019,
+25.019,
+25.019
+],
+"t1": 25.662,
+"raw_t0": 25.339
+},
+{
+"i": 69,
+"w": "came",
+"s": 8,
+"t0": 25.662,
+"src": "aligner, then moved to the acoustic onset after a dip (+103 ms)",
+"spread": 0.06,
+"est": [
+25.539,
+25.559,
+25.599
+],
+"t1": 25.859,
+"raw_t0": 25.559
+},
+{
+"i": 70,
+"w": "back.",
+"s": 8,
+"t0": 25.859,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+25.839,
+25.839,
+25.879
+],
+"t1": 26.314,
+"raw_t0": 25.839
+},
+{
+"i": 71,
+"w": "So,",
+"s": 9,
+"t0": 27.314,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+26.994,
+26.994,
+26.994
+],
+"t1": 27.554,
+"raw_t0": 27.314
+},
+{
+"i": 72,
+"w": "every",
+"s": 9,
+"t0": 27.554,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+27.534,
+27.554,
+27.594
+],
+"t1": 28.115,
+"raw_t0": 27.554
+},
+{
+"i": 73,
+"w": "king",
+"s": 9,
+"t0": 28.115,
+"src": "aligner, then moved to the acoustic onset after a dip (+41 ms)",
+"spread": 0.04,
+"est": [
+28.034,
+28.074,
+28.074
+],
+"t1": 28.384,
+"raw_t0": 28.074
+},
+{
+"i": 74,
+"w": "did",
+"s": 9,
+"t0": 28.384,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+28.314,
+28.334,
+28.374
+],
+"t1": 28.574,
+"raw_t0": 28.334
+},
+{
+"i": 75,
+"w": "the",
+"s": 9,
+"t0": 28.574,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+28.554,
+28.574,
+28.574
+],
+"t1": 28.734,
+"raw_t0": 28.574
+},
+{
+"i": 76,
+"w": "same",
+"s": 9,
+"t0": 28.734,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+28.674,
+28.734,
+28.754
+],
+"t1": 28.954,
+"raw_t0": 28.734
+},
+{
+"i": 77,
+"w": "thing.",
+"s": 9,
+"t0": 28.954,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+28.934,
+28.934,
+28.974
+],
+"t1": 29.341,
+"raw_t0": 28.934
+},
+{
+"i": 78,
+"w": "He",
+"s": 10,
+"t0": 29.795,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+29.315,
+29.315,
+29.315
+],
+"t1": 29.915,
+"raw_t0": 29.635
+},
+{
+"i": 79,
+"w": "spent",
+"s": 10,
+"t0": 29.915,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+29.875,
+29.895,
+29.895
+],
+"t1": 30.172,
+"raw_t0": 29.895
+},
+{
+"i": 80,
+"w": "the",
+"s": 10,
+"t0": 30.172,
+"src": "aligner, then moved to the acoustic onset after a dip (+97 ms)",
+"spread": 0.04,
+"est": [
+30.075,
+30.075,
+30.115
+],
+"t1": 30.275,
+"raw_t0": 30.075
+},
+{
+"i": 81,
+"w": "whole",
+"s": 10,
+"t0": 30.275,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+30.255,
+30.275,
+30.335
+],
+"t1": 30.555,
+"raw_t0": 30.275
+},
+{
+"i": 82,
+"w": "year",
+"s": 10,
+"t0": 30.555,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+30.555,
+30.555,
+30.575
+],
+"t1": 30.915,
+"raw_t0": 30.555
+},
+{
+"i": 83,
+"w": "drinking,",
+"s": 10,
+"t0": 30.915,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+30.855,
+30.895,
+30.895
+],
+"t1": 31.455,
+"raw_t0": 30.895
+},
+{
+"i": 84,
+"w": "feasting,",
+"s": 10,
+"t0": 31.455,
+"src": "aligner median of 3",
+"spread": 0.16,
+"est": [
+31.355,
+31.455,
+31.515
+],
+"t1": 32.315,
+"raw_t0": 31.455
+},
+{
+"i": 85,
+"w": "and",
+"s": 10,
+"t0": 32.315,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+32.255,
+32.315,
+32.315
+],
+"t1": 32.525,
+"raw_t0": 32.315
+},
+{
+"i": 86,
+"w": "partying,",
+"s": 10,
+"t0": 32.525,
+"src": "aligner, then moved to the acoustic onset after a dip (+50 ms)",
+"spread": 0.18,
+"est": [
+32.435,
+32.475,
+32.615
+],
+"t1": 33.215,
+"raw_t0": 32.475
+},
+{
+"i": 87,
+"w": "trying",
+"s": 10,
+"t0": 33.376,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+33.056,
+33.056,
+33.056
+],
+"t1": 33.616,
+"raw_t0": 33.376
+},
+{
+"i": 88,
+"w": "not",
+"s": 10,
+"t0": 33.616,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+33.596,
+33.616,
+33.616
+],
+"t1": 33.917,
+"raw_t0": 33.616
+},
+{
+"i": 89,
+"w": "to",
+"s": 10,
+"t0": 33.917,
+"src": "aligner, then moved to the acoustic onset after a dip (+41 ms)",
+"spread": 0.06,
+"est": [
+33.816,
+33.876,
+33.876
+],
+"t1": 34.056,
+"raw_t0": 33.876
+},
+{
+"i": 90,
+"w": "think",
+"s": 10,
+"t0": 34.056,
+"src": "aligner median of 3",
+"spread": 0.14,
+"est": [
+33.996,
+34.056,
+34.136
+],
+"t1": 34.296,
+"raw_t0": 34.056
+},
+{
+"i": 91,
+"w": "about",
+"s": 10,
+"t0": 34.296,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+34.256,
+34.296,
+34.316
+],
+"t1": 34.611,
+"raw_t0": 34.296
+},
+{
+"i": 92,
+"w": "the",
+"s": 10,
+"t0": 34.611,
+"src": "aligner, then moved to the acoustic onset after a dip (+75 ms)",
+"spread": 0.06,
+"est": [
+34.496,
+34.536,
+34.556
+],
+"t1": 34.736,
+"raw_t0": 34.536
+},
+{
+"i": 93,
+"w": "end.",
+"s": 10,
+"t0": 34.736,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+34.716,
+34.736,
+34.756
+],
+"t1": 35.083,
+"raw_t0": 34.736
+},
+{
+"i": 94,
+"w": "And",
+"s": 11,
+"t0": 35.75,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+35.43,
+35.43,
+35.43
+],
+"t1": 35.83,
+"raw_t0": 35.75
+},
+{
+"i": 95,
+"w": "when",
+"s": 11,
+"t0": 35.83,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+35.81,
+35.83,
+35.85
+],
+"t1": 35.97,
+"raw_t0": 35.83
+},
+{
+"i": 96,
+"w": "the",
+"s": 11,
+"t0": 35.97,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+35.93,
+35.95,
+35.97
+],
+"t1": 36.09,
+"raw_t0": 35.95
+},
+{
+"i": 97,
+"w": "day",
+"s": 11,
+"t0": 36.09,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+36.05,
+36.09,
+36.11
+],
+"t1": 36.314,
+"raw_t0": 36.09
+},
+{
+"i": 98,
+"w": "came,",
+"s": 11,
+"t0": 36.314,
+"src": "aligner, then moved to the acoustic onset after a dip (+44 ms)",
+"spread": 0.06,
+"est": [
+36.23,
+36.27,
+36.29
+],
+"t1": 36.904,
+"raw_t0": 36.27
+},
+{
+"i": 99,
+"w": "he",
+"s": 11,
+"t0": 36.996,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+36.676,
+36.676,
+36.676
+],
+"t1": 37.076,
+"raw_t0": 36.996
+},
+{
+"i": 100,
+"w": "was",
+"s": 11,
+"t0": 37.076,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+37.056,
+37.076,
+37.096
+],
+"t1": 37.319,
+"raw_t0": 37.076
+},
+{
+"i": 101,
+"w": "dragged",
+"s": 11,
+"t0": 37.319,
+"src": "aligner, then moved to the acoustic onset after a dip (+103 ms)",
+"spread": 0.04,
+"est": [
+37.216,
+37.216,
+37.256
+],
+"t1": 37.692,
+"raw_t0": 37.216
+},
+{
+"i": 102,
+"w": "to",
+"s": 11,
+"t0": 37.692,
+"src": "aligner, then moved to the acoustic onset after a dip (+76 ms)",
+"spread": 0.12,
+"est": [
+37.536,
+37.616,
+37.656
+],
+"t1": 37.816,
+"raw_t0": 37.616
+},
+{
+"i": 103,
+"w": "the",
+"s": 11,
+"t0": 37.816,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+37.796,
+37.816,
+37.836
+],
+"t1": 37.916,
+"raw_t0": 37.816
+},
+{
+"i": 104,
+"w": "boat,",
+"s": 11,
+"t0": 37.916,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+37.896,
+37.916,
+37.956
+],
+"t1": 38.287,
+"raw_t0": 37.916
+},
+{
+"i": 105,
+"w": "crying,",
+"s": 11,
+"t0": 38.464,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+38.144,
+38.144,
+38.144
+],
+"t1": 39.004,
+"raw_t0": 38.464
+},
+{
+"i": 106,
+"w": "and",
+"s": 11,
+"t0": 39.004,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+38.964,
+39.004,
+39.024
+],
+"t1": 39.341,
+"raw_t0": 39.004
+},
+{
+"i": 107,
+"w": "begging",
+"s": 11,
+"t0": 39.447,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+39.127,
+39.127,
+39.127
+],
+"t1": 39.647,
+"raw_t0": 39.447
+},
+{
+"i": 108,
+"w": "to",
+"s": 11,
+"t0": 39.647,
+"src": "aligner median of 3",
+"spread": 0.14,
+"est": [
+39.587,
+39.647,
+39.727
+],
+"t1": 39.967,
+"raw_t0": 39.647
+},
+{
+"i": 109,
+"w": "stay.",
+"s": 11,
+"t0": 39.967,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+39.947,
+39.967,
+39.987
+],
+"t1": 40.406,
+"raw_t0": 39.967
+},
+{
+"i": 110,
+"w": "Then",
+"s": 12,
+"t0": 41.379,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+41.059,
+41.059,
+41.059
+],
+"t1": 41.559,
+"raw_t0": 41.379
+},
+{
+"i": 111,
+"w": "one",
+"s": 12,
+"t0": 41.559,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+41.559,
+41.559,
+41.599
+],
+"t1": 41.809,
+"raw_t0": 41.559
+},
+{
+"i": 112,
+"w": "year,",
+"s": 12,
+"t0": 41.809,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+41.799,
+41.799,
+41.819
+],
+"t1": 42.18,
+"raw_t0": 41.799
+},
+{
+"i": 113,
+"w": "a",
+"s": 12,
+"t0": 42.36,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+42.04,
+42.04,
+42.04
+],
+"t1": 42.488,
+"raw_t0": 42.36
+},
+{
+"i": 114,
+"w": "quiet",
+"s": 12,
+"t0": 42.488,
+"src": "aligner, then moved to the acoustic onset after a dip (+28 ms)",
+"spread": 0.06,
+"est": [
+42.42,
+42.46,
+42.48
+],
+"t1": 42.86,
+"raw_t0": 42.46
+},
+{
+"i": 115,
+"w": "young",
+"s": 12,
+"t0": 42.86,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.12,
+"est": [
+42.78,
+42.84,
+42.9
+],
+"t1": 43.12,
+"raw_t0": 42.84
+},
+{
+"i": 116,
+"w": "man",
+"s": 12,
+"t0": 43.12,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+43.1,
+43.12,
+43.12
+],
+"t1": 43.44,
+"raw_t0": 43.12
+},
+{
+"i": 117,
+"w": "was",
+"s": 12,
+"t0": 43.44,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+43.4,
+43.42,
+43.46
+],
+"t1": 43.698,
+"raw_t0": 43.42
+},
+{
+"i": 118,
+"w": "crowned.",
+"s": 12,
+"t0": 43.698,
+"src": "aligner, then moved to the acoustic onset after a dip (+58 ms)",
+"spread": 0.04,
+"est": [
+43.62,
+43.64,
+43.66
+],
+"t1": 44.096,
+"raw_t0": 43.64
+},
+{
+"i": 119,
+"w": "And",
+"s": 13,
+"t0": 44.55,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+44.115,
+44.115,
+44.115
+],
+"t1": 44.635,
+"raw_t0": 44.435
+},
+{
+"i": 120,
+"w": "from",
+"s": 13,
+"t0": 44.635,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+44.615,
+44.635,
+44.655
+],
+"t1": 44.775,
+"raw_t0": 44.635
+},
+{
+"i": 121,
+"w": "his",
+"s": 13,
+"t0": 44.775,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+44.755,
+44.775,
+44.795
+],
+"t1": 44.935,
+"raw_t0": 44.775
+},
+{
+"i": 122,
+"w": "very",
+"s": 13,
+"t0": 44.935,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+44.915,
+44.935,
+44.955
+],
+"t1": 45.345,
+"raw_t0": 44.935
+},
+{
+"i": 123,
+"w": "first",
+"s": 13,
+"t0": 45.345,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+45.235,
+45.235,
+45.275
+],
+"t1": 45.625,
+"raw_t0": 45.235
+},
+{
+"i": 124,
+"w": "day,",
+"s": 13,
+"t0": 45.625,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.12,
+"est": [
+45.515,
+45.555,
+45.635
+],
+"t1": 46.058,
+"raw_t0": 45.555
+},
+{
+"i": 125,
+"w": "he",
+"s": 13,
+"t0": 46.174,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+45.854,
+45.854,
+45.854
+],
+"t1": 46.333,
+"raw_t0": 46.174
+},
+{
+"i": 126,
+"w": "did",
+"s": 13,
+"t0": 46.333,
+"src": "aligner, then moved to the acoustic onset after a dip (+59 ms)",
+"spread": 0.02,
+"est": [
+46.274,
+46.274,
+46.294
+],
+"t1": 46.468,
+"raw_t0": 46.274
+},
+{
+"i": 127,
+"w": "something",
+"s": 13,
+"t0": 46.468,
+"src": "aligner, then moved to the acoustic onset after a dip (+34 ms)",
+"spread": 0.06,
+"est": [
+46.414,
+46.434,
+46.474
+],
+"t1": 46.804,
+"raw_t0": 46.434
+},
+{
+"i": 128,
+"w": "strange.",
+"s": 13,
+"t0": 46.804,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.1,
+"est": [
+46.714,
+46.754,
+46.814
+],
+"t1": 47.545,
+"raw_t0": 46.754
+},
+{
+"i": 129,
+"w": "He",
+"s": 14,
+"t0": 48.386,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+48.066,
+48.066,
+48.066
+],
+"t1": 48.627,
+"raw_t0": 48.386
+},
+{
+"i": 130,
+"w": "barely",
+"s": 14,
+"t0": 48.627,
+"src": "aligner, then moved to the acoustic onset after a dip (+121 ms)",
+"spread": 0.04,
+"est": [
+48.466,
+48.506,
+48.506
+],
+"t1": 48.866,
+"raw_t0": 48.506
+},
+{
+"i": 131,
+"w": "touched",
+"s": 14,
+"t0": 48.866,
+"src": "aligner median of 3",
+"spread": 0.16,
+"est": [
+48.766,
+48.866,
+48.926
+],
+"t1": 49.491,
+"raw_t0": 48.866
+},
+{
+"i": 132,
+"w": "the",
+"s": 14,
+"t0": 49.491,
+"src": "aligner, then moved to the acoustic onset after a dip (+85 ms)",
+"spread": 0.1,
+"est": [
+49.326,
+49.406,
+49.426
+],
+"t1": 49.606,
+"raw_t0": 49.406
+},
+{
+"i": 133,
+"w": "feasts.",
+"s": 14,
+"t0": 49.606,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+49.586,
+49.606,
+49.686
+],
+"t1": 50.185,
+"raw_t0": 49.606
+},
+{
+"i": 134,
+"w": "Instead,",
+"s": 15,
+"t0": 50.575,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+50.255,
+50.255,
+50.255
+],
+"t1": 51.341,
+"raw_t0": 50.575
+},
+{
+"i": 135,
+"w": "every",
+"s": 15,
+"t0": 51.433,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+51.113,
+51.113,
+51.113
+],
+"t1": 51.703,
+"raw_t0": 51.433
+},
+{
+"i": 136,
+"w": "morning,",
+"s": 15,
+"t0": 51.703,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+51.653,
+51.653,
+51.693
+],
+"t1": 52.276,
+"raw_t0": 51.653
+},
+{
+"i": 137,
+"w": "he",
+"s": 15,
+"t0": 52.351,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+52.031,
+52.031,
+52.031
+],
+"t1": 52.486,
+"raw_t0": 52.351
+},
+{
+"i": 138,
+"w": "quietly",
+"s": 15,
+"t0": 52.486,
+"src": "aligner, then moved to the acoustic onset after a dip (+35 ms)",
+"spread": 0.04,
+"est": [
+52.431,
+52.451,
+52.471
+],
+"t1": 52.971,
+"raw_t0": 52.451
+},
+{
+"i": 139,
+"w": "sent",
+"s": 15,
+"t0": 52.971,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.12,
+"est": [
+52.831,
+52.851,
+52.951
+],
+"t1": 53.249,
+"raw_t0": 52.851
+},
+{
+"i": 140,
+"w": "builders,",
+"s": 15,
+"t0": 53.249,
+"src": "aligner, then moved to the acoustic onset after a dip (+18 ms)",
+"spread": 0.04,
+"est": [
+53.211,
+53.231,
+53.251
+],
+"t1": 53.771,
+"raw_t0": 53.231
+},
+{
+"i": 141,
+"w": "farmers,",
+"s": 15,
+"t0": 53.771,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+53.731,
+53.771,
+53.831
+],
+"t1": 54.331,
+"raw_t0": 53.771
+},
+{
+"i": 142,
+"w": "and",
+"s": 15,
+"t0": 54.331,
+"src": "aligner median of 3",
+"spread": 0.12,
+"est": [
+54.271,
+54.331,
+54.391
+],
+"t1": 54.691,
+"raw_t0": 54.331
+},
+{
+"i": 143,
+"w": "workers",
+"s": 15,
+"t0": 54.691,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+54.671,
+54.691,
+54.731
+],
+"t1": 55.091,
+"raw_t0": 54.691
+},
+{
+"i": 144,
+"w": "across",
+"s": 15,
+"t0": 55.091,
+"src": "aligner median of 3",
+"spread": 0.14,
+"est": [
+55.051,
+55.091,
+55.191
+],
+"t1": 55.741,
+"raw_t0": 55.091
+},
+{
+"i": 145,
+"w": "the",
+"s": 15,
+"t0": 55.741,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.14,
+"est": [
+55.531,
+55.631,
+55.671
+],
+"t1": 55.891,
+"raw_t0": 55.631
+},
+{
+"i": 146,
+"w": "sea",
+"s": 15,
+"t0": 55.891,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+55.851,
+55.891,
+55.931
+],
+"t1": 56.171,
+"raw_t0": 55.891
+},
+{
+"i": 147,
+"w": "to",
+"s": 15,
+"t0": 56.171,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+56.151,
+56.151,
+56.191
+],
+"t1": 56.371,
+"raw_t0": 56.151
+},
+{
+"i": 148,
+"w": "that",
+"s": 15,
+"t0": 56.371,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+56.331,
+56.371,
+56.391
+],
+"t1": 56.531,
+"raw_t0": 56.371
+},
+{
+"i": 149,
+"w": "island.",
+"s": 15,
+"t0": 56.531,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+56.511,
+56.531,
+56.571
+],
+"t1": 56.973,
+"raw_t0": 56.531
+},
+{
+"i": 150,
+"w": "No",
+"s": 16,
+"t0": 57.388,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+57.068,
+57.068,
+57.068
+],
+"t1": 57.588,
+"raw_t0": 57.388
+},
+{
+"i": 151,
+"w": "one",
+"s": 16,
+"t0": 57.588,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+57.588,
+57.588,
+57.608
+],
+"t1": 57.748,
+"raw_t0": 57.588
+},
+{
+"i": 152,
+"w": "understood.",
+"s": 16,
+"t0": 57.748,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+57.748,
+57.748,
+57.788
+],
+"t1": 58.445,
+"raw_t0": 57.748
+},
+{
+"i": 153,
+"w": "And",
+"s": 17,
+"t0": 59.524,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+59.204,
+59.204,
+59.204
+],
+"t1": 59.644,
+"raw_t0": 59.524
+},
+{
+"i": 154,
+"w": "the",
+"s": 17,
+"t0": 59.644,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+59.624,
+59.644,
+59.644
+],
+"t1": 59.744,
+"raw_t0": 59.644
+},
+{
+"i": 155,
+"w": "year",
+"s": 17,
+"t0": 59.744,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+59.744,
+59.744,
+59.804
+],
+"t1": 60.024,
+"raw_t0": 59.744
+},
+{
+"i": 156,
+"w": "went",
+"s": 17,
+"t0": 60.024,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+60.004,
+60.024,
+60.044
+],
+"t1": 60.468,
+"raw_t0": 60.024
+},
+{
+"i": 157,
+"w": "by.",
+"s": 17,
+"t0": 60.468,
+"src": "aligner, then moved to the acoustic onset after a dip (+104 ms)",
+"spread": 0.02,
+"est": [
+60.364,
+60.364,
+60.384
+],
+"t1": 60.809,
+"raw_t0": 60.364
+},
+{
+"i": 158,
+"w": "On",
+"s": 18,
+"t0": 61.544,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+61.224,
+61.224,
+61.224
+],
+"t1": 61.664,
+"raw_t0": 61.544
+},
+{
+"i": 159,
+"w": "his",
+"s": 18,
+"t0": 61.664,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+61.664,
+61.664,
+61.704
+],
+"t1": 61.824,
+"raw_t0": 61.664
+},
+{
+"i": 160,
+"w": "last",
+"s": 18,
+"t0": 61.824,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+61.804,
+61.824,
+61.864
+],
+"t1": 62.174,
+"raw_t0": 61.824
+},
+{
+"i": 161,
+"w": "day,",
+"s": 18,
+"t0": 62.174,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+62.084,
+62.104,
+62.144
+],
+"t1": 62.681,
+"raw_t0": 62.104
+},
+{
+"i": 162,
+"w": "the",
+"s": 18,
+"t0": 62.771,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+62.451,
+62.451,
+62.451
+],
+"t1": 62.851,
+"raw_t0": 62.771
+},
+{
+"i": 163,
+"w": "whole",
+"s": 18,
+"t0": 62.851,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+62.851,
+62.851,
+62.891
+],
+"t1": 63.151,
+"raw_t0": 62.851
+},
+{
+"i": 164,
+"w": "kingdom",
+"s": 18,
+"t0": 63.151,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+63.151,
+63.151,
+63.171
+],
+"t1": 63.651,
+"raw_t0": 63.151
+},
+{
+"i": 165,
+"w": "gathered",
+"s": 18,
+"t0": 63.651,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+63.551,
+63.571,
+63.611
+],
+"t1": 64.011,
+"raw_t0": 63.571
+},
+{
+"i": 166,
+"w": "at",
+"s": 18,
+"t0": 64.011,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+63.971,
+64.011,
+64.051
+],
+"t1": 64.224,
+"raw_t0": 64.011
+},
+{
+"i": 167,
+"w": "the",
+"s": 18,
+"t0": 64.224,
+"src": "aligner, then moved to the acoustic onset after a dip (+13 ms)",
+"spread": 0.04,
+"est": [
+64.211,
+64.211,
+64.251
+],
+"t1": 64.351,
+"raw_t0": 64.211
+},
+{
+"i": 168,
+"w": "shore,",
+"s": 18,
+"t0": 64.351,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+64.311,
+64.351,
+64.371
+],
+"t1": 64.91,
+"raw_t0": 64.351
+},
+{
+"i": 169,
+"w": "waiting",
+"s": 18,
+"t0": 65.005,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+64.685,
+64.685,
+64.685
+],
+"t1": 65.265,
+"raw_t0": 65.005
+},
+{
+"i": 170,
+"w": "for",
+"s": 18,
+"t0": 65.265,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+65.265,
+65.265,
+65.305
+],
+"t1": 65.565,
+"raw_t0": 65.265
+},
+{
+"i": 171,
+"w": "him",
+"s": 18,
+"t0": 65.565,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+65.545,
+65.565,
+65.565
+],
+"t1": 65.693,
+"raw_t0": 65.565
+},
+{
+"i": 172,
+"w": "to",
+"s": 18,
+"t0": 65.693,
+"src": "aligner, then moved to the acoustic onset after a dip (+48 ms)",
+"spread": 0.02,
+"est": [
+65.645,
+65.645,
+65.665
+],
+"t1": 65.877,
+"raw_t0": 65.645
+},
+{
+"i": 173,
+"w": "break",
+"s": 18,
+"t0": 65.877,
+"src": "aligner, then moved to the acoustic onset after a dip (+52 ms)",
+"spread": 0.1,
+"est": [
+65.765,
+65.825,
+65.865
+],
+"t1": 66.174,
+"raw_t0": 65.825
+},
+{
+"i": 174,
+"w": "down",
+"s": 18,
+"t0": 66.174,
+"src": "aligner, then moved to the acoustic onset after a dip (+109 ms)",
+"spread": 0.06,
+"est": [
+66.025,
+66.065,
+66.085
+],
+"t1": 66.455,
+"raw_t0": 66.065
+},
+{
+"i": 175,
+"w": "like",
+"s": 18,
+"t0": 66.455,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.08,
+"est": [
+66.385,
+66.445,
+66.465
+],
+"t1": 66.665,
+"raw_t0": 66.445
+},
+{
+"i": 176,
+"w": "every",
+"s": 18,
+"t0": 66.665,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+66.645,
+66.665,
+66.685
+],
+"t1": 67.065,
+"raw_t0": 66.665
+},
+{
+"i": 177,
+"w": "king",
+"s": 18,
+"t0": 67.065,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+67.025,
+67.045,
+67.065
+],
+"t1": 67.305,
+"raw_t0": 67.045
+},
+{
+"i": 178,
+"w": "before",
+"s": 18,
+"t0": 67.305,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+67.265,
+67.285,
+67.305
+],
+"t1": 67.685,
+"raw_t0": 67.285
+},
+{
+"i": 179,
+"w": "him.",
+"s": 18,
+"t0": 67.685,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.08,
+"est": [
+67.605,
+67.645,
+67.685
+],
+"t1": 67.963,
+"raw_t0": 67.645
+},
+{
+"i": 180,
+"w": "But",
+"s": 19,
+"t0": 68.41,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+68.09,
+68.09,
+68.09
+],
+"t1": 68.49,
+"raw_t0": 68.41
+},
+{
+"i": 181,
+"w": "he",
+"s": 19,
+"t0": 68.49,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+68.49,
+68.49,
+68.51
+],
+"t1": 68.61,
+"raw_t0": 68.49
+},
+{
+"i": 182,
+"w": "walked",
+"s": 19,
+"t0": 68.61,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+68.59,
+68.61,
+68.63
+],
+"t1": 68.932,
+"raw_t0": 68.61
+},
+{
+"i": 183,
+"w": "to",
+"s": 19,
+"t0": 68.932,
+"src": "aligner, then moved to the acoustic onset after a dip (+82 ms)",
+"spread": 0.08,
+"est": [
+68.85,
+68.85,
+68.93
+],
+"t1": 69.05,
+"raw_t0": 68.85
+},
+{
+"i": 184,
+"w": "the",
+"s": 19,
+"t0": 69.05,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+69.05,
+69.05,
+69.07
+],
+"t1": 69.15,
+"raw_t0": 69.05
+},
+{
+"i": 185,
+"w": "boat,",
+"s": 19,
+"t0": 69.15,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+69.15,
+69.15,
+69.17
+],
+"t1": 69.524,
+"raw_t0": 69.15
+},
+{
+"i": 186,
+"w": "smiling.",
+"s": 19,
+"t0": 69.97,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+69.65,
+69.65,
+69.65
+],
+"t1": 70.73,
+"raw_t0": 69.97
+},
+{
+"i": 187,
+"w": "The",
+"s": 20,
+"t0": 71.699,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+71.379,
+71.379,
+71.379
+],
+"t1": 71.789,
+"raw_t0": 71.699
+},
+{
+"i": 188,
+"w": "boatman",
+"s": 20,
+"t0": 71.789,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+71.779,
+71.779,
+71.819
+],
+"t1": 72.129,
+"raw_t0": 71.779
+},
+{
+"i": 189,
+"w": "asked,",
+"s": 20,
+"t0": 72.129,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+72.099,
+72.119,
+72.119
+],
+"t1": 72.493,
+"raw_t0": 72.119
+},
+{
+"i": 190,
+"w": "every",
+"s": 20,
+"t0": 72.85,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+72.53,
+72.53,
+72.53
+],
+"t1": 73.15,
+"raw_t0": 72.85
+},
+{
+"i": 191,
+"w": "king",
+"s": 20,
+"t0": 73.15,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+73.11,
+73.13,
+73.15
+],
+"t1": 73.48,
+"raw_t0": 73.13
+},
+{
+"i": 192,
+"w": "cried",
+"s": 20,
+"t0": 73.48,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+73.43,
+73.43,
+73.45
+],
+"t1": 73.9,
+"raw_t0": 73.43
+},
+{
+"i": 193,
+"w": "on",
+"s": 20,
+"t0": 73.9,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+73.85,
+73.85,
+73.91
+],
+"t1": 74.07,
+"raw_t0": 73.85
+},
+{
+"i": 194,
+"w": "this",
+"s": 20,
+"t0": 74.07,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+74.05,
+74.07,
+74.11
+],
+"t1": 74.33,
+"raw_t0": 74.07
+},
+{
+"i": 195,
+"w": "day.",
+"s": 20,
+"t0": 74.33,
+"src": "aligner, then moved to the acoustic onset after a dip (+60 ms)",
+"spread": 0.04,
+"est": [
+74.25,
+74.27,
+74.29
+],
+"t1": 74.61,
+"raw_t0": 74.27
+},
+{
+"i": 196,
+"w": "Why",
+"s": 21,
+"t0": 75.257,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+74.937,
+74.937,
+74.937
+],
+"t1": 75.437,
+"raw_t0": 75.257
+},
+{
+"i": 197,
+"w": "are",
+"s": 21,
+"t0": 75.437,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+75.417,
+75.417,
+75.437
+],
+"t1": 75.567,
+"raw_t0": 75.417
+},
+{
+"i": 198,
+"w": "you",
+"s": 21,
+"t0": 75.567,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+75.537,
+75.557,
+75.577
+],
+"t1": 75.697,
+"raw_t0": 75.557
+},
+{
+"i": 199,
+"w": "smiling?",
+"s": 21,
+"t0": 75.697,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+75.657,
+75.697,
+75.697
+],
+"t1": 76.348,
+"raw_t0": 75.697
+},
+{
+"i": 200,
+"w": "The",
+"s": 22,
+"t0": 77.161,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+76.841,
+76.841,
+76.841
+],
+"t1": 77.261,
+"raw_t0": 77.161
+},
+{
+"i": 201,
+"w": "young",
+"s": 22,
+"t0": 77.261,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+77.241,
+77.261,
+77.301
+],
+"t1": 77.421,
+"raw_t0": 77.261
+},
+{
+"i": 202,
+"w": "king",
+"s": 22,
+"t0": 77.421,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+77.421,
+77.421,
+77.441
+],
+"t1": 77.661,
+"raw_t0": 77.421
+},
+{
+"i": 203,
+"w": "said,",
+"s": 22,
+"t0": 77.661,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+77.641,
+77.661,
+77.701
+],
+"t1": 78.075,
+"raw_t0": 77.661
+},
+{
+"i": 204,
+"w": "because",
+"s": 22,
+"t0": 78.433,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+78.113,
+78.113,
+78.113
+],
+"t1": 78.633,
+"raw_t0": 78.433
+},
+{
+"i": 205,
+"w": "while",
+"s": 22,
+"t0": 78.633,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+78.593,
+78.633,
+78.653
+],
+"t1": 78.873,
+"raw_t0": 78.633
+},
+{
+"i": 206,
+"w": "they",
+"s": 22,
+"t0": 78.873,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+78.853,
+78.873,
+78.893
+],
+"t1": 79.153,
+"raw_t0": 78.873
+},
+{
+"i": 207,
+"w": "enjoyed",
+"s": 22,
+"t0": 79.153,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+79.133,
+79.133,
+79.153
+],
+"t1": 79.493,
+"raw_t0": 79.133
+},
+{
+"i": 208,
+"w": "the",
+"s": 22,
+"t0": 79.493,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.14,
+"est": [
+79.393,
+79.473,
+79.533
+],
+"t1": 79.698,
+"raw_t0": 79.473
+},
+{
+"i": 209,
+"w": "palace,",
+"s": 22,
+"t0": 79.698,
+"src": "aligner, then moved to the acoustic onset after a dip (+25 ms)",
+"spread": 0.1,
+"est": [
+79.653,
+79.673,
+79.753
+],
+"t1": 80.338,
+"raw_t0": 79.673
+},
+{
+"i": 210,
+"w": "I",
+"s": 22,
+"t0": 80.561,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+80.241,
+80.241,
+80.241
+],
+"t1": 80.861,
+"raw_t0": 80.561
+},
+{
+"i": 211,
+"w": "built",
+"s": 22,
+"t0": 80.861,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+80.761,
+80.781,
+80.821
+],
+"t1": 81.151,
+"raw_t0": 80.781
+},
+{
+"i": 212,
+"w": "a",
+"s": 22,
+"t0": 81.151,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+81.041,
+81.041,
+81.081
+],
+"t1": 81.241,
+"raw_t0": 81.041
+},
+{
+"i": 213,
+"w": "new",
+"s": 22,
+"t0": 81.241,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+81.241,
+81.241,
+81.281
+],
+"t1": 81.421,
+"raw_t0": 81.241
+},
+{
+"i": 214,
+"w": "one.",
+"s": 22,
+"t0": 81.421,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+81.401,
+81.421,
+81.441
+],
+"t1": 81.726,
+"raw_t0": 81.421
+},
+{
+"i": 215,
+"w": "That",
+"s": 23,
+"t0": 82.566,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+82.246,
+82.246,
+82.246
+],
+"t1": 82.706,
+"raw_t0": 82.566
+},
+{
+"i": 216,
+"w": "island",
+"s": 23,
+"t0": 82.706,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+82.686,
+82.706,
+82.726
+],
+"t1": 83.106,
+"raw_t0": 82.706
+},
+{
+"i": 217,
+"w": "isn't",
+"s": 23,
+"t0": 83.106,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+82.986,
+83.026,
+83.046
+],
+"t1": 83.366,
+"raw_t0": 83.026
+},
+{
+"i": 218,
+"w": "a",
+"s": 23,
+"t0": 83.366,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+83.306,
+83.366,
+83.386
+],
+"t1": 83.446,
+"raw_t0": 83.366
+},
+{
+"i": 219,
+"w": "jungle",
+"s": 23,
+"t0": 83.446,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+83.406,
+83.446,
+83.486
+],
+"t1": 83.706,
+"raw_t0": 83.446
+},
+{
+"i": 220,
+"w": "anymore.",
+"s": 23,
+"t0": 83.706,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+83.686,
+83.706,
+83.766
+],
+"t1": 84.285,
+"raw_t0": 83.706
+},
+{
+"i": 221,
+"w": "It",
+"s": 24,
+"t0": 84.659,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+84.182,
+84.182,
+84.182
+],
+"t1": 84.742,
+"raw_t0": 84.502
+},
+{
+"i": 222,
+"w": "has",
+"s": 24,
+"t0": 84.742,
+"src": "aligner median of 3",
+"spread": 0.0,
+"est": [
+84.742,
+84.742,
+84.742
+],
+"t1": 84.922,
+"raw_t0": 84.742
+},
+{
+"i": 223,
+"w": "farms,",
+"s": 24,
+"t0": 84.922,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+84.902,
+84.902,
+84.962
+],
+"t1": 85.422,
+"raw_t0": 84.902
+},
+{
+"i": 224,
+"w": "homes,",
+"s": 24,
+"t0": 85.422,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+85.422,
+85.422,
+85.502
+],
+"t1": 86.022,
+"raw_t0": 85.422
+},
+{
+"i": 225,
+"w": "and",
+"s": 24,
+"t0": 86.022,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+85.942,
+86.022,
+86.022
+],
+"t1": 86.518,
+"raw_t0": 86.022
+},
+{
+"i": 226,
+"w": "people",
+"s": 24,
+"t0": 86.518,
+"src": "aligner, then moved to the acoustic onset after a dip (+76 ms)",
+"spread": 0.06,
+"est": [
+86.402,
+86.442,
+86.462
+],
+"t1": 86.842,
+"raw_t0": 86.442
+},
+{
+"i": 227,
+"w": "waiting",
+"s": 24,
+"t0": 86.842,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+86.822,
+86.842,
+86.862
+],
+"t1": 87.282,
+"raw_t0": 86.842
+},
+{
+"i": 228,
+"w": "for",
+"s": 24,
+"t0": 87.282,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+87.162,
+87.182,
+87.222
+],
+"t1": 87.522,
+"raw_t0": 87.182
+},
+{
+"i": 229,
+"w": "me.",
+"s": 24,
+"t0": 87.522,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+87.502,
+87.502,
+87.522
+],
+"t1": 87.704,
+"raw_t0": 87.502
+},
+{
+"i": 230,
+"w": "They",
+"s": 25,
+"t0": 88.09,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+87.77,
+87.77,
+87.77
+],
+"t1": 88.23,
+"raw_t0": 88.09
+},
+{
+"i": 231,
+"w": "were",
+"s": 25,
+"t0": 88.23,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+88.21,
+88.23,
+88.25
+],
+"t1": 88.455,
+"raw_t0": 88.23
+},
+{
+"i": 232,
+"w": "kings",
+"s": 25,
+"t0": 88.455,
+"src": "aligner, then moved to the acoustic onset after a dip (+45 ms)",
+"spread": 0.02,
+"est": [
+88.39,
+88.41,
+88.41
+],
+"t1": 88.69,
+"raw_t0": 88.41
+},
+{
+"i": 233,
+"w": "for",
+"s": 25,
+"t0": 88.69,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+88.67,
+88.69,
+88.75
+],
+"t1": 89.01,
+"raw_t0": 88.69
+},
+{
+"i": 234,
+"w": "one",
+"s": 25,
+"t0": 89.01,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+88.99,
+89.01,
+89.05
+],
+"t1": 89.32,
+"raw_t0": 89.01
+},
+{
+"i": 235,
+"w": "year.",
+"s": 25,
+"t0": 89.32,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.0,
+"est": [
+89.31,
+89.31,
+89.31
+],
+"t1": 89.719,
+"raw_t0": 89.31
+},
+{
+"i": 236,
+"w": "I'll",
+"s": 26,
+"t0": 90.065,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+89.745,
+89.745,
+89.745
+],
+"t1": 90.325,
+"raw_t0": 90.065
+},
+{
+"i": 237,
+"w": "live",
+"s": 26,
+"t0": 90.325,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+90.305,
+90.325,
+90.345
+],
+"t1": 90.465,
+"raw_t0": 90.325
+},
+{
+"i": 238,
+"w": "well",
+"s": 26,
+"t0": 90.465,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+90.445,
+90.465,
+90.485
+],
+"t1": 90.825,
+"raw_t0": 90.465
+},
+{
+"i": 239,
+"w": "for",
+"s": 26,
+"t0": 90.825,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+90.805,
+90.825,
+90.845
+],
+"t1": 91.105,
+"raw_t0": 90.825
+},
+{
+"i": 240,
+"w": "the",
+"s": 26,
+"t0": 91.105,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+91.085,
+91.105,
+91.125
+],
+"t1": 91.225,
+"raw_t0": 91.105
+},
+{
+"i": 241,
+"w": "rest",
+"s": 26,
+"t0": 91.225,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+91.185,
+91.225,
+91.245
+],
+"t1": 91.485,
+"raw_t0": 91.225
+},
+{
+"i": 242,
+"w": "of",
+"s": 26,
+"t0": 91.485,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+91.445,
+91.485,
+91.525
+],
+"t1": 91.665,
+"raw_t0": 91.485
+},
+{
+"i": 243,
+"w": "my",
+"s": 26,
+"t0": 91.665,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+91.645,
+91.665,
+91.705
+],
+"t1": 91.865,
+"raw_t0": 91.665
+},
+{
+"i": 244,
+"w": "life.",
+"s": 26,
+"t0": 91.865,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+91.845,
+91.865,
+91.885
+],
+"t1": 92.311,
+"raw_t0": 91.865
+},
+{
+"i": 245,
+"w": "That's",
+"s": 27,
+"t0": 93.113,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+92.793,
+92.793,
+92.793
+],
+"t1": 93.413,
+"raw_t0": 93.113
+},
+{
+"i": 246,
+"w": "life.",
+"s": 27,
+"t0": 93.413,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+93.393,
+93.413,
+93.473
+],
+"t1": 93.865,
+"raw_t0": 93.413
+},
+{
+"i": 247,
+"w": "Your",
+"s": 28,
+"t0": 94.856,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+94.536,
+94.536,
+94.536
+],
+"t1": 94.976,
+"raw_t0": 94.856
+},
+{
+"i": 248,
+"w": "youth,",
+"s": 28,
+"t0": 94.976,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+94.976,
+94.976,
+95.016
+],
+"t1": 95.552,
+"raw_t0": 94.976
+},
+{
+"i": 249,
+"w": "your",
+"s": 28,
+"t0": 95.648,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+95.328,
+95.328,
+95.328
+],
+"t1": 95.748,
+"raw_t0": 95.648
+},
+{
+"i": 250,
+"w": "energy,",
+"s": 28,
+"t0": 95.748,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+95.748,
+95.748,
+95.788
+],
+"t1": 96.448,
+"raw_t0": 95.748
+},
+{
+"i": 251,
+"w": "your",
+"s": 28,
+"t0": 96.557,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+96.237,
+96.237,
+96.237
+],
+"t1": 96.657,
+"raw_t0": 96.557
+},
+{
+"i": 252,
+"w": "free",
+"s": 28,
+"t0": 96.657,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+96.637,
+96.657,
+96.697
+],
+"t1": 97.012,
+"raw_t0": 96.657
+},
+{
+"i": 253,
+"w": "time,",
+"s": 28,
+"t0": 97.012,
+"src": "aligner, then moved to the acoustic onset after a dip (+55 ms)",
+"spread": 0.02,
+"est": [
+96.937,
+96.957,
+96.957
+],
+"t1": 97.568,
+"raw_t0": 96.957
+},
+{
+"i": 254,
+"w": "that's",
+"s": 28,
+"t0": 97.882,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+97.562,
+97.562,
+97.562
+],
+"t1": 98.172,
+"raw_t0": 97.882
+},
+{
+"i": 255,
+"w": "your",
+"s": 28,
+"t0": 98.172,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+98.142,
+98.162,
+98.202
+],
+"t1": 98.282,
+"raw_t0": 98.162
+},
+{
+"i": 256,
+"w": "one",
+"s": 28,
+"t0": 98.282,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+98.282,
+98.282,
+98.302
+],
+"t1": 98.602,
+"raw_t0": 98.282
+},
+{
+"i": 257,
+"w": "year",
+"s": 28,
+"t0": 98.602,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+98.582,
+98.602,
+98.642
+],
+"t1": 98.932,
+"raw_t0": 98.602
+},
+{
+"i": 258,
+"w": "on",
+"s": 28,
+"t0": 98.932,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+98.882,
+98.882,
+98.902
+],
+"t1": 99.082,
+"raw_t0": 98.882
+},
+{
+"i": 259,
+"w": "the",
+"s": 28,
+"t0": 99.082,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+99.082,
+99.082,
+99.122
+],
+"t1": 99.222,
+"raw_t0": 99.082
+},
+{
+"i": 260,
+"w": "throne.",
+"s": 28,
+"t0": 99.222,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+99.182,
+99.222,
+99.262
+],
+"t1": 99.64,
+"raw_t0": 99.222
+},
+{
+"i": 261,
+"w": "You",
+"s": 29,
+"t0": 100.037,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+99.717,
+99.717,
+99.717
+],
+"t1": 100.147,
+"raw_t0": 100.037
+},
+{
+"i": 262,
+"w": "can",
+"s": 29,
+"t0": 100.147,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.02,
+"est": [
+100.117,
+100.117,
+100.137
+],
+"t1": 100.257,
+"raw_t0": 100.117
+},
+{
+"i": 263,
+"w": "spend",
+"s": 29,
+"t0": 100.257,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+100.237,
+100.257,
+100.297
+],
+"t1": 100.557,
+"raw_t0": 100.257
+},
+{
+"i": 264,
+"w": "it",
+"s": 29,
+"t0": 100.557,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+100.517,
+100.557,
+100.557
+],
+"t1": 100.677,
+"raw_t0": 100.557
+},
+{
+"i": 265,
+"w": "enjoying",
+"s": 29,
+"t0": 100.677,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+100.677,
+100.677,
+100.737
+],
+"t1": 101.087,
+"raw_t0": 100.677
+},
+{
+"i": 266,
+"w": "the",
+"s": 29,
+"t0": 101.087,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.16,
+"est": [
+100.897,
+100.977,
+101.057
+],
+"t1": 101.233,
+"raw_t0": 100.977
+},
+{
+"i": 267,
+"w": "palace",
+"s": 29,
+"t0": 101.233,
+"src": "aligner, then moved to the acoustic onset after a dip (+16 ms)",
+"spread": 0.1,
+"est": [
+101.197,
+101.217,
+101.297
+],
+"t1": 101.8,
+"raw_t0": 101.217
+},
+{
+"i": 268,
+"w": "or",
+"s": 29,
+"t0": 102.158,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+101.838,
+101.838,
+101.838
+],
+"t1": 102.258,
+"raw_t0": 102.158
+},
+{
+"i": 269,
+"w": "building",
+"s": 29,
+"t0": 102.258,
+"src": "aligner median of 3",
+"spread": 0.02,
+"est": [
+102.238,
+102.258,
+102.258
+],
+"t1": 102.578,
+"raw_t0": 102.258
+},
+{
+"i": 270,
+"w": "the",
+"s": 29,
+"t0": 102.578,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+102.538,
+102.578,
+102.638
+],
+"t1": 102.818,
+"raw_t0": 102.578
+},
+{
+"i": 271,
+"w": "island",
+"s": 29,
+"t0": 102.818,
+"src": "aligner median of 3",
+"spread": 0.08,
+"est": [
+102.798,
+102.818,
+102.878
+],
+"t1": 103.268,
+"raw_t0": 102.818
+},
+{
+"i": 272,
+"w": "you'll",
+"s": 29,
+"t0": 103.268,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.08,
+"est": [
+103.158,
+103.158,
+103.238
+],
+"t1": 103.518,
+"raw_t0": 103.158
+},
+{
+"i": 273,
+"w": "have",
+"s": 29,
+"t0": 103.518,
+"src": "aligner median of 3",
+"spread": 0.04,
+"est": [
+103.498,
+103.518,
+103.538
+],
+"t1": 103.706,
+"raw_t0": 103.518
+},
+{
+"i": 274,
+"w": "to",
+"s": 29,
+"t0": 103.706,
+"src": "aligner, then moved to the acoustic onset after a dip (+68 ms)",
+"spread": 0.04,
+"est": [
+103.618,
+103.638,
+103.658
+],
+"t1": 103.818,
+"raw_t0": 103.638
+},
+{
+"i": 275,
+"w": "live",
+"s": 29,
+"t0": 103.818,
+"src": "aligner median of 3",
+"spread": 0.06,
+"est": [
+103.798,
+103.818,
+103.858
+],
+"t1": 104.048,
+"raw_t0": 103.818
+},
+{
+"i": 276,
+"w": "on.",
+"s": 29,
+"t0": 104.048,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+103.958,
+103.978,
+103.998
+],
+"t1": 104.295,
+"raw_t0": 103.978
+},
+{
+"i": 277,
+"w": "Follow",
+"s": 30,
+"t0": 104.781,
+"src": "acoustic onset",
+"spread": 0.0,
+"est": [
+104.461,
+104.461,
+104.461
+],
+"t1": 105.141,
+"raw_t0": 104.781
+},
+{
+"i": 278,
+"w": "Unlearn",
+"s": 30,
+"t0": 105.141,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+105.061,
+105.121,
+105.121
+],
+"t1": 105.681,
+"raw_t0": 105.121
+},
+{
+"i": 279,
+"w": "for",
+"s": 30,
+"t0": 105.681,
+"src": "aligner median of 3",
+"spread": 0.1,
+"est": [
+105.681,
+105.681,
+105.781
+],
+"t1": 106.051,
+"raw_t0": 105.681
+},
+{
+"i": 280,
+"w": "more",
+"s": 30,
+"t0": 106.051,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+105.981,
+106.001,
+106.021
+],
+"t1": 106.311,
+"raw_t0": 106.001
+},
+{
+"i": 281,
+"w": "stories",
+"s": 30,
+"t0": 106.311,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.06,
+"est": [
+106.241,
+106.261,
+106.301
+],
+"t1": 106.741,
+"raw_t0": 106.261
+},
+{
+"i": 282,
+"w": "like",
+"s": 30,
+"t0": 106.741,
+"src": "set by hand (front-cut test, breath check or zoom sheet)",
+"spread": 0.04,
+"est": [
+106.661,
+106.661,
+106.701
+],
+"t1": 107.002,
+"raw_t0": 106.661
+},
+{
+"i": 283,
+"w": "this.",
+"s": 30,
+"t0": 107.002,
+"src": "aligner, then moved to the acoustic onset after a dip (+81 ms)",
+"spread": 0.04,
+"est": [
+106.921,
+106.921,
+106.961
+],
+"t1": 107.42,
+"raw_t0": 106.921
+}
+]

@@ -1,0 +1,458 @@
+{
+ "head_trim_s": 0.07164583333333334,
+ "pauses": [
+  {
+   "raw_t": 3.14,
+   "kind": "sentence, after the hook",
+   "between": "king. | But",
+   "was": 0.645,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -84.8,
+   "src_s": 3.121,
+   "joins_s_in_tight": [
+    3.044
+   ]
+  },
+  {
+   "raw_t": 6.66,
+   "kind": "BEAT (asked by the lead), after 'last day'",
+   "between": "day. | The",
+   "was": 0.65,
+   "now": 0.9,
+   "op": "lengthened",
+   "join_db": -88.1,
+   "src_s": 6.916,
+   "joins_s_in_tight": [
+    6.564,
+    6.804
+   ]
+  },
+  {
+   "raw_t": 8.4,
+   "kind": "sentence",
+   "between": "simple. | Every",
+   "was": 0.53,
+   "now": 0.34,
+   "op": "shortened",
+   "join_db": -81.2,
+   "src_s": 8.396,
+   "joins_s_in_tight": [
+    8.284
+   ]
+  },
+  {
+   "raw_t": 10.96,
+   "kind": "sentence",
+   "between": "chosen. | For",
+   "was": 0.385,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -74.4,
+   "src_s": 10.938,
+   "joins_s_in_tight": [
+    10.636
+   ]
+  },
+  {
+   "raw_t": 13.95,
+   "kind": "sentence, before the list",
+   "between": "wanted. | Gold,",
+   "was": 0.435,
+   "now": 0.32,
+   "op": "shortened",
+   "join_db": -76.0,
+   "src_s": 14.004,
+   "joins_s_in_tight": [
+    13.617
+   ]
+  },
+  {
+   "raw_t": 17.47,
+   "kind": "sentence, the turn to the boat",
+   "between": "servants. | But",
+   "was": 0.595,
+   "now": 0.42,
+   "op": "shortened",
+   "join_db": -96.1,
+   "src_s": 17.303,
+   "joins_s_in_tight": [
+    16.801
+   ]
+  },
+  {
+   "raw_t": 19.02,
+   "kind": "clause, kept (the gap is a breath at -55 dB)",
+   "between": "day, | a",
+   "was": 0.335,
+   "now": 0.335,
+   "op": "kept"
+  },
+  {
+   "raw_t": 22.72,
+   "kind": "clause",
+   "between": "island | and",
+   "was": 0.325,
+   "now": 0.24,
+   "op": "shortened",
+   "join_db": -68.4,
+   "src_s": 22.746,
+   "joins_s_in_tight": [
+    22.069
+   ]
+  },
+  {
+   "raw_t": 24.7,
+   "kind": "sentence, before the warning",
+   "between": "alone. | No",
+   "was": 0.625,
+   "now": 0.42,
+   "op": "shortened",
+   "join_db": -85.9,
+   "src_s": 24.763,
+   "joins_s_in_tight": [
+    24.001
+   ]
+  },
+  {
+   "raw_t": 27.66,
+   "kind": "BEAT (asked by the lead), after 'never came back'",
+   "between": "back. | So,",
+   "was": 0.785,
+   "now": 1.0,
+   "op": "lengthened",
+   "join_db": -88.6,
+   "src_s": 27.989,
+   "joins_s_in_tight": [
+    27.032,
+    27.237
+   ]
+  },
+  {
+   "raw_t": 30.24,
+   "kind": "sentence",
+   "between": "thing. | He",
+   "was": 0.32,
+   "now": 0.3,
+   "op": "shortened",
+   "join_db": -74.7,
+   "src_s": 30.295,
+   "joins_s_in_tight": [
+    29.543
+   ]
+  },
+  {
+   "raw_t": 36.13,
+   "kind": "sentence + Memer P1 (+0.30 s for a gag)",
+   "between": "end. | And",
+   "was": 0.59,
+   "now": 0.68,
+   "op": "lengthened",
+   "join_db": -88.4,
+   "src_s": 36.356,
+   "joins_s_in_tight": [
+    35.594,
+    35.674
+   ]
+  },
+  {
+   "raw_t": 41.56,
+   "kind": "BEAT (asked by the lead), after 'begging to stay' (already 0.99 s, kept)",
+   "between": "stay. | Then",
+   "was": 0.985,
+   "now": 0.985,
+   "op": "kept"
+  },
+  {
+   "raw_t": 44.94,
+   "kind": "sentence, kept",
+   "between": "crowned. | And",
+   "was": 0.345,
+   "now": 0.345,
+   "op": "kept"
+  },
+  {
+   "raw_t": 48.5,
+   "kind": "BEAT (asked by the lead), after 'something strange'",
+   "between": "strange. | He",
+   "was": 0.57,
+   "now": 0.85,
+   "op": "lengthened",
+   "join_db": -87.7,
+   "src_s": 48.714,
+   "joins_s_in_tight": [
+    48.042,
+    48.312
+   ]
+  },
+  {
+   "raw_t": 50.85,
+   "kind": "sentence",
+   "between": "feasts. | Instead,",
+   "was": 0.55,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -81.7,
+   "src_s": 50.921,
+   "joins_s_in_tight": [
+    50.519
+   ]
+  },
+  {
+   "raw_t": 57.82,
+   "kind": "sentence, before 'No one understood'",
+   "between": "island. | No",
+   "was": 0.615,
+   "now": 0.42,
+   "op": "shortened",
+   "join_db": -83.3,
+   "src_s": 57.883,
+   "joins_s_in_tight": [
+    57.331
+   ]
+  },
+  {
+   "raw_t": 59.45,
+   "kind": "BEAT (asked by the lead), after 'No one understood' + Memer P2 (+0.25 s)",
+   "between": "understood. | And",
+   "was": 0.56,
+   "now": 1.1,
+   "op": "lengthened",
+   "join_db": -86.9,
+   "src_s": 59.658,
+   "joins_s_in_tight": [
+    58.921,
+    59.451
+   ]
+  },
+  {
+   "raw_t": 61.48,
+   "kind": "beat, time passes, into the last day",
+   "between": "by. | On",
+   "was": 0.98,
+   "now": 0.75,
+   "op": "shortened",
+   "join_db": -87.2,
+   "src_s": 61.61,
+   "joins_s_in_tight": [
+    61.403
+   ]
+  },
+  {
+   "raw_t": 68.72,
+   "kind": "sentence before the reversal",
+   "between": "him. | But",
+   "was": 0.65,
+   "now": 0.45,
+   "op": "shortened",
+   "join_db": -86.4,
+   "src_s": 68.709,
+   "joins_s_in_tight": [
+    68.272
+   ]
+  },
+  {
+   "raw_t": 70.41,
+   "kind": "performed comma before 'smiling'",
+   "between": "boat, | smiling.",
+   "was": 0.52,
+   "now": 0.45,
+   "op": "shortened",
+   "join_db": -86.1,
+   "src_s": 70.55,
+   "joins_s_in_tight": [
+    69.913
+   ]
+  },
+  {
+   "raw_t": 71.76,
+   "kind": "beat after 'smiling' + Memer P3 (+0.35 s)",
+   "between": "smiling. | The",
+   "was": 0.82,
+   "now": 1.05,
+   "op": "lengthened",
+   "join_db": -90.0,
+   "src_s": 72.069,
+   "joins_s_in_tight": [
+    71.372,
+    71.592
+   ]
+  },
+  {
+   "raw_t": 73.2,
+   "kind": "clause before the boatman's line",
+   "between": "asked, | every",
+   "was": 0.475,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -74.3,
+   "src_s": 73.258,
+   "joins_s_in_tight": [
+    72.781
+   ]
+  },
+  {
+   "raw_t": 75.395,
+   "kind": "BEAT (asked by the lead), before 'Why are you smiling?'",
+   "between": "day. | Why",
+   "was": 0.4,
+   "now": 0.65,
+   "op": "lengthened",
+   "join_db": -83.9,
+   "src_s": 75.524,
+   "joins_s_in_tight": [
+    74.942,
+    75.182
+   ]
+  },
+  {
+   "raw_t": 77.01,
+   "kind": "BEAT (asked by the lead), after 'Why are you smiling?'",
+   "between": "smiling? | The",
+   "was": 0.72,
+   "now": 0.85,
+   "op": "lengthened",
+   "join_db": -90.1,
+   "src_s": 77.258,
+   "joins_s_in_tight": [
+    76.926,
+    77.046
+   ]
+  },
+  {
+   "raw_t": 78.55,
+   "kind": "clause before the answer",
+   "between": "said, | because",
+   "was": 0.535,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -73.5,
+   "src_s": 78.586,
+   "joins_s_in_tight": [
+    78.374
+   ]
+  },
+  {
+   "raw_t": 82.34,
+   "kind": "BEAT (asked by the lead), after 'I built a new one'",
+   "between": "one. | That",
+   "was": 0.575,
+   "now": 0.9,
+   "op": "lengthened",
+   "join_db": -87.0,
+   "src_s": 82.554,
+   "joins_s_in_tight": [
+    82.177,
+    82.492
+   ]
+  },
+  {
+   "raw_t": 84.45,
+   "kind": "sentence, kept (the gap is a breath tail at -63 dB)",
+   "between": "anymore. | It",
+   "was": 0.23,
+   "now": 0.23,
+   "op": "kept"
+  },
+  {
+   "raw_t": 88.04,
+   "kind": "sentence",
+   "between": "me. | They",
+   "was": 0.575,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -86.3,
+   "src_s": 88.07,
+   "joins_s_in_tight": [
+    88.008
+   ]
+  },
+  {
+   "raw_t": 90.21,
+   "kind": "sentence",
+   "between": "year. | I'll",
+   "was": 0.54,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -84.2,
+   "src_s": 90.242,
+   "joins_s_in_tight": [
+    90.005
+   ]
+  },
+  {
+   "raw_t": 93.2,
+   "kind": "beat before 'That's life'",
+   "between": "life. | That's",
+   "was": 0.94,
+   "now": 0.8,
+   "op": "shortened",
+   "join_db": -91.5,
+   "src_s": 93.462,
+   "joins_s_in_tight": [
+    93.045
+   ]
+  },
+  {
+   "raw_t": 94.62,
+   "kind": "BEAT (asked by the lead), after 'That's life', into the moral",
+   "between": "life. | Your",
+   "was": 0.42,
+   "now": 1.0,
+   "op": "lengthened",
+   "join_db": -86.4,
+   "src_s": 94.754,
+   "joins_s_in_tight": [
+    94.207,
+    94.777
+   ]
+  },
+  {
+   "raw_t": 97.61,
+   "kind": "clause, kept (the gap is a breath at -58 dB)",
+   "between": "time, | that's",
+   "was": 0.49,
+   "now": 0.49,
+   "op": "kept"
+  },
+  {
+   "raw_t": 99.87,
+   "kind": "sentence",
+   "between": "throne. | You",
+   "was": 0.52,
+   "now": 0.4,
+   "op": "shortened",
+   "join_db": -86.1,
+   "src_s": 99.959,
+   "joins_s_in_tight": [
+    99.982
+   ]
+  },
+  {
+   "raw_t": 102.1,
+   "kind": "contrast clause",
+   "between": "palace | or",
+   "was": 0.42,
+   "now": 0.36,
+   "op": "shortened",
+   "join_db": -72.8,
+   "src_s": 102.199,
+   "joins_s_in_tight": [
+    102.102
+   ]
+  },
+  {
+   "raw_t": 104.77,
+   "kind": "before the call to action",
+   "between": "on. | Follow",
+   "was": 0.675,
+   "now": 0.5,
+   "op": "shortened",
+   "join_db": -86.4,
+   "src_s": 104.838,
+   "joins_s_in_tight": [
+    104.681
+   ]
+  }
+ ]
+}

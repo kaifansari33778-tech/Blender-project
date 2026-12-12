@@ -1,0 +1,285 @@
+One Year King narration.wav  |  283 words  |  108.133 s  |  6488 frames at 60 fps
+no.  sent  frame   start    end     word            caption        how timed
+  1  s1       0    0.011   0.140  In              IN             acoustic onset
+  2  s1       7    0.140   0.380  one             ONE            aligner median of 3
+  3  s1      22    0.380   0.952  kingdom,        KINGDOM        set by hand (front-cut test, breath check or zoom sheet)
+  4  s1      74    1.251   1.651  anyone          ANYONE         acoustic onset
+  5  s1      98    1.651   1.951  could           COULD          set by hand (front-cut test, breath check or zoom sheet)
+  6  s1     116    1.951   2.291  become          BECOME         aligner median of 3
+  7  s1     136    2.291   2.746  king.           KING           aligner median of 3
+  8  s2     185    3.107   3.207  But             BUT            acoustic onset
+  9  s2     191    3.207   3.546  no              NO             aligner median of 3
+ 10  s2     212    3.546   3.971  king            KING           aligner, then moved to the acoustic onset after a dip (+59 ms)
+ 11  s2     243    4.073   4.323  ever            EVER           acoustic onset
+ 12  s2     258    4.323   4.833  smiled          SMILED         set by hand (front-cut test, breath check or zoom sheet)
+ 13  s2     289    4.833   5.093  on              ON             aligner median of 3
+ 14  s2     305    5.093   5.253  his             HIS            aligner median of 3
+ 15  s2     314    5.253   5.623  last            LAST           aligner median of 3
+ 16  s2     336    5.623   5.986  day.            DAY            set by hand (front-cut test, breath check or zoom sheet)
+ 17  s3     412    6.882   6.982  The             THE            acoustic onset
+ 18  s3     418    6.982   7.282  rule            RULE           aligner median of 3
+ 19  s3     436    7.282   7.562  was             WAS            set by hand (front-cut test, breath check or zoom sheet)
+ 20  s3     453    7.562   8.065  simple.         SIMPLE         aligner median of 3
+ 21  s4     501    8.361   8.641  Every           EVERY          acoustic onset
+ 22  s4     517    8.641   8.961  year,           YEAR           aligner median of 3 CHECK IN ROUGH REEL
+ 23  s4     537    8.961   9.221  a               A              aligner median of 3
+ 24  s4     552    9.221   9.547  new             NEW            aligner median of 3
+ 25  s4     572    9.547   9.741  king            KING           aligner, then moved to the acoustic onset after a dip (+66 ms)
+ 26  s4     583    9.741  10.053  was             WAS            aligner median of 3
+ 27  s4     602   10.053  10.478  chosen.         CHOSEN         aligner, then moved to the acoustic onset after a dip (+52 ms)
+ 28  s5     654   10.922  11.067  For             FOR            set by hand (front-cut test, breath check or zoom sheet) CHECK IN ROUGH REEL
+ 29  s5     663   11.067  11.327  one             ONE            aligner median of 3
+ 30  s5     679   11.327  11.654  year,           YEAR           aligner median of 3
+ 31  s5     704   11.744  11.874  he              HE             acoustic onset
+ 32  s5     711   11.874  11.984  could           COULD          set by hand (front-cut test, breath check or zoom sheet)
+ 33  s5     718   11.984  12.266  have            HAVE           aligner median of 3
+ 34  s5     739   12.335  12.715  anything        ANYTHING       acoustic onset
+ 35  s5     762   12.715  12.935  he              HE             aligner median of 3
+ 36  s5     775   12.935  13.359  wanted.         WANTED         aligner median of 3
+ 37  s6     819   13.663  14.083  Gold,           GOLD           acoustic onset
+ 38  s6     844   14.083  14.883  feasts,         FEASTS         aligner median of 3
+ 39  s6     892   14.883  15.070  palaces,        PALACES        aligner median of 3
+ 40  s6     940   15.683  16.682  servants.       SERVANTS       aligner median of 3
+ 41  s7    1025   17.101  17.201  But             BUT            acoustic onset
+ 42  s7    1031   17.201  17.341  on              ON             aligner median of 3
+ 43  s7    1039   17.341  17.531  his             HIS            aligner median of 3
+ 44  s7    1051   17.531  17.902  last            LAST           set by hand (front-cut test, breath check or zoom sheet)
+ 45  s7    1073   17.902  18.184  day,            DAY            set by hand (front-cut test, breath check or zoom sheet)
+ 46  s7    1110   18.512  18.599  a               A              set by hand (front-cut test, breath check or zoom sheet)
+ 47  s7    1115   18.599  18.962  boat            BOAT           aligner median of 3
+ 48  s7    1143   19.068  19.233  took            TOOK           acoustic onset
+ 49  s7    1153   19.233  19.368  him             HIM            aligner, then moved to the acoustic onset after a dip (+5 ms) CHECK IN ROUGH REEL
+ 50  s7    1161   19.368  19.668  across          ACROSS         aligner median of 3
+ 51  s7    1179   19.668  19.928  the             THE            aligner median of 3
+ 52  s7    1195   19.928  20.178  sea             SEA            aligner median of 3
+ 53  s7    1210   20.178  20.408  to              TO             set by hand (front-cut test, breath check or zoom sheet)
+ 54  s7    1224   20.408  20.588  a               A              aligner median of 3
+ 55  s7    1234   20.588  20.928  wild            WILD           aligner median of 3
+ 56  s7    1255   20.928  21.348  jungle          JUNGLE         aligner median of 3
+ 57  s7    1280   21.348  21.891  island          ISLAND         set by hand (front-cut test, breath check or zoom sheet)
+ 58  s7    1326   22.124  22.244  and             AND            acoustic onset
+ 59  s7    1334   22.244  22.507  left            LEFT           aligner median of 3
+ 60  s7    1349   22.507  22.664  him             HIM            set by hand (front-cut test, breath check or zoom sheet)
+ 61  s7    1359   22.664  23.009  there           THERE          aligner median of 3
+ 62  s7    1386   23.112  23.640  alone.          ALONE          acoustic onset
+ 63  s8    1442   24.057  24.277  No              NO             acoustic onset
+ 64  s8    1456   24.277  24.457  one             ONE            aligner median of 3
+ 65  s8    1466   24.457  24.637  who             WHO            aligner median of 3
+ 66  s8    1477   24.637  24.904  went            WENT           aligner median of 3
+ 67  s8    1493   24.904  25.143  there           THERE          aligner, then moved to the acoustic onset after a dip (+67 ms)
+ 68  s8    1519   25.339  25.662  ever            EVER           acoustic onset
+ 69  s8    1539   25.662  25.859  came            CAME           aligner, then moved to the acoustic onset after a dip (+103 ms)
+ 70  s8    1551   25.859  26.314  back.           BACK           set by hand (front-cut test, breath check or zoom sheet)
+ 71  s9    1638   27.314  27.554  So,             SO             acoustic onset
+ 72  s9    1652   27.554  28.115  every           EVERY          aligner median of 3
+ 73  s9    1686   28.115  28.384  king            KING           aligner, then moved to the acoustic onset after a dip (+41 ms)
+ 74  s9    1702   28.384  28.574  did             DID            set by hand (front-cut test, breath check or zoom sheet)
+ 75  s9    1713   28.574  28.734  the             THE            aligner median of 3
+ 76  s9    1723   28.734  28.954  same            SAME           aligner median of 3
+ 77  s9    1736   28.954  29.341  thing.          THING          set by hand (front-cut test, breath check or zoom sheet)
+ 78  s10   1787   29.795  29.915  He              HE             set by hand (front-cut test, breath check or zoom sheet)
+ 79  s10   1794   29.915  30.172  spent           SPENT          set by hand (front-cut test, breath check or zoom sheet)
+ 80  s10   1809   30.172  30.275  the             THE            aligner, then moved to the acoustic onset after a dip (+97 ms)
+ 81  s10   1816   30.275  30.555  whole           WHOLE          aligner median of 3
+ 82  s10   1832   30.555  30.915  year            YEAR           aligner median of 3 CHECK IN ROUGH REEL
+ 83  s10   1854   30.915  31.455  drinking,       DRINKING       set by hand (front-cut test, breath check or zoom sheet)
+ 84  s10   1886   31.455  32.315  feasting,       FEASTING       aligner median of 3
+ 85  s10   1938   32.315  32.525  and             AND            aligner median of 3
+ 86  s10   1951   32.525  33.215  partying,       PARTYING       aligner, then moved to the acoustic onset after a dip (+50 ms)
+ 87  s10   2002   33.376  33.616  trying          TRYING         acoustic onset
+ 88  s10   2016   33.616  33.917  not             NOT            aligner median of 3
+ 89  s10   2034   33.917  34.056  to              TO             aligner, then moved to the acoustic onset after a dip (+41 ms)
+ 90  s10   2042   34.056  34.296  think           THINK          aligner median of 3
+ 91  s10   2057   34.296  34.611  about           ABOUT          aligner median of 3
+ 92  s10   2076   34.611  34.736  the             THE            aligner, then moved to the acoustic onset after a dip (+75 ms)
+ 93  s10   2083   34.736  35.083  end.            END            aligner median of 3
+ 94  s11   2144   35.750  35.830  And             AND            acoustic onset
+ 95  s11   2149   35.830  35.970  when            WHEN           aligner median of 3
+ 96  s11   2157   35.970  36.090  the             THE            set by hand (front-cut test, breath check or zoom sheet)
+ 97  s11   2164   36.090  36.314  day             DAY            aligner median of 3
+ 98  s11   2178   36.314  36.904  came,           CAME           aligner, then moved to the acoustic onset after a dip (+44 ms)
+ 99  s11   2219   36.996  37.076  he              HE             acoustic onset
+100  s11   2224   37.076  37.319  was             WAS            aligner median of 3
+101  s11   2238   37.319  37.692  dragged         DRAGGED        aligner, then moved to the acoustic onset after a dip (+103 ms)
+102  s11   2261   37.692  37.816  to              TO             aligner, then moved to the acoustic onset after a dip (+76 ms)
+103  s11   2268   37.816  37.916  the             THE            aligner median of 3
+104  s11   2274   37.916  38.287  boat,           BOAT           aligner median of 3
+105  s11   2307   38.464  39.004  crying,         CRYING         acoustic onset
+106  s11   2339   39.004  39.341  and             AND            aligner median of 3
+107  s11   2366   39.447  39.647  begging         BEGGING        acoustic onset
+108  s11   2378   39.647  39.967  to              TO             aligner median of 3
+109  s11   2397   39.967  40.406  stay.           STAY           aligner median of 3
+110  s12   2482   41.379  41.559  Then            THEN           acoustic onset
+111  s12   2493   41.559  41.809  one             ONE            aligner median of 3
+112  s12   2508   41.809  42.180  year,           YEAR           set by hand (front-cut test, breath check or zoom sheet)
+113  s12   2541   42.360  42.488  a               A              acoustic onset
+114  s12   2548   42.488  42.860  quiet           QUIET          aligner, then moved to the acoustic onset after a dip (+28 ms)
+115  s12   2571   42.860  43.120  young           YOUNG          set by hand (front-cut test, breath check or zoom sheet)
+116  s12   2586   43.120  43.440  man             MAN            aligner median of 3
+117  s12   2605   43.440  43.698  was             WAS            set by hand (front-cut test, breath check or zoom sheet)
+118  s12   2621   43.698  44.096  crowned.        CROWNED        aligner, then moved to the acoustic onset after a dip (+58 ms)
+119  s13   2672   44.550  44.635  And             AND            set by hand (front-cut test, breath check or zoom sheet)
+120  s13   2677   44.635  44.775  from            FROM           aligner median of 3
+121  s13   2686   44.775  44.935  his             HIS            aligner median of 3
+122  s13   2695   44.935  45.345  very            VERY           aligner median of 3
+123  s13   2720   45.345  45.625  first           FIRST          set by hand (front-cut test, breath check or zoom sheet)
+124  s13   2737   45.625  46.058  day,            DAY            set by hand (front-cut test, breath check or zoom sheet)
+125  s13   2769   46.174  46.333  he              HE             acoustic onset
+126  s13   2779   46.333  46.468  did             DID            aligner, then moved to the acoustic onset after a dip (+59 ms)
+127  s13   2787   46.468  46.804  something       SOMETHING      aligner, then moved to the acoustic onset after a dip (+34 ms)
+128  s13   2807   46.804  47.545  strange.        STRANGE        set by hand (front-cut test, breath check or zoom sheet)
+129  s14   2902   48.386  48.627  He              HE             acoustic onset
+130  s14   2917   48.627  48.866  barely          BARELY         aligner, then moved to the acoustic onset after a dip (+121 ms)
+131  s14   2931   48.866  49.491  touched         TOUCHED        aligner median of 3
+132  s14   2968   49.491  49.606  the             THE            aligner, then moved to the acoustic onset after a dip (+85 ms)
+133  s14   2975   49.606  50.185  feasts.         FEASTS         aligner median of 3
+134  s15   3034   50.575  51.341  Instead,        INSTEAD        acoustic onset
+135  s15   3085   51.433  51.703  every           EVERY          acoustic onset
+136  s15   3101   51.703  52.276  morning,        MORNING        set by hand (front-cut test, breath check or zoom sheet)
+137  s15   3140   52.351  52.486  he              HE             acoustic onset
+138  s15   3148   52.486  52.971  quietly         QUIETLY        aligner, then moved to the acoustic onset after a dip (+35 ms)
+139  s15   3177   52.971  53.249  sent            SENT           set by hand (front-cut test, breath check or zoom sheet)
+140  s15   3194   53.249  53.771  builders,       BUILDERS       aligner, then moved to the acoustic onset after a dip (+18 ms)
+141  s15   3225   53.771  54.331  farmers,        FARMERS        aligner median of 3
+142  s15   3259   54.331  54.691  and             AND            aligner median of 3
+143  s15   3280   54.691  55.091  workers         WORKERS        aligner median of 3
+144  s15   3304   55.091  55.741  across          ACROSS         aligner median of 3
+145  s15   3343   55.741  55.891  the             THE            set by hand (front-cut test, breath check or zoom sheet)
+146  s15   3352   55.891  56.171  sea             SEA            aligner median of 3
+147  s15   3369   56.171  56.371  to              TO             set by hand (front-cut test, breath check or zoom sheet)
+148  s15   3381   56.371  56.531  that            THAT           aligner median of 3
+149  s15   3391   56.531  56.973  island.         ISLAND         aligner median of 3
+150  s16   3442   57.388  57.588  No              NO             acoustic onset
+151  s16   3454   57.588  57.748  one             ONE            aligner median of 3
+152  s16   3464   57.748  58.445  understood.     UNDERSTOOD     aligner median of 3
+153  s17   3570   59.524  59.644  And             AND            acoustic onset
+154  s17   3578   59.644  59.744  the             THE            aligner median of 3
+155  s17   3584   59.744  60.024  year            YEAR           aligner median of 3
+156  s17   3600   60.024  60.468  went            WENT           aligner median of 3
+157  s17   3627   60.468  60.809  by.             BY             aligner, then moved to the acoustic onset after a dip (+104 ms)
+158  s18   3692   61.544  61.664  On              ON             acoustic onset
+159  s18   3699   61.664  61.824  his             HIS            aligner median of 3
+160  s18   3708   61.824  62.174  last            LAST           aligner median of 3
+161  s18   3729   62.174  62.681  day,            DAY            set by hand (front-cut test, breath check or zoom sheet)
+162  s18   3765   62.771  62.851  the             THE            acoustic onset
+163  s18   3770   62.851  63.151  whole           WHOLE          aligner median of 3
+164  s18   3788   63.151  63.651  kingdom         KINGDOM        aligner median of 3
+165  s18   3818   63.651  64.011  gathered        GATHERED       set by hand (front-cut test, breath check or zoom sheet)
+166  s18   3840   64.011  64.224  at              AT             aligner median of 3
+167  s18   3852   64.224  64.351  the             THE            aligner, then moved to the acoustic onset after a dip (+13 ms)
+168  s18   3860   64.351  64.910  shore,          SHORE          aligner median of 3
+169  s18   3899   65.005  65.265  waiting         WAITING        acoustic onset
+170  s18   3915   65.265  65.565  for             FOR            aligner median of 3
+171  s18   3933   65.565  65.693  him             HIM            aligner median of 3 CHECK IN ROUGH REEL
+172  s18   3941   65.693  65.877  to              TO             aligner, then moved to the acoustic onset after a dip (+48 ms)
+173  s18   3952   65.877  66.174  break           BREAK          aligner, then moved to the acoustic onset after a dip (+52 ms)
+174  s18   3969   66.174  66.455  down            DOWN           aligner, then moved to the acoustic onset after a dip (+109 ms)
+175  s18   3986   66.455  66.665  like            LIKE           set by hand (front-cut test, breath check or zoom sheet)
+176  s18   3999   66.665  67.065  every           EVERY          aligner median of 3
+177  s18   4023   67.065  67.305  king            KING           set by hand (front-cut test, breath check or zoom sheet)
+178  s18   4037   67.305  67.685  before          BEFORE         set by hand (front-cut test, breath check or zoom sheet)
+179  s18   4060   67.685  67.963  him.            HIM            set by hand (front-cut test, breath check or zoom sheet)
+180  s19   4104   68.410  68.490  But             BUT            acoustic onset
+181  s19   4108   68.490  68.610  he              HE             aligner median of 3
+182  s19   4116   68.610  68.932  walked          WALKED         aligner median of 3
+183  s19   4135   68.932  69.050  to              TO             aligner, then moved to the acoustic onset after a dip (+82 ms)
+184  s19   4142   69.050  69.150  the             THE            aligner median of 3
+185  s19   4148   69.150  69.524  boat,           BOAT           aligner median of 3
+186  s19   4197   69.970  70.730  smiling.        SMILING        acoustic onset
+187  s20   4301   71.699  71.789  The             THE            acoustic onset
+188  s20   4306   71.789  72.129  boatman         BOATMAN        set by hand (front-cut test, breath check or zoom sheet)
+189  s20   4327   72.129  72.493  asked,          ASKED          set by hand (front-cut test, breath check or zoom sheet)
+190  s20   4370   72.850  73.150  every           EVERY          acoustic onset
+191  s20   4388   73.150  73.480  king            KING           set by hand (front-cut test, breath check or zoom sheet)
+192  s20   4408   73.480  73.900  cried           CRIED          set by hand (front-cut test, breath check or zoom sheet)
+193  s20   4433   73.900  74.070  on              ON             set by hand (front-cut test, breath check or zoom sheet)
+194  s20   4443   74.070  74.330  this            THIS           aligner median of 3
+195  s20   4459   74.330  74.610  day.            DAY            aligner, then moved to the acoustic onset after a dip (+60 ms)
+196  s21   4514   75.257  75.437  Why             WHY            acoustic onset
+197  s21   4525   75.437  75.567  are             ARE            set by hand (front-cut test, breath check or zoom sheet)
+198  s21   4533   75.567  75.697  you             YOU            set by hand (front-cut test, breath check or zoom sheet)
+199  s21   4541   75.697  76.348  smiling?        SMILING?       aligner median of 3
+200  s22   4629   77.161  77.261  The             THE            acoustic onset
+201  s22   4635   77.261  77.421  young           YOUNG          aligner median of 3
+202  s22   4644   77.421  77.661  king            KING           aligner median of 3
+203  s22   4659   77.661  78.075  said,           SAID           aligner median of 3
+204  s22   4705   78.433  78.633  because         BECAUSE        acoustic onset
+205  s22   4717   78.633  78.873  while           WHILE          aligner median of 3
+206  s22   4731   78.873  79.153  they            THEY           aligner median of 3
+207  s22   4748   79.153  79.493  enjoyed         ENJOYED        set by hand (front-cut test, breath check or zoom sheet)
+208  s22   4769   79.493  79.698  the             THE            set by hand (front-cut test, breath check or zoom sheet)
+209  s22   4781   79.698  80.338  palace,         PALACE         aligner, then moved to the acoustic onset after a dip (+25 ms)
+210  s22   4833   80.561  80.861  I               I              acoustic onset
+211  s22   4851   80.861  81.151  built           BUILT          set by hand (front-cut test, breath check or zoom sheet)
+212  s22   4868   81.151  81.241  a               A              set by hand (front-cut test, breath check or zoom sheet)
+213  s22   4873   81.241  81.421  new             NEW            aligner median of 3
+214  s22   4884   81.421  81.726  one.            ONE            aligner median of 3
+215  s23   4953   82.566  82.706  That            THAT           acoustic onset
+216  s23   4961   82.706  83.106  island          ISLAND         aligner median of 3
+217  s23   4985   83.106  83.366  isn't           ISN'T          set by hand (front-cut test, breath check or zoom sheet)
+218  s23   5001   83.366  83.446  a               A              aligner median of 3
+219  s23   5006   83.446  83.706  jungle          JUNGLE         aligner median of 3
+220  s23   5021   83.706  84.285  anymore.        ANYMORE        aligner median of 3
+221  s24   5079   84.659  84.742  It              IT             set by hand (front-cut test, breath check or zoom sheet)
+222  s24   5084   84.742  84.922  has             HAS            aligner median of 3 CHECK IN ROUGH REEL
+223  s24   5094   84.922  85.422  farms,          FARMS          set by hand (front-cut test, breath check or zoom sheet)
+224  s24   5124   85.422  86.022  homes,          HOMES          aligner median of 3
+225  s24   5160   86.022  86.518  and             AND            aligner median of 3
+226  s24   5190   86.518  86.842  people          PEOPLE         aligner, then moved to the acoustic onset after a dip (+76 ms)
+227  s24   5210   86.842  87.282  waiting         WAITING        aligner median of 3
+228  s24   5236   87.282  87.522  for             FOR            set by hand (front-cut test, breath check or zoom sheet)
+229  s24   5250   87.522  87.704  me.             ME             set by hand (front-cut test, breath check or zoom sheet)
+230  s25   5284   88.090  88.230  They            THEY           acoustic onset
+231  s25   5293   88.230  88.455  were            WERE           aligner median of 3
+232  s25   5306   88.455  88.690  kings           KINGS          aligner, then moved to the acoustic onset after a dip (+45 ms)
+233  s25   5320   88.690  89.010  for             FOR            aligner median of 3
+234  s25   5340   89.010  89.320  one             ONE            aligner median of 3
+235  s25   5358   89.320  89.719  year.           YEAR           set by hand (front-cut test, breath check or zoom sheet)
+236  s26   5403   90.065  90.325  I'll            I'LL           acoustic onset
+237  s26   5419   90.325  90.465  live            LIVE           aligner median of 3
+238  s26   5427   90.465  90.825  well            WELL           aligner median of 3
+239  s26   5449   90.825  91.105  for             FOR            aligner median of 3
+240  s26   5465   91.105  91.225  the             THE            aligner median of 3
+241  s26   5473   91.225  91.485  rest            REST           aligner median of 3
+242  s26   5488   91.485  91.665  of              OF             aligner median of 3
+243  s26   5499   91.665  91.865  my              MY             aligner median of 3
+244  s26   5511   91.865  92.311  life.           LIFE           aligner median of 3
+245  s27   5586   93.113  93.413  That's          THAT'S         acoustic onset
+246  s27   5604   93.413  93.865  life.           LIFE           aligner median of 3
+247  s28   5690   94.856  94.976  Your            YOUR           acoustic onset
+248  s28   5698   94.976  95.552  youth,          YOUTH          aligner median of 3
+249  s28   5738   95.648  95.748  your            YOUR           acoustic onset
+250  s28   5744   95.748  96.448  energy,         ENERGY         aligner median of 3
+251  s28   5792   96.557  96.657  your            YOUR           acoustic onset
+252  s28   5798   96.657  97.012  free            FREE           aligner median of 3
+253  s28   5820   97.012  97.568  time,           TIME           aligner, then moved to the acoustic onset after a dip (+55 ms)
+254  s28   5872   97.882  98.172  that's          THAT'S         acoustic onset
+255  s28   5889   98.172  98.282  your            YOUR           set by hand (front-cut test, breath check or zoom sheet)
+256  s28   5896   98.282  98.602  one             ONE            aligner median of 3
+257  s28   5915   98.602  98.932  year            YEAR           aligner median of 3
+258  s28   5935   98.932  99.082  on              ON             set by hand (front-cut test, breath check or zoom sheet)
+259  s28   5944   99.082  99.222  the             THE            aligner median of 3
+260  s28   5952   99.222  99.640  throne.         THRONE         aligner median of 3
+261  s29   6001  100.037 100.147  You             YOU            acoustic onset
+262  s29   6008  100.147 100.257  can             CAN            set by hand (front-cut test, breath check or zoom sheet)
+263  s29   6014  100.257 100.557  spend           SPEND          aligner median of 3
+264  s29   6032  100.557 100.677  it              IT             aligner median of 3 CHECK IN ROUGH REEL
+265  s29   6040  100.677 101.087  enjoying        ENJOYING       aligner median of 3
+266  s29   6064  101.087 101.233  the             THE            set by hand (front-cut test, breath check or zoom sheet)
+267  s29   6073  101.233 101.800  palace          PALACE         aligner, then moved to the acoustic onset after a dip (+16 ms)
+268  s29   6129  102.158 102.258  or              OR             acoustic onset
+269  s29   6135  102.258 102.578  building        BUILDING       aligner median of 3
+270  s29   6154  102.578 102.818  the             THE            aligner median of 3
+271  s29   6168  102.818 103.268  island          ISLAND         aligner median of 3
+272  s29   6195  103.268 103.518  you'll          YOU'LL         set by hand (front-cut test, breath check or zoom sheet)
+273  s29   6210  103.518 103.706  have            HAVE           aligner median of 3
+274  s29   6221  103.706 103.818  to              TO             aligner, then moved to the acoustic onset after a dip (+68 ms)
+275  s29   6228  103.818 104.048  live            LIVE           aligner median of 3
+276  s29   6242  104.048 104.295  on.             ON             set by hand (front-cut test, breath check or zoom sheet)
+277  s30   6286  104.781 105.141  Follow          FOLLOW         acoustic onset
+278  s30   6307  105.141 105.681  Unlearn         UNLEARN        set by hand (front-cut test, breath check or zoom sheet)
+279  s30   6340  105.681 106.051  for             FOR            aligner median of 3
+280  s30   6362  106.051 106.311  more            MORE           set by hand (front-cut test, breath check or zoom sheet)
+281  s30   6378  106.311 106.741  stories         STORIES        set by hand (front-cut test, breath check or zoom sheet)
+282  s30   6403  106.741 107.002  like            LIKE           set by hand (front-cut test, breath check or zoom sheet)
+283  s30   6419  107.002 107.420  this.           THIS           aligner, then moved to the acoustic onset after a dip (+81 ms)

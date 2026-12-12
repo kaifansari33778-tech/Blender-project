@@ -1,0 +1,1016 @@
+{
+ "shots": 59,
+ "missing_shots": [],
+ "tiling_problems": [],
+ "beats": 53,
+ "tweens": 51,
+ "swaps": 22,
+ "moves": 40,
+ "drawings": 214,
+ "drawings_added": [
+  "11:boatman:row_wide_pull",
+  "14:boatman:row_toward_pull",
+  "15:boatman:row_34R_close_pull",
+  "19:k4:table_dance_34L_b",
+  "1:k1:baker_knead_34L_press",
+  "22:guards:plank_lift_tug",
+  "24:servants:bow_rows",
+  "24:servants:bow_rows_down",
+  "27:timekeeper:edge_brow_up",
+  "29:timekeeper:doze_nod",
+  "29:young_king:walk_in_34R_b",
+  "2:flour:puff",
+  "2:k1:baker_knead_34R_press",
+  "30:farmer:farmer_step",
+  "30:farmer:farmer_tip",
+  "30:young_king:plan_send_nod",
+  "31:boat:loaded_workers_pull",
+  "31:young_king:edge_wave_b",
+  "35:boatman:tie_rope_pull",
+  "37:guards:stretch_b",
+  "40:young_king:walk_smile_bundle_b",
+  "41:boatman:row_turn_head_pull",
+  "43:yk_hands:reach_in",
+  "48:farmer:field_wave_up_b",
+  "58:builder:work_down",
+  "58:mason:work_b",
+  "58:modern:carry_plank_34R_b",
+  "6:k3:sob_beard_harder",
+  "7:servant:pour_jug_tilt",
+  "8:servant:arm_empty",
+  "9:k1:throne_beam"
+ ],
+ "landing_problems": [],
+ "locked_camera_moved": [],
+ "camera_drift_missing": [],
+ "sand_rises_outside_flips": [],
+ "glass_on_last_days": [
+  {
+   "shot": "10",
+   "f": 1077,
+   "sand": 0.0,
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "f": 2219,
+   "sand": 0.0,
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "f": 4052,
+   "sand": 0.0,
+   "ok": true
+  }
+ ],
+ "mouth_missing": [],
+ "mouth_outside_speech": [],
+ "mouth_shots": [
+  "42",
+  "43",
+  "45",
+  "46",
+  "47",
+  "51",
+  "52"
+ ],
+ "breath_off_2_3px": [],
+ "minor_gags_not_subtle": [],
+ "frames_evaluated": 6488,
+ "evaluation_errors": [],
+ "undeclared_jumps": [],
+ "blend_steps_over_0_5": [],
+ "px_steps_over_80": [
+  [
+   "2",
+   "crown",
+   "dy",
+   130,
+   80.1
+  ],
+  [
+   "2",
+   "crown",
+   "dy",
+   131,
+   88.5
+  ]
+ ],
+ "tween_lengths_off_ladder": [],
+ "edge_moves": [
+  [
+   "8",
+   "servant",
+   "arm_empty",
+   869,
+   "starts lf 50 / 23 before the cut"
+  ]
+ ],
+ "size_keys_on_actors": [],
+ "overshoot_in_quiet": [],
+ "blinks_badly_placed": [],
+ "still_runs_20f": [],
+ "gags_within_15f": [],
+ "timeline_warnings": [],
+ "cast_names_new": [
+  "NEW:adviser",
+  "NEW:courtier",
+  "NEW:modern",
+  "NEW:painter"
+ ],
+ "poses_new": [
+  "NEW:arm_down",
+  "NEW:arm_down_empty",
+  "NEW:arm_down_hold",
+  "NEW:asleep_slumped",
+  "NEW:bow",
+  "NEW:bundle_shoulder",
+  "NEW:carry_level",
+  "NEW:carry_level_tug",
+  "NEW:cling_level",
+  "NEW:cushion",
+  "NEW:face_down",
+  "NEW:goblet_tip",
+  "NEW:hand_on_glass",
+  "NEW:hands_held",
+  "NEW:hands_only",
+  "NEW:hands_only_fold",
+  "NEW:hands_only_open",
+  "NEW:hands_up_hold",
+  "NEW:hanky_dab",
+  "NEW:hanky_up",
+  "NEW:hat_tip",
+  "NEW:hold_plan",
+  "NEW:hold_plan_open",
+  "NEW:hold_up_small",
+  "NEW:jug_hold",
+  "NEW:jug_pour",
+  "NEW:lean_back",
+  "NEW:oar_rest",
+  "NEW:offer_folded",
+  "NEW:palette_brush_up",
+  "NEW:palette_low",
+  "NEW:press_plank",
+  "NEW:reach_low",
+  "NEW:stride_bag",
+  "NEW:throne_goblet",
+  "NEW:throne_goblet_down",
+  "NEW:throne_goblet_out",
+  "NEW:tie_rope",
+  "NEW:tie_rope_pull"
+ ],
+ "expressions_new": [
+  "NEW:asleep"
+ ],
+ "landings": [
+  {
+   "shot": "1",
+   "word": "kingdom,",
+   "S": 31,
+   "planned": 32,
+   "shown": 32,
+   "window": [
+    31,
+    34
+   ],
+   "gag": "G1a",
+   "minor": true,
+   "what": "the crown's glint arrives in the light shaft above him (12 f out_cubic from the top edge)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "become",
+   "S": 131,
+   "planned": 132,
+   "shown": 132,
+   "window": [
+    131,
+    134
+   ],
+   "gag": "G1",
+   "minor": false,
+   "what": "the crown lands on his head (12 f t-squared fall from the top edge, 6 px dip), the flour puff bursts",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "become",
+   "S": 131,
+   "planned": 144,
+   "shown": 144,
+   "window": [
+    143,
+    145
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "K1 freezes, eyes roll up to it (10 f, 2 f after the landing)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "ever",
+   "S": 245,
+   "planned": 244,
+   "shown": 244,
+   "window": [
+    242,
+    246
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the track centres the K3 portrait (pan_x = 0 means K3 centred)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "day.",
+   "S": 341,
+   "planned": 342,
+   "shown": 342,
+   "window": [
+    341,
+    344
+   ],
+   "gag": "G2b",
+   "minor": false,
+   "what": "the painter lifts the loaded brush and glances at the empty canvas (eyes first, 8 f, wind-up 4 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "new",
+   "S": 556,
+   "planned": 555,
+   "shown": 555,
+   "window": [
+    553,
+    557
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the guard's hands lift the crown off K3 (12 f in_out)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "chosen.",
+   "S": 608,
+   "planned": 609,
+   "shown": 609,
+   "window": [
+    608,
+    611
+   ],
+   "gag": "G3",
+   "minor": true,
+   "what": "the crown is planted on K1 and rocks; K1 whoops 2 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "one",
+   "S": 668,
+   "planned": 670,
+   "shown": 670,
+   "window": [
+    669,
+    671
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the glass, mid-flip on the cut, lands upright and running on 'ONE' (S+2; turning from the cut, out_cubic)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "anything",
+   "S": 740,
+   "planned": 741,
+   "shown": 741,
+   "window": [
+    740,
+    743
+   ],
+   "gag": "G4",
+   "minor": false,
+   "what": "K1 holds the goblet out sideways for wine, eyes on the jug (wind-up 6 f, 10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "feasts,",
+   "S": 868,
+   "planned": 869,
+   "shown": 869,
+   "window": [
+    868,
+    871
+   ],
+   "gag": "G5a",
+   "minor": false,
+   "what": "the drumstick is put into his ball hand; he beams, head up (wind-up 6 f, 8 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "9",
+   "word": "servants.",
+   "S": 969,
+   "planned": 970,
+   "shown": 970,
+   "window": [
+    969,
+    972
+   ],
+   "gag": "G5",
+   "minor": false,
+   "what": "six servants crowd in from every edge (10 f out_cubic each, 3 f apart, 4 % settle on position)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "day,",
+   "S": 1076,
+   "planned": 1077,
+   "shown": 1077,
+   "window": [
+    1076,
+    1079
+   ],
+   "gag": "G6",
+   "minor": false,
+   "what": "the last grain drops (8 f) and the glass is empty",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "across",
+   "S": 1173,
+   "planned": 1174,
+   "shown": 1174,
+   "window": [
+    1173,
+    1176
+   ],
+   "gag": "G6b",
+   "minor": true,
+   "what": "K1 wails, head back, tears spray (small figure, 1-frame swap, 3 px settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "alone.",
+   "S": 1397,
+   "planned": 1398,
+   "shown": 1398,
+   "window": [
+    1397,
+    1400
+   ],
+   "gag": "G7",
+   "minor": true,
+   "what": "he tips the goblet upside down; one drop falls (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "king",
+   "S": 1693,
+   "planned": 1694,
+   "shown": 1694,
+   "window": [
+    1693,
+    1696
+   ],
+   "gag": "G8",
+   "minor": false,
+   "what": "1-frame swap K2 -> K3 in the identical pose; the sand steps down to 0.6",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "same",
+   "S": 1727,
+   "planned": 1728,
+   "shown": 1728,
+   "window": [
+    1727,
+    1730
+   ],
+   "gag": "G8",
+   "minor": false,
+   "what": "1-frame swap K3 -> K4; the sand steps down to 0.3",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "drinking,",
+   "S": 1865,
+   "planned": 1866,
+   "shown": 1866,
+   "window": [
+    1865,
+    1868
+   ],
+   "gag": "G9a",
+   "minor": false,
+   "what": "the long tilt: goblet vertical, neck stretched (wind-up 6 f, 12 f, 5 % settle); then the gulps",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "think",
+   "S": 2049,
+   "planned": 2050,
+   "shown": 2050,
+   "window": [
+    2049,
+    2052
+   ],
+   "gag": "G10",
+   "minor": false,
+   "what": "K4 shoves the glass over (rot 0 -> 180, 8 f) and toasts himself (wind-up 6 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "end.",
+   "S": 2085,
+   "planned": 2086,
+   "shown": 2086,
+   "window": [
+    2085,
+    2088
+   ],
+   "gag": "G10",
+   "minor": false,
+   "what": "the timekeeper, eyes down, turns it straight back (8 f); K4's toast freezes 2-12 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "came,",
+   "S": 2184,
+   "planned": 2185,
+   "shown": 2185,
+   "window": [
+    2184,
+    2187
+   ],
+   "gag": "G10b",
+   "minor": true,
+   "what": "the guards' sorry faces arrive at the left edge (12 f); K4's smile drops 3 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "crying,",
+   "S": 2318,
+   "planned": 2319,
+   "shown": 2319,
+   "window": [
+    2318,
+    2321
+   ],
+   "gag": "G11",
+   "minor": false,
+   "what": "K4's mouth opens to a big square wail, tears fly (wind-up 6 f, 8 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "stay.",
+   "S": 2406,
+   "planned": 2407,
+   "shown": 2407,
+   "window": [
+    2406,
+    2409
+   ],
+   "gag": "G12",
+   "minor": true,
+   "what": "the boatman holds the hanky closer with a small kind nod (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "young",
+   "S": 2576,
+   "planned": 2577,
+   "shown": 2577,
+   "window": [
+    2576,
+    2579
+   ],
+   "gag": "G13",
+   "minor": true,
+   "what": "the big crown slides down to his nose (6 f, in_cubic)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "crowned.",
+   "S": 2627,
+   "planned": 2628,
+   "shown": 2628,
+   "window": [
+    2627,
+    2630
+   ],
+   "gag": "G13",
+   "minor": false,
+   "what": "new drawing: the big crown on a cushion, the plain circlet on his head, small smile (4 px settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "first",
+   "S": 2726,
+   "planned": 2727,
+   "shown": 2727,
+   "window": [
+    2726,
+    2729
+   ],
+   "gag": "G14",
+   "minor": false,
+   "what": "the timekeeper flips the glass (8 f); upright and running on 'FIRST'",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "26",
+   "word": "first",
+   "S": 2726,
+   "planned": 2731,
+   "shown": 2731,
+   "window": [
+    2730,
+    2732
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the young king turns to watch the first grain (10 f, 4 f after)",
+   "anchored": false,
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "strange.",
+   "S": 2823,
+   "planned": 2824,
+   "shown": 2824,
+   "window": [
+    2823,
+    2826
+   ],
+   "gag": "G14b",
+   "minor": true,
+   "what": "he sets the goblet down untouched (12 f); the timekeeper's brow rises 2-10 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "touched",
+   "S": 2951,
+   "planned": 2952,
+   "shown": 2952,
+   "window": [
+    2951,
+    2954
+   ],
+   "gag": "G15",
+   "minor": false,
+   "what": "he holds up one grape with a small nod (wind-up 6 f, 10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "feasts.",
+   "S": 2982,
+   "planned": 2981,
+   "shown": 2981,
+   "window": [
+    2979,
+    2983
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the servants look at each other (10 f, eyes lead)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "morning,",
+   "S": 3106,
+   "planned": 3107,
+   "shown": 3107,
+   "window": [
+    3106,
+    3109
+   ],
+   "gag": "G16a",
+   "minor": true,
+   "what": "he glances up at the glass, the plan already in his hand (10 f, eyes lead)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "builders,",
+   "S": 3203,
+   "planned": 3202,
+   "shown": 3202,
+   "window": [
+    3200,
+    3204
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the builder nods and tips his hammer (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "farmers,",
+   "S": 3245,
+   "planned": 3244,
+   "shown": 3244,
+   "window": [
+    3242,
+    3246
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the farmer (in from the left 18 f before) tips his hat (8 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "understood.",
+   "S": 3489,
+   "planned": 3490,
+   "shown": 3490,
+   "window": [
+    3489,
+    3492
+   ],
+   "gag": "G17",
+   "minor": false,
+   "what": "the adviser leans in and squints (wind-up 6 f, 10 f); the two heads tilt in sync 3 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "year",
+   "S": 3590,
+   "planned": 3589,
+   "shown": 3589,
+   "window": [
+    3587,
+    3591
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "smoke threads rise on the island in the window (a fill from the cut, landing on 'YEAR') as the sand runs down",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "by.",
+   "S": 3628,
+   "planned": 3629,
+   "shown": 3629,
+   "window": [
+    3628,
+    3631
+   ],
+   "gag": "G18",
+   "minor": false,
+   "what": "lamp dots come on (12 f); the timekeeper glances at the window 4 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "shore,",
+   "S": 3867,
+   "planned": 3868,
+   "shown": 3868,
+   "window": [
+    3867,
+    3870
+   ],
+   "gag": "G19a",
+   "minor": false,
+   "what": "hankies up in a ripple left to right: the first is up on 'SHORE', the last 30 f later",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "break",
+   "S": 3955,
+   "planned": 3956,
+   "shown": 3956,
+   "window": [
+    3955,
+    3958
+   ],
+   "gag": "G19",
+   "minor": false,
+   "what": "the guards test-pull the empty air (wind-up 6 f, 8 f, 6 % settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "before",
+   "S": 4053,
+   "planned": 4052,
+   "shown": 4052,
+   "window": [
+    4050,
+    4054
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the last grain drops (8 f); empty (no gag: the payoff is 39-40)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "walked",
+   "S": 4122,
+   "planned": 4125,
+   "shown": 4125,
+   "window": [
+    4122,
+    4125
+   ],
+   "gag": "PAY-a",
+   "minor": false,
+   "what": "his eyes lift toward the door (a 6 f slide: it starts 15 f after the cut)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "boat,",
+   "S": 4154,
+   "planned": 4155,
+   "shown": 4155,
+   "window": [
+    4154,
+    4157
+   ],
+   "gag": "PAY-a",
+   "minor": false,
+   "what": "the corners of his mouth lift (8 f, 3 % settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "smiling.",
+   "S": 4213,
+   "planned": 4214,
+   "shown": 4214,
+   "window": [
+    4213,
+    4216
+   ],
+   "gag": "PAY",
+   "minor": false,
+   "what": "the hankies start to lower in a ripple on 'SMIL-ing' (40 f, left to right); the guards' hands drop 8 f later; the sun breaks through from this frame (30 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "42",
+   "word": "cried",
+   "S": 4421,
+   "planned": 4422,
+   "shown": 4422,
+   "window": [
+    4421,
+    4424
+   ],
+   "gag": "G20a",
+   "minor": true,
+   "what": "the boatman holds out the folded hanky (10 f, 3 % settle)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "smiling?",
+   "S": 4552,
+   "planned": 4553,
+   "shown": 4553,
+   "window": [
+    4552,
+    4555
+   ],
+   "gag": "G20b",
+   "minor": false,
+   "what": "the young king's hands fold the boatman's hand back over the hanky; the boatman looks down (10 f, both on the same frames)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "palace,",
+   "S": 4785,
+   "planned": 4784,
+   "shown": 4784,
+   "window": [
+    4782,
+    4786
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "his eyes soften and lower (12 f, no overshoot)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "46",
+   "word": "built",
+   "S": 4858,
+   "planned": 4857,
+   "shown": 4858,
+   "window": [
+    4855,
+    4859
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the sun clears the hill: light floods the slopes and the palace (30 f out_cubic from 'BUILT')",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "anymore.",
+   "S": 5043,
+   "planned": 5042,
+   "shown": 5042,
+   "window": [
+    5040,
+    5044
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "birds lift off the orchard; a chimney puffs (no overshoot)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "homes,",
+   "S": 5146,
+   "planned": 5145,
+   "shown": 5145,
+   "window": [
+    5143,
+    5147
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "a door opens and a woman steps out waving (10 f)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "waiting",
+   "S": 5218,
+   "planned": 5217,
+   "shown": 5217,
+   "window": [
+    5215,
+    5219
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "every arm goes up waving (12 f each, staggered 2 f; the first lands on 'WAIT-ing')",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "52",
+   "word": "life.",
+   "S": 5511,
+   "planned": 5510,
+   "shown": 5511,
+   "window": [
+    5508,
+    5512
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the sun clears a cloud: the hill brightens (24 f out_cubic)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "54",
+   "word": "energy,",
+   "S": 5751,
+   "planned": 5750,
+   "shown": 5750,
+   "window": [
+    5748,
+    5752
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "new drawing: he springs toward the door (6 px settle, out_cubic, no overshoot)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "56",
+   "word": "throne.",
+   "S": 5959,
+   "planned": 5958,
+   "shown": 5957,
+   "window": [
+    5956,
+    5960
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "the light shaft settles on the throne (24 f in_out, arriving on 'THRONE')",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "57",
+   "word": "palace",
+   "S": 6078,
+   "planned": 6077,
+   "shown": 6077,
+   "window": [
+    6075,
+    6079
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he half turns toward the doors (12 f, eyes lead, no overshoot)",
+   "anchored": true,
+   "ok": true
+  },
+  {
+   "shot": "59",
+   "word": "live",
+   "S": 6233,
+   "planned": 6232,
+   "shown": 6232,
+   "window": [
+    6230,
+    6234
+   ],
+   "gag": null,
+   "minor": false,
+   "what": "he looks up into the sunrise and smiles (12 f, eyes lead, no overshoot)",
+   "anchored": true,
+   "ok": true
+  }
+ ]
+}

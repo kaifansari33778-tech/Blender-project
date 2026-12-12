@@ -1,0 +1,372 @@
+{
+ "per_range": [
+  {
+   "range": "1-4 hook",
+   "swaps": 1,
+   "inbetweens": 2,
+   "drawings": 14
+  },
+  {
+   "range": "5-10 the rule",
+   "swaps": 4,
+   "inbetweens": 8,
+   "drawings": 31
+  },
+  {
+   "range": "11-15 the island",
+   "swaps": 2,
+   "inbetweens": 1,
+   "drawings": 18
+  },
+  {
+   "range": "16-23 the party kings",
+   "swaps": 6,
+   "inbetweens": 7,
+   "drawings": 33
+  },
+  {
+   "range": "24-34 the young king's year",
+   "swaps": 2,
+   "inbetweens": 17,
+   "drawings": 49
+  },
+  {
+   "range": "35-40 the last day",
+   "swaps": 1,
+   "inbetweens": 4,
+   "drawings": 20
+  },
+  {
+   "range": "41-43 the boatman",
+   "swaps": 0,
+   "inbetweens": 3,
+   "drawings": 12
+  },
+  {
+   "range": "44-52 answer and reveal",
+   "swaps": 1,
+   "inbetweens": 7,
+   "drawings": 19
+  },
+  {
+   "range": "53-59 the moral",
+   "swaps": 1,
+   "inbetweens": 2,
+   "drawings": 18
+  }
+ ],
+ "per_batch": {
+  "A": [
+   13,
+   23,
+   96
+  ],
+  "C": [
+   4,
+   10,
+   52
+  ],
+  "B": [
+   1,
+   18,
+   66
+  ]
+ },
+ "per_shot": {
+  "1": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 4
+  },
+  "2": {
+   "swaps": 1,
+   "inbetweens": 1,
+   "drawings": 6
+  },
+  "3": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "4": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 3
+  },
+  "5": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "6": {
+   "swaps": 1,
+   "inbetweens": 2,
+   "drawings": 8
+  },
+  "7": {
+   "swaps": 1,
+   "inbetweens": 3,
+   "drawings": 8
+  },
+  "8": {
+   "swaps": 1,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "9": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "10": {
+   "swaps": 1,
+   "inbetweens": 1,
+   "drawings": 5
+  },
+  "11": {
+   "swaps": 1,
+   "inbetweens": 0,
+   "drawings": 5
+  },
+  "12": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "13": {
+   "swaps": 1,
+   "inbetweens": 1,
+   "drawings": 5
+  },
+  "14": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "15": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "16": {
+   "swaps": 4,
+   "inbetweens": 0,
+   "drawings": 7
+  },
+  "17": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 2
+  },
+  "18": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "19": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "20": {
+   "swaps": 2,
+   "inbetweens": 3,
+   "drawings": 7
+  },
+  "21": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "22": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 6
+  },
+  "23": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "24": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 3
+  },
+  "25": {
+   "swaps": 1,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "26": {
+   "swaps": 1,
+   "inbetweens": 2,
+   "drawings": 6
+  },
+  "27": {
+   "swaps": 0,
+   "inbetweens": 2,
+   "drawings": 4
+  },
+  "28": {
+   "swaps": 0,
+   "inbetweens": 2,
+   "drawings": 4
+  },
+  "29": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 6
+  },
+  "30": {
+   "swaps": 0,
+   "inbetweens": 3,
+   "drawings": 6
+  },
+  "31": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 4
+  },
+  "32": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "33": {
+   "swaps": 0,
+   "inbetweens": 2,
+   "drawings": 4
+  },
+  "34": {
+   "swaps": 0,
+   "inbetweens": 3,
+   "drawings": 6
+  },
+  "35": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "36": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "37": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "38": {
+   "swaps": 1,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "39": {
+   "swaps": 0,
+   "inbetweens": 2,
+   "drawings": 3
+  },
+  "40": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 5
+  },
+  "41": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 4
+  },
+  "42": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 3
+  },
+  "43": {
+   "swaps": 0,
+   "inbetweens": 2,
+   "drawings": 5
+  },
+  "44": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "45": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 2
+  },
+  "46": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "47": {
+   "swaps": 1,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "48": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 4
+  },
+  "49": {
+   "swaps": 0,
+   "inbetweens": 5,
+   "drawings": 2
+  },
+  "50": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "51": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "52": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "53": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "54": {
+   "swaps": 1,
+   "inbetweens": 0,
+   "drawings": 2
+  },
+  "55": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 1
+  },
+  "56": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 3
+  },
+  "57": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 3
+  },
+  "58": {
+   "swaps": 0,
+   "inbetweens": 0,
+   "drawings": 6
+  },
+  "59": {
+   "swaps": 0,
+   "inbetweens": 1,
+   "drawings": 2
+  }
+ }
+}

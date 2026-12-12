@@ -1,0 +1,502 @@
+{
+"12": {
+"+0.00": [
+"miss",
+"her smile on his"
+],
+"+0.03": [
+"exact",
+"smiled on his"
+]
+},
+"16": {
+"+0.00": [
+"miss",
+"Stay."
+],
+"+0.03": [
+"miss",
+"Stay."
+],
+"+0.06": [
+"miss",
+"Stay."
+],
+"+0.09": [
+"exact",
+"day."
+]
+},
+"22": {
+"+0.00": [
+"miss",
+"Here, a new ki-"
+],
+"+0.03": [
+"miss",
+"Here, a new ca-"
+],
+"+0.06": [
+"miss",
+"Here, a new ca-"
+],
+"+0.09": [
+"miss",
+"Here, a new king"
+],
+"+0.12": [
+"miss",
+"You're a new king."
+],
+"+0.15": [
+"miss",
+"Here, a new king."
+],
+"+0.18": [
+"miss",
+"Here, a new king"
+],
+"+0.21": [
+"miss",
+"you're a new king"
+]
+},
+"45": {
+"+0.00": [
+"miss",
+"Stay."
+],
+"+0.03": [
+"miss",
+"Stay."
+],
+"+0.06": [
+"miss",
+"Stay."
+],
+"+0.09": [
+"exact",
+"day."
+]
+},
+"60": {
+"+0.00": [
+"miss",
+"Tim there."
+],
+"+0.03": [
+"exact",
+"him there."
+]
+},
+"82": {
+"+0.00": [
+"miss",
+"While you're drinking"
+],
+"+0.03": [
+"miss",
+"You're drinking."
+],
+"+0.06": [
+"miss",
+"You're drinking."
+],
+"+0.09": [
+"miss",
+"You're drinking"
+],
+"+0.12": [
+"miss",
+"You're drinking"
+],
+"+0.15": [
+"miss",
+"You're drinking."
+],
+"+0.18": [
+"miss",
+"You're drinking f-"
+],
+"+0.21": [
+"miss",
+"You're drinking f-"
+]
+},
+"112": {
+"+0.00": [
+"miss",
+"near."
+],
+"+0.03": [
+"exact",
+"year."
+]
+},
+"124": {
+"+0.00": [
+"miss",
+"Stay."
+],
+"+0.03": [
+"miss",
+"Stay."
+],
+"+0.06": [
+"miss",
+"Stay."
+],
+"+0.09": [
+"exact",
+"day."
+]
+},
+"161": {
+"+0.00": [
+"miss",
+"Stay."
+],
+"+0.03": [
+"miss",
+"Stay."
+],
+"+0.06": [
+"miss",
+"Stay."
+],
+"+0.09": [
+"exact",
+"day."
+]
+},
+"175": {
+"+0.00": [
+"miss",
+"Unlike every king before-"
+],
+"+0.03": [
+"exact",
+"Like every king before"
+]
+},
+"189": {
+"+0.00": [
+"miss",
+"Nast"
+],
+"+0.03": [
+"exact",
+"asked."
+]
+},
+"228": {
+"+0.00": [
+"miss",
+"Inform me."
+],
+"+0.03": [
+"miss",
+"Inform me."
+],
+"+0.06": [
+"frag",
+"and for me."
+],
+"+0.09": [
+"miss",
+"before me."
+],
+"+0.12": [
+"exact",
+"for me."
+]
+},
+"235": {
+"+0.00": [
+"miss",
+"near."
+],
+"+0.03": [
+"exact",
+"year."
+]
+},
+"255": {
+"+0.00": [
+"miss",
+"after one year on the"
+],
+"+0.03": [
+"exact",
+"your one year on the"
+]
+},
+"276": {
+"+0.00": [
+"miss",
+"VON!"
+],
+"+0.03": [
+"miss",
+"Fun."
+],
+"+0.06": [
+"miss",
+"One."
+],
+"+0.09": [
+"exact",
+"On."
+]
+},
+"49": {
+"+0.00": [
+"miss",
+"Come across the sea."
+],
+"+0.03": [
+"miss",
+"Come across the sea."
+],
+"+0.06": [
+"miss",
+"them across the sea."
+],
+"+0.09": [
+"miss",
+"across the sea."
+],
+"+0.12": [
+"miss",
+"across the sea."
+],
+"+0.15": [
+"miss",
+"Across the sea."
+],
+"+0.18": [
+"miss",
+"Across the sea."
+],
+"+0.21": [
+"miss",
+"Cross the C tool."
+]
+},
+"97": {
+"+0.00": [
+"miss",
+"They came."
+],
+"+0.03": [
+"miss",
+"They came."
+],
+"+0.06": [
+"miss",
+"They came."
+],
+"+0.09": [
+"miss",
+"They came."
+],
+"+0.12": [
+"miss",
+"It came."
+],
+"+0.15": [
+"miss",
+"It came."
+],
+"+0.18": [
+"miss",
+"You came?"
+],
+"+0.21": [
+"miss",
+"came"
+]
+},
+"168": {
+"+0.00": [
+"exact",
+"Sure."
+],
+"-0.03": [
+"exact",
+"Sure."
+]
+},
+"185": {
+"+0.00": [
+"exact",
+"Vote."
+],
+"-0.03": [
+"exact",
+"Vote."
+]
+},
+"188": {
+"+0.00": [
+"miss",
+"Voteman asked."
+],
+"+0.03": [
+"exact",
+"Boatman asked."
+]
+},
+"222": {
+"+0.00": [
+"miss",
+"As farms."
+],
+"+0.03": [
+"miss",
+"As farms..."
+],
+"+0.06": [
+"miss",
+"as farms."
+],
+"+0.09": [
+"miss",
+"as farms."
+],
+"+0.12": [
+"miss",
+"This farm's home."
+],
+"+0.15": [
+"miss",
+"It's farms home."
+],
+"+0.18": [
+"miss",
+"farms home"
+],
+"+0.21": [
+"miss",
+"farms home"
+]
+},
+"236": {
+"+0.00": [
+"exact",
+"I live well for-"
+],
+"-0.03": [
+"exact",
+"I live well."
+]
+},
+"146": {
+"+0.00": [
+"exact",
+"See to that island."
+],
+"-0.03": [
+"exact",
+"See to that island."
+]
+},
+"52": {
+"+0.00": [
+"exact",
+"See to a wild"
+],
+"-0.03": [
+"exact",
+"See to a while"
+]
+},
+"53": {
+"+0.00": [
+"miss",
+"into a wild jo-"
+],
+"+0.03": [
+"exact",
+"to a wild jo-"
+]
+},
+"171": {
+"+0.00": [
+"miss",
+"to break down."
+],
+"+0.03": [
+"miss",
+"to break down like"
+],
+"+0.06": [
+"miss",
+"to break down like"
+],
+"+0.09": [
+"miss",
+"to break down like"
+],
+"+0.12": [
+"miss",
+"to break down like"
+],
+"+0.15": [
+"miss",
+"to break down like"
+],
+"+0.18": [
+"miss",
+"and break down like"
+],
+"+0.21": [
+"miss",
+"break down like"
+]
+},
+"264": {
+"+0.00": [
+"miss",
+"and enjoying the palette."
+],
+"+0.03": [
+"miss",
+"Did enjoying the palace"
+],
+"+0.06": [
+"miss",
+"enjoying the palace."
+],
+"+0.09": [
+"miss",
+"and enjoying the palace."
+],
+"+0.12": [
+"miss",
+"Enjoying the palace?"
+],
+"+0.15": [
+"miss",
+"Enjoying the palace?"
+],
+"+0.18": [
+"miss",
+"Enjoying the palace?"
+],
+"+0.21": [
+"miss",
+"Enjoying the palace?"
+]
+},
+"218": {
+"+0.00": [
+"exact",
+"the jungle anymore."
+],
+"-0.03": [
+"exact",
+"the jungle anymore."
+]
+}
+}

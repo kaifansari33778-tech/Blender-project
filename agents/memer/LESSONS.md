@@ -49,3 +49,8 @@ Add what worked and what failed after every job. Newest at the bottom.
 - Worked: a "like" with no UI (the crowd's synchronized nod) lets a comment section be acted with no chat screen; it then pays off on a side character (frog 1 nods along).
 - Learned: on a story with a disability reveal, list the banned gag shapes up front (smile-and-nod, cupped ear, muffled sound, "huh?" face) so no earlier gag mocks it in hindsight.
 - Learned: a callback payoff should reuse the exact earlier frame and re-light it; redrawing the composition loses the read.
+
+## 2026-12-11: one_year_king meme plan (video/one_year_king/meme_plan.md)
+- Planned from transcript_rough.txt, keyed to WORDS. The running gag (an hourglass in a locked throne-room camera) came from the story's own gap ("trying not to think about the end"), and it beat the lead's tally idea because it is wordless and not a repeat of crab_pulls' tally or genius_habits' bulb counter.
+- Learned: check whether the story's sincere line matches a live meme. The reveal "while they enjoyed the palace, I built a new one" matches the live "while they are out partying" format (revived Oct-Nov 2026); I flagged it, so the reveal is not heard as a joke.
+- Learned: a payoff that sits next to a no-joke line should be warm (a smile, a face change on a reused frame), and it should end before that line starts.

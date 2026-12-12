@@ -1,0 +1,926 @@
+{
+"2": {
+"+0.00": [
+"exact",
+"One Kingdom."
+],
+"-0.03": [
+"frag",
+"in one kingdom."
+]
+},
+"3": {
+"+0.00": [
+"frag",
+"The Kingdom."
+],
+"+0.03": [
+"exact",
+"Kingdom."
+]
+},
+"4": {
+"+0.00": [
+"exact",
+"anyone could become"
+],
+"-0.03": [
+"exact",
+"anyone could become"
+]
+},
+"5": {
+"+0.00": [
+"frag",
+"and could become king."
+],
+"+0.03": [
+"exact",
+"...could become king."
+]
+},
+"6": {
+"+0.00": [
+"exact",
+"Become king."
+],
+"-0.03": [
+"frag",
+"and become king."
+]
+},
+"7": {
+"+0.00": [
+"exact",
+"King."
+],
+"-0.03": [
+"exact",
+"King."
+]
+},
+"8": {
+"+0.00": [
+"exact",
+"But no king."
+],
+"-0.03": [
+"exact",
+"But no king."
+]
+},
+"9": {
+"+0.00": [
+"exact",
+"No king."
+],
+"-0.03": [
+"exact",
+"No king."
+]
+},
+"10": {
+"+0.00": [
+"exact",
+"KING"
+],
+"-0.03": [
+"exact",
+"KING"
+]
+},
+"11": {
+"+0.00": [
+"exact",
+"ever smiled on"
+],
+"-0.03": [
+"exact",
+"Ever smile though."
+]
+},
+"12": {
+"+0.00": [
+"miss",
+"her smile on his"
+]
+},
+"13": {
+"+0.00": [
+"exact",
+"on his last day."
+],
+"-0.03": [
+"exact",
+"on his last day."
+]
+},
+"14": {
+"+0.00": [
+"exact",
+"his last day."
+],
+"-0.03": [
+"frag",
+"on his last day."
+]
+},
+"15": {
+"+0.00": [
+"exact",
+"last day."
+],
+"-0.03": [
+"exact",
+"last day."
+]
+},
+"16": {
+"+0.00": [
+"miss",
+"Stay."
+]
+},
+"17": {
+"+0.00": [
+"exact",
+"The rule was simple."
+],
+"-0.03": [
+"exact",
+"The rule was simple."
+]
+},
+"18": {
+"+0.00": [
+"exact",
+"Rule was simple."
+],
+"-0.03": [
+"frag",
+"The rule was simple."
+]
+},
+"19": {
+"+0.00": [
+"frag",
+"It was simple."
+],
+"+0.03": [
+"exact",
+"was simple."
+]
+},
+"20": {
+"+0.00": [
+"exact",
+"Simple."
+],
+"-0.03": [
+"exact",
+"Simple."
+]
+},
+"21": {
+"+0.00": [
+"exact",
+"every year."
+],
+"-0.03": [
+"exact",
+"every year."
+]
+},
+"22": {
+"+0.00": [
+"miss",
+"Here, a new ki-"
+]
+},
+"23": {
+"+0.00": [
+"exact",
+"A new king was"
+],
+"-0.03": [
+"exact",
+"a new king"
+]
+},
+"24": {
+"+0.00": [
+"exact",
+"New king was chosen"
+],
+"-0.03": [
+"frag",
+"A new king was chosen."
+]
+},
+"25": {
+"+0.00": [
+"exact",
+"King was chosen."
+],
+"-0.03": [
+"exact",
+"King was chosen."
+]
+},
+"26": {
+"+0.00": [
+"exact",
+"was chosen."
+],
+"-0.03": [
+"exact",
+"was chosen."
+]
+},
+"27": {
+"+0.00": [
+"exact",
+"chosen."
+],
+"-0.03": [
+"exact",
+"chosen."
+]
+},
+"28": {
+"+0.00": [
+"exact",
+"for one year."
+],
+"-0.03": [
+"exact",
+"for one year."
+]
+},
+"29": {
+"+0.00": [
+"exact",
+"one year."
+],
+"-0.03": [
+"frag",
+"for one year."
+]
+},
+"30": {
+"+0.00": [
+"exact",
+"year."
+],
+"-0.03": [
+"miss",
+"near."
+]
+},
+"31": {
+"+0.00": [
+"exact",
+"He could have"
+],
+"-0.03": [
+"exact",
+"He could have"
+]
+},
+"32": {
+"+0.00": [
+"frag",
+"You could have..."
+],
+"+0.03": [
+"miss",
+"Good have it."
+],
+"+0.06": [
+"miss",
+"It have..."
+],
+"+0.09": [
+"miss",
+"to have it."
+],
+"+0.12": [
+"miss",
+"DEV."
+],
+"+0.15": [
+"miss",
+"have it."
+]
+},
+"33": {
+"+0.00": [
+"miss",
+"DEV."
+]
+},
+"34": {
+"+0.00": [
+"exact",
+"anything you wanted."
+],
+"-0.03": [
+"exact",
+"anything you wanted."
+]
+},
+"35": {
+"+0.00": [
+"exact",
+"He wanted."
+],
+"-0.03": [
+"frag",
+"and he wanted."
+]
+},
+"36": {
+"+0.00": [
+"exact",
+"Want it."
+],
+"-0.03": [
+"exact",
+"want it."
+]
+},
+"37": {
+"+0.00": [
+"exact",
+"Gold feast"
+],
+"-0.03": [
+"exact",
+"Gold feast"
+]
+},
+"38": {
+"+0.00": [
+"exact",
+"Feasts."
+],
+"-0.03": [
+"exact",
+"Feasts."
+]
+},
+"39": {
+"+0.00": [
+"exact",
+"Palaces."
+],
+"-0.03": [
+"exact",
+"Palaces."
+]
+},
+"40": {
+"+0.00": [
+"exact",
+"servants."
+],
+"-0.03": [
+"exact",
+"servants."
+]
+},
+"41": {
+"+0.00": [
+"exact",
+"But on his last day..."
+],
+"-0.03": [
+"exact",
+"But on his last day"
+]
+},
+"42": {
+"+0.00": [
+"exact",
+"on his last day."
+],
+"-0.03": [
+"exact",
+"on his last day."
+]
+},
+"43": {
+"+0.00": [
+"exact",
+"his last day."
+],
+"-0.03": [
+"exact",
+"his last day."
+]
+},
+"44": {
+"+0.00": [
+"frag",
+"The Last Day"
+],
+"+0.03": [
+"miss",
+"BLAST DAY"
+],
+"+0.06": [
+"exact",
+"Last day."
+]
+},
+"45": {
+"+0.00": [
+"miss",
+"Stay."
+]
+},
+"46": {
+"+0.00": [
+"exact",
+"A boat."
+],
+"-0.03": [
+"exact",
+"A boat."
+]
+},
+"47": {
+"+0.00": [
+"exact",
+"BOAT"
+],
+"-0.03": [
+"exact",
+"BOAT!"
+]
+},
+"48": {
+"+0.00": [
+"exact",
+"took him across the sea."
+],
+"-0.03": [
+"exact",
+"took him across the sea."
+]
+},
+"49": {
+"+0.00": [
+"miss",
+"Come across the sea."
+]
+},
+"50": {
+"+0.00": [
+"exact",
+"across the sea."
+],
+"-0.03": [
+"exact",
+"across the sea."
+]
+},
+"51": {
+"+0.00": [
+"exact",
+"the sea to a wall."
+],
+"-0.03": [
+"frag",
+"Thus the sea to a wall."
+]
+},
+"52": {
+"+0.00": [
+"miss",
+"See to a wild"
+]
+},
+"53": {
+"+0.00": [
+"miss",
+"into a wild jo-"
+]
+},
+"54": {
+"+0.00": [
+"exact",
+"A wild jungle."
+],
+"-0.03": [
+"exact",
+"A wild jungle."
+]
+},
+"55": {
+"+0.00": [
+"exact",
+"Wild Jungle Island"
+],
+"-0.03": [
+"exact",
+"Wild Jungle Island"
+]
+},
+"56": {
+"+0.00": [
+"exact",
+"Jungle Island"
+],
+"-0.03": [
+"exact",
+"Jungle Island"
+]
+},
+"57": {
+"+0.00": [
+"frag",
+"Little Island."
+],
+"+0.03": [
+"exact",
+"Island."
+]
+},
+"58": {
+"+0.00": [
+"exact",
+"and left him there."
+],
+"-0.03": [
+"exact",
+"and left him there."
+]
+},
+"59": {
+"+0.00": [
+"exact",
+"Left him there."
+],
+"-0.03": [
+"frag",
+"and left him there."
+]
+},
+"60": {
+"+0.00": [
+"miss",
+"Tim there."
+]
+},
+"61": {
+"+0.00": [
+"exact",
+"There."
+],
+"-0.03": [
+"exact",
+"There."
+]
+},
+"62": {
+"+0.00": [
+"exact",
+"alone."
+],
+"-0.03": [
+"exact",
+"alone."
+]
+},
+"63": {
+"+0.00": [
+"exact",
+"No one who went there."
+],
+"-0.03": [
+"exact",
+"No one who went there"
+]
+},
+"64": {
+"+0.00": [
+"exact",
+"One who went there."
+],
+"-0.03": [
+"exact",
+"one who went there."
+]
+},
+"65": {
+"+0.00": [
+"exact",
+"Who went there?"
+],
+"-0.03": [
+"exact",
+"Who went there?"
+]
+},
+"66": {
+"+0.00": [
+"exact",
+"Went there."
+],
+"-0.03": [
+"exact",
+"Went there."
+]
+},
+"67": {
+"+0.00": [
+"exact",
+"There."
+],
+"-0.03": [
+"exact",
+"There."
+]
+},
+"68": {
+"+0.00": [
+"exact",
+"ever came back."
+],
+"-0.03": [
+"exact",
+"ever came back."
+]
+},
+"69": {
+"+0.00": [
+"exact",
+"Came back."
+],
+"-0.03": [
+"exact",
+"Came back."
+]
+},
+"70": {
+"+0.00": [
+"frag",
+"I'm back"
+],
+"+0.03": [
+"exact",
+"Back."
+]
+},
+"71": {
+"+0.00": [
+"exact",
+"So every king"
+],
+"-0.03": [
+"exact",
+"So every c-"
+]
+},
+"72": {
+"+0.00": [
+"exact",
+"Every king did"
+],
+"-0.03": [
+"frag",
+"Well, every king does"
+]
+},
+"73": {
+"+0.00": [
+"exact",
+"King did the same thing"
+],
+"-0.03": [
+"exact",
+"King did the same thing"
+]
+},
+"74": {
+"+0.00": [
+"frag",
+"and did the same thing."
+],
+"+0.03": [
+"frag",
+"and did the same thing."
+],
+"+0.06": [
+"exact",
+"Did the same thing"
+]
+},
+"75": {
+"+0.00": [
+"exact",
+"The same thing."
+],
+"-0.03": [
+"exact",
+"The same thing."
+]
+},
+"76": {
+"+0.00": [
+"exact",
+"Same thing."
+],
+"-0.03": [
+"exact",
+"Same thing."
+]
+},
+"77": {
+"+0.00": [
+"frag",
+"Good thing."
+],
+"+0.03": [
+"exact",
+"thing."
+]
+},
+"78": {
+"+0.00": [
+"exact",
+"He spent the Holy"
+],
+"-0.03": [
+"exact",
+"He spent the whole"
+]
+},
+"79": {
+"+0.00": [
+"frag",
+"I spent the whole year"
+],
+"+0.03": [
+"exact",
+"Spent the whole year"
+]
+},
+"80": {
+"+0.00": [
+"exact",
+"The whole year dr-"
+],
+"-0.03": [
+"exact",
+"The whole year dr-"
+]
+},
+"81": {
+"+0.00": [
+"exact",
+"whole year drink"
+],
+"-0.03": [
+"exact",
+"whole year drink"
+]
+},
+"82": {
+"+0.00": [
+"miss",
+"While you're drinking"
+]
+},
+"83": {
+"+0.00": [
+"frag",
+"for drinking."
+],
+"+0.03": [
+"exact",
+"Drinking feet."
+]
+},
+"84": {
+"+0.00": [
+"exact",
+"feasting and"
+],
+"-0.03": [
+"exact",
+"...feasting and ..."
+]
+},
+"85": {
+"+0.00": [
+"exact",
+"...and partying."
+],
+"-0.03": [
+"exact",
+"and partying."
+]
+},
+"86": {
+"+0.00": [
+"exact",
+"partying."
+],
+"-0.03": [
+"exact",
+"partying."
+]
+},
+"87": {
+"+0.00": [
+"exact",
+"trying not to think"
+],
+"-0.03": [
+"exact",
+"trying not to think."
+]
+},
+"88": {
+"+0.00": [
+"exact",
+"not to think about"
+],
+"-0.03": [
+"frag",
+"and not to think about"
+]
+},
+"89": {
+"+0.00": [
+"exact",
+"to think about the end."
+],
+"-0.03": [
+"exact",
+"to think about the end."
+]
+},
+"90": {
+"+0.00": [
+"exact",
+"Think about the end."
+],
+"-0.03": [
+"exact",
+"Think about the end."
+]
+},
+"91": {
+"+0.00": [
+"exact",
+"About the end."
+],
+"-0.03": [
+"exact",
+"about the end."
+]
+},
+"92": {
+"+0.00": [
+"exact",
+"The End"
+],
+"-0.03": [
+"exact",
+"The End"
+]
+},
+"93": {
+"+0.00": [
+"exact",
+"End."
+],
+"-0.03": [
+"exact",
+"End."
+]
+},
+"94": {
+"+0.00": [
+"exact",
+"And when the day came..."
+],
+"-0.03": [
+"exact",
+"And when the day came?"
+]
+},
+"95": {
+"+0.00": [
+"exact",
+"When the day came"
+],
+"-0.03": [
+"exact",
+"When the day came"
+]
+}
+}

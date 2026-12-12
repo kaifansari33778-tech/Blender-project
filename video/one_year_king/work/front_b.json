@@ -1,0 +1,972 @@
+{
+"96": {
+"+0.00": [
+"frag",
+"When the day came,"
+],
+"+0.03": [
+"exact",
+"The day came..."
+]
+},
+"97": {
+"+0.00": [
+"miss",
+"They came."
+]
+},
+"98": {
+"+0.00": [
+"exact",
+"came"
+],
+"-0.03": [
+"exact",
+"...came?"
+]
+},
+"99": {
+"+0.00": [
+"exact",
+"He was dragged to the"
+],
+"-0.03": [
+"exact",
+"He was dragged to the"
+]
+},
+"100": {
+"+0.00": [
+"exact",
+"was dragged to the book."
+],
+"-0.03": [
+"frag",
+"He was dragged to the bo-"
+]
+},
+"101": {
+"+0.00": [
+"exact",
+"Drag to the boat."
+],
+"-0.03": [
+"exact",
+"Drag to the boat."
+]
+},
+"102": {
+"+0.00": [
+"exact",
+"to the boat."
+],
+"-0.03": [
+"exact",
+"to the boat."
+]
+},
+"103": {
+"+0.00": [
+"exact",
+"The Boat"
+],
+"-0.03": [
+"exact",
+"The Boat"
+]
+},
+"104": {
+"+0.00": [
+"exact",
+"Boat."
+],
+"-0.03": [
+"exact",
+"Boat."
+]
+},
+"105": {
+"+0.00": [
+"exact",
+"Crying and..."
+],
+"-0.03": [
+"exact",
+"Crying and..."
+]
+},
+"106": {
+"+0.00": [
+"miss",
+"Good."
+]
+},
+"107": {
+"+0.00": [
+"exact",
+"begging to stay."
+],
+"-0.03": [
+"exact",
+"Begging to stay."
+]
+},
+"108": {
+"+0.00": [
+"exact",
+"to stay."
+],
+"-0.03": [
+"exact",
+"to stay."
+]
+},
+"109": {
+"+0.00": [
+"exact",
+"Stay."
+],
+"-0.03": [
+"exact",
+"Stay."
+]
+},
+"110": {
+"+0.00": [
+"exact",
+"then one year."
+],
+"-0.03": [
+"exact",
+"then one year."
+]
+},
+"111": {
+"+0.00": [
+"exact",
+"One year."
+],
+"-0.03": [
+"frag",
+"in one year."
+]
+},
+"112": {
+"+0.00": [
+"miss",
+"near."
+]
+},
+"113": {
+"+0.00": [
+"exact",
+"A quiet young man"
+],
+"-0.03": [
+"exact",
+"A quiet young man"
+]
+},
+"114": {
+"+0.00": [
+"exact",
+"Quiet young men."
+],
+"-0.03": [
+"exact",
+"quiet young man"
+]
+},
+"115": {
+"+0.00": [
+"frag",
+"that young man was crying."
+],
+"+0.03": [
+"exact",
+"Young man was cre-"
+]
+},
+"116": {
+"+0.00": [
+"exact",
+"Man was crowned."
+],
+"-0.03": [
+"frag",
+"One man was crowned."
+]
+},
+"117": {
+"+0.00": [
+"frag",
+"and was crowned."
+],
+"+0.03": [
+"exact",
+"was crowned."
+]
+},
+"118": {
+"+0.00": [
+"exact",
+"CROWNED"
+],
+"-0.03": [
+"exact",
+"Crowned."
+]
+},
+"119": {
+"+0.00": [
+"exact",
+"and from his very..."
+],
+"-0.03": [
+"exact",
+"And from his very f-"
+]
+},
+"120": {
+"+0.00": [
+"exact",
+"from his very first"
+],
+"-0.03": [
+"exact",
+"From his very first"
+]
+},
+"121": {
+"+0.00": [
+"exact",
+"his very first day"
+],
+"-0.03": [
+"frag",
+"from his very first"
+]
+},
+"122": {
+"+0.00": [
+"exact",
+"very first day"
+],
+"-0.03": [
+"frag",
+"his very first day."
+]
+},
+"123": {
+"+0.00": [
+"frag",
+"every first day."
+],
+"+0.03": [
+"frag",
+"your first day."
+],
+"+0.06": [
+"miss",
+"1st day"
+],
+"+0.09": [
+"miss",
+"1st day"
+],
+"+0.12": [
+"exact",
+"First day"
+]
+},
+"124": {
+"+0.00": [
+"miss",
+"Stay."
+]
+},
+"125": {
+"+0.00": [
+"exact",
+"He did something strange."
+],
+"-0.03": [
+"exact",
+"He did something strange."
+]
+},
+"126": {
+"+0.00": [
+"exact",
+"Did something strange."
+],
+"-0.03": [
+"exact",
+"Did something strange."
+]
+},
+"127": {
+"+0.00": [
+"exact",
+"Something strange."
+],
+"-0.03": [
+"exact",
+"Something strange."
+]
+},
+"128": {
+"+0.00": [
+"frag",
+"and strange."
+],
+"+0.03": [
+"frag",
+"and strange."
+],
+"+0.06": [
+"exact",
+"Strange."
+]
+},
+"129": {
+"+0.00": [
+"exact",
+"He barely touched"
+],
+"-0.03": [
+"exact",
+"He barely touched"
+]
+},
+"130": {
+"+0.00": [
+"exact",
+"Barely touch the f-"
+],
+"-0.03": [
+"exact",
+"Barely touch the f-"
+]
+},
+"131": {
+"+0.00": [
+"exact",
+"touch the feast."
+],
+"-0.03": [
+"miss",
+"We touch the feast."
+]
+},
+"132": {
+"+0.00": [
+"exact",
+"The feasts."
+],
+"-0.03": [
+"exact",
+"The feasts."
+]
+},
+"133": {
+"+0.00": [
+"exact",
+"feasts."
+],
+"-0.03": [
+"exact",
+"Feasts."
+]
+},
+"134": {
+"+0.00": [
+"exact",
+"Instead,"
+],
+"-0.03": [
+"exact",
+"Instead,"
+]
+},
+"135": {
+"+0.00": [
+"exact",
+"every morning."
+],
+"-0.03": [
+"exact",
+"every morning."
+]
+},
+"136": {
+"+0.00": [
+"frag",
+"Good morning."
+],
+"+0.03": [
+"frag",
+"Good morning."
+],
+"+0.06": [
+"exact",
+"Morning."
+]
+},
+"137": {
+"+0.00": [
+"exact",
+"He quietly sinned."
+],
+"-0.03": [
+"exact",
+"He quietly said,"
+]
+},
+"138": {
+"+0.00": [
+"exact",
+"quietly sent bill"
+],
+"-0.03": [
+"exact",
+"quietly sent bill"
+]
+},
+"139": {
+"+0.00": [
+"frag",
+"We sent builders."
+],
+"+0.03": [
+"frag",
+"We sent builders."
+],
+"+0.06": [
+"frag",
+"They sent builders."
+],
+"+0.09": [
+"frag",
+"They sent builders."
+],
+"+0.12": [
+"frag",
+"I sent builders."
+],
+"+0.15": [
+"miss",
+"Send builders."
+]
+},
+"140": {
+"+0.00": [
+"exact",
+"Builders farm"
+],
+"-0.03": [
+"exact",
+"Builders far"
+]
+},
+"141": {
+"+0.00": [
+"exact",
+"farmers and"
+],
+"-0.03": [
+"exact",
+"farmers and"
+]
+},
+"142": {
+"+0.00": [
+"exact",
+"and workers."
+],
+"-0.03": [
+"frag",
+"members and workers."
+]
+},
+"143": {
+"+0.00": [
+"exact",
+"Workers across..."
+],
+"-0.03": [
+"frag",
+"and workers across..."
+]
+},
+"144": {
+"+0.00": [
+"exact",
+"across the sea."
+],
+"-0.03": [
+"exact",
+"across the sea"
+]
+},
+"145": {
+"+0.00": [
+"frag",
+"That's the sea to that island."
+],
+"+0.03": [
+"frag",
+"It's the sea to that eye"
+],
+"+0.06": [
+"frag",
+"It's the sea to that island."
+],
+"+0.09": [
+"frag",
+"It's the sea to that island"
+],
+"+0.12": [
+"exact",
+"the sea to that island."
+]
+},
+"146": {
+"+0.00": [
+"miss",
+"See to that island."
+]
+},
+"147": {
+"+0.00": [
+"frag",
+"Eat to that island."
+],
+"+0.03": [
+"exact",
+"to that island."
+]
+},
+"148": {
+"+0.00": [
+"exact",
+"That Island."
+],
+"-0.03": [
+"exact",
+"That Island."
+]
+},
+"149": {
+"+0.00": [
+"exact",
+"Island."
+],
+"-0.03": [
+"frag",
+"an island."
+]
+},
+"150": {
+"+0.00": [
+"exact",
+"No one understood."
+],
+"-0.03": [
+"exact",
+"No one understood."
+]
+},
+"151": {
+"+0.00": [
+"exact",
+"...one understood."
+],
+"-0.03": [
+"frag",
+"No one understood."
+]
+},
+"152": {
+"+0.00": [
+"exact",
+"Understood."
+],
+"-0.03": [
+"frag",
+"and understood."
+]
+},
+"153": {
+"+0.00": [
+"exact",
+"and the year went by."
+],
+"-0.03": [
+"exact",
+"and the year went by."
+]
+},
+"154": {
+"+0.00": [
+"exact",
+"The year went by."
+],
+"-0.03": [
+"exact",
+"The year went by."
+]
+},
+"155": {
+"+0.00": [
+"exact",
+"Year went by."
+],
+"-0.03": [
+"exact",
+"Year went by."
+]
+},
+"156": {
+"+0.00": [
+"exact",
+"went by."
+],
+"-0.03": [
+"exact",
+"went by."
+]
+},
+"157": {
+"+0.00": [
+"miss",
+"Bye."
+]
+},
+"158": {
+"+0.00": [
+"exact",
+"on his last day."
+],
+"-0.03": [
+"exact",
+"on his last day."
+]
+},
+"159": {
+"+0.00": [
+"exact",
+"his last day"
+],
+"-0.03": [
+"frag",
+"on his last day."
+]
+},
+"160": {
+"+0.00": [
+"exact",
+"Last day."
+],
+"-0.03": [
+"frag",
+"his last day."
+]
+},
+"161": {
+"+0.00": [
+"miss",
+"Stay."
+]
+},
+"162": {
+"+0.00": [
+"exact",
+"The whole kingdom..."
+],
+"-0.03": [
+"exact",
+"The whole kingdom"
+]
+},
+"163": {
+"+0.00": [
+"exact",
+"whole Kingdom get"
+],
+"-0.03": [
+"frag",
+"The whole kingdom..."
+]
+},
+"164": {
+"+0.00": [
+"exact",
+"...kingdom gathered..."
+],
+"-0.03": [
+"frag",
+"The full kingdom gathered..."
+]
+},
+"165": {
+"+0.00": [
+"frag",
+"I'm gathered at the shore"
+],
+"+0.03": [
+"frag",
+"and gathered at the shore."
+],
+"+0.06": [
+"frag",
+"and gathered at the shore."
+],
+"+0.09": [
+"exact",
+"gathered at the shore."
+]
+},
+"166": {
+"+0.00": [
+"exact",
+"at the shore."
+],
+"-0.03": [
+"frag",
+"third at the shore."
+]
+},
+"167": {
+"+0.00": [
+"exact",
+"The Shore."
+],
+"-0.03": [
+"exact",
+"The Shore."
+]
+},
+"168": {
+"+0.00": [
+"miss",
+"Sure."
+]
+},
+"169": {
+"+0.00": [
+"exact",
+"waiting for him to break."
+],
+"-0.03": [
+"exact",
+"waiting for him to break."
+]
+},
+"170": {
+"+0.00": [
+"exact",
+"for him to break down"
+],
+"-0.03": [
+"exact",
+"for him to break down."
+]
+},
+"171": {
+"+0.00": [
+"miss",
+"to break down."
+]
+},
+"172": {
+"+0.00": [
+"exact",
+"to break down like"
+],
+"-0.03": [
+"exact",
+"to break down like"
+]
+},
+"173": {
+"+0.00": [
+"exact",
+"break down like every"
+],
+"-0.03": [
+"exact",
+"break down like"
+]
+},
+"174": {
+"+0.00": [
+"exact",
+"down like every"
+],
+"-0.03": [
+"exact",
+"down like every"
+]
+},
+"175": {
+"+0.00": [
+"miss",
+"Unlike every king before-"
+]
+},
+"176": {
+"+0.00": [
+"exact",
+"every king before."
+],
+"-0.03": [
+"frag",
+"like every king before"
+]
+},
+"177": {
+"+0.00": [
+"frag",
+"the king before him."
+],
+"+0.03": [
+"exact",
+"King before him"
+]
+},
+"178": {
+"+0.00": [
+"frag",
+"and before him."
+],
+"+0.03": [
+"exact",
+"before him."
+]
+},
+"179": {
+"+0.00": [
+"frag",
+"for him."
+],
+"+0.03": [
+"frag",
+"or him."
+],
+"+0.06": [
+"miss",
+"Brem."
+],
+"+0.09": [
+"miss",
+"Pimp."
+],
+"+0.12": [
+"miss",
+"them."
+],
+"+0.15": [
+"miss",
+""
+]
+},
+"180": {
+"+0.00": [
+"exact",
+"But he walked to the boat"
+],
+"-0.03": [
+"exact",
+"But he walked to the boat"
+]
+},
+"181": {
+"+0.00": [
+"exact",
+"He walked to the boat."
+],
+"-0.03": [
+"exact",
+"He walked to the boat."
+]
+},
+"182": {
+"+0.00": [
+"exact",
+"Walk to the boat."
+],
+"-0.03": [
+"miss",
+"You walk to the boat."
+]
+},
+"183": {
+"+0.00": [
+"exact",
+"to the boat."
+],
+"-0.03": [
+"exact",
+"To the boat."
+]
+},
+"184": {
+"+0.00": [
+"exact",
+"The Boat"
+],
+"-0.03": [
+"exact",
+"The boat."
+]
+},
+"185": {
+"+0.00": [
+"miss",
+"Vote."
+]
+},
+"186": {
+"+0.00": [
+"exact",
+"smiling."
+],
+"-0.03": [
+"exact",
+"smiling."
+]
+},
+"187": {
+"+0.00": [
+"exact",
+"The Boatman asked,"
+],
+"-0.03": [
+"exact",
+"The Boatman asked,"
+]
+},
+"188": {
+"+0.00": [
+"miss",
+"Voteman asked."
+]
+},
+"189": {
+"+0.00": [
+"miss",
+"Nast"
+]
+},
+"190": {
+"+0.00": [
+"exact",
+"Every king cry-"
+],
+"-0.03": [
+"exact",
+"Every king cry-"
+]
+}
+}

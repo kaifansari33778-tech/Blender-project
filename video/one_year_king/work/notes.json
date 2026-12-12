@@ -1,0 +1,239 @@
+{
+"sections": [
+[
+"Hook: no king ever smiled on his last day",
+1,
+2
+],
+[
+"The rule: one year of anything",
+3,
+6
+],
+[
+"The island: no one came back",
+7,
+8
+],
+[
+"The party kings",
+9,
+11
+],
+[
+"The quiet young king builds",
+12,
+15
+],
+[
+"No one understood",
+16,
+17
+],
+[
+"The last day at the shore",
+18,
+19
+],
+[
+"The boatman: why are you smiling?",
+20,
+21
+],
+[
+"The answer: I built a new one",
+22,
+26
+],
+[
+"Moral: that's life, your one year",
+27,
+29
+],
+[
+"Call to action (end card)",
+30,
+30
+]
+],
+"stress": {
+"1": [
+6,
+3,
+7
+],
+"2": [
+12,
+9,
+15,
+16
+],
+"3": [
+20,
+18
+],
+"4": [
+24,
+21,
+27
+],
+"5": [
+29,
+30,
+34
+],
+"6": [
+37,
+38,
+39,
+40
+],
+"7": [
+57,
+47,
+52,
+55,
+62
+],
+"8": [
+69,
+63,
+70
+],
+"9": [
+76,
+72
+],
+"10": [
+93,
+79,
+83,
+84,
+86,
+90
+],
+"11": [
+105,
+101,
+107,
+109
+],
+"12": [
+114,
+115,
+118
+],
+"13": [
+128,
+122,
+123
+],
+"14": [
+130,
+131
+],
+"15": [
+138,
+134,
+136,
+140,
+141,
+143,
+149
+],
+"16": [
+152,
+150
+],
+"17": [
+156,
+157
+],
+"18": [
+173,
+160,
+164,
+168,
+174,
+176
+],
+"19": [
+186,
+182
+],
+"20": [
+192,
+191,
+195
+],
+"21": [
+199,
+196
+],
+"22": [
+211,
+207,
+209,
+213
+],
+"23": [
+219,
+216,
+220
+],
+"24": [
+226,
+223,
+224
+],
+"25": [
+233,
+234,
+235
+],
+"26": [
+241,
+237,
+238,
+244
+],
+"27": [
+246,
+245
+],
+"28": [
+256,
+248,
+250,
+253,
+257,
+260
+],
+"29": [
+269,
+267,
+271,
+275
+],
+"30": [
+278,
+277
+]
+},
+"lufs": "-14.0 LUFS integrated, true peak -1.6 dBTP (ebur128; loudnorm's own reading -2.2), loudness range 2.6 LU",
+"method": [
+"- Text: the approved story as recorded (script.txt, 30 sentences, 283 words), taken from transcript_rough.txt; on the locked file small.en, small and medium.en all match the 283 words (small.en once doubled 'quietly' as 'immediately' on a whole-file pass; dropped).",
+"- Starts: the three recognisers' forced alignment per chunk (56 named silent runs, 57 chunks, work/chunks.json), median of three; the first word of every chunk on its acoustic onset; then an onset snap after a dip (work/snap.py). The 'shore, | waiting' pause is filled by a breath at -48 dB that the 1 ms map misses; its run was set from the 5 ms map (chunks_auto.py FORCE).",
+"- Breath check on every chunk start (EDITOR mistake 27): For, He (spent), And (from), It (has), a (boat) moved off the inhale onto the voicing or fricative (+70 to +180 ms).",
+"- Front-cut test on every word (work/front2.py, front3.py, small.en; work/front_apply.py): 39 words moved 10-130 ms later where the clip opened on the previous word's tail; 20 more set from stepped clips (day x4 after 'last' +80 ms, for +110 ms, on +80 ms, sent +130 ms). Seven words never opened cleanly and keep the aligners' median (see the table above).",
+"- Ends: first 80 ms under -50 dB after the word (work/fix_ends.py), never past the start of the chunk's silent run. Checks: starts strictly rising; no start in quiet except weak h/f/d onsets (he x2, For, day); no word shorter than 60 ms.",
+"- Frames: frame = floor((t0 - 0.008 s) x 60), so a word is never late."
+],
+"listen": [
+"- I cannot hear. Listen once on a phone speaker and once on earbuds: the tone after the de-ess, the two gentle compressors and the limiter (nothing squashed or lispy).",
+"- The eleven lengthened pauses (room tone, the quietest 60 ms of that same pause repeated): after 'last day', 'came back', 'about the end' (Memer P1), 'something strange', 'No one understood' (+ Memer P2, 1.1 s), 'smiling.' (+ Memer P3, 1.05 s), 'on this day' (before 'Why are you smiling?'), 'Why are you smiling?', 'a new one', 'That's life'. Listen for hum, hiss change or a click where the tone starts and stops.",
+"- The shortened joins that sit above -75 dB (breath or tail): 'island | and' (-68 dB), 'palace | or' (-73), 'said, | because' (-74), 'asked, | every' (-74), 'chosen. | For' (-74), 'thing. | He' (-75): listen for a click or a cut breath.",
+"- Whether the long holds feel like held breaths or dead air: 'understood.' 1.1 s, 'smiling.' 1.05 s, 'came back.' 1.0 s, 'That's life.' 1.0 s, 'begging to stay.' 0.99 s (kept as recorded). All are over the usual 0.9 s limit on purpose, for the pictures.",
+"- 'For one year' (word 28): its start was moved off a breath; check the caption does not lead the voice there."
+]
+}

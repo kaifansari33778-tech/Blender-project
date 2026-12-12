@@ -971,3 +971,18 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - From a low lens, a frog with its head pitched up shows its chin: keep the head level and let the eyes look up.
 - No wall-only frames on a crane: a face must be in frame every frame.
 - A human moral after an animal fable is fine for this user (they confirmed it), so don't recast it to animals unasked.
+
+## one_year_king (2026-12-12) - lessons
+
+- Full video with no sample stills: the lead gated sheet_A, sheet_B and sheet_C itself, sent located fixes, then one Critic pass and a v2 join. Every file check passed on v1 and v2 (-14.0 LUFS, -1.6 dBTP, LRA 2.6).
+- First-pass failures repeat across artists:
+  - figures as floor-length robe columns where the shot list says chest-up (fix: true chest-up scale, the frame bottom cuts at the waist);
+  - tiny full-body figures in wides ("true scale" is no excuse: push in or restage near the lens);
+  - set dressing from the shared kit (palms, trunks) intruding into the frame.
+  Put "chest-up means waist-cut, faces >= 200 px" in every artist brief.
+- No alpha fades on figures. Guards that fade in see-through, or stacked shadow shapes, read as render glitches; enter opaque on a slide or a new drawing.
+- A reveal line ("I BUILT a new one") needs a visible change ON the stressed vowel: a light sweep between two baked plates (a moving mask, not a per-frame tone fit), plus an expression change.
+- Never swap a prop or costume inside a held framing in one frame. Cut on the stressed vowel to a new framing instead.
+- Payoff faces (the timekeeper's smile) must read at phone size: the moustache lifts with the mouth, the eyes go to happy arcs, in a two-step change.
+- Story-specific marks (armbands for the workers) get forgotten by every artist unless the lead re-lists them in each gate.
+- The Choreographer's and Critic's guides tell them not to read RULEBOOK.md; put the key rules into their briefs directly.

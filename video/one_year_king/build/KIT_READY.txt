@@ -1,0 +1,73 @@
+KIT_READY - one_year_king, Artist A, round 2 (2026-12-11). Status: importable. The v2 look is still waiting for the lead's gate.
+Import from build/:  import cast_king as K, sets_king as S, throne_king as TK, jungle_king as JK
+Never edit these files. Add your own poses and outfits at runtime, in your own modules.
+
+CAST (cast_king.py)
+  K.draw(c, name, x, y, scale, pose, expression, yaw, pitch, mouth, blink, look, full, prop, mirror, crown="default") -> info
+      (x, y) = the head centre. scale 1 = a head radius of 100 px. full=True: feet at y + 590*scale.
+      crown: override the character's crown (None, "party" or "circlet").
+  New names:   baker (K1 before the crown: same face as king_fat), timekeeper
+  New poses:   knead (both hands in the dough), keep (hands clasped), flip_a / flip_b (the two flip drawings),
+               steady, offer (boatman holding a folded hanky out)
+               The glass poses assume the glass is to the figure's screen-RIGHT. Pass mirror=True when it is on his left.
+  New expressions: deadpan, tiny_smile (the PAYOFF: lifted mouth corners and smiling lower lids), squint,
+               frozen (eyes up, "o" mouth), jolly
+  K.draw_glass(c, x, y, scale, level, bottom=None, tilt=0, stream=None, step=True) -> dict(top, neck, base, posts)
+      THE YEAR GLASS. (x, y) = the floor point under its base. scale = the CAST scale at that depth.
+      level 0..1 = the sand left in the top bulb. The frame is symmetric: to show a glass that has been flipped, draw it
+      upright with level -> 1 - level. tilt = degrees about the neck (flip drawing 1: about 40-65).
+  K.draw_portrait(c, x, y, w, h, who="king_skinny", expression="crying", yaw=8, empty=False)  a gold-framed farewell portrait
+  K.draw_hanky(c, K.Ctx(s), x, y, k=1.0, n=1)  a folded hanky (n > 1 draws the boatman's stack). The prop "hanky_folded" is an
+      arm prop.
+  K.set_light(dx, dy, rim)  set this from your set's sun, as below.
+
+THE LOCKED THRONE CAMERA (throne_king.py). Never move it.
+  pl = TK.throne_plate()                       ray-cast, about 25 s. Cache it: see lookdev_king2.throne_plate_cached()
+  pl.cam = TK.cam()
+  TK.banners(pl); TK.throne_back(pl)           banners, the cloth of honour, the throne back and seat
+  TK.figure_light(pl)                          the cast light for this room (key from above, warm rim)
+  x, y, s = TK.king_place(pl)                  -> K.draw(c, king, x, y, s, pose="throne", full=True)   (head r = 74 px)
+  TK.throne_front(pl)                          the throne arms, drawn OVER the king
+  TK.draw_year_glass(pl, level, tilt, bottom)  the glass on the platform, right of the throne
+  tx, ty, ts = TK.tk_place(pl)                 the timekeeper: K.draw(c, "timekeeper", tx, ty, ts, ..., full=True, mirror=True)
+  TK.contact_shadow(pl, x, feet_y, s, w)
+  Reference frame: lookdev/frame_b2.png (python3 lookdev_king2.py b).
+
+THE ISLAND (sets_king.py). The old signatures are unchanged; there are only new keyword arguments with defaults.
+  pl, SK, isl = S.island_plate(cam, "built")   sunrise behind the island (sky "sunrise2"), terraced fields up the hill
+  pl, SK, isl = S.island_plate(cam, "wild")    the old canopy island under the "dusk" sky
+  S.house(..., detail=True, amb_k=.95)         timber frame, stone plinth, warm windows with flower boxes
+  S.garden(c, cam, x, y, z, w, d, yaw)         a kitchen garden with a picket fence
+  The village, jetty and waving crowd: lookdev_king2.dress_built(pl, cam, SK, isl, people=True)
+  The boat with the boatman and the young king: lookdev_king2.boat_scene(pl, cam, bpos, byaw, king_pose, king_ex, cheat)
+  Reference: lookdev/frame_d2.png (camera lookdev_king2.cam_d()).
+  NOTE: sets_king.Plate.overlay had an alpha bug (unpremultiplied colour divided by alpha again, which brightened every
+  translucent fill and every anti-aliased edge). It is fixed. Re-render any cached overlays.
+
+THE JUNGLE AT DUSK (jungle_king.py), seen from the boat
+  pl = JK.jungle_plate(JK.cam()); JK.dress_jungle(pl, seed=3, prow=True, eyes=True, moon=(440, 118, 52))
+  The jungle is painted in screen space for JK.cam(). For other framings, pass a different seed or moon, or crop.
+  prow=False drops the foreground prow and branch. Reference: lookdev/jungle_plate2.png.
+
+GALLERY: READY. import gallery_king as G
+  pl = G.gallery(cam, ss=2)          ray-cast corridor (marble checker floor, red runner, damask walls, pilasters every 5 m,
+                                      coffered ceiling, a lit arched window at the far end z=40). GAL: half width 4.0, L 40, H 9.
+  G.hang_portraits(pl, [(side, z, who, expression, yaw, empty), ...])   side -1 left wall / +1 right; z = frame centre (m);
+                                      portraits 2.2 x 2.9 m, centre 3.4 m up; warped in perspective and depth-tested.
+  G.wall_strip(width, [(cx, who, expr, yaw) or (cx, None)]) and G.rope_strip(width): the flat head-on wall used by A's shots 3-4.
+  The plate carries no light layer of its own beyond the window glow: add your figure light with K.set_light(-.55, -.83, None).
+  Portraits hung at corridor scale read small; for a far-end view keep the camera near y 1.7 and hang at z >= 5.
+
+ROUND 3 (beats.md "For Artist A's cast file"): ALL NEW: items are in cast_king.py now.
+  Cast: adviser (tall hat, thin moustache), courtier (feather cap, cream shawl), painter, modern (registered from cast_C on import).
+  Poses: every NEW: pose listed in beats.md (arm_down*, asleep_slumped, bundle_shoulder, carry_level(_tug), cling_level, cushion,
+    face_down, goblet_tip, hand_on_glass, hands_held, hands_only(_fold/_open), hands_up_hold, hanky_dab, hanky_up, hat_tip, hold_plan,
+    hold_plan_open, hold_up_small, jug_hold, jug_pour, lean_back, oar_rest, offer_folded, palette_low, palette_brush_up, press_plank,
+    reach_low, stride_bag, throne_goblet, throne_goblet_down, throne_goblet_out, tie_rope, tie_rope_pull). Expression: asleep.
+  draw() takes the beats' extras directly: "NEW:" prefixes are stripped; hands_dx, hands_dy (px at scale 1), lids (0..1),
+    eyes="half", tilt (head roll, deg), legs ("stand"/"sit"/"walk"/"walk_a"/"walk_b"), mouth="wail"; other keys are ignored.
+    pose may also be a dict (a POSES entry).
+  K.lerp_params(a, b, t): the beats' eased in-between. a and b are the drawings' "cast" dicts with "cast" renamed "name"; returns
+    draw() kwargs with yaw/pitch/tilt/look/lids/hands lerped and both poses' hand points lerped (expression/props switch at t=.5).
+  K.draw_reach(c, name, sx, sy, hx, hy, scale, prop=None, prop_kw=None): an arm alone from off the frame edge (shoulder sx, sy).
+  Props added: bundle, cushion (the crown on a red cushion), plan_open.

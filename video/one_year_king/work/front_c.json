@@ -1,0 +1,1012 @@
+{
+"191": {
+"+0.00": [
+"frag",
+"The king cried on the"
+],
+"+0.03": [
+"exact",
+"King cried on the"
+]
+},
+"192": {
+"+0.00": [
+"frag",
+"and cried on this day."
+],
+"+0.03": [
+"frag",
+"and cried on this day."
+],
+"+0.06": [
+"exact",
+"cried on this day."
+]
+},
+"193": {
+"+0.00": [
+"frag",
+"and on this day."
+],
+"+0.03": [
+"frag",
+"and on this day."
+],
+"+0.06": [
+"exact",
+"on this day."
+]
+},
+"194": {
+"+0.00": [
+"exact",
+"this day."
+],
+"-0.03": [
+"exact",
+"this day."
+]
+},
+"195": {
+"+0.00": [
+"exact",
+"Day."
+],
+"-0.03": [
+"exact",
+"day."
+]
+},
+"196": {
+"+0.00": [
+"exact",
+"Why are you smiling?"
+],
+"-0.03": [
+"exact",
+"Why are you smiling?"
+]
+},
+"197": {
+"+0.00": [
+"frag",
+"Why are you smiling?"
+],
+"+0.03": [
+"exact",
+"Are you smiling?"
+]
+},
+"198": {
+"+0.00": [
+"frag",
+"Are you smiling?"
+],
+"+0.03": [
+"miss",
+"You're smiling."
+],
+"+0.06": [
+"miss",
+"You're smiling."
+],
+"+0.09": [
+"miss",
+"You're smiling!"
+],
+"+0.12": [
+"miss",
+"Smiling."
+],
+"+0.15": [
+"miss",
+"smiling."
+]
+},
+"199": {
+"+0.00": [
+"exact",
+"Smiling."
+],
+"-0.03": [
+"frag",
+"you're smiling"
+]
+},
+"200": {
+"+0.00": [
+"exact",
+"The Young King said,"
+],
+"-0.03": [
+"exact",
+"The Young King said,"
+]
+},
+"201": {
+"+0.00": [
+"exact",
+"Young King said,"
+],
+"-0.03": [
+"exact",
+"Young King said,"
+]
+},
+"202": {
+"+0.00": [
+"exact",
+"King said."
+],
+"-0.03": [
+"exact",
+"King said."
+]
+},
+"203": {
+"+0.00": [
+"exact",
+"said."
+],
+"-0.03": [
+"exact",
+"said."
+]
+},
+"204": {
+"+0.00": [
+"exact",
+"Because while they enjoy"
+],
+"-0.03": [
+"exact",
+"Because while they enjoy"
+]
+},
+"205": {
+"+0.00": [
+"exact",
+"while they enjoyed the"
+],
+"-0.03": [
+"frag",
+"because while they enjoyed the"
+]
+},
+"206": {
+"+0.00": [
+"exact",
+"They enjoyed the power"
+],
+"-0.03": [
+"frag",
+"While they enjoyed the pow-"
+]
+},
+"207": {
+"+0.00": [
+"frag",
+"He enjoyed the palace."
+],
+"+0.03": [
+"exact",
+"Enjoy the palace!"
+]
+},
+"208": {
+"+0.00": [
+"frag",
+"in the palace."
+],
+"+0.03": [
+"exact",
+"The Palace."
+]
+},
+"209": {
+"+0.00": [
+"exact",
+"Palace."
+],
+"-0.03": [
+"exact",
+"Palace."
+]
+},
+"210": {
+"+0.00": [
+"exact",
+"I built a new one."
+],
+"-0.03": [
+"exact",
+"I built a new one."
+]
+},
+"211": {
+"+0.00": [
+"frag",
+"They built a new one."
+],
+"+0.03": [
+"frag",
+"They built a new one."
+],
+"+0.06": [
+"frag",
+"We built a new one."
+],
+"+0.09": [
+"exact",
+"Built a new one."
+]
+},
+"212": {
+"+0.00": [
+"frag",
+"It's a new one."
+],
+"+0.03": [
+"frag",
+"It's a new one."
+],
+"+0.06": [
+"frag",
+"It's a new one."
+],
+"+0.09": [
+"miss",
+"The new one."
+],
+"+0.12": [
+"exact",
+"A new one."
+]
+},
+"213": {
+"+0.00": [
+"exact",
+"New one."
+],
+"-0.03": [
+"exact",
+"New one."
+]
+},
+"214": {
+"+0.00": [
+"exact",
+"One."
+],
+"-0.03": [
+"exact",
+"One."
+]
+},
+"215": {
+"+0.00": [
+"exact",
+"That island isn't a jo-"
+],
+"-0.03": [
+"exact",
+"That island isn't a joke."
+]
+},
+"216": {
+"+0.00": [
+"exact",
+"Island isn't a jungle"
+],
+"-0.03": [
+"frag",
+"That island isn't a jungle"
+]
+},
+"217": {
+"+0.00": [
+"frag",
+"and isn't a jungle anymore."
+],
+"+0.03": [
+"frag",
+"It isn't a jungle anymore."
+],
+"+0.06": [
+"frag",
+"It isn't a jungle anymore."
+],
+"+0.09": [
+"exact",
+"isn't a jungle anymore."
+]
+},
+"218": {
+"+0.00": [
+"miss",
+"the jungle anymore."
+]
+},
+"219": {
+"+0.00": [
+"exact",
+"Jungle anymore."
+],
+"-0.03": [
+"exact",
+"Jungle anymore."
+]
+},
+"220": {
+"+0.00": [
+"exact",
+"anymore."
+],
+"-0.03": [
+"frag",
+"Google anymore."
+]
+},
+"221": {
+"+0.00": [
+"exact",
+"It has farms"
+],
+"-0.03": [
+"exact",
+"It has farmed"
+]
+},
+"222": {
+"+0.00": [
+"miss",
+"As farms."
+]
+},
+"223": {
+"+0.00": [
+"frag",
+"It's farms home."
+],
+"+0.03": [
+"exact",
+"farms home"
+]
+},
+"224": {
+"+0.00": [
+"exact",
+"homes and"
+],
+"-0.03": [
+"exact",
+"homes and"
+]
+},
+"225": {
+"+0.00": [
+"exact",
+"and people."
+],
+"-0.03": [
+"exact",
+"and people."
+]
+},
+"226": {
+"+0.00": [
+"exact",
+"people waiting for"
+],
+"-0.03": [
+"exact",
+"people waiting for"
+]
+},
+"227": {
+"+0.00": [
+"exact",
+"waiting for me."
+],
+"-0.03": [
+"exact",
+"waiting for me."
+]
+},
+"228": {
+"+0.00": [
+"miss",
+"Inform me."
+]
+},
+"229": {
+"+0.00": [
+"frag",
+"For me."
+],
+"+0.03": [
+"exact",
+"Me."
+]
+},
+"230": {
+"+0.00": [
+"exact",
+"They were kings for war."
+],
+"-0.03": [
+"exact",
+"They were kings for"
+]
+},
+"231": {
+"+0.00": [
+"exact",
+"were kings for one"
+],
+"-0.03": [
+"frag",
+"They were kings for one"
+]
+},
+"232": {
+"+0.00": [
+"exact",
+"Kings for one year"
+],
+"-0.03": [
+"exact",
+"Kings for one"
+]
+},
+"233": {
+"+0.00": [
+"exact",
+"for one year."
+],
+"-0.03": [
+"exact",
+"for one year."
+]
+},
+"234": {
+"+0.00": [
+"exact",
+"One year."
+],
+"-0.03": [
+"frag",
+"for one year."
+]
+},
+"235": {
+"+0.00": [
+"miss",
+"near."
+]
+},
+"236": {
+"+0.00": [
+"miss",
+"I live well for-"
+]
+},
+"237": {
+"+0.00": [
+"exact",
+"Live well for the..."
+],
+"-0.03": [
+"exact",
+"Live well for the..."
+]
+},
+"238": {
+"+0.00": [
+"exact",
+"Well for the rest"
+],
+"-0.03": [
+"exact",
+"Well for the rest"
+]
+},
+"239": {
+"+0.00": [
+"exact",
+"for the rest of my"
+],
+"-0.03": [
+"frag",
+"all for the rest of my"
+]
+},
+"240": {
+"+0.00": [
+"exact",
+"the rest of my life."
+],
+"-0.03": [
+"frag",
+"for the rest of my life."
+]
+},
+"241": {
+"+0.00": [
+"exact",
+"Rest of my life."
+],
+"-0.03": [
+"frag",
+"the rest of my life."
+]
+},
+"242": {
+"+0.00": [
+"exact",
+"of my life."
+],
+"-0.03": [
+"frag",
+"most of my life."
+]
+},
+"243": {
+"+0.00": [
+"exact",
+"My life."
+],
+"-0.03": [
+"exact",
+"my life."
+]
+},
+"244": {
+"+0.00": [
+"exact",
+"Life."
+],
+"-0.03": [
+"frag",
+"and life."
+]
+},
+"245": {
+"+0.00": [
+"exact",
+"That's life."
+],
+"-0.03": [
+"exact",
+"That's life."
+]
+},
+"246": {
+"+0.00": [
+"exact",
+"Life."
+],
+"-0.03": [
+"exact",
+"Life."
+]
+},
+"247": {
+"+0.00": [
+"exact",
+"Your Youth."
+],
+"-0.03": [
+"exact",
+"Your Youth."
+]
+},
+"248": {
+"+0.00": [
+"exact",
+"Youth."
+],
+"-0.03": [
+"frag",
+"for youth."
+]
+},
+"249": {
+"+0.00": [
+"exact",
+"Your energy."
+],
+"-0.03": [
+"exact",
+"Your energy."
+]
+},
+"250": {
+"+0.00": [
+"exact",
+"energy."
+],
+"-0.03": [
+"frag",
+"Your energy."
+]
+},
+"251": {
+"+0.00": [
+"exact",
+"Your free time?"
+],
+"-0.03": [
+"exact",
+"Your free time."
+]
+},
+"252": {
+"+0.00": [
+"exact",
+"Free time."
+],
+"-0.03": [
+"frag",
+"For free time?"
+]
+},
+"253": {
+"+0.00": [
+"exact",
+"Time."
+],
+"-0.03": [
+"exact",
+"Time!"
+]
+},
+"254": {
+"+0.00": [
+"exact",
+"That's your one year."
+],
+"-0.03": [
+"exact",
+"That's your one year."
+]
+},
+"255": {
+"+0.00": [
+"miss",
+"after one year on the"
+]
+},
+"256": {
+"+0.00": [
+"exact",
+"one year on the."
+],
+"-0.03": [
+"frag",
+"for one year on the..."
+]
+},
+"257": {
+"+0.00": [
+"exact",
+"year on the throne."
+],
+"-0.03": [
+"exact",
+"year on the throne."
+]
+},
+"258": {
+"+0.00": [
+"frag",
+"You're on the throne."
+],
+"+0.03": [
+"frag",
+"or on the throne."
+],
+"+0.06": [
+"exact",
+"on the throne."
+]
+},
+"259": {
+"+0.00": [
+"exact",
+"The Throne."
+],
+"-0.03": [
+"frag",
+"From the Throne"
+]
+},
+"260": {
+"+0.00": [
+"exact",
+"Throne."
+],
+"-0.03": [
+"exact",
+"Throne."
+]
+},
+"261": {
+"+0.00": [
+"exact",
+"You can spend it enjoying"
+],
+"-0.03": [
+"exact",
+"You can spend it in joy."
+]
+},
+"262": {
+"+0.00": [
+"frag",
+"you can spend it enjoying"
+],
+"+0.03": [
+"frag",
+"you can spend it enjoying the"
+],
+"+0.06": [
+"miss",
+"and spend it enjoying the"
+],
+"+0.09": [
+"miss",
+"and spend it enjoying the"
+],
+"+0.12": [
+"miss",
+"and spend it enjoying the..."
+],
+"+0.15": [
+"miss",
+"spend it enjoying the"
+]
+},
+"263": {
+"+0.00": [
+"exact",
+"spend it enjoying the"
+],
+"-0.03": [
+"frag",
+"and spend it enjoying the"
+]
+},
+"264": {
+"+0.00": [
+"miss",
+"and enjoying the palette."
+]
+},
+"265": {
+"+0.00": [
+"exact",
+"Enjoying the palace?"
+],
+"-0.03": [
+"frag",
+"and enjoying the palace."
+]
+},
+"266": {
+"+0.00": [
+"frag",
+"Find the palace."
+],
+"+0.03": [
+"frag",
+"in the palace."
+],
+"+0.06": [
+"frag",
+"in the palace."
+],
+"+0.09": [
+"frag",
+"in the palace."
+],
+"+0.12": [
+"exact",
+"The Palace"
+]
+},
+"267": {
+"+0.00": [
+"exact",
+"Palace."
+],
+"-0.03": [
+"exact",
+"Palace"
+]
+},
+"268": {
+"+0.00": [
+"exact",
+"or building the island."
+],
+"-0.03": [
+"exact",
+"or building the island."
+]
+},
+"269": {
+"+0.00": [
+"exact",
+"Building the Island"
+],
+"-0.03": [
+"exact",
+"Building the island"
+]
+},
+"270": {
+"+0.00": [
+"exact",
+"the island you'll have"
+],
+"-0.03": [
+"frag",
+"building the island you'll have"
+]
+},
+"271": {
+"+0.00": [
+"exact",
+"island you'll have to"
+],
+"-0.03": [
+"frag",
+"the island you'll have to"
+]
+},
+"272": {
+"+0.00": [
+"frag",
+"and you'll have to live on."
+],
+"+0.03": [
+"frag",
+"and you'll have to live on."
+],
+"+0.06": [
+"frag",
+"and you'll have to live on."
+],
+"+0.09": [
+"frag",
+"And you'll have to live on."
+],
+"+0.12": [
+"exact",
+"You'll have to live on."
+]
+},
+"273": {
+"+0.00": [
+"exact",
+"have to live on."
+],
+"-0.03": [
+"exact",
+"have to live on."
+]
+},
+"274": {
+"+0.00": [
+"exact",
+"to live on."
+],
+"-0.03": [
+"exact",
+"to live on."
+]
+},
+"275": {
+"+0.00": [
+"exact",
+"Live on."
+],
+"-0.03": [
+"exact",
+"Live on."
+]
+},
+"276": {
+"+0.00": [
+"miss",
+"VON!"
+]
+},
+"277": {
+"+0.00": [
+"exact",
+"Follow UNLEARN"
+],
+"-0.03": [
+"exact",
+"Follow UNLEAR."
+]
+},
+"278": {
+"+0.00": [
+"frag",
+"will unlearn from"
+],
+"+0.03": [
+"exact",
+"Unlearn for more."
+]
+},
+"279": {
+"+0.00": [
+"exact",
+"for more stories"
+],
+"-0.03": [
+"exact",
+"for more stories"
+]
+},
+"280": {
+"+0.00": [
+"frag",
+"for more stories like."
+],
+"+0.03": [
+"frag",
+"for more stories like this."
+],
+"+0.06": [
+"exact",
+"More stories like this"
+]
+},
+"281": {
+"+0.00": [
+"frag",
+"for stories like this."
+],
+"+0.03": [
+"frag",
+"for stories like this."
+],
+"+0.06": [
+"exact",
+"stories like this."
+]
+},
+"282": {
+"+0.00": [
+"frag",
+"is like this."
+],
+"+0.03": [
+"frag",
+"Just like this."
+],
+"+0.06": [
+"frag",
+"Just like this."
+],
+"+0.09": [
+"exact",
+"Like this."
+]
+},
+"283": {
+"+0.00": [
+"exact",
+"This."
+],
+"-0.03": [
+"exact",
+"This."
+]
+}
+}

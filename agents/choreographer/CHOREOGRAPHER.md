@@ -325,3 +325,16 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **Nods in sync across actors**: give the crowd's blend loop a phase so one down lands on the stressed vowel, and start the follower's loop 8 f before it from a zero.
 - **Twin autoblinks**: two actors with the same busy frames get the same blink frame; offset the second (first = 0.62 of the shot instead of 0.4).
 - The reference strips in `work/` are still not on disk; the peak beats were checked on per-frame timeline dumps against 05-reference-motion-measured.md.
+
+## 26. One Year King (2026-12-11): lessons
+- Generator: `video/one_year_king/work/choreo/make_beats_full.py` (helpers) + `shots_beats.py` (one function per shot) + `checks_beats.py` (blinks, json, checks, counts, beats.md), copied from two_frogs. Splitting the 1200-line file in three made the per-shot edits safe.
+- **Map every drawing onto the cast API.** `d(id, who, what, cm(cast, pose, expression, yaw, pitch, look, ...))` stores cast_king.draw() arguments per drawing; the json carries them (shots[id].drawings) and the self-check lists every pose, expression and cast name not in cast_king yet (marked `NEW:`). An in-between is then a lerp of draw() arguments; the expression switches where blend crosses 0.5.
+- **Blinks read the mapping:** autoblink only fires on drawings whose expression has open eyes (dot, half, side, lidded, kind, heavy, down), checked at f and f + 3, so a blink never lands on a frozen, crying, happy-shut or asleep face.
+- **A locked camera is one key** (scale, cx, cy on f0) and the check walks every frame for any change or shake. Life comes from breath and the prop loops.
+- **A running prop level (the Year Glass sand)** is a smooth channel with a slow in-shot drift, steps on swaps, and rises only on declared flips; the check fails any rise elsewhere and reads the level on every last day.
+- **A glass that opens "tilted" is already on its side:** it turns 90 deg, not 180. When the flip's word is under 15 f after the cut, open the shot mid-turn and keep it moving from the cut (out_cubic), landing upright on the word.
+- **Light ramps that answer a word are out_cubic** (about 10 % on the first frame); in_out sat at 0.001-0.009 for four frames after 'built' in the dump. Arrivals (a shaft that settles ON the word) stay in_out.
+- **Ripples near a cut start on the word** (`ripplestart`) instead of arriving on it when the arrival version would start inside the first 15 f.
+- **Unseen swaps** (a drawing changed while off the edge or at the same spot) are declared with `unseen=True`: the jump check accepts them and the swap count leaves them out.
+- Breath that runs to the cut is a plain loop; a breath that stops inside the shot ends on a zero. A zloop breath ending 25 f before the cut left a 21 f dead hold in a locked shot.
+- The reference strips in `work/` are still not on disk; peak beats were checked on per-frame timeline dumps (`peak_dumps.json`) against 05-reference-motion-measured.md.

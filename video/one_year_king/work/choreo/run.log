@@ -1,0 +1,145 @@
+{
+"shots": 59,
+"missing_shots": [],
+"tiling_problems": [],
+"beats": 53,
+"tweens": 51,
+"swaps": 22,
+"moves": 40,
+"drawings": 214,
+"landing_problems": [],
+"locked_camera_moved": [],
+"camera_drift_missing": [],
+"sand_rises_outside_flips": [],
+"glass_on_last_days": [
+{
+"shot": "10",
+"f": 1077,
+"sand": 0.0,
+"ok": true
+},
+{
+"shot": "22",
+"f": 2219,
+"sand": 0.0,
+"ok": true
+},
+{
+"shot": "38",
+"f": 4052,
+"sand": 0.0,
+"ok": true
+}
+],
+"mouth_missing": [],
+"mouth_outside_speech": [],
+"mouth_shots": [
+"42",
+"43",
+"45",
+"46",
+"47",
+"51",
+"52"
+],
+"breath_off_2_3px": [],
+"minor_gags_not_subtle": [],
+"frames_evaluated": 6488,
+"evaluation_errors": [],
+"undeclared_jumps": [],
+"blend_steps_over_0_5": [],
+"px_steps_over_80": [
+[
+"2",
+"crown",
+"dy",
+130,
+80.1
+],
+[
+"2",
+"crown",
+"dy",
+131,
+88.5
+]
+],
+"tween_lengths_off_ladder": [],
+"edge_moves": [
+[
+"8",
+"servant",
+"arm_empty",
+869,
+"starts lf 50 / 23 before the cut"
+]
+],
+"size_keys_on_actors": [],
+"overshoot_in_quiet": [],
+"blinks_badly_placed": [],
+"still_runs_20f": [],
+"gags_within_15f": [],
+"timeline_warnings": [],
+"cast_names_new": [
+"NEW:adviser",
+"NEW:courtier",
+"NEW:modern",
+"NEW:painter"
+],
+"poses_new": [
+"NEW:arm_down",
+"NEW:arm_down_empty",
+"NEW:arm_down_hold",
+"NEW:asleep_slumped",
+"NEW:bow",
+"NEW:bundle_shoulder",
+"NEW:carry_level",
+"NEW:carry_level_tug",
+"NEW:cling_level",
+"NEW:cushion",
+"NEW:face_down",
+"NEW:goblet_tip",
+"NEW:hand_on_glass",
+"NEW:hands_held",
+"NEW:hands_only",
+"NEW:hands_only_fold",
+"NEW:hands_only_open",
+"NEW:hands_up_hold",
+"NEW:hanky_dab",
+"NEW:hanky_up",
+"NEW:hat_tip",
+"NEW:hold_plan",
+"NEW:hold_plan_open",
+"NEW:hold_up_small",
+"NEW:jug_hold",
+"NEW:jug_pour",
+"NEW:lean_back",
+"NEW:oar_rest",
+"NEW:offer_folded",
+"NEW:palette_brush_up",
+"NEW:palette_low",
+"NEW:press_plank",
+"NEW:reach_low",
+"NEW:stride_bag",
+"NEW:throne_goblet",
+"NEW:throne_goblet_down",
+"NEW:throne_goblet_out",
+"NEW:tie_rope",
+"NEW:tie_rope_pull"
+],
+"expressions_new": [
+"NEW:asleep"
+]
+}
+ADD drawings: 31
+{'range': '1-4 hook', 'swaps': 1, 'inbetweens': 2, 'drawings': 14}
+{'range': '5-10 the rule', 'swaps': 4, 'inbetweens': 8, 'drawings': 31}
+{'range': '11-15 the island', 'swaps': 2, 'inbetweens': 1, 'drawings': 18}
+{'range': '16-23 the party kings', 'swaps': 6, 'inbetweens': 7, 'drawings': 33}
+{'range': "24-34 the young king's year", 'swaps': 2, 'inbetweens': 17, 'drawings': 49}
+{'range': '35-40 the last day', 'swaps': 1, 'inbetweens': 4, 'drawings': 20}
+{'range': '41-43 the boatman', 'swaps': 0, 'inbetweens': 3, 'drawings': 12}
+{'range': '44-52 answer and reveal', 'swaps': 1, 'inbetweens': 7, 'drawings': 19}
+{'range': '53-59 the moral', 'swaps': 1, 'inbetweens': 2, 'drawings': 18}
+per batch [1-frame swaps, eased in-betweens, drawings]: {'A': [13, 23, 96], 'C': [4, 10, 52], 'B': [1, 18, 66]}
+wrote beats_full.json + beats.md; 53 beats, 214 drawings
