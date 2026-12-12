@@ -206,7 +206,7 @@ def shot_states(sid):
     jobs = [(kw, dict(ex, **{"k_" + k_: ("keys", None, ()) for k_ in ex if not k_.startswith("k_")})) for kw, ex in jobs]
     tag = "" if getattr(FC, "CAST_READY", False) else ("wip" if cast_ready() else "pv")
     return B.bake("s%s%s" % (sid, tag), _with_keys(sp["build"]), jobs, median=sp.get("median", 34.0), fixed=sp.get("fixed"),
-                  toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", .03), deps=tuple(sp.get("deps", ())) + (sp["build"],) + FIG_FNS + (field_paint, _mott, _post_bake),
+                  toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", .03), deps=tuple(sp.get("deps", ())) + (sp["build"],) + FIG_FNS + (field_paint, _mott, _post_bake, _apply_detail) + ((DETAIL[sid],) if sid in DETAIL else ()),
                   v=(sp.get("v", 1), shot_consts(sid), repr(FIELD_PAINT.get(sid))), neutral=sp.get("neutral", 1.0), deep_each=sp.get("deep_each", False))
 
 def run(sid, c, f, st):
@@ -603,7 +603,9 @@ def _s5_build(blink=None):
     back, front, Lp, res = set_render(BI, lens, "warm", focus=lens.depth(S5_HEAD), k=.9, table_tag="front", **S5_TABLE)
     fig = Plane(); fig.ink_k = 1.05
     for kind, (x, y, r), yaw in S5_SIX:
-        SIXF(kind, fig, x, y, r, yaw, -4, spec(**LAUGH), S5_L, S5_RD, 5, pose="hold", bottom=CU(y, r))
+        cup = dict(gym="shaker", boba="boba").get(kind, "mug")     # Critic v1: no floating hands: each holds a drink
+        SIXF(kind, fig, x, y, r, yaw, -4, spec(**LAUGH), S5_L, S5_RD, 5, pose="hold", bottom=CU(y, r),
+             holds=(FC.prop_hold(cup, 0, -r * .35, r * (.75 if cup == "shaker" else .6)), None))
     hx, hy = S5_LENS["xy"]; r = S5_LENS["r"]
     sp = spec(eyes="closed" if blink else "happy", mouth="talk", brows="up", look=(.2, 0))
     MAXF(fig, hx, hy, r, -12, -2, sp, S5_L, S5_RD, 5, pose="wide", bottom=CU(hy, r))
@@ -669,11 +671,18 @@ def _s6_build(blink=None, dodge=False, folder="none"):
     elif folder == "hand":     # the waiter's dark sleeve (a sprite job: only its own keys)
         del _KEYS[:]     # the folder rides in from the top edge in his ball hand (moved per frame)
         hx2, hy2 = fx + fs * .2, fy - fs * .1
-        FC.sleeve(fp, (fx + 1250, fy - 260), (hx2, hy2 - fs * .3), S6_L, S6_RD, fs * .22, w=fs * .3, bend=0.02, col="#2a2a34", shade="#14141c",
-                  hold=lambda p_, h_: FC.bill_folder(p_, fx, fy, fs, ang=-6, L=S6_L, rd=S6_RD))
+        # Critic v1: a proper black sleeve with a white cuff and the waiter's ball hand gripping the bill folder's near edge; the sprite is
+        # cut with NO front layer over it (the table front was baked into it and slid with it: a block with stepped planks)
+        FC.bill_folder(fp, fx, fy, fs, ang=-6, L=S6_L, rd=S6_RD)
+        hx2, hy2 = fx + fs * .5, fy + fs * .05
+        FC.sleeve(fp, (fx + 1250, fy - 200), (hx2 + fs * .28, hy2 - fs * .06), S6_L, S6_RD, fs * .2, w=fs * .3, bend=0.04, col="#24242c", shade="#121218")
+        cuff = (hx2 + fs * .3, hy2 - fs * .05)
+        form(fp, ellipse(cuff[0], cuff[1], fs * .1, fs * .16, rot=-20), "#f2efe8", light=S6_L, ink=9, R=fs * .12)
+        form(fp, ellipse(hx2, hy2, fs * .17, fs * .17), "#f6f1ea", light=S6_L, ink=11, R=fs * .17, rim=FC.RIM, rim_dir=S6_RD, rim_px=4)
+        fp.stroke([(hx2 - fs * .12, hy2 - fs * .02), (hx2 - fs * .2, hy2 + fs * .02)], fs * .05, fs * .03)    # the thumb over the folder
     _log("box", fx - fs * .6, fy - fs * .5, fx + fs * .6, fy + fs * .5)
     x, y = lens.pt(BI.candle_at(**S6_TABLE)); Lp["glow"].append((x, y, 200, (1.0, .8, .5), .4))
-    return finish_planes(back, [fig, fp], Lp, front)
+    return finish_planes(back, [fig, fp], Lp, None if folder == "hand" else front)
 
 S6_UP = -520    # the folder sprite's start offset (above the top edge) and its hover before the drop
 def _s6_draw(c, f, st, S, name):
@@ -720,6 +729,10 @@ def _s9_build(candle=0.0, blink_theo=None, part="bg", blink=None):
     arms = [dict(sh="near", hand=(hx + r * .78, hy + r * .55), hr=r * .3, bend=.5, front=True),
             dict(sh="far", hand=(hx - r * .78, hy + r * .55), hr=r * .3, bend=-.5, front=True)]
     SIXF("selfie", fig, hx, hy, r, 30, -2, spec(eyes="wide", mouth="o", brows="raised", look=(.6, 0)), S9_L, S9_RD, 9, arms=arms, bottom=CU(hy, r))
+    # her navy trousers: a drawn inseam and two folds (clean line, no paint), so the plain navy is not one flat block
+    for pts in (((hx - r * .12, hy + r * 3.85), (hx - r * .16, 1940)), ((hx - r * 1.2, hy + r * 4.6), (hx - r * 1.0, hy + r * 5.5)),
+                ((hx + r * .55, hy + r * 4.7), (hx + r * .7, hy + r * 5.7))):
+        fig.stroke(list(pts), 5, 3, col="#1c1c34", alpha=.85, taper=(0, .3))
     if candle > 0:   # the candle glow on the faces (from the cake at the right)
         fig.add(ellipse(hx + r * .6, hy + r * .3, r * 1.6, r * 1.8), PAL["candle"], alpha=.3 * candle, blur=r * .5, clip=fig.a)
     # Max carrying the lit cake (a sprite that slides in; its job keeps only his keys)
@@ -843,6 +856,7 @@ register(12, _s12_build, [("w", {}), ("w_k", dict(blink=True)), ("b", dict(tod="
 OD = B.OfficeDoor()
 S13_LENS = dict(xy=(540, 630), r=160, yaw=-6, pitch=10, f=1300.0)
 S13_L = (-.3, -.5, .8); S13_RD = (.8, -.5, 0)
+S13_BOXTOP = .3      # the box's open top, as a share of its width above its centre
 def _s13_build(door=1.0, tod="lobby_on", blink=None):
     lens = LENS(OD, OD.MAX_HEAD, S13_LENS)
     back, front, Lp, res = set_render(OD, lens, tod, focus=lens.depth(OD.MAX_HEAD), k=1.0, door=door)
@@ -853,6 +867,20 @@ def _s13_build(door=1.0, tod="lobby_on", blink=None):
             dict(sh="far", hand=(hx - r * .95, hy + r * 2.75), hr=r * .3, bend=-.2, front=True, hold=lambda p_, h_: FC.office_box(p_, hx, hy + r * 2.85, r * 2.1, L=S13_L, rd=S13_RD))]
     sp = spec(eyes="closed" if blink else "half", look=(0, .3), mouth="flat", brows="sad", lid=.4)
     MAXF(fig, hx, hy, r, -22, 6, sp, S13_L, S13_RD, 13, arms=arms, bottom=CU(hy, r), snow=.3)
+    # Critic v1 (FIN-14): the box read as a blank white cube: desk things stick out of its open top (papers, a plant, a mug, a frame)
+    w = r * 2.1; ty = hy + r * 2.85 - w * S13_BOXTOP
+    for i, (dx, ang, hh) in enumerate(((-.34, -14, .36), (-.26, -4, .3))):
+        cx_, a_ = hx + dx * w, math.radians(ang); pw, ph_ = w * .2, w * hh
+        ca, sa = math.cos(a_), math.sin(a_)
+        pts = [(cx_ + u * ca - v * sa, ty + u * sa + v * ca) for u, v in ((-pw / 2, 0), (pw / 2, 0), (pw / 2, -ph_), (-pw / 2, -ph_))]
+        form(fig, poly(pts), "#f2eee4", light=S13_L, ink=8, R=w * .2)
+        for k in range(3): fig.stroke([(cx_ - pw * .3 + (-ph_ * (.3 + .2 * k)) * -sa, ty - ph_ * (.3 + .2 * k) * ca), (cx_ + pw * .3 + (-ph_ * (.3 + .2 * k)) * -sa, ty - ph_ * (.3 + .2 * k) * ca)], 3, 3, col="#9aa0aa")
+    for a_ in (-55, -25, 5, 35, 60):     # the desk plant's leaves
+        t = math.radians(a_ - 90); c0 = (hx + w * .24, ty - w * .02)
+        tip = (c0[0] + math.cos(t) * w * .26, c0[1] + math.sin(t) * w * .26)
+        form(fig, poly([c0, ((c0[0] + tip[0]) / 2 + math.sin(t) * w * .05, (c0[1] + tip[1]) / 2 - math.cos(t) * w * .05), tip,
+                        ((c0[0] + tip[0]) / 2 - math.sin(t) * w * .05, (c0[1] + tip[1]) / 2 + math.cos(t) * w * .05)]), "#4a8a4a", light=S13_L, ink=7, R=w * .1)
+    FC.mug(fig, hx + w * .02, ty - w * .06, w * .2, 0, S13_L, S13_RD)
     _log("box", hx - r * 1.1, hy + r * 2.2, hx + r * 1.1, hy + r * 3.4)
     return finish_planes(back, [fig], Lp, front)
 
@@ -953,14 +981,38 @@ register(15, _s15_build, [("a", {}), ("s", dict(door=1.0)), ("x", dict(door=1.0,
 SW = B.Stairwell()
 S10_CAM = dict(pitch=10, yaw=20)     # lower pitch, turned: the landing sits right of Max's head, clear of the sofa
 S10_STEPS = 8                        # a short flight: the landing is in the frame
-S10_BOBA = (-.45, .3)                # BOBA on the landing: world x, metres behind the top nosing
+S10_BOBA = (-.5, .3)                 # BOBA on the landing: world x, metres behind the top nosing
 S10_L = (-.2, -.7, .7); S10_RD = (.8, -.5, 0)
-def sofa(p, pts, L, rd, col="#b8863a"):
-    a, b_, c_, d_ = pts
-    m = form(p, poly([a, b_, c_, d_]), col, light=L, shade=mix(col, "#3a2010", .5), core=.15, grad=.8, rim=FC.RIM, rim_dir=rd, rim_px=6, ink=13, R=160)
-    for t in (.33, .66):    # cushion seams along its length
-        p.stroke([(a[0] + (d_[0] - a[0]) * t, a[1] + (d_[1] - a[1]) * t), (b_[0] + (c_[0] - b_[0]) * t, b_[1] + (c_[1] - b_[1]) * t)], 5, 5, alpha=.7, clip=m.full())
-    p.stroke([(a[0] * .8 + b_[0] * .2, a[1] * .8 + b_[1] * .2), (d_[0] * .8 + c_[0] * .2, d_[1] * .8 + c_[1] * .2)], 4, 4, alpha=.45, clip=m.full())
+S10_BOBA_K = 1.45                    # BOBA scaled about his feet on the landing (Critic v1: head r >= 75)
+S10_SOFA = ((1.6, 1.2), (840.0, -200.0), .7)   # the near end (hx + k r, hy + k r), the far end (screen), half width in r
+def sofa(p, P0, P1, hw, L, rd, col="#b8863a"):
+    """a sofa carried end-up, seen from below: the frame (seat), a back rest along its far long side, three seat cushions, rolled arms
+    at both ends and four stub legs on the underside, so it reads as a sofa, not a plank"""
+    P0 = np.asarray(P0, float); P1 = np.asarray(P1, float)
+    dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]])
+    if nv[0] > 0: nv = -nv              # nv points to the back rest (away from Max, to the left/up)
+    ln = np.linalg.norm(P1 - P0)
+    q = lambda t, k: tuple(P0 + dv * t + nv * k)
+    dark = mix(col, "#3a2010", .45)
+    body = [q(0, -hw), q(0, hw), q(ln, hw), q(ln, -hw)]
+    m = form(p, poly(body), col, light=L, shade=dark, core=.15, grad=.8, rim=FC.RIM, rim_dir=rd, rim_px=6, ink=13, R=160)
+    # the back rest: a raised band along the nv side
+    form(p, poly([q(hw * .5, hw * .3), q(hw * .5, hw * 1.2), q(ln, hw * 1.2), q(ln, hw * .3)]), mix(col, "#7a3a24", .45), light=L,
+         shade=dark, core=.15, rim=FC.RIM, rim_dir=rd, rim_px=5, ink=11, R=120)
+    # three seat cushions with rounded corners
+    seg = (ln - hw * .9) / 3.0
+    for i in range(3):
+        t0 = hw * .55 + i * seg + 6; t1 = t0 + seg - 12
+        pts = [q(t0, -hw * .82), q(t0, hw * .28), q(t1, hw * .28), q(t1, -hw * .82)]
+        form(p, poly(pts), mix(col, "#ffe0a0", .12), light=L, shade=dark, core=.12, ink=8, R=90)
+    # the rolled arm at the near end (the far end is off the frame top)
+    c0 = P0 + dv * hw * .2
+    form(p, ellipse(c0[0], c0[1], hw * 1.18, hw * .5, rot=math.degrees(math.atan2(nv[1], nv[0]))), mix(col, "#6a4220", .2), light=L, shade=dark,
+         rim=FC.RIM, rim_dir=rd, rim_px=5, ink=12, R=100)
+    # stub legs on the underside (the -nv edge, toward Max)
+    for t in (hw * .45, ln * .55):
+        a_ = q(t, -hw); b_ = q(t, -hw * 1.28)
+        p.stroke([a_, b_], hw * .22, hw * .22, col="#3a2414")
     return m
 
 def _s10_build(heave=False, regrip=False, blink=None):
@@ -968,35 +1020,35 @@ def _s10_build(heave=False, regrip=False, blink=None):
     lens = SW.frame(cm["head"], cm["xy"], cm["r"], cm["yaw"], cm["pitch"], cm["f"])
     back, front, Lp, res = set_render(SW, lens, "warm", focus=lens.depth(cm["head"]), k=.8, n=S10_STEPS)
     fig = Plane(); fig.ink_k = 1.1
-    # BOBA standing ON the landing (lead: not floating in front of the wall): a short flight of S10_STEPS, his feet on the landing
-    # boards behind the top nosing, projected through the shot lens; a contact shadow under his shoes on the back plate
+    # BOBA standing ON the landing, projected through the shot lens, then scaled about his feet (bigger: Critic v1)
     top = S10_STEPS * B.Stairwell.STEP_H; zt = 1.0 + S10_STEPS * B.Stairwell.STEP_D
     PB = (S10_BOBA[0], top + 6.6 * .16, zt + S10_BOBA[1])
     bx, by, br = SW.head_at(lens, PB); gx, gy = lens.pt((S10_BOBA[0], top, zt + S10_BOBA[1]))
+    br = br * S10_BOBA_K; by = gy - (gy - by) * S10_BOBA_K
     back.add(ellipse(gx, gy + br * .05, br * 1.5, br * .32), "#2a1810", alpha=.55, blur=br * .2)
     SIXF("boba", fig, bx, by, br, 32, 10, spec(eyes="open", mouth="smile", look=(-.5, .6)), S10_L, S10_RD, 10, pose="carry",
          holds=(FC.prop_hold("pot_plant", -br * .9, br * .2, br * 1.6), None), prop=False, legs="stand", ground=gy)
     hx, hy = cm["xy"]; r = cm["r"]
     if heave: hy -= 4
-    # the sofa's centre line from his near shoulder up the stair to the top edge; half width .62 r
-    P0 = np.array([hx + r * .95, hy + r * .35]); P1 = np.array([1060.0, -200.0])
-    dv = (P1 - P0) / np.linalg.norm(P1 - P0); nv = np.array([dv[1], -dv[0]]) * r * .95
-    lo = P0 - nv - dv * r * .5          # the underside near him (his hands push up on it)
-    h1 = tuple(lo + dv * r * .15 - nv * .05); h2 = tuple(lo + dv * r * .95 - nv * .05)
-    arms = [dict(sh="near", hand=h2, hr=r * .32, bend=-.35, front=False), dict(sh="far", hand=h1, hr=r * .32, bend=.35, front=False)]
-    sp = spec(eyes="squint" if not blink else "closed", mouth="grit" if not heave else "purse", brows="angry", look=(.4, -.5))
-    MAXF(fig, hx, hy, r, -14, 14, sp, S10_L, S10_RD, 10, arms=arms, bottom=CU(hy, r))
+    # the sofa's near end on his right shoulder, rising nearly straight up beside his head to the top edge (his whole face reads)
+    (k0x, k0y), P1, hw = S10_SOFA
+    P0 = np.array([hx + r * k0x, hy + r * k0y]); P1 = np.array(P1); hw = hw * r
+    dv = (P1 - P0) / np.linalg.norm(P1 - P0)
+    lo = P0 - np.array([hw, 0.0])       # its underside edge, toward Max
+    h1 = (lo[0] - r * .05, lo[1] - r * .25); h2 = tuple(lo + dv * r * 1.9 + np.array([-r * .05, 0]))
+    arms = [dict(sh="near", hand=h2, hr=r * .32, bend=-.35, front=True), dict(sh="far", hand=h1, hr=r * .32, bend=.35, front=True)]
+    sp = spec(eyes="squint" if not blink else "closed", mouth="grit" if not heave else "purse", brows="angry", look=(.5, -.5))
+    MAXF(fig, hx, hy, r, 14, 14, sp, S10_L, S10_RD, 10, arms=arms, bottom=CU(hy, r))
     if heave:   # puffed cheeks and three effort ticks
         for sx in (-1, 1): fig.add(ellipse(hx + sx * r * .5, hy + r * .32, r * .26, r * .22), "#ffc8c0", alpha=.5, blur=r * .04, clip=fig.a)
         for i, (dx, dy) in enumerate(((-1.35, -.4), (-1.5, .05), (-1.4, .5))):
             fig.stroke([(hx + dx * r, hy + dy * r), (hx + (dx - .3) * r, hy + (dy - .05 * (1 - i)) * r)], 9, 4)
-    pts = [tuple(P0 - nv - dv * r * .5), tuple(P0 + nv - dv * r * .5), tuple(P1 + nv), tuple(P1 - nv)]
-    sofa(fig, pts, S10_L, S10_RD)
+    sofa(fig, P0, P1, hw, S10_L, S10_RD)
     for (x_, y_) in (h1, h2):
         form(fig, ellipse(x_, y_, r * .32, r * .32), "#f6f1ea", light=S10_L, ink=12, R=r * .32, rim=FC.RIM, rim_dir=S10_RD, rim_px=5)
-    tt_ = P0 + (P1 - P0) * .62 + nv * 1.02
+    tt_ = P0 + (P1 - P0) * .7 + np.array([-hw * 1.02, 0])
     th = tuple(tt_) if not regrip else tuple(tt_ + dv * r * .45)
-    FC.sleeve(fig, (th[0] + 260, -260), th, S10_L, S10_RD, r * .3, col=PAL["theo_green"], shade=mix(PAL["theo_green"], "#0a140e", .5), bend=.15)
+    FC.sleeve(fig, (th[0] - 300, -260), th, S10_L, S10_RD, r * .3, col=PAL["theo_green"], shade=mix(PAL["theo_green"], "#0a140e", .5), bend=-.15)
     form(fig, ellipse(th[0], th[1], r * .3, r * .3), "#f6f1ea", light=S10_L, ink=12, R=r * .3)
     _log("disc", th[0], th[1], r * .3)
     return finish_planes(back, [fig], Lp, front)
@@ -1239,6 +1291,10 @@ register(22, _s22_build, [("a", {}), ("a_k", dict(blink=True)), ("j", dict(jab=T
 PANELS = ((0, 628), (642, 1278), (1292, 1920))
 S23_SETS = ((B.Gym(), "gym", (0.0, 1.6, 2.0), -4, 0), (B.Dance(), "club", (0.0, 1.6, 2.0), 4, 0), (B.Cafe(), "amber", (0.0, 1.25, 2.0), -4, -4))
 S23_Y = 292; S23_R = 112
+# Critic v1: the bottom panel's face sat at y ~1620 (eyes), outside the safe box. It is now centred at 1292 + 248 = 1540 (r 95): its
+# head top clears the caption band (1445) and its eyes sit above 1560
+S23_PANEL = ((S23_Y, S23_R), (S23_Y, S23_R), (222, 76))    # the third face sits between the caption band (1440) and the safe box (1600)
+S23_BUB = (-2.35, -.15, 2.0)       # each panel's blank reply bubble: centre (hx + k r, hy + k r), width k r; it rises 60 px on the jab
 def jab_arm(x, y, r, side, L, rd, state):
     """the shared phone arm of the three: 'low' (phone at the hip), 'jab' (phone up at chest, the thumb ball poking, ticks), 'pocket'"""
     if state == "pocket":
@@ -1252,11 +1308,11 @@ def jab_marks(p, px, py, r, side, L):
     form(p, ellipse(px - side * r * .05, py - r * .12, r * .19, r * .19), "#f6f1ea", light=L, ink=10, R=r * .2)
     for i in (-1, 1): p.stroke([(px - side * r * .42, py + i * r * .16 - r * .1), (px - side * r * .68, py + i * r * .3 - r * .1)], 7, 3)
 
-def _s23_build(state="low"):
+def _s23_build(state="low", part="all"):
     back = Plane(); front = Plane(); fig = Plane(); fig.ink_k = 1.05; Lp = None
     yy = np.arange(H)[:, None] * np.ones((1, W))
     for i, ((S_, tod, head, yaw, pitch), (y0, y1)) in enumerate(zip(S23_SETS, PANELS)):
-        hy = y0 + S23_Y; hx = 540; r = S23_R
+        hy = y0 + S23_PANEL[i][0]; hx = 540; r = S23_PANEL[i][1]
         lens = S_.frame(head, (hx, hy), r, yaw, pitch, 1200.0)
         b_, f_, Lp_, res = set_render(S_, lens, tod, focus=lens.depth(head), k=1.0)
         m = ((yy >= y0) & (yy < y1)).astype(np.float32)
@@ -1280,17 +1336,37 @@ def _s23_build(state="low"):
         if state == "jab": jab_marks(pf, ph[0], ph[1], r, side, L)
         pf.rgb *= m[..., None]; pf.a *= m
         fig.rgb = pf.rgb + fig.rgb * (1 - pf.a[..., None]); fig.a = pf.a + fig.a * (1 - pf.a)
+    # the three blank reply bubbles (a sprite of its own, risen per frame in the draw; typing dots so they read at 270x480)
+    bub = Plane()
+    if part == "bub":
+        del _KEYS[:]
+        for i, (y0, y1) in enumerate(PANELS):
+            hy = y0 + S23_PANEL[i][0]; r = S23_PANEL[i][1]; bx, by, bw = 540 + S23_BUB[0] * r, hy + S23_BUB[1] * r, S23_BUB[2] * r
+            FC.bubble(bub, bx, by, bw, L=(-.35, -.5, .8), rd=(.8, -.5, 0), kind="blank", tail=1)
+            for k in (-1, 0, 1): bub.flat(ellipse(bx + k * bw * .2, by, bw * .055, bw * .055), "#5a5e68")
+            _log("box", bx - bw / 2, by - bw * .2, bx + bw / 2, by + bw * .2)
     # the ink gutters (front of everything)
     gut = Plane()
     for (a_, b_) in ((628, 642), (1278, 1292)): gut.flat(box_(0, a_, W, b_), INK)
-    return finish_planes(back, [fig, gut], Lp, None)
+    return finish_planes(back, [fig, bub, gut], Lp, None)
+
+S23_RISE = 60
+def _s23_draw(c, f, st, S, name):
+    put_any(c, S, name)
+    fj = swap_frame(st, "gym", "jab", 2062)
+    if f >= fj:
+        u = ease_out(min(1.0, (f - fj) / 8.0))      # the notes: the blank bubbles rise, eased over 8 f from the jab
+        for (y0, y1) in PANELS:
+            c.save(); c.clipRect(skia.Rect(0, y0, W, y1)); B.put(c, S["bub"], dy=S23_RISE * (1 - u)); c.restore()
 
 def _s23_pick(st, f):
     if f >= swap_frame(st, "gym", "pocket", 2108): return "p"
     if f >= swap_frame(st, "gym", "jab", 2062): return "j"
     return "a"
 
-register(23, _s23_build, [("a", {}), ("j", dict(state="jab")), ("p", dict(state="pocket"))], pick=_s23_pick, median=34, drift=(0.0, 0.0))
+register(23, _s23_build, None, pick=_s23_pick, draw=_s23_draw, median=34, drift=(0.0, 0.0),
+         jobs=[(dict(), {"a": "full"}), (dict(state="jab"), {"j": "full"}), (dict(state="pocket"), {"p": "full"}),
+               (dict(state="jab", part="bub"), {"bub": ("fig1", None, ())})])
 
 
 # ============================================================================================================================ CLI
@@ -1322,7 +1398,7 @@ def _mott(H, W, seed, scales=((30, .4), (12, .35), (5, .25))):
         g = rng.random((H // sc + 2, W // sc + 2)).astype(np.float32)
         acc += w * cv2.resize(cv2.GaussianBlur(g, (0, 0), .8), (W, H), interpolation=cv2.INTER_CUBIC)
     return (acc - acc.min()) / (acc.max() - acc.min() + 1e-6)
-def field_paint(img, seed=0, a=.18, lift=(.0, .13), dark=.22, occl=None, fig_lift=.8, face=0.0, fall=.2, keys=None, keyfall=0.0):
+def field_paint(img, seed=0, a=.09, lift=(.0, .065), dark=.22, occl=None, fig_lift=0.0, face=0.0, fall=.2, keys=None, keyfall=0.0):
     """the light's own falloff (a radial gradient from the brightest part of the picture: reads as light, breaks big flat fields into
     bands), a faint paint mottle on the set and on dark or coloured cloth, and a cool lift of the big dark fields that follows the same
     falloff. Never on the faces, hands and key props (the keys plane), never on the thin inks."""
@@ -1343,7 +1419,7 @@ def field_paint(img, seed=0, a=.18, lift=(.0, .13), dark=.22, occl=None, fig_lif
     m1 = _mott(H, W, seed * 2 + 1); m2 = _mott(H, W, seed * 2 + 2)
     br = np.clip((lum - .6) / .2, 0, 1)      # brights only darken (a gain over 1 clips to one flat tone)
     chroma = img[..., :3].max(-1) - img[..., :3].min(-1)
-    figm = (1 - setm) * np.maximum(np.maximum(np.clip((.7 - lum) / .15, 0, 1), np.clip((chroma - .03) / .04, 0, 1)), face / max(a, 1e-6))
+    figm = 0.0     # Critic v1: never on cloth or skin
     ad = a * (1 + np.clip((.45 - lum) / .3, 0, 1))      # mid-darks need more swing to leave one LAB bin
     gain = G * (1 + ad * ((m1 - .5) * 2 * (1 - br) - m1 * br) * keep * (setm + figm))
     out = img[..., :3] * gain[..., None]
@@ -1351,6 +1427,92 @@ def field_paint(img, seed=0, a=.18, lift=(.0, .13), dark=.22, occl=None, fig_lif
     lv = (lift[0] + (lift[1] - lift[0]) * (.3 * (1 - d) + .7 * m2)) * dk
     out = out + lv[..., None] * np.float32([.92, .95, 1.1])
     return np.clip(out, 0, 1)
+
+# ---- drawn set detail (Critic v1: pass the flat gate with real drawn things in the sets, never paint on people). Drawn in screen
+# space after the grade on the SET pixels only (the figures' occluder and the keys are masked out), so the colours are final-look.
+def _d_frame(dp, x0, y0, x1, y1, w, col):      # a straight drawn frame (a closed stroke is smoothed into a blob)
+    h = w / 2
+    for b in ((x0 - h, y0 - h, x1 + h, y0 + h), (x0 - h, y1 - h, x1 + h, y1 + h), (x0 - h, y0, x0 + h, y1), (x1 - h, y0, x1 + h, y1)): dp.flat(box_(*b), col)
+def _d_stripes(dp, x0, y0, x1, y1, n, col, k=.1):       # wallpaper stripes: a darker band every other strip
+    w = (x1 - x0) / float(n)
+    for i in range(0, n, 2): dp.flat(box_(x0 + i * w, y0, x0 + (i + 1) * w, y1), col, alpha=k)
+    for i in range(n + 1): dp.stroke([(x0 + i * w, y0), (x0 + i * w, y1)], 2, 2, col=col, alpha=k * 1.6, taper=(0, 0))
+def _d_rail(dp, x0, x1, y, col="#2a1810", lit="#e8b080", h=16):   # a wall trim: dark rail with a lit top edge
+    dp.flat(box_(x0, y, x1, y + h), col, alpha=.85); dp.stroke([(x0, y + 2), (x1, y + 2)], 3, 3, col=lit, alpha=.5, taper=(0, 0))
+def _d_rug(dp, cx, cy, w, h, cols=("#6a3a4a", "#c89a5a", "#3a4a6a")):
+    for i, c_ in enumerate(cols): dp.flat(ellipse(cx, cy, w / 2 * (1 - .2 * i), h / 2 * (1 - .2 * i)), c_, alpha=.92)
+    for t in (.33, .66): dp.stroke([(cx - w * .5 * (1 - .2 * 3) * 1.5, cy + (t - .5) * h * .3), (cx + w * .5 * (1 - .2 * 3) * 1.5, cy + (t - .5) * h * .3)], 3, 3, col="#e8d8b0", alpha=.6)
+    dp.stroke([(cx - w / 2 + k * w / 12, cy + h * .5) for k in range(13)], 2, 2, col="#2a1a14", alpha=.4)
+def _d_window(dp, gp, x, y, w, h, col="#ffd890", glow=.35):   # a lit window across the street: warm pane, dark cross frame
+    dp.flat(box_(x, y, x + w, y + h), col, alpha=.85)
+    dp.flat(box_(x + w * .47, y, x + w * .53, y + h), "#1a1410"); dp.flat(box_(x, y + h * .46, x + w, y + h * .52), "#1a1410")
+    _d_frame(dp, x, y, x + w, y + h, 5, "#1a1410")
+    gp.add(ellipse(x + w / 2, y + h / 2, w * 1.1, h * 1.0), col, alpha=glow * .45, blur=w * .4)
+def _d_lamp(dp, gp, x, y_top, y_bot, pool_w, col="#ffe0a0"):   # a street lamp and its light pool on the snow
+    dp.stroke([(x, y_bot), (x, y_top)], 14, 10, col="#1c1c22", taper=(0, 0)); dp.flat(ellipse(x, y_top, 30, 16), "#2a2a30")
+    gp.add(ellipse(x, y_top + 14, 28, 14), col, alpha=.9, blur=6); gp.add(ellipse(x, y_top + 40, 110, 140), col, alpha=.22, blur=60)
+    gp.add(ellipse(x, y_bot, pool_w, pool_w * .22), col, alpha=.3, blur=30)
+def _d_poster(dp, x, y, w, h, cols=("#4a6a8a", "#c86a4a", "#e8d0a0"), frame="#2a2a30"):   # an abstract framed poster: no text
+    dp.flat(box_(x, y, x + w, y + h), cols[2], alpha=.9)
+    dp.flat(ellipse(x + w * .38, y + h * .4, w * .28, w * .28), cols[0], alpha=.9); dp.flat(box_(x + w * .15, y + h * .62, x + w * .85, y + h * .78), cols[1], alpha=.9)
+    _d_frame(dp, x, y, x + w, y + h, 8, frame)
+def _d_radiator(dp, x0, y0, x1, y1, col="#b8b4ac"):
+    dp.flat(box_(x0, y0, x1, y1), col, alpha=.95)
+    n = int((x1 - x0) / 26)
+    for i in range(n + 1): dp.stroke([(x0 + i * 26, y0 + 8), (x0 + i * 26, y1 - 8)], 5, 5, col="#6a6660", alpha=.8, taper=(0, 0))
+    _d_frame(dp, x0, y0, x1, y1, 6, INK)
+def _d_edges(dp, x0, x1, ys, col="#c8ccd8", k=.45):     # lit step nosings / board seams
+    for y in ys: dp.stroke([(x0, y), (x1, y)], 4, 4, col=col, alpha=k, taper=(0, 0))
+def _d_spots(gp, pts):                                  # club light spots
+    for (x, y, r_, c_) in pts: gp.add(ellipse(x, y, r_, r_ * .6), c_, alpha=.6, blur=r_ * .35)
+
+def _d_facade(dp, gp, x0, y0, x1, y1, seed, cw=120, ch=150, lit=.45, wall="#1c2030"):
+    """a far building front at night: a slightly lighter wall, a grid of windows, some lit, the others dark blue panes"""
+    rng = np.random.default_rng(seed); dp.flat(box_(x0, y0, x1, y1), wall, alpha=.9)
+    for y in range(int(y0) + 30, int(y1) - ch // 2, ch):
+        dp.stroke([(x0, y - 14), (x1, y - 14)], 4, 4, col="#2c3244", alpha=.8, taper=(0, 0))
+        for x in range(int(x0) + 24, int(x1) - cw // 2, cw):
+            w, h = cw * .5, ch * .55
+            if rng.random() < lit: _d_window(dp, gp, x, y, w, h, col=("#ffd890", "#ffe4b0", "#f0c070")[rng.integers(3)], glow=.2)
+            else: dp.flat(box_(x, y, x + w, y + h), "#2a3448", alpha=.9); _d_frame(dp, x, y, x + w, y + h, 4, "#10121a")
+DETAIL = {}
+def _detail_14(dp, gp): _d_rug(dp, 880, 1520, 520, 230); _d_edges(dp, 600, 1080, (700, 900, 1120), col="#3a2a20", k=.5)
+DETAIL[14] = _detail_14
+def _detail_bistro_wall(y0, y1, k=.12):
+    def f(dp, gp):
+        _d_stripes(dp, -20, y0, 1100, y1, 26, "#3a1408", k); _d_rail(dp, -20, 1100, y1 - 18)
+    return f
+DETAIL[5] = _detail_bistro_wall(150, 560); DETAIL[6] = _detail_bistro_wall(0, 440); DETAIL[42] = _detail_bistro_wall(60, 440, .3)
+DETAIL[12] = lambda dp, gp: _d_radiator(dp, 880, 1290, 1070, 1560)
+def _detail_13(dp, gp):
+    _d_facade(dp, gp, 440, -20, 1100, 840, 13); _d_facade(dp, gp, -20, -40, 430, 330, 131, cw=110, ch=130, lit=.3, wall="#1a1c24")   # the office floors above the lobby
+    _d_lamp(dp, gp, 980, 230, 1380, 260)
+    for x in (120, 260, 400): dp.flat(box_(x - 7, 380, x + 7, 1250), "#20242c")      # the lobby's glass storefront: mullions and a transom
+    dp.flat(box_(0, 372, 420, 388), "#20242c"); dp.flat(box_(0, 760, 420, 772), "#20242c", alpha=.8)
+    dp.flat(box_(40, 980, 330, 1120), "#3a3a44", alpha=.9); dp.flat(box_(40, 980, 330, 992), "#9aa0b0", alpha=.8)   # the reception desk
+    _d_edges(dp, 0, 1080, (1190, 1330), col="#c8d0e0", k=.4)
+DETAIL[13] = _detail_13
+DETAIL[15] = lambda dp, gp: _d_edges(dp, 690, 1080, (1060, 1240, 1460, 1680, 1880))
+def _detail_16(dp, gp):
+    _d_facade(dp, gp, -20, 100, 1100, 420, 16, cw=100, ch=110, lit=.35)
+    _d_poster(dp, 40, 380, 300, 430); _d_poster(dp, 760, 400, 280, 400, cols=("#6a8a5a", "#c8a04a", "#e8e0d0"))
+    _d_poster(dp, 400, 160, 260, 200, cols=("#8a5a8a", "#5a8ac8", "#e8dcc8"))
+    _d_edges(dp, 0, 1080, (120, 880, 1560, 1610), col="#e8eef8", k=.5); _d_lamp(dp, gp, 560, 60, 880, 300, col="#d8e4ff")
+DETAIL[16] = _detail_16
+DETAIL[17] = lambda dp, gp: (_d_poster(dp, 640, -60, 360, 300, cols=("#6a8a5a", "#c8a04a", "#e8e0d0")), _d_edges(dp, 0, 1080, (40,), k=.4))
+DETAIL[20] = lambda dp, gp: _d_rug(dp, 540, 1780, 980, 300, cols=("#3a2a5a", "#8a6ac8", "#2a2048"))
+DETAIL[23] = lambda dp, gp: (_d_spots(gp, [(760, 760, 120, "#ff60c0"), (980, 900, 100, "#60c0ff"), (720, 1120, 110, "#c080ff"), (980, 1210, 90, "#ff9a50"), (860, 1010, 80, "#60ffc0")]), _d_edges(dp, 600, 1080, (1180, 1230), col="#c080ff", k=.5))
+
+def _apply_detail(sid, img, occl, keys):
+    fn = DETAIL.get(sid)
+    if fn is None: return img
+    dp = Plane(); gp = Plane(); gp.a[:] = 1.0; fn(dp, gp)     # (Plane.add screens toward the plane's alpha: gp needs alpha 1)
+    setm = 1 - np.clip(np.asarray(occl, np.float32), 0, 1) if occl is not None else np.ones(img.shape[:2], np.float32)
+    if keys is not None: setm = setm * (1 - np.clip(cv2.dilate((np.asarray(keys) > .05).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32), 0, 1))
+    a = np.clip(dp.a, 0, 1) * setm
+    out = img[..., :3] * (1 - a[..., None]) + np.clip(dp.rgb / np.maximum(dp.a[..., None], 1e-4), 0, 1) * a[..., None]
+    out = out + gp.rgb * setm[..., None]
+    return np.clip(out, 0, 1).astype(np.float32)
 
 FIELD_PAINT = {}     # shot id -> kwargs for field_paint (a, lift, dark); every B shot gets the default
 def _post_bake(name, img, occl, planes=None):
@@ -1360,35 +1522,26 @@ def _post_bake(name, img, occl, planes=None):
     if kw is None: return img
     keys = planes["keys"].a if planes and "keys" in planes else None
     kw = dict(kw); sd = kw.pop("seed", sid)
-    return field_paint(np.asarray(img, np.float32), seed=sd, occl=occl, keys=keys, **kw).astype(np.float32)
+    img = field_paint(np.asarray(img, np.float32), seed=sd, occl=occl, keys=keys, **kw).astype(np.float32)
+    return _apply_detail(sid, img, occl, keys)
 B.POST_BAKE = _post_bake
-FIELD_PAINT[18] = dict(a=.3, lift=(.0, .05), dark=.3)     # the field behind the red OKAY stays dark and cool (luma < 40)
-FIELD_PAINT[14] = dict(a=.4, fall=.3, seed=101); FIELD_PAINT[17] = dict(a=.32, face=.05, fall=.35, keyfall=1.0)     # the studio floor, the night pavement
-FIELD_PAINT[42] = dict(a=.25)
-FIELD_PAINT[5] = dict(a=.3); FIELD_PAINT[6] = dict(a=.24)        # the bistro wall above the booth
-FIELD_PAINT[9] = dict(lift=(.0, .18))     # the dark table front under the cake corner
+# Critic v1 (dirty look): no mottle on cloth or skin anywhere; on sets only the falloff and a soft mottle at half strength. The flat
+# gate is passed with drawn detail in the sets (boards, seams, trim, drifts, frames), never with paint on the people.
+FIELD_PAINT[18] = dict(lift=(.0, .03), dark=.3)     # the field behind the red OKAY stays dark and cool (luma < 40)
 
-# ---- flat gate and blacks on the rendered parts (2026-12-12, B takeover): near-black areas of one tone (13's night after the lobby
-# goes dark 38%, 16's roof 17%, 21's mirror frame 11%, 23's panels 5%, 14's jeans 6%, 15's doorway 4.3%) get the soft dark paint;
-# 42's darkest 2% sat at 14-18 with an olive tint: a per-channel black point brings it to neutral
-SPEC[42]["levels"] = (9, 12, 5)
-# second pass on every 6th rendered frame: a stronger paint with a black point under it (the inks stay at ~11) where the near-black
-# fields still read as one tone (9's table front, 11's cupboard, 13's night, 16's panel, 20's floor, 21's black clothes)
+# ---- black points (Critic v1): 42's darkest 1 % were blue (2, 4, 12), so a per-channel black point brings them to neutral
+SPEC[42]["levels"] = (5, 10, 16)     # Critic v1 FIN-15: the darks were blue (2, 4, 12)
 def _s15_levels(st, f):
     """15's lit hall (door ajar, then the hall light fading) left its darkest 2% at 20-23: a black point that fades with the hall light"""
     u = 0.0 if f < swap_frame(st, "door", "shut", 1387) else light_val(st, "hall_off", f)
     k = 1.0 - min(1.0, max(0.0, u))
     return (4 * k, 6 * k, 3 * k)      # (the field paint's falloff took most of the lit hall's darks down already)
 SPEC[15]["levels"] = _s15_levels
-SPEC[12]["levels"] = (7, 7, 8); SPEC[20]["levels"] = (14, 14, 15)
-# where the baked field paint is not enough (16's shelter panel, 20's floor, 21's black clothes, 9's table front), the screen paint
-# at render time on top, with its black point folded into the levels above
-SPEC[16]["dark_paint"] = (9, 110, 590, 16); SPEC[16]["levels"] = (4, 4, 4)
-SPEC[20]["dark_paint"] = 20; SPEC[21]["dark_paint"] = 16; SPEC[21]["levels"] = (5, 5, 5); SPEC[9]["dark_paint"] = 12     # the field paint's dark lift took their darkest 2 % over 20
+SPEC[12]["levels"] = (7, 7, 8)
 def _s9_levels(st, f):
     """the black point of 9: neutral before Max comes in; the lit cake then warms the darkest 2 % (red 23, blue 5): more red off"""
     u = min(1.0, max(0.0, (f - 846) / 14.0))
-    return tuple(a_ + (b_ - a_) * u for a_, b_ in zip((14, 14, 13), (29, 22, 11)))
+    return tuple(a_ + (b_ - a_) * u for a_, b_ in zip((4, 4, 3), (7, 5, 6)))   # (with the screen paint gone the cake darks read blue: neutral now)
 SPEC[9]["levels"] = _s9_levels
 
 _install_stubs()
