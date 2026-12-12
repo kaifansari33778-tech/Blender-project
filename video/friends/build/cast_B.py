@@ -174,6 +174,7 @@ def neutral_darks(img, k=1.0, knee=.16):
     w = (np.clip(1 - y / knee, 0, 1) ** 1.5 * k)[..., None]
     return (img * (1 - w) + y[..., None] * w).astype(np.float32)
 
+POST_BAKE = None    # optional hook (name, img float rgb, occl) -> img, applied to every baked state after the grade (set by shots_B)
 def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True, neutral=0.0, deep_each=False):
     """jobs: [(builder kwargs, {key: 'full' | (plane tag, None | box, [tags in front])})]; the FIRST job is the grade reference.
     builder(**kw) -> (layers, Lp, occl, planes{tag: Plane}, keep[(tag, k)]). Returns {key: (skia image, (x0, y0))}, all kept."""
@@ -192,6 +193,7 @@ def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps
                 # state then takes its own black level ON TOP of the shot's (never shallower), so the inks stay at the floor
                 img = apply_black(img, np.maximum(bk, black_level(img, deep)) if deep_each else bk)
             img = neutral_darks(img, neutral)
+            if POST_BAKE is not None: img = POST_BAKE(name, img, occl, planes)    # shots_B: paint texture in big flat set areas (flat gate)
             if prm is None: prm = prm2; print("bake %s prm %s" % (name, [round(float(x), 3) for x in prm]))
             for key, spec in ex.items():
                 if spec == "full": out[key] = (img, None, (0, 0)); continue

@@ -22,7 +22,7 @@ sf = skia.Surface(skia.ImageInfo.MakeN32Premul(W, H))
 sids = [int(a) for a in argv] or sorted(SPANS)
 bad = 0
 for sid in sids:
-    sp = S.SPEC[sid]; keep = (sp.get("live"), sp.get("screen")); sp["live"] = None; sp["screen"] = None
+    sp = S.SPEC[sid]; keep = (sp.get("live"), sp.get("screen"), sp.get("dark_paint"), sp.get("levels")); sp["live"] = sp["screen"] = sp["dark_paint"] = sp["levels"] = None
     a, b = SPANS[sid]; worst = (0, None); out = (0, None); low = 0
     for f in range(a, b):
         st = tl.state(f); c = sf.getCanvas(); c.clear(skia.ColorTRANSPARENT)
@@ -35,7 +35,7 @@ for sid in sids:
         if len(ys): low = max(low, int(ys.max()))
         if n > worst[0]: worst = (n, f)
         if o > out[0]: out = (o, f)
-    sp["live"], sp["screen"] = keep
+    sp["live"], sp["screen"], sp["dark_paint"], sp["levels"] = keep
     flag = "FAIL" if worst[0] > 400 else ("warn" if worst[0] > 0 else "ok")
     if flag == "FAIL": bad += 1
     print("shot %d: %s  band key px max %d%s | outside safe box max %d%s | lowest key y %d" % (

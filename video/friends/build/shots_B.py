@@ -13,7 +13,7 @@ Timing: every gag / swap lands 0-3 f BEFORE the stressed vowel (VOWEL below). Th
 otherwise the vowel rule overrides it (each override is listed in OVERRIDES at import).
 
 Preview:  B_PREVIEW=1 python3 build/shots_B.py still <shot> [<global frame> ...]  -> build/work/B/s<shot>_<f>.png (no caption)"""
-import sys, os, math, json, contextlib
+import sys, os, math, json, contextlib, re
 import numpy as np, cv2, skia
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path: sys.path.insert(0, HERE)
@@ -206,8 +206,8 @@ def shot_states(sid):
     jobs = [(kw, dict(ex, **{"k_" + k_: ("keys", None, ()) for k_ in ex if not k_.startswith("k_")})) for kw, ex in jobs]
     tag = "" if getattr(FC, "CAST_READY", False) else ("wip" if cast_ready() else "pv")
     return B.bake("s%s%s" % (sid, tag), _with_keys(sp["build"]), jobs, median=sp.get("median", 34.0), fixed=sp.get("fixed"),
-                  toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", .03), deps=tuple(sp.get("deps", ())) + (sp["build"],) + FIG_FNS,
-                  v=(sp.get("v", 1), shot_consts(sid)), neutral=sp.get("neutral", 1.0), deep_each=sp.get("deep_each", False))
+                  toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", .03), deps=tuple(sp.get("deps", ())) + (sp["build"],) + FIG_FNS + (field_paint, _mott, _post_bake),
+                  v=(sp.get("v", 1), shot_consts(sid), repr(FIELD_PAINT.get(sid))), neutral=sp.get("neutral", 1.0), deep_each=sp.get("deep_each", False))
 
 def run(sid, c, f, st):
     with fast_blur(): _run(sid, c, f, st)
@@ -1312,23 +1312,84 @@ def _install_stubs():
     for _k, _v in _stub("B").items():
         if int(_k) not in SHOTS: SHOTS[int(_k)] = _v
 
+# ---- field paint (lead, 2026-12-12: the sheet's flat gate, work/B/gate.py, LAB bins L6 a5 b5, failed 4-14% on walls, skies and floors):
+# a fixed low-frequency paint texture (blobs 25-150 px, never per frame, no grain) baked into every state of a B shot after the grade:
+# +-a luminance on the SET only (figures keep clean faces; brights only darken), and a cool lift of the big dark fields (never the
+# thin inks: they are found as dark pixels a 15 px opening removes), so the darkest 2 % stay the inks.
+def _mott(H, W, seed, scales=((30, .4), (12, .35), (5, .25))):
+    rng = np.random.default_rng(seed); acc = np.zeros((H, W), np.float32)
+    for sc, w in scales:
+        g = rng.random((H // sc + 2, W // sc + 2)).astype(np.float32)
+        acc += w * cv2.resize(cv2.GaussianBlur(g, (0, 0), .8), (W, H), interpolation=cv2.INTER_CUBIC)
+    return (acc - acc.min()) / (acc.max() - acc.min() + 1e-6)
+def field_paint(img, seed=0, a=.18, lift=(.0, .13), dark=.22, occl=None, fig_lift=.8, face=0.0, fall=.2, keys=None, keyfall=0.0):
+    """the light's own falloff (a radial gradient from the brightest part of the picture: reads as light, breaks big flat fields into
+    bands), a faint paint mottle on the set and on dark or coloured cloth, and a cool lift of the big dark fields that follows the same
+    falloff. Never on the faces, hands and key props (the keys plane), never on the thin inks."""
+    H, W = img.shape[:2]
+    lum = (img[..., :3] @ np.float32([.299, .587, .114])).astype(np.float32)
+    ink = (lum < .07).astype(np.uint8)
+    field = cv2.morphologyEx(ink, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+    ink_only = np.clip(ink.astype(np.float32) - field, 0, 1)
+    keep = 1 - cv2.dilate(ink_only, np.ones((3, 3), np.uint8))
+    km = 0.0 if keys is None else cv2.GaussianBlur(cv2.dilate((np.asarray(keys, np.float32) > .05).astype(np.uint8), np.ones((25, 25), np.uint8)).astype(np.float32), (0, 0), 6)
+    keep = keep * (1 - km)
+    setm = 1.0 if occl is None else 1 - np.clip(np.asarray(occl, np.float32), 0, 1)
+    # the falloff: from the brightest broad area of the picture
+    sm = cv2.GaussianBlur(cv2.resize(lum, (W // 8, H // 8)), (0, 0), 12); cy, cx = np.unravel_index(np.argmax(sm), sm.shape)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.clip(np.sqrt((xx - cx * 8) ** 2 + (yy - cy * 8) ** 2) / 1700.0, 0, 1)
+    G = 1 - fall * d * (setm + (1 - setm) * .5) * (1 - km + km * keyfall)     # keyfall: the light's falloff on a big face too
+    m1 = _mott(H, W, seed * 2 + 1); m2 = _mott(H, W, seed * 2 + 2)
+    br = np.clip((lum - .6) / .2, 0, 1)      # brights only darken (a gain over 1 clips to one flat tone)
+    chroma = img[..., :3].max(-1) - img[..., :3].min(-1)
+    figm = (1 - setm) * np.maximum(np.maximum(np.clip((.7 - lum) / .15, 0, 1), np.clip((chroma - .03) / .04, 0, 1)), face / max(a, 1e-6))
+    ad = a * (1 + np.clip((.45 - lum) / .3, 0, 1))      # mid-darks need more swing to leave one LAB bin
+    gain = G * (1 + ad * ((m1 - .5) * 2 * (1 - br) - m1 * br) * keep * (setm + figm))
+    out = img[..., :3] * gain[..., None]
+    dk = np.clip(1 - lum / dark, 0, 1) * keep * (setm + (1 - setm) * fig_lift)
+    lv = (lift[0] + (lift[1] - lift[0]) * (.3 * (1 - d) + .7 * m2)) * dk
+    out = out + lv[..., None] * np.float32([.92, .95, 1.1])
+    return np.clip(out, 0, 1)
+
+FIELD_PAINT = {}     # shot id -> kwargs for field_paint (a, lift, dark); every B shot gets the default
+def _post_bake(name, img, occl, planes=None):
+    m = re.match(r"s(\d+)", str(name))
+    if not m: return img
+    sid = int(m.group(1)); kw = FIELD_PAINT.get(sid, {})
+    if kw is None: return img
+    keys = planes["keys"].a if planes and "keys" in planes else None
+    kw = dict(kw); sd = kw.pop("seed", sid)
+    return field_paint(np.asarray(img, np.float32), seed=sd, occl=occl, keys=keys, **kw).astype(np.float32)
+B.POST_BAKE = _post_bake
+FIELD_PAINT[18] = dict(a=.3, lift=(.0, .05), dark=.3)     # the field behind the red OKAY stays dark and cool (luma < 40)
+FIELD_PAINT[14] = dict(a=.4, fall=.3, seed=101); FIELD_PAINT[17] = dict(a=.32, face=.05, fall=.35, keyfall=1.0)     # the studio floor, the night pavement
+FIELD_PAINT[42] = dict(a=.25)
+FIELD_PAINT[5] = dict(a=.3); FIELD_PAINT[6] = dict(a=.24)        # the bistro wall above the booth
+FIELD_PAINT[9] = dict(lift=(.0, .18))     # the dark table front under the cake corner
+
 # ---- flat gate and blacks on the rendered parts (2026-12-12, B takeover): near-black areas of one tone (13's night after the lobby
 # goes dark 38%, 16's roof 17%, 21's mirror frame 11%, 23's panels 5%, 14's jeans 6%, 15's doorway 4.3%) get the soft dark paint;
 # 42's darkest 2% sat at 14-18 with an olive tint: a per-channel black point brings it to neutral
-for _sid in (13, 14, 15, 16, 21, 23): SPEC[_sid]["dark_paint"] = 9
 SPEC[42]["levels"] = (9, 12, 5)
 # second pass on every 6th rendered frame: a stronger paint with a black point under it (the inks stay at ~11) where the near-black
 # fields still read as one tone (9's table front, 11's cupboard, 13's night, 16's panel, 20's floor, 21's black clothes)
-for _sid in (9, 11, 13, 20, 21): SPEC[_sid]["dark_paint"] = 16; SPEC[_sid]["levels"] = (5, 5, 5)
-SPEC[16]["dark_paint"] = (14, 110, 590, 16); SPEC[16]["levels"] = (4, 4, 4)
 def _s15_levels(st, f):
     """15's lit hall (door ajar, then the hall light fading) left its darkest 2% at 20-23: a black point that fades with the hall light"""
     u = 0.0 if f < swap_frame(st, "door", "shut", 1387) else light_val(st, "hall_off", f)
     k = 1.0 - min(1.0, max(0.0, u))
-    return (10 * k, 12 * k, 9 * k)
+    return (4 * k, 6 * k, 3 * k)      # (the field paint's falloff took most of the lit hall's darks down already)
 SPEC[15]["levels"] = _s15_levels
-SPEC[9]["levels"] = (12, 7, 7)     # (5 for the paint) + the cake candles warm the darkest 2% to red 22
-SPEC[9]["bottom_shade"] = (1250, .42)     # SELFIE's lavender body to the frame bottom was one tone (flat 5%)
+SPEC[12]["levels"] = (7, 7, 8); SPEC[20]["levels"] = (14, 14, 15)
+# where the baked field paint is not enough (16's shelter panel, 20's floor, 21's black clothes, 9's table front), the screen paint
+# at render time on top, with its black point folded into the levels above
+SPEC[16]["dark_paint"] = (9, 110, 590, 16); SPEC[16]["levels"] = (4, 4, 4)
+SPEC[20]["dark_paint"] = 20; SPEC[21]["dark_paint"] = 16; SPEC[21]["levels"] = (5, 5, 5); SPEC[9]["dark_paint"] = 12     # the field paint's dark lift took their darkest 2 % over 20
+def _s9_levels(st, f):
+    """the black point of 9: neutral before Max comes in; the lit cake then warms the darkest 2 % (red 23, blue 5): more red off"""
+    u = min(1.0, max(0.0, (f - 846) / 14.0))
+    return tuple(a_ + (b_ - a_) * u for a_, b_ in zip((14, 14, 13), (29, 22, 11)))
+SPEC[9]["levels"] = _s9_levels
 
 _install_stubs()
 if __name__ == "__main__":
