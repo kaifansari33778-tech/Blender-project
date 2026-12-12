@@ -13,6 +13,12 @@ swaps = {}
 for ln in open(ROOT + "/work/choreo/swaps_full.txt"):
     m = re.match(r"(\d+):(.*)", ln.strip())
     if m: swaps[int(m.group(1))] = sorted(set(int(x) for x in re.findall(r"(?:^|;)\s*(\d+)\s", m.group(2))))
+def field(img):
+    """red_field on the FIELD behind the word: the caption's own red and white letters and the near-black outline left out"""
+    reg = img[U.CAP[0]:U.CAP[1], 200:880].reshape(-1, 3).astype(np.float32)
+    keep = ~(((reg[:, 0] - reg[:, 1]) > 120) | (reg.min(1) > 215) | (reg.max(1) < 28)); r = reg[keep]
+    return round(float((r @ np.float32([.2126, .7152, .0722])).mean()), 1), round(float((r[:, 0] - r[:, 2]).mean()), 1)
+
 def part_of(f0, f1):
     p = ROOT + "/build/out/parts/p%05d_%05d.mp4" % (f0, f1)
     return p if os.path.exists(p) else None
@@ -44,8 +50,9 @@ for n in MINE:
     brows = sorted(set(sum([U.black_rows(fr[q - f0]) for q in pick], [])))
     red = None
     if n in RED:
-        r0, r1 = RED[n]; vals = [U.red_field(fr[q - f0]) for q in range(max(r0, f0), min(r1, f0 + len(fr) - 1), 6)]
-        red = (max(v[0] for v in vals), max(v[1] for v in vals))
+        r0, r1 = RED[n]; qs = range(max(r0, f0), min(r1, f0 + len(fr) - 1), 6)
+        vals = [U.red_field(fr[q - f0]) for q in qs]; fv = [field(fr[q - f0]) for q in qs]
+        red = ("with caption", max(v[0] for v in vals), max(v[1] for v in vals), "field only", max(v[0] for v in fv), max(v[1] for v in fv))
     line = "shot %d f%d-%d: blacks %s flat %.3f black_rows %s ghosts %s pops %s%s" % (n, f0, f1, bl, fg, brows[:6] or "[]", ghosts[:4] or "[]",
             pops[:6] or "[]", ("  red_field(max luma, max r-b) %s" % (red,)) if red else "")
     report.append(line); print(line, flush=True)

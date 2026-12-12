@@ -122,6 +122,12 @@ class Shot:
     def layer(self, nm, stt):
         def mk():
             pls = self.layers[nm](stt)
+            if getattr(self.layers[nm], "raw", False):
+                # a lens-foreground silhouette: in FRONT of the light pass and the grade (true near-black, the frame's blacks)
+                a = np.zeros((H, W), np.float32)
+                for p in pls: a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
+                img = D.compose([(p, {}) for p in pls], base=np.zeros((H, W, 3), np.float32))
+                return FC.sprite_of(np.clip(img / np.clip(a, 1e-3, None)[..., None], 0, 1), a)
             img = D.compose([(p, {}) for p in pls], base=self.raw_bg())
             a = np.zeros((H, W), np.float32)
             for p in pls: a = 1 - (1 - a) * (1 - np.clip(p.a, 0, 1))
@@ -286,6 +292,8 @@ def max_hang_R(stt):
     arms = [dict(sh="near", hand=MAX_HANDS[0], hr=r * .3, bend=-.2), dict(sh="far", hand=MAX_HANDS[1], hr=r * .28, bend=-.2, front=False)]
     FC.max_hero(p, hx, hy, r, yaw=28, pitch=-14, spec=spec, L=LF, rd=rd, look="warm", arms=arms, legs="stand", ground=2500)
     bank_shade(p, 640, 1150, .75)
+    bank_shade(p, 1180, 1320, .45, col=(.34, .44, .62))   # the hem goes cool before the band (red_field r - b)
+    bank_shade(p, 1300, 1650, .62, col=(.3, .3, .31))     # the jeans deep in the bank's shadow: the frame's true blacks
     return [p]
 
 def bank_shade(p, y0, y1, k, col=(.42, .6, .74)):
@@ -309,6 +317,57 @@ def fg_R(stt):
         p.stroke(pts, r_.uniform(16, 26), 3, mix(PAL["reeds"], "#1a2010", .55), taper=(0, .7))
         p.stroke([(x + 3, y) for x, y in pts], r_.uniform(10, 16), 2, mix(PAL["reeds"], "#d8c060", r_.uniform(0, .3)), taper=(0, .7))
     return [p]
+
+
+# ---------------------------------------------------------------- the frame's true blacks: lens-foreground silhouettes against the low sun
+SIL_COL = (.026, .024, .022)
+def sil_reeds(sides=("l", "r"), top=(1080, 1380), seed=7, n=34):
+    """backlit reeds and grass right at the lens, near black, a thin gold rim on the sun side: the frame's 2 % of true black
+    (blacks gate: luma p0.5 <= 13, each channel's darkest 2 % < 20) and a frame edge for the eye"""
+    def fn(stt):
+        p = Plane(); r_ = np.random.default_rng(seed)
+        for sd in sides:
+            for k in range(n):
+                u = r_.random() ** 1.4; x0 = (u * 250 - 20) if sd == "l" else (W + 20 - u * 250)
+                tp = r_.uniform(*top) + u * 260; lean = r_.uniform(-50, 90) * (1 if sd == "l" else -1)
+                pts = [(x0, H + 40), (x0 + lean * .4, (tp + H) / 2), (x0 + lean, tp)]
+                w = r_.uniform(26, 50) * (1.15 - .5 * u)
+                g = r_.uniform(.018, .075); p.stroke(pts, w, w * .3, (g, g * .93, g * .86), taper=(0, .5))
+                p.stroke([(x + w * .22, y) for x, y in pts], w * .18, 0, "#b08a50", alpha=.45, taper=(.3, .9))
+                if r_.random() < .18:
+                    cx, cy = pts[-1]; p.flat(ellipse(cx, cy + 40, w * .45, 60), (g * .8, g * .75, g * .7))
+            # a ground clump that fills the corner
+            cx = 60 if sd == "l" else W - 60
+            for k in range(16):      # a ground tuft filling the corner: short wide blades, each its own near-black
+                bx = cx + r_.uniform(-200, 200); tp = H - r_.uniform(280, 560) + abs(bx - cx) * .5; ln = r_.uniform(-90, 90)
+                g = r_.uniform(.015, .07)
+                p.stroke([(bx, H + 40), (bx + ln * .3, (tp + H) / 2), (bx + ln, tp)], r_.uniform(60, 110), 6, (g, g * .93, g * .86), taper=(0, .6))
+        return [p]
+    fn.raw = True
+    return fn
+
+def sil_willow(x0=600, x1=W + 40, seed=9, n=38):
+    """the willow's hanging strands right over the lens, near black against the sky: for the high lenses with no ground at the lens"""
+    def fn(stt):
+        p = Plane(); r_ = np.random.default_rng(seed)
+        for k in range(n):
+            x = r_.uniform(x0, x1); y1 = r_.uniform(380, 900) * (1 - .35 * (x1 - x) / (x1 - x0)); sw = r_.uniform(-40, 40)
+            pts = [(x, -30), (x + sw * .5, y1 * .5), (x + sw, y1)]
+            g = r_.uniform(.02, .08); gc = (g * .85, g, g * .8); p.stroke(pts, r_.uniform(7, 12), 2, gc, taper=(0, .6))
+            for t in np.linspace(.1, .97, 11):
+                bx = x + sw * t; by = -30 + (y1 + 30) * t; a = r_.uniform(-.6, .6)
+                q = g * r_.uniform(.7, 1.3); p.flat(spline([(bx, by), (bx + 22 * math.sin(a) + 9, by + 30), (bx + 4 * math.sin(a), by + 70), (bx - 9, by + 30)], t=.8), (q * .85, q, q * .8))
+        return [p]
+    fn.raw = True
+    return fn
+
+def shade_low(y0=1040, y1=1300, k=.62, col=(.05, .08, .11)):
+    """the willow's cool shadow over the sunny grass behind a red word (red_field: luma < 90, r - b <= 10)"""
+    def fn(stt):
+        p = Plane(); yy = np.arange(H, dtype=np.float32)[:, None]
+        a = np.clip((yy - y0) / max(1, y1 - y0), 0, 1) * k * np.ones((1, W), np.float32)
+        p.a[:] = a; p.rgb[:] = a[..., None] * np.array(col, np.float32); return [p]
+    return fn
 
 def s1_bg(): return plR()["img"]
 S1 = Shot(1, s1_bg, dict(line=line_layer_R, grips=line_grips_R, rope=rope_layer_R, max=max_hang_R, duck=duck_R, fg=fg_R), lambda: R_L(),
@@ -376,6 +435,7 @@ S24 = Shot(24, s1_bg, dict(line=line_layer_R, rope=rope_layer_R, max=max_hang_R,
            lambda: R_L(), dict(line=(("gone",) * 6, False, "hidden"), rope=(6, 3, 0.0), max=("calm", False), duck="up"), median=56, keep=dict(max=.5))
 CW24 = (("cobweb1", 2160, 1), ("cobweb2", 2166, 2), ("cobwebs", 2172, 3))
 
+S24.layers["shade"] = shade_low(1150, 1300, .5, (.03, .06, .09))
 def shot24(c, f, st):
     cw = 0
     for nm, fr_, k in CW24:
@@ -392,7 +452,7 @@ def shot24(c, f, st):
         k = math.sin(math.pi * clamp01(lapse))          # day - dusk - day: never under 45 % of golden (linear light)
         wash(c_, (.5, .56, .82), .42 * k)
         flakes(c_, f, snow)
-    frame(c, st, S24, items, after=after)
+    frame(c, st, S24, [("shade", 0)] + items, after=after)
 
 # ---------------------------------------------------------------- the near bank (45, 52): Max standing DRY on the bank top in the same screen spot
 def prom_R(stt):
@@ -477,22 +537,24 @@ def rope_slack_R(stt):
 S45 = Shot(45, s1_bg, dict(line=line_slack_R, rope=rope_slack_R, prom=prom_R, max=max_stand_R, duck=duck_R, fg=fg_R), lambda: R_L(),
            dict(line=0.0, rope=0.0, prom=0, max=("stand", 0.0, False)), median=56, keep=dict(max=.5, line=.4))
 
+S45.layers["sil"] = sil_reeds(("l", "r"), top=(960, 1250), seed=45, n=30)
 def shot45(c, f, st):
     lift = clamp01(ch(st, "six", "lift", 0.0))
     lq = round(lift * 4) / 4.0
     items = [("line", lq, dict(dy=loopv(st, "six"))), ("rope", lq), ("duck", "down"),
              ("max", ("stand", 0.0, blink(st, "max")), dict(dy=loopv(st, "max"))), ("prom", 0), ("fg", 0)]
-    frame(c, st, S45, items)
+    frame(c, st, S45, items + [("sil", 0)])
 
 S52 = Shot(52, s1_bg, dict(line=line_layer_R, prom=prom_R, max=max_stand_R, rope=rope_end_R, theo=theo_stand_R, duck=duck_R, fg=fg_R),
            lambda: R_L(), dict(prom=0, max=("offer", 1.0, False), rope=1.0, theo=0.0), median=56, keep=dict(max=.5, theo=.5))
 
+S52.layers["sil"] = sil_reeds(("l",), seed=52)
 def shot52(c, f, st):
     lift = clamp01(ch(st, "max", "arm.lift", 0.0)); lq = round(lift * 6) / 6.0
     rest = clamp01(ch(st, "theo", "hand.rest", 0.0)); rq = round(rest * 4) / 4.0
     items = [("duck", "down"), ("theo", rq, dict(dy=loopv(st, "theo"))),
              ("max", ("offer", lq, blink(st, "max")), dict(dy=loopv(st, "max"))), ("prom", 0), ("rope", lq, dict(dy=loopv(st, "max"))), ("fg", 0)]
-    frame(c, st, S52, items)
+    frame(c, st, S52, items + [("sil", 0)])
 
 SHOTS.update({"24": shot24, "45": shot45, "52": shot52})
 
@@ -513,6 +575,16 @@ def feet_T(stt):
     else:
         FC.legs(p, 520, -900, r, 0, LF, rd, pose="stand", ground=950, feet="trainer", spread=.14)   # slid off the lip: hanging in front of the mud face
     bank_shade(p, 0, 900, .45)
+    return [p]
+
+def wet_T(stt):
+    """the deep darks of the toe cam: the shadow under the grass overhang and the wet black mud at the waterline (blacks gate: 2 % under 20)"""
+    p = Plane(); bank = RW.render(camT(), "golden", sun=SUN_HIGH)["mat"] == 3      # the mud face only (the plate's bank mask holds the water too)
+    yy = np.arange(H, dtype=np.float32)[:, None]
+    has = bank.any(axis=0); top = np.where(has, bank.argmax(axis=0), H); bot = np.where(has, H - 1 - bank[::-1].argmax(axis=0), 0)
+    a = np.clip((110 - (yy - top[None, :])) / 60.0, 0, 1) * (yy >= top[None, :]) + np.clip((170 - (bot[None, :] - yy)) / 80.0, 0, 1) * (yy <= bot[None, :])
+    a = cv2.GaussianBlur((np.clip(a, 0, 1) * bank).astype(np.float32), (0, 0), 3)
+    p.a[:] = a; p.rgb[:] = a[..., None] * np.array((.035, .032, .03), np.float32)
     return [p]
 
 def ropeshadow_T(stt):
@@ -539,14 +611,14 @@ def splash_T(stt):
     return [p]
 
 def s2_bg(): return plT()["img"]
-S2 = Shot(2, s2_bg, dict(feet=feet_T, shadow=ropeshadow_T, duck=duck_T, mud=lambda stt: mud_sprite(), splash=splash_T, fg=fg_R), T_L,
-          dict(feet="braced", duck="down"), median=52, keep=dict(feet=.5, duck=.5))
+S2 = Shot(2, s2_bg, dict(wet=wet_T, feet=feet_T, shadow=ropeshadow_T, duck=duck_T, mud=lambda stt: mud_sprite(), splash=splash_T, fg=fg_R), T_L,
+          dict(feet="braced", duck="down"), median=44, keep=dict(feet=.5, duck=.5))
 
 def shot2(c, f, st):
     dang = swap(st, "feet", "dangle", 185, f)
     up = swap(st, "duck", "look_up", 188, f)
     sc = pop(st, "feet")
-    items = [("feet", "dangle" if dang else "braced", dict(dy=loopv(st, "feet"), scale=sc, about=(540, 640))),
+    items = [("wet", 0), ("feet", "dangle" if dang else "braced", dict(dy=loopv(st, "feet"), scale=sc, about=(540, 640))),
              ("duck", "up" if up else "down", dict(dy=ch(st, "duck", "dabble") * 3))]
     if ch(st, "mud", "on", 1.0 if dang else 0.0) > .5 and dang:
         t = clamp01(ch(st, "mud", "fall", clamp01((f - 185) / 14.0)))
@@ -563,19 +635,24 @@ GYM3 = (640, 600, 145)
 SELF3 = (300, 560, 98)
 ROPE3 = [(-60, 930), (200, 880), (470, 840), (760, 820), (1140, 800)]
 
-def willow_shade(p, y0=900, k=.6):
+def willow_shade(p, y0=900, k=.7):
     """the willow's cool shade across the chests (the caption field under LET GO: luma under 90)"""
     yy = np.arange(H, dtype=np.float32)[:, None]; t = np.clip((yy - y0) / 300.0, 0, 1) * k
     p.rgb *= (1 - t[..., None] * (1 - np.array((.38, .5, .62), np.float32)))
     # leaf dapple: cool sky light through the willow, soft blobs, so the dark legs and aprons are never one flat field
     n = cv2.resize(np.random.default_rng(31).random((24, 14)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
-    n = (cv2.GaussianBlur(n, (0, 0), 30) - .5) * 4 * np.clip((yy - y0) / 300.0, 0, 1)
+    n = (cv2.GaussianBlur(n, (0, 0), 30) - .5) * 2.2 * np.clip((yy - y0) / 300.0, 0, 1)
     p.rgb = np.maximum(p.rgb + (p.a * n)[..., None] * np.array((.035, .05, .07), np.float32), 0)
 
 def selfie3(stt):
     pl = plLF(); p = Plane(); hx, hy, r = SELF3; rd = rd_to((hx, hy), pl["sun"])
     FC.friend("selfie", p, hx, hy, r, yaw=-25, pitch=0, spec=HSPEC(eyes="open", mouth="grit", look=(.6, .1)), L=LF, rd=rd, bottom=U.chest_up(hy, r),
               arms=[dict(sh="near", hand=(380, 856), hr=30, bend=-.2), dict(sh="far", hand=(250, 872), hr=28, bend=.2, front=False)])
+    # her black leggings: a cool sheen down the left (sky) side and a fall-off to the right, so the black is a form, not a hole
+    lum = (p.rgb @ np.float32([.3, .59, .11])) / np.clip(p.a, 1e-3, None)
+    dark = np.clip((.2 - lum) / .08, 0, 1) * (np.arange(H)[:, None] > 900)
+    xx = np.arange(W, dtype=np.float32)[None, :]; sheen = np.clip(1 - (xx - 120) / 260.0, .15, 1) * .7
+    p.rgb += (p.a * dark * sheen)[..., None] * np.array((.08, .09, .12), np.float32)
     willow_shade(p); return [p]
 
 def gym3(stt):
@@ -612,7 +689,7 @@ def leaves3(stt):
 
 def s3_bg(): return plLF()["img"]
 S3 = Shot(3, s3_bg, dict(selfie=selfie3, gym=gym3, rope=rope3, grips=grips3, leaves=leaves3), LF_L,
-          dict(selfie=0, gym="tug", rope=0, grips="tug"), median=52, keep=dict(gym=.5, selfie=.5))
+          dict(selfie=0, gym="tug", rope=0, grips="tug"), median=64, keep=dict(gym=.5, selfie=.5), toe=(.2, 1.5, .02))   # a soft toe: the default floors the dark legs into one flat field
 
 def shot3(c, f, st):
     go = swap(st, "gym", "shake_shaker", 245, f)
@@ -677,6 +754,7 @@ S25 = Shot(25, s25_bg, dict(theo=theo_FE, rope=rope_FE, grips=grips_FE, branch=b
            dict(theo=("light", True, False, 1.0), rope=True, grips=True), median=50, keep=dict(theo=.5))
 BR25 = (("swing1", 2309, 1), ("swing2", 2313, 2), ("aside", 2317, 3))
 
+S25.layers["sil"] = sil_reeds(("l", "r"), seed=25)
 def shot25(c, f, st):
     b = 0
     for nm, fr_, k in BR25:
@@ -685,17 +763,18 @@ def shot25(c, f, st):
     gold = round(clamp01(light_ch(st, "face_gold", 0.0)) * 5) / 5.0
     items = [("rope", True), ("theo", ("light" if light else "brace", True, blink(st, "theo"), gold), dict(dy=loopv(st, "theo"))),
              ("grips", True, dict(dy=loopv(st, "theo"))), ("branch", b)]
-    frame(c, st, S25, items, after=lambda c_: flakes(c_, f, .4, seed=25, n=60))
+    frame(c, st, S25, items + [("sil", 0)], after=lambda c_: flakes(c_, f, .4, seed=25, n=60))
 
 S47 = Shot(47, s47_bg, dict(theo=theo_FE, rope=rope_FE, grips=grips_FE), lambda: FE_L(False),
            dict(theo=("brace", False, False, 0.0), rope=False, grips=False), median=50, keep=dict(theo=.5))
 
+S47.layers["sil"] = sil_reeds(("l", "r"), seed=47)
 def shot47(c, f, st):
     deep = swap(st, "theo", "brace_deep", 4508, f)
     dx = ch(st, "theo", "dx")
     items = [("rope", False, dict(dx=dx * .3)), ("theo", ("deep" if deep else "brace", False, blink(st, "theo"), 0.0), dict(dx=dx, dy=loopv(st, "theo"))),
              ("grips", False, dict(dx=dx, dy=loopv(st, "theo")))]
-    frame(c, st, S47, items)
+    frame(c, st, S47, items + [("sil", 0)])
 
 SHOTS.update({"2": shot2, "3": shot3, "25": shot25, "47": shot47})
 
@@ -752,12 +831,13 @@ def theo_OT(stt):
 def s26_bg(): return plOT()["img"]
 S26 = Shot(26, s26_bg, dict(rope=rope_OT, maxf=max_far_OT, theo=theo_OT), OT_L, dict(rope=.4, theo="hold"), median=72, keep=dict(theo=.7), toe=(.22, 2.0, .04))   # snow: a soft toe, or the dark beanie and hair go to one black disc
 
+S26.layers["sil"] = sil_reeds(("r",), top=(980, 1260), seed=26, n=42)
 def shot26(c, f, st):
     rg = swap(st, "theo", "ots_regrip", 2492, f)
     sl = clamp01(ch(st, "rope", "snow.slide", 0.0))
     snow = .4 if sl < .25 else (.25 if sl < .6 else (.1 if sl < .9 else 0.0))
     items = [("rope", snow), ("maxf", 0, dict(dy=loopv(st, "max"))), ("theo", "regrip" if rg else "hold", dict(dy=loopv(st, "theo")))]
-    frame(c, st, S26, items, after=lambda c_: flakes(c_, f, .35, seed=26, n=70))
+    frame(c, st, S26, items + [("sil", 0)], after=lambda c_: flakes(c_, f, .35, seed=26, n=70))
 
 # ---------------------------------------------------------------- SHOT 46: BANK HIGH: the slack rope in S-curves, the six smiling near, Max far
 def camBH():
@@ -884,9 +964,10 @@ def max_RH(stt):
 def s49_bg(): return plRH()["img"]
 S49 = Shot(49, s49_bg, dict(rope=rope_RH, theo=theo_RH, max=max_RH), RH_L, dict(rope=0, theo=0), median=58, keep=dict(theo=.5))
 
+S49.layers["sil"] = sil_willow()
 def shot49(c, f, st):
     items = [("max", 0, dict(dy=loopv(st, "max") * .3)), ("rope", 0), ("theo", 0, dict(dy=loopv(st, "theo")))]
-    frame(c, st, S49, items)
+    frame(c, st, S49, items + [("sil", 0)])
     U.tag(c, st, f, "tag_dunbar")
 
 # ---------------------------------------------------------------- SHOT 50: THEO LOW: chest-up against the gold sky, the rope over his shoulder
@@ -966,6 +1047,7 @@ def key_KC(stt):
 def s51_bg(): return plKC()["img"]
 S51 = Shot(51, s51_bg, dict(theo=theo_KC, rope=haul_rope_KC, key=key_KC), KC_L, dict(theo=("idle", False, False)), median=46, keep=dict(theo=.55))
 
+S51.layers["shade"] = shade_low(1000, 1260, .85, (.03, .06, .11))
 def shot51(c, f, st):
     pat = swap(st, "theo", "pat_knot", 4809, f); haul = swap(st, "theo", "haul", 4825, f)
     cinched = swap(st, "knot", "cinched", 4825, f)
@@ -978,7 +1060,7 @@ def shot51(c, f, st):
     x, y, s = CARAB_KC
     items = [("theo", (dr, cinched, blink(st, "theo")), dict(dy=loopv(st, "theo"))), ("rope", dr if dr == "haul" else "none"),
              ("key", 0, dict(rot=sw, about=(x, y)))]
-    frame(c, st, S51, items)
+    frame(c, st, S51, [("shade", 0)] + items)
 
 SHOTS.update({"26": shot26, "46": shot46, "48": shot48, "49": shot49, "50": shot50, "51": shot51})
 
