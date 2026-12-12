@@ -994,3 +994,13 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - White captions on white cloth: shade the band (luma under 90 behind the text), measured on real frames at the push.
 - Edge black rows come from fitting the black level to the camera area; lift the darks in each shot's own shade colour on the finished frame.
 - Continuity of costume: no prop the character never owns (the straw hat).
+
+## friends (2026-12-12) - lessons
+- Never pass a flat gate with a noise or mottle paint. It read as dirt at phone size (shot 14 floor, shot 18 jacket). Cloth and skin stay clean and flat-coloured; break up flat areas with drawn set detail (posters, window rows, floor seams, a lamp pool, a rug). A few dark-trouser tiles at 4-6% on the strict sheet gate are accepted when the contract gate passes.
+- Count hands on every brace or grip pose: two arm rigs plus a separate grip ball gave Theo three hands (shots 25, 47). Raised arms must leave from the shoulders, beside the head, not from the crown ("rabbit ears", shot 48).
+- Small gags (cobwebs, drooping blowers) must be big, bright and thick-stroked, with a 270x480 test saved before the join; otherwise they land on time but nobody sees them.
+- Split-screen panels still obey the safe box: the lowest panel's face goes above y 1560.
+- Standing medium shots: a coat that runs from chin to frame bottom reads as a tube. Either crop chest-up or give it a hem and legs at about 2.5 heads.
+- When one artist reuses another's shot (43 from 16), re-render it with --force after every change to the source, before each join.
+- When an agent runs out of context twice without rendering, commit its work and hand over to a fresh agent with a takeover brief; it finished the section in one go.
+- After a container restart, commit everything at once and resume the agents by message; background watchers are lost.
