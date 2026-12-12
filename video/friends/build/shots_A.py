@@ -500,6 +500,35 @@ S24 = Shot(24, s1_bg, dict(line=line_layer_R, rope=rope_layer_R, max=max_hang_R,
 CW24 = (("cobweb1", 2160, 1), ("cobweb2", 2166, 2), ("cobwebs", 2172, 3))
 
 S24.layers["shade"] = shade_low(1150, 1300, .5, (.03, .06, .09))
+
+WEBS24 = ((610, 515, 130), (430, 515, 115), (770, 548, 120))     # on the near hand and the rope, between the hands, on the rope past the lip
+def webs_R(stt):
+    """24's cobwebs, BIG and bright (critic: invisible at phone size): stage k shows k webs, thick white silk with a dark edge, spokes +
+    sagging rings + anchor threads to the rope and the hands; a spider on the last stage. In front of the grade (raw)."""
+    k = stt; p = Plane(); r_ = np.random.default_rng(24)
+    for j, (cx, cy, R) in enumerate(WEBS24[:k]):
+        n = 9; ang = [2 * math.pi * i / n + r_.uniform(-.15, .15) + j for i in range(n)]
+        rad = [R * r_.uniform(.8, 1.1) for i in range(n)]
+        tips = [(cx + math.cos(a) * rr, cy + math.sin(a) * rr * .8) for a, rr in zip(ang, rad)]
+        lines = [[(cx, cy), t] for t in tips]
+        for ring in (.28, .48, .68, .88):
+            pts = [(cx + (t[0] - cx) * ring, cy + (t[1] - cy) * ring) for t in tips]
+            for i in range(n):
+                a_, b_ = pts[i], pts[(i + 1) % n]; m = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+                m = (m[0] + (cx - m[0]) * .12, m[1] + (cy - m[1]) * .12)          # the silk sags toward the hub
+                lines.append([a_, m, b_])
+        for ln in lines: p.stroke(ln, 9, 9, "#1c1a1e", alpha=.55, taper=(0, 0))
+        for ln in lines: p.stroke(ln, 4.5, 4.5, "#f6f6f2", taper=(0, 0))
+        p.flat(ellipse(cx, cy, 9, 8), "#f6f6f2")
+    if k >= 3:
+        cx, cy, R = WEBS24[0]; sx, sy = cx + R * .35, cy - R * .2
+        for a in (-.9, -.5, -.1, .3):
+            for sd in (-1, 1): p.stroke([(sx, sy), (sx + sd * 22, sy + 18 * a - 8), (sx + sd * 34, sy + 18 * a + 10)], 4, 3, "#111014", taper=(0, 0))
+        p.flat(ellipse(sx, sy, 15, 12), "#111014"); p.flat(ellipse(sx, sy - 16, 9, 8), "#111014")
+    return [p]
+webs_R.raw = True
+
+S24.layers["webs"] = webs_R
 def shot24(c, f, st):
     cw = 0
     for nm, fr_, k in CW24:
@@ -508,7 +537,7 @@ def shot24(c, f, st):
     snow_q = .4 if f >= 2202 else (.2 if f >= 2192 else 0.0)        # the snow on the rope settles in two latched steps
     lstt = (("gone",) * 6, False, "hidden")
     items = [("line", lstt), ("snowcap", 0, dict(alpha=clamp01(snow / .4))), ("rope", (6, cw, snow_q)), ("duck", "up"),
-             ("max", ("calm", blink(st, "max")), dict(dy=loopv(st, "max"))), ("fg", 0)]
+             ("max", ("calm", blink(st, "max")), dict(dy=loopv(st, "max"))), ("webs", cw) if cw else None, ("fg", 0)]
     if swap(st, "ducklings", "look_up", 2196, f) or f >= 2176:
         t = clamp01((f - 2176) / 20.0); t = 1 - (1 - t) ** 3
         items.insert(3, ("ducklings", "up" if swap(st, "ducklings", "look_up", 2196, f) else "down", dict(dx=(1 - t) * 420, dy=loopv(st, "ducklings"))))
@@ -794,7 +823,7 @@ def theo_FE(stt):
     lean = {"brace": 0.0, "light": 0.0, "deep": -.14}[dr]
     THEO(p, hx + (12 if dr == "deep" else 0), hy + (6 if dr == "deep" else 0), r, yaw=-32 if dr != "light" else -16, pitch=-10, spec=HSPEC(**spec),
             L=LF, rd=rd, winter=bool(snow), snow=.5 if snow else 0.0, lean=lean, bottom=U.chest_up(hy, r),
-            arms=[dict(sh="near", hand=(300, 940), hr=46, bend=.25), dict(sh="far", hand=(410, 1010), hr=44, bend=-.1, front=True)])
+            arms=[dict(sh="near", hand=(300, 952), hr=46, bend=.25), dict(sh="far", hand=(410, 905), hr=44, bend=-.1, front=True)])   # = the grips: two hands
     if gold > 0:     # the gold light finds his face
         p.add(ellipse(hx + 40, hy - 10, r * 1.0, r * 1.0), "#ffc878", alpha=.3 * gold, blur=r * .4)
     return [p]
@@ -858,7 +887,11 @@ SHOTS.update({"2": shot2, "3": shot3, "25": shot25, "47": shot47})
 def camOT(): return RW.cam("FAR_OTS")
 def plOT(): return rw_plate("OT", camOT, "golden_snow", footprints=6)
 def OT_L():
-    pl = plOT(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .12); L["vig"] = .3; L["bloom"] = (.9, .15, (1, .86, .66)); return L
+    pl = plOT(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .1); L["vig"] = .3; L["bloom"] = (.94, .1, (1, .86, .66))
+    # the critic: 12-15 % of the frame clipped white; the sun's glow and core at a third, so the snow sky keeps its gradient
+    L["glow"] = [list(g[:4]) + [g[4] * .3] + list(g[5:]) for g in L.get("glow", [])]
+    L["core"] = [list(g[:4]) + [g[4] * .3] for g in L.get("core", [])]
+    return L
 
 def world_rope(cam, hand_h=1.0, near=None, far_end=None):
     """the rope's screen path through the stations at hand height, from Theo's end to the lip and down to Max"""
@@ -901,9 +934,13 @@ def theo_OT(stt):
     hands = [(400, 1800), (580, 1850)] if dr == "hold" else [(420, 1770), (540, 1880)]
     THEO(p, hx, hy, r, yaw=-72, pitch=10, spec=HSPEC(eyes="open", mouth="flat"), L=LF, rd=rd, winter=True, snow=.6, bottom=U.chest_up(hy, r),
             arms=[dict(sh="near", hand=hands[0], hr=70, bend=.2), dict(sh="far", hand=hands[1], hr=66, bend=-.2)])
+    # the critic: the hair read as a bob fringe; a lighter forest-green beanie over it, the cuff pulled lower with its knit line
+    FC.beanie(p, hx, hy, r, -72, 10, "#3f7a52", LF, rim_dir=rd, ink=13, cuff_lo=13, cuff_hi=36, seed=3)
     return [p]
 
-def s26_bg(): return plOT()["img"]
+def s26_bg():
+    """the snow plate with a soft shoulder on its highlights (critic: 12-15 % clipped white): the sky keeps a gradient to the sun"""
+    img = plOT()["img"]; return np.where(img > .62, .62 + (img - .62) * .3, img).astype(np.float32)
 S26 = Shot(26, s26_bg, dict(rope=rope_OT, maxf=max_far_OT, theo=theo_OT), OT_L, dict(rope=.4, theo="hold"), median=60, keep=dict(theo=.7), toe=(.22, 2.0, .04))   # snow: a soft toe, or the dark beanie and hair go to one black disc
 
 S26.layers["sil"] = sil_reeds(("r",), top=(980, 1260), seed=26, n=42)
@@ -971,6 +1008,7 @@ def LW_L():
     pl = plLW(); L = dict(pl["L"]); L["rays"] = rays_of(pl, .25); L["vig"] = .2
     L["haze"] = list(L.get("haze", [])) + [[1200, 1920, [.1, .2, .24], .22]]; return L
 MAX_LW = (560, 760, 140)
+LW_HANDS = ((300, 612), (822, 560))    # both hands on the rope BESIDE the head (critic: not out of the top of it)
 
 def max_LW(stt):
     """Max from below at the bank face, three-quarter front-left, both hands up on the taut rope; slip_drop: eyes wide; caught: relief"""
@@ -978,19 +1016,19 @@ def max_LW(stt):
     spec = {"hang": dict(mouth="smile", eyes="open", look=(-.2, -.6)), "slip": dict(mouth="o", eyes="wide", brows="up", look=(0, -.8)),
             "caught": dict(mouth="smile", eyes="happy", look=(-.2, -.6))}[dr]
     if bl and dr != "slip": spec["eyes"] = "closed"
-    arms = [dict(sh="near", hand=(470, 430), hr=42, bend=.2), dict(sh="far", hand=(620, 410), hr=40, bend=-.2, front=False)]
+    arms = [dict(sh="near", hand=LW_HANDS[0], hr=42, bend=.25), dict(sh="far", hand=LW_HANDS[1], hr=40, bend=-.25, front=False)]   # beside the head
     FC.max_hero(p, hx, hy, r, yaw=-26, pitch=-20, spec=HSPEC(**spec), L=LF, rd=rd, look="warm", arms=arms, legs="dangle", ground=1230)
     bank_shade(p, 800, 1300, .55)
     return [p]
 
 def rope_LW(stt):
     pl = plLW(); p = Plane()
-    FC.rope(p, [(560, -60), (540, 200), (520, 380), (505, 440)], 40, LF, rd_to((540, 300), pl["sun"]), state=FC.rope_state(0), w1=34, seed=48)
+    FC.rope(p, [(870, -60), (845, 250), LW_HANDS[1], (560, 588), LW_HANDS[0], (282, 760), (276, 900)], 40, LF, rd_to((540, 300), pl["sun"]), state=FC.rope_state(0), w1=34, seed=48)
     return [p]
 
 def grips_LW(stt):
     pl = plLW(); p = Plane()
-    for x, y, hr in ((470, 430, 42),): D.ball_hand(p, x, y, hr, light=LF, rim=FC.RIM, rim_dir=rd_to((x, y), pl["sun"]), ink=7)
+    for x, y, hr in ((LW_HANDS[0][0], LW_HANDS[0][1], 42), (LW_HANDS[1][0], LW_HANDS[1][1], 40)): D.ball_hand(p, x, y, hr, light=LF, rim=FC.RIM, rim_dir=rd_to((x, y), pl["sun"]), ink=7)
     return [p]
 
 def duck_LW(stt):
@@ -1125,7 +1163,7 @@ S51 = Shot(51, s51_bg, dict(theo=theo_KC, rope=haul_rope_KC, key=key_KC), KC_L, 
 
 S51.layers["shade"] = shade_low(1000, 1260, .85, (.03, .06, .11))
 def shot51(c, f, st):
-    pat = swap(st, "theo", "pat_knot", 4809, f); haul = swap(st, "theo", "haul", 4825, f)
+    pat = swap(st, "theo", "pat_knot", 4809, f + 2); haul = swap(st, "theo", "haul", 4825, f)   # critic: the pat 2 frames earlier, on its vowel
     cinched = swap(st, "knot", "cinched", 4825, f)
     dr = "haul" if haul else ("pat" if pat else "idle")
     # the key: a damped pendulum keyed every frame (starts on the haul), about the carabiner's top

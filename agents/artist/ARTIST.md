@@ -1910,3 +1910,7 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **The cast's `sweat` mark sits at lat 35: on Theo it lands on the beanie cuff and reads as a blue gem.** Draw the drop yourself at the temple.
 - **Orange glow over a plain blue sky reads green-grey.** Tint the low sky toward its own value in peach (old_mountain recipe), weighted to the skyline and round the sun.
 - **A darkened, blurred bank face goes to one flat near-black field** (3.5-3.9 %) that dark-paint lifts of a few levels do not break (the LAB bins are wide at the bottom). Lift the face instead (shade it cool, not dark) and keep the true blacks to the lens reeds; a local-contrast boost of the mud strata above about 1.0 turns into a checker weave.
+- friends A, critic round: an arm whose hand is not drawn exactly at the grip makes a third ball hand. Brace poses: set each arm's `hand` equal to its grip point, then count the hands.
+- friends A: arms raised straight up behind a head read as rabbit ears. Put the hands wide, beside and above the shoulders, with the rope running through both.
+- friends A: thin cobwebs disappear at phone size. Draw the silk thick and bright (about 4.5 px white over a 9 px dark edge, few spokes, sagging rings) as a raw layer, and test at 270x480.
+- friends A: if the sky plate clips, dimming the glow does nothing. Put a highlight shoulder on the plate itself (above .62, keep 30%).
