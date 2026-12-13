@@ -870,3 +870,33 @@ Split by world so each artist owns whole places and models: A = shots 1, 2, 3, 8
 5. The rescue pose is used by A only (2, 19, 20, 21): one drawing, frozen after 2. If A changes it after 19-21 have rendered, A re-renders all four (friends lesson).
 6. B renders A's R_CAM in 22-23 (the montage): A delivers R_CAM's light states and the pile stages 6-11 before B starts them; if A changes R_CAM after B has rendered, B re-renders 22-23 with --force.
 7. C renders A's NR_CAM in 47 and 50 (the new pile on the new rock): A delivers NR_CAM, its night and blue-hour states and new_pile 1-3 before C starts them; A's own 53-54 use the same lens, so any later change to NR_CAM means C re-renders 47 and 50 with --force.
+
+## Requests to A
+
+### 2026-12-13 C - what shots 33-52 need from lizard_cast (C renders 33-52; places P4-P7 are done in build/cast_C.py)
+C's sets are 2D painted planes at C's own cameras (cast_C.street_wall / wall_lit / rain_street / umbrella_ground / rain_wall / street_high /
+home / office / building). C draws A's people and shadow onto its own Plane, so please let every figure function draw onto a given Plane at
+a screen position and size, and return anchors (head x, y, r; hands; feet; full alpha mask).
+1. **person(p, x, y, s, yaw, L, rd, pose, role, umbrella, **hooks)** (35-43). Poses C needs, each a separate drawing (latched, never bent):
+   wall_sit (three-quarter front-left 35 and front-right 36, ball hands on knees, legs and shoes visible: he SITS on a wall top I give as y);
+   stand_look_up (YOU three-quarter BACK with cheek, eye and smile showing, 35; three-quarter front-left 36); lean (YOU, eyes closed, head on
+   his arm, 36 swap at 3463); walk (protector, 37) and walk_hold_sleeve (YOU's ball hand on his sleeve, 37); umbrella_hold (he holds a dark
+   umbrella over both, 38, 40) and under_umbrella / tuck (YOU closer, smiling up, 38 swap at 3638); a chest-up YOU under an umbrella rim
+   (39); a high view (pitch about -35) of the pair under the umbrella (40); YOU chest-up at a window looking up-right (41) and at a desk
+   looking up (42); plain small figures standing on steps looking up (43, about 8, heads ~18-24 px radius, faces must read at 270x480).
+   Hooks: eyes (open | closed | happy), look (x, y), mouth (smile | soft), pitch. Legs: chest-up or a visible hem with legs (friends rule).
+2. **lizard_shadow(p, shape, ...)** as a FLAT silhouette I can place, scale and clip to a wall: 'wall' (head, long neck, sprawled front
+   leg, a curve of tail: 36), 'tail' (tail only, sliding: 39), 'ground' + 'ground_lower' (a long shadow on pavement, head lowered over her
+   shadow's head, no jaws: 40), 'head_neck' (41 curtain), 'head_shoulders' soft (42 frosted glass), 'climb' (stretched up six columns: 43).
+   Returning an alpha mask (or a path) at a given anchor and height is enough; I colour, blur and clip it.
+3. **RiverWorld site 'new'** cams and light states for my shots: NEW_ARRIVE + SCAN (morning), STILL_LOW (dusk), ROOST_FOOT (late_dusk),
+   MOON_GUARD + GATE + REFLECT (night), NR_CAM (night with new_pile 1; bluehour with new_pile 2), REEDS_RUN + CHIN_TUCK (bluehour).
+   If any of these is simpler as a C-painted plate, tell me and I will paint it in cast_C.py from your palette and your new rock.
+4. **Lizard drawings:** rock_sit public front (33) and low against the moon (46); scan: head yaw steps (4 to the left, 4 back to the right,
+   34); rock_lie public three-quarter front-right with a blink lid (44) and seen from high (45); eyes half / eyes slide (50, NR_CAM);
+   close head-and-chest at the rock foot + chin_up over the hen (52). Garland fresh2 from 44, dead in 33-34. belly 2 in 33-34, 1 from 44.
+5. **Hens:** the speckled grey new hen (white crest): peck, admire_fluff (33), ots_look_up three-quarter back with cheek and eye (34),
+   startle and run_right (51), tucked_under_chin eyes closed (52), gate_peek (48); a red-brown hen drinking in profile (49) and one tucked
+   against his tail asleep (45); the new flock pecking, ring roosting, asleep heap, behind asleep, on its log facing the river.
+6. **gate(p, x, y, s, t)** latched drawings ajar / swinging / shut with the latch dropped (48).
+Until CAST_READY, C plans and paints only its own places; nothing of C's renders with the cast.

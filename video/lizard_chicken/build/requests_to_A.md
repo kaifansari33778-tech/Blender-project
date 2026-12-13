@@ -24,3 +24,6 @@ your hooks if you tell me the kwarg; please say in CHANGES which of these exist 
 - **frog:** pad_sit, eyes_round, sink half, sink eyes-only (15), big: about 220 px wide at 1080.
 - **rock:** front with letters fresh / washed and daisies fresh / brown (6, 9, 26); back pile 6, 7, 9, 11 (22-23).
 - **a single falling feather** drawing (speckled, 14) - or I draw it myself in cast_B if you prefer.
+
+## 2026-12-13 C - shots 33-52 needs
+See ../artist_requests.md, section "Requests to A" (C, 2026-12-13): person poses, lizard_shadow shapes as flat masks, site new cams + light states, lizard and hen drawings, gate states.
