@@ -1,5 +1,72 @@
 {
  "head_trim_s": 0.1140625,
- "pauses": [],
- "joins": []
+ "pauses": [
+  {
+   "raw_t": 19.975,
+   "kind": "sentence + BEAT after 'one chicken was missing.' (lead): the empty place in the flock",
+   "between": "missing. | Every",
+   "was": 0.665,
+   "now": 1.183
+  },
+  {
+   "raw_t": 43.655,
+   "kind": "sentence + BEAT after 'do you know where my friends went?' (lead): the question hangs, no answer",
+   "between": "went? | The",
+   "was": 0.8,
+   "now": 1.279
+  },
+  {
+   "raw_t": 47.529,
+   "kind": "sentence + short BEAT after 'He ate the last chicken.' (lead)",
+   "between": "chicken. | Then",
+   "was": 0.65,
+   "now": 1.011
+  },
+  {
+   "raw_t": 52.935,
+   "kind": "section + BREATH before 'Psychologists have a name for this.' (lead): story to lesson",
+   "between": "chicken. | Psychologists",
+   "was": 0.92,
+   "now": 1.178
+  },
+  {
+   "raw_t": 83.921,
+   "kind": "sentence + BEAT before 'Now you will.' (lead)",
+   "between": "rock. | Now",
+   "was": 0.62,
+   "now": 1.046
+  }
+ ],
+ "joins": [
+  {
+   "kind": "insert",
+   "raw_s": 20.205,
+   "len_s": 0.518,
+   "tight_s": 20.091
+  },
+  {
+   "kind": "insert",
+   "raw_s": 43.785,
+   "len_s": 0.479,
+   "tight_s": 44.189
+  },
+  {
+   "kind": "insert",
+   "raw_s": 47.755,
+   "len_s": 0.361,
+   "tight_s": 48.638
+  },
+  {
+   "kind": "insert",
+   "raw_s": 53.115,
+   "len_s": 0.258,
+   "tight_s": 54.359
+  },
+  {
+   "kind": "insert",
+   "raw_s": 84.145,
+   "len_s": 0.426,
+   "tight_s": 85.647
+  }
+ ]
 }

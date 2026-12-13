@@ -1,0 +1,187 @@
+{
+ "sections": [
+  [
+   "Hook: the rescue, the hero",
+   1,
+   2
+  ],
+  [
+   "The lizard on the rock",
+   3,
+   4
+  ],
+  [
+   "The disappearances",
+   5,
+   6
+  ],
+  [
+   "The rescues that buy trust",
+   7,
+   10
+  ],
+  [
+   "The last chicken",
+   11,
+   13
+  ],
+  [
+   "The lizard moves on",
+   14,
+   14
+  ],
+  [
+   "The name: betrayal blindness",
+   15,
+   17
+  ],
+  [
+   "Where it happens and how",
+   18,
+   21
+  ],
+  [
+   "We run to them; the rock",
+   22,
+   24
+  ],
+  [
+   "Call to action (end card)",
+   25,
+   25
+  ]
+ ],
+ "asked": [
+  [
+   "hero (called him their hero)",
+   [
+    31
+   ]
+  ],
+  [
+   "missing (one chicken was missing)",
+   [
+    55
+   ]
+  ],
+  [
+   "another wet chicken",
+   [
+    85,
+    86,
+    87
+   ]
+  ],
+  [
+   "Another rescue",
+   [
+    88,
+    89
+   ]
+  ],
+  [
+   "Another reason",
+   [
+    90,
+    91
+   ]
+  ],
+  [
+   "ate (He ate the last chicken)",
+   [
+    126
+   ]
+  ],
+  [
+   "Betrayal blindness",
+   [
+    150,
+    151
+   ]
+  ],
+  [
+   "homes",
+   [
+    174
+   ]
+  ],
+  [
+   "offices",
+   [
+    176
+   ]
+  ],
+  [
+   "countries",
+   [
+    180
+   ]
+  ],
+  [
+   "safety",
+   [
+    200
+   ]
+  ],
+  [
+   "freedom",
+   [
+    202
+   ]
+  ],
+  [
+   "self-worth",
+   [
+    204
+   ]
+  ],
+  [
+   "rock (sitting on a rock beside them)",
+   [
+    41
+   ]
+  ],
+  [
+   "rock (sitting on the rock)",
+   [
+    227
+   ]
+  ]
+ ],
+ "red_why": {
+  "31": "HERO: the chickens' word for him, the irony the whole story turns on; back it with a cool river or dusk sky, not the warm sunlit bank",
+  "55": "MISSING: the turn, the first loss; night or dawn-blue empty space in the flock",
+  "150": "BETRAYAL (with BLINDNESS, BIG lines): the name of the idea; dark field (a dark title card or night)",
+  "151": "see BETRAYAL",
+  "194": "PROTECTING: the lie the abuser sells; cool or shadowed field (the lizard's dark silhouette, night river)",
+  "227": "ROCK: the closing callback to the lizard's rock; night rock and blue river behind, never a warm sunset"
+ },
+ "pace_note": "Target 170 to 200: the read is a little slow; no speed change (lesson 4), no pause shortened; the five room-tone beats slow it slightly more (the lead asked for about 88-93 s).",
+ "gap_note": "Over 0.9 s only the lead's beats: after 'one chicken was missing.' (1.10 s), after 'where my friends went?' (1.20 s), after 'He ate the last chicken.' (0.95 s), before 'Psychologists' (1.10 s) and before 'Now you will.' (1.00 s); each needs a held picture.",
+ "caption_note": "Every caption word is one spoken word. Counts in digits (caption rule 7): 1 CHICKEN twice (By morning, one chicken / until only one chicken); 'one' as a pronoun stays a word (TOOK ONE, NO ONE, THE ONE HURTING US); HUNDREDS stays a word. Groups are 2-3 words, with 4 only where a preposition or article would be split from its noun (OUT OF THE RIVER, IN FRONT OF THEM, TO KEEP US SAFE, THE ONE HURTING US, THEY ONLY NEED YOU, TO THEM FOR HELP, AT WHO WAS SITTING, DO YOU KNOW WHERE, and the two-line phrases WHILE HUNDREDS / OF CHICKENS, WITH ANOTHER / WET CHICKEN, EVEN IN / WHOLE COUNTRIES). WATCHED and WHENEVER stand alone: OF CHICKENS WATCHED measures 818 px and WHENEVER THE CHICKENS 899 px, over the 800 limit, and are never shrunk. BETRAYAL BLINDNESS is one red term on two enlarged lines (one line at 1.5x would be 1107 px). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.",
+ "voice": [
+  "- Voice **v2 is locked** (work/voice_version.txt). The user's file narration_raw.mp3 is untouched (88.451 s); decoded once to work/voice_48k.wav (48 kHz mono). work/narration_v1.wav is the same voice with no inserts (88.633 s); every word time was made on v1 and carried to v2 through the exact insert table (work/v1to2.py: 0 samples lag at the test points outside the inserts).",
+  "- Raw recording: mono 44.1 kHz mp3 128 kbps, -15.2 LUFS (as two-channel), true peak -0.6 dBTP, loudness range 3.7 LU; pause floor -80 to -100 dB: no noise reduction. No click at the end.",
+  "- Chain (work/clean_chain.txt, work/loud.py): high-pass 80 Hz (24 dB/oct), light de-ess, 2:1 compressor from -22 dB, +5.5 dB, limiter -3 dB -> clean.wav; head trim 114 ms; five room-tone inserts (work/tighten.py, work/inserts.json) -> tight.wav; slow levelling (dynaudnorm 200 ms frames, 5-frame window, max gain x8) and a slow 4:1 compressor from -26 dB (attack 300 ms, release 2 s), both to keep the loudness range under 3 LU with the long beats (the friends setting gave 3.1 LU here); +11.5 dB, limiter -3.4 dB; two-channel; two-pass loudnorm -14 / -1.5, second pass **linear**. No speed change. Cross-correlation tight.wav vs narration.wav: 0 samples lag at five points.",
+  "- Measured on narration.wav (stereo 48 kHz 24-bit): **-13.9 LUFS integrated, true peak -2.3 dBTP, loudness range 2.9 LU** (ffmpeg ebur128; loudnorm reads -13.94 / -3.17 / 2.80). Room tone in the beats -71 to -79 dB after the levelling (higher than friends' -91 dB: the stronger levelling lifts it).",
+  "- No pause was shortened and nothing was cut. Each join is a 10 ms crossfade into a repeated 60 ms of room tone from the quietest point of that same pause (-95 to -103 dB before the gain), at least 60 ms before the next sound. Targets are WORD gaps (word end to next word start, lesson 34), measured on v1; the gap table shows them after the word ends were re-measured on v2. No picture pauses were needed: the shortest stretches the lead's lists imply (homes / offices / countries, safety / freedom / self-worth, the three 'Another' lines) are all 0.8 s or longer as recorded.",
+  "- The Memer's meme_plan.md section 9 asks for nine pauses. Taken as the lead's beats, at the lead's lengths: P7 (after the kill, 0.94 s), P8 (before 'Psychologists', 1.10 s; the Memer asked 1.20) and P9 (before 'Now', 1.00 s; the Memer asked 0.90). **Not taken**, because the lead asked for room only at dramatic beats: P1 'watched.' (now 0.55 s word gap, asked 0.82), P2 'said.' (0.82, asked 0.90), P3 'him.' before 'Whenever' (0.68, asked 0.90), P4 'chicken.' before 'Another rescue' (0.44, asked 0.80), P5 'rescue.' (0.35, asked 0.82), P6 'him.' before 'He did this' (0.68, asked 0.80). No shot those lines carry is under 0.8 s as recorded (the three rescues run 1.58, 1.33 and 2.08 s from each 'another' to the next line). All six together would add 1.53 s (total 92.2 s): if the lead wants them, they are one line each in work/inserts.json and the times carry through work/v1to2.py."
+ ],
+ "method": [
+  "- Text = the approved script (25 sentences, 237 words). Both small.en transcripts of v1 (with and without a prompt) match it word for word except 'self -worth' (split) and an extra 'Well,' at the end of 'Now you will.' (probability 0.06, inside the tail of 'will'); the clips either side of that pause read 'Now you will. || Follow UNLEARN' with no 'Well': it is not spoken and is not in the word list.",
+  "- All 39 pauses of 0.17 s or more were named by transcribing the clip on each side (work/edges.py, lesson 31; work/named_pauses.txt); all agree with the script.",
+  "- Chunked forced alignment (small.en, find_alignment) between the 39 named pauses (work/chunks_auto.py, work/fa.py); chunk-first words at the end of the silent run.",
+  "- Front-cut test on every word 2-237 (work/frontstep.py, step_a.json); back-cut test (work/backcut.py, step_b.json); closure scan (work/closures.py), quiet-run scan (work/quietscan.py), start-in-quiet scan (work/scan.py). On this voice the aligner again put words on the previous word's tail across short pauses and closures, 100-390 ms early ('That night, | they', 'us, | they', 'Then | they take', 'homes, | in offices', 'freedom, [breath] | your self-worth', 'chickens | called', 'last | chicken', 'drowning | chicken'). 53 starts were set by hand on zoomed spectrograms (work/specs/z_*.png; the list with reasons is in work/mkmanual.py).",
+  "- Times carried v1 -> v2 by the insert table; word ends re-measured on v2 (fix_ends.py, end_trim.py).",
+  "- Frame = floor((start - 0.008 s) x 60): never late, up to 1 frame early.",
+  "- Vowel frames: the first voiced 10 ms within 8 dB of the word's peak; for words stressed after the first syllable the stressed vowel was read on the spectrogram (a-NOTH-er x3, be-TRAY-al, pro-TECT-ing, un-LEARN; work/build.py HANDV) or taken as the loudest voiced syllable (self-WORTH). 'hero' and 'rock' open on a breathy h / an r with no clear vowel edge: their vowel frame is the word frame (hero's breathy vowel is about 1 frame later)."
+ ],
+ "listen": [
+  "- The five inserted pauses (join table): 1.10 s after 'one chicken was missing.', 1.20 s after 'do you know where my friends went?', 0.95 s after 'He ate the last chicken.', 1.10 s before 'Psychologists', 1.00 s before 'Now you will.'. Each is room tone: natural, or a hole?",
+  "- Any click or thump at the five joins (10 ms crossfades).",
+  "- The levelling is stronger than on friends (dynaudnorm max gain x8, 4:1 compressor from -26 dB) to hold the loudness range at 2.9 LU: any pumping, breathing of the room noise, or the room noise rising in the beats (measured -71 to -79 dB there)?",
+  "- The breath before 'your self-worth' (74.9-75.1 s in v1) and before 'he crawled' and 'we often': too loud after the gain?",
+  "- Sibilance on 'safely', 'sitting', 'missing', 'Psychologists', 'safe', 'safety', 'self-worth', 'stories' after the de-esser and two compressors: harsh or lisping?",
+  "- The end of 'Now you will.': the recogniser heard a faint extra 'Well' in the tail of 'will' (probability 0.06). Confirm nothing extra is audible before 'Follow'."
+ ]
+}

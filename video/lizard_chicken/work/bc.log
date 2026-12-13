@@ -1,0 +1,291 @@
+2 lizard +0.000 | you | pass
+3 pulled +0.000 | you | pass
+4 a +0.000 | you | pass
+5 drowning +0.000 | you | pass
+6 chicken +0.000 | lizard pulled a drown | pass
+7 out +0.000 | Hold a drowning chicken. | pass
+8 of +0.000 | Drowning chicken out | pass
+9 the +0.000 | Browning chicken out of | pass
+10 river +0.000 | Browning chicken out of the... | pass
+11 while +0.000 | you | pass
+12 hundreds +0.000 | Well. | pass
+13 of +0.000 | while hundreds | pass
+14 chickens +0.000 | While hundreds of | pass
+15 watched. +0.000 | Hundreds of chickens. | pass
+16 He +0.000 | you | pass
+17 set +0.000 | He | pass
+18 it +0.000 | He said | pass
+19 down +0.000 | He said it. | pass
+20 safely +0.000 | He set it down | pass
+21 in +0.000 | He set it down safely. | pass
+22 front +0.000 | Set it down safely and... | pass
+23 of +0.000 | Sit down safely in front. | pass
+24 them, +0.000 | Down safely in front of... | pass
+25 and +0.000 |  | LATE?
+25 and -0.020 | you | pass
+26 the +0.000 | and the | LATE?
+26 the -0.020 | and | pass
+27 chickens +0.000 | and the... | pass
+28 called +0.000 | and the chickens | pass
+29 him +0.000 | and the chickens called | pass
+30 their +0.000 | The chickens called him | pass
+31 hero. +0.000 | chickens called him their | pass
+32 That +0.000 |  | LATE?
+32 That -0.020 | you | pass
+33 night, +0.000 | That | pass
+34 they +0.000 | That night. | pass
+35 saw +0.000 | That night, they... | pass
+36 the +0.000 | That night, they saw | pass
+37 lizard +0.000 | At night, they saw the | pass
+38 sitting +0.000 | night, they saw the lizard | pass
+39 on +0.000 | They saw the lizard sitting | pass
+40 a +0.000 | saw the lizards sitting on | pass
+41 rock +0.000 | all the lizards sitting on a | pass
+42 beside +0.000 | It's sitting on a rock | pass
+43 them. +0.000 | sitting on a rock beside | pass
+44 He's +0.000 |  | LATE?
+44 He's -0.020 | you | pass
+45 watching +0.000 | His. | pass
+46 over +0.000 | He's watching. | pass
+47 us, +0.000 | He's watching over | pass
+48 they +0.000 | watching over us. | pass
+49 said. +0.000 | Watching over us. | pass
+50 By +0.000 | you | pass
+51 morning, +0.000 | Bye. | pass
+52 one +0.000 |  | LATE?
+52 one -0.020 |  | LATE?
+52 one -0.040 | you | pass
+53 chicken +0.000 | 1. | pass
+54 was +0.000 | one chicken | pass
+55 missing. +0.000 | One chicken was | pass
+56 Every +0.000 | you | pass
+57 night, +0.000 | Every... | pass
+58 the +0.000 | you | pass
+59 lizard +0.000 | the | pass
+60 took +0.000 | The Lizard. | pass
+61 one, +0.000 | The lizard took... | pass
+62 and +0.000 |  | LATE?
+62 and -0.020 | you | pass
+63 no +0.000 | and | pass
+64 one +0.000 | and no | pass
+65 blamed +0.000 | and no one | pass
+66 him. +0.000 | and no one blamed him. | LATE?
+66 him. -0.020 | and no one blamed him. | LATE?
+66 him. -0.040 | And no one blamed him. | LATE?
+66 him. -0.060 | and no one blamed him. | LATE?
+67 Whenever +0.000 |  | LATE?
+67 Whenever -0.020 | you | pass
+68 the +0.000 | whenever | pass
+69 chickens +0.000 | Whenever the... | pass
+70 started +0.000 | whenever the chicken | pass
+71 asking +0.000 | Whenever the chicken started | pass
+72 where +0.000 | Before the chickens started asking | pass
+73 their +0.000 | Dickens started asking where | pass
+74 friends +0.000 | and started asking where their | pass
+75 had +0.000 | asking where their friends are. | pass
+76 gone, +0.000 | asking where their friends had gone. | LATE?
+76 gone, -0.020 | asking where their friends had gone. | LATE?
+76 gone, -0.040 | asking where their friends are. | pass
+77 the +0.000 |  | LATE?
+77 the -0.020 | you | pass
+78 lizard +0.000 | The | pass
+79 came +0.000 | The lizard | pass
+80 back +0.000 | The lizard came | pass
+81 from +0.000 | The lizard came back | pass
+82 the +0.000 | The lizard came back from | pass
+83 river +0.000 | The lizard came back from the | pass
+84 with +0.000 | Dirt came back from the river. | pass
+85 another +0.000 | came back from the river with | pass
+86 wet +0.000 | from the river with another | pass
+87 chicken. +0.000 | River with another wet | pass
+88 Another +0.000 |  | LATE?
+88 Another -0.020 |  | LATE?
+88 Another -0.040 | you | pass
+89 rescue. +0.000 | Another | pass
+90 Another +0.000 | you | pass
+91 reason +0.000 | another | pass
+92 to +0.000 | Another reason... | pass
+93 trust +0.000 | Another reason to... | pass
+94 him. +0.000 | Another reason to trust. | pass
+95 He +0.000 |  | LATE?
+95 He -0.020 | you | pass
+96 did +0.000 | He | pass
+97 this, +0.000 | He did. | pass
+98 night +0.000 | you | pass
+99 after +0.000 | Night. | pass
+100 night, +0.000 | Night after... | pass
+101 until +0.000 |  | LATE?
+101 until -0.020 | you | pass
+102 only +0.000 | Until next time. | pass
+103 one +0.000 | until only | pass
+104 chicken +0.000 | until only one | pass
+105 was +0.000 | Only one chicken | pass
+106 left. +0.000 | Only one chicken was | pass
+107 The +0.000 | you | pass
+108 last +0.000 | the | pass
+109 chicken +0.000 | The last | pass
+110 looked +0.000 | The last chicken | pass
+111 up +0.000 | The last chicken looked | pass
+112 and +0.000 | The last chicken looked up and | LATE?
+112 and -0.020 | The last chicken looked up | pass
+113 asked, +0.000 | Last chicken looked up and | pass
+114 do +0.000 | you | pass
+115 you +0.000 | Do you | LATE?
+115 you -0.020 | Do you | LATE?
+115 you -0.040 | Do you? | LATE?
+115 you -0.060 |  | LATE?
+116 know +0.000 | Do you know | LATE?
+116 know -0.020 | Do you know | LATE?
+116 know -0.040 | Do you know | LATE?
+116 know -0.060 | Do you? | pass
+117 where +0.000 | Do you know | pass
+118 my +0.000 | Do you know where | pass
+119 friends +0.000 | Do you know where my | pass
+120 went? +0.000 | Do you know where my friends | pass
+121 The +0.000 |  | LATE?
+121 The -0.020 | you | pass
+122 lizard +0.000 | the | pass
+123 didn't +0.000 | The Lizard. | pass
+124 answer. +0.000 | The lizard didn't | pass
+125 He +0.000 |  | LATE?
+125 He -0.020 | you | pass
+126 ate +0.000 | He- | pass
+127 the +0.000 | He ate. | pass
+128 last +0.000 | He ate the | pass
+129 chicken. +0.000 | He ate the last | pass
+130 Then +0.000 | you | pass
+131 he +0.000 | Then... | pass
+132 crawled +0.000 | Then he... | pass
+133 off +0.000 | Then, he crawled | pass
+134 through +0.000 | Then he crawled off. | pass
+135 the +0.000 | he crawled off through | pass
+136 forest +0.000 | He crawled off through the | pass
+137 and +0.000 |  | LATE?
+137 and -0.020 | you | pass
+138 waited +0.000 | and | pass
+139 for +0.000 |  | LATE?
+139 for -0.020 | you | pass
+140 the +0.000 | For now, thanks for watching! | pass
+141 next +0.000 | for the | pass
+142 drowning +0.000 | for the next video. | pass
+143 chicken. +0.000 | for the next Drowning. | pass
+144 Psychologists +0.000 |  | LATE?
+144 Psychologists -0.020 | you | pass
+145 have +0.000 | Psychologist | pass
+146 a +0.000 | Psychologists have | pass
+147 name +0.000 | Psychologists have... | pass
+148 for +0.000 | Psychologists have a name | pass
+149 this. +0.000 | colleges have a name for | pass
+150 Betrayal +0.000 | you | pass
+151 blindness. +0.000 | Betrayal | pass
+152 When +0.000 | you | pass
+153 we +0.000 |  | LATE?
+153 we -0.020 |  | LATE?
+153 we -0.040 |  | LATE?
+153 we -0.060 |  | LATE?
+154 depend +0.000 | When we... | pass
+155 on +0.000 | When we depend | pass
+156 someone +0.000 | When we depend on | pass
+157 to +0.000 | When we depend on someone... | pass
+158 keep +0.000 | We depend on someone to... | pass
+159 us +0.000 | depend on someone to keep | pass
+160 safe, +0.000 | hand on someone to keep us | pass
+161 we +0.000 | you | pass
+162 often +0.000 | We are... | pass
+163 can't +0.000 | We often | pass
+164 see +0.000 | We often can't... | pass
+165 that +0.000 | We often can't see | pass
+166 they're +0.000 | I often can't see that | pass
+167 the +0.000 | You can't see that there's | LATE?
+167 the -0.020 | You can't see that there's | LATE?
+167 the -0.040 | can't see that there | LATE?
+167 the -0.060 | can't see that they're | pass
+168 one +0.000 | can't see that they're the | pass
+169 hurting +0.000 | See that they're the one | pass
+170 us. +0.000 | that they're the one hurting. | pass
+171 It +0.000 |  | LATE?
+171 It -0.020 | you | pass
+172 happens +0.000 | It happened. | LATE?
+172 happens -0.020 |  | LATE?
+172 happens -0.040 |  | LATE?
+172 happens -0.060 |  | LATE?
+173 in +0.000 | It happens. | pass
+174 homes, +0.000 | It happens in | pass
+175 in +0.000 | Happens in homes? | pass
+176 offices, +0.000 | in homes, in | pass
+177 even +0.000 |  | LATE?
+177 even -0.020 | you | pass
+178 in +0.000 | Even | pass
+179 whole +0.000 | Even in- | pass
+180 countries. +0.000 | even in whole | pass
+181 They +0.000 | you | pass
+182 don't +0.000 |  | LATE?
+182 don't -0.020 |  | LATE?
+182 don't -0.040 |  | LATE?
+182 don't -0.060 |  | LATE?
+183 need +0.000 | They don't... | pass
+184 to +0.000 | They don't need- | pass
+185 fight +0.000 | They don't need to | pass
+186 you. +0.000 | They don't need to fight. | pass
+187 They +0.000 | you | pass
+188 only +0.000 | they | pass
+189 need +0.000 | They only | pass
+190 you +0.000 | They only need | pass
+191 to +0.000 | They only need you to | LATE?
+191 to -0.020 | They only need you | pass
+192 believe +0.000 | They only need you to... | pass
+193 they're +0.000 | I only need you to believe. | pass
+194 protecting +0.000 | Need you to believe they're | pass
+195 you. +0.000 | to believe they're protect... | pass
+196 Then +0.000 | you | pass
+197 they +0.000 | Then? | pass
+198 take +0.000 | Then they... | pass
+199 your +0.000 | Then they take | pass
+200 safety, +0.000 | Then, they take your s***. | LATE?
+200 safety, -0.020 | Then, they take your… | pass
+201 your +0.000 | you | LATE?
+201 your -0.020 | you | LATE?
+201 your -0.040 | you | LATE?
+201 your -0.060 | you | LATE?
+202 freedom, +0.000 | You're f***ing... | pass
+203 your +0.000 | Your freedom. | pass
+204 self-worth, +0.000 | Your freedom. | pass
+205 and +0.000 |  | LATE?
+205 and -0.020 | you | pass
+206 nobody +0.000 | and | pass
+207 looks +0.000 | and nobody | pass
+208 at +0.000 | and nobody looks at him. | pass
+209 them. +0.000 | and nobody looks at them. | LATE?
+209 them. -0.020 | and nobody looks at them. | LATE?
+209 them. -0.040 | and nobody looks at them. | LATE?
+209 them. -0.060 | and nobody looks at them. | LATE?
+210 We +0.000 | you | pass
+211 even +0.000 | We | pass
+212 run +0.000 | We even | pass
+213 to +0.000 | We even run | pass
+214 them +0.000 | We even run to the... | LATE?
+214 them -0.020 | We even run to | pass
+215 for +0.000 | We even run to them. | pass
+216 help. +0.000 | We even run to them for | pass
+217 The +0.000 |  | LATE?
+217 The -0.020 | you | pass
+218 chickens +0.000 | Did you | pass
+219 never +0.000 | the chicken | pass
+220 looked +0.000 | the chickens never | pass
+221 at +0.000 | Chickens never looked. | pass
+222 who +0.000 | chickens never looked at | pass
+223 was +0.000 | has never looked at who. | pass
+224 sitting +0.000 | never looked at who was | pass
+225 on +0.000 | I never looked at who was sitting | pass
+226 the +0.000 | looked at who was sitting on | pass
+227 rock. +0.000 | Did who was sitting on the | pass
+228 Now +0.000 | you | pass
+229 you +0.000 | Now | pass
+230 will. +0.000 | Now you | pass
+231 Follow +0.000 | you | pass
+232 UNLEARN +0.000 | Follow | pass
+233 for +0.000 | Follow UNLEARN | pass
+234 more +0.000 | Follow UNLEARN. | pass
+235 stories +0.000 | will unlearn for more. | pass
+236 like +0.000 | Learn for more stories | pass
+237 this. +0.000 | for more stories like | pass

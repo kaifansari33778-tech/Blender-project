@@ -1,4 +1,4 @@
-# friends (adapted from old_mountain): words.json, words.txt, captions.json, timing.md from final_words_snap.json (locked narration.wav)
+# lizard_chicken (from friends): words.json, words.txt, captions.json, timing.md from final_words_snap.json (locked narration.wav)
 import json, re, math, subprocess, os, numpy as np, aio
 from PIL import ImageFont
 FPS=60; OUT=".."; VER=open("voice_version.txt").read().strip()
@@ -8,18 +8,25 @@ STRESS=set(json.load(open("stress_other.json")))|set(MAIN.values())
 P=json.load(open("prom.json"))
 W=json.load(open("final_words_snap.json"))
 dur=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0","../narration.wav"],capture_output=True,text=True).stdout)
-TOTAL=math.ceil(round(dur*FPS,3)); RAW=83.722
+TOTAL=math.ceil(round(dur*FPS,3)); RAW=88.451
 fr=lambda t: max(0,int(math.floor((t-0.008)*FPS+1e-9)))     # 8 ms early bias: never late
-norm=lambda w: {'2':'two','3':'three','10':'ten','7':'seven','4':'four'}.get(re.sub(r"[^a-z0-9]","",w.lower()),re.sub(r"[^a-z0-9]","",w.lower()))
+norm=lambda w: {'1':'one'}.get(re.sub(r"[^a-z0-9]","",w.lower()),re.sub(r"[^a-z0-9]","",w.lower()))
 for w in W: w["f0"]=fr(w["t0"]); w["f1"]=max(w["f0"]+1,int(math.floor(w["t1"]*FPS)))
 # stressed vowel: first 10 ms window inside the stressed word that is voiced (energy over 4 kHz under 20%) and within 8 dB of the word's peak
 x,sr=aio.read("../narration.wav")
+HANDV={150:57.346,194:72.776,232:88.202,85:29.698,88:31.296,90:32.638}   # stressed vowel read on the spectrogram (v1 29.18, 30.78, 32.12 "noth" of another, v1 55.73 'tray', 71.16 'tec', 86.16 'learn', + insert offsets)
+LATE_STRESS={85,88,90,150,194,204,232,144,154,192,42,101}   # a-NOTH-er, be-TRAY-al, pro-TECT-ing, self-WORTH, un-LEARN, psy-CHOL-, de-PEND, be-LIEVE, be-SIDE, un-TIL
 def vowel(w):
     best=None; rows=[]
     for t in np.arange(w["t0"],w["t1"]-0.01,0.005):
         s=x[int(t*sr):int((t+0.01)*sr)]; S=np.abs(np.fft.rfft(s*np.hanning(len(s))))**2; f=np.fft.rfftfreq(len(s),1/sr)
         rows.append((t,10*np.log10(np.mean(s**2)+1e-20),S[f>4000].sum()/(S.sum()+1e-20)))
     pk=max(r[1] for r in rows)
+    if w["i"] in HANDV: return HANDV[w["i"]]
+    if w["i"] in LATE_STRESS:   # stress not on the first syllable: the loudest voiced window, walked back to the onset of its syllable
+        v=[r for r in rows if r[2]<0.2]; k=max(range(len(v)),key=lambda j:v[j][1]); t=v[k][0]; idx=[r[0] for r in rows].index(t)
+        while idx>0 and rows[idx-1][2]<0.2 and rows[idx-1][1]>v[k][1]-6: idx-=1
+        return round(rows[idx][0],3)
     for t,l,h in rows:
         if h<0.2 and l>pk-8: return round(t,3)
     return w["t0"]
@@ -63,7 +70,7 @@ NS=max(w["s"] for w in W); cta=[w for w in W if w["s"]==NS]; caps["end_card_from
 json.dump(caps,open(f"{OUT}/captions.json","w"),indent=1)
 json.dump([{"i":w["i"],"w":w["w"],"t0":w["t0"],"t1":w["t1"],"f0":w["f0"],"f1":w["f1"],"sentence":w["s"],"cap":w["cap"],"phrase":w["phrase"],"timing":w["src"],"check":w["i"] in UNSURE,"stress":w["i"] in STRESS} for w in W],open(f"{OUT}/words.json","w"),indent=0)
 with open(f"{OUT}/words.txt","w",encoding="utf8") as f:
-    f.write(f"Friends narration.wav ({VER})  |  {len(W)} words  |  {dur:.3f} s  |  {TOTAL} frames at 60 fps\n")
+    f.write(f"Lizard and chicken narration.wav ({VER})  |  {len(W)} words  |  {dur:.3f} s  |  {TOTAL} frames at 60 fps\n")
     f.write("no.  sent  frame   start    end     word            caption        how timed\n")
     for w in W:
         fl=" CHECK IN ROUGH REEL" if w["i"] in UNSURE else ""
@@ -75,15 +82,15 @@ lines=open("script.txt",encoding="utf8").read().strip().split("\n")
 pe=json.load(open("pause_edits.json")); NOTES=json.load(open("notes.json"))
 md=[]; A=md.append
 story=[w for w in W if w["s"]<NS]
-A(f"# Friends: timing sheet (voice {VER}, locked)\n")
+A(f"# Lizard and chicken: timing sheet (voice {VER}, locked)\n")
 A("Made by the Editor from `narration.wav`. All times are on the prepared file, not on the raw recording. Frames are at 60 fps; frame = floor((start - 0.008 s) x 60), so a word never shows late.\n")
 A("**I cannot hear.** Everything here is measured. See the last section for what the user must listen for.\n")
 A("## Totals\n")
 A(f"- Length: **{dur:.3f} s = {TOTAL} frames** (0..{TOTAL-1}). Raw recording {RAW:.3f} s. The file ends {dur-W[-1]['t1']:.2f} s after the last word.")
 A(f"- Words: {len(W)} ({len(story)} story and lesson + {len(cta)} call to action). Sentences: {NS}.")
-A(f"- Pace: **{len(W)/dur*60:.0f} words a minute** over the whole file (raw recording {len(W)/RAW*60:.0f}). Target 170 to 200: the read is calm and a little slow; no speed change (lesson 4), no pause shortened; the room-tone beats slow it slightly more (the lead asked for about 84-90 s).")
+A(f"- Pace: **{len(W)/dur*60:.0f} words a minute** over the whole file (raw recording {len(W)/RAW*60:.0f}). "+NOTES["pace_note"]+"")
 A(f"- First word starts at {W[0]['t0']:.3f} s (frame {W[0]['f0']}).")
-A(f"- Story and lesson end (\"...Tell me in the comments.\"): {story[-1]['t1']:.3f} s, frame {int(story[-1]['t1']*60)}.")
+A(f"- Story and lesson end (\"...Now you will.\"): {story[-1]['t1']:.3f} s, frame {int(story[-1]['t1']*60)}.")
 
 A(f"- **END CARD: frame {cta[0]['f0']}** = the spoken \"Follow\" (word {cta[0]['i']}, starts {cta[0]['t0']:.3f} s). The Unlearn end card owns every frame from {cta[0]['f0']} (0 to 2 frames later allowed) to the last frame {TOTAL-1}. \"Follow UNLEARN for more stories like this.\" ends {cta[-1]['t1']:.3f} s (frame {int(cta[-1]['t1']*60)}); tail {dur-cta[-1]['t1']:.2f} s.\n")
 A("## Sections\n")
