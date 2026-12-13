@@ -19,6 +19,10 @@ CHANGES (newest last; after CAST_READY additions only, each logged here):
   Artist A 2026-12-13  DELIVERED (CAST_READY = RIVER_READY = SETS_READY = True). The cast below is real; StreetWorld stays C's (cast_C.py).
                        FROZEN LENSES (others render them): RESCUE_LOW (2, 19-21; the rescue drawing = RESCUE_POSE below), R_CAM (B: 22-23),
                        NR_CAM (C: 47, 50). Their eye/target/f in RiverWorld.CAMS and their designed back row (DESIGN) never change.
+  Artist A 2026-12-13  CORRECTION (C's request, person() only; changes person() output, nothing else): the bean's hard core
+                       (core .1 on a near-flat dome) left a dark brown blot at the bean's lower corner and on the sleeves, read as a
+                       stain. person() now forms the bean with no hard core (grad .8, R = 2.2 r: a soft roll-off) and calls arm() with
+                       the new arg sleeve_core=None. arm(..., sleeve_core=.12) is a pure addition: default output unchanged.
 API TO BUILD (A; names fixed by ../shotlist_full.json + ../artist_requests.md; every continuity state ONLY through these arguments):
   lizard(p, x, y, s, yaw, pitch, L, rd, pose='sit', face='public', belly=0, tongue=0, garland='none', wet=0.0, jaw=0.0,
          holds=None, **hooks) -> anchors (head (x, y, r), eyes, snout tip, jaw hinge, chest, forefeet, tail tip, mask)
@@ -584,7 +588,7 @@ def bean(pl, cx, top, w, h, yaw, col, light, rim=RIM, rim_dir=None, ink=12, bell
     return shp, dict(sh_l=pts_l[1], sh_r=pts_r[1], hip_l=pts_l[-1], hip_r=pts_r[-1], mid=(cx + w * math.sin(a) * depth, top + h * .5))
 
 def arm(pl, sh, hand, col, light, hr, rim=RIM, rim_dir=None, ink=12, w=None, bend=.18, roll=None, skin=SKIN, cuff=None,
-        sleeve_end=1.0, hand_col=None):
+        sleeve_end=1.0, hand_col=None, sleeve_core=.12):
     """the arm as ONE silhouette: sleeve tube from the shoulder, bending smoothly, and the ball hand.
     roll: fraction along the arm where a rolled sleeve ends (bare white forearm after it). hr: hand radius."""
     sh, hand = np.array(sh, float), np.array(hand, float)
@@ -611,7 +615,7 @@ def arm(pl, sh, hand, col, light, hr, rim=RIM, rim_dir=None, ink=12, w=None, ben
         form(pl, band, mix(col, "#ffffff", .1), light=light, shade=mix(col, "#140c18", .45), core=.12, rim=rim, rim_dir=rim_dir, rim_px=4, ink=ink * .8, R=w * .3)
     else:
         shp = D.path_union(sleeve, ball)
-        m = form(pl, sleeve, col, light=light, shade=mix(col, "#140c18", .5), core=.12, grad=.75, rim=rim, rim_dir=rim_dir, rim_px=6, ink=0, R=w)
+        m = form(pl, sleeve, col, light=light, shade=mix(col, "#140c18", .5), core=sleeve_core, grad=.75, rim=rim, rim_dir=rim_dir, rim_px=6, ink=0, R=w)
         form(pl, ball, hand_col or skin, light=light, shade=SKIN_SH, core=.2, grad=.7, rim=rim, rim_dir=rim_dir, rim_px=4, ink=0, R=hr)
         pl.ink(shp, ink)
         # sleeve mouth line where the hand comes out
@@ -2275,7 +2279,7 @@ def person(p, x, y, s, yaw=0.0, L=(-.4, -.5, .75), rd=(1, -.3), pose="walk", rol
         p.stroke([hip, ((hip[0] + ft[0]) / 2, (hip[1] + ft[1]) / 2), ft], r * .38, r * .32, legc, taper=(0, 0))
         p.flat(ellipse(ft[0] + r * .15, ft[1], r * .32, r * .17), "#1e1a1c")
     bshp, _ = bean(p, x, top, r * 1.15, body_h, yaw, col, L, rim=rim, rim_dir=rd, ink=ink)
-    form(p, bshp, col, light=L, shade=sh, core=.1, grad=.6, rim=rim, rim_dir=rd, rim_px=max(2, r * .08), ink=ink, R=r)
+    form(p, bshp, col, light=L, shade=sh, core=None, grad=.8, rim=rim, rim_dir=rd, rim_px=max(2, r * .08), ink=ink, R=r * 2.2)
     if role == "you":
         p.flat(ellipse(x, top + r * .1, r * .7, r * .28), PAL["you_collar"])
     if role == "protector":
@@ -2290,7 +2294,7 @@ def person(p, x, y, s, yaw=0.0, L=(-.4, -.5, .75), rd=(1, -.3), pose="walk", rol
         if umbrella and sx == 1: hnd = (x + r * 1.0, top + r * .2)
         elif pose == "hold_sleeve" and sx == (1 if yaw >= 0 else -1): hnd = (x + sx * r * 1.8, top + r * 1.4)
         else: hnd = (x + sx * r * 1.25, top + body_h * .62)
-        arm(p, shp, hnd, col, L, r * .36, rim=rim, rim_dir=rd, ink=ink)
+        arm(p, shp, hnd, col, L, r * .36, rim=rim, rim_dir=rd, ink=ink, sleeve_core=None)
         hands.append(hnd)
     if umbrella:
         hx_, hy_ = hands[1]
