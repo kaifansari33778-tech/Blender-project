@@ -479,8 +479,8 @@ S6_LIZ = (520.0, 520.0, 300.0)
 def _s6_shade(q):
     """the rock's cool shadow over the near mud, footprints and scratch marks in it (drawn), the band cool and dark"""
     yy = np.arange(H, dtype=np.float32)[:, None]
-    k = np.clip((yy - 1130) / 160.0, 0, 1)[..., None] * .62
-    q.rgb[:] = q.rgb * (1 - k) + q.rgb * k * C3("#5a6a9a") * .75
+    k = np.clip((yy - 985) / 90.0, 0, 1)[..., None] * .92
+    q.rgb[:] = q.rgb * (1 - k) + q.rgb * k * C3("#34487e") * .85
     g = np.random.default_rng(6)
     for i in range(40):
         x, y = g.uniform(40, 1040), g.uniform(1180, 1900)
@@ -525,7 +525,7 @@ def _s6_live(c, f, st):
         c.drawCircle(cx + dx, cy + dy, 8, p_y); c.drawCircle(cx + dx, cy + dy, 20, p_i)
 
 register(6, _s6_build, [("pre", dict(st="pre")), ("crown", dict(st="crown")), ("bliss", dict(st="bliss"))], pick=_s6_pick,
-         live=_s6_live, median=36.0, toe=(.07, .8, .03), drift=(0.0, -.15))
+         live=_s6_live, median=36.0, toe=(.07, .8, .03), drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.sun_streaks(img, occl, seed=6))
 
 
 # ============================================================================================================================
@@ -544,6 +544,17 @@ def log_tube(p, a, b, ra, rb, L, rd, seed=0, col="#5e4a36"):
     B.form(p, sh, col, light=L, shade="#241a14", core=.14, rim=LC.RIM, rim_dir=rd, rim_px=4, ink=7, R=ra)
     m = rast(sh)
     B.bark(p, m.full() if hasattr(m, "full") else None, (min(a[0], b[0]), min(a[1], b[1]) - ra, max(a[0], b[0]), max(a[1], b[1]) + ra), 70, "#2a1e16", seed=seed)
+    g = np.random.default_rng(seed + 700)
+    cm = np.zeros((H, W), np.float32); x0_, y0_, x1_, y1_ = m.box
+    fx0, fy0, fx1, fy1 = max(0, x0_), max(0, y0_), min(W, x1_), min(H, y1_)
+    if fx0 < fx1 and fy0 < fy1: cm[fy0:fy1, fx0:fx1] = m.a[fy0 - y0_:fy1 - y0_, fx0 - x0_:fx1 - x0_]
+    for k in range(46):   # (flat gate) bark grain drawn along the log: long thin strokes, light on the top half, dark below
+        v = g.uniform(-.85, .85); t0 = g.uniform(-.1, .9); t1 = min(1.0, t0 + g.uniform(.12, .4)); pp = []
+        for j in range(7):
+            t = t0 + (t1 - t0) * j / 6; x = a[0] + (b[0] - a[0]) * t; y = a[1] + (b[1] - a[1]) * t; r = ra + (rb - ra) * t
+            pp.append((x, y + v * r * .92 + math.sin(t * 19 + k) * r * .03))
+        p.stroke(pp, g.uniform(2.5, 6) * ra / 200, None, mix(col, "#e8d6b8", .45) if v < 0 else "#1c140e", alpha=g.uniform(.4, .75), clip=cm,
+                 taper=(.3, .3))
     B.form(p, ellipse(a[0], a[1], ra * .45, ra * .98), "#9a7a58", light=L, shade="#4a3626", core=.1, ink=6, R=ra)
     for k in range(3): p.ink(ellipse(a[0], a[1], ra * .12 * (k + 1), ra * .26 * (k + 1)), 2.5, "#5a4030")
     return pts
@@ -625,9 +636,11 @@ def _s11_build(st="wake"):
         hen_key(an)
     def eb(q):
         q.rgb *= np.array([.8, .88, 1.02], np.float32)[None, None, :]; night_ground(q, R, 11)
+        B.ripples(q, (0, 0, W, 330), 110, "#d4cce8", seed=11, ln=(90, 260), persp=False, alpha=(.4, .8))
+        B.ripples(q, (0, 0, W, 330), 70, "#5a5478", seed=111, ln=(90, 260), persp=False, alpha=(.3, .6))
     return scene(R, [(lg, {}, "log"), (hens, {}, "hens"), (fx, {}, "fx")], keep=[("hens", .4)], extra_back=eb)
 def _s11_pick(st, f): return "turn" if cur(st, "dot", f) == "turn_to_gap" else "wake"
-register(11, _s11_build, [("wake", dict(st="wake")), ("turn", dict(st="turn"))], pick=_s11_pick, median=40.0, deep=.045, drift=(0.0, -.2))
+register(11, _s11_build, [("wake", dict(st="wake")), ("turn", dict(st="turn"))], pick=_s11_pick, median=40.0, deep=.01, neutral=3.0, drift=(0.0, -.2))
 
 
 # ============================================================================================================================
@@ -825,7 +838,7 @@ def _s18_pick(st, f):
 register(18, _s18_build, [(("river" if i >= 3 else "rock") + "%d" % i, dict(st=("river" if i >= 3 else "rock"), burst=v)) for i, v in enumerate(S18_BURST)] +
          [("rock%d" % i, dict(st="rock", burst=v)) for i, v in enumerate(S18_BURST) if i >= 3] +
          [("river%d" % i, dict(st="river", burst=v)) for i, v in enumerate(S18_BURST) if i < 3],
-         pick=_s18_pick, median=40.0, drift=(0.0, -.15))
+         pick=_s18_pick, median=40.0, drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.ink_moon(B.sun_streaks(img, occl, seed=18, col=(.8, .8, .78)), planes["hens"].a, col=(.25, .24, .25), k=.55, axis=1))
 
 
 # ============================================================================================================================
@@ -844,13 +857,15 @@ def _r_build(night="n1", row="handful", pile=6, letters="faint"):
     liz = Plane()
     a = LC.lizard(liz, L=FILL_L, rd=rd, pose="rock_sit", face="public", garland="brown", belly=2, **PR); liz_key(a)
     tinted(liz, R["tint"])
-    lo = Plane(); yy = np.arange(H, dtype=np.float32)[:, None]
-    return scene(R, [(liz, {}, "liz")], keep=[("liz", .6)])
+    def eb(q):   # (flat gate) the near water under the lens' dark foot: drawn moonlit ripples and long reflection lines
+        B.ripples(q, (0, 1480, W, H), 150, "#7a8ac0", seed=22, ln=(80, 260), alpha=(.45, .85), w=(3, 7))
+        B.ripples(q, (0, 1480, W, H), 90, "#04060c", seed=221, ln=(80, 260))
+    return scene(R, [(liz, {}, "liz")], keep=[("liz", .6)], extra_back=eb)
 def _r_pick(st, f): return cur(st, "night", f)
 register(22, _r_build, [("n1", dict(night="n1", row="handful", pile=6)), ("n2", dict(night="n2", row="12", pile=7))], pick=_r_pick,
          median=32.0, drift=(0.0, 0.0))
 register(23, _r_build, [("n3", dict(night="n3", row="4", pile=9, letters="washed")), ("n4", dict(night="n4", row="2", pile=11, letters="washed"))],
-         pick=_r_pick, median=32.0, drift=(0.0, 0.0))
+         pick=_r_pick, median=32.0, drift=(0.0, 0.0), neutral=1.6)
 
 # ============================================================================================================================
 # 24 LAST_LOG: night, low along the empty roost log: Goldie alone and big at the near end; the log runs away into the dark with the dents
@@ -913,7 +928,8 @@ def _s25_build(st="a"):
     tint = [min(1, v * 1.45) for v in RW.tint("night")]
     tinted(lg, RW.tint("night")); tinted(gol, tint)
     return scene(R, [(sky, {}, "sky"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("gol", .55)],
-                 glows=[(640, 420, 520, (.7, .78, 1.0), .35)], extra_back=lambda q: night_ground(q, R, 25))
+                 glows=[(640, 420, 520, (.7, .78, 1.0), .35)], extra_back=lambda q: (night_ground(q, R, 25),
+                 B.ripples(q, (0, 1640, W, H), 120, "#8a9ad0", seed=25, alpha=(.35, .7)), B.ripples(q, (0, 1640, W, H), 80, "#141c34", seed=251)))
 def _s25_pick(st, f): return "b" if cur(st, "goldie", f) == "look_up_rock" else "a"
 register(25, _s25_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s25_pick, median=34.0, drift=(0.0, -.1))
 
@@ -941,6 +957,15 @@ def _s27_build(st="a"):
     gol = Plane()
     tilt = st == "b"
     an = LC.goldie(gol, 540, 1380, 1500, yaw=32, L=Lc, rd=(-.6, -.8), pose="stand", face="look_up", look=(-.8, -1.0))
+    cl = np.clip(gol.a, 0, 1).copy()
+    for k in range(7):   # (flat gate) the wing's covert feather edges, drawn: long curved strokes over the wing's shade side
+        y0 = 1150 + k * 36; pp = [(-20 + k * 30, y0 + 40), (220 + k * 20, y0 - 10), (470 + k * 10, y0 + 10), (640, y0 + 70)]
+        gol.stroke(pp, 5 + k * .6, 3, "#5a3a1c" if k % 2 == 0 else "#d9a860", alpha=.55, clip=cl, taper=(.2, .4))
+    for j, yy in enumerate(range(1500, 2060, 56)):   # the belly's soft feather scallops, rows of small arcs
+        for xx in range(-40 + (j % 2) * 40, 1000, 80):
+            gol.stroke([(xx - 34, yy - 10), (xx, yy + 14), (xx + 34, yy - 10)], 6, 2.5, "#6a4422", alpha=.6, clip=cl, taper=(.3, .3))
+    rmp = np.clip((np.arange(H, dtype=np.float32) - 1450) / 470.0, 0, 1)[:, None, None]   # the belly turns away from the moon
+    gol.rgb[:] = gol.rgb * (1 - .3 * rmp * np.float32([1.0, .95, .75]))
     if tilt:   # the head (and chest) tilted 12 degrees about the breast
         hx, hy, hr = an["head"]
         M = cv2.getRotationMatrix2D((hx, hy + hr * 2.2), 12, 1.0)
@@ -949,7 +974,8 @@ def _s27_build(st="a"):
     tinted(gol, [min(1, v * 1.45) for v in RW.tint("night")])
     return scene(R, [(sky, {}, "sky"), (gol, {}, "gol")], keep=[("gol", .55)], glows=[(260, 330, 420, (.7, .78, 1.0), .3)])
 def _s27_pick(st, f): return "b" if cur(st, "goldie", f) == "tilt_wait" else "a"
-register(27, _s27_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s27_pick, median=34.0, drift=(0.0, -.1))
+def _s27_post(kw, img, occl, planes): return B.ink_moon(img, planes["gol"].a)
+register(27, _s27_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s27_pick, median=34.0, drift=(0.0, -.1), post=_s27_post)
 
 
 # ============================================================================================================================
@@ -1011,7 +1037,7 @@ def _s32_draw(c, f, st, S, name):
     u = chan(st, "lizard", "cross", f, 0.0)
     B.put(c, S[name], dx=-60 + 140 * u, dy=60 - 160 * u, scale=1.24, about=(540, 960))
 def _s32_pick(st, f): return "a" if (f - int(st.get("f0", 0))) % 24 < 12 else "b"
-register(32, _s32_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s32_pick, draw=_s32_draw, median=36.0, drift=(0.0, 0.0))
+register(32, _s32_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s32_pick, draw=_s32_draw, median=36.0, drift=(0.0, 0.0), neutral=3.0, deep=.01)
 
 # ====================================================================== END OF SHOTS
 

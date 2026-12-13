@@ -1941,3 +1941,17 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - (lead review) **A dark animal on a dark rock is a blob.** Give the lizard a bright rim (rim "#fff0c8"), only half the night tint (the rings must read), a core glow on the head, and 35-50 % of the width; keep the near hen off his face.
 - (lead review) **A red word over a standing figure's sweater fails red_field however dark the shade.** Sit the figures on the wall so the band falls on their dark trousers and the hedge (36).
 - (lead review) **Many round lichen dots on a shaded rock read as bokeh noise.** Use long cracks plus a few flat crust patches with a pale edge.
+
+## lizard_chicken B (shots 4-7, 9, 11, 14-18, 22-27, 31-32; 2026-12-13)
+- **A blown sun bloom is the biggest flat region in a day sky (6, 18: 5 %).** Lay a few thin tapered cloud streaks across the bloom AFTER the light pass, behind the figures (cast_B.sun_streaks as the shot's post); drawn, not mottled. Shot 6 went 4.9 -> 2.1 %.
+- **Overlapping near figures join their heavy ink into one region (18: four hens 5.2 %; 27: Goldie s1500 7.7 %).** Let the outline catch the light: a smooth ramp lifts the ink toward a cool grey from the light side (cast_B.ink_moon, axis 0 or 1). Keep k <= .55 by day or the darkest 2 % rise past 20.
+- **A huge close figure's shade side is a flat field once the ink is fixed (27).** Draw the plumage: covert-feather strokes over the wing, small scallop rows on the belly, clipped to the figure. 27 went 7.7 -> 3.8 %.
+- **Furrows must be continuous long strokes that overlap, not dashes**; scattered strokes over a dark ground leave the gaps connected (6: 18 % -> 2 %).
+- **Night logs tinted dark are one flat bar (26: 5.6 %).** Draw the bark grain into log_tube itself: long thin strokes along the axis, light on the top half, dark below, clipped to the log.
+- **A red word over mud: the shade colour must be BLUE, not only dark.** "#5a6a9a" at .62 left r - b 18-21; "#4a5c8e" at .8 gives 7.6.
+- **neutral_darks with k > 1 overshoots unless w is clipped to 1.** Reddish/greenish darks (11 R 27, 32 G 23) need neutral=3 with the clip.
+- **A sheet's flat number and a quick check must use the same measure.** shotutil.flat_gate (RGB, tol 3) and the critic's LAB measure (work/B/gate.py) differ by 2-4 points on the same frame; map the region with the measure the gate uses (work/B/flatmap.py).
+- **A state image that shifts with a channel leaves black edge rows (32).** Scale about the centre (1.24) so the shift never uncovers the edge.
+- **A long-alpha ghost-scan run on a slow drift or a whip is not a dissolve** when the code only latches; still look at it on the sheet, and say so in the report.
+- **deep=.0 in bake turns the black level OFF (falsy), it does not mean "floor at zero".** 11 and 32 jumped to darks 22-33; use deep=.01.
+- **red_field on a rendered (captioned) frame counts the red word itself** (shot 6: 33/15 with the glyphs, 20/5 without). Measure the field with glyph pixels left out (work/B/sheet.py), and map the band back through the camera: with cy 760 zoom 1.14 the frame band y1290-1440 is plate y ~1050-1180, above where I first put the shade.

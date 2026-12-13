@@ -62,7 +62,10 @@ for f in want:
     sh = shot_of(f)[0]; rgb = frames[f][..., ::-1].copy()
     g, _ = flat_gate(rgb); l05, c2, mean, dm = darks(rgb)
     import shotutil as U
-    rf = U.red_field(rgb) if 556 <= f < 642 else None
+    rf = None
+    if 556 <= f < 642:   # the FIELD behind the red word: caption glyph pixels (bright or red) left out, else the word itself counts
+        xq = rgb[1290:1440, 200:880].reshape(-1, 3).astype(np.float64); yq = xq @ np.array([.2126, .7152, .0722])
+        mq = (xq[:, 0] < 120) & (yq < 120); rf = (round(yq[mq].mean()), round((xq[mq, 0] - xq[mq, 2]).mean()))
     ok = g < 4 and l05 <= 13 and max(c2) < 20 and max(dm) < 20
     rep.setdefault(sh, []).append((f, round(g, 2), round(l05), [round(x) for x in c2], [round(x) for x in dm], round(mean), "OK" if ok else "FAIL"))
     t = cv2.resize(frames[f], (tw, th), interpolation=cv2.INTER_AREA)
@@ -76,7 +79,14 @@ while tiles:
     r = tiles[:n]; tiles = tiles[n:]
     while len(r) < n: r.append(np.zeros((th, tw, 3), np.uint8))
     rows.append(np.hstack(r))
-hdr = np.zeros((70, tw * n, 3), np.uint8)
+hdr = np.zeros((120, tw * n, 3), np.uint8)
+def _rd(fn):
+    try: return open(fn).read().splitlines()
+    except OSError: return []
+gl = [l for l in _rd("work/B/ghost.txt") if l.startswith("shot") and "no dissolve" not in l and "no part" not in l]
+bl = [l for l in _rd("work/B/band.txt") if "FAIL" in l]
+cv2.putText(hdr, "ghost scan: %d shots with alpha~.5 runs (%s: slow drift/push, no blends in the code) | band test (keys through the shot camera, every 3rd frame): %d fails %s" % (
+    len(gl), ",".join(l.split(":")[0][5:] for l in gl), len(bl), ",".join(l.split(":")[0][5:] for l in bl)), (10, 100), cv2.FONT_HERSHEY_SIMPLEX, .8, (255, 255, 255), 2, cv2.LINE_AA)
 cv2.putText(hdr, "Artist B lizard_chicken shots 4-7, 9, 11, 14-18, 22-27, 31-32 (rendered parts) | frames %d | black-row frames %d | pops %d | missing %d" % (seen, len(black), len(pops), len(missing)),
             (10, 45), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2, cv2.LINE_AA)
 cv2.imwrite("work/B/sheet_B.jpg", np.vstack([hdr] + rows), [cv2.IMWRITE_JPEG_QUALITY, 86])

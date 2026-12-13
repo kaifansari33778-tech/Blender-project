@@ -137,7 +137,7 @@ def neutral_darks(img, k=1.0, knee=.16):
     black, none at the knee, so the darkest 2 % carry no magenta or blue lift. Mids and lights keep their tint."""
     if not k: return img
     y = img @ np.float32([.299, .587, .114])
-    w = (np.clip(1 - y / knee, 0, 1) ** 1.5 * k)[..., None]
+    w = np.clip(np.clip(1 - y / knee, 0, 1) ** 1.5 * k, 0, 1)[..., None]
     return (img * (1 - w) + y[..., None] * w).astype(np.float32)
 
 def bake(name, builder, jobs, median=34.0, fixed=None, toe=(.16, 1.2, .03), deps=(), v=1, deep=True, neutral=0.0, deep_each=False, post=None, lift=None):
@@ -330,3 +330,31 @@ def night_sky(pl, moon_xy=(760, 420), moon_r=70, seed=0, top=None, low=None, n_s
     pl.grad(box_(x0, y0, x1, y1), [(0, mix(top, "#000010", .25)), (.6, top), (1, low)], (0, y0), (0, y1))
     stars(pl, (x0, y0, x1, y1 * .85), n_stars, seed)
     if moon_xy: moon(pl, moon_xy[0], moon_xy[1], moon_r)
+
+
+def sun_streaks(img, occl, seed=0, col=(.86, .74, .58), n=9, alpha=.5, thr=.93):
+    """(flat gate, drawn) thin tapered cloud streaks laid across a blown sun bloom, behind the figures: found as the bright sky blob"""
+    y = img @ np.float32([.2126, .7152, .0722])
+    m = ((y > thr) & (occl < .3)).astype(np.uint8)
+    n_, cc, st, cen = cv2.connectedComponentsWithStats(m, connectivity=4)
+    if n_ < 2: return img
+    i = 1 + int(st[1:, cv2.CC_STAT_AREA].argmax())
+    x0, y0, w_, h_ = [int(v) for v in st[i, :4]]
+    g = np.random.default_rng(seed); cl = np.zeros(img.shape[:2], np.float32)
+    for k in range(n):
+        cy = y0 + (k + g.uniform(.2, .8)) / n * h_ * 1.2 - h_ * .1
+        cx = x0 + w_ * g.uniform(.2, .8); ln = w_ * g.uniform(.5, 1.1); th = g.uniform(5, 14)
+        cv2.ellipse(cl, (int(cx), int(cy)), (int(ln / 2), int(th / 2)), g.uniform(-3, 3), 0, 360, g.uniform(.5, 1.0), -1, cv2.LINE_AA)
+    cl = cv2.GaussianBlur(cl, (0, 0), 1.2) * alpha * np.clip(1 - occl * 2, 0, 1)
+    return (img * (1 - cl[..., None]) + np.float32(col) * cl[..., None]).astype(np.float32)
+
+def ink_moon(img, a, col=(.2, .24, .36), k=.6, thr=.09, axis=0):
+    """(flat gate) the heavy outline of a big near figure catches the moon: its ink (luma < thr where the plane a > 0) lifts toward a cool
+    grey, strongest at the top of the frame, none at the bottom; one continuous light gradient, no texture"""
+    y = img @ np.float32([.2126, .7152, .0722])
+    ring = cv2.dilate((a > .3).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32)
+    n_ = img.shape[axis]; ramp = np.clip(1 - np.arange(n_, dtype=np.float32) / n_, 0, 1) ** 1.2
+    ramp = ramp[:, None] if axis == 0 else ramp[None, :]
+    w = (np.clip(1 - y / thr, 0, 1) > 0).astype(np.float32) * ring * ramp * k
+    w = cv2.GaussianBlur(w, (0, 0), 1.0)[..., None]
+    return (img * (1 - w) + np.float32(col) * w).astype(np.float32)
