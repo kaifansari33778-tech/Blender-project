@@ -81,34 +81,401 @@ def bg_draw(c, st, item, drift=(0, -3)):
 
 
 # ====================================================================================== 35-43: the people (C's places, A's people)
-def _bg_shot(name, setfn, kw, fixed, shade=None, lift=None, rain_n=0, median=34.0):
-    def b():
-        s = set_of(setfn, **kw)
-        return build(layers_of(s["back"], s.get("mid", []), s["front"]), s["L"], shade=shade, lift=lift)
-    return CU.ShotBake(name, {"bg": b}, ref="bg", fixed=fixed, median=median)
+HS = LC.HSPEC
+SWAP = dict(s36_lean=3465, s38_tuck=3650, s39_tail=3744, s40_lower=3814, s41_lamp=3918, s43_flood=4076, s35_lamp=3351)
+COOL_BAND = (1250, 1480, (.5, .54, .72), .55, .5)
 
-COOL_BAND = (1250, 1480, (.55, .58, .74), .5, .4)
+def person(p, s, role, x, y, r, yaw=0.0, pose="stand", eyes="open", mouth=None, look=(0, 0), pitch=0.0, umbrella=False, step=0.0, tint=None):
+    sp = HS(eyes=eyes, mouth=mouth or ("smile" if role == "protector" else "soft_smile"), look=look, brows="calm", lid=.15)
+    if sp["mouth"] == "soft_smile": sp["mouth"] = "smile"
+    return LC.person(p, x, y, r, yaw=yaw, L=s["fig_L"], rd=s["rd"](x, y), pose=pose, role=role, umbrella=umbrella, spec=sp, pitch=pitch,
+                     rim=s["rim"], step=step)
 
-B35 = _bg_shot("s35", C.street_wall, dict(lamp=True), None, shade=COOL_BAND)
-B36 = _bg_shot("s36", C.wall_lit, {}, None, shade=COOL_BAND)
-B37 = _bg_shot("s37", C.rain_street, {}, None)
-B38 = _bg_shot("s38", C.umbrella_ground, {}, None)
-B39 = _bg_shot("s39", C.rain_wall, {}, None)
-B40 = _bg_shot("s40", C.street_high, {}, None)
-B41 = _bg_shot("s41", C.home, dict(lamp=True), None)
-B42 = _bg_shot("s42", C.office, {}, None)
-B43 = _bg_shot("s43", C.building, dict(flood=True), None)
+def shadow_plane(quad, alpha=.62, blur=5.0, head_down=0.0, pose="rock_sit", yaw=-90.0, clip=None, col=(.07, .06, .1)):
+    q = Plane(); m = LC.lizard_shadow(q, None, quad, None, col=col, alpha=alpha, pose=pose, yaw=yaw, blur=blur, head_down=head_down)
+    if clip is not None: q.rgb *= clip[..., None]; q.a *= clip
+    return q
 
-def _people(B, rain_n=0):
-    def shot(c, f, st):
-        with U.cam(c, st, (0, -3)):
-            LC.put(c, B.item("bg"))
-            if rain_n: rain(c, f, rain_n, seed=int(st["id"]))
+def flip_quad(q):
+    """a figure's own shadow on the ground: its silhouette mask warped to a quad (tl, tr, br, bl) = (head-left, head-right, feet-right, feet-left)"""
+    return np.float32(q)
+
+def fig_shadow(alpha_mask, quad, alpha=.55, blur=4.0, col=(.07, .06, .1)):
+    ys, xs = np.nonzero(alpha_mask > .05)
+    src = np.float32([[xs.min(), ys.min()], [xs.max(), ys.min()], [xs.max(), ys.max()], [xs.min(), ys.max()]])
+    M = cv2.getPerspectiveTransform(src, np.float32(quad))
+    m = cv2.GaussianBlur(cv2.warpPerspective(alpha_mask.astype(np.float32), M, (W, H)), (0, 0), blur) * alpha
+    q = Plane(); q.rgb[:] = np.array(col, np.float32) * m[..., None]; q.a = m.astype(np.float32); return q
+
+class Shot:
+    """states {name: builder() -> build dict}; pick(f, st) -> name; a full-frame picture per state, one grade per shot (ref state)"""
+    def __init__(self, name, states, ref, pick, fixed=None, median=34.0, live=None, drift=(0, -3)):
+        self.B = CU.ShotBake(name, states, ref=ref, fixed=fixed, median=median)
+        self.pick, self.live, self.drift = pick, live, drift
+    def __call__(self, c, f, st):
+        with U.cam(c, st, self.drift):
+            LC.put(c, self.B.item(self.pick(f, st)))
+            if self.live: self.live(c, f, st)
         tag(c, st, f)
-    return shot
 
-SHOTS = {35: _people(B35), 36: _people(B36), 37: _people(B37, 120), 38: _people(B38, 120), 39: _people(B39, 90), 40: _people(B40, 110),
-         41: _people(B41), 42: _people(B42), 43: _people(B43)}
+def _rain(n, seed, **k):
+    return lambda c, f, st: rain(c, f, n, seed=seed, **k)
+
+# ---------------------------------------------------------------------------------------- 35 WALL_TWO (dusk, the lamp comes on on 'name')
+def s35(lamp, bp=False, by=False):
+    s = set_of(C.street_wall, lamp=lamp)
+    pf, pa = fig(lambda p: person(p, s, "protector", 735, 1000 - 2.78 * 98, 98, yaw=-38, pose="sit", pitch=-8,
+                                     eyes="closed" if bp else "open", look=(-.35, .35)))
+    yf, ya = fig(lambda p: person(p, s, "you", 330, 905, 102, yaw=62, pose="look_up", eyes="closed" if by else "open", look=(.45, -.5)))
+    return build(layers_of(s["back"], s["front"], pf, yf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
+S35 = Shot("s35", {"off": lambda: s35(False), "off_bp": lambda: s35(False, bp=True), "on": lambda: s35(True), "on_by": lambda: s35(True, by=True)},
+           "on", lambda f, st: ("on" if f >= SWAP["s35_lamp"] else "off") + ("_bp" if 3331 <= f < 3334 else "_by" if 3361 <= f < 3364 else ""))
+
+# ---------------------------------------------------------------------------------------- 36 WALL_SHADOW (BETRAYAL / BLINDNESS, the lizard on the wall)
+def s36(lean=False):
+    s = set_of(C.wall_lit)
+    sh = shadow_plane([(250, 150), (1180, 150), (1180, 1000), (250, 1000)], alpha=.7, blur=4, clip=s["wall_mask"])
+    pf, pa = fig(lambda p: person(p, s, "protector", 650, 1180 - 2.78 * 100, 100, yaw=-30, pose="sit", look=(-.3, .3)))
+    if lean: yf, ya = fig(lambda p: person(p, s, "you", 450, 975, 96, yaw=40, pose="stand", eyes="closed", mouth="smile", pitch=8))
+    else: yf, ya = fig(lambda p: person(p, s, "you", 390, 960, 96, yaw=45, pose="look_up", look=(.5, -.5)))
+    return build(layers_of(s["back"], (sh, {}), s["front"], pf, yf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a),
+                 shade=(1230, 1500, (.26, .3, .52), .92, 1.0))
+S36 = Shot("s36", {"look": lambda: s36(), "lean": lambda: s36(True)}, "look", lambda f, st: "lean" if f >= SWAP["s36_lean"] else "look")
+
+# ---------------------------------------------------------------------------------------- 37 STREET_WALK (wet night street, her hand on his sleeve)
+def s37():
+    s = set_of(C.rain_street); gy = s["ground_y"]; r = 64
+    pf, pa = fig(lambda p: person(p, s, "protector", 470, gy - 6.2 * r, r, yaw=-40, pose="walk", step=.5))
+    yf, ya = fig(lambda p: person(p, s, "you", 600, gy - 6.2 * r * .95 + 3, r * .95, yaw=-28, pose="hold_sleeve", look=(-.5, -.5), step=-.4))
+    return build(layers_of(s["back"], pf, yf, s["front"]), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a))
+S37 = Shot("s37", {"walk": s37}, "walk", lambda f, st: "walk", live=_rain(130, 37))
+
+# ---------------------------------------------------------------------------------------- 38 UMBRELLA (she tucks closer on 'safe')
+def s38(tuck=False):
+    s = set_of(C.umbrella_ground)
+    yx, yy = (475, 800) if tuck else (420, 815)
+    yf, ya = fig(lambda p: person(p, s, "you", yx, yy, 98, yaw=48, pose="look_up", eyes="happy" if tuck else "open", look=(.5, -.6), pitch=-12))
+    pf, pa = fig(lambda p: person(p, s, "protector", 650, 720, 104, yaw=-35, pose="stand", umbrella=True, look=(-.4, .4), pitch=-12))
+    return build(layers_of(s["back"], yf, pf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
+S38 = Shot("s38", {"under": lambda: s38(), "tuck": lambda: s38(True)}, "under", lambda f, st: "tuck" if f >= SWAP["s38_tuck"] else "under",
+           live=_rain(120, 38))
+# ---------------------------------------------------------------------------------------- 39 FACE_UMBRELLA (the tail slides past behind her on 'see')
+def canopy(p, s):
+    """the dark umbrella's rim across the top of the frame, held from the right (his hand off frame): ribs, a lit edge, drips"""
+    L = s["fig_L"]; rd = s["rd"](540, 300)
+    sh = spline([(-120, 470), (200, 380), (540, 345), (880, 380), (1200, 470), (1200, -80), (-120, -80)], t=.6)
+    form(p, sh, "#2a3040", light=L, shade="#141822", core=.1, rim="#ffc890", rim_dir=rd, rim_px=5, ink=7, ink_col=LC.INK_W, R=500)
+    for x in (-40, 250, 540, 830, 1120):
+        p.stroke([(540, -60), (x, 440 - abs(x - 540) * .1)], 5, 3, "#3e4860", alpha=.8)
+    def drips(c):
+        for x in range(-20, 1100, 96):
+            y = 470 - 125 * (1 - ((x - 540) / 660) ** 2) + 12
+            c.drawCircle(x, y + 10, 6, C.skp("#c8d8f0", .7)); c.drawCircle(x - 2, y + 7, 2, C.skp("#ffffff", .9))
+    C.sk(p, drips)
+    p.stroke([(1110, 1990), (1080, 900), (1060, 250)], 14, 14, "#1e1a20", taper=(0, 0))
+
+def s39(part):
+    s = set_of(C.rain_wall)
+    yf, ya = fig(lambda p: person(p, s, "you", 520, 640, 200, yaw=35, pose="look_up", look=(.55, -.55)))
+    cp, _ = fig(lambda p: canopy(p, s))
+    if part == "bg": return build(layers_of(s["back"]), s["L"], shade=COOL_BAND)
+    return build(layers_of(s["back"], yf, cp), s["L"], figs=[yf, cp], keep=yf.a, shade=COOL_BAND, cut=np.maximum(yf.a, cp.a) if part == "fg" else None)
+_S39 = {}
+def s39_tail():
+    """the tail shadow as a dark sprite (the lizard's silhouette, big, its body off frame left: only the tail crosses the wall)"""
+    if "img" not in _S39:
+        m = LC.lizard_shadow(Plane(), None, [(-1700, 120), (900, 120), (900, 900), (-1700, 900)], None, alpha=1.0, blur=5)
+        a = (m * .55).astype(np.float32); rgb = np.zeros((H, W, 3), np.float32) + np.array([.08, .06, .1], np.float32)
+        _S39["img"] = LC.to_skia(rgb, a)
+    return _S39["img"]
+B39 = CU.ShotBake("s39", {"bg": lambda: s39("bg"), "fg": lambda: s39("fg"), "ref": lambda: s39("ref")}, ref="ref")
+def shot39(c, f, st):
+    with U.cam(c, st, (0, -3)):
+        LC.put(c, B39.item("bg"))
+        if f >= SWAP["s39_tail"]:
+            t = ease((f - SWAP["s39_tail"]) / 30.0)
+            c.drawImage(s39_tail(), -520 + 560 * t, 40 - 30 * t)
+        LC.put(c, B39.item("fg"))
+        rain(c, f, 90, seed=39)
+    tag(c, st, f)
+
+# ---------------------------------------------------------------------------------------- 40 STREET_SHADOW (high: his shadow is the lizard; on 'hurting' its head lowers)
+def s40(lower=False):
+    s = set_of(C.street_high)
+    yx, yy, yr = 470, 470, 52; px_, py_, pr = 590, 440, 56
+    yf, ya = fig(lambda p: person(p, s, "you", yx, yy, yr, yaw=40, pose="look_up", look=(.5, -.5), pitch=-30))
+    pf, pa = fig(lambda p: person(p, s, "protector", px_, py_, pr, yaw=-30, pose="stand", umbrella=True, look=(-.4, .4), pitch=-30))
+    fy, fp = yy + 6.2 * yr, py_ + 6.2 * pr
+    ysh = fig_shadow(ya.get("_a", yf.a), [(yx - 150, 1200), (yx + 30, 1200), (yx + 20, fy), (yx - 30, fy)], alpha=.75, blur=2.5)
+    lsh = shadow_plane([(px_ - 60, 1250), (px_ + 20, fp), (px_ + 120, fp), (px_ + 260, 1250)], alpha=.8, blur=2.5, head_down=1.0 if lower else 0.0)
+    return build(layers_of(s["back"], (ysh, {}), (lsh, {}), yf, pf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
+S40 = Shot("s40", {"up": lambda: s40(), "lower": lambda: s40(True)}, "up", lambda f, st: "lower" if f >= SWAP["s40_lower"] else "up",
+           live=_rain(110, 40))
+
+# ---------------------------------------------------------------------------------------- 41 HOME (the lamp comes on; the shadow lands on the curtain)
+def s41(lamp=False):
+    s = set_of(C.home, lamp=lamp)
+    yf, ya = fig(lambda p: person(p, s, "you", 400, 905, 106, yaw=32, pose="look_up", look=(.55, -.5)))
+    mid = s["mid"]
+    if lamp:
+        cm = s["curtain_mask"]
+        sh = shadow_plane([(560, 500), (1260, 500), (1260, 1150), (560, 1150)], alpha=.6, blur=6, clip=cm, yaw=-90)
+        mid = mid + [(sh, {})]
+    return build(layers_of(s["back"], yf, mid, s["front"]), s["L"], figs=[yf], keep=yf.a, shade=COOL_BAND)
+S41 = Shot("s41", {"off": lambda: s41(), "on": lambda: s41(True)}, "on", lambda f, st: "on" if f >= SWAP["s41_lamp"] else "off")
+
+# ---------------------------------------------------------------------------------------- 42 OFFICE (the frosted door; the shadow on the glass)
+def s42():
+    s = set_of(C.office)
+    yf, ya = fig(lambda p: person(p, s, "you", 465, 735, 105, yaw=28, pose="look_up", look=(.4, -.55)))
+    sh = shadow_plane([(500, 420), (1000, 420), (1000, 1140), (500, 1140)], alpha=.42, blur=14, clip=s["glass_mask"], yaw=-90)
+    return build(layers_of(s["back"], yf, s["mid"], (sh, {}), s["front"]), s["L"], figs=[yf], keep=yf.a)
+S42 = Shot("s42", {"door": s42}, "door", lambda f, st: "door")
+
+# ---------------------------------------------------------------------------------------- 43 BUILDING (floodlights; the shadow climbs the columns)
+CROWD43 = [(170, 1100, 34, 20), (420, 1085, 32, 12), (680, 1090, 33, -15), (900, 1105, 35, -22), (300, 1190, 40, 10), (790, 1195, 40, -12)]
+def s43(flood=False):
+    s = set_of(C.building, flood=flood)
+    def crowd(p):
+        for i, (x, y, r, yaw) in enumerate(CROWD43):
+            person(p, s, "plain", x, y - 6.2 * r + 2.2 * r, r, yaw=yaw, pose="look_up", look=(0, -.7), pitch=15)
+    cf, _ = fig(crowd)
+    lay = [s["back"]]
+    if flood: lay.append((shadow_plane([(120, 280), (960, 280), (960, 1050), (120, 1050)], alpha=.6, blur=5, pose="climb", yaw=-90,
+                                       clip=fullm_box(70, 300, 1010, 1050)), {}))
+    return build(layers_of(*lay, s["front"], cf), s["L"], figs=[cf], keep=cf.a, shade=COOL_BAND)
+def fullm_box(x0, y0, x1, y1):
+    m = np.zeros((H, W), np.float32); m[y0:y1, x0:x1] = 1; return m
+S43 = Shot("s43", {"dusk": lambda: s43(), "flood": lambda: s43(True)}, "flood", lambda f, st: "flood" if f >= SWAP["s43_flood"] else "dusk")
+
+# ====================================================================================== 33-34, 44-52: the new bend (A's RiverWorld site 'new')
+RW = LC.RiverWorld()
+_PLATE = {}
+def plate(name, tod, cy=960.0, zoom=1.0, cx=540.0, **opt):
+    key = (name, tod, cy, zoom, cx, repr(sorted(opt.items())))
+    if key not in _PLATE: _PLATE[key] = RW.render(RW.cam(name, cx=cx, cy=cy, zoom=zoom), tod, **opt)
+    return _PLATE[key]
+
+FILL_L = (-.35, -.55, .76)
+def rd_of(R):
+    try:
+        Lc = R["cam"].light(LC.unit(LC.v3(*R["S"]["sun"]))); return (float(Lc[0]), float(Lc[1]))
+    except Exception: return (1.0, -.3)
+
+def tint(pl, R, k=1.0):
+    t = np.array(R.get("tint", (1, 1, 1)), np.float32); t = 1 - (1 - t) * k
+    pl.rgb *= t[None, None, :]; return pl
+
+def back_plane(R):
+    q = Plane(); q.rgb[:] = R["img"]; q.a[:] = 1; return q
+
+def water_on(q, R, seed, n=120):
+    wm = R.get("water_mask")
+    if wm is None: return
+    wm = np.asarray(wm, np.float32); ys = np.nonzero(wm.max(axis=1) > .5)[0]
+    if not len(ys): return
+    base = q.rgb[min(H - 1, int(np.median(ys))), W // 2]
+    C.ripples(q, (0, ys.min(), W, ys.max()), n, tuple(float(v) for v in np.clip(base * 1.5 + .06, 0, 1)), seed=seed, clip=wm)
+    C.ripples(q, (0, ys.min(), W, ys.max()), n // 2, tuple(float(v) for v in np.clip(base * .55, 0, 1)), seed=seed + 1, clip=wm)
+
+def scene(R, figs, extra_back=None, glows=(), core=(), shade=None, lift=None, seed=0, keep=None):
+    back = back_plane(R); water_on(back, R, seed)
+    if extra_back: extra_back(back)
+    Lp = dict(R["L"]); Lp["glow"] = list(Lp.get("glow", [])) + list(glows); Lp["core"] = list(Lp.get("core", [])) + list(core)
+    occl = np.array(R.get("occl"), np.float32) if R.get("occl") is not None else None
+    ex = None
+    for pl_ in figs: ex = pl_.a if ex is None else np.maximum(ex, pl_.a)
+    b = build(layers_of((back, {}), *[(pl_, {}) for pl_ in figs]), Lp, figs=figs, occl_extra=occl, keep=keep if keep is not None else ex,
+              shade=shade, lift=lift)
+    return b
+
+def liz(R, x, y, s, k=1.0, **kw):
+    """the lizard on a plate: the front fill, the plate's rim direction, tinted by the light state"""
+    def fn(p):
+        a = LC.lizard(p, x, y, s, L=FILL_L, rd=rd_of(R), **kw); tint(p, R, k); return a
+    return fig(fn)
+
+def hens(R, items, k=1.0):
+    """items: [(kind, x, y, s, yaw, pose, face, extra kw)] back to front, on one plane"""
+    def fn(p):
+        out = []
+        for it in items:
+            kind, x, y, s_, yaw, pose, face = it[:7]; kw = it[7] if len(it) > 7 else {}
+            out.append(LC.hen(kind, p, x, y, s_, yaw=yaw, L=FILL_L, rd=rd_of(R), pose=pose, face=face, **kw))
+        tint(p, R, k); return out
+    return fig(fn)
+
+def flock_pl(R, n, region, pose="peck", seed=0, s_far=50.0, s_near=120.0, face="calm", k=1.0):
+    def fn(p):
+        a = LC.flock(p, n, region, L=FILL_L, rd=rd_of(R), seed=seed, golden=False, pose=pose, face=face, s_far=s_far, s_near=s_near)
+        tint(p, R, k); return a
+    return fig(fn)
+
+NEWROW = ["brown", "red", "speckle", "black", "white", "brown", "gold", "red", "brown", "black", "speckle", "brown"]
+
+# ---------------------------------------------------------------------------------------- 33 NEW_ARRIVE (a new bend, a new flock; one new hen admires him)
+def s33(admire=False):
+    R = plate("NEW_ARRIVE", "morning", cy=880)
+    fl, _ = flock_pl(R, 14, (40, 930, 1040, 1230), pose="peck", seed=33, s_far=60, s_near=120)
+    lz, _ = liz(R, 620, 700, 210, pose="rock_sit", yaw=-25, face="public", garland="dead", belly=2)
+    hn, _ = hens(R, [("speckle", 300, 1010, 300, 50, "stand", "awed", dict(look=(.5, -.8)))] if admire else
+                    [("speckle", 300, 1060, 300, 60, "peck", "calm")])
+    return scene(R, [fl, lz, hn], seed=33, shade=(1250, 1500, (.6, .64, .78), .5, .3))
+S33 = Shot("s33", {"peck": lambda: s33(), "admire": lambda: s33(True)}, "peck", lambda f, st: "admire" if f >= 3150 else "peck")
+
+# ---------------------------------------------------------------------------------------- 34 SCAN (the lifeguard scan; cold, not funny)
+SCAN34 = [(3193, -12), (3197, -24), (3201, -36), (3205, -46), (3229, -24), (3233, 0), (3237, 22), (3241, 40)]
+def s34(hy=0):
+    R = plate("SCAN", "morning", cy=700)
+    lz, _ = liz(R, 600, 700, 270, pose="rock_sit", yaw=35, face="scan" if hy else "public", garland="dead", belly=2, head_yaw=hy)
+    hn, _ = hens(R, [("speckle", 290, 1090, 330, 150, "stand", "look_up", dict(look=(.4, -.9)))])
+    return scene(R, [lz, hn], seed=34, shade=(1250, 1500, (.6, .64, .78), .5, .3))
+def pick34(f, st):
+    hy = 0
+    for fr, v in SCAN34:
+        if f >= fr: hy = v
+    return "h%d" % hy
+S34 = Shot("s34", {"h%d" % v: (lambda v=v: s34(v)) for v in [0] + [v for _, v in SCAN34]}, "h0", pick34)
+
+# ---------------------------------------------------------------------------------------- 44 STILL_LOW (he never moves; one slow blink)
+def s44(shut=False):
+    R = plate("STILL_LOW", "dusk", cy=820)
+    lz, _ = liz(R, 610, 700, 230, pose="rock_bask", yaw=30, face="shut" if shut else "public", garland="fresh2", belly=1)
+    fl, _ = flock_pl(R, 10, (60, 1000, 1020, 1230), pose="peck", seed=44, s_far=80, s_near=140)
+    return scene(R, [lz, fl], seed=44, shade=(1250, 1500, (.55, .58, .76), .55, .3))
+S44 = Shot("s44", {"open": lambda: s44(), "shut": lambda: s44(True)}, "open", lambda f, st: "shut" if 4198 <= f < 4201 else "open")
+
+# ---------------------------------------------------------------------------------------- 45 ROOST_FOOT (they bed down round the rock; one tucks against his tail)
+def s45(tuck=False):
+    R = plate("ROOST_FOOT", "late_dusk", cy=1000)
+    tp = R["pts"].get("new_top", (571, 871)); rk = R["pts"].get("new_rock", (566, 1008))
+    lz, la = liz(R, float(tp[0]) - 70, float(tp[1]) - 55, 150, pose="rock_bask", yaw=-40, pitch=30, face="public", garland="fresh2", belly=1)
+    ring = []
+    for i in range(9):
+        a = math.pi * (.1 + .8 * i / 8); x = float(rk[0]) + math.cos(a) * 380; y = float(rk[1]) + 40 + math.sin(a) * 190
+        ring.append((NEWROW[i], x, y, 150, -60 if x > 600 else 60, "sit", "calm" if i % 3 else "sleep"))
+    if tuck:
+        tx, ty = la.get("tail", (900, 700))[:2] if isinstance(la, dict) else (900, 700)
+        ring.append(("red", min(960, tx - 40), ty + 70, 140, -70, "sit", "sleep"))
+    hn, _ = hens(R, ring)
+    return scene(R, [lz, hn], seed=45, shade=(1250, 1500, (.5, .54, .74), .55, .3))
+S45 = Shot("s45", {"ring": lambda: s45(), "tuck": lambda: s45(True)}, "ring", lambda f, st: "tuck" if f >= 4322 else "ring")
+
+# ---------------------------------------------------------------------------------------- 46 MOON_GUARD (PROTECTING: the guardian against the moon)
+def s46():
+    R = plate("MOON_GUARD", "night", cy=780)
+    sky = (np.asarray(R.get("mat"), np.float32) == 0).astype(np.float32) if R.get("mat") is not None else None
+    lz, _ = liz(R, 540, 470, 250, pose="rock_sit", yaw=-20, pitch=-6, head_pitch=-12, face="public", garland="fresh2", belly=1)
+    heap = [(NEWROW[i], 120 + i * 120, 1210 + (i % 2) * 70, 190, 60 if i % 2 else -60, "sit", "sleep") for i in range(8)]
+    hn, _ = hens(R, heap, k=1.15)
+    return scene(R, [lz, hn], extra_back=lambda q: C.moon_disc(q, 560, 420, 150, clip=sky), glows=[(560, 420, 520, "#c8d8f8", .35, 1.6)],
+                 seed=46, shade=(1200, 1520, (.3, .34, .56), .85, .8))
+S46 = Shot("s46", {"guard": s46}, "guard", lambda f, st: "guard")
+
+# ---------------------------------------------------------------------------------------- 47 / 50 NR_CAM (A's frozen lens: the new rock's back)
+def nr(tod, new_pile, eye="public"):
+    R = plate("NR_CAM", tod, new_pile=new_pile, row=NEWROW, row_pose="asleep" if tod == "night" else "river")
+    tp = R["pts"].get("new_top", (588, 792))
+    kw = dict(face="public", garland="fresh2", belly=1)
+    if eye == "half": kw.update(lid=.5)
+    if eye == "slide": kw.update(lid=.45, look=(-.7, 0))
+    lz, _ = liz(R, float(tp[0]) - 120, float(tp[1]) - 150, 190, pose="rock_sit", yaw=-120, head_yaw=-30, **kw)
+    return scene(R, [lz], seed=47, shade=(1240, 1500, (.42, .46, .66), .7, .5))
+FEATHER47 = (4487, 4507)
+_F47 = {}
+def feather47():
+    if "s" not in _F47:
+        q = Plane(); LC.feather(q, 540, 400, 90, ang=20, col="rusty_red", L=FILL_L, rd=(1, -.3))
+        R = plate("NR_CAM", "night", new_pile=0, row=NEWROW, row_pose="asleep"); tint(q, R)
+        _F47["s"] = LC.Keeper(CU.CACHE, "l1").kept("feather47", lambda: LC.sprite_of(q.straight(), q.a))
+    return _F47["s"]
+S47b = Shot("s47", {"p0": lambda: nr("night", 0), "p1": lambda: nr("night", 1)}, "p1", lambda f, st: "p1" if f >= FEATHER47[1] else "p0")
+def shot47(c, f, st):
+    st = dict(st, camera=dict(st.get("camera") or {}, scale=1.0, cx=540, cy=960))          # NR_CAM is locked (contract 8)
+    S47b(c, f, st)
+    if FEATHER47[0] <= f < FEATHER47[1]:
+        t = (f - FEATHER47[0]) / float(FEATHER47[1] - FEATHER47[0]); R = plate("NR_CAM", "night", new_pile=1, row=NEWROW, row_pose="asleep")
+        hx, hy = R["pts"].get("hollow", (420, 1150))[:2] if "hollow" in R["pts"] else (420, 1150)
+        x = lerp(700, float(hx), t) + 40 * math.sin(t * 7); y = lerp(250, float(hy) - 30, ease(t) ** 1.2)
+        with U.cam(c, st, (0, 0)):
+            LC.put(c, feather47(), dx=x - 540, dy=y - 400, rot=25 * math.sin(t * 6))
+S50 = Shot("s50", {"half": lambda: nr("bluehour", 2, "half"), "slide": lambda: nr("bluehour", 2, "slide")}, "half",
+           lambda f, st: "slide" if f >= 4730 else "half")
+def shot50(c, f, st):
+    S50(c, f, dict(st, camera=dict(st.get("camera") or {}, scale=1.0, cx=540, cy=960)))
+
+# ---------------------------------------------------------------------------------------- 48 GATE (the gate swings shut by itself)
+def s48(t=0.0):
+    R = plate("GATE", "night", cy=960)
+    hn, _ = hens(R, [("speckle", 560, 760, 260, -20, "stand", "calm", dict(look=(0, .1)))], k=.9)
+    gt, _ = fig(lambda p: (LC.gate(p, 380, 1000, 470, t, FILL_L, rd_of(R)), tint(p, R, .9)))
+    def slats(q):
+        def dr(c):
+            r_ = np.random.default_rng(48)
+            for x in range(-20, 1100, 26):
+                c.drawLine(x, 0, x + r_.uniform(-4, 4), 1080, C.skp("#1a1c22" if (x // 26) % 2 else "#5a5c58", .5, stroke=4))
+            for y in range(120, 1080, 210):
+                c.drawLine(0, y, 1080, y + r_.uniform(-8, 8), C.skp("#6a6a5a", .55, stroke=9))
+            for k in range(700):                                   # the yard under the stilts: pebbles, straw, grass tufts
+                x, y = r_.uniform(-20, 1100), 1080 + 860 * r_.uniform(0, 1) ** .6; s_ = 3 + (y - 1080) / 70
+                if k % 3: c.drawOval(skia.Rect(x - s_, y - s_ * .5, x + s_, y + s_ * .5), C.skp("#b8a88e" if k % 2 else "#1e1c1a", .85))
+                else: c.drawLine(x, y, x + r_.uniform(-14, 14) * s_ / 4, y - s_ * 3, C.skp("#7a8a5a", .6, stroke=2.5))
+        m = (np.asarray(R["mat"]) != 0).astype(np.float32) if R.get("mat") is not None else None
+        C.sk(q, dr)
+    return scene(R, [hn, gt], extra_back=slats, seed=48, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+S48 = Shot("s48", {"ajar": lambda: s48(0.0), "swing": lambda: s48(.55), "shut": lambda: s48(1.0)}, "ajar",
+           lambda f, st: "shut" if f >= 4565 else "swing" if f >= 4561 else "ajar")
+
+# ---------------------------------------------------------------------------------------- 49 REFLECT (her reflection breaks and is gone; she still drinks)
+def s49(state="clear"):
+    R = plate("REFLECT", "night", cy=820)
+    wl = 905                                                         # the waterline under her beak
+    hp, ha = hens(R, [("red", 520, wl - 140, 330, -90, "peck", "calm")])
+    refl = Plane()
+    if state != "gone":
+        m = np.flipud(hp.a)[None, ...][0]; rgb = np.flipud(hp.rgb)
+        sh = int(2 * wl - H)
+        m = np.roll(m, sh, axis=0); rgb = np.roll(rgb, sh, axis=0)
+        if sh > 0: m[:sh] = 0
+        if state == "broken":
+            for y in range(0, H, 18):
+                dx = int(18 * math.sin(y * .07)); m[y:y + 18] = np.roll(m[y:y + 18], dx, axis=1); rgb[y:y + 18] = np.roll(rgb[y:y + 18], dx, axis=1)
+                if (y // 18) % 3 == 0: m[y:y + 6] = 0
+        k = .55 if state == "clear" else .4
+        refl.rgb = rgb * np.array([.55, .62, .85], np.float32) * k; refl.a = m * k
+    def ex(q):
+        C.ripples(q, (0, wl + 20, W, 1700), 60 if state == "clear" else 160, "#9ab0d8", seed=49 + len(state), clip=np.asarray(R["water_mask"], np.float32) if R.get("water_mask") is not None else None)
+        if state != "clear":
+            C.splash.__globals__  # noqa
+            def rings(c):
+                for i, rr in enumerate((60, 120, 190)):
+                    c.drawOval(skia.Rect(460 - rr, wl + 30 - rr * .2, 460 + rr, wl + 30 + rr * .2), C.skp("#c8d8f0", .55 - i * .12, stroke=4))
+            C.sk(q, rings)
+    return scene(R, [refl, hp], extra_back=ex, seed=49, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+S49 = Shot("s49", {"clear": lambda: s49("clear"), "broken": lambda: s49("broken"), "gone": lambda: s49("gone")}, "clear",
+           lambda f, st: "gone" if f >= 4634 else "broken" if f >= 4620 else "clear")
+
+# ---------------------------------------------------------------------------------------- 51 REEDS_RUN (a fish jumps; she runs to the rock)
+def s51(run=False):
+    R = plate("REEDS_RUN", "bluehour", cy=900)
+    def ex(q):
+        C.splash(q, 760, 560, 120, seed=51)
+        if not run: C.fish(q, 760, 470, 70, ang=-35, L=FILL_L, rd=rd_of(R))
+    hn, _ = hens(R, [("speckle", 560 if run else 470, 820, 380, 85 if run else 40, "run" if run else "stand", "panic", dict(look=(.6, -.3)))])
+    return scene(R, [hn], extra_back=ex, seed=51, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+S51 = Shot("s51", {"startle": lambda: s51(), "run": lambda: s51(True)}, "startle", lambda f, st: "run" if f >= 4813 else "startle")
+
+# ---------------------------------------------------------------------------------------- 52 CHIN_TUCK (she tucks under his chin; he lifts it over her)
+def s52(up=False):
+    R = plate("CHIN_TUCK", "bluehour", cy=700)
+    lz, _ = liz(R, 600, 640, 300, pose="chin_tuck", yaw=30, face="public", garland="fresh2", belly=1,
+                **(dict(head_pitch=-22, lid=.45) if up else {}))
+    hn, _ = hens(R, [("speckle", 470, 940, 270, 40, "sit", "relief")])
+    return scene(R, [lz, hn], seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
+
+SHOTS = {33: S33, 34: S34, 35: S35, 36: S36, 37: S37, 38: S38, 39: shot39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45,
+         46: S46, 47: shot47, 48: S48, 49: S49, 50: shot50, 51: S51, 52: S52}
 
 # shots not drawn yet keep the Director's card (never ships: a part for export stops on it)
 import placeholder as _PH

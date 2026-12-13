@@ -718,3 +718,52 @@ def building(flood=False, seed=43):
 
 SETS = dict(street_wall=street_wall, wall_lit=wall_lit, rain_street=rain_street, umbrella_ground=umbrella_ground, rain_wall=rain_wall,
             street_high=street_high, home=home, office=office, building=building)
+
+
+# ====================================================================================== the new bend: C's drawn extras on A's plates
+def ripples(p, box, n, col, seed=0, clip=None, w=(2.5, 6.0), ln=(40, 170), a=(.3, .75)):
+    """drawn ripple lines on water: short horizontal strokes, longer and thicker toward the lens (never noise)"""
+    x0, y0, x1, y1 = box; r_ = np.random.default_rng(abs(int(seed)))
+    def dr(c):
+        for k in range(n):
+            x, y = r_.uniform(x0, x1), r_.uniform(y0, y1); t = (y - y0) / max(1, y1 - y0)
+            l = r_.uniform(*ln) * (.4 + t); ww = r_.uniform(*w) * (.5 + t)
+            pa = skia.Path(); pa.moveTo(x - l / 2, y); pa.quadTo(x, y - ww * .8, x + l / 2, y)
+            c.drawPath(pa, skp(col, r_.uniform(*a), stroke=ww))
+    sk(p, dr, clip=clip)
+
+
+def moon_disc(p, x, y, r, clip=None):
+    """a big moon with haze rings, painted only where clip (the sky) allows"""
+    def mo(c):
+        for k, a in ((4.5, .07), (3.0, .12), (1.8, .2)):
+            c.drawCircle(x, y, r * k, skp("#c8d4ec", a, blur=r * .5))
+        c.drawCircle(x, y, r, skp(PAL["moon"]))
+        for (dx, dy, rr) in ((-.3, -.2, .22), (.28, .3, .16), (.1, -.45, .1), (-.15, .4, .12)):
+            c.drawCircle(x + dx * r, y + dy * r, rr * r, skp("#d4d8cc", .85))
+    sk(p, mo, clip=clip)
+
+
+def splash(p, x, y, s, seed=0, col="#dce8f4"):
+    """a fish splash: a crown of drops and a ring on the water"""
+    r_ = np.random.default_rng(abs(int(seed)))
+    def dr(c):
+        c.drawOval(skia.Rect(x - s, y - s * .18, x + s, y + s * .18), skp(col, .6, stroke=s * .06))
+        c.drawOval(skia.Rect(x - s * 1.6, y - s * .28, x + s * 1.6, y + s * .28), skp(col, .35, stroke=s * .04))
+        for k in range(14):
+            a = math.pi * (.1 + .8 * k / 13); d = s * r_.uniform(.5, 1.1)
+            px, py = x + math.cos(a) * d * (1 if k % 2 else -1) * .9, y - math.sin(a) * d * 1.1
+            c.drawCircle(px, py, s * r_.uniform(.04, .08), skp(col, .9))
+            c.drawLine(x + (px - x) * .4, y + (py - y) * .4, px, py, skp(col, .5, stroke=s * .03))
+    sk(p, dr)
+
+
+def fish(p, x, y, s, ang=-30, L=(-.4, -.5, .75), rd=(1, -.3)):
+    """a small silver river fish mid-leap (a plain drawn body, tail, one eye)"""
+    ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    def T(u, v): return (x + u * ca - v * sa, y + u * sa + v * ca)
+    body = spline([T(-s, 0), T(-s * .3, -s * .32), T(s * .6, -s * .2), T(s, 0), T(s * .6, s * .2), T(-s * .3, s * .3)])
+    form(p, body, "#9aa8b8", light=L, shade="#4a5868", core=.12, rim="#e8f0ff", rim_dir=(rd[0], rd[1], 0), rim_px=3, ink=4, ink_col=INK, R=s * .4)
+    form(p, poly([T(-s * .9, 0), T(-s * 1.5, -s * .4), T(-s * 1.4, 0), T(-s * 1.5, s * .4)]), "#8a98a8", light=L, shade="#4a5868", core=None, ink=4, ink_col=INK)
+    ex, ey = T(s * .6, -s * .05); p.flat(ellipse(ex, ey, s * .09, s * .09), "#101014")
+    p.flat(ellipse(ex + s * .03, ey - s * .03, s * .03, s * .03), "#ffffff")
