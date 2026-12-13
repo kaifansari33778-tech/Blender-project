@@ -311,6 +311,22 @@ def water_detail(pl, R, seed=0, col=None, n=90, hy=True):
             y = g.uniform(y0 + (y1 - y0) * .25, y1 - 20); x = g.uniform(40, 1040)
             if wm[int(min(H - 1, y)), int(x)] > .5: B.hyacinth(pl, x, y, 26 + 60 * (y - y0) / max(1, y1 - y0), seed=seed + i)
 
+def furrows(pl, y0, y1, base, seed=0, clip=None, step=(46, 80)):
+    """long drawn scratch / ridge lines across the ground (rake of hens' feet, wet mud ridges), alternating a darker and a lighter tone,
+    spaced wider toward the lens: real marks that cut a big dark field into bands (never noise)"""
+    g = np.random.default_rng(seed); y = float(y0) + g.uniform(10, 30)
+    base = np.asarray(base, np.float32)
+    dk = tuple(float(v) for v in np.clip(base * .4, 0, 1)); lt = tuple(float(v) for v in np.clip(base * 1.6 + .075, 0, 1))
+    i = 0
+    while y < y1:
+        t = (y - y0) / max(1.0, y1 - y0); x = -40.0
+        while x < W + 40:
+            L_ = g.uniform(260, 620); n = 6
+            pts = [(x + L_ * k / n, y + 7 * math.sin((x + L_ * k / n) * .012 + i) + g.uniform(-3, 3)) for k in range(n + 1)]
+            pl.stroke(pts, 3 + 4 * t, 2 + 2 * t, dk if i % 2 == 0 else lt, alpha=.85, clip=clip, taper=(.15, .15))
+            x += L_ - g.uniform(5, 30)
+        y += g.uniform(*step) * (.75 + .3 * t); i += 1
+
 def night_ground(pl, R, seed=0, top=None):
     """drawn marks on a dark ground (pebbles, scratches, grass tufts), never noise"""
     mat = R.get("mat")
@@ -320,6 +336,7 @@ def night_ground(pl, R, seed=0, top=None):
     base = pl.rgb[min(H - 1, (y0 + H) // 2), W // 2]
     B.sand_strokes(pl, (0, y0, W, H), 220, tuple(float(v) for v in np.clip(base * .55, 0, 1)), seed=seed, clip=m, alpha=(.35, .7))
     B.sand_strokes(pl, (0, y0, W, H), 120, tuple(float(v) for v in np.clip(base * 1.5 + .04, 0, 1)), seed=seed + 1, clip=m, alpha=(.25, .5))
+    furrows(pl, max(y0, 1000), H, base, seed=seed + 5, clip=m)
     g = np.random.default_rng(seed)
     for i in range(26):
         x, y = g.uniform(0, W), g.uniform(y0 + 30, H); h = 20 + (y - y0) * .09
@@ -427,9 +444,9 @@ register(4, _s4_build, [(k, dict(st=k)) for k in ("hold", "open", "flick", "fork
 # chin up, eyes half shut in bliss; Pearl cheering big at the front left
 # ============================================================================================================================
 S5_LIZ_A = (520.0, 900.0, 360.0)     # low on the sand as they rush in
-S5_LIZ_B = (540.0, 690.0, 380.0)     # hoisted on their backs
+S5_LIZ_B = (520.0, 640.0, 430.0)     # hoisted on their backs
 def _s5_build(st="rush"):
-    R = plate(lens("SURF_LOW", cy=900.0), "golden", flock=0, rock=False)
+    R = plate(lens("SURF_LOW", cy=1150.0), "golden", flock=0, rock=False)
     Lc, rd = figL(R)
     far = Plane(); liz = Plane(); front = Plane(); pearl = Plane()
     hoist = st != "rush"
@@ -444,8 +461,10 @@ def _s5_build(st="rush"):
     else:       # hens converging from both sides
         LC.flock(front, 25, (-80, 1020, 1160, 1240), Lc, rd, seed=52, golden=False, pose="cheer", look_at=(x, y), s_far=160, s_near=200)
     a2 = LC.hen("pearl", pearl, 175, 1130, 300, yaw=55, L=Lc, rd=rd, pose="cheer", face="cheer", look=(.6, -.8)); hen_key(a2)
-    return scene(R, [(far, {"blur": 1.0}, "far"), (liz, {}, "liz"), (front, {}, "front"), (pearl, {}, "pearl")], keep=[("liz", .85)],
-                 extra_back=lambda q: water_detail(q, R, 5))
+    def eb(q):
+        water_detail(q, R, 5); night_ground(q, R, 55)
+    return scene(R, [(far, {"blur": 1.0}, "far"), (liz, {}, "liz"), (front, {}, "front"), (pearl, {}, "pearl")], keep=[("liz", .95)],
+                 extra_back=eb)
 
 def _s5_pick(st, f): return "surf" if cur(st, "lizard", f) == "crowd_surf" else "rush"
 register(5, _s5_build, [("rush", dict(st="rush")), ("surf", dict(st="surf"))], pick=_s5_pick, median=40.0, toe=(.07, .8, .03), drift=(.25, 0.0))
@@ -468,6 +487,7 @@ def _s6_shade(q):
         B.footprint(q, x, y, 26 + (y - 1180) * .05, g.uniform(60, 120), "#141a2a", alpha=.55)
     B.sand_strokes(q, (0, 1150, W, H), 260, "#2a3448", seed=6, alpha=(.3, .6))
     B.sand_strokes(q, (0, 1150, W, H), 160, "#56627e", seed=61, alpha=(.25, .5))
+    furrows(q, 1180, H, q.rgb[1600, 540], seed=66, step=(32, 52))
 
 def _s6_build(st="crown"):
     R = plate(lens("HERO_MUD", cy=760.0, cx=500.0, zoom=1.14), "golden_shade", flock=0, letters="fresh")
@@ -603,7 +623,9 @@ def _s11_build(st="wake"):
             an = LC.hen(k, hens, x, y - r * .5 - s_ * .2, s_, yaw=(-40 if j % 2 else 40), pitch=30, L=Lc, rd=rd,
                         pose=("flap_up" if j in (5,) else "roost"), face=("sleep" if j in (1, 7) else "calm"))
         hen_key(an)
-    return scene(R, [(lg, {}, "log"), (hens, {}, "hens"), (fx, {}, "fx")], keep=[("hens", .4)], extra_back=lambda q: night_ground(q, R, 11))
+    def eb(q):
+        q.rgb *= np.array([.8, .88, 1.02], np.float32)[None, None, :]; night_ground(q, R, 11)
+    return scene(R, [(lg, {}, "log"), (hens, {}, "hens"), (fx, {}, "fx")], keep=[("hens", .4)], extra_back=eb)
 def _s11_pick(st, f): return "turn" if cur(st, "dot", f) == "turn_to_gap" else "wake"
 register(11, _s11_build, [("wake", dict(st="wake")), ("turn", dict(st="turn"))], pick=_s11_pick, median=40.0, deep=.045, drift=(0.0, -.2))
 
@@ -626,7 +648,7 @@ def _s14_build(st="hen", fall=-1):
         lg.flat(ellipse(380, 1040, 150, 34), "#2e3426"); lg.ink(ellipse(380, 1040, 150, 34), 3, "#20241a")
         if fall >= 0:
             t = fall / float(S14_FALL_N - 1); P = D.sample_spline(S14_FALL, 120, closed=False); x_, y_ = P[min(119, int(t * 119))][:2]
-            LC.feather(fx, x_, y_, 120, ang=-14 + (1 - t) * 34 * math.sin(t * 9.0), col="speckled_crest", L=Lc, rd=rd, curl=.25, rim_k=1.4)
+            LC.feather(fx, x_, y_, 120, ang=-14 + (1 - t) * 34 * math.sin(t * 9.0), col="#f4f2ec", L=Lc, rd=rd, curl=.25, rim_k=1.4)
             key_disc(x_, y_, 50)
     if st == "liz":
         a = LC.lizard(liz, 1060, 800, 560, yaw=-90, pitch=0, L=Lc, rd=(-.35, -1.0), pose="rock_settle", face="private", garland="wilting",
@@ -657,7 +679,7 @@ register(14, _s14_build, [("hen", dict(st="hen")), ("liz", dict(st="liz", _sprit
 # above, searching; on 'blamed' (1424) every head swings to glare at the frog, the frog's eyes go round; on 'him' (1444) he sinks slowly,
 # eyes last (sink 1445 -> 1469, latched drawings); behind them on THE ROCK the lizard basks, eyes shut, belly rounder, and sweeps his tail
 # ============================================================================================================================
-S15_FROG = (560.0, 1150.0, 230.0)
+S15_FROG = (560.0, 1110.0, 230.0)
 S15_SINK = (0.0, .3, .55, .8, 1.0)
 def lily_pad(p, x, y, s, L, rd):
     lp = D.path_diff(ellipse(x, y + s * .28, s * .85, s * .25), poly([(x, y + s * .28), (x + s * .9, y + s * .1), (x + s * .9, y + s * .32)]))
@@ -690,7 +712,7 @@ def _s15_build(st="search", sink=0.0, tail=0):
         for k in range(3):
             r_ = fs * (.55 + .25 * k) * (.6 + .4 * sink)
             pad.ink(ellipse(fx_, fy_ + fs * .2, r_, r_ * .22), 4, "#d8e0e8", alpha=.75 - .2 * k)
-    key_disc(fx_, fy_, fs * .6)
+    key_disc(fx_, fy_ - fs * .05 + sink * fs * .3, fs * .4)
     return scene(R, [(liz, {}, "liz"), (far, {"blur": .8}, "far"), (near, {}, "near"), (pad, {}, "pad"), (frog_, {}, "frog")],
                  keep=[("liz", .7), ("frog", .7)], extra_back=lambda q: water_detail(q, R, 15))
 
@@ -792,8 +814,9 @@ def _s18_build(st="rock", burst=0.0):
         an = LC.hen(k, hens, x, y, s_, yaw=(70 if whip else -70), L=Lc, rd=rd, pose="stand", face=("awed" if whip else "calm"),
                     look=((.5, -1.0) if whip else (-1.0, -.4)), head_dy=(-.08 if whip else .0))
         hen_key(an)
-    return scene(R, [(rd_, {}, "reeds"), (sp, {}, "splash"), (hens, {}, "hens")], keep=[("hens", .3)],
-                 extra_back=lambda q: water_detail(q, R, 18))
+    def eb(q):
+        water_detail(q, R, 18); night_ground(q, R, 18)
+    return scene(R, [(rd_, {}, "reeds"), (sp, {}, "splash"), (hens, {}, "hens")], keep=[("hens", .3)], extra_back=eb)
 def _s18_pick(st, f):
     u = chan(st, "splash", "burst", f, 0.0); k = 0
     for i, v in enumerate(S18_BURST):
@@ -872,9 +895,9 @@ def moon_sky(pl, R, mx, my, mr=95, seed=0):
     """a painted night sky for the closes (allowed for close shots): blue ramp, the moon with haze rings, stars, thin cloud bars"""
     B.night_sky(pl, (mx, my), mr, seed=seed, box=(0, 0, W, H))
     g = np.random.default_rng(seed)
-    for i in range(5):
-        y = g.uniform(250, 1000); x = g.uniform(-100, 900); w_ = g.uniform(300, 600)
-        pl.flat(ellipse(x + w_ / 2, y, w_ / 2, g.uniform(10, 22)), "#5a6488", alpha=.5)
+    for i in range(16):
+        y = 230 + i * 105 + g.uniform(-20, 20); x = g.uniform(-300, 300); w_ = g.uniform(900, 1500)
+        pl.flat(ellipse(x + w_ / 2, y, w_ / 2, g.uniform(12, 26)), ("#4a5478", "#2a3456")[i % 2], alpha=.6)
 
 def _s25_build(st="a"):
     R = plate(lens("GOLDIE_LOW"), "night", flock=0, log=False)
@@ -890,7 +913,7 @@ def _s25_build(st="a"):
     tint = [min(1, v * 1.45) for v in RW.tint("night")]
     tinted(lg, RW.tint("night")); tinted(gol, tint)
     return scene(R, [(sky, {}, "sky"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("gol", .55)],
-                 glows=[(640, 420, 520, (.7, .78, 1.0), .35)])
+                 glows=[(640, 420, 520, (.7, .78, 1.0), .35)], extra_back=lambda q: night_ground(q, R, 25))
 def _s25_pick(st, f): return "b" if cur(st, "goldie", f) == "look_up_rock" else "a"
 register(25, _s25_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s25_pick, median=34.0, drift=(0.0, -.1))
 
@@ -907,7 +930,8 @@ def _s26_build(st="a"):
     hen_key(an)
     tint = RW.tint("night")
     tinted(liz, [min(1, v * 1.35) for v in tint]); tinted(gol, [min(1, v * 1.4) for v in tint]); tinted(lg, tint)
-    return scene(R, [(liz, {}, "liz"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("liz", .55), ("gol", .5)])
+    return scene(R, [(liz, {}, "liz"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("liz", .65), ("gol", .5)],
+                 extra_back=lambda q: night_ground(q, R, 26))
 register(26, _s26_build, [("a", dict(st="a"))], median=34.0, drift=(0.0, -.15))
 
 def _s27_build(st="a"):
@@ -980,11 +1004,12 @@ def _s32_build(st="a"):
     liz_key(a)
     def shaft(q):
         q.add(poly([(250, 0), (620, 0), (1080, 1500), (620, 1920)]), "#c8d8e0", alpha=.22, blur=40)
+        furrows(q, 900, H, q.rgb[1500, 300], seed=32)
         for i in range(5): B.fern(q, (80, 980, 160, 1020, 520)[i], (1500, 1300, 300, 900, 1700)[i], 260, (60, 120, 40, 130, 90)[i], "#3a6030", w=10, seed=40 + i)
     return scene(R, [(liz, {}, "liz")], keep=[("liz", .7)], extra_back=shaft, glows=[(430, 200, 600, (.78, .86, .9), .3)])
 def _s32_draw(c, f, st, S, name):
     u = chan(st, "lizard", "cross", f, 0.0)
-    B.put(c, S[name], dx=-60 + 140 * u, dy=60 - 160 * u)
+    B.put(c, S[name], dx=-60 + 140 * u, dy=60 - 160 * u, scale=1.24, about=(540, 960))
 def _s32_pick(st, f): return "a" if (f - int(st.get("f0", 0))) % 24 < 12 else "b"
 register(32, _s32_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s32_pick, draw=_s32_draw, median=36.0, drift=(0.0, 0.0))
 
