@@ -900,3 +900,34 @@ a screen position and size, and return anchors (head x, y, r; hands; feet; full 
    against his tail asleep (45); the new flock pecking, ring roosting, asleep heap, behind asleep, on its log facing the river.
 6. **gate(p, x, y, s, t)** latched drawings ajar / swinging / shut with the latch dropped (48).
 Until CAST_READY, C plans and paints only its own places; nothing of C's renders with the cast.
+
+## Choreographer requests
+
+From the Choreographer (2026-12-13), `work/choreo/make_beats_full.py` -> `beats_full.json`. Each is a latched drawing (blend 0 the frame before, 1 on the frame given; never a partial blend). Frames are global at 60 fps and are the first frame the drawing is on screen. Some of these the batch notes already plan (scan steps, anticipation, gate swinging, reflection broken): the names below are the ones beats_full.json uses.
+
+| shot | actor | new drawing | on screen from | why |
+|---|---|---|---|---|
+| 4 | lizard | `tongue_fork_in` | 433 | the fork closing, tongue half in with the feather (between tongue_flick_feather 431 and the lip clean) |
+| 4 | lizard | `setdown_lip_clean` | 435 | jaws shut, lip clean: the feather gone (held to the cut) |
+| 10 | lizard | `private_tongue_fork` | 970 (again 980, 992) | PRIVATE face, the tongue fork spread wide |
+| 10 | lizard | `private_tongue_flick` | 972 (again 986) | PRIVATE face, the tongue tip flicked up |
+| 19 | crowd | `watch_120` | 1776 (cut) -> cheer_120 at 1780 | the 120 on the bank, heads up and turned to him, beaks shut, wings folded: the G5 cheer erupts from it 1 f before 'a-NOTH-er' |
+| 20 | crowd | `watch_80` | 1871 (cut) -> cheer_80 at 1874 | the same for 80 |
+| 21 | crowd | `watch_25` | 1951 (cut) -> cheer_25 at 1955 | the same for 25 |
+| 29 | lizard | `anticip_jaws_wide` | 2810 | the anticipation: jaws widest, head drawn back, 4 f before the strike (2814) |
+| 30 | feather | `none` | 2891 | the falling golden feather's layer goes empty the frame back_pile13 (with it on top) latches |
+| 34 | lizard | `scan_l1`, `scan_l2`, `scan_l3` | 3193, 3197, 3201 | the head yaw steps to scan_left (3205), on fours |
+| 34 | lizard | `scan_r1`, `scan_r2`, `scan_r3` | 3229, 3233, 3237 | the steps back across to scan_right (3241) |
+| 48 | gate | `swinging` | 4561 | half shut, between ajar and shut (4565) |
+| 49 | reflection | `broken` | 4620 | ripples break the reflection on 'SELF'; `gone` latches 4634 on 'WORTH' |
+| 55 | lizard | `turn_1`, `turn_2`, `turn_3`, `turn_4` | 5194, 5196, 5199, 5202 | the head turning to the lens (the eyes already on it), slowing into look_at_lens 5206 |
+
+Layer channels the beats key (0-1 unless noted; move that layer along its drawn path or about its joint, never an in-between limb, never a fade):
+- 1 goldie `wing` (sign = wings up / down, on twos until 40); splash `ring` saw; lizard `sheets` saw.
+- 2, 19-21 rescue_pose: `dy` step bob (identical from each cut), `sheets` saw; hen `swing` -1..1; 21 lizard `lift` px (-6 from 2009) and `wobble` px; crowd `wobble` sign.
+- 3 lizard `eye.slide` (261 -> 266). 4 goldie `drops` (380 -> 400). 6 lizard `garland.drop` (t^2, 556 -> 569) and `garland.swing` (-1..1, 569 -> 578); pearl holds the chain in her beak while garland.drop == 0.
+- 8, 12, 13, 33 lizard `tongue` stepped (0 in, 1 out, 2 fork). 8 and 44 lizard `membrane` (the nictitating-membrane sweep; 44's is the 'still_blink').
+- 9 pearl `lids`. 11, 16, 24, 25 `pupil` (eyes lead the head). 12 rock `feather.rock` -1..1. 14 snout `enter`; hen `feather.fall` + `feather.turn`. 15 frog `sink`, `throat` saw.
+- 18 splash `burst`. 29 burst `burst.t` (2814 -> 2860). 30 feather `fall` + `sway` (every frame 2861 -> 2890). 31 lizard `adv`, `fern`. 32 `cross`, `tail.swing`. 37 `walk`.
+- 39 shadow `tail.x` (3744 -> 3774). 47 newrock `feather.fall` + `feather.sway` (4487 -> 4506). 49 newhen2 `drink`. 50 lizard `pupil` (4730 -> 4740). 51 newhen `run` (in_cubic 4813 -> 4843), splash `jump` (4794 -> 4810), `rings` saw. 55 lizard `pupil` (5182 -> 5192).
+- Light: `lamp` + `lamp_glow` (35 at 3351, 41 at 3918), `flood` + `flood_glow` (43 at 4076), `glint` + `glint_glow` (54 at 5081): the state latches, the glow eases in 14 f and holds.

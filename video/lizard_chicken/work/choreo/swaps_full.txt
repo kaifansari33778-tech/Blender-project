@@ -1,0 +1,58 @@
+# lizard_chicken swap frames (Choreographer, work/choreo/make_beats_full.py). Frame = the first frame drawing B is on screen: blend 0 on the frame before,
+# 1 (or the settle value) on this frame, never in between (hard latch, no dissolve). Layer moves (`part.channel` 0-1) and per-frame paths are in beats_full.json marks.
+
+1: 41 goldie: hang_flap_wet -> hang_relief_wet [blend 1.06 -> 1 by 49]; 41 lizard: surface_jaws_34FL -> heave_up_34FL [blend 1.06 -> 1 by 49]
+2: 202 crowd: pecking_200 -> awed_turned [blend 1.04 -> 1 by 208]
+3: 294 lizard: profile_eye_side -> profile_curl [blend 1.04 -> 1 by 300]
+4: 380 goldie: hang_relief_wet -> stand_fluff_adore [blend 1.06 -> 1 by 388]; 380 lizard: setdown_hold_34FR_high -> setdown_jaws_open [blend 1.04 -> 1 by 386]; 431 lizard: setdown_jaws_open -> tongue_flick_feather (stage); 433 lizard: tongue_flick_feather -> tongue_fork_in (stage); 435 lizard: tongue_fork_in -> setdown_lip_clean
+5: 518 crowd: rush_in -> hoist [blend 1.06 -> 1 by 526]; 518 lizard: lifted_start -> crowd_surf [blend 1.06 -> 1 by 526]
+6: 600 lizard: rock_crowned -> rock_crowned_bliss [blend 1.04 -> 1 by 606]
+7: 704 flock: log_row_settle -> log_row_look_left
+8: 779 lizard: rock_climb_top -> rock_sit_public
+9: none (held drawings; layer moves, loops and the camera only)
+10: 968 lizard: rock_close_public -> private_tongue_out (stage); 970 lizard: private_tongue_out -> private_tongue_fork (stage); 972 lizard: private_tongue_fork -> private_tongue_flick (stage); 980 lizard: private_tongue_flick -> private_tongue_fork (stage); 986 lizard: private_tongue_fork -> private_tongue_flick (stage); 992 lizard: private_tongue_flick -> private_tongue_fork; 1000 dot: corner_asleep -> one_eye_open; 1000 lizard: private_tongue_fork -> public_snap; 1008 dot: one_eye_open -> corner_asleep (reaction)
+11: 1094 dot: wake_34F_high -> turn_to_gap
+12: none (held drawings; layer moves, loops and the camera only)
+13: 1303 lizard: rock_sit_private -> rock_lower_far
+14: 1345 hen: speckled_asleep -> gone; 1345 snout: snout_profile_edge -> gone
+15: 1425 flock: edge_search_150 -> glare_frog [blend 1.06 -> 1 by 1433]; 1425 frog: pad_sit -> eyes_round; 1445 frog: eyes_round -> sink (reaction); 1445 lizard: rock_bask_eyes_shut_far -> bask_tail_sweep
+16: 1556 dot: stand_34FR -> turn_to_rock [blend 1.04 -> 1 by 1562]
+17: 1613 flock: yard_120_gaps_high -> yard_turning; 1613 lizard: edge_head_eyes_shut -> eye_open_slit
+18: 1747 flock: ots_four_to_rock -> whip_to_river [blend 1.06 -> 1 by 1755]
+19: 1780 crowd: watch_120 -> cheer_120 [blend 1.04 -> 1 by 1786]
+20: 1874 crowd: watch_80 -> cheer_80 [blend 1.04 -> 1 by 1880]
+21: 1955 crowd: watch_25 -> cheer_25 [blend 1.04 -> 1 by 1961]; 2009 crowd: cheer_25 -> hoist_four_wobble [blend 1.06 -> 1 by 2017]
+22: 2135 flock: log_row_handful -> log_row_12; 2135 night: n1 -> n2; 2135 rock: back_pile6 -> back_pile7
+23: 2241 flock: log_row_4 -> log_row_2; 2241 night: n3 -> n4; 2241 rock: back_pile9 -> back_pile11
+24: 2330 goldie: roost_alone_34FR -> turn_along_log
+25: 2440 goldie: roost_34FL_low -> look_up_rock
+26: none (held drawings; layer moves, loops and the camera only)
+27: 2640 goldie: close_34FR_up -> tilt_wait
+28: 2723 lizard: rock_close_public -> private_still
+29: 2810 lizard: loom_jaws_open -> anticip_jaws_wide (stage); 2814 burst: none -> feathers_blood; 2814 goldie: rock_look_up -> in_jaws; 2814 lizard: anticip_jaws_wide -> strike_clamp
+30: 2891 feather: golden_fall -> none (contact); 2891 rock: back_pile12_close -> back_pile13 (contact)
+31: 2987 lizard: crawl_stride_a -> crawl_stride_b
+32: none (held drawings; layer moves, loops and the camera only)
+33: 3150 newhen: peck -> admire_fluff
+34: 3193 lizard: scan_centre -> scan_l1 (stage); 3197 lizard: scan_l1 -> scan_l2 (stage); 3201 lizard: scan_l2 -> scan_l3 (stage); 3205 lizard: scan_l3 -> scan_left; 3229 lizard: scan_left -> scan_r1 (stage); 3233 lizard: scan_r1 -> scan_r2 (stage); 3237 lizard: scan_r2 -> scan_r3 (stage); 3241 lizard: scan_r3 -> scan_right
+35: none (held drawings; layer moves, loops and the camera only)
+36: 3465 you: stand_look_up_34FL -> lean_eyes_closed
+37: none (held drawings; layer moves, loops and the camera only)
+38: 3650 you: under_umbrella -> tuck_smile
+39: 3744 shadow: none -> tail_on_wall
+40: 3814 shadow: lizard_shadow_ground -> lizard_shadow_lower
+41: 3918 shadow: none -> lizard_shadow_curtain
+42: none (held drawings; layer moves, loops and the camera only)
+43: 4076 shadow: none -> lizard_shadow_building
+44: none (held drawings; layer moves, loops and the camera only)
+45: 4322 newflock: ring_roost -> ring_roost_tuck
+46: none (held drawings; layer moves, loops and the camera only)
+47: 4507 newrock: back_newpile0 -> back_newpile1 (contact)
+48: 4561 gate: ajar -> swinging (stage); 4565 gate: swinging -> shut
+49: 4620 reflection: clear -> broken (stage); 4634 reflection: broken -> gone
+50: 4730 lizard: rock_sit_public_eyes_half -> eye_slide_flock
+51: 4813 newhen: startle -> run_right
+52: 4872 lizard: rock_foot_close_public -> chin_up_over_hen
+53: 5000 lizard: rock_sit_public_front -> rock_sit_public_chin_high
+54: none (held drawings; layer moves, loops and the camera only)
+55: 5192 lizard: close_34FL_look_flock -> eyes_to_lens; 5194 lizard: eyes_to_lens -> turn_1 (stage); 5196 lizard: turn_1 -> turn_2 (stage); 5199 lizard: turn_2 -> turn_3 (stage); 5202 lizard: turn_3 -> turn_4 (stage); 5206 lizard: turn_4 -> look_at_lens

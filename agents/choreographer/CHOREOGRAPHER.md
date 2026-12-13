@@ -342,3 +342,14 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **A "warning" the lead quotes may come from the test fixture.** The 30 px / 30 f shake in test_timeline is the test's own deliberate case. Label fixture warnings EXPECTED. Add a real-beats test that loads shotlist_full + beats_full and asserts tl.warn == [].
 - **Accent spacing under 60 f** is allowed only with a written reason in the checker (CLOSE_OK): a slip-fall-catch counts as one accent; the lead's two actions on adjacent words can be closer.
 - Reference strips are still not on disk (agents/choreographer/work missing). Peak beats were checked from per-frame timeline evaluation against the measured numbers (land 0-3 f early, 8 f settle, 6% overshoot).
+
+## 28. Lizard Chicken (2026-12-13): lessons
+
+- **The lead's frames can be word starts too.** 'hundreds' 191 (vowel 203: the h hisses 190-202), 'hero' 556 (570), 'blamed' 1418 (1426), 'said' 'about 962' (969). Measure every gag word on both bands before using any frame from a brief. When the lead's action has to start on a cut (the eye slide at 261, the daisy chain at 556), start the move there and land it on the vowel.
+- **A gag the cut already shows** (G5: the rescue pose is complete on the cut, 4-6 f before 'a-NOTH-er') needs a second element to land on the vowel. Open on a held 'watch' drawing and latch the cheer 1 f before the vowel, 3-4 f after the cut. Mark it exempt from the 15 f edge rule and give the lead's reason.
+- **Quiet zones by frame range, not by shot list:** QUIET_RANGES from the lead's frames, plus a SOFT set for the Director's cold shots. swap() asserts that there is no overshoot in either. Quiet zones get no wind-ups and no gags.
+- **The lizard has no 3 f blink.** His slow blink is a `membrane` channel (6 f across, 3 f held, 8 f back), used twice in the film. The checker lists any lizard blinks (must be empty).
+- **Light states latch too:** the lamp, floodlights and glint are stepped 0/1 states on the beat frame, with a `_glow` channel easing in over 14 f and holding. The checker landing kind is 'lightstep'.
+- **No bump on a kill when the lead says no shake,** even if the CONTRACT lists one. Freeze every loop before the strike so only the camera creeps.
+- **Blinks during a travel slide are fine:** the blink-in-a-move check skips kind 'travel'.
+- Reference strips are still not on disk (agents/choreographer/work missing).

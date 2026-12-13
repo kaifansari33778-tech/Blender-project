@@ -1,0 +1,2568 @@
+{
+ "shots": 55,
+ "missing_shots": [],
+ "beats": 72,
+ "changes": 87,
+ "moves": 36,
+ "drawings": 214,
+ "timeline_warnings": [],
+ "evaluation_errors": [],
+ "landing_problems": [],
+ "gags_not_0_3_before_vowel": [],
+ "gags_in_quiet_zone": [],
+ "ghost_frames": [],
+ "ghost_count": 0,
+ "pop_backs": [],
+ "latch_breaks": [],
+ "overshoot_in_quiet": [],
+ "overshoot_swaps_in_calm": [],
+ "windups_in_quiet": [],
+ "shake_frames": [],
+ "size_keys_on_actors": [],
+ "px_steps_over_8": [],
+ "light_ramps_fall_back": [],
+ "edge_moves": [],
+ "edge_exempt": {
+  "3 lizard": "the eye slide starts ON the cut 261 (lead: 'the eye slide at 261') and lands 1 f before 'WATCHED' (267)",
+  "6 lizard": "the chain is falling from the cut (the lead's 556) and lands 1 f before 'HE-ro' (570): one drop across the opening",
+  "14 snout": "the creep runs from the cut to the take: it is the set-up of 'took ONE' (S 1346)",
+  "16 dot": "'ASK-ing' (1557) is 22 f before the cut 1579: the turn sits on the word",
+  "19 crowd": "G5 (lead): the cheer lands 1 f before the vowel of 'a-NOTH-er', 3-4 f after the cut; the cut and the cheer read as one beat",
+  "20 crowd": "G5 (lead): the cheer lands 1 f before the vowel of 'a-NOTH-er', 3-4 f after the cut; the cut and the cheer read as one beat",
+  "21 crowd": "G5 (lead): the cheer lands 1 f before the vowel of 'a-NOTH-er', 3-4 f after the cut; the cut and the cheer read as one beat",
+  "29 lizard": "the anticipation drawing 12 f after the cut is the Director's 2810 (4 f before the strike)",
+  "30 feather": "the feather is falling at the cut (it left the burst in 29): one fall across the opening",
+  "31 lizard": "the slide toward the lens runs from the cut (travel, not a beat)",
+  "32 lizard": "the crossing runs the whole shot (travel)",
+  "37 protector": "travel",
+  "37 you": "travel",
+  "48 gate": "'FREE-dom' (4567) is 21 f after the cut 4546: the swing starts 4 f before it",
+  "51 splash": "the fish is mid-jump at the cut: the cause of her startle"
+ },
+ "blinks_on_noblink_faces": [],
+ "blinks_badly_placed": [],
+ "breath_out_of_range": [],
+ "drift_under_0_5px": {},
+ "still_over_21pct": {},
+ "camera_only_over_21pct": {},
+ "accents_under_60f": [],
+ "r_cam_first_frames": {
+  "8": [
+   1.0,
+   0
+  ],
+  "12": [
+   1.0,
+   0
+  ],
+  "13": [
+   1.0,
+   0
+  ],
+  "22": [
+   1.0,
+   0
+  ],
+  "23": [
+   1.0,
+   0
+  ],
+  "47": [
+   1.0,
+   0
+  ],
+  "50": [
+   1.0,
+   0
+  ]
+ },
+ "lizard_3f_blinks": [],
+ "drawings_added": [
+  [
+   "4",
+   "lizard",
+   "tongue_fork_in"
+  ],
+  [
+   "4",
+   "lizard",
+   "setdown_lip_clean"
+  ],
+  [
+   "10",
+   "lizard",
+   "private_tongue_fork"
+  ],
+  [
+   "10",
+   "lizard",
+   "private_tongue_flick"
+  ],
+  [
+   "19",
+   "crowd",
+   "watch_120"
+  ],
+  [
+   "20",
+   "crowd",
+   "watch_80"
+  ],
+  [
+   "21",
+   "crowd",
+   "watch_25"
+  ],
+  [
+   "29",
+   "lizard",
+   "anticip_jaws_wide"
+  ],
+  [
+   "30",
+   "feather",
+   "none"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_r1"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_l1"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_r2"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_l3"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_l2"
+  ],
+  [
+   "34",
+   "lizard",
+   "scan_r3"
+  ],
+  [
+   "48",
+   "gate",
+   "swinging"
+  ],
+  [
+   "49",
+   "reflection",
+   "broken"
+  ],
+  [
+   "55",
+   "lizard",
+   "turn_2"
+  ],
+  [
+   "55",
+   "lizard",
+   "turn_3"
+  ],
+  [
+   "55",
+   "lizard",
+   "turn_1"
+  ],
+  [
+   "55",
+   "lizard",
+   "turn_4"
+  ]
+ ],
+ "gag_table": [
+  {
+   "shot": "2",
+   "gag": "G1",
+   "actor": "crowd",
+   "word": "hundreds",
+   "key": 202,
+   "vowel": 203,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "3",
+   "gag": "G1",
+   "actor": "lizard",
+   "word": "watched.",
+   "key": 266,
+   "vowel": 267,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "6",
+   "gag": "G2",
+   "actor": "lizard",
+   "word": "hero.",
+   "key": 569,
+   "vowel": 570,
+   "editor_vowel": 556,
+   "early": 1,
+   "early_vs_editor": -13,
+   "rule": "gag"
+  },
+  {
+   "shot": "10",
+   "gag": "G3",
+   "actor": "lizard",
+   "word": "said.",
+   "key": 968,
+   "vowel": 969,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  },
+  {
+   "shot": "10",
+   "gag": "G3",
+   "actor": "lizard",
+   "word": "",
+   "key": 1000,
+   "vowel": null,
+   "editor_vowel": null,
+   "early": null,
+   "early_vs_editor": null,
+   "rule": "free"
+  },
+  {
+   "shot": "15",
+   "gag": "G4b",
+   "actor": "flock",
+   "word": "blamed",
+   "key": 1425,
+   "vowel": 1426,
+   "editor_vowel": 1418,
+   "early": 1,
+   "early_vs_editor": -7,
+   "rule": "gag"
+  },
+  {
+   "shot": "15",
+   "gag": "G4b",
+   "actor": "frog",
+   "word": "blamed",
+   "key": 1425,
+   "vowel": 1426,
+   "editor_vowel": 1418,
+   "early": 1,
+   "early_vs_editor": -7,
+   "rule": "gag"
+  },
+  {
+   "shot": "19",
+   "gag": "G5",
+   "actor": "crowd",
+   "word": "another",
+   "key": 1780,
+   "vowel": 1781,
+   "editor_vowel": 1781,
+   "early": 1,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "20",
+   "gag": "G5",
+   "actor": "crowd",
+   "word": "Another",
+   "key": 1874,
+   "vowel": 1875,
+   "editor_vowel": 1877,
+   "early": 1,
+   "early_vs_editor": 3,
+   "rule": "gag"
+  },
+  {
+   "shot": "21",
+   "gag": "G5",
+   "actor": "crowd",
+   "word": "Another",
+   "key": 1955,
+   "vowel": 1956,
+   "editor_vowel": 1957,
+   "early": 1,
+   "early_vs_editor": 2,
+   "rule": "gag"
+  },
+  {
+   "shot": "21",
+   "gag": "G5",
+   "actor": "crowd",
+   "word": "trust",
+   "key": 2009,
+   "vowel": 2011,
+   "editor_vowel": 2010,
+   "early": 2,
+   "early_vs_editor": 1,
+   "rule": "gag"
+  },
+  {
+   "shot": "34",
+   "gag": "G6b",
+   "actor": "lizard",
+   "word": "chicken.",
+   "key": 3205,
+   "vowel": 3206,
+   "editor_vowel": null,
+   "early": 1,
+   "early_vs_editor": null,
+   "rule": "gag"
+  }
+ ],
+ "shot_stats": {
+  "1": {
+   "frames": 115,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09989,
+    "about": [
+     560,
+     820
+    ],
+    "direction": "push the hook's faster push",
+    "pct_per_s": 5.26
+   }
+  },
+  "2": {
+   "frames": 146,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.12878,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.33
+   }
+  },
+  "3": {
+   "frames": 68,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05775,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "4": {
+   "frames": 138,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11988,
+    "about": [
+     500,
+     820
+    ],
+    "direction": "push",
+    "pct_per_s": 5.25
+   }
+  },
+  "5": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07714,
+    "z1": 1.0,
+    "about": [
+     540,
+     820
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.26
+   }
+  },
+  "6": {
+   "frames": 86,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0733,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "7": {
+   "frames": 94,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08006,
+    "z1": 1.0,
+    "about": [
+     500,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.16
+   }
+  },
+  "8": {
+   "frames": 132,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11669,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push R_CAM opens at 1.0 every visit and creeps in",
+    "pct_per_s": 5.34
+   }
+  },
+  "9": {
+   "frames": 52,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04301,
+    "about": [
+     520,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "10": {
+   "frames": 113,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.09524,
+    "z1": 1.0,
+    "about": [
+     540,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "11": {
+   "frames": 109,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09297,
+    "about": [
+     500,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.16
+   }
+  },
+  "12": {
+   "frames": 97,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08552,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push R_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "13": {
+   "frames": 89,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07839,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push R_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "14": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05507,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.33
+   }
+  },
+  "15": {
+   "frames": 102,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0897,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.33
+   }
+  },
+  "16": {
+   "frames": 86,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07327,
+    "z1": 1.0,
+    "about": [
+     520,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "17": {
+   "frames": 94,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07486,
+    "about": [
+     540,
+     600
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "18": {
+   "frames": 103,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0821,
+    "about": [
+     540,
+     600
+    ],
+    "direction": "push",
+    "pct_per_s": 4.83
+   }
+  },
+  "19": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08349,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.33
+   }
+  },
+  "20": {
+   "frames": 80,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07016,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.33
+   }
+  },
+  "21": {
+   "frames": 125,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.11013,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.33
+   }
+  },
+  "22": {
+   "frames": 99,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.0873,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push R_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "23": {
+   "frames": 91,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08017,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push R_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "24": {
+   "frames": 133,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.11142,
+    "about": [
+     400,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "25": {
+   "frames": 132,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.11135,
+    "z1": 1.0,
+    "about": [
+     520,
+     720
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.1
+   }
+  },
+  "26": {
+   "frames": 67,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05569,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "27": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08106,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push 'locked' for the silence: the slowest creep",
+    "pct_per_s": 5.17
+   }
+  },
+  "28": {
+   "frames": 105,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08621,
+    "about": [
+     520,
+     660
+    ],
+    "direction": "push",
+    "pct_per_s": 4.97
+   }
+  },
+  "29": {
+   "frames": 63,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05478,
+    "about": [
+     540,
+     860
+    ],
+    "direction": "push 'locked' for the kill: the slowest creep",
+    "pct_per_s": 5.3
+   }
+  },
+  "30": {
+   "frames": 82,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07206,
+    "z1": 1.0,
+    "about": [
+     540,
+     1000
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.34
+   }
+  },
+  "31": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07153,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "32": {
+   "frames": 74,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.06136,
+    "about": [
+     600,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.04
+   }
+  },
+  "33": {
+   "frames": 75,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.06455,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "34": {
+   "frames": 116,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10032,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push 'locked': the slowest creep, the scan is the move",
+    "pct_per_s": 5.23
+   }
+  },
+  "35": {
+   "frames": 131,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.1121,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "36": {
+   "frames": 120,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.10381,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "37": {
+   "frames": 68,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.05778,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "38": {
+   "frames": 79,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.06726,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "39": {
+   "frames": 96,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07945,
+    "about": [
+     520,
+     680
+    ],
+    "direction": "push",
+    "pct_per_s": 5.02
+   }
+  },
+  "40": {
+   "frames": 92,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08082,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "push",
+    "pct_per_s": 5.33
+   }
+  },
+  "41": {
+   "frames": 83,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07071,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "42": {
+   "frames": 69,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.05864,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "43": {
+   "frames": 117,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.10003,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "44": {
+   "frames": 104,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08878,
+    "about": [
+     560,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "45": {
+   "frames": 106,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0916,
+    "z1": 1.0,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.23
+   }
+  },
+  "46": {
+   "frames": 85,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07088,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "push",
+    "pct_per_s": 5.06
+   }
+  },
+  "47": {
+   "frames": 105,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09264,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push NR_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "48": {
+   "frames": 58,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04915,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "49": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.08349,
+    "z1": 1.0,
+    "about": [
+     540,
+     900
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.33
+   }
+  },
+  "50": {
+   "frames": 95,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.08373,
+    "about": [
+     540,
+     960
+    ],
+    "direction": "push NR_CAM creeps in from 1.0",
+    "pct_per_s": 5.34
+   }
+  },
+  "51": {
+   "frames": 53,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.04536,
+    "about": [
+     540,
+     800
+    ],
+    "direction": "push",
+    "pct_per_s": 5.23
+   }
+  },
+  "52": {
+   "frames": 88,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.07502,
+    "z1": 1.0,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "pull",
+    "pct_per_s": 5.17
+   }
+  },
+  "53": {
+   "frames": 112,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.09572,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push",
+    "pct_per_s": 5.17
+   }
+  },
+  "54": {
+   "frames": 120,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.952,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.180408,
+    "about": [
+     540,
+     700
+    ],
+    "direction": "special the payoff push: +0.08 in_out 5047-5136 (still 30 f before the cut) on top of a linear creep",
+    "pct_per_s": null
+   }
+  },
+  "55": {
+   "frames": 88,
+   "still_pct": 0.0,
+   "camera_only_pct": 0.0,
+   "drift_min_px": 0.53,
+   "drift_mean_px": 0.53,
+   "cam": {
+    "z0": 1.0,
+    "z1": 1.07502,
+    "about": [
+     540,
+     760
+    ],
+    "direction": "push 'locked' for the look: the slowest creep toward his eyes",
+    "pct_per_s": 5.17
+   }
+  }
+ },
+ "landings": [
+  {
+   "shot": "1",
+   "word": "pulled",
+   "S": 42,
+   "ED": 779,
+   "rule": "beat",
+   "planned": 41,
+   "shown": 41,
+   "window": [
+    39,
+    42
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the heave on 'PULLED' (wind-up 6 f sinking 4 px, latch, blend 1.06 -> 1 over 8 f); Goldie panic -> relief on the same frame",
+   "ok": true
+  },
+  {
+   "shot": "2",
+   "word": "hundreds",
+   "S": 203,
+   "ED": null,
+   "rule": "gag",
+   "planned": 202,
+   "shown": 202,
+   "window": [
+    200,
+    203
+   ],
+   "gag": "G1",
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "G1: every head in the crowd turns up to him in ONE frame on 'HUN-dreds' (latch, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "watched.",
+   "S": 267,
+   "ED": null,
+   "rule": "gag",
+   "planned": 266,
+   "shown": 266,
+   "window": [
+    264,
+    267
+   ],
+   "gag": "G1",
+   "actor": "lizard",
+   "kind": "chan",
+   "what": "G1: his eye slides sideways to the crowd, from the cut 261 to 266 (out_cubic 5 f), 1 f before 'WATCHED' (267)",
+   "ok": true
+  },
+  {
+   "shot": "3",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 294,
+   "shown": 294,
+   "window": [
+    293,
+    295
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the mouth corner curls round the hen and the eye narrows (latch, 1.04 -> 1 over 6 f; the Director's 294, after the word)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "safely",
+   "S": 381,
+   "ED": null,
+   "rule": "beat",
+   "planned": 380,
+   "shown": 380,
+   "window": [
+    378,
+    381
+   ],
+   "gag": null,
+   "actor": "goldie",
+   "kind": "swap",
+   "what": "Goldie plops out onto her feet and fluffs, staring up adoring (latch, 1.06 -> 1 over 8 f); his jaws open on the same frame (1.04)",
+   "ok": true
+  },
+  {
+   "shot": "4",
+   "word": "them,",
+   "S": 432,
+   "ED": null,
+   "rule": "beat",
+   "planned": 431,
+   "shown": 431,
+   "window": [
+    429,
+    432
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the stuck golden feather: the tongue flicks it in, 3 drawings on twos, then the lip clean (the first feather, a plant)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "called",
+   "S": 519,
+   "ED": null,
+   "rule": "beat",
+   "planned": 518,
+   "shown": 518,
+   "window": [
+    516,
+    519
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the hoist: the lizard rides the carpet of hens on 'CALLED' (wind-up 6 f, latch, 1.06 -> 1 over 8 f)",
+   "ok": true
+  },
+  {
+   "shot": "5",
+   "word": "called",
+   "S": 519,
+   "ED": null,
+   "rule": "beat",
+   "planned": 518,
+   "shown": 518,
+   "window": [
+    516,
+    519
+   ],
+   "gag": null,
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "the carpet of hens, the same frame",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "hero.",
+   "S": 570,
+   "ED": 556,
+   "rule": "gag",
+   "planned": 569,
+   "shown": 569,
+   "window": [
+    567,
+    570
+   ],
+   "gag": "G2",
+   "actor": "lizard",
+   "kind": "chan",
+   "what": "G2: the daisy chain drops from Pearl's beak (t^2 from the cut 556) and lands round his neck 1 f before 'HE-ro' (570); a 1-0.4-0 swing settles it in 9 f",
+   "ok": true
+  },
+  {
+   "shot": "6",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 600,
+   "shown": 600,
+   "window": [
+    599,
+    601
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "he lifts his chin and shuts his eyes in bliss (latch, 1.04 -> 1 over 6 f; the Director's 600, after the word)",
+   "ok": true
+  },
+  {
+   "shot": "7",
+   "word": "saw",
+   "S": 705,
+   "ED": null,
+   "rule": "beat",
+   "planned": 704,
+   "shown": 704,
+   "window": [
+    702,
+    705
+   ],
+   "gag": null,
+   "actor": "flock",
+   "kind": "swap",
+   "what": "every head lifts and turns left toward the rock on 'SAW' (one latched frame, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "8",
+   "word": "rock",
+   "S": 782,
+   "ED": 779,
+   "rule": "beat",
+   "planned": 779,
+   "shown": 779,
+   "window": [
+    779,
+    779
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "he settles flat on the rock on 'ROCK' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "said.",
+   "S": 969,
+   "ED": null,
+   "rule": "gag",
+   "planned": 968,
+   "shown": 968,
+   "window": [
+    966,
+    969
+   ],
+   "gag": "G3",
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "G3: the PRIVATE face latched and the tongue slides out toward the log on 'SAID' (out, fork, flick on twos; then a slow fork/flick on sixes)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1000,
+   "shown": 1000,
+   "window": [
+    999,
+    1001
+   ],
+   "gag": "G3",
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "G3 snap: Dot opens one eye and in that same frame he is PUBLIC again, tongue gone (1 f latch, no settle)",
+   "ok": true
+  },
+  {
+   "shot": "10",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1000,
+   "shown": 1000,
+   "window": [
+    999,
+    1001
+   ],
+   "gag": null,
+   "actor": "dot",
+   "kind": "swap",
+   "what": "Dot opens one eye (the same frame); shuts it 8 f later",
+   "ok": true
+  },
+  {
+   "shot": "11",
+   "word": "one",
+   "S": 1095,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1094,
+   "shown": 1094,
+   "window": [
+    1092,
+    1095
+   ],
+   "gag": null,
+   "actor": "dot",
+   "kind": "swap",
+   "what": "Dot turns her head to the empty place on 'ONE' (eyes lead 3 f, latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "12",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1166,
+   "shown": 1166,
+   "window": [
+    1165,
+    1167
+   ],
+   "gag": null,
+   "actor": "rock",
+   "kind": "chan",
+   "what": "the single white feather rocks once in the breeze and settles (1 -> -0.4 -> 0, 22 f; the Director's 1166)",
+   "ok": true
+  },
+  {
+   "shot": "13",
+   "word": "lizard",
+   "S": 1304,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1303,
+   "shown": 1303,
+   "window": [
+    1301,
+    1304
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "he lowers his head off the far side of the rock toward the log (one latched drawing, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "14",
+   "word": "one,",
+   "S": 1346,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1345,
+   "shown": 1345,
+   "window": [
+    1343,
+    1346
+   ],
+   "gag": null,
+   "actor": "hen",
+   "kind": "swap",
+   "what": "the hen and the snout are gone in one frame on 'took ONE' (latched); a speckled feather turns down on a drawn path (30 f)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "blamed",
+   "S": 1426,
+   "ED": 1418,
+   "rule": "gag",
+   "planned": 1425,
+   "shown": 1425,
+   "window": [
+    1423,
+    1426
+   ],
+   "gag": "G4b",
+   "actor": "flock",
+   "kind": "swap",
+   "what": "G4b: every head swings to glare at the frog in ONE frame on 'BLAMED' (latch, 1.06 -> 1 over 8 f); the frog's eyes go round the same frame",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "blamed",
+   "S": 1426,
+   "ED": 1418,
+   "rule": "gag",
+   "planned": 1425,
+   "shown": 1425,
+   "window": [
+    1423,
+    1426
+   ],
+   "gag": "G4b",
+   "actor": "frog",
+   "kind": "swap",
+   "what": "the frog's eyes go round (latched; holds dead still 20 f)",
+   "ok": true
+  },
+  {
+   "shot": "15",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 1445,
+   "shown": 1445,
+   "window": [
+    1444,
+    1446
+   ],
+   "gag": null,
+   "actor": "frog",
+   "kind": "swap",
+   "what": "the frog sinks, eyes last (latched sink drawing + `sink` 0 -> 1 in_out 24 f); the lizard's lazy tail sweep the same frame",
+   "ok": true
+  },
+  {
+   "shot": "16",
+   "word": "asking",
+   "S": 1557,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1556,
+   "shown": 1556,
+   "window": [
+    1554,
+    1557
+   ],
+   "gag": null,
+   "actor": "dot",
+   "kind": "swap",
+   "what": "Dot turns her head toward the rock on 'ASK-ing' (eyes lead 3 f, latch, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "friends",
+   "S": 1614,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1613,
+   "shown": 1613,
+   "window": [
+    1611,
+    1614
+   ],
+   "gag": null,
+   "actor": "flock",
+   "kind": "swap",
+   "what": "two more hens turn their faces up to the rock on 'FRIENDS'; the lizard's eye opens to a slit the same frame (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "17",
+   "word": "friends",
+   "S": 1614,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1613,
+   "shown": 1613,
+   "window": [
+    1611,
+    1614
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the eye slit opens",
+   "ok": true
+  },
+  {
+   "shot": "18",
+   "word": "river",
+   "S": 1748,
+   "ED": null,
+   "rule": "beat",
+   "planned": 1747,
+   "shown": 1747,
+   "window": [
+    1745,
+    1748
+   ],
+   "gag": null,
+   "actor": "flock",
+   "kind": "swap",
+   "what": "every head whips to the river on 'RIV-er' (1 f latch, 1.06 -> 1 over 8 f), 4 f after the splash starts",
+   "ok": true
+  },
+  {
+   "shot": "19",
+   "word": "another",
+   "S": 1781,
+   "ED": 1781,
+   "rule": "gag",
+   "planned": 1780,
+   "shown": 1780,
+   "window": [
+    1778,
+    1781
+   ],
+   "gag": "G5",
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "G5: THE RESCUE POSE again (pixel-identical, from the cut 1776) and the crowd of 120 erupts into its cheer 1 f before the vowel of 'a-NOTH-er' (latch, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "20",
+   "word": "Another",
+   "S": 1875,
+   "ED": 1877,
+   "rule": "gag",
+   "planned": 1874,
+   "shown": 1874,
+   "window": [
+    1874,
+    1875
+   ],
+   "gag": "G5",
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "G5: THE RESCUE POSE again (pixel-identical, from the cut 1871) and the crowd of 80 erupts into its cheer 1 f before the vowel of 'a-NOTH-er' (latch, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "Another",
+   "S": 1956,
+   "ED": 1957,
+   "rule": "gag",
+   "planned": 1955,
+   "shown": 1955,
+   "window": [
+    1954,
+    1956
+   ],
+   "gag": "G5",
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "G5: THE RESCUE POSE again (pixel-identical, from the cut 1951) and the crowd of 25 erupts into its cheer 1 f before the vowel of 'a-NOTH-er' (latch, 1.04 -> 1 over 6 f)",
+   "ok": true
+  },
+  {
+   "shot": "21",
+   "word": "trust",
+   "S": 2011,
+   "ED": 2010,
+   "rule": "gag",
+   "planned": 2009,
+   "shown": 2009,
+   "window": [
+    2008,
+    2010
+   ],
+   "gag": "G5",
+   "actor": "crowd",
+   "kind": "swap",
+   "what": "four hens rush under his belly and hoist on 'TRUST': he barely leaves the ground (wind-up 6 f, latch, 1.06 -> 1 over 8 f; legs wobble on twos)",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "night",
+   "S": 2136,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2135,
+   "shown": 2135,
+   "window": [
+    2133,
+    2136
+   ],
+   "gag": null,
+   "actor": "night",
+   "kind": "swap",
+   "what": "a new night in one frame on 'NIGHT' (latched, no overshoot): n2",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "night",
+   "S": 2136,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2135,
+   "shown": 2135,
+   "window": [
+    2133,
+    2136
+   ],
+   "gag": null,
+   "actor": "rock",
+   "kind": "swap",
+   "what": "a new night in one frame on 'NIGHT' (latched, no overshoot): back_pile7",
+   "ok": true
+  },
+  {
+   "shot": "22",
+   "word": "night",
+   "S": 2136,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2135,
+   "shown": 2135,
+   "window": [
+    2133,
+    2136
+   ],
+   "gag": null,
+   "actor": "flock",
+   "kind": "swap",
+   "what": "a new night in one frame on 'NIGHT' (latched, no overshoot): log_row_12",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "until",
+   "S": 2242,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2241,
+   "shown": 2241,
+   "window": [
+    2239,
+    2242
+   ],
+   "gag": null,
+   "actor": "night",
+   "kind": "swap",
+   "what": "one more night on 'un-TIL' (latched): n4",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "until",
+   "S": 2242,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2241,
+   "shown": 2241,
+   "window": [
+    2239,
+    2242
+   ],
+   "gag": null,
+   "actor": "rock",
+   "kind": "swap",
+   "what": "one more night on 'un-TIL' (latched): back_pile11",
+   "ok": true
+  },
+  {
+   "shot": "23",
+   "word": "until",
+   "S": 2242,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2241,
+   "shown": 2241,
+   "window": [
+    2239,
+    2242
+   ],
+   "gag": null,
+   "actor": "flock",
+   "kind": "swap",
+   "what": "one more night on 'un-TIL' (latched): log_row_2",
+   "ok": true
+  },
+  {
+   "shot": "24",
+   "word": "left.",
+   "S": 2331,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2330,
+   "shown": 2330,
+   "window": [
+    2328,
+    2331
+   ],
+   "gag": null,
+   "actor": "goldie",
+   "kind": "swap",
+   "what": "Goldie turns her head to look along the empty log on 'LEFT' (eyes first 8 f, latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "25",
+   "word": "looked",
+   "S": 2441,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2440,
+   "shown": 2440,
+   "window": [
+    2438,
+    2441
+   ],
+   "gag": null,
+   "actor": "goldie",
+   "kind": "swap",
+   "what": "she raises her head to the rock on 'LOOKED' (eyes first 8 f, latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "27",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2640,
+   "shown": 2640,
+   "window": [
+    2639,
+    2641
+   ],
+   "gag": null,
+   "actor": "goldie",
+   "kind": "swap",
+   "what": "she tilts her head a little in the silence, still looking up (latched, no overshoot; the Director's 2640)",
+   "ok": true
+  },
+  {
+   "shot": "28",
+   "word": "didn't",
+   "S": 2726,
+   "ED": 2724,
+   "rule": "beat",
+   "planned": 2723,
+   "shown": 2723,
+   "window": [
+    2723,
+    2724
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "PRIVATE face latched on 'DID-n't' (no overshoot); then nothing but breathing",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2810,
+   "shown": 2810,
+   "window": [
+    2809,
+    2811
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the anticipation: jaws widest, head back (latched, 4 f before the strike)",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "ate",
+   "S": 2816,
+   "ED": 2816,
+   "rule": "beat",
+   "planned": 2814,
+   "shown": 2814,
+   "window": [
+    2813,
+    2816
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "THE STRIKE latched on 'ATE' (2 f before the vowel 2816): jaws clamped on her; no overshoot, no bump, no shake",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "ate",
+   "S": 2816,
+   "ED": 2816,
+   "rule": "beat",
+   "planned": 2814,
+   "shown": 2814,
+   "window": [
+    2813,
+    2816
+   ],
+   "gag": null,
+   "actor": "goldie",
+   "kind": "swap",
+   "what": "Goldie in his jaws, the same frame",
+   "ok": true
+  },
+  {
+   "shot": "29",
+   "word": "ate",
+   "S": 2816,
+   "ED": 2816,
+   "rule": "beat",
+   "planned": 2814,
+   "shown": 2814,
+   "window": [
+    2813,
+    2816
+   ],
+   "gag": null,
+   "actor": "burst",
+   "kind": "swap",
+   "what": "the feather burst + the blood spatter, new drawings latched on the strike frame (no blend, no growing)",
+   "ok": true
+  },
+  {
+   "shot": "30",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 2891,
+   "shown": 2891,
+   "window": [
+    2890,
+    2892
+   ],
+   "gag": null,
+   "actor": "rock",
+   "kind": "swap",
+   "what": "her golden feather lands on top of the pile (drawn path keyed every frame, no pop); back_pile13 latched on the landing frame",
+   "ok": true
+  },
+  {
+   "shot": "31",
+   "word": "crawled",
+   "S": 2988,
+   "ED": null,
+   "rule": "beat",
+   "planned": 2987,
+   "shown": 2987,
+   "window": [
+    2985,
+    2988
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the next stride latched on 'CRAWLED' (no overshoot); a fern bends over the dead garland (12 f)",
+   "ok": true
+  },
+  {
+   "shot": "33",
+   "word": "next",
+   "S": 3153,
+   "ED": 3152,
+   "rule": "beat",
+   "planned": 3150,
+   "shown": 3150,
+   "window": [
+    3150,
+    3152
+   ],
+   "gag": null,
+   "actor": "newhen",
+   "kind": "swap",
+   "what": "the new speckled grey hen looks up and fluffs, admiring, on 'NEXT' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "chicken.",
+   "S": 3206,
+   "ED": null,
+   "rule": "gag",
+   "planned": 3205,
+   "shown": 3205,
+   "window": [
+    3203,
+    3206
+   ],
+   "gag": "G6b",
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "G6b: the lifeguard scan left in 4 drawings on fours from 3193 (the lead's 'about 3191'), the head fully left 1 f before 'CHICK-en' (3206); no overshoot",
+   "ok": true
+  },
+  {
+   "shot": "34",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 3241,
+   "shown": 3241,
+   "window": [
+    3240,
+    3242
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "after 20 f at the left, the scan right (4 drawings on fours 3229-3241); hold into the breath before 'Psychologists'",
+   "ok": true
+  },
+  {
+   "shot": "35",
+   "word": "name",
+   "S": 3352,
+   "ED": 3352,
+   "rule": "beat",
+   "planned": 3351,
+   "shown": 3351,
+   "window": [
+    3349,
+    3352
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstep",
+   "what": "the street lamp behind the wall comes on (latched state, warm pool eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "blindness.",
+   "S": 3468,
+   "ED": 3465,
+   "rule": "beat",
+   "planned": 3465,
+   "shown": 3465,
+   "window": [
+    3465,
+    3465
+   ],
+   "gag": null,
+   "actor": "you",
+   "kind": "swap",
+   "what": "YOU closes her eyes and leans her head on his arm on 'BLIND-ness' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "36",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 3432,
+   "shown": 3432,
+   "window": [
+    3431,
+    3433
+   ],
+   "gag": null,
+   "actor": "tag_freyd96",
+   "kind": "overlay",
+   "what": "source tag 'Freyd, 1996' slides in from the left edge (10 f, out_cubic) from the lead's frame 3422",
+   "ok": true
+  },
+  {
+   "shot": "37",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 3552,
+   "shown": 3552,
+   "window": [
+    3551,
+    3553
+   ],
+   "gag": null,
+   "actor": "tag_freyd13",
+   "kind": "overlay",
+   "what": "source tag 'Freyd & Birrell, 2013' slides in from the left edge (10 f, out_cubic) from the lead's frame 3542",
+   "ok": true
+  },
+  {
+   "shot": "38",
+   "word": "safe,",
+   "S": 3651,
+   "ED": null,
+   "rule": "beat",
+   "planned": 3650,
+   "shown": 3650,
+   "window": [
+    3648,
+    3651
+   ],
+   "gag": null,
+   "actor": "you",
+   "kind": "swap",
+   "what": "she tucks closer under the umbrella, smiling up, on 'SAFE' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "39",
+   "word": "see",
+   "S": 3745,
+   "ED": null,
+   "rule": "beat",
+   "planned": 3744,
+   "shown": 3744,
+   "window": [
+    3742,
+    3745
+   ],
+   "gag": null,
+   "actor": "shadow",
+   "kind": "swap",
+   "what": "the lizard shadow's tail enters the lit wall behind her on 'SEE' and slides past (30 f in_out); she does not turn",
+   "ok": true
+  },
+  {
+   "shot": "40",
+   "word": "hurting",
+   "S": 3815,
+   "ED": 3805,
+   "rule": "beat",
+   "planned": 3814,
+   "shown": 3814,
+   "window": [
+    3812,
+    3815
+   ],
+   "gag": null,
+   "actor": "shadow",
+   "kind": "swap",
+   "what": "the lizard shadow's head lowers over her shadow on 'HURT-ing' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "homes,",
+   "S": 3919,
+   "ED": 3909,
+   "rule": "beat",
+   "planned": 3918,
+   "shown": 3918,
+   "window": [
+    3916,
+    3919
+   ],
+   "gag": null,
+   "actor": "shadow",
+   "kind": "swap",
+   "what": "the lamp inside comes on and the lizard's shadow lands on the curtain on 'HOMES' (latched light state + shadow drawing, glow 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "41",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 3919,
+   "shown": 3919,
+   "window": [
+    3918,
+    3920
+   ],
+   "gag": null,
+   "actor": "tag_smith14",
+   "kind": "overlay",
+   "what": "source tag 'Smith & Freyd, 2014' slides in from the left edge (10 f, out_cubic) from the lead's frame 3909",
+   "ok": true
+  },
+  {
+   "shot": "43",
+   "word": "countries.",
+   "S": 4077,
+   "ED": 4069,
+   "rule": "beat",
+   "planned": 4076,
+   "shown": 4076,
+   "window": [
+    4074,
+    4077
+   ],
+   "gag": null,
+   "actor": "shadow",
+   "kind": "swap",
+   "what": "the floodlights below come on and the lizard's shadow stretches up the columns on 'COUN-tries' (latched light state + shadow, glow 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "44",
+   "word": "fight",
+   "S": 4201,
+   "ED": 4200,
+   "rule": "beat",
+   "planned": 4199,
+   "shown": 4199,
+   "window": [
+    4198,
+    4200
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "chan",
+   "what": "one slow blink on 'FIGHT': the nictitating membrane sweeps across the eye (6 f in, 3 held, 8 f out); nothing else moves",
+   "ok": true
+  },
+  {
+   "shot": "45",
+   "word": "believe",
+   "S": 4323,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4322,
+   "shown": 4322,
+   "window": [
+    4320,
+    4323
+   ],
+   "gag": null,
+   "actor": "newflock",
+   "kind": "swap",
+   "what": "one hen tucks in against his tail to sleep on 'be-LIEVE' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "safety,",
+   "S": 4509,
+   "ED": 4508,
+   "rule": "beat",
+   "planned": 4507,
+   "shown": 4507,
+   "window": [
+    4506,
+    4508
+   ],
+   "gag": null,
+   "actor": "newrock",
+   "kind": "swap",
+   "what": "a red-brown feather drifts down (20 f path) and settles in the new hollow on 'SAFE-ty' (latched pile 1)",
+   "ok": true
+  },
+  {
+   "shot": "47",
+   "word": "",
+   "S": null,
+   "ED": null,
+   "rule": "free",
+   "planned": 4451,
+   "shown": 4451,
+   "window": [
+    4450,
+    4452
+   ],
+   "gag": null,
+   "actor": "tag_stark07",
+   "kind": "overlay",
+   "what": "source tag 'Stark, 2007' slides in from the left edge (10 f, out_cubic) from the lead's frame 4441",
+   "ok": true
+  },
+  {
+   "shot": "48",
+   "word": "freedom,",
+   "S": 4567,
+   "ED": 4566,
+   "rule": "beat",
+   "planned": 4565,
+   "shown": 4565,
+   "window": [
+    4564,
+    4566
+   ],
+   "gag": null,
+   "actor": "gate",
+   "kind": "swap",
+   "what": "the gate swings shut on its own and the latch drops on 'FREE-dom' (swinging 4 f before, shut on the beat; latched, no bounce)",
+   "ok": true
+  },
+  {
+   "shot": "49",
+   "word": "self-worth,",
+   "S": 4635,
+   "ED": 4635,
+   "rule": "beat",
+   "planned": 4634,
+   "shown": 4634,
+   "window": [
+    4632,
+    4635
+   ],
+   "gag": null,
+   "actor": "reflection",
+   "kind": "swap",
+   "what": "ripples break the reflection on 'SELF' (4620) and on 'WORTH' it is gone while she still drinks (two latched water states, no fade)",
+   "ok": true
+  },
+  {
+   "shot": "50",
+   "word": "looks",
+   "S": 4731,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4730,
+   "shown": 4730,
+   "window": [
+    4728,
+    4731
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "his eye opens on 'LOOKS' (latched) and slides across the flock (10 f in_out); nobody looks back",
+   "ok": true
+  },
+  {
+   "shot": "51",
+   "word": "run",
+   "S": 4815,
+   "ED": 4814,
+   "rule": "beat",
+   "planned": 4813,
+   "shown": 4813,
+   "window": [
+    4812,
+    4814
+   ],
+   "gag": null,
+   "actor": "newhen",
+   "kind": "swap",
+   "what": "she runs toward the rock on 'RUN' (latched run drawing, then an ease-in slide off frame right)",
+   "ok": true
+  },
+  {
+   "shot": "52",
+   "word": "help.",
+   "S": 4873,
+   "ED": null,
+   "rule": "beat",
+   "planned": 4872,
+   "shown": 4872,
+   "window": [
+    4870,
+    4873
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "he lifts his head over her, chin up, on 'HELP' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "53",
+   "word": "looked",
+   "S": 5001,
+   "ED": null,
+   "rule": "beat",
+   "planned": 5000,
+   "shown": 5000,
+   "window": [
+    4998,
+    5001
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "he raises his head on the rock, chin high, on 'LOOKED' (latched, no overshoot)",
+   "ok": true
+  },
+  {
+   "shot": "54",
+   "word": "rock.",
+   "S": 5084,
+   "ED": 5081,
+   "rule": "beat",
+   "planned": 5081,
+   "shown": 5081,
+   "window": [
+    5081,
+    5081
+   ],
+   "gag": null,
+   "actor": "light",
+   "kind": "lightstep",
+   "what": "the first cold light catches the pile's feather edges on 'ROCK' (latched state, glint eased 14 f)",
+   "ok": true
+  },
+  {
+   "shot": "55",
+   "word": "you",
+   "S": 5193,
+   "ED": 5183,
+   "rule": "beat",
+   "planned": 5192,
+   "shown": 5192,
+   "window": [
+    5190,
+    5193
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "his eyes slide slowly to the lens (10 f in_out) and rest there 1 f before 'YOU' (5193); the head still",
+   "ok": true
+  },
+  {
+   "shot": "55",
+   "word": "will.",
+   "S": 5207,
+   "ED": null,
+   "rule": "beat",
+   "planned": 5206,
+   "shown": 5206,
+   "window": [
+    5204,
+    5207
+   ],
+   "gag": null,
+   "actor": "lizard",
+   "kind": "swap",
+   "what": "the head turn lands 1 f before 'WILL' (5207): 4 turn drawings spaced 2-2-3-3-4 f (slowing into the look), then held: no blink, no tongue, breath only",
+   "ok": true
+  }
+ ]
+}
