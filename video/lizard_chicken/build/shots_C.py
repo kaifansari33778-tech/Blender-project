@@ -135,27 +135,28 @@ S35 = Shot("s35", {"off": lambda: s35(False), "off_bp": lambda: s35(False, bp=Tr
 def s36(lean=False):
     s = set_of(C.wall_lit)
     sh = shadow_plane([(250, 150), (1180, 150), (1180, 1000), (250, 1000)], alpha=.7, blur=4, clip=s["wall_mask"])
-    pf, pa = fig(lambda p: person(p, s, "protector", 650, 1180 - 2.78 * 100, 100, yaw=-30, pose="sit", look=(-.3, .3)))
-    if lean: yf, ya = fig(lambda p: person(p, s, "you", 450, 975, 96, yaw=40, pose="stand", eyes="closed", mouth="smile", pitch=8))
-    else: yf, ya = fig(lambda p: person(p, s, "you", 390, 960, 96, yaw=45, pose="look_up", look=(.5, -.5)))
+    pr = 112; yr = 102
+    pf, pa = fig(lambda p: person(p, s, "protector", 660, 1180 - 2.78 * pr, pr, yaw=-30, pose="sit", look=(-.3, .3)))
+    if lean: yf, ya = fig(lambda p: person(p, s, "you", 535, 1180 - 2.78 * yr - 30, yr, yaw=40, pose="sit", eyes="closed", mouth="smile", pitch=10))
+    else: yf, ya = fig(lambda p: person(p, s, "you", 400, 1180 - 2.78 * yr, yr, yaw=45, pose="sit", look=(.6, -.4)))
     return build(layers_of(s["back"], (sh, {}), s["front"], pf, yf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a),
-                 shade=(1230, 1500, (.26, .3, .52), .92, 1.0))
+                 shade=(1250, 1500, (.26, .3, .52), .92, 1.0))
 S36 = Shot("s36", {"look": lambda: s36(), "lean": lambda: s36(True)}, "look", lambda f, st: "lean" if f >= SWAP["s36_lean"] else "look")
 
 # ---------------------------------------------------------------------------------------- 37 STREET_WALK (wet night street, her hand on his sleeve)
 def s37():
-    s = set_of(C.rain_street); gy = s["ground_y"]; r = 64
-    pf, pa = fig(lambda p: person(p, s, "protector", 470, gy - 6.2 * r, r, yaw=-40, pose="walk", step=.5))
-    yf, ya = fig(lambda p: person(p, s, "you", 600, gy - 6.2 * r * .95 + 3, r * .95, yaw=-28, pose="hold_sleeve", look=(-.5, -.5), step=-.4))
+    s = set_of(C.rain_street); gy = 1150; r = 96
+    pf, pa = fig(lambda p: person(p, s, "protector", 430, gy - 6.2 * r, r, yaw=-40, pose="walk", step=.5))
+    yf, ya = fig(lambda p: person(p, s, "you", 640, gy - 6.2 * r * .95 + 3, r * .95, yaw=-28, pose="hold_sleeve", look=(-.5, -.5), step=-.4))
     return build(layers_of(s["back"], pf, yf, s["front"]), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a))
 S37 = Shot("s37", {"walk": s37}, "walk", lambda f, st: "walk", live=_rain(130, 37))
 
 # ---------------------------------------------------------------------------------------- 38 UMBRELLA (she tucks closer on 'safe')
 def s38(tuck=False):
     s = set_of(C.umbrella_ground)
-    yx, yy = (475, 800) if tuck else (420, 815)
-    yf, ya = fig(lambda p: person(p, s, "you", yx, yy, 98, yaw=48, pose="look_up", eyes="happy" if tuck else "open", look=(.5, -.6), pitch=-12))
-    pf, pa = fig(lambda p: person(p, s, "protector", 650, 720, 104, yaw=-35, pose="stand", umbrella=True, look=(-.4, .4), pitch=-12))
+    yx, yy = (470, 800) if tuck else (400, 815)
+    yf, ya = fig(lambda p: person(p, s, "you", yx, yy, 122, yaw=48, pose="look_up", eyes="happy" if tuck else "open", look=(.5, -.6), pitch=-12))
+    pf, pa = fig(lambda p: person(p, s, "protector", 680, 700, 128, yaw=-35, pose="stand", umbrella=True, look=(-.4, .4), pitch=-12))
     return build(layers_of(s["back"], yf, pf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
 S38 = Shot("s38", {"under": lambda: s38(), "tuck": lambda: s38(True)}, "under", lambda f, st: "tuck" if f >= SWAP["s38_tuck"] else "under",
            live=_rain(120, 38))
@@ -201,13 +202,12 @@ def shot39(c, f, st):
 
 # ---------------------------------------------------------------------------------------- 40 STREET_SHADOW (high: his shadow is the lizard; on 'hurting' its head lowers)
 def s40(lower=False):
-    s = set_of(C.street_high)
-    yx, yy, yr = 470, 470, 52; px_, py_, pr = 590, 440, 56
-    yf, ya = fig(lambda p: person(p, s, "you", yx, yy, yr, yaw=40, pose="look_up", look=(.5, -.5), pitch=-30))
-    pf, pa = fig(lambda p: person(p, s, "protector", px_, py_, pr, yaw=-30, pose="stand", umbrella=True, look=(-.4, .4), pitch=-30))
-    fy, fp = yy + 6.2 * yr, py_ + 6.2 * pr
-    ysh = fig_shadow(ya.get("_a", yf.a), [(yx - 150, 1200), (yx + 30, 1200), (yx + 20, fy), (yx - 30, fy)], alpha=.75, blur=2.5)
-    lsh = shadow_plane([(px_ - 60, 1250), (px_ + 20, fp), (px_ + 120, fp), (px_ + 260, 1250)], alpha=.8, blur=2.5, head_down=1.0 if lower else 0.0)
+    s = set_of(C.rain_wall)
+    yf, ya = fig(lambda p: person(p, s, "you", 640, 800, 105, yaw=40, pose="look_up", look=(.5, -.5)))
+    pf, pa = fig(lambda p: person(p, s, "protector", 830, 700, 112, yaw=-30, pose="stand", umbrella=True, look=(-.4, .4)))
+    ysh = fig_shadow(yf.a, [(150, 520), (430, 520), (440, 1280), (140, 1280)], alpha=.62, blur=3)
+    lsh = shadow_plane([(-40, 120), (700, 120), (700, 760), (-40, 760)] if not lower else [(-60, 300), (680, 300), (680, 940), (-60, 940)],
+                       alpha=.66, blur=3, head_down=1.0 if lower else 0.0, clip=s["wall_mask"])
     return build(layers_of(s["back"], (ysh, {}), (lsh, {}), yf, pf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
 S40 = Shot("s40", {"up": lambda: s40(), "lower": lambda: s40(True)}, "up", lambda f, st: "lower" if f >= SWAP["s40_lower"] else "up",
            live=_rain(110, 40))
@@ -298,21 +298,34 @@ def rock_detail(R, y0=1000, seed=0):
         m = cv2.GaussianBlur(m, (0, 0), 3)
         r_ = np.random.default_rng(seed)
         def dr(c):
-            for k in range(26):
+            for k in range(64):
                 x, y = r_.uniform(0, W), r_.uniform(y0, H); pts = [(x, y)]
                 for j in range(5): x += r_.uniform(-60, 60); y += r_.uniform(10, 70); pts.append((x, y))
                 pa = skia.Path(); pa.moveTo(*pts[0]); [pa.lineTo(*p_) for p_ in pts[1:]]
                 c.drawPath(pa, C.skp("#0c0e14", .7, stroke=r_.uniform(3, 6)))
                 c.drawPath(pa, C.skp("#5a6478", .35, stroke=2))
-            for k in range(160):
-                x, y, rr = r_.uniform(0, W), r_.uniform(y0, H), r_.uniform(6, 26)
-                c.drawCircle(x, y, rr, C.skp(["#4a5a4a", "#6a7466", "#2a2e3a"][k % 3], .55))
-                if k % 4 == 0: c.drawCircle(x, y, rr * 1.4, C.skp("#7a8478", .4, stroke=2.5))
+            for k in range(70):                                   # lichen crusts: flat irregular patches, a pale edge
+                x, y, rr = r_.uniform(0, W), r_.uniform(y0, H), r_.uniform(14, 40)
+                c.drawOval(skia.Rect(x - rr, y - rr * .45, x + rr, y + rr * .45), C.skp(["#4a5a4a", "#5a6656"][k % 2], .6))
+                c.drawOval(skia.Rect(x - rr, y - rr * .45, x + rr, y + rr * .45), C.skp("#8a9480", .45, stroke=2.5))
         C.sk(q, dr, clip=m)
     return ex
 
-def liz(R, x, y, s, k=1.0, **kw):
-    """the lizard on a plate: the front fill, the plate's rim direction, tinted by the light state"""
+def ground_tufts(y0, seed=0, n=220, cols=("#8a7a5a", "#5a6a3a", "#3a3428")):
+    """drawn grass blades and stones on the near bank (the dark foreground was one field: the 4 % gate)"""
+    def ex(q):
+        r_ = np.random.default_rng(seed)
+        def dr(c):
+            for k in range(n):
+                x, y = r_.uniform(-20, W + 20), y0 + (H - y0) * r_.uniform(0, 1) ** .8; sc = .6 + (y - y0) / 500
+                if k % 4: c.drawLine(x, y, x + r_.uniform(-12, 12) * sc, y - r_.uniform(18, 42) * sc, C.skp(cols[k % 3], .8, stroke=3.5 * sc))
+                else: c.drawOval(skia.Rect(x - 16 * sc, y - 7 * sc, x + 16 * sc, y + 7 * sc), C.skp("#6a6458", .85))
+        C.sk(q, dr)
+    return ex
+
+def liz(R, x, y, s, k=.6, **kw):
+    """the lizard on a plate: the front fill, the plate's rim direction, a bright rim (lead: never a dark blob), half the night tint"""
+    kw.setdefault("rim", "#fff0c8")
     def fn(p):
         a = LC.lizard(p, x, y, s, L=FILL_L, rd=rd_of(R), **kw); tint(p, R, k); return a
     return fig(fn)
@@ -339,19 +352,19 @@ NEWROW = ["brown", "red", "speckle", "black", "white", "brown", "gold", "red", "
 def s33(admire=False):
     R = plate("NEW_ARRIVE", "morning", cy=880)
     fl, _ = flock_pl(R, 14, (40, 930, 1040, 1230), pose="peck", seed=33, s_far=60, s_near=120)
-    lz, _ = liz(R, 620, 700, 210, pose="rock_sit", yaw=-25, face="public", garland="dead", belly=2)
-    hn, _ = hens(R, [("speckle", 300, 1010, 300, 50, "stand", "awed", dict(look=(.5, -.8)))] if admire else
-                    [("speckle", 300, 1060, 300, 60, "peck", "calm")])
-    return scene(R, [fl, lz, hn], seed=33, shade=(1250, 1500, (.6, .64, .78), .5, .3))
+    lz, _ = liz(R, 610, 620, 330, pose="rock_sit", yaw=-25, face="public", garland="dead", belly=2)
+    hn, _ = hens(R, [("speckle", 200, 1110, 250, 50, "stand", "awed", dict(look=(.6, -.9)))] if admire else
+                    [("speckle", 200, 1160, 250, 60, "peck", "calm")])
+    return scene(R, [fl, lz, hn], seed=33, core=[(610, 620, 420, "#fff0d0", .12)], shade=(1250, 1500, (.6, .64, .78), .5, .3))
 S33 = Shot("s33", {"peck": lambda: s33(), "admire": lambda: s33(True)}, "peck", lambda f, st: "admire" if f >= 3150 else "peck")
 
 # ---------------------------------------------------------------------------------------- 34 SCAN (the lifeguard scan; cold, not funny)
-SCAN34 = [(3193, -12), (3197, -24), (3201, -36), (3205, -46), (3229, -24), (3233, 0), (3237, 22), (3241, 40)]
+SCAN34 = [(3193, -25), (3197, -50), (3201, -75), (3205, -95), (3229, -55), (3233, -10), (3237, 35), (3241, 75)]
 def s34(hy=0):
     R = plate("SCAN", "morning", cy=700)
-    lz, _ = liz(R, 600, 700, 270, pose="rock_sit", yaw=35, face="scan" if hy else "public", garland="dead", belly=2, head_yaw=hy)
-    hn, _ = hens(R, [("speckle", 290, 1090, 330, 150, "stand", "look_up", dict(look=(.4, -.9)))])
-    return scene(R, [lz, hn], extra_back=rock_detail(R, 950, 34), seed=34, shade=(1250, 1500, (.6, .64, .78), .5, .3))
+    lz, _ = liz(R, 590, 650, 380, pose="rock_sit", yaw=hy if hy else 10, face="scan" if hy else "public", garland="dead", belly=2)
+    hn, _ = hens(R, [("speckle", 190, 1170, 280, 150, "stand", "look_up", dict(look=(.4, -.9)))])
+    return scene(R, [lz, hn], extra_back=rock_detail(R, 900, 34), seed=34, core=[(590, 650, 460, "#fff0d0", .12)], shade=(1250, 1500, (.6, .64, .78), .5, .3))
 def pick34(f, st):
     hy = 0
     for fr, v in SCAN34:
@@ -362,25 +375,20 @@ S34 = Shot("s34", {"h%d" % v: (lambda v=v: s34(v)) for v in [0] + [v for _, v in
 # ---------------------------------------------------------------------------------------- 44 STILL_LOW (he never moves; one slow blink)
 def s44(shut=False):
     R = plate("STILL_LOW", "dusk", cy=820)
-    lz, _ = liz(R, 610, 700, 230, pose="rock_bask", yaw=30, face="shut" if shut else "public", garland="fresh2", belly=1)
-    fl, _ = flock_pl(R, 10, (60, 1000, 1020, 1230), pose="peck", seed=44, s_far=80, s_near=140)
+    lz, _ = liz(R, 600, 700, 380, pose="rock_bask", yaw=30, face="shut" if shut else "public", garland="fresh2", belly=1)
+    fl, _ = flock_pl(R, 6, (40, 1020, 1040, 1240), pose="peck", seed=44, s_far=170, s_near=240)
     return scene(R, [lz, fl], seed=44, shade=(1250, 1500, (.55, .58, .76), .55, .3))
 S44 = Shot("s44", {"open": lambda: s44(), "shut": lambda: s44(True)}, "open", lambda f, st: "shut" if 4198 <= f < 4201 else "open")
 
 # ---------------------------------------------------------------------------------------- 45 ROOST_FOOT (they bed down round the rock; one tucks against his tail)
 def s45(tuck=False):
-    R = plate("ROOST_FOOT", "late_dusk", cy=1000)
-    tp = R["pts"].get("new_top", (571, 871)); rk = R["pts"].get("new_rock", (566, 1008))
-    lz, la = liz(R, float(tp[0]) - 70, float(tp[1]) - 55, 150, pose="rock_bask", yaw=-40, pitch=30, face="public", garland="fresh2", belly=1)
-    ring = []
-    for i in range(9):
-        a = math.pi * (.1 + .8 * i / 8); x = float(rk[0]) + math.cos(a) * 380; y = float(rk[1]) + 40 + math.sin(a) * 190
-        ring.append((NEWROW[i], x, y, 150, -60 if x > 600 else 60, "sit", "calm" if i % 3 else "sleep"))
-    if tuck:
-        tx, ty = la.get("tail", (900, 700))[:2] if isinstance(la, dict) else (900, 700)
-        ring.append(("red", min(960, tx - 40), ty + 70, 140, -70, "sit", "sleep"))
+    R = plate("STILL_LOW", "late_dusk", cy=780)
+    lz, la = liz(R, 560, 660, 330, pose="rock_bask", yaw=25, face="public", garland="fresh2", belly=1)
+    ring = [(NEWROW[i], x, y, 210, -60 if x > 540 else 60, "sit", "sleep" if i % 2 else "calm")
+            for i, (x, y) in enumerate([(120, 1060), (330, 1100), (560, 1120), (790, 1100), (980, 1060)])]
+    if tuck: ring.append(("red", 930, 880, 190, -70, "sit", "sleep"))
     hn, _ = hens(R, ring)
-    return scene(R, [lz, hn], seed=45, shade=(1250, 1500, (.5, .54, .74), .55, .3))
+    return scene(R, [lz, hn], extra_back=ground_tufts(1150, 45), seed=45, core=[(560, 660, 420, "#ffe0c0", .1)], shade=(1250, 1500, (.5, .54, .74), .55, .3))
 S45 = Shot("s45", {"ring": lambda: s45(), "tuck": lambda: s45(True)}, "ring", lambda f, st: "tuck" if f >= 4322 else "ring")
 
 # ---------------------------------------------------------------------------------------- 46 MOON_GUARD (PROTECTING: the guardian against the moon)
@@ -431,8 +439,8 @@ def shot50(c, f, st):
 # ---------------------------------------------------------------------------------------- 48 GATE (the gate swings shut by itself)
 def s48(t=0.0):
     R = plate("GATE", "night", cy=960)
-    hn, _ = hens(R, [("speckle", 560, 760, 260, -20, "stand", "calm", dict(look=(0, .1)))], k=.9)
-    gt, _ = fig(lambda p: (LC.gate(p, 380, 1000, 470, t, FILL_L, rd_of(R)), tint(p, R, .9)))
+    hn, _ = hens(R, [("speckle", 560, 760, 300, -20, "stand", "calm", dict(look=(0, .2)))], k=.6)
+    gt, _ = fig(lambda p: (LC.gate(p, 250, 1330, 560, t, FILL_L, rd_of(R)), tint(p, R, .8)))
     def slats(q):
         def dr(c):
             r_ = np.random.default_rng(48)
@@ -440,10 +448,10 @@ def s48(t=0.0):
                 c.drawLine(x, 0, x + r_.uniform(-4, 4), 1080, C.skp("#1a1c22" if (x // 26) % 2 else "#5a5c58", .5, stroke=4))
             for y in range(120, 1080, 210):
                 c.drawLine(0, y, 1080, y + r_.uniform(-8, 8), C.skp("#6a6a5a", .55, stroke=9))
-            for k in range(340):                                   # the yard under the stilts: scattered straw and a few stones
+            for k in range(280):                                   # the yard under the stilts: scattered straw and a few stones
                 x, y = r_.uniform(-40, 1120), 1080 + 860 * r_.uniform(0, 1) ** .7; sc = .6 + (y - 1080) / 600
                 a_ = r_.uniform(-.5, .5); l_ = r_.uniform(30, 80) * sc
-                c.drawLine(x, y, x + math.cos(a_) * l_, y + math.sin(a_) * l_ * .4, C.skp("#c8b07a" if k % 3 else "#6a5a3a", .7, stroke=2.5 * sc))
+                c.drawLine(x, y, x + math.cos(a_) * l_, y + math.sin(a_) * l_ * .4, C.skp("#c8b07a" if k % 3 else "#6a5a3a", .8, stroke=5.5 * sc))
                 if k % 9 == 0: c.drawOval(skia.Rect(x - 14 * sc, y - 7 * sc, x + 14 * sc, y + 7 * sc), C.skp("#8a8478", .9))
         m = (np.asarray(R["mat"]) != 0).astype(np.float32) if R.get("mat") is not None else None
         C.sk(q, dr)
@@ -496,7 +504,7 @@ def s52(up=False):
     lz, _ = liz(R, 600, 640, 300, pose="chin_tuck", yaw=30, face="public", garland="fresh2", belly=1,
                 **(dict(head_pitch=-22, lid=.45) if up else {}))
     hn, _ = hens(R, [("speckle", 470, 940, 270, 40, "sit", "relief")])
-    return scene(R, [lz, hn], extra_back=rock_detail(R, 900, 52), seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+    return scene(R, [lz, hn], extra_back=rock_detail(R, 820, 52), seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
 S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
 
 SHOTS = {33: S33, 34: S34, 35: S35, 36: S36, 37: S37, 38: S38, 39: shot39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45,

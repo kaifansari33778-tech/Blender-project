@@ -1937,3 +1937,7 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - **Keep the multiply foot shade in one place (frame() after items):** it gives every shot real darks above and under the band without painting the figures.
 - **Do not patch a frozen cast to fix your own shot.** LC.falling_feather has a bug, and shot 30 draws its own path with LC.feather, so the cast hash (and everyone's bakes) stayed put.
 - **A wrong key in a bg lambda does not stop the render: the frame comes out as one flat grey field** (flat .95). If one still jumps to luma 100 / flat .9, look for an exception in the background first.
+- (lead review) **A head_yaw step of 20-40 degrees does not read as a scan at 270x480.** The scan drawings in 34 must be clear profiles: turn the whole animal's yaw (-95 snout left, +75 snout right), not only head_yaw on a three-quarter body.
+- (lead review) **A dark animal on a dark rock is a blob.** Give the lizard a bright rim (rim "#fff0c8"), only half the night tint (the rings must read), a core glow on the head, and 35-50 % of the width; keep the near hen off his face.
+- (lead review) **A red word over a standing figure's sweater fails red_field however dark the shade.** Sit the figures on the wall so the band falls on their dark trousers and the hedge (36).
+- (lead review) **Many round lichen dots on a shaded rock read as bokeh noise.** Use long cracks plus a few flat crust patches with a pale edge.
