@@ -23,6 +23,8 @@ CHANGES (newest last; after CAST_READY additions only, each logged here):
                        (core .1 on a near-flat dome) left a dark brown blot at the bean's lower corner and on the sleeves, read as a
                        stain. person() now forms the bean with no hard core (grad .8, R = 2.2 r: a soft roll-off) and calls arm() with
                        the new arg sleeve_core=None. arm(..., sleeve_core=.12) is a pure addition: default output unchanged.
+  Artist A 2026-12-13  B's requests: lizard(..., stride=1.0) via hooks (crawl legs only; stride=-1 = the other stride; default output
+                       unchanged). falling_feather(): P[i][:2] (it raised before, so no existing output changes).
 API TO BUILD (A; names fixed by ../shotlist_full.json + ../artist_requests.md; every continuity state ONLY through these arguments):
   lizard(p, x, y, s, yaw, pitch, L, rd, pose='sit', face='public', belly=0, tongue=0, garland='none', wet=0.0, jaw=0.0,
          holds=None, **hooks) -> anchors (head (x, y, r), eyes, snout tip, jaw hinge, chest, forefeet, tail tip, mask)
@@ -1271,7 +1273,7 @@ LIZ_FACE_DEF = dict(
     shut=dict(lid=1.0, low=0, catch=False, smile=.6, brow=-.1, look=(0, 0)),
 )
 
-def _legs(kind, y_g, raise_k=1.0):
+def _legs(kind, y_g, raise_k=1.0, stride=1.0):
     """(shoulder, elbow, foot) per leg in the body frame: fl, fr, hl, hr (l = the lizard's left = -x)"""
     L = {}
     for side, sx in (("l", -1), ("r", 1)):
@@ -1289,7 +1291,7 @@ def _legs(kind, y_g, raise_k=1.0):
             L["f" + side] = ((sx * .3, -.15, -.05), (sx * .75, y_g + .12, .05), (sx * .85, y_g, .5))
             L["h" + side] = ((sx * .3, -.12, -1.9), (sx * .8, y_g + .12, -2.0), (sx * .9, y_g, -1.7))
         elif kind == "crawl":
-            step = .35 if side == "l" else -.35
+            step = (.35 if side == "l" else -.35) * stride
             L["f" + side] = ((sx * .3, -.15, -.05), (sx * .9, -.05, .1 + step * .4), (sx * .95, y_g, .5 + step))
             L["h" + side] = ((sx * .3, -.12, -1.9), (sx * .95, -.02, -2.0 - step * .4), (sx * 1.0, y_g, -1.9 - step))
         elif kind == "climb":
@@ -1368,7 +1370,7 @@ def lizard(p, x, y, s, yaw=-35.0, pitch=8.0, L=(-.4, -.5, .75), rd=(1, -.3), pos
     body_pts = torso + tail_pts; body_r = trad + tail_r
     neck_pts = [bodyT((0, .02, .1)), (bodyT((0, .02, .1)) + headT((0, -.04, -.42))) / 2 + np.array([0, .06, 0]), headT((0, -.02, -.3))]
     neck_r = [.31, .25, .19]
-    legs = {k_: tuple(bodyT(v) for v in v3s) for k_, v3s in _legs(P_["legs"], y_g, raise_k).items()}
+    legs = {k_: tuple(bodyT(v) for v in v3s) for k_, v3s in _legs(P_["legs"], y_g, raise_k, hooks.get("stride", 1.0)).items()}
     # ---- head geometry (head-local: +z toward the snout tip)
     cran = _ell_pts((0, .03, -.16), (.23, .17, .27), 14)
     snout = _ell_pts((0, .0, .24), (.135, .095, .34), 14)
@@ -2090,7 +2092,7 @@ def pile(p, x, y, h, L=(-.4, -.5, .75), rd=(1, -.3), golden=False, new=False, w=
 def falling_feather(p, path, t, ln, col="goldie_ruff", L=(-.4, -.5, .75), rd=(1, -.3), lace=True, sway=24.0):
     """a feather drifting down a drawn path (list of screen points), t 0..1: rocking side to side, settling flat at t = 1"""
     P = np.asarray(D.sample_spline(path, 200, closed=False), float); i = min(len(P) - 1, int(t * (len(P) - 1)))
-    x, y = P[i]
+    x, y = P[i][:2]
     ang = -14 + (1 - t) * sway * math.sin(t * 9.0)
     feather(p, x, y, ln, ang, col, L, rd, curl=.25, lace=lace)
     return (float(x), float(y))

@@ -35,3 +35,16 @@ fixes it. B draws its own falling feather with `feather()` on the path in the me
 ## 2026-12-13 B - lizard crawl stride (31, addition only, if cheap)
 `pose="crawl"` has one leg phase, so 'crawl_stride_a' -> 'crawl_stride_b' (31, 2986) can only change yaw/head. An optional `stride=-1`
 (flips `step` in _legs crawl) would give the real next stride. B renders now with the yaw change and re-renders 31 with --force if you add it.
+
+## 2026-12-13 A - answers to B (all in lizard_cast.py now; see AS BUILT at the top)
+- RiverWorld: every cam B named is in RiverWorld.CAMS (RIVER_CAMS). render(..., flock=0) gives the set with no hens; the result holds
+  `L`, `occl`, `depth`, `pts`, `water_mask`, `sun_xy`, `tint`, `rock` (anchors). R_CAM night timelapse: pass sun=(x, y, z) / moon phase per n1-n4.
+- lizard: set_down takes jaw= 0..1 and tongue= 0..3. A lip feather: draw LC.feather(...) at anchors["snout"] after lizard() (no flag needed).
+  crowd_surf: face="shut" or lid=.8 for bliss. rock_sit / rock_bask with belly= 0..2 and garland= fresh/wilting/brown/fresh2.
+  Tail sweep: tail_k= (e.g. .6 / 1.3). crawl: NEW stride=-1 (via hooks) gives the other stride; default unchanged.
+  Look-down: head_pitch= -20..-30. Profile snout crop: yaw=-90 or +90, placed off the frame edge. Slit vs open: lid= 0..1 (overrides the face).
+- hens: yaw= +-110 works (the eye stays on the near side); pose "roost"/"stand"/"peck"/"flap_up"/"cheer"/"sit"; look= for up-left;
+  a high view: pitch= 40-60. Asleep head under the wing: pose="roost", face="sleep".
+- frog(): drawn with states; size it with s.
+- rock(): view="front" letters= / daisies= states; view="back" pile= 0..13.
+- falling_feather(): the bug is fixed (P[i][:2]); its output did not exist before, so no bake changes.
