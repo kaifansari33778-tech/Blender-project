@@ -1685,14 +1685,14 @@
    "sentence": 11,
    "in": 2531,
    "out": 2568,
-   "text": "DO YOU KNOW WHERE",
+   "text": "DO YOU / KNOW WHERE",
    "n_words": 4,
    "emphasis": [],
    "lines": [
     {
-     "text": "DO YOU KNOW WHERE",
+     "text": "DO YOU",
      "scale": 1.0,
-     "est_width_px": 789,
+     "est_width_px": 276,
      "words": [
       {
        "i": 114,
@@ -1707,7 +1707,14 @@
        "frame": 2541,
        "t0": 42.36,
        "red": false
-      },
+      }
+     ]
+    },
+    {
+     "text": "KNOW WHERE",
+     "scale": 1.0,
+     "est_width_px": 495,
+     "words": [
       {
        "i": 116,
        "text": "KNOW",
@@ -3282,16 +3289,17 @@
    "sentence": 24,
    "in": 5167,
    "out": 5255,
-   "text": "NOW YOU WILL",
+   "text": "NOW / YOU WILL",
    "n_words": 3,
    "emphasis": [
-    "NOW YOU WILL enlarged 1.5x"
+    "NOW enlarged 1.5x",
+    "YOU WILL enlarged 1.5x"
    ],
    "lines": [
     {
-     "text": "NOW YOU WILL",
+     "text": "NOW",
      "scale": 1.5,
-     "est_width_px": 798,
+     "est_width_px": 263,
      "words": [
       {
        "i": 228,
@@ -3299,7 +3307,14 @@
        "frame": 5167,
        "t0": 86.136,
        "red": false
-      },
+      }
+     ]
+    },
+    {
+     "text": "YOU WILL",
+     "scale": 1.5,
+     "est_width_px": 504,
+     "words": [
       {
        "i": 229,
        "text": "YOU",

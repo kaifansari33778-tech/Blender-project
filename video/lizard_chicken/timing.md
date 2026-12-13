@@ -218,7 +218,7 @@ Capitals, built word by word in place; the phrase clears on the frame the next o
 | 45 | 2399 | 2439 | 40 | 11 | THE LAST CHICKEN |  | 644 |
 | 46 | 2439 | 2473 | 34 | 11 | LOOKED UP |  | 402 |
 | 47 | 2473 | 2531 | 58 | 11 | AND ASKED |  | 404 |
-| 48 | 2531 | 2568 | 37 | 11 | DO YOU KNOW WHERE |  | 789 |
+| 48 | 2531 | 2568 | 37 | 11 | DO YOU / KNOW WHERE |  | 495 |
 | 49 | 2568 | 2646 | 78 | 11 | MY FRIENDS WENT? |  | 679 |
 | 50 | 2693 | 2716 | 23 | 12 | THE LIZARD |  | 403 |
 | 51 | 2716 | 2798 | 82 | 12 | DIDN'T ANSWER |  | 548 |
@@ -261,12 +261,12 @@ Capitals, built word by word in place; the phrase clears on the frame the next o
 | 88 | 4960 | 5014 | 54 | 23 | NEVER LOOKED |  | 528 |
 | 89 | 5014 | 5060 | 46 | 23 | AT WHO WAS SITTING |  | 751 |
 | 90 | 5060 | 5167 | 107 | 23 | ON THE ROCK | ROCK red | 476 |
-| 91 | 5167 | 5255 | 88 | 24 | NOW YOU WILL | NOW YOU WILL BIG | 798 |
+| 91 | 5167 | 5255 | 88 | 24 | NOW / YOU WILL | NOW BIG; YOU WILL BIG | 504 |
 | 92 | 5255 | 5322 | 67 | 25 | FOLLOW UNLEARN |  | 632 |
 | 93 | 5322 | 5348 | 26 | 25 | FOR MORE |  | 364 |
 | 94 | 5348 | 5441 | 93 | 25 | STORIES LIKE THIS |  | 624 |
 
-94 phrases; 6 red words; 4 enlarged lines; captions on screen on 97.6% of frames (130 blank frames). Every caption word is one spoken word. Counts in digits (caption rule 7): 1 CHICKEN twice (By morning, one chicken / until only one chicken); 'one' as a pronoun stays a word (TOOK ONE, NO ONE, THE ONE HURTING US); HUNDREDS stays a word. Groups are 2-3 words, with 4 only where a preposition or article would be split from its noun (OUT OF THE RIVER, IN FRONT OF THEM, TO KEEP US SAFE, THE ONE HURTING US, THEY ONLY NEED YOU, TO THEM FOR HELP, AT WHO WAS SITTING, DO YOU KNOW WHERE, and the two-line phrases WHILE HUNDREDS / OF CHICKENS, WITH ANOTHER / WET CHICKEN, EVEN IN / WHOLE COUNTRIES). WATCHED and WHENEVER stand alone: OF CHICKENS WATCHED measures 818 px and WHENEVER THE CHICKENS 899 px, over the 800 limit, and are never shrunk. BETRAYAL BLINDNESS is one red term on two enlarged lines (one line at 1.5x would be 1107 px). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.
+94 phrases; 6 red words; 5 enlarged lines; captions on screen on 97.6% of frames (130 blank frames). Every caption word is one spoken word. Counts in digits (caption rule 7): 1 CHICKEN twice (By morning, one chicken / until only one chicken); 'one' as a pronoun stays a word (TOOK ONE, NO ONE, THE ONE HURTING US); HUNDREDS stays a word. Groups are 2-3 words, with 4 only where a preposition or article would be split from its noun (OUT OF THE RIVER, IN FRONT OF THEM, TO KEEP US SAFE, THE ONE HURTING US, THEY ONLY NEED YOU, TO THEM FOR HELP, AT WHO WAS SITTING, DO YOU KNOW WHERE, and the two-line phrases WHILE HUNDREDS / OF CHICKENS, WITH ANOTHER / WET CHICKEN, EVEN IN / WHOLE COUNTRIES). WATCHED and WHENEVER stand alone: OF CHICKENS WATCHED measures 818 px and WHENEVER THE CHICKENS 899 px, over the 800 limit, and are never shrunk. BETRAYAL BLINDNESS is one red term on two enlarged lines (one line at 1.5x would be 1107 px). The call-to-action phrases sit over the end card; drop them if the Director keeps the card clean.
 
 ## Words checked but still uncertain
 
