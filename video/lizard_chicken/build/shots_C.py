@@ -139,8 +139,9 @@ def s36(lean=False):
     pf, pa = fig(lambda p: person(p, s, "protector", 660, 1180 - 2.78 * pr, pr, yaw=-30, pose="sit", look=(-.3, .3)))
     if lean: yf, ya = fig(lambda p: person(p, s, "you", 535, 1180 - 2.78 * yr - 30, yr, yaw=40, pose="sit", eyes="closed", mouth="smile", pitch=10))
     else: yf, ya = fig(lambda p: person(p, s, "you", 400, 1180 - 2.78 * yr, yr, yaw=45, pose="sit", look=(.6, -.4)))
-    return build(layers_of(s["back"], (sh, {}), s["front"], pf, yf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a),
-                 shade=(1250, 1500, (.26, .3, .52), .92, 1.0))
+    L36 = dict(s["L"]); L36["glow"] = [(g[0], min(g[1], 720)) + tuple(g[2:]) for g in s["L"]["glow"]]   # the lamp's glow off the red band
+    return build(layers_of(s["back"], (sh, {}), s["front"], pf, yf), L36, figs=[pf, yf], keep=np.maximum(pf.a, yf.a),
+                 shade=(1240, 1510, (.18, .24, .6), .97, 1.0))
 S36 = Shot("s36", {"look": lambda: s36(), "lean": lambda: s36(True)}, "look", lambda f, st: "lean" if f >= SWAP["s36_lean"] else "look")
 
 # ---------------------------------------------------------------------------------------- 37 STREET_WALK (wet night street, her hand on his sleeve)
@@ -457,7 +458,9 @@ def s48(t=0.0):
         C.sk(q, dr)
     return scene(R, [hn, gt], extra_back=slats, seed=48, shade=(1250, 1500, (.42, .46, .66), .7, .5))
 S48 = Shot("s48", {"ajar": lambda: s48(0.0), "swing": lambda: s48(.55), "shut": lambda: s48(1.0)}, "ajar",
-           lambda f, st: "shut" if f >= 4565 else "swing" if f >= 4561 else "ajar")
+           lambda f, st: "shut" if f >= 4565 else "swing" if f >= 4561 else "ajar", drift=(0, 0))
+def shot48(c, f, st):
+    S48(c, f, dict(st, camera=dict(st.get("camera") or {}, scale=1.0, cx=540, cy=960)))   # held still: the straw shimmered under the push
 
 # ---------------------------------------------------------------------------------------- 49 REFLECT (her reflection breaks and is gone; she still drinks)
 def s49(state="clear"):
@@ -508,7 +511,7 @@ def s52(up=False):
 S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
 
 SHOTS = {33: S33, 34: S34, 35: S35, 36: S36, 37: S37, 38: S38, 39: shot39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45,
-         46: S46, 47: shot47, 48: S48, 49: S49, 50: shot50, 51: S51, 52: S52}
+         46: S46, 47: shot47, 48: shot48, 49: S49, 50: shot50, 51: S51, 52: S52}
 
 # shots not drawn yet keep the Director's card (never ships: a part for export stops on it)
 import placeholder as _PH
