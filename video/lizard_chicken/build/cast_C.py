@@ -398,12 +398,12 @@ def _house_row(p, y_top, y_base, seed, lit_p=.45, shade_k=0.0):
              light=(0, -.8, .5), core=None, ink=4, ink_col=INK, rim=PAL["moon_rim"], rim_dir=(0, -1, 0), rim_px=3)
         cx = x + r_.uniform(.15, .7) * w
         form(p, rect(cx, top - 90, cx + 36, top - 30), "#4a3a40", shade="#24181e", light=(-.6, -.3, .7), core=.1, ink=4, ink_col=INK)
-        for (wx, wy, ww, wh) in ((x + .14 * w, top + 40, .3 * w, 110), (x + .56 * w, top + 40, .3 * w, 110), (x + .56 * w, top + 200, .3 * w, 110)):
+        for (wx, wy, ww, wh) in ((x + .14 * w, top + 40, .3 * w, 110), (x + .56 * w, top + 40, .3 * w, 110), (x + .56 * w, y_base - 270, .3 * w, 150), (x + .14 * w, top + 200, .3 * w, 110)):
             lit = r_.random() < lit_p
             window(p, wx, wy, wx + ww, wy + wh, lit=PAL["window_warm"] if lit else None, curtain=PAL["curtain"] if lit else None,
                    bars=(1, 1), seed=seed + int(wx), ink=4)
         dx = x + .16 * w
-        form(p, rect(dx, top + 200, dx + .26 * w, y_base), ["#24304a", "#4a2428", "#2a3a2a"][int(r_.integers(3))], shade="#0e0e16",
+        form(p, rect(dx, y_base - 290, dx + .26 * w, y_base), ["#24304a", "#4a2428", "#2a3a2a"][int(r_.integers(3))], shade="#0e0e16",
              light=(-.4, -.4, .8), core=.08, ink=4, ink_col=INK)
         x += w
 
