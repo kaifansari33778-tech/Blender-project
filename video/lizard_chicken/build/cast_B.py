@@ -206,7 +206,7 @@ def stars(pl, box, n, seed=0, col="#e8eefc", r=(1.6, 4.2), clip=None, twinkle=.2
         x, y = g.uniform(x0, x1), g.uniform(y0, y1); rr = g.uniform(*r) * (1.0 + (g.random() < .12) * 1.2)
         pl.flat(ellipse(x, y, rr, rr), col, alpha=g.uniform(.55, 1.0), clip=clip)
         if rr > 4.5 and g.random() < twinkle * 3:
-            pl.add(ellipse(x, y, rr * 3.2, rr * 3.2), col, alpha=.25, blur=3, clip=clip)
+            pl.add(ellipse(x, y, rr * 2.2, rr * 2.2), col, alpha=.12, blur=2, clip=clip)
 
 def moon(pl, x, y, r, col=None, halo=(2.6, .35), clip=None, craters=True):
     """the moon disc with drawn craters and two halo rings (moon haze)"""
@@ -305,3 +305,28 @@ def hyacinth(pl, x, y, s, col=None, flower=True, seed=0, clip=None, L=(-.4, -.7,
     if flower and g.random() < .6:
         for k in range(5):
             pl.flat(ellipse(x + g.uniform(-6, 6), y - s * .7 - k * s * .16, s * .13, s * .11), PAL["hyacinth_flower"], clip=clip)
+
+def bamboo(pl, x, y0, y1, w, col, sh, seed=0, clip=None, lean=0.0, leaves=True):
+    """one bamboo culm: segments with node rings, a shade side, a few leaf sprays"""
+    g = _rng(seed); n = max(2, int((y1 - y0) / (w * 3.2)))
+    for i in range(n):
+        a, b = y0 + (y1 - y0) * i / n, y0 + (y1 - y0) * (i + 1) / n
+        xa, xb = x + lean * (a - y0), x + lean * (b - y0)
+        seg = poly([(xa - w / 2, a + 3), (xa + w / 2, a + 3), (xb + w / 2, b - 3), (xb - w / 2, b - 3)])
+        pl.flat(seg, col, clip=clip)
+        pl.flat(poly([(xa + w * .1, a + 3), (xa + w / 2, a + 3), (xb + w / 2, b - 3), (xb + w * .1, b - 3)]), sh, clip=clip)
+        pl.stroke([(xb - w * .62, b), (xb + w * .62, b)], w * .16, None, mix(sh, "#000000", .3), clip=clip)
+        if leaves and g.random() < .35:
+            s_ = 1 if g.random() < .5 else -1
+            for k in range(3):
+                L_ = w * g.uniform(3, 5.5); aa = math.radians(g.uniform(10, 50)) * s_
+                tip = (xb + s_ * L_ * math.cos(aa * .5), b + L_ * .25 + k * w * .5)
+                pl.stroke([(xb, b), ((xb + tip[0]) / 2, b - w * .4 + k * w * .3), tip], w * .55, w * .05, sh, clip=clip, taper=(0, .8))
+
+def night_sky(pl, moon_xy=(760, 420), moon_r=70, seed=0, top=None, low=None, n_stars=120, box=(0, 0, W, 1100)):
+    """the blue night sky (never flat black): a vertical blue-violet ramp, moon with haze rings, stars"""
+    top = top or PAL["night_blue"]; low = low or mix(PAL["night_violet"], "#6a6a90", .35)
+    x0, y0, x1, y1 = box
+    pl.grad(box_(x0, y0, x1, y1), [(0, mix(top, "#000010", .25)), (.6, top), (1, low)], (0, y0), (0, y1))
+    stars(pl, (x0, y0, x1, y1 * .85), n_stars, seed)
+    if moon_xy: moon(pl, moon_xy[0], moon_xy[1], moon_r)

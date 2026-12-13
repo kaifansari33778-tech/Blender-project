@@ -3,23 +3,28 @@
 neighbours far more than they differ from each other, inside a hold), the flat gate and the blacks (luma p0.5, darkest 2% per channel,
 darkest-2% mean) per tile."""
 import cv2, numpy as np, glob, os, sys, json
-B = "/home/user/Blender-project/video/friends/build"
+B = "/home/user/Blender-project/video/lizard_chicken/build"
 os.chdir(B); sys.path.insert(0, B + "/work/B")
 from gate import flat_gate, darks
 sl = json.load(open("../shotlist_full.json"))["shots"]
-IDS = [5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 42]
+IDS = [4, 5, 6, 7, 9, 11, 14, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 31, 32]
 SHOTS = {}
 for s in sl:
     if s.get("id") in IDS:
         fr = s.get("frames") or [s.get("f0"), s.get("f1")]
-        SHOTS[s["id"]] = (int(fr[0]), int(fr[1]) + (1 if "frames" in s and len(fr) == 2 and fr[1] < 99999 and s.get("f1") is None else 0))
+        SHOTS[s["id"]] = (int(s["f0"]), int(s["f1"]))
 if len(sys.argv) > 1 and sys.argv[1] == "--spans": print(SHOTS); sys.exit()
 import re
 SWAPS = []      # the Choreographer's swap list (work/choreo/swaps_full.txt), the latch frames of my shots
-for ln in open("../work/choreo/swaps_full.txt", encoding="utf-8"):
-    m = re.match(r"^(\d+):\s*(.*)$", ln.strip())
-    if m and int(m.group(1)) in IDS:
-        SWAPS += [int(q) for q in re.findall(r"(?:^|;)\s*(\d+)\s+\w+:", m.group(2))]
+sys.path.insert(0, B)
+import shots_B as SB, timeline as TL
+_tl = TL.Timeline()
+for s in sl:
+    if s.get("id") in IDS:
+        for b in s.get("beats") or []:
+            for x in b.get("set") or []:
+                SWAPS.append(SB.swap_frame(dict(id=s["id"], shot=s), x["id"], x["drawing"]))
+SWAPS = sorted(set(f for f in SWAPS if f < 10 ** 8))
 parts = sorted(p for p in glob.glob("out/parts/p*.mp4") if ".tmp" not in p)
 def span(p): a, b = os.path.basename(p)[1:-4].split("_"); return int(a), int(b)
 def shot_of(f): return [k for k, (a, b) in SHOTS.items() if a <= f < b]
@@ -56,13 +61,15 @@ for f in want:
     if f not in frames: continue
     sh = shot_of(f)[0]; rgb = frames[f][..., ::-1].copy()
     g, _ = flat_gate(rgb); l05, c2, mean, dm = darks(rgb)
+    import shotutil as U
+    rf = U.red_field(rgb) if 556 <= f < 642 else None
     ok = g < 4 and l05 <= 13 and max(c2) < 20 and max(dm) < 20
     rep.setdefault(sh, []).append((f, round(g, 2), round(l05), [round(x) for x in c2], [round(x) for x in dm], round(mean), "OK" if ok else "FAIL"))
     t = cv2.resize(frames[f], (tw, th), interpolation=cv2.INTER_AREA)
     cv2.rectangle(t, (0, 0), (tw, 26), (0, 0, 0), -1)
     cv2.putText(t, "s%d f%d%s" % (sh, f, " swap" if f in SWAPS else ""), (6, 19), cv2.FONT_HERSHEY_SIMPLEX, .55, (255, 255, 255), 1, cv2.LINE_AA)
     cv2.rectangle(t, (0, 26), (tw, 30), (0, 160, 0) if ok else (0, 0, 220), -1)
-    cv2.putText(t, "flat %.1f p.5 %d d2 %d" % (g, l05, max(dm)), (6, th - 8), cv2.FONT_HERSHEY_SIMPLEX, .45, (255, 255, 255), 1, cv2.LINE_AA)
+    cv2.putText(t, "flat %.1f p.5 %d d2 %d%s" % (g, l05, max(dm), (" red %d/%d" % (rf[0], rf[1])) if rf else ""), (6, th - 8), cv2.FONT_HERSHEY_SIMPLEX, .45, (255, 255, 255), 1, cv2.LINE_AA)
     tiles.append(t)
 n = 10; rows = []
 while tiles:
@@ -70,7 +77,7 @@ while tiles:
     while len(r) < n: r.append(np.zeros((th, tw, 3), np.uint8))
     rows.append(np.hstack(r))
 hdr = np.zeros((70, tw * n, 3), np.uint8)
-cv2.putText(hdr, "Artist B friends shots 5-6, 9-23, 42 (rendered parts) | frames %d | black-row frames %d | pops %d | missing %d" % (seen, len(black), len(pops), len(missing)),
+cv2.putText(hdr, "Artist B lizard_chicken shots 4-7, 9, 11, 14-18, 22-27, 31-32 (rendered parts) | frames %d | black-row frames %d | pops %d | missing %d" % (seen, len(black), len(pops), len(missing)),
             (10, 45), cv2.FONT_HERSHEY_SIMPLEX, 1.0, (255, 255, 255), 2, cv2.LINE_AA)
 cv2.imwrite("work/B/sheet_B.jpg", np.vstack([hdr] + rows), [cv2.IMWRITE_JPEG_QUALITY, 86])
 print("tiles", sum(len(v) for v in rep.values()), "of", len(want))
