@@ -185,7 +185,7 @@ def s39_tail():
     """the tail shadow as a dark sprite (the lizard's silhouette, big, its body off frame left: only the tail crosses the wall)"""
     if "img" not in _S39:
         m = LC.lizard_shadow(Plane(), None, [(-1700, 120), (900, 120), (900, 900), (-1700, 900)], None, alpha=1.0, blur=5)
-        a = (m * .55).astype(np.float32); rgb = np.zeros((H, W, 3), np.float32) + np.array([.08, .06, .1], np.float32)
+        a = (m * .62).astype(np.float32); rgb = np.zeros((H, W, 3), np.float32) + np.array([.08, .06, .1], np.float32)
         _S39["img"] = LC.to_skia(rgb, a)
     return _S39["img"]
 B39 = CU.ShotBake("s39", {"bg": lambda: s39("bg"), "fg": lambda: s39("fg"), "ref": lambda: s39("ref")}, ref="ref")
@@ -194,7 +194,7 @@ def shot39(c, f, st):
         LC.put(c, B39.item("bg"))
         if f >= SWAP["s39_tail"]:
             t = ease((f - SWAP["s39_tail"]) / 30.0)
-            c.drawImage(s39_tail(), -520 + 560 * t, 40 - 30 * t)
+            c.drawImage(s39_tail(), -560 + 600 * t, 300 - 40 * t)
         LC.put(c, B39.item("fg"))
         rain(c, f, 90, seed=39)
     tag(c, st, f)
@@ -289,6 +289,28 @@ def scene(R, figs, extra_back=None, glows=(), core=(), shade=None, lift=None, se
               shade=shade, lift=lift)
     return b
 
+def rock_detail(R, y0=1000, seed=0):
+    """drawn cracks, lichen rings and pits on the near rock face in shade (it was one dark field: the 4 % gate)"""
+    def ex(q):
+        img = R["img"]; l = img @ np.array([.2126, .7152, .0722], np.float32)
+        wm = np.asarray(R.get("water_mask"), np.float32) if R.get("water_mask") is not None else 0
+        m = ((l < .35) & (np.arange(H)[:, None] > y0)).astype(np.float32) * (1 - wm)
+        m = cv2.GaussianBlur(m, (0, 0), 3)
+        r_ = np.random.default_rng(seed)
+        def dr(c):
+            for k in range(26):
+                x, y = r_.uniform(0, W), r_.uniform(y0, H); pts = [(x, y)]
+                for j in range(5): x += r_.uniform(-60, 60); y += r_.uniform(10, 70); pts.append((x, y))
+                pa = skia.Path(); pa.moveTo(*pts[0]); [pa.lineTo(*p_) for p_ in pts[1:]]
+                c.drawPath(pa, C.skp("#0c0e14", .7, stroke=r_.uniform(3, 6)))
+                c.drawPath(pa, C.skp("#5a6478", .35, stroke=2))
+            for k in range(160):
+                x, y, rr = r_.uniform(0, W), r_.uniform(y0, H), r_.uniform(6, 26)
+                c.drawCircle(x, y, rr, C.skp(["#4a5a4a", "#6a7466", "#2a2e3a"][k % 3], .55))
+                if k % 4 == 0: c.drawCircle(x, y, rr * 1.4, C.skp("#7a8478", .4, stroke=2.5))
+        C.sk(q, dr, clip=m)
+    return ex
+
 def liz(R, x, y, s, k=1.0, **kw):
     """the lizard on a plate: the front fill, the plate's rim direction, tinted by the light state"""
     def fn(p):
@@ -329,7 +351,7 @@ def s34(hy=0):
     R = plate("SCAN", "morning", cy=700)
     lz, _ = liz(R, 600, 700, 270, pose="rock_sit", yaw=35, face="scan" if hy else "public", garland="dead", belly=2, head_yaw=hy)
     hn, _ = hens(R, [("speckle", 290, 1090, 330, 150, "stand", "look_up", dict(look=(.4, -.9)))])
-    return scene(R, [lz, hn], seed=34, shade=(1250, 1500, (.6, .64, .78), .5, .3))
+    return scene(R, [lz, hn], extra_back=rock_detail(R, 950, 34), seed=34, shade=(1250, 1500, (.6, .64, .78), .5, .3))
 def pick34(f, st):
     hy = 0
     for fr, v in SCAN34:
@@ -365,10 +387,12 @@ S45 = Shot("s45", {"ring": lambda: s45(), "tuck": lambda: s45(True)}, "ring", la
 def s46():
     R = plate("MOON_GUARD", "night", cy=780)
     sky = (np.asarray(R.get("mat"), np.float32) == 0).astype(np.float32) if R.get("mat") is not None else None
-    lz, _ = liz(R, 540, 470, 250, pose="rock_sit", yaw=-20, pitch=-6, head_pitch=-12, face="public", garland="fresh2", belly=1)
+    tp = R["pts"].get("new_top", (585, 897))
+    lz, _ = liz(R, float(tp[0]) - 40, float(tp[1]) - 250, 250, pose="rock_sit", yaw=-20, pitch=-6, head_pitch=-12, face="public", garland="fresh2", belly=1)
     heap = [(NEWROW[i], 120 + i * 120, 1210 + (i % 2) * 70, 190, 60 if i % 2 else -60, "sit", "sleep") for i in range(8)]
     hn, _ = hens(R, heap, k=1.15)
-    return scene(R, [lz, hn], extra_back=lambda q: C.moon_disc(q, 560, 420, 150, clip=sky), glows=[(560, 420, 520, "#c8d8f8", .35, 1.6)],
+    return scene(R, [lz, hn], extra_back=lambda q: C.moon_disc(q, float(tp[0]) - 20, float(tp[1]) - 300, 165, clip=sky),
+                 glows=[(float(tp[0]) - 20, float(tp[1]) - 300, 520, "#c8d8f8", .35, 1.6)],
                  seed=46, shade=(1200, 1520, (.3, .34, .56), .85, .8))
 S46 = Shot("s46", {"guard": s46}, "guard", lambda f, st: "guard")
 
@@ -416,10 +440,11 @@ def s48(t=0.0):
                 c.drawLine(x, 0, x + r_.uniform(-4, 4), 1080, C.skp("#1a1c22" if (x // 26) % 2 else "#5a5c58", .5, stroke=4))
             for y in range(120, 1080, 210):
                 c.drawLine(0, y, 1080, y + r_.uniform(-8, 8), C.skp("#6a6a5a", .55, stroke=9))
-            for k in range(700):                                   # the yard under the stilts: pebbles, straw, grass tufts
-                x, y = r_.uniform(-20, 1100), 1080 + 860 * r_.uniform(0, 1) ** .6; s_ = 3 + (y - 1080) / 70
-                if k % 3: c.drawOval(skia.Rect(x - s_, y - s_ * .5, x + s_, y + s_ * .5), C.skp("#b8a88e" if k % 2 else "#1e1c1a", .85))
-                else: c.drawLine(x, y, x + r_.uniform(-14, 14) * s_ / 4, y - s_ * 3, C.skp("#7a8a5a", .6, stroke=2.5))
+            for k in range(340):                                   # the yard under the stilts: scattered straw and a few stones
+                x, y = r_.uniform(-40, 1120), 1080 + 860 * r_.uniform(0, 1) ** .7; sc = .6 + (y - 1080) / 600
+                a_ = r_.uniform(-.5, .5); l_ = r_.uniform(30, 80) * sc
+                c.drawLine(x, y, x + math.cos(a_) * l_, y + math.sin(a_) * l_ * .4, C.skp("#c8b07a" if k % 3 else "#6a5a3a", .7, stroke=2.5 * sc))
+                if k % 9 == 0: c.drawOval(skia.Rect(x - 14 * sc, y - 7 * sc, x + 14 * sc, y + 7 * sc), C.skp("#8a8478", .9))
         m = (np.asarray(R["mat"]) != 0).astype(np.float32) if R.get("mat") is not None else None
         C.sk(q, dr)
     return scene(R, [hn, gt], extra_back=slats, seed=48, shade=(1250, 1500, (.42, .46, .66), .7, .5))
@@ -471,7 +496,7 @@ def s52(up=False):
     lz, _ = liz(R, 600, 640, 300, pose="chin_tuck", yaw=30, face="public", garland="fresh2", belly=1,
                 **(dict(head_pitch=-22, lid=.45) if up else {}))
     hn, _ = hens(R, [("speckle", 470, 940, 270, 40, "sit", "relief")])
-    return scene(R, [lz, hn], seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+    return scene(R, [lz, hn], extra_back=rock_detail(R, 900, 52), seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
 S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
 
 SHOTS = {33: S33, 34: S34, 35: S35, 36: S36, 37: S37, 38: S38, 39: shot39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45,

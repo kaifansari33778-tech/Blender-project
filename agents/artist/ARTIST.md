@@ -1921,3 +1921,10 @@ File: video/army/build/g4r5_shots_b.py (new helpers _seg, _boot51, _limb51, _tun
 - (friends B) **A closed `stroke` path is smoothed into a blob.** A frame drawn as stroke([(x,y),(x+w,y),...,(x,y)]) came out as a wobbly ring 40 px outside the poster. Draw straight frames as four thin flat boxes.
 - (friends B) **`Plane.add` screens toward the plane's own alpha.** On a fresh Plane (alpha 0) it adds nothing. Set gp.a[:] = 1 before using a fresh Plane as an additive glow layer.
 - (friends B) **After removing a screen paint, re-measure every per-shot black point.** The levels had been tuned with the paint in place; without it, shot 9's cake darks went blue (dm 0,3,14) and shot 42's went blue (8,9,13).
+
+## lizard_chicken C (shots 33-52; 2026-12-13)
+- **Seat an animal on a plate's rock from the plate's own points, never from the brief's face position.** In 46 I put the lizard's head where the brief said (y 470) and he floated 200 px over THE NEW ROCK; the plate's `pts["new_top"]` (after the cy shift) gives the seat, and the moon goes behind the head from there.
+- **Drawn ground detail can still read as noise.** 700 round pebbles in two tones under the hen house (48) passed the flat gate but looked like static at 270x480; straw strokes (thin lines of one family of colours, longer toward the lens) and a few big stones pass it and read as a yard.
+- **A crushed black field sits at the black level, not in the drawing.** 38's road below the kerb was painted near black and the per-shot black level took it to 0,0,0 (a 4 % flat field). Paint such areas mid-dark with seams, a lamp streak and puddles; the inks give the darkest 2 %.
+- **Ghost-scan hits on a still shot are usually the caption pop-in.** 42 (3964), 48 (4553-4558) and 49 (4625) hit on the frames where a caption word arrives; check words.json before calling them dissolves.
+- **A shadow that "slides past behind her" must cross behind the HEAD, not the top edge.** 39's tail first ran at y 300-500, hidden by the umbrella rim; lowered to cross the wall at her head height it reads.

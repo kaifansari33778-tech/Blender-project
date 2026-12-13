@@ -450,13 +450,15 @@ def umbrella_ground(seed=38):
     """38 UMBRELLA: from slightly above: the wet paving round the pair under the lamp (upper right, off the top), puddles with rain rings,
     a kerb running diagonally across the lower left, the road beyond it dark (the band: dark wet pavement)."""
     g = Plane()
-    pm = paving(g, [(-400, 2100), (1500, 2100), (1240, -80), (-160, -80)], "#4e5266", seed=seed, rows=16, cols=7, gap="#181a24", var=.08)
+    pm = paving(g, [(-400, 2100), (1500, 2100), (1240, -80), (-160, -80)], "#4e5266", seed=seed, rows=18, cols=8, gap="#181a24", var=.15)
     ellip_radial(g, 760, 520, 900, 760, PAL["lamp_warm"], .34, clip=pm)
     ks = poly([(-60, 1500), (600, 1990), (480, 1990), (-60, 1600)])
     form(g, poly([(-60, 1460), (660, 1990), (600, 1990), (-60, 1510)]), "#8a8a98", shade="#3a3a48", light=(.3, -.8, .5), core=None, ink=5, ink_col=INK)
-    g.flat(poly([(-60, 1510), (600, 1990), (-60, 1990)]), "#12141e")
+    g.flat(poly([(-60, 1510), (600, 1990), (-60, 1990)]), "#262a3c")
     rm = fullm(poly([(-60, 1510), (600, 1990), (-60, 1990)]))
-    dark_seams(g, rm, 120, col="#1e2232", a=.8, seed=seed, w=3)
+    dark_seams(g, rm, 70, col="#0e1018", a=.8, seed=seed, w=3)
+    streak(g, 200, 1560, 1980, 30, PAL["lamp_warm"], a=.55, clip=rm, seed=seed + 5)
+    puddles(g, rm, 4, (0, 1650, 420, 1900), "#4a5474", seed=seed + 6)
     puddles(g, fullm(rect(-60, -60, 1140, 1990)), 14, (0, 200, 1080, 1800), "#3a4460", seed=seed + 1, scale=1.4)
     g.multiply(rect(-60, 1150, 1140, 1990), (.5, .52, .66), alpha=.55, blur=60)
     L = light_dict(glow=[(S38_LAMP[0], S38_LAMP[1], 700, "#ffc070", .45, 1.5)], core=[(520, 760, 380, "#ffe0c0", .06)],

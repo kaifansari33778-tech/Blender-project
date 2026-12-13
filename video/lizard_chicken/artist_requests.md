@@ -931,3 +931,8 @@ Layer channels the beats key (0-1 unless noted; move that layer along its drawn 
 - 18 splash `burst`. 29 burst `burst.t` (2814 -> 2860). 30 feather `fall` + `sway` (every frame 2861 -> 2890). 31 lizard `adv`, `fern`. 32 `cross`, `tail.swing`. 37 `walk`.
 - 39 shadow `tail.x` (3744 -> 3774). 47 newrock `feather.fall` + `feather.sway` (4487 -> 4506). 49 newhen2 `drink`. 50 lizard `pupil` (4730 -> 4740). 51 newhen `run` (in_cubic 4813 -> 4843), splash `jump` (4794 -> 4810), `rings` saw. 55 lizard `pupil` (5182 -> 5192).
 - Light: `lamp` + `lamp_glow` (35 at 3351, 41 at 3918), `flood` + `flood_glow` (43 at 4076), `glint` + `glint_glow` (54 at 5081): the state latches, the glow eases in 14 f and holds.
+
+### 2026-12-13 C - person(): a dark blot on the bean (shots 35-43)
+person(role='you') at r 100-200 shows a dark brownish smudge near the bean's lower corner (opposite the light: seen in 39 at r 200 and in a
+bare test on a grey plane, so it is in the cast, not C's set). It reads as a stain on her sweater. Could the core/AO spot on the bean be
+removed or softened? C will re-render 35-43 with --force after the change.
