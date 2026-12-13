@@ -27,3 +27,11 @@ your hooks if you tell me the kwarg; please say in CHANGES which of these exist 
 
 ## 2026-12-13 C - shots 33-52 needs
 See ../artist_requests.md, section "Requests to A" (C, 2026-12-13): person poses, lizard_shadow shapes as flat masks, site new cams + light states, lizard and hen drawings, gate states.
+
+## 2026-12-13 B - falling_feather() unpack bug (no hurry)
+`falling_feather`: `D.sample_spline` returns (x, y, tx, ty) per point, so `x, y = P[i]` raises "too many values to unpack". `P[i][:2]`
+fixes it. B draws its own falling feather with `feather()` on the path in the meantime (shot 14), so nothing waits on this.
+
+## 2026-12-13 B - lizard crawl stride (31, addition only, if cheap)
+`pose="crawl"` has one leg phase, so 'crawl_stride_a' -> 'crawl_stride_b' (31, 2986) can only change yaw/head. An optional `stride=-1`
+(flips `step` in _legs crawl) would give the real next stride. B renders now with the yaw change and re-renders 31 with --force if you add it.
