@@ -136,9 +136,11 @@ def s36(lean=False):
     s = set_of(C.wall_lit)
     sh = shadow_plane([(250, 150), (1180, 150), (1180, 1000), (250, 1000)], alpha=.7, blur=4, clip=s["wall_mask"])
     pr = 112; yr = 102
-    pf, pa = fig(lambda p: person(p, s, "protector", 660, 1180 - 2.78 * pr, pr, yaw=-30, pose="sit", look=(-.3, .3)))
-    if lean: yf, ya = fig(lambda p: person(p, s, "you", 535, 1180 - 2.78 * yr - 30, yr, yaw=40, pose="sit", eyes="closed", mouth="smile", pitch=10))
-    else: yf, ya = fig(lambda p: person(p, s, "you", 400, 1180 - 2.78 * yr, yr, yaw=45, pose="sit", look=(.6, -.4)))
+    if lean:   # both faces to the lens: he looks down at her (three-quarter front), her cheek on his shoulder, eyes shut, content
+        pf, pa = fig(lambda p: person(p, s, "protector", 700, 1180 - 2.78 * pr, pr, yaw=-18, pose="sit", look=(-.45, .55), pitch=14))
+        yf, ya = fig(lambda p: person(p, s, "you", 515, 1180 - 2.78 * yr + 50, yr * .94, yaw=22, pose="sit", eyes="closed", mouth="smile", pitch=4))
+    else: pf, pa = fig(lambda p: person(p, s, "protector", 700, 1180 - 2.78 * pr, pr, yaw=-30, pose="sit", look=(-.3, .3)))
+    if not lean: yf, ya = fig(lambda p: person(p, s, "you", 420, 1180 - 2.78 * yr, yr, yaw=45, pose="sit", look=(.6, -.4)))
     L36 = dict(s["L"]); L36["glow"] = [(g[0], min(g[1], 720)) + tuple(g[2:]) for g in s["L"]["glow"]]   # the lamp's glow off the red band
     return build(layers_of(s["back"], (sh, {}), s["front"], pf, yf), L36, figs=[pf, yf], keep=np.maximum(pf.a, yf.a),
                  shade=(1240, 1510, (.18, .24, .6), .97, 1.0))
