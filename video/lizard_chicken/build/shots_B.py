@@ -840,7 +840,7 @@ def _s18_build(st="rock", burst=0.0):
         B.reed(rd_, x, y, g.uniform(120, 260), g.uniform(-40, 40), ("#7a8a40", "#5a6a30", "#8a9a50")[i % 3], g.uniform(5, 9), seed=i)
     splash(sp, S18_SPLASH[0], S18_SPLASH[1] + 20, burst, 1.3)
     whip = st == "river"
-    for k, x, y, s_ in (("dot", 200, 1230, 430), ("brown", 650, 1235, 430), ("gold", 420, 1360, 450), ("rusty", 860, 1365, 440)):
+    for k, x, y, s_ in (("dot", 330, 1170, 380), ("brown", 740, 1175, 380), ("gold", 470, 1300, 430), ("rusty", 650, 1310, 420)):
         an = LC.hen(k, hens, x, y, s_, yaw=(70 if whip else -70), L=Lc, rd=rd, pose="stand", face=("awed" if whip else "calm"),
                     look=((.5, -1.0) if whip else (-1.0, -.4)), head_dy=(-.08 if whip else .0))
         hen_key(an)
@@ -855,7 +855,7 @@ def _s18_pick(st, f):
 register(18, _s18_build, [(("river" if i >= 3 else "rock") + "%d" % i, dict(st=("river" if i >= 3 else "rock"), burst=v)) for i, v in enumerate(S18_BURST)] +
          [("rock%d" % i, dict(st="rock", burst=v)) for i, v in enumerate(S18_BURST) if i >= 3] +
          [("river%d" % i, dict(st="river", burst=v)) for i, v in enumerate(S18_BURST) if i < 3],
-         pick=_s18_pick, median=40.0, drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.ink_moon(B.sun_streaks(img, occl, seed=18, col=(.8, .8, .78)), planes["hens"].a, col=(.25, .24, .25), k=.55, axis=1))
+         pick=_s18_pick, median=40.0, drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.ink_moon(B.sun_streaks(img, occl, seed=18, col=(.8, .8, .78)), planes["hens"].a, col=(.22, .22, .24), k=.45, axis=1), neutral=2.5)
 
 
 # ============================================================================================================================

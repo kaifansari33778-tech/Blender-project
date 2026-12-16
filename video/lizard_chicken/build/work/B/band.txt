@@ -1,14 +1,14 @@
 shot 4: band PASS; keys outside the safe box max 0 px
 shot 5: band PASS; keys outside the safe box max 0 px
 shot 6: band PASS; keys outside the safe box max 2395 px
-shot 7: band PASS; keys outside the safe box max 14016 px
+shot 7: band PASS; keys outside the safe box max 15747 px
 shot 9: band PASS; keys outside the safe box max 0 px
 shot 11: band PASS; keys outside the safe box max 12864 px
 shot 14: band PASS; keys outside the safe box max 0 px
 shot 15: band PASS; keys outside the safe box max 0 px
 shot 16: band PASS; keys outside the safe box max 5898 px
 shot 17: band PASS; keys outside the safe box max 54726 px
-shot 18: band PASS; keys outside the safe box max 13601 px
+shot 18: band PASS; keys outside the safe box max 3062 px
 shot 22: band PASS; keys outside the safe box max 0 px
 shot 23: band PASS; keys outside the safe box max 0 px
 shot 24: band PASS; keys outside the safe box max 2398 px
