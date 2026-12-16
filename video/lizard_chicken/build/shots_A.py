@@ -175,7 +175,7 @@ def water_detail(img, y0, seed=0, lit=(.8, .85, .9), dk=(.02, .03, .05), n=700, 
 SHADE_COL = {12: (.22, .36, .85)}
 _RL = dict(liz=-50, hen=-50, jaw=-50, sheets=-50, hoist=-50)
 LAYER_DY = {2: _RL, 19: _RL, 20: _RL, 21: _RL, 8: dict(liz=-40), 53: dict(hens=-45), 54: dict(hens=-60)}
-FOOT_LIFT = {1: (1500, .15), 2: (1500, .15), 19: (1500, .15), 20: (1500, .15), 21: (1500, .13), 30: (1560, .16)}
+FOOT_LIFT = {1: (1500, .15), 3: (1560, .15), 2: (1500, .15), 19: (1500, .15), 20: (1500, .15), 21: (1500, .13), 30: (1560, .16)}
 def foot_lift(c, lift):
     """the frame's last rows (under the safe box) rise toward the shot's cool shade colour: a row gradient, so the black foot is never
     one flat field (the edge-row lift of the rules, done as one smooth ramp)"""
@@ -184,7 +184,7 @@ def foot_lift(c, lift):
     sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, H)],
                                         [skia.Color4f(0, 0, 0, 1).toColor(), skia.Color4f(k * .55, k * .7, k, 1).toColor()])
     c.drawRect(skia.Rect.MakeLTRB(-60, y0, W + 60, H + 60), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kPlus))
-LENS = {8: (1.55, 520.0, 470.0)}
+LENS = {8: (1.9, 500.0, 560.0)}
 def own_lens(c, n):
     """a shot's own tighter lens over a shared camera's picture (8: R_CAM stays for B's 22-23)"""
     if n in LENS:
