@@ -135,9 +135,12 @@ def lift_fig(pl, g=.55, lo=.1, hi=.2):
 def liz_draw(p, *a, **kw):
     """LC.lizard drawn on its own plane, lifted to the shared grey-brown, then laid over p (the cast's defaults untouched)"""
     if kw.get("silhouette") is not None: return LC.lizard(p, *a, **kw)
-    q = Plane(); an = LC.lizard(q, *a, **kw); lift_fig(q)
+    kw.setdefault("rim", "#fff0c8")                   # C's model: the cast colours, a bright warm rim, half the night tint (tinted())
+    q = Plane(); an = LC.lizard(q, *a, **kw); lift_fig(q, LIZ_LIFT)
     p.rgb[:] = q.rgb + p.rgb * (1 - q.a[..., None]); p.a[:] = q.a + p.a * (1 - q.a)
+    p.liz = True
     return an
+LIZ_LIFT = .85
 
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):
     return LC.put(c, item, dx, dy, alpha, scale, about, rot)
@@ -172,10 +175,10 @@ def water_detail(img, y0, seed=0, lit=(.8, .85, .9), dk=(.02, .03, .05), n=700, 
                  alpha=(.16 if light else .3) * k, taper=(.5, .5))
     return p.rgb
 
-SHADE_COL = {12: (.22, .36, .85)}
-_RL = dict(liz=-50, hen=-50, jaw=-50, sheets=-50, hoist=-50)
-LAYER_DY = {2: _RL, 19: _RL, 20: _RL, 21: _RL, 8: dict(liz=-40), 53: dict(hens=-45), 54: dict(hens=-60)}
-FOOT_LIFT = {1: (1500, .15), 3: (1560, .15), 2: (1500, .15), 19: (1500, .15), 20: (1500, .15), 21: (1500, .13), 30: (1560, .16)}
+SHADE_COL = {12: (.16, .3, .9)}
+_RL = dict(liz=-95, hen=-95, jaw=-95, sheets=-95, hoist=-95)
+LAYER_DY = {2: _RL, 19: _RL, 20: _RL, 21: _RL, 8: dict(liz=-40), 10: dict(dot=-130), 53: dict(hens=-90), 54: dict(hens=-130)}
+FOOT_LIFT = {55: (1560, .14), 1: (1500, .15), 3: (1560, .15), 2: (1500, .15), 19: (1500, .15), 20: (1500, .15), 21: (1500, .13), 30: (1560, .16)}
 def foot_lift(c, lift):
     """the frame's last rows (under the safe box) rise toward the shot's cool shade colour: a row gradient, so the black foot is never
     one flat field (the edge-row lift of the rules, done as one smooth ramp)"""
@@ -209,7 +212,7 @@ def frame(c, st, S, items, bump=(0, 0), shade=None):
 
 def tinted(pls, tint):
     t = np.array(tint, np.float32)[None, None, :]
-    for p in pls: p.rgb *= t
+    for p in pls: p.rgb *= (1 - (1 - t) * .55) if getattr(p, "liz", False) and t.mean() < 1 else t
     return pls
 
 def shade_low(y0, y1, k=.6, col=(.05, .08, .11), x0=None, x1=None):
@@ -227,11 +230,30 @@ def hen_hang(q, a, kind, s, face, wet=1.0, pose="hang", yaw=-30, swing=0.0, L=LF
     jx, jy = a["jaw_hold"]
     f = 1 if yaw >= 0 else -1; k = min(1.0, abs(math.sin(math.radians(yaw))))
     x = jx + f * .05 * k * s + swing * s * .15 + dx; y = jy + .3 * s - s * .04 + drop
+    if kind == "goldie": return goldie_on(q, lambda t: LC.hen(kind, t, x, y, s, yaw, 0, L, rd, pose=pose, face=face, wet=min(wet, .3), **kw))
     return LC.hen(kind, q, x, y, s, yaw, 0, L, rd, pose=pose, face=face, wet=wet, **kw)
+def goldie_on(p, fn):
+    """Goldie as B draws her: bright golden-yellow (not mud-khaki) with the rounded laced ruff (barely wet: the wet ruff goes pointy)"""
+    t = Plane(); an = fn(t); lift_fig(t, .75)
+    hd = an.get("head") if isinstance(an, dict) else None
+    if hd is not None and len(hd) >= 3:      # her ruff redrawn as soft round scallops with a thin black lace edge (zigzags read as teeth)
+        hx, hy, hr = map(float, hd[:3])
+        for row, (dy_, w_, n_, r_) in enumerate(((2.3, 1.25, 6, .42), (1.95, 1.2, 6, .4), (1.6, 1.1, 6, .38), (1.25, .9, 5, .36))):
+            for j in range(n_):
+                tt = (j - (n_ - 1) / 2) / max(1, (n_ - 1) / 2)
+                cx_, cy_ = hx + tt * hr * w_, hy + hr * dy_ + abs(tt) ** 2 * hr * .18
+                sc = ellipse(cx_, cy_, hr * r_, hr * r_ * .9)
+                t.flat(sc, "#f2bf3a"); t.ink(sc, max(1.5, hr * .06), "#2a1a10")
+                t.flat(ellipse(cx_ - hr * .06, cy_ - hr * .08, hr * r_ * .45, hr * r_ * .3), "#ffe08a", alpha=.8)
+    k = np.array([1.12, 1.0, .62], np.float32); a = np.clip(t.a, 0, 1)[..., None]
+    t.rgb[:] = np.minimum(t.rgb * k, a)
+    p.rgb[:] = t.rgb + p.rgb * (1 - t.a[..., None]); p.a[:] = t.a + p.a * (1 - t.a)
+    if getattr(p, "liz", False): pass
+    return an
 
 # ---------------------------------------------------------------- SHOT 1: WATERLINE: he surfaces with Goldie in his jaws; on 'pulled' the heave
-P1 = dict(x=600.0, y=820.0, s=420.0, yaw=-62.0, pitch=0.0)   # three-quarter profile: the long monitor snout reads (lead review)
-WATER_Y1 = 1185.0
+P1 = dict(x=640.0, y=760.0, s=600.0, yaw=-62.0, pitch=0.0)   # three-quarter profile: the long monitor snout reads (lead review)
+WATER_Y1 = 1040.0    # the lens ON the water: only his head and neck break the surface
 def s1_bg(): return rw_plate("WL_golden", "WATERLINE", "golden")["img"]
 def _cut_water(pls, y0):
     yy = np.arange(H, dtype=np.float32)[:, None]
@@ -241,17 +263,17 @@ def _cut_water(pls, y0):
 def s1_liz(stt):
     heave, = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    p = Plane(); dy = -300 if heave else -110
+    p = Plane(); dy = -150 if heave else 0
     liz_draw(p, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
-    return tinted(_cut_water([p], WATER_Y1), (1.12, 1.1, 1.05))
+    return tinted(_cut_water([p], WATER_Y1), (1.45, 1.4, 1.3))
 def s1_hen(stt):
     heave, wing = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    tmp = Plane(); dy = -300 if heave else -110
+    tmp = Plane(); dy = -150 if heave else 0
     a = liz_draw(tmp, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     p = Plane()
-    if heave: hen_hang(p, a, "goldie", 330, "relief", 1.0, "hang", yaw=-25, rd=rd, drop=95, dx=-70)
-    else: hen_hang(p, a, "goldie", 330, "panic", 1.0, "flap_up" if wing > 0 else "flap_down", yaw=-25, rd=rd, beak=.8, drop=95, dx=-70)
+    if heave: hen_hang(p, a, "goldie", 420, "panic", 1.0, "hang", yaw=-25, rd=rd, beak=.4, drop=80, dx=-110)
+    else: hen_hang(p, a, "goldie", 420, "panic", 1.0, "flap_up" if wing > 0 else "flap_down", yaw=-25, rd=rd, beak=.8, drop=80, dx=-110)
     jx, jy = a["jaw_hold"]           # her back feathers pinched in his jaws: a tuft from the jaw line down into her ruff
     for k_, ang in enumerate((100, 80, 118)):
         LC.feather(p, jx - 40 + k_ * 22, jy + 34, 70, ang, "goldie_ruff", LF, rd, curl=.2, lace=False)
@@ -263,21 +285,21 @@ def s1_jaw(stt):
     """his upper jaw redrawn over her back feathers (the pinch reads as IN his jaws)"""
     heave, = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    p = Plane(); dy = -300 if heave else -110
+    p = Plane(); dy = -150 if heave else 0
     a = liz_draw(Plane(), P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     full = Plane()
     liz_draw(full, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     jx, jy = a["jaw_hold"]; hx, hy = a["hinge"]; sx_, sy_ = a["snout"]
     m = rast_poly([(hx - 20, hy - 60), (sx_ + 20, sy_ - 60), (sx_ + 20, jy + 10), (hx - 20, jy + 10)])
     full.rgb *= m[..., None]; full.a *= m
-    return tinted([full], (1.12, 1.1, 1.05))
+    return tinted([full], (1.45, 1.4, 1.3))
 def rast_poly(pts):
     m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1)
     return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2)
 def s1_splash(stt):
     kind, = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden")
-    p = Plane(); cx = P1["x"] - 10; y0 = WATER_Y1
+    p = Plane(); cx = P1["x"] + 190; y0 = WATER_Y1     # the foam ring round his NECK (Goldie stays clear of it)
     rr = np.random.default_rng(3 + kind)
     big = 1.0 if kind == 0 else 1.6 if kind == 1 else .7
     # the foam ring round his neck at the waterline
@@ -450,6 +472,13 @@ def r_liz(stt):
             p2.ink(ellipse(cx, cy, 11, 8), 2.5, "#3c4660", alpha=.8, clip=p.a)
         ex, ey, er = a.get("eye", (0, 0, 0))
         if er: p2.flat(ellipse(ex, ey, er * .45, er * .3), "#c8a040", alpha=.9)
+        if garland != "none":     # the garland stays visible on the dark form: drawn with and without it, the difference laid on top
+            g1 = Plane(); LC.lizard(g1, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, **kw)
+            g0 = Plane(); LC.lizard(g0, L=LF, rd=rd, pose=pose, face=face, garland="none", belly=belly, **kw)
+            gm = np.clip(np.abs(g1.rgb - g0.rgb).max(2) * 6, 0, 1) * np.clip(g1.a, 0, 1)
+            gm = cv2.GaussianBlur(cv2.dilate(gm, np.ones((3, 3), np.uint8)), (0, 0), .8)
+            col = g1.rgb / np.maximum(g1.a, 1e-4)[..., None] * np.array([.75, .8, .95], np.float32)
+            p2.rgb[:] = col * gm[..., None] + p2.rgb * (1 - gm[..., None]); p2.a[:] = np.maximum(p2.a, gm)
         return [p2, q]
     liz_draw(p, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, **kw)
     return tinted([p], pl["tint"])
@@ -499,6 +528,7 @@ def rc_liz(stt):
     pl = rc_plate(); rd = rd_to((PC["x"], PC["y"]), pl["sun"]); p = Plane()
     kw = dict(PC)
     if face == "private": kw.update(y=PC["y"] + 30, pitch=0.0)
+    if tongue: kw.update(head_pitch=-24.0)          # the tongue aims down at Dot, not into the sky
     liz_draw(p, L=LF, rd=rd, pose="rock_sit", face=face, tongue=tongue, garland=garland, belly=belly, catch=catch, **kw)
     return tinted([p], pl["tint"])
 def rc_dot(stt):
@@ -549,7 +579,7 @@ def k_liz(stt):
     return tinted([p], pl["tint"])
 def k_hen(stt):
     pl = k_plate(); rd = rd_to((720, 900), pl["sun"]); p = Plane()
-    LC.goldie(p, 740, 900, 300, -45, 0, LF, rd, pose="stand", face="trust", look=(-.7, -.8))
+    goldie_on(p, lambda t: LC.goldie(t, 740, 900, 300, -45, 0, LF, rd, pose="stand", face="trust", look=(-.7, -.8)))
     return tinted([p], pl["tint"])
 def k_burst(stt):
     t, = stt
@@ -606,8 +636,8 @@ def pc_bg():
     rr = np.random.default_rng(30)
     for j in range(900):          # wet sand: drawn ripples, pebbles and grains round the hollow (never noise)
         x, y = rr.uniform(-20, W + 20), rr.uniform(560, H + 20)
-        if j % 3 == 0:
-            r_ = rr.uniform(6, 18); p.flat(ellipse(x, y, r_ * 1.4, r_), "#8a8278" if j % 2 else "#5a544c"); p.ink(ellipse(x, y, r_ * 1.4, r_), 2, INK_W, alpha=.6)
+        if j % 9 == 0:
+            r_ = rr.uniform(5, 11); p.flat(ellipse(x, y, r_ * 1.4, r_), "#8a8278" if j % 2 else "#5a544c"); p.ink(ellipse(x, y, r_ * 1.4, r_), 2, INK_W, alpha=.6)
         else:
             ln = rr.uniform(30, 90); p.stroke([(x - ln, y), (x, y - 5), (x + ln, y + 2)], 4, 2, "#a89878" if j % 2 else "#2a2018", alpha=.5)
     tinted([p], pl["tint"])
@@ -630,7 +660,7 @@ def pc_feather(stt):
     return tinted([p], [min(1, v * 1.35) for v in pl["tint"]])
 def pc_chin(stt):
     pl = pc_plate(); rd = rd_to((540, 300), pl["sun"]); p = Plane()
-    liz_draw(p, 600, 40, 560, -20, 70, LF, rd, pose="rock_sit", face="private", garland="brown", belly=2, head_pitch=-25)
+    liz_draw(p, 640, 150, 560, -40, 40, LF, rd, pose="rock_sit", face="private", garland="brown", belly=2, head_pitch=-25)   # his eye in the insert
     return tinted([p], pl["tint"])
 S30 = Shot(30, lambda: np.clip(pc_bg() * 1.0 + np.array([.03, .035, .05], np.float32), 0, 1), dict(pile=pc_pile, feather=pc_feather, chin=pc_chin), lambda: L_of(pc_plate(), 0.0), dict(pile=(12, False), chin=0),
            median=32, keep=dict(pile=.6, feather=.7, chin=.5))
@@ -706,7 +736,7 @@ def lt_liz(stt):
     pl = lt_plate(); rd = rd_to((540, 640), pl["sun"]); p = Plane()
     hy = dict(turn_2=-8.0, turn_3=-14.0, turn_4=-18.0, look_at_lens=-20.0).get(name, 0.0)    # only three-quarter: the long snout stays (a monitor, not a frog)
     hp = dict(turn_1=-6.0, turn_2=-12.0, turn_3=-17.0, turn_4=-20.0, look_at_lens=-22.0).get(name, 0.0)
-    if name == "look_at_lens": look = (.7, .15); face = "private"
+    if name == "look_at_lens": look = (.85, .2); face = "private"; hy = -6.0   # front-ish: both eyes, pupils on the lens, snout still long
     liz_draw(p, 600, 640, 500, yaw, 4, LF, rd, pose="lens_turn", face=face, look=look, garland="fresh2", belly=1, head_yaw=hy, head_pitch=hp,
               smile=(-.35 if name == "look_at_lens" else None), lid=(.24 if face == "lens" else .34 if name == "look_at_lens" else None))
     return tinted([p], pl["tint"])
