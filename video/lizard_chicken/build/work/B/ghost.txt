@@ -1,19 +1,19 @@
-shot 4: f332-332 (alpha 0.53, 1602 px); f353-359 (alpha 0.46, 1979 px); f365-369 (alpha 0.53, 1654 px); f409-413 (alpha 0.54, 1533 px); f426-431 (alpha 0.54, 1962 px)
-shot 5: f545-545 (alpha 0.34, 1550 px)
-shot 6: no dissolve
-shot 7: no dissolve
+shot 4: f333-352 (alpha 0.51, 3088 px); f359-376 (alpha 0.48, 3688 px); f383-391 (alpha 0.5, 3118 px); f398-463 (alpha 0.44, 3759 px)
+shot 5: f470-477 (alpha 0.52, 3186 px); f480-508 (alpha 0.45, 2665 px); f521-524 (alpha 0.5, 2840 px); f528-528 (alpha 0.49, 3227 px)
+shot 6: f560-596 (alpha 0.5, 1860 px); f599-599 (alpha 0.67, 2403 px); f603-608 (alpha 0.46, 1667 px); f622-622 (alpha 0.51, 1529 px); f625-638 (alpha 0.51, 1616 px)
+shot 7: f645-648 (alpha 0.45, 1856 px); f651-651 (alpha 0.56, 1513 px); f675-690 (alpha 0.48, 2089 px)
 shot 9: no dissolve
-shot 11: no dissolve
+shot 11: f1036-1037 (alpha 0.57, 1998 px); f1040-1041 (alpha 0.47, 2107 px); f1045-1086 (alpha 0.51, 1927 px); f1097-1106 (alpha 0.5, 2092 px); f1109-1126 (alpha 0.5, 1819 px); f1133-1134 (alpha 0.46, 1567 px)
 shot 14: no dissolve
-shot 15: f1394-1395 (alpha 0.52, 1516 px); f1409-1409 (alpha 0.5, 1512 px); f1418-1421 (alpha 0.36, 1854 px); f1442-1442 (alpha 0.5, 1545 px); f1459-1463 (alpha 0.34, 1873 px); f1466-1471 (alpha 0.43, 1725 px)
-shot 16: no dissolve
-shot 17: f1582-1609 (alpha 0.51, 2694 px); f1616-1624 (alpha 0.5, 2243 px); f1627-1669 (alpha 0.5, 2321 px)
-shot 18: f1676-1682 (alpha 0.53, 1651 px); f1699-1699 (alpha 0.34, 1698 px); f1750-1750 (alpha 0.48, 1542 px); f1753-1754 (alpha 0.59, 1505 px); f1764-1764 (alpha 0.49, 1664 px)
-shot 22: f2079-2131 (alpha 0.51, 2282 px); f2138-2171 (alpha 0.48, 2106 px)
-shot 23: f2178-2262 (alpha 0.49, 2513 px)
+shot 15: f1394-1421 (alpha 0.53, 3104 px); f1428-1452 (alpha 0.47, 3034 px); f1457-1489 (alpha 0.5, 2887 px)
+shot 16: f1498-1502 (alpha 0.51, 2412 px); f1509-1513 (alpha 0.49, 2574 px); f1524-1532 (alpha 0.5, 2572 px); f1542-1552 (alpha 0.51, 2728 px); f1564-1565 (alpha 0.49, 2594 px); f1568-1574 (alpha 0.49, 2507 px)
+shot 17: f1582-1609 (alpha 0.51, 9649 px); f1616-1669 (alpha 0.49, 9331 px)
+shot 18: f1688-1688 (alpha 0.51, 2719 px); f1770-1772 (alpha 0.5, 2896 px)
+shot 22: no dissolve
+shot 23: no dissolve
 shot 24: no dissolve
-shot 25: no dissolve
-shot 26: no dissolve
-shot 27: no dissolve
-shot 31: no dissolve
+shot 25: f2403-2413 (alpha 0.48, 1762 px); f2417-2419 (alpha 0.49, 1509 px); f2425-2425 (alpha 0.42, 1964 px); f2428-2435 (alpha 0.5, 1699 px); f2444-2469 (alpha 0.49, 1800 px); f2486-2527 (alpha 0.51, 2339 px)
+shot 26: f2545-2546 (alpha 0.56, 1500 px)
+shot 27: f2603-2636 (alpha 0.49, 1961 px)
+shot 31: f2946-2946 (alpha 0.4, 1561 px); f2954-2959 (alpha 0.49, 1589 px); f2967-2983 (alpha 0.51, 2118 px); f3001-3006 (alpha 0.49, 1657 px); f3014-3022 (alpha 0.49, 2350 px)
 shot 32: no dissolve

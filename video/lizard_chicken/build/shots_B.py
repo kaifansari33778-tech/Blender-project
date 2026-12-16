@@ -176,9 +176,20 @@ def cam(c, st, depth=1.0):
 
 # ====================================================================== the engine: states baked once, a ladder per frame
 SPEC = {}
+HERE_B = os.path.dirname(os.path.abspath(__file__))
 _KEYS = []
 def key_disc(x, y, r): _KEYS.append(("disc", float(x), float(y), float(r)))
 def key_box(x0, y0, x1, y1): _KEYS.append(("box", float(x0), float(y0), float(x1), float(y1)))
+
+_PTS = []   # life anchors of the state being built: ("tail", actor, x, y, s) / ("eye", actor, x, y, r); saved beside the bake
+def life_pts(actor, an, tail=False):
+    """record an actor's eyes (blinks) and, for the lizard, the tail tip (tail.swing) from its anchors"""
+    if not an: return an
+    for e in (an.get("eyes") or ([an["eye"]] if an.get("eye") else [])):
+        _PTS.append(("eye", actor, float(e[0]), float(e[1]), float(e[2])))
+    if tail and an.get("tail") is not None and an.get("box") is not None:
+        bx = an["box"]; _PTS.append(("tail", actor, float(an["tail"][0]), float(an["tail"][1]), float(max(bx[2] - bx[0], bx[3] - bx[1]))))
+    return an
 
 def keys_plane():
     q = Plane()
@@ -189,9 +200,13 @@ def keys_plane():
 
 def _with_keys(build):
     def wrapped(**kw):
-        del _KEYS[:]
+        del _KEYS[:]; del _PTS[:]
+        kw = dict(kw); nm = kw.pop("_life_name", None)
         layers, Lp, occl, planes, keep = build(**kw)
         planes = dict(planes); planes["keys"] = keys_plane()
+        if nm:
+            os.makedirs(os.path.join(HERE_B, "cache_B", "life"), exist_ok=True)
+            with open(os.path.join(HERE_B, "cache_B", "life", "%s.json" % nm), "w") as fh: json.dump(list(_PTS), fh)
         return layers, Lp, occl, planes, keep
     wrapped.__wrapped__ = build
     return wrapped
@@ -208,6 +223,8 @@ def shot_states(sid):
     for name, kw in sp["states"]:
         kw = dict(kw); spr = kw.pop("_sprites", {}) or {}
         ex = {name: "full", "k_" + name: ("keys", None, ())}
+        for aid, tag in (sp.get("life") or {}).items(): ex["m_%s_%s" % (name, tag)] = (tag, None, ())
+        if sp.get("life") is not None: kw["_life_name"] = "s%s_%s" % (sid, name)
         for key, tag in spr.items(): ex[key] = (tag, None, ())
         if spr.pop("_nofull", None) is not None: ex.pop(name)
         jobs.append((kw, ex))
@@ -215,19 +232,125 @@ def shot_states(sid):
     S = B.bake("s%s" % sid, _with_keys(sp["build"]), jobs, median=sp.get("median", 34.0), fixed=sp.get("fixed"),
                toe=sp.get("toe", (.16, 1.2, .03)), deep=sp.get("deep", .03),
                deps=tuple(sp.get("deps", ())) + (sp["build"],) + ((post,) if post else ()),
-               v=(sp.get("v", 1), shot_consts(sid), repr(sp.get("lift"))), neutral=sp.get("neutral", 1.0), post=post, lift=sp.get("lift"))
+               v=(sp.get("v", 1), shot_consts(sid), repr(sp.get("lift")), "life1", repr(sorted((sp.get("life") or {}).items()))), neutral=sp.get("neutral", 1.0), post=post, lift=sp.get("lift"))
     _BAKED[sid] = S
     return S
 
 def run(sid, c, f, st):
     with fast_blur(): _run(sid, c, f, st)
 
+# ====================================================================== LIFE: breath (dy), tail.swing and blinks on the baked drawings
+# (critic v1 / Choreographer revision: every figure breathes 5-8 px, the lizard's tail sways, the hens blink). A baked state stays ONE
+# drawing; breath and sway are a smooth local warp of that drawing (top of the figure rises, its base stays put; the tail tip swings),
+# blinks are drawn lids latched on the blink frames. Never a dissolve.
+_NP = {}
+def _np_of(item):
+    k = id(item[0])
+    if k not in _NP:
+        a = np.asarray(item[0].toarray(colorType=skia.ColorType.kRGBA_8888_ColorType, alphaType=skia.AlphaType.kPremul_AlphaType))
+        _NP[k] = (a, item[1])
+    return _NP[k]
+
+_MASK = {}
+def _mask(S, name, tag):
+    key = (id(S), name, tag)
+    if key not in _MASK:
+        it = S.get("m_%s_%s" % (name, tag))
+        m = np.zeros((H, W), np.float32)
+        if it is not None:
+            a, (x0, y0) = _np_of(it); al = a[..., 3].astype(np.float32) / 255.0
+            h_, w_ = al.shape; x1, y1 = min(W, x0 + w_), min(H, y0 + h_)
+            if x0 < x1 and y0 < y1: m[y0:y1, x0:x1] = al[:y1 - y0, :x1 - x0]
+        _MASK[key + ("raw",)] = m.copy()
+        ys = np.nonzero(m.max(axis=1) > .3)[0]
+        if len(ys):   # breath: the top of the figure rises, its base stays (weight 0 at the lowest row, 1 at the top)
+            yt, yb = ys.min(), ys.max(); wy = np.clip((yb - np.arange(H, dtype=np.float32)) / max(1.0, yb - yt), 0, 1)[:, None]
+            m = cv2.GaussianBlur(cv2.dilate(m, np.ones((15, 15), np.uint8)), (0, 0), 6) * wy
+        _MASK[key] = m
+    return _MASK[key]
+
+_PTJ = {}
+def _pts(sid, name):
+    k = (sid, name)
+    if k not in _PTJ:
+        try: _PTJ[k] = json.load(open(os.path.join(HERE_B, "cache_B", "life", "s%s_%s.json" % (sid, name))))
+        except (OSError, ValueError): _PTJ[k] = []
+    return _PTJ[k]
+
+def _act(st, aid):
+    return ((st or {}).get("actors") or {}).get(aid) or {}
+
+_GX, _GY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+def _life_item(sid, S, name, st):
+    """the state's drawing warped by the actors' breath and the lizard's tail sway; None when nothing moves"""
+    sp = SPEC[sid]; life = sp.get("life") or {}
+    fy = None; fx = None
+    for aid, tag in life.items():
+        dy = float(_act(st, aid).get("dy", 0.0) or 0.0)
+        if abs(dy) > .05:
+            m = _mask(S, name, tag); fy = (m * dy) if fy is None else fy + m * dy
+    for kind, aid, x, y, sz in [p_ for p_ in _pts(sid, name) if p_[0] == "tail"]:
+        sw = float(_act(st, aid).get("tail.swing", 0.0) or 0.0)
+        if abs(sw) > .01:
+            sg = max(40.0, sz * .14); amp = max(10.0, sz * .045) * sw
+            g = np.exp(-((_GX - x) ** 2 + (_GY - y) ** 2) / (2 * sg * sg)).astype(np.float32)
+            fy = (g * amp * .6) if fy is None else fy + g * amp * .6
+            fx = (g * amp) if fx is None else fx + g * amp
+    for kind, aid, x, y, sz in [p_ for p_ in _pts(sid, name) if p_[0] == "garland"]:
+        sw = float(_act(st, aid).get("garland.swing", 0.0) or 0.0)
+        if abs(sw) > .01:   # G2: the chain lands and settles (1 -> -0.5 -> 0.15 -> 0): it bounces on his neck, drawn by a local warp
+            sg = max(30.0, sz * .45); g = np.exp(-((_GX - x) ** 2 + (_GY - y) ** 2) / (2 * sg * sg)).astype(np.float32)
+            fy = (g * sw * 22.0) if fy is None else fy + g * sw * 22.0
+    if fy is None and fx is None: return None
+    a, off = _np_of(S[name])
+    if off != (0, 0) or a.shape[:2] != (H, W): return None
+    mx = _GX - (fx if fx is not None else 0.0); my = _GY - (fy if fy is not None else 0.0)
+    w = cv2.remap(a, np.asarray(mx, np.float32), np.asarray(my, np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return (skia.Image.fromarray(np.ascontiguousarray(w), colorType=skia.ColorType.kRGBA_8888_ColorType,
+                                 alphaType=skia.AlphaType.kPremul_AlphaType), (0, 0)), fy
+
+def _blinks(c, sid, S, name, st, fy):
+    """a shut eye drawn over each eye of an actor on its blink frames: a lid in the colour just above the eye and a closed-eye line"""
+    pts = [p_ for p_ in _pts(sid, name) if p_[0] == "eye" and _act(st, p_[1]).get("blink")]
+    if not pts: return
+    a, off = _np_of(S[name])
+    tag = (SPEC[sid].get("life") or {})
+    for kind, aid, x, y, r in pts:
+        if off != (0, 0): continue
+        dyv = float(fy[int(min(H - 1, max(0, y))), int(min(W - 1, max(0, x)))]) if fy is not None else 0.0
+        yy = y + dyv
+        _mask(S, name, tag.get(aid, "")) if aid in tag else None
+        raw = _MASK.get((id(S), name, tag.get(aid, ""), "raw"))
+        cs = []   # the lid takes the head's own colour: samples on a ring above the eye, on the figure, off the ink
+        for ang in np.linspace(0, 360, 24, endpoint=False):
+            for rr in (1.5, 1.85, 2.2):
+                px = int(x + math.cos(math.radians(ang)) * r * rr); py = int(y + math.sin(math.radians(ang)) * r * rr)
+                if 0 <= px < W and 0 <= py < H and (raw is None or raw[py, px] > .9):
+                    cs.append(a[py, px, :3].astype(float))
+        if not cs: continue
+        cs = np.array(cs); lu = cs @ np.array([.299, .587, .114])
+        ok = (lu > 45) & (cs[:, 0] - cs[:, 1] < 70) & (lu < 235)          # off the ink, off the comb / wattle red, off the white eye
+        br = cs[ok] if ok.sum() >= 4 else cs[lu > 25] if (lu > 25).sum() >= 4 else cs
+        lb = br @ np.array([.299, .587, .114]); lo_, hi_ = np.percentile(lb, 25), np.percentile(lb, 65)
+        mid = br[(lb >= lo_) & (lb <= hi_)]; col = np.median(mid if len(mid) else br, axis=0).astype(int)   # the plain skin, not the rim
+        p1 = skia.Paint(AntiAlias=True, Color=skia.Color(int(col[0]), int(col[1]), int(col[2])))
+        c.drawCircle(x, yy, r * 1.18, p1)
+        p2 = skia.Paint(AntiAlias=True, Color=skia.Color(40, 28, 26), Style=skia.Paint.kStroke_Style, StrokeWidth=max(2.5, r * .28),
+                        StrokeCap=skia.Paint.kRound_Cap)
+        pa = skia.Path(); pa.moveTo(x - r * 1.0, yy + r * .05); pa.quadTo(x, yy + r * .75, x + r * 1.0, yy + r * .05); c.drawPath(pa, p2)
+
 def _run(sid, c, f, st):
     sp = SPEC[sid]; S = shot_states(sid)
     name = sp["pick"](st, f) if "pick" in sp else sp["states"][0][0]
+    fy = None
+    if sp.get("life") is not None and name in S:
+        r = _life_item(sid, S, name, st)
+        if r is not None:
+            S = dict(S); S[name], fy = r
     with cam(c, st):
         if "draw" in sp: sp["draw"](c, f, st, S, name)
         else: B.put(c, S[name])
+        if sp.get("life") is not None and name in S: _blinks(c, sid, SPEC and shot_states(sid), name, st, fy)
         if sp.get("live"): sp["live"](c, f, st)
     if sp.get("screen"): sp["screen"](c, f, st)
 
@@ -347,6 +470,26 @@ def night_ground(pl, R, seed=0, top=None):
 def back_plane(R):
     q = Plane(); q.rgb[:] = R["img"]; q.a[:] = 1; return q
 
+@contextlib.contextmanager
+def wilting():
+    """(critic m2) 'wilting' must read at phone size: B's wilting shots draw the chain with the cast's 'brown' droop (.6) in a
+    yellowed-brown between fresh and brown; the cast's table is swapped only for the length of B's own call, then restored"""
+    old = LC.GARLAND_COL["brown"]; LC.GARLAND_COL["brown"] = ("#cdb070", "#9a7428", "#76783a", .86)
+    try: yield "brown"
+    finally: LC.GARLAND_COL["brown"] = old
+
+def wlizard(*a, **k):
+    """LC.lizard with the wilting chain drawn readable (see wilting())"""
+    k.pop("garland", None)
+    with wilting(): return LC.lizard(*a, garland="brown", **k)
+
+LIZ_LIFT = .72   # (critic M: one lizard) his painted olive lifted so every shot reads the target brown-grey with big pale rings
+def shade_band(pl, y0, y1, k=.55, col=(.62, .68, 1.0)):
+    """(critic m5) a figure's lower body turned away from the moon, cool and dark from y0 (none) to y1 (full k), so the white caption
+    sits on a mid-dark field (luma under ~90), one smooth light change, drawn into the figure before the bake"""
+    r = np.clip((np.arange(H, dtype=np.float32) - y0) / max(1.0, y1 - y0), 0, 1)[:, None, None]
+    pl.rgb[:] = pl.rgb * (1 - r * k * (1 - np.float32(col) * .35)); return pl
+
 def lift_fig(pl, g=.6, lo=.1, hi=.2):
     """a dark figure the shot's toe would crush (5's lizard went black): its painted colours lifted by a gamma (s ** g), the ink
     (straight colour below lo) left alone, so the line stays dark and the spots and face read"""
@@ -374,11 +517,16 @@ def scene(R, figs, front=(), glows=(), core=(), haze=None, vig=None, keep=(), ex
     if sat is not None: Lp["sat"] = sat
     return layers, Lp, occl, planes, list(keep)
 
-def hen_key(an, k=1.0):
+def hen_key(an, k=1.0, actor=None):
+    if actor: life_pts(actor, an)
     if an and "head" in an:
         hx, hy, hr = an["head"]; key_disc(hx, hy, hr * 1.3 * k)
 
 def liz_key(an):
+    life_pts("lizard", an, tail=True)
+    if an and an.get("neck_ring"):
+        xy = np.asarray(an["neck_ring"], float); _PTS.append(("garland", "lizard", float(xy[:, 0].mean()), float(xy[:, 1].mean()),
+                                                              float(max(30.0, np.ptp(xy[:, 0])))))
     if an and "head" in an:
         hx, hy, hr = an["head"]; key_disc(hx, hy, hr * 1.1)
     if an and "snout" in an: key_disc(an["snout"][0], an["snout"][1], 30)
@@ -410,13 +558,13 @@ def _s4_build(st="hold"):
     def holds(p_, an):
         jx, jy = an["jaw_hold"][:2]
         a2 = LC.goldie(p_, jx + 30, jy + gs * .42, gs * 1.05, yaw=-25, pitch=10, L=Lc, rd=rd, pose="hang", face="relief", wet=1.0)
-        hen_key(a2)
+        hen_key(a2, actor="goldie")
     an = LC.lizard(liz, x, y, s_, yaw=yaw, pitch=pitch, L=Lc, rd=rd, pose="set_down", face="public", jaw=jaw, tongue=tongue,
                    garland="none", wet=.5, holds=holds if st == "hold" else None)
-    liz_key(an)
+    liz_key(an); lift_fig(liz, LIZ_LIFT)
     if st != "hold":
         a2 = LC.goldie(gol, gx, gy, gs, yaw=-40, pitch=12, L=Lc, rd=rd, pose="stand", face="awed", wet=.6, look=(-.8, -.6))
-        hen_key(a2)
+        hen_key(a2, actor="goldie")
     if st in ("open", "flick", "fork"):   # the golden feather on his lower lip, then on the flicking tongue
         px, py = _s4_lip(an) if st == "open" else an["tongue_tip"][:2]
         LC.feather(fx, px, py, S4_FEATHER * (1 if st == "open" else .9), ang=-25 if st == "open" else 10, col="goldie_ruff", L=Lc, rd=rd,
@@ -467,7 +615,7 @@ def _s5_build(st="rush"):
         LC.flock(front, 40, (-80, 960, 1160, 1240), Lc, rd, seed=53, golden=False, pose="cheer", look_at=(x, y - 300), s_far=150, s_near=200)
     else:       # hens converging from both sides
         LC.flock(front, 25, (-80, 1020, 1160, 1240), Lc, rd, seed=52, golden=False, pose="cheer", look_at=(x, y), s_far=160, s_near=200)
-    a2 = LC.hen("pearl", pearl, 175, 1130, 300, yaw=55, L=Lc, rd=rd, pose="cheer", face="cheer", look=(.6, -.8)); hen_key(a2)
+    a2 = LC.hen("pearl", pearl, 175, 1130, 300, yaw=55, L=Lc, rd=rd, pose="cheer", face="cheer", look=(.6, -.8)); hen_key(a2, actor="pearl")
     def eb(q):
         water_detail(q, R, 5); night_ground(q, R, 55)
     return scene(R, [(far, {"blur": 1.0}, "far"), (liz, {}, "liz"), (front, {}, "front"), (pearl, {}, "pearl")], keep=[("liz", .95)],
@@ -503,21 +651,22 @@ def _s6_build(st="crown"):
     tp = R["rock"]["top"]
     x, y, s_ = S6_LIZ[0], tp[1] - 150, S6_LIZ[2]
     bliss = st == "bliss"
-    an = LC.lizard(liz, x, y, s_, yaw=-32, pitch=6, L=Lc, rd=rd, pose="rock_sit", face="public", garland="fresh" if st != "pre" else "none",
+    an = LC.lizard(liz, x, y, s_, yaw=-32, pitch=16, L=Lc, rd=rd, pose="rock_sit", face="public", garland="fresh" if st != "pre" else "none",
                    lid=.8 if bliss else None, smile=1.0 if bliss else None, head_pitch=14 if bliss else 0)
-    liz_key(an)
-    a2 = LC.hen("pearl", hens, 975, 1110, 220, yaw=-60, L=Lc, rd=rd, pose="stand", face="awed", look=(-.7, -1.0)); hen_key(a2)
+    liz_key(an); lift_fig(liz, LIZ_LIFT)
+    # G2 (Choreographer rev.): the chain is round his neck on the cut; Pearl stands beside him, head up, beak just open and EMPTY
+    a2 = LC.hen("pearl", hens, 975, 1110, 220, yaw=-60, L=Lc, rd=rd, pose="cheer", face="cheer", look=(-.7, -1.0), beak=.55,
+                head_dy=-.05); hen_key(a2, actor="pearl")
     for i, (hx, hy, hs, k) in enumerate([(75, 1110, 180, "brown"), (190, 1170, 160, "rusty")]):
-        a3 = LC.hen(k, hens, hx, hy, hs, yaw=55, L=Lc, rd=rd, pose="stand", face="happy", look=(.6, -1)); hen_key(a3)
+        a3 = LC.hen(k, hens, hx, hy, hs, yaw=55, L=Lc, rd=rd, pose="stand", face="happy", look=(.6, -1)); hen_key(a3, actor=(k if k in ("dot", "pearl") else None))
     return scene(R, [(liz, {}, "liz"), (hens, {}, "hens")], keep=[("liz", .85)], extra_back=_s6_shade)
 
 def _s6_pick(st, f):
-    if f < swap_frame(st, "lizard", "rock_crowned", 569) and f < 569: return "pre"
     return "bliss" if cur(st, "lizard", f) == "rock_crowned_bliss" else "crown"
 
 def _s6_live(c, f, st):
-    """the daisy chain falls onto his neck (t^2, 556 -> 569): a ring of daisies, drawn"""
-    if f >= 569: return
+    """(withdrawn by the Choreographer's G2 revision: the chain is on his neck from the cut 556; kept for reference)"""
+    return
     t = max(0.0, (f - 556) / 13.0); u = t * t
     cx, cy = S6_LIZ[0] - 40, 620 * u + 200 * (1 - u)
     p_w = skia.Paint(AntiAlias=True, Color=skia.Color(246, 242, 232)); p_y = skia.Paint(AntiAlias=True, Color=skia.Color(240, 192, 48))
@@ -531,15 +680,14 @@ def _s6_live(c, f, st):
             c.drawCircle(cx + dx + math.cos(b) * 13, cy + dy + math.sin(b) * 13, 9, p_w)
         c.drawCircle(cx + dx, cy + dy, 8, p_y); c.drawCircle(cx + dx, cy + dy, 20, p_i)
 
-register(6, _s6_build, [("pre", dict(st="pre")), ("crown", dict(st="crown")), ("bliss", dict(st="bliss"))], pick=_s6_pick,
-         live=_s6_live, median=36.0, toe=(.07, .8, .03), drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.sun_streaks(img, occl, seed=6))
+register(6, _s6_build, [("crown", dict(st="crown")), ("bliss", dict(st="bliss"))], pick=_s6_pick, median=36.0, toe=(.07, .8, .03), drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.sun_streaks(img, occl, seed=6))
 
 
 # ============================================================================================================================
 # 7 LOG_SIDE: night, eye level along the roost log (drawn in screen space, receding right); the hens perched in a row toward the lens,
 # Goldie nearest; on 'saw' (703) every head lifts and turns left toward the rock off frame
 # ============================================================================================================================
-S7_ROCK = (300.0, 820.0, 560.0)
+S7_ROCK = (340.0, 900.0, 540.0)
 S7_ROW = ("goldie", "pearl", "dot", "rusty", "brown", "speckled", "gold", "blackhen", "brown", "gold")
 def log_tube(p, a, b, ra, rb, L, rd, seed=0, col="#5e4a36"):
     """a fallen log from a (near, radius ra) to b (far, rb): one form, the bark drawn, a cut end disc at the near end"""
@@ -576,7 +724,7 @@ def row_on_log(p, pts, kinds, L, rd, s0, s1, pose="roost", face="calm", yaw=-40,
         x, y, r = pts[i]; s_ = s0 + (s1 - s0) * t
         fn = LC.goldie if kinds[j] == "goldie" else (lambda q, *a, **k: LC.hen(kinds[j], q, *a, **k))
         an = fn(p, x, y - r * .55 - s_ * .22, s_, yaw=yaw, pitch=4, L=L, rd=rd, pose=pose, face=face, look=look, head_dy=head_dy)
-        out.append(an); hen_key(an)
+        out.append(an); hen_key(an, actor=("goldie" if kinds[j] == "goldie" else None))
     return out
 
 def _s7_build(st="settle"):
@@ -590,13 +738,13 @@ def _s7_build(st="settle"):
     an = LC.lizard(liz, top[0] + 40, top[1] - 150, 300, yaw=42, pitch=4, L=FILL_L, rd=(.3, -1.0), pose="rock_sit", face="public",
                    garland="fresh", rim="#dfe8ff")
     liz_key(an)
-    pts = log_tube(lg, (210, 1340), (1180, 800), 270, 40, Lc, rd, seed=7)
+    pts = log_tube(lg, (320, 1340), (1180, 820), 260, 40, Lc, rd, seed=7)
     if st == "settle":
         row_on_log(hens, pts, S7_ROW, Lc, rd, 420, 90, face="sleep", yaw=-30, look=(.2, .3), head_dy=.04)
     else:
         row_on_log(hens, pts, S7_ROW, Lc, rd, 420, 90, face="awed", yaw=-82, look=(-1.0, -.8), head_dy=-.08)
     tint = RW.tint("night"); tinted(lg, tint); tinted(hens, [min(1, v * 1.35) for v in tint]); tinted(rk, [min(1, v * 1.2) for v in tint])
-    lift_fig(liz, .7); tinted(liz, [min(1, v * 1.3) for v in tint])
+    lift_fig(liz, LIZ_LIFT); tinted(liz, [min(1, v * 1.15) for v in tint])
     return scene(R, [(rk, {}, "rock"), (liz, {}, "liz"), (lg, {}, "log"), (hens, {}, "hens")], keep=[("hens", .55), ("liz", .7)],
                  extra_back=lambda q: night_ground(q, R, 7))
 
@@ -613,12 +761,12 @@ def _s9_build(st="a"):
     Lc, rd = figL(R)
     liz = Plane(); hens = Plane()
     tp = R["rock"]["top"]
-    an = LC.lizard(liz, tp[0] + 10, tp[1] - 125, 230, yaw=-12, pitch=-4, L=Lc, rd=rd, pose="rock_sit", face="public", garland="fresh")
+    an = LC.lizard(liz, tp[0] + 10, tp[1] - 125, 230, yaw=-12, pitch=-4, L=Lc, rd=rd, pose="rock_sit", face="public", garland="fresh"); lift_fig(liz, LIZ_LIFT)
     liz_key(an)
     lg = Plane(); lp = log_tube(lg, (-120, 1330), (1200, 1290), 190, 170, Lc, rd, seed=9)
     a1 = LC.hen("pearl", hens, 330, 1060, 520, yaw=62, L=Lc, rd=rd, pose="roost", face="trust", look=(.3, -1.0), head_dx=.05, head_dy=-.04)
     a2 = LC.hen("dot", hens, 760, 1080, 500, yaw=-62, L=Lc, rd=rd, pose="roost", face="trust", look=(-.3, -1.0), head_dx=-.05, head_dy=-.04)
-    hen_key(a1); hen_key(a2)
+    hen_key(a1, actor="pearl"); hen_key(a2, actor="dot")
     tint = RW.tint("night"); tinted(liz, [min(1, v * 1.3) for v in tint]); tinted(hens, [min(1, v * 1.3) for v in tint]); tinted(lg, tint)
     return scene(R, [(liz, {}, "liz"), (lg, {}, "log"), (hens, {}, "hens")], keep=[("liz", .5), ("hens", .45)],
                  extra_back=lambda q: night_ground(q, R, 9))
@@ -650,7 +798,7 @@ def _s11_build(st="wake"):
         else:
             an = LC.hen(k, hens, x, y - r * .5 - s_ * .2, s_, yaw=(-40 if j % 2 else 40), pitch=30, L=Lc, rd=rd,
                         pose=("flap_up" if j in (5,) else "roost"), face=("sleep" if j in (1, 7) else "calm"))
-        hen_key(an)
+        hen_key(an, actor=(k if k in ("dot", "pearl") else None))
     def eb(q):
         q.rgb *= np.array([.8, .88, 1.02], np.float32)[None, None, :]; night_ground(q, R, 11)
         B.ripples(q, (0, 0, W, 330), 110, "#d4cce8", seed=11, ln=(90, 260), persp=False, alpha=(.4, .8))
@@ -672,6 +820,9 @@ def _s14_build(st="hen", fall=-1):
     Lc, rd = figL(R)
     lg = Plane(); hen_ = Plane(); liz = Plane(); fx = Plane()
     pts = log_tube(lg, (300, 1230), (-400, 1100), 210, 140, Lc, rd, seed=14)
+    far = Plane()   # (critic m3) a second hen further along the log, asleep; once the place is empty she opens ONE eye at the gap
+    a0 = LC.hen("brown", far, 130, 870, 330, yaw=55, L=Lc, rd=rd, pose="roost", face=("one_eye" if st == "gone" else "sleep"),
+                look=((1.0, .1) if st == "gone" else None), head_dy=.06); hen_key(a0)
     if st != "gone":
         an = LC.hen("speckled", hen_, 390, 905, 500, yaw=60, L=Lc, rd=rd, pose="roost", face="sleep", head_dy=.08); hen_key(an)
     else:
@@ -681,12 +832,13 @@ def _s14_build(st="hen", fall=-1):
             LC.feather(fx, x_, y_, 120, ang=-14 + (1 - t) * 34 * math.sin(t * 9.0), col="#f4f2ec", L=Lc, rd=rd, curl=.25, rim_k=1.4)
             key_disc(x_, y_, 50)
     if st == "liz":
-        a = LC.lizard(liz, 1060, 800, 560, yaw=-90, pitch=0, L=Lc, rd=(-.35, -1.0), pose="rock_settle", face="private", garland="wilting",
+        a = wlizard(liz, 1060, 800, 560, yaw=-90, pitch=0, L=Lc, rd=(-.35, -1.0), pose="rock_settle", face="private", garland="wilting",
                       belly=1, draw=("head",))
         liz_key(a)
     tint = RW.tint("night")
     for q in (lg, hen_, liz, fx): tinted(q, [min(1, v * 1.3) for v in tint])
-    return scene(R, [(lg, {}, "log"), (hen_, {}, "hen"), (liz, {}, "liz"), (fx, {}, "fx")], keep=[("hen", .45), ("fx", .5)],
+    tinted(far, [min(1, v * 1.4) for v in tint])
+    return scene(R, [(lg, {}, "log"), (far, {}, "far"), (hen_, {}, "hen"), (liz, {}, "liz"), (fx, {}, "fx")], keep=[("hen", .45), ("far", .5), ("fx", .5)],
                  extra_back=lambda q: night_ground(q, R, 14))
 
 def _s14_draw(c, f, st, S, name):
@@ -709,7 +861,7 @@ register(14, _s14_build, [("hen", dict(st="hen")), ("liz", dict(st="liz", _sprit
 # above, searching; on 'blamed' (1424) every head swings to glare at the frog, the frog's eyes go round; on 'him' (1444) he sinks slowly,
 # eyes last (sink 1445 -> 1469, latched drawings); behind them on THE ROCK the lizard basks, eyes shut, belly rounder, and sweeps his tail
 # ============================================================================================================================
-S15_FROG = (560.0, 1110.0, 230.0)
+S15_FROG = (560.0, 1030.0, 230.0)
 S15_SINK = (0.0, .3, .55, .8, 1.0)
 def lily_pad(p, x, y, s, L, rd):
     lp = D.path_diff(ellipse(x, y + s * .28, s * .85, s * .25), poly([(x, y + s * .28), (x + s * .9, y + s * .1), (x + s * .9, y + s * .32)]))
@@ -723,8 +875,8 @@ def _s15_build(st="search", sink=0.0, tail=0):
     Lc, rd = figL(R)
     liz = Plane(); far = Plane(); near = Plane(); pad = Plane(); frog_ = Plane()
     tp = R["rock"]["top"]
-    a = LC.lizard(liz, tp[0] - 30, tp[1] - 60, 150, yaw=-60, pitch=10, L=Lc, rd=rd, pose="rock_bask", face="shut", belly=1,
-                  garland="wilting", tail_k=(1.0 if not tail else -.6))
+    a = wlizard(liz, tp[0] - 30, tp[1] - 60, 150, yaw=-60, pitch=10, L=Lc, rd=rd, pose="rock_bask", face="shut", belly=1,
+                  garland="wilting", tail_k=(1.0 if not tail else -.6)); lift_fig(liz, LIZ_LIFT)
     liz_key(a)
     glare = st != "search"
     fx_, fy_, fs = S15_FROG
@@ -733,7 +885,7 @@ def _s15_build(st="search", sink=0.0, tail=0):
     for k, x, y, s_, yaw in (("dot", 330, 860, 250, 40), ("rusty", 760, 880, 240, -40)):
         an = LC.hen(k, near, x, y, s_, yaw=yaw, L=Lc, rd=rd, pose="stand" if glare else "peck", face="glare" if glare else "calm",
                     look=((fx_ - x) / 400, 1.0) if glare else None, head_dy=.06 if glare else .0)
-        hen_key(an)
+        hen_key(an, actor=(k if k in ("dot", "pearl") else None))
     lily_pad(pad, fx_, fy_, fs, Lc, rd)
     LC.frog(frog_, fx_, fy_ + sink * fs * .62, fs, L=Lc, rd=rd, face=("side_eye" if not glare else "calm"), pad=False)
     if sink > 0:   # the water closes over him: keep only what is above the pad's waterline
@@ -744,7 +896,9 @@ def _s15_build(st="search", sink=0.0, tail=0):
             pad.ink(ellipse(fx_, fy_ + fs * .2, r_, r_ * .22), 4, "#d8e0e8", alpha=.75 - .2 * k)
     key_disc(fx_, fy_ - fs * .05 + sink * fs * .3, fs * .4)
     return scene(R, [(liz, {}, "liz"), (far, {"blur": .8}, "far"), (near, {}, "near"), (pad, {}, "pad"), (frog_, {}, "frog")],
-                 keep=[("liz", .7), ("frog", .7)], extra_back=lambda q: water_detail(q, R, 15))
+                 keep=[("liz", .7), ("frog", .7)], extra_back=lambda q: (water_detail(q, R, 15),
+                 B.ripples(q, (0, 1380, W, H), 260, "#8a8ea8", seed=151, ln=(70, 240), alpha=(.35, .7)),
+                 B.ripples(q, (0, 1380, W, H), 160, "#0e1018", seed=152, ln=(70, 240))))
 
 def _s15_pick(st, f):
     d = cur(st, "frog", f)
@@ -755,7 +909,7 @@ def _s15_pick(st, f):
         if u >= v - 1e-6: k = i
     return "sink%d" % k
 register(15, _s15_build, [("search", dict(st="search")), ("glare", dict(st="glare"))] +
-         [("sink%d" % i, dict(st="sink", sink=v, tail=1)) for i, v in enumerate(S15_SINK)], pick=_s15_pick, median=40.0, drift=(0.0, -.2))
+         [("sink%d" % i, dict(st="sink", sink=v, tail=1)) for i, v in enumerate(S15_SINK)], pick=_s15_pick, median=40.0, drift=(0.0, -.2), neutral=2.0, deep=.005)
 
 
 # ============================================================================================================================
@@ -770,7 +924,7 @@ def _s16_build(st="stand"):
     turn = st == "turn"
     an = LC.hen("dot", dot, 560, 1130, 900, yaw=(-88 if turn else 38), L=Lc, rd=rd, pose="stand", face=("side" if turn else "calm"),
                 look=((-1.0, 0) if turn else (.2, .1)))
-    hen_key(an)
+    hen_key(an, actor="dot")
     return scene(R, [(far, {"blur": 1.2}, "far"), (dot, {}, "dot")], keep=[("dot", .4)], extra_back=lambda q: night_ground(q, R, 16))
 def _s16_pick(st, f): return "turn" if cur(st, "dot", f) == "turn_to_rock" else "stand"
 register(16, _s16_build, [("stand", dict(st="stand")), ("turn", dict(st="turn"))], pick=_s16_pick, median=40.0, drift=(.15, 0.0))
@@ -784,14 +938,14 @@ def _s17_build(st="a"):
     Lc, rd = figL(R)
     rk = Plane(); liz = Plane(); fl = Plane(); fx = Plane()
     turned = st == "b"
-    LC.rock(rk, "old", L=Lc, rd=rd, letters="fresh", daisies=True, x=560.0, y=560.0, w=1250.0, view="front", top_only=False)
-    a = LC.lizard(liz, 560, 320, 400, yaw=-8, pitch=35, L=Lc, rd=rd, pose="rock_bask", face="private", belly=1, garland="wilting",
-                  lid=(.72 if turned else 1.0), catch=turned, head_pitch=-10)
+    LC.rock(rk, "old", L=Lc, rd=rd, letters="fresh", daisies=True, x=560.0, y=670.0, w=1250.0, view="front", top_only=False)
+    a = wlizard(liz, 560, 430, 400, yaw=-8, pitch=35, L=Lc, rd=rd, pose="rock_bask", face="private", belly=1, garland="wilting",
+                  lid=(.72 if turned else 1.0), catch=turned, head_pitch=-10); lift_fig(liz, LIZ_LIFT)
     liz_key(a)
-    LC.flock(fl, 120, (-140, 600, 1220, 1260), Lc, rd, seed=17, golden=True, pose=("awed" if turned else "peck"), look_at=(560, 250),
+    LC.flock(fl, 120, (-140, 700, 1220, 1280), Lc, rd, seed=17, golden=True, pose=("awed" if turned else "peck"), look_at=(560, 360),
              s_far=110, s_near=170)
     an = LC.hen("dot", fl, 520, 900, 340, yaw=(-20 if turned else 50), pitch=30, L=Lc, rd=rd, pose="stand",
-                face=("look_up" if turned else "calm"), look=((0, -1.0) if turned else None)); hen_key(an)
+                face=("look_up" if turned else "calm"), look=((0, -1.0) if turned else None)); hen_key(an, actor="dot")
     g = np.random.default_rng(17)
     for i in range(6):
         LC.feather(fx, g.uniform(80, 1000), g.uniform(700, 1250), 64, ang=g.uniform(-60, 60), col=("feather_white" if i % 2 else "dot_black"), L=Lc, rd=rd)
@@ -843,7 +997,7 @@ def _s18_build(st="rock", burst=0.0):
     for k, x, y, s_ in (("dot", 330, 1170, 380), ("brown", 740, 1175, 380), ("gold", 470, 1300, 430), ("rusty", 650, 1310, 420)):
         an = LC.hen(k, hens, x, y, s_, yaw=(70 if whip else -70), L=Lc, rd=rd, pose="stand", face=("awed" if whip else "calm"),
                     look=((.5, -1.0) if whip else (-1.0, -.4)), head_dy=(-.08 if whip else .0))
-        hen_key(an)
+        hen_key(an, actor=(k if k in ("dot", "pearl") else None))
     def eb(q):
         water_detail(q, R, 18); night_ground(q, R, 18)
     return scene(R, [(rd_, {}, "reeds"), (sp, {}, "splash"), (hens, {}, "hens")], keep=[("hens", .3)], extra_back=eb)
@@ -855,7 +1009,7 @@ def _s18_pick(st, f):
 register(18, _s18_build, [(("river" if i >= 3 else "rock") + "%d" % i, dict(st=("river" if i >= 3 else "rock"), burst=v)) for i, v in enumerate(S18_BURST)] +
          [("rock%d" % i, dict(st="rock", burst=v)) for i, v in enumerate(S18_BURST) if i >= 3] +
          [("river%d" % i, dict(st="river", burst=v)) for i, v in enumerate(S18_BURST) if i < 3],
-         pick=_s18_pick, median=40.0, drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.ink_moon(B.sun_streaks(img, occl, seed=18, col=(.8, .8, .78)), planes["hens"].a, col=(.22, .22, .24), k=.45, axis=1), neutral=2.5)
+         pick=_s18_pick, median=40.0, drift=(0.0, -.15), post=lambda kw, img, occl, planes: B.ink_moon(B.sun_streaks(img, occl, seed=18, col=(.8, .8, .78), n=15, alpha=.6, thr=.9), planes["hens"].a, col=(.22, .22, .24), k=.45, axis=1), neutral=2.5)
 
 
 # ============================================================================================================================
@@ -904,7 +1058,7 @@ def _s24_build(st="a"):
     turn = st == "b"
     an = LC.goldie(gol, x + 90, y - r * .55 - 120, 560, yaw=(65 if turn else -40), L=Lc, rd=rd, pose="roost", face=("calm" if turn else "trust"),
                    look=((1.0, -.3) if turn else (0, .2)))
-    hen_key(an)
+    hen_key(an, actor="goldie")
     tint = RW.tint("night")
     for q in (lg, gol, liz): tinted(q, [min(1, v * 1.3) for v in tint])
     for q in (rk,): tinted(q, [min(1, v * 1.3) for v in tint])
@@ -936,17 +1090,19 @@ def _s25_build(st="a"):
     Lc, rd = figL(R, (520, 700))
     rd = (-.2, -1.0)
     sky = Plane(); moon_sky(sky, R, 640, 420, 110, seed=25)
+    B.ripples(sky, (0, 1400, W, H), 220, "#8a9ad0", seed=25, alpha=(.35, .7), ln=(70, 220))   # the river under the log, drawn
+    B.ripples(sky, (0, 1400, W, H), 140, "#141c34", seed=251, ln=(70, 220))
     lg = Plane(); gol = Plane()
-    log_tube(lg, (-200, 1420), (1300, 1330), 260, 240, Lc, rd, seed=25)
+    log_tube(lg, (-200, 1220), (1300, 1130), 260, 240, Lc, rd, seed=25)   # (critic m5) she and the log raised: the band on the dark log
     up = st == "b"
-    an = LC.goldie(gol, 560, 1060, 900, yaw=-40, L=Lc, rd=rd, pose="roost", face=("look_up" if up else "trust"),
+    an = LC.goldie(gol, 560, 840, 900, yaw=-40, L=Lc, rd=rd, pose="roost", face=("look_up" if up else "trust"),
                    look=((-.5, -1.0) if up else (0, .1)), head_dy=(-.06 if up else .02), beak=(.35 if up else None))
-    hen_key(an)
+    hen_key(an, actor="goldie")
     tint = [min(1, v * 1.45) for v in RW.tint("night")]
     tinted(lg, RW.tint("night")); tinted(gol, tint)
     return scene(R, [(sky, {}, "sky"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("gol", .55)],
                  glows=[(640, 420, 520, (.7, .78, 1.0), .35)], extra_back=lambda q: (night_ground(q, R, 25),
-                 B.ripples(q, (0, 1640, W, H), 120, "#8a9ad0", seed=25, alpha=(.35, .7)), B.ripples(q, (0, 1640, W, H), 80, "#141c34", seed=251)))
+                 B.ripples(q, (0, 1380, W, H), 220, "#8a9ad0", seed=25, alpha=(.35, .7), ln=(70, 220)), B.ripples(q, (0, 1380, W, H), 140, "#141c34", seed=251, ln=(70, 220))))
 def _s25_pick(st, f): return "b" if cur(st, "goldie", f) == "look_up_rock" else "a"
 register(25, _s25_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s25_pick, median=34.0, drift=(0.0, -.1))
 
@@ -960,9 +1116,9 @@ def _s26_build(st="a"):
     liz_key(a)
     log_tube(lg, (-200, 1470), (1300, 1430), 230, 220, Lc, rd, seed=26)
     an = LC.goldie(gol, 150, 1330, 640, yaw=60, L=Lc, rd=(.4, -1.0), pose="roost", face="look_up", look=(.7, -1.0), head_dy=-.05, beak=.3)
-    hen_key(an)
+    hen_key(an, actor="goldie")
     tint = RW.tint("night")
-    tinted(liz, [min(1, v * 1.35) for v in tint]); tinted(gol, [min(1, v * 1.4) for v in tint]); tinted(lg, tint)
+    tinted(liz, [min(1, v * 1.35) for v in tint]); tinted(gol, [min(1, v * 1.4) for v in tint]); tinted(lg, tint); shade_band(gol, 1200, 1320, k=.6)
     return scene(R, [(liz, {}, "liz"), (lg, {}, "log"), (gol, {}, "gol")], keep=[("liz", .65), ("gol", .5)],
                  extra_back=lambda q: night_ground(q, R, 26))
 register(26, _s26_build, [("a", dict(st="a"))], median=34.0, drift=(0.0, -.15))
@@ -981,18 +1137,20 @@ def _s27_build(st="a"):
     for j, yy in enumerate(range(1500, 2060, 56)):   # the belly's soft feather scallops, rows of small arcs
         for xx in range(-40 + (j % 2) * 40, 1000, 80):
             gol.stroke([(xx - 34, yy - 10), (xx, yy + 14), (xx + 34, yy - 10)], 6, 2.5, "#6a4422", alpha=.6, clip=cl, taper=(.3, .3))
-    rmp = np.clip((np.arange(H, dtype=np.float32) - 1450) / 470.0, 0, 1)[:, None, None]   # the belly turns away from the moon
-    gol.rgb[:] = gol.rgb * (1 - .3 * rmp * np.float32([1.0, .95, .75]))
+    shade_band(gol, 1050, 1300, k=.62)   # the belly turns away from the moon; the caption band on her shade side
     if tilt:   # the head (and chest) tilted 12 degrees about the breast
         hx, hy, hr = an["head"]
         M = cv2.getRotationMatrix2D((hx, hy + hr * 2.2), 12, 1.0)
         gol.rgb[:] = cv2.warpAffine(gol.rgb, M, (W, H)); gol.a[:] = cv2.warpAffine(gol.a, M, (W, H))
-    hen_key(an)
+        an = dict(an); an["eyes"] = [tuple(list(M @ np.array([e[0], e[1], 1.0])) + [e[2]]) for e in an["eyes"]]; an.pop("eye", None)
+        hx2, hy2 = M @ np.array([hx, hy, 1.0]); an["head"] = (hx2, hy2, hr)
+    hen_key(an, actor="goldie")
     tinted(gol, [min(1, v * 1.45) for v in RW.tint("night")])
     return scene(R, [(sky, {}, "sky"), (gol, {}, "gol")], keep=[("gol", .55)], glows=[(260, 330, 420, (.7, .78, 1.0), .3)])
 def _s27_pick(st, f): return "b" if cur(st, "goldie", f) == "tilt_wait" else "a"
 def _s27_post(kw, img, occl, planes): return B.ink_moon(img, planes["gol"].a)
-register(27, _s27_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s27_pick, median=34.0, drift=(0.0, -.1), post=_s27_post)
+register(27, _s27_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s27_pick, median=34.0, drift=(0.0, -.1), post=_s27_post,
+         deep=.015, neutral=2.0)
 
 
 # ============================================================================================================================
@@ -1036,7 +1194,7 @@ def _s31_pick(st, f):
     if cur(st, "lizard", f) != "crawl_stride_b": return "a"
     return "b2" if chan(st, "lizard", "fern", f, 0.0) >= .5 else "b"
 register(31, _s31_build, [("a", dict(st="a")), ("b", dict(st="b")), ("b2", dict(st="b", fk=1.0))], pick=_s31_pick, draw=_s31_draw,
-         median=36.0, drift=(0.0, 0.0))
+         median=36.0, drift=(0.0, 0.0), deep=.005, neutral=2.5)
 
 def _s32_build(st="a"):
     R = plate(lens("ROOTS_HIGH"), "forest", flock=0)
@@ -1054,7 +1212,16 @@ def _s32_draw(c, f, st, S, name):
     u = chan(st, "lizard", "cross", f, 0.0)
     B.put(c, S[name], dx=-60 + 140 * u, dy=60 - 160 * u, scale=1.24, about=(540, 960))
 def _s32_pick(st, f): return "a" if (f - int(st.get("f0", 0))) % 24 < 12 else "b"
-register(32, _s32_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s32_pick, draw=_s32_draw, median=36.0, drift=(0.0, 0.0), neutral=3.0, deep=.01)
+register(32, _s32_build, [("a", dict(st="a")), ("b", dict(st="b"))], pick=_s32_pick, draw=_s32_draw, median=36.0, drift=(0.0, 0.0), neutral=3.0, deep=.005)
+
+# ====================================================================== LIFE: which baked plane each beats actor breathes with
+LIFE = {4: {"lizard": "liz", "goldie": "gol"}, 5: {"lizard": "liz", "pearl": "pearl", "crowd": "front"}, 6: {"lizard": "liz", "pearl": "hens"},
+        7: {"flock": "hens", "lizard": "liz"}, 9: {"lizard": "liz", "pearl": "hens"}, 11: {"dot": "hens"}, 14: {"hen": "hen"},
+        15: {"lizard": "liz", "flock": "near", "frog": "frog"}, 16: {"dot": "dot", "flock": "far"}, 17: {"lizard": "liz", "flock": "flock"},
+        18: {"flock": "hens"}, 22: {"lizard": "liz"}, 23: {"lizard": "liz"}, 24: {"lizard": "liz", "goldie": "gol"}, 25: {"goldie": "gol"},
+        26: {"lizard": "liz", "goldie": "gol"}, 27: {"goldie": "gol"}, 31: {"lizard": "liz"}, 32: {"lizard": "liz"}}
+for _sid, _lf in LIFE.items():
+    if _sid in SPEC: SPEC[_sid]["life"] = _lf
 
 # ====================================================================== END OF SHOTS
 
