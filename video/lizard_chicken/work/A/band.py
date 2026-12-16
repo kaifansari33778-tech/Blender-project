@@ -21,7 +21,9 @@ for sid in ids:
         surf = skia.Surface(1080, 1920); A.SHOTS[sid](surf.getCanvas(), f, st)
         for st2, S, items in rec:
             for it in items:
-                nm = it[0]; kw = it[2] if len(it) > 2 else {}
+                nm = it[0]; kw = dict(it[2]) if len(it) > 2 else {}
+                ldy = A.LAYER_DY.get(int(S.n), {}).get(nm)
+                if ldy: kw["dy"] = kw.get("dy", 0) + ldy
                 s2 = skia.Surface(1080, 1920); c = s2.getCanvas(); c.clear(skia.ColorTRANSPARENT)
                 with A.SL.camera(c, st2): A.put(c, S.layer(nm, it[1]), **kw)
                 a = s2.makeImageSnapshot().toarray()[..., 3]

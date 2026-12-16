@@ -160,6 +160,8 @@ def water_detail(img, y0, seed=0, lit=(.8, .85, .9), dk=(.02, .03, .05), n=700, 
     return p.rgb
 
 SHADE_COL = {12: (.22, .36, .85)}
+_RL = dict(liz=-50, hen=-50, jaw=-50, sheets=-50, hoist=-50)
+LAYER_DY = {2: _RL, 19: _RL, 20: _RL, 21: _RL, 8: dict(liz=-40), 53: dict(hens=-45), 54: dict(hens=-60)}
 FOOT_LIFT = {1: (1500, .15), 2: (1500, .13), 30: (1560, .16)}
 def foot_lift(c, lift):
     """the frame's last rows (under the safe box) rise toward the shot's cool shade colour: a row gradient, so the black foot is never
@@ -179,7 +181,9 @@ def frame(c, st, S, items, bump=(0, 0), shade=None):
         c.drawImage(img, 0, 0, LIN)
         for it in items:
             if it is None: continue
-            nm, stt = it[0], it[1]; kw = it[2] if len(it) > 2 else {}
+            nm, stt = it[0], it[1]; kw = dict(it[2]) if len(it) > 2 else {}
+            ldy = LAYER_DY.get(int(S.n), {}).get(nm)
+            if ldy: kw["dy"] = kw.get("dy", 0) + ldy          # claws and feet lifted clear of the caption band (band test)
             put(c, S.layer(nm, stt), **kw)
         foot_shade(c, shade if shade is not None else SHADE.get(int(S.n)), SHADE_COL.get(int(S.n), (0, 0, 0)))
         foot_lift(c, FOOT_LIFT.get(int(S.n)))
