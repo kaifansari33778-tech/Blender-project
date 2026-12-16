@@ -130,6 +130,7 @@ A) Famous person slide (story is directly about a famous person, or a famous lin
 - The subject must be INTERACTING with something tied to the news (e.g. holding a policy report, gripping police cordon tape, being escorted by security, holding a flask of purified water in a lab, looking out at grounded planes), and the background must be the real setting of that news. Never a generic portrait with an unrelated backdrop.
 - Not too extreme a close-up: head to chest (athletes waist up).
 - Two leaders meeting or deal: "Close-up shot of A ... shaking hands with B ..., framed head to chest in the CENTER as the main subjects, clasped hands visible in the lower middle, filling 65% of the frame", both flags behind.
+- Use a famous person on a slide ONLY when the story is directly about them or they were really there (e.g. the player bought at auction, the person who died, leaders at a signing). Do NOT add a chairman, minister or CM just because they are linked; then make it a scene slide. He said "you are adding too much people".
 - Only put a famous person on a slide when it is truthful. Don't show a terror chief on a slide about someone else's arrest, don't show a jailed leader on an aid shipment story.
 
 B) Scene slide (accidents, crimes, disasters, economy, unknown people):
