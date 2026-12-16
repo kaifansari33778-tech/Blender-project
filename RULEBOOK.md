@@ -1004,3 +1004,14 @@ passes); `run.sh <shot>` = full render through the lock plus `fx_island.py`.
 - When one artist reuses another's shot (43 from 16), re-render it with --force after every change to the source, before each join.
 - When an agent runs out of context twice without rendering, commit its work and hand over to a fresh agent with a takeover brief; it finished the section in one go.
 - After a container restart, commit everything at once and resume the agents by message; background watchers are lost.
+
+## lizard_chicken (2026-12-16) - lessons
+- A shared hero drawn by three artists drifted into four different animals (pale lavender, near-black blob, light grey, olive). Write ONE colour target into the cast file at the start (here: olive brown-grey, big pale-yellow rings, warm rim, at most half the night tint), with a reference frame number, and check a one-frame-per-shot lineup of the hero before any join.
+- A gamma lift over a dark cast colour makes it lavender-grey; lift with rim light and a partial night tint instead.
+- A user standing rule beats a brief: a kill the narrator names is SHOWN (jaws clamp, feathers, flat cartoon blood). Never write "implied" or "no gore" into a brief.
+- Critic v1 measured 64.6% still frames against 9-21% in the reference. Plan idle channels (breath dy, tail.swing, tongue, blinks, pulse, head_yaw, eye.look) in the FIRST beats pass, and give every artist the same list of channels to read; this time each artist skipped a different subset.
+- Bigger camera pushes move feet and claws into the caption band at the end of a shot: test the band at the LAST frame of the push, not the first.
+- Breathing stretch and slow push-ins make the ghost scan flag long runs of in-between frames. Those are motion, not dissolves; confirm swaps are latched in code and spot-check one run before accepting.
+- Captions over 800 px wide must be split in captions_src.txt before the Director measures them (two lines needed splitting here).
+- A "look into the lens" turn needs pupils on the lens AND a front-ish three-quarter head; a pure profile never reads as looking at the viewer.
+- Agents can stop at the weekly usage limit mid-render: commit WIP by hand and resume each one with SendMessage after the reset.
