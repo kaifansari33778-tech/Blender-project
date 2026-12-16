@@ -160,6 +160,15 @@ def water_detail(img, y0, seed=0, lit=(.8, .85, .9), dk=(.02, .03, .05), n=700, 
     return p.rgb
 
 SHADE_COL = {12: (.22, .36, .85)}
+FOOT_LIFT = {1: (1500, .15), 2: (1500, .13), 30: (1560, .16)}
+def foot_lift(c, lift):
+    """the frame's last rows (under the safe box) rise toward the shot's cool shade colour: a row gradient, so the black foot is never
+    one flat field (the edge-row lift of the rules, done as one smooth ramp)"""
+    if not lift: return
+    y0, k = lift
+    sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, H)],
+                                        [skia.Color4f(0, 0, 0, 1).toColor(), skia.Color4f(k * .55, k * .7, k, 1).toColor()])
+    c.drawRect(skia.Rect.MakeLTRB(-60, y0, W + 60, H + 60), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kPlus))
 def frame(c, st, S, items, bump=(0, 0), shade=None):
     """the finished bg under the beats' camera, then the kept items [(layer, state, {dx, dy, rot, about, scale})]"""
     st2 = st
@@ -173,6 +182,7 @@ def frame(c, st, S, items, bump=(0, 0), shade=None):
             nm, stt = it[0], it[1]; kw = it[2] if len(it) > 2 else {}
             put(c, S.layer(nm, stt), **kw)
         foot_shade(c, shade if shade is not None else SHADE.get(int(S.n)), SHADE_COL.get(int(S.n), (0, 0, 0)))
+        foot_lift(c, FOOT_LIFT.get(int(S.n)))
 
 def tinted(pls, tint):
     t = np.array(tint, np.float32)[None, None, :]
@@ -665,7 +675,9 @@ def lt_liz(stt):
     name, = stt
     yaw, look, face = TURN55[name]
     pl = lt_plate(); rd = rd_to((540, 640), pl["sun"]); p = Plane()
-    LC.lizard(p, 560, 650, 430, yaw, 4, LF, rd, pose="lens_turn", face=face, look=look, garland="fresh2", belly=1,
+    hy = dict(turn_2=6.0, turn_3=12.0, turn_4=18.0, look_at_lens=24.0).get(name, 0.0)    # the head comes round to the lens ahead of the body
+    if name == "look_at_lens": look = (0.0, 0.0)
+    LC.lizard(p, 560, 650, 430, yaw, 4, LF, rd, pose="lens_turn", face=face, look=look, garland="fresh2", belly=1, head_yaw=hy,
               smile=(.45 if name == "look_at_lens" else None), lid=(.24 if face == "lens" else None))
     return tinted([p], pl["tint"])
 S55 = Shot(55, lt_bg, dict(liz=lt_liz), lambda: L_of(lt_plate(), .12, (.8, .88, 1)), dict(liz=("look_flock",)), median=34, keep=dict(liz=.5))

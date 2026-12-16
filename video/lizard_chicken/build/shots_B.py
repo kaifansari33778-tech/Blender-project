@@ -347,6 +347,13 @@ def night_ground(pl, R, seed=0, top=None):
 def back_plane(R):
     q = Plane(); q.rgb[:] = R["img"]; q.a[:] = 1; return q
 
+def lift_fig(pl, g=.6, lo=.1, hi=.2):
+    """a dark figure the shot's toe would crush (5's lizard went black): its painted colours lifted by a gamma (s ** g), the ink
+    (straight colour below lo) left alone, so the line stays dark and the spots and face read"""
+    a = np.maximum(pl.a, 1e-4)[..., None]; st = np.clip(pl.rgb / a, 0, 1)
+    y = st @ np.float32([.299, .587, .114]); w = np.clip((y - lo) / (hi - lo), 0, 1)[..., None]
+    pl.rgb[:] = (st * (1 - w) + st ** g * w) * np.clip(pl.a, 0, 1)[..., None]; return pl
+
 def tinted(pl, tint):
     pl.rgb *= np.array(tint, np.float32)[None, None, :]; return pl
 
@@ -444,7 +451,7 @@ register(4, _s4_build, [(k, dict(st=k)) for k in ("hold", "open", "flick", "fork
 # chin up, eyes half shut in bliss; Pearl cheering big at the front left
 # ============================================================================================================================
 S5_LIZ_A = (520.0, 900.0, 360.0)     # low on the sand as they rush in
-S5_LIZ_B = (520.0, 640.0, 430.0)     # hoisted on their backs
+S5_LIZ_B = (330.0, 610.0, 380.0)     # hoisted on their backs
 def _s5_build(st="rush"):
     R = plate(lens("SURF_LOW", cy=1150.0), "golden", flock=0, rock=False)
     Lc, rd = figL(R)
@@ -453,11 +460,11 @@ def _s5_build(st="rush"):
     x, y, s_ = S5_LIZ_B if hoist else S5_LIZ_A
     LC.flock(far, 120, (-60, 640 if hoist else 700, 1140, 1000 if hoist else 1060), Lc, rd, seed=51, golden=False, pose="cheer",
              look_at=(x, y), s_far=80, s_near=150)
-    an = LC.lizard(liz, x, y, s_, yaw=-40, pitch=12, L=Lc, rd=rd, pose="crowd_surf", face="public", lid=.78 if hoist else .45,
-                   smile=1.0, garland="none", head_pitch=14 if hoist else 0)
-    liz_key(an)
+    an = LC.lizard(liz, x, y, s_, yaw=-70 if hoist else -40, pitch=16 if hoist else 12, L=Lc, rd=rd, pose="crowd_surf", face="public", lid=.62 if hoist else .45,
+                   smile=1.0, garland="none", head_pitch=22 if hoist else 0, head_yaw=-25 if hoist else 0, rim="#ffd890")
+    liz_key(an); lift_fig(liz, .55)
     if hoist:   # the carpet: a dense front row of hens' backs and raised heads under his belly
-        LC.flock(front, 40, (-80, 900, 1160, 1230), Lc, rd, seed=53, golden=False, pose="cheer", look_at=(x, y - 300), s_far=150, s_near=200)
+        LC.flock(front, 40, (-80, 960, 1160, 1240), Lc, rd, seed=53, golden=False, pose="cheer", look_at=(x, y - 300), s_far=150, s_near=200)
     else:       # hens converging from both sides
         LC.flock(front, 25, (-80, 1020, 1160, 1240), Lc, rd, seed=52, golden=False, pose="cheer", look_at=(x, y), s_far=160, s_near=200)
     a2 = LC.hen("pearl", pearl, 175, 1130, 300, yaw=55, L=Lc, rd=rd, pose="cheer", face="cheer", look=(.6, -.8)); hen_key(a2)
@@ -532,6 +539,7 @@ register(6, _s6_build, [("pre", dict(st="pre")), ("crown", dict(st="crown")), ("
 # 7 LOG_SIDE: night, eye level along the roost log (drawn in screen space, receding right); the hens perched in a row toward the lens,
 # Goldie nearest; on 'saw' (703) every head lifts and turns left toward the rock off frame
 # ============================================================================================================================
+S7_ROCK = (300.0, 820.0, 560.0)
 S7_ROW = ("goldie", "pearl", "dot", "rusty", "brown", "speckled", "gold", "blackhen", "brown", "gold")
 def log_tube(p, a, b, ra, rb, L, rd, seed=0, col="#5e4a36"):
     """a fallen log from a (near, radius ra) to b (far, rb): one form, the bark drawn, a cut end disc at the near end"""
@@ -574,14 +582,23 @@ def row_on_log(p, pts, kinds, L, rd, s0, s1, pose="roost", face="calm", yaw=-40,
 def _s7_build(st="settle"):
     R = plate(lens("LOG_SIDE"), "night", flock=0, log=False, rock=False)
     Lc, rd = figL(R)
-    lg = Plane(); hens = Plane()
+    lg = Plane(); hens = Plane(); rk = Plane(); liz = Plane()
+    # THE ROCK behind the log, upper left, the lizard sitting on it in the moonlight, still, PUBLIC, facing the row
+    rka = LC.rock(rk, "old", L=Lc, rd=(.3, -1.0), letters="none", daisies=True, x=S7_ROCK[0], y=S7_ROCK[1], w=S7_ROCK[2], view="front",
+                  rim="#cfdcff")
+    top = rka.get("top", S7_ROCK[:2]) if isinstance(rka, dict) else S7_ROCK[:2]
+    an = LC.lizard(liz, top[0] + 40, top[1] - 150, 300, yaw=42, pitch=4, L=FILL_L, rd=(.3, -1.0), pose="rock_sit", face="public",
+                   garland="fresh", rim="#dfe8ff")
+    liz_key(an)
     pts = log_tube(lg, (210, 1340), (1180, 800), 270, 40, Lc, rd, seed=7)
     if st == "settle":
         row_on_log(hens, pts, S7_ROW, Lc, rd, 420, 90, face="sleep", yaw=-30, look=(.2, .3), head_dy=.04)
     else:
         row_on_log(hens, pts, S7_ROW, Lc, rd, 420, 90, face="awed", yaw=-82, look=(-1.0, -.8), head_dy=-.08)
-    tint = RW.tint("night"); tinted(lg, tint); tinted(hens, [min(1, v * 1.35) for v in tint])
-    return scene(R, [(lg, {}, "log"), (hens, {}, "hens")], keep=[("hens", .55)], extra_back=lambda q: night_ground(q, R, 7))
+    tint = RW.tint("night"); tinted(lg, tint); tinted(hens, [min(1, v * 1.35) for v in tint]); tinted(rk, [min(1, v * 1.2) for v in tint])
+    lift_fig(liz, .7); tinted(liz, [min(1, v * 1.3) for v in tint])
+    return scene(R, [(rk, {}, "rock"), (liz, {}, "liz"), (lg, {}, "log"), (hens, {}, "hens")], keep=[("hens", .55), ("liz", .7)],
+                 extra_back=lambda q: night_ground(q, R, 7))
 
 def _s7_pick(st, f): return "look" if cur(st, "flock", f) == "log_row_look_left" else "settle"
 register(7, _s7_build, [("settle", dict(st="settle")), ("look", dict(st="look"))], pick=_s7_pick, median=34.0, drift=(-.15, 0.0))
@@ -823,7 +840,7 @@ def _s18_build(st="rock", burst=0.0):
         B.reed(rd_, x, y, g.uniform(120, 260), g.uniform(-40, 40), ("#7a8a40", "#5a6a30", "#8a9a50")[i % 3], g.uniform(5, 9), seed=i)
     splash(sp, S18_SPLASH[0], S18_SPLASH[1] + 20, burst, 1.3)
     whip = st == "river"
-    for k, x, y, s_ in (("dot", 150, 1270, 540), ("gold", 420, 1330, 520), ("brown", 690, 1290, 530), ("rusty", 950, 1340, 520)):
+    for k, x, y, s_ in (("dot", 200, 1230, 430), ("brown", 650, 1235, 430), ("gold", 420, 1360, 450), ("rusty", 860, 1365, 440)):
         an = LC.hen(k, hens, x, y, s_, yaw=(70 if whip else -70), L=Lc, rd=rd, pose="stand", face=("awed" if whip else "calm"),
                     look=((.5, -1.0) if whip else (-1.0, -.4)), head_dy=(-.08 if whip else .0))
         hen_key(an)

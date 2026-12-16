@@ -1,0 +1,25 @@
+03:35:46 part 642-736: 94/94 frames, 226.3 ms/frame (shot 199.2, grade 0.0, caption 1.7, pipe+encode wait 25.2), eta 0 s
+03:35:50 part 642-736: done, 94 frames in 24.5 s (261.0 ms/frame) -> /home/user/Blender-project/video/lizard_chicken/build/out/parts/p00642_00736.mp4
+03:35:50 run: all parts finished in 87 s -> /home/user/Blender-project/video/lizard_chicken/build/out/parts
+03:35:50 run: PASS: every part rendered
+03:35:58 part 868-920: 52/52 frames, 143.6 ms/frame (shot 136.2, grade 0.0, caption 1.2, pipe+encode wait 5.1), eta 0 s
+03:36:01 part 868-920: done, 52 frames in 11.0 s (210.7 ms/frame) -> /home/user/Blender-project/video/lizard_chicken/build/out/parts/p00868_00920.mp4
+03:36:02 run: all parts finished in 12 s -> /home/user/Blender-project/video/lizard_chicken/build/out/parts
+03:36:02 run: PASS: every part rendered
+03:36:18 part 1033-1142: 109/109 frames, 145.8 ms/frame (shot 113.7, grade 0.0, caption 2.5, pipe+encode wait 29.4), eta 0 s
+03:36:22 part 1033-1142: done, 109 frames in 19.3 s (177.4 ms/frame) -> /home/user/Blender-project/video/lizard_chicken/build/out/parts/p01033_01142.mp4
+03:36:22 run: all parts finished in 20 s -> /home/user/Blender-project/video/lizard_chicken/build/out/parts
+03:36:22 run: PASS: every part rendered
+03:38:25 run: !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+run: FAIL: 1 part(s) did not render: 1328-1391
+run: see /home/user/Blender-project/video/lizard_chicken/build/out/logs/FAILED.log; join will refuse until every part exists
+run: !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+03:39:36 part 2598-2693: 95/95 frames, 123.0 ms/frame (shot 110.5, grade 0.0, caption 0.3, pipe+encode wait 12.0), eta 0 s
+03:39:38 part 2598-2693: done, 95 frames in 12.8 s (134.8 ms/frame) -> /home/user/Blender-project/video/lizard_chicken/build/out/parts/p02598_02693.mp4
+03:39:38 run: all parts finished in 72 s -> /home/user/Blender-project/video/lizard_chicken/build/out/parts
+03:39:38 run: PASS: every part rendered
+03:39:57 part 2943-3026: 83/83 frames, 220.9 ms/frame (shot 197.0, grade 0.0, caption 2.0, pipe+encode wait 21.8), eta 0 s
+03:39:59 part 2943-3026: done, 83 frames in 21.0 s (252.8 ms/frame) -> /home/user/Blender-project/video/lizard_chicken/build/out/parts/p02943_03026.mp4
+03:40:00 run: all parts finished in 22 s -> /home/user/Blender-project/video/lizard_chicken/build/out/parts
+03:40:00 run: PASS: every part rendered
+RENDER-DONE
