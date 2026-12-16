@@ -2,9 +2,9 @@
  "shots": 55,
  "missing_shots": [],
  "beats": 72,
- "changes": 87,
- "moves": 36,
- "drawings": 214,
+ "changes": 79,
+ "moves": 50,
+ "drawings": 206,
  "timeline_warnings": [],
  "evaluation_errors": [],
  "landing_problems": [],
@@ -24,7 +24,7 @@
  "edge_moves": [],
  "edge_exempt": {
   "3 lizard": "the eye slide starts ON the cut 261 (lead: 'the eye slide at 261') and lands 1 f before 'WATCHED' (267)",
-  "6 lizard": "the chain is falling from the cut (the lead's 556) and lands 1 f before 'HE-ro' (570): one drop across the opening",
+  "6 lizard": "G2 (critic M4, option a): the chain lands ON the cut 556 = the vowel of 'HE-ro'; the 4-8 f settle starts there",
   "14 snout": "the creep runs from the cut to the take: it is the set-up of 'took ONE' (S 1346)",
   "16 dot": "'ASK-ing' (1557) is 22 f before the cut 1579: the turn sits on the word",
   "19 crowd": "G5 (lead): the cheer lands 1 f before the vowel of 'a-NOTH-er', 3-4 f after the cut; the cut and the cheer read as one beat",
@@ -42,7 +42,7 @@
  "blinks_on_noblink_faces": [],
  "blinks_badly_placed": [],
  "breath_out_of_range": [],
- "drift_under_0_5px": {},
+ "drift_under_1px": {},
  "still_over_21pct": {},
  "camera_only_over_21pct": {},
  "accents_under_60f": [],
@@ -76,6 +76,111 @@
    0
   ]
  },
+ "holds_over_60f_without_event": {},
+ "life_added": [
+  [
+   "1",
+   "goldie",
+   "blink",
+   78
+  ],
+  [
+   "18",
+   "flock",
+   "pulse",
+   1708
+  ],
+  [
+   "19",
+   "rusty",
+   "blink",
+   1825
+  ],
+  [
+   "20",
+   "crowd",
+   "pulse",
+   1912
+  ],
+  [
+   "21",
+   "speckled",
+   "blink",
+   2042
+  ],
+  [
+   "23",
+   "lizard",
+   "tongue flick",
+   2205
+  ],
+  [
+   "28",
+   "lizard",
+   "tongue flick",
+   2757
+  ],
+  [
+   "32",
+   "lizard",
+   "tongue flick",
+   3060
+  ],
+  [
+   "35",
+   "protector",
+   "blink",
+   3391
+  ],
+  [
+   "40",
+   "protector",
+   "pulse",
+   3845
+  ],
+  [
+   "43",
+   "crowd",
+   "pulse",
+   4111
+  ],
+  [
+   "45",
+   "lizard",
+   "tongue flick",
+   4283
+  ],
+  [
+   "46",
+   "lizard",
+   "tongue flick",
+   4395
+  ],
+  [
+   "49",
+   "newhen2",
+   "blink",
+   4666
+  ],
+  [
+   "52",
+   "lizard",
+   "tongue flick",
+   4900
+  ],
+  [
+   "53",
+   "lizard",
+   "tongue flick",
+   4964
+  ],
+  [
+   "54",
+   "lizard",
+   "tongue flick",
+   5121
+  ]
+ ],
  "lizard_3f_blinks": [],
  "drawings_added": [
   [
@@ -124,36 +229,6 @@
    "none"
   ],
   [
-   "34",
-   "lizard",
-   "scan_r1"
-  ],
-  [
-   "34",
-   "lizard",
-   "scan_l1"
-  ],
-  [
-   "34",
-   "lizard",
-   "scan_r2"
-  ],
-  [
-   "34",
-   "lizard",
-   "scan_l3"
-  ],
-  [
-   "34",
-   "lizard",
-   "scan_l2"
-  ],
-  [
-   "34",
-   "lizard",
-   "scan_r3"
-  ],
-  [
    "48",
    "gate",
    "swinging"
@@ -166,7 +241,12 @@
   [
    "55",
    "lizard",
-   "turn_2"
+   "turn_1"
+  ],
+  [
+   "55",
+   "lizard",
+   "turn_4"
   ],
   [
    "55",
@@ -176,12 +256,7 @@
   [
    "55",
    "lizard",
-   "turn_1"
-  ],
-  [
-   "55",
-   "lizard",
-   "turn_4"
+   "turn_2"
   ]
  ],
  "gag_table": [
@@ -214,11 +289,11 @@
    "gag": "G2",
    "actor": "lizard",
    "word": "hero.",
-   "key": 569,
-   "vowel": 570,
+   "key": 556,
+   "vowel": 556,
    "editor_vowel": 556,
-   "early": 1,
-   "early_vs_editor": -13,
+   "early": 0,
+   "early_vs_editor": 0,
    "rule": "gag"
   },
   {
@@ -335,912 +410,912 @@
    "frames": 115,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.09989,
+    "z1": 1.19789,
     "about": [
      560,
      820
     ],
     "direction": "push the hook's faster push",
-    "pct_per_s": 5.26
+    "pct_per_s": 10.42
    }
   },
   "2": {
    "frames": 146,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.12878,
+    "z0": 1.25513,
     "z1": 1.0,
     "about": [
      540,
      900
     ],
     "direction": "pull",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "3": {
    "frames": 68,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.05775,
+    "z1": 1.11441,
     "about": [
      520,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "4": {
    "frames": 138,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.11988,
+    "z1": 1.2375,
     "about": [
      500,
      820
     ],
     "direction": "push",
-    "pct_per_s": 5.25
+    "pct_per_s": 10.4
    }
   },
   "5": {
    "frames": 89,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.07714,
+    "z0": 1.15283,
     "z1": 1.0,
     "about": [
      540,
      820
     ],
     "direction": "pull",
-    "pct_per_s": 5.26
+    "pct_per_s": 10.42
    }
   },
   "6": {
    "frames": 86,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.0733,
+    "z1": 1.14521,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "7": {
    "frames": 94,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.08006,
+    "z0": 1.1586,
     "z1": 1.0,
     "about": [
      500,
      760
     ],
     "direction": "pull",
-    "pct_per_s": 5.16
+    "pct_per_s": 10.23
    }
   },
   "8": {
    "frames": 132,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.11669,
+    "z1": 1.23118,
     "about": [
      540,
      960
     ],
     "direction": "push R_CAM opens at 1.0 every visit and creeps in",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "9": {
    "frames": 52,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.04301,
+    "z1": 1.08522,
     "about": [
      520,
      700
     ],
     "direction": "push",
-    "pct_per_s": 5.06
+    "pct_per_s": 10.03
    }
   },
   "10": {
    "frames": 113,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.09524,
+    "z0": 1.18869,
     "z1": 1.0,
     "about": [
      540,
      720
     ],
     "direction": "pull",
-    "pct_per_s": 5.1
+    "pct_per_s": 10.11
    }
   },
   "11": {
    "frames": 109,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.09297,
+    "z1": 1.18418,
     "about": [
      500,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.16
+    "pct_per_s": 10.23
    }
   },
   "12": {
    "frames": 97,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08552,
+    "z1": 1.16942,
     "about": [
      540,
      960
     ],
     "direction": "push R_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "13": {
    "frames": 89,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07839,
+    "z1": 1.1553,
     "about": [
      540,
      960
     ],
     "direction": "push R_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "14": {
    "frames": 63,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.05507,
+    "z1": 1.10909,
     "about": [
      540,
      900
     ],
     "direction": "push",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "15": {
    "frames": 102,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.0897,
+    "z1": 1.17771,
     "about": [
      540,
      900
     ],
     "direction": "push",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "16": {
    "frames": 86,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.07327,
+    "z0": 1.14515,
     "z1": 1.0,
     "about": [
      520,
      760
     ],
     "direction": "pull",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "17": {
    "frames": 94,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07486,
+    "z1": 1.1483,
     "about": [
      540,
      600
     ],
     "direction": "push",
-    "pct_per_s": 4.83
+    "pct_per_s": 9.57
    }
   },
   "18": {
    "frames": 103,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.0821,
+    "z1": 1.16265,
     "about": [
      540,
      600
     ],
     "direction": "push",
-    "pct_per_s": 4.83
+    "pct_per_s": 9.57
    }
   },
   "19": {
    "frames": 95,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.08349,
+    "z0": 1.1654,
     "z1": 1.0,
     "about": [
      540,
      900
     ],
     "direction": "pull",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "20": {
    "frames": 80,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07016,
+    "z1": 1.139,
     "about": [
      540,
      900
     ],
     "direction": "push",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "21": {
    "frames": 125,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.11013,
+    "z0": 1.21818,
     "z1": 1.0,
     "about": [
      540,
      900
     ],
     "direction": "pull",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "22": {
    "frames": 99,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.0873,
+    "z1": 1.17295,
     "about": [
      540,
      960
     ],
     "direction": "push R_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "23": {
    "frames": 91,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08017,
+    "z1": 1.15883,
     "about": [
      540,
      960
     ],
     "direction": "push R_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "24": {
    "frames": 133,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.11142,
+    "z1": 1.22074,
     "about": [
      400,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.06
+    "pct_per_s": 10.03
    }
   },
   "25": {
    "frames": 132,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.11135,
+    "z0": 1.22061,
     "z1": 1.0,
     "about": [
      520,
      720
     ],
     "direction": "pull",
-    "pct_per_s": 5.1
+    "pct_per_s": 10.1
    }
   },
   "26": {
    "frames": 67,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.05569,
+    "z1": 1.11033,
     "about": [
      540,
      700
     ],
     "direction": "push",
-    "pct_per_s": 5.06
+    "pct_per_s": 10.03
    }
   },
   "27": {
    "frames": 95,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08106,
+    "z1": 1.16059,
     "about": [
      540,
      760
     ],
     "direction": "push 'locked' for the silence: the slowest creep",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "28": {
    "frames": 105,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08621,
+    "z1": 1.17079,
     "about": [
      520,
      660
     ],
     "direction": "push",
-    "pct_per_s": 4.97
+    "pct_per_s": 9.85
    }
   },
   "29": {
    "frames": 63,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.05478,
+    "z1": 1.10852,
     "about": [
      540,
      860
     ],
     "direction": "push 'locked' for the kill: the slowest creep",
-    "pct_per_s": 5.3
+    "pct_per_s": 10.5
    }
   },
   "30": {
    "frames": 82,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.07206,
+    "z0": 1.14276,
     "z1": 1.0,
     "about": [
      540,
      1000
     ],
     "direction": "pull",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.57
    }
   },
   "31": {
    "frames": 83,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.07153,
+    "z0": 1.14172,
     "z1": 1.0,
     "about": [
      540,
      800
     ],
     "direction": "pull",
-    "pct_per_s": 5.23
+    "pct_per_s": 10.37
    }
   },
   "32": {
    "frames": 74,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.06136,
+    "z1": 1.12156,
     "about": [
      600,
      700
     ],
     "direction": "push",
-    "pct_per_s": 5.04
+    "pct_per_s": 9.99
    }
   },
   "33": {
    "frames": 75,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.06455,
+    "z0": 1.12789,
     "z1": 1.0,
     "about": [
      540,
      800
     ],
     "direction": "pull",
-    "pct_per_s": 5.23
+    "pct_per_s": 10.37
    }
   },
   "34": {
    "frames": 116,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.10032,
+    "z1": 1.19875,
     "about": [
      540,
      800
     ],
-    "direction": "push 'locked': the slowest creep, the scan is the move",
-    "pct_per_s": 5.23
+    "direction": "push 'locked': the slow creep, the scan is the move",
+    "pct_per_s": 10.37
    }
   },
   "35": {
    "frames": 131,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.1121,
+    "z1": 1.22209,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "36": {
    "frames": 120,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.10381,
+    "z0": 1.20566,
     "z1": 1.0,
     "about": [
      540,
      800
     ],
     "direction": "pull",
-    "pct_per_s": 5.23
+    "pct_per_s": 10.37
    }
   },
   "37": {
    "frames": 68,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.05778,
+    "z1": 1.11446,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "38": {
    "frames": 79,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.06726,
+    "z0": 1.13326,
     "z1": 1.0,
     "about": [
      540,
      760
     ],
     "direction": "pull",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "39": {
    "frames": 96,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07945,
+    "z1": 1.15741,
     "about": [
      520,
      680
     ],
     "direction": "push",
-    "pct_per_s": 5.02
+    "pct_per_s": 9.94
    }
   },
   "40": {
    "frames": 92,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08082,
+    "z1": 1.16012,
     "about": [
      540,
      900
     ],
     "direction": "push",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "41": {
    "frames": 83,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07071,
+    "z1": 1.14009,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "42": {
    "frames": 69,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.05864,
+    "z0": 1.11617,
     "z1": 1.0,
     "about": [
      540,
      760
     ],
     "direction": "pull",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "43": {
    "frames": 117,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.10003,
+    "z1": 1.19817,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "44": {
    "frames": 104,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08878,
+    "z1": 1.17589,
     "about": [
      560,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "45": {
    "frames": 106,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.0916,
+    "z0": 1.18147,
     "z1": 1.0,
     "about": [
      540,
      800
     ],
     "direction": "pull",
-    "pct_per_s": 5.23
+    "pct_per_s": 10.37
    }
   },
   "46": {
    "frames": 85,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07088,
+    "z1": 1.14041,
     "about": [
      540,
      700
     ],
     "direction": "push",
-    "pct_per_s": 5.06
+    "pct_per_s": 10.03
    }
   },
   "47": {
    "frames": 105,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.09264,
+    "z1": 1.18354,
     "about": [
      540,
      960
     ],
     "direction": "push NR_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "48": {
    "frames": 58,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.04915,
+    "z1": 1.09738,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "49": {
    "frames": 95,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.08349,
+    "z0": 1.1654,
     "z1": 1.0,
     "about": [
      540,
      900
     ],
     "direction": "pull",
-    "pct_per_s": 5.33
+    "pct_per_s": 10.56
    }
   },
   "50": {
    "frames": 95,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.08373,
+    "z1": 1.16589,
     "about": [
      540,
      960
     ],
     "direction": "push NR_CAM creeps in from 1.0",
-    "pct_per_s": 5.34
+    "pct_per_s": 10.59
    }
   },
   "51": {
    "frames": 53,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.04536,
+    "z1": 1.08987,
     "about": [
      540,
      800
     ],
     "direction": "push",
-    "pct_per_s": 5.23
+    "pct_per_s": 10.37
    }
   },
   "52": {
    "frames": 88,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
-    "z0": 1.07502,
+    "z0": 1.14863,
     "z1": 1.0,
     "about": [
      540,
      760
     ],
     "direction": "pull",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "53": {
    "frames": 112,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.09572,
+    "z1": 1.18963,
     "about": [
      540,
      760
     ],
     "direction": "push",
-    "pct_per_s": 5.17
+    "pct_per_s": 10.25
    }
   },
   "54": {
    "frames": 120,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.952,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.472,
    "cam": {
     "z0": 1.0,
-    "z1": 1.180408,
+    "z1": 1.278921,
     "about": [
      540,
      700
@@ -1253,17 +1328,17 @@
    "frames": 88,
    "still_pct": 0.0,
    "camera_only_pct": 0.0,
-   "drift_min_px": 0.53,
-   "drift_mean_px": 0.53,
+   "drift_min_px": 1.05,
+   "drift_mean_px": 1.05,
    "cam": {
     "z0": 1.0,
-    "z1": 1.07502,
+    "z1": 1.14863,
     "about": [
      540,
      760
     ],
-    "direction": "push 'locked' for the look: the slowest creep toward his eyes",
-    "pct_per_s": 5.17
+    "direction": "push the slow creep toward his eyes",
+    "pct_per_s": 10.25
    }
   }
  },
@@ -1415,19 +1490,19 @@
   {
    "shot": "6",
    "word": "hero.",
-   "S": 570,
+   "S": 556,
    "ED": 556,
    "rule": "gag",
-   "planned": 569,
-   "shown": 569,
+   "planned": 556,
+   "shown": 556,
    "window": [
-    567,
-    570
+    553,
+    556
    ],
    "gag": "G2",
    "actor": "lizard",
    "kind": "chan",
-   "what": "G2: the daisy chain drops from Pearl's beak (t^2 from the cut 556) and lands round his neck 1 f before 'HE-ro' (570); a 1-0.4-0 swing settles it in 9 f",
+   "what": "G2: the daisy chain lands round his neck ON the cut 556 ('HE-ro', vowel 556), Pearl's beak just empty above him; the chain settles 1 -> -0.5 -> 0.15 -> 0 in 8 f",
    "ok": true
   },
   {
@@ -2128,8 +2203,8 @@
    ],
    "gag": "G6b",
    "actor": "lizard",
-   "kind": "swap",
-   "what": "G6b: the lifeguard scan left in 4 drawings on fours from 3193 (the lead's 'about 3191'), the head fully left 1 f before 'CHICK-en' (3206); no overshoot",
+   "kind": "chan",
+   "what": "G6b: the head alone scans left (`head_yaw` 0 -> -1 in_out 3193-3205; the body stays put), fully left 1 f before 'CHICK-en' (3206); no overshoot",
    "ok": true
   },
   {
@@ -2146,8 +2221,8 @@
    ],
    "gag": null,
    "actor": "lizard",
-   "kind": "swap",
-   "what": "after 20 f at the left, the scan right (4 drawings on fours 3229-3241); hold into the breath before 'Psychologists'",
+   "kind": "chan",
+   "what": "after 12 f at the left, the head scans across to the right (`head_yaw` -1 -> 1 in_out 3217-3241); held into the breath before 'Psychologists'",
    "ok": true
   },
   {
@@ -2543,7 +2618,7 @@
    "gag": null,
    "actor": "lizard",
    "kind": "swap",
-   "what": "his eyes slide slowly to the lens (10 f in_out) and rest there 1 f before 'YOU' (5193); the head still",
+   "what": "his eyes slide slowly to the lens (`eye.look` 10 f in_out) and rest there 1 f before 'YOU' (5193); the head still",
    "ok": true
   },
   {
@@ -2561,7 +2636,7 @@
    "gag": null,
    "actor": "lizard",
    "kind": "swap",
-   "what": "the head turn lands 1 f before 'WILL' (5207): 4 turn drawings spaced 2-2-3-3-4 f (slowing into the look), then held: no blink, no tongue, breath only",
+   "what": "the head turn lands FRONT 1 f before 'WILL' (5207): `head_yaw` 0.2-0.4-0.6-0.8-1.0 with the 4 turn drawings spaced 2-2-3-3-4 f (slowing); `eye.look` 1 = pupils centred on the lens, both eyes; then held: no blink, no tongue, breath and drift only",
    "ok": true
   }
  ]

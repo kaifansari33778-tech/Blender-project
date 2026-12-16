@@ -353,3 +353,6 @@ The user called our tweened deaths (rig bent from standing or seated to lying) "
 - **No bump on a kill when the lead says no shake,** even if the CONTRACT lists one. Freeze every loop before the strike so only the camera creeps.
 - **Blinks during a travel slide are fine:** the blink-in-a-move check skips kind 'travel'.
 - Reference strips are still not on disk (agents/choreographer/work missing).
+- **Critic v1 (2026-12-16): too still.** The render measured 64.6% still frames against the reference 9-21%. A breath of 2-3 px is invisible on a phone. Now: dy loops 5-8 px at 1080 wide, camera drift >= 1 px a frame, and no stretch over 60 f without an event (a tongue flick, a blink or a group pulse). A life pass in the generator fills the gaps, and the checker lists `holds_over_60f_without_event`. Quiet means eased, not still.
+- **When the Editor and the critic put the vowel on the word frame, use their frame.** Here they put 'hero' at 556, which is the cut, so the chain lands ON the cut and its settle starts there.
+- **A scan moves the head only.** Use a `head_yaw` channel on one body drawing, not swapped whole-body drawings. A look into the lens ends on a FRONT drawing with both eyes, and the beats key `eye.look`, not only the yaw.

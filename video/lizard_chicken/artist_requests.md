@@ -916,11 +916,10 @@ From the Choreographer (2026-12-13), `work/choreo/make_beats_full.py` -> `beats_
 | 21 | crowd | `watch_25` | 1951 (cut) -> cheer_25 at 1955 | the same for 25 |
 | 29 | lizard | `anticip_jaws_wide` | 2810 | the anticipation: jaws widest, head drawn back, 4 f before the strike (2814) |
 | 30 | feather | `none` | 2891 | the falling golden feather's layer goes empty the frame back_pile13 (with it on top) latches |
-| 34 | lizard | `scan_l1`, `scan_l2`, `scan_l3` | 3193, 3197, 3201 | the head yaw steps to scan_left (3205), on fours |
-| 34 | lizard | `scan_r1`, `scan_r2`, `scan_r3` | 3229, 3233, 3237 | the steps back across to scan_right (3241) |
 | 48 | gate | `swinging` | 4561 | half shut, between ajar and shut (4565) |
 | 49 | reflection | `broken` | 4620 | ripples break the reflection on 'SELF'; `gone` latches 4634 on 'WORTH' |
 | 55 | lizard | `turn_1`, `turn_2`, `turn_3`, `turn_4` | 5194, 5196, 5199, 5202 | the head turning to the lens (the eyes already on it), slowing into look_at_lens 5206 |
+| 55 | lizard | `look_at_lens` (revised) | 5206 | a FRONT drawing: both eyes, pupils centred on the lens (critic M3), not a profile with a centred pupil |
 
 Layer channels the beats key (0-1 unless noted; move that layer along its drawn path or about its joint, never an in-between limb, never a fade):
 - 1 goldie `wing` (sign = wings up / down, on twos until 40); splash `ring` saw; lizard `sheets` saw.
@@ -936,3 +935,10 @@ Layer channels the beats key (0-1 unless noted; move that layer along its drawn 
 person(role='you') at r 100-200 shows a dark brownish smudge near the bean's lower corner (opposite the light: seen in 39 at r 200 and in a
 bare test on a grey plane, so it is in the cast, not C's set). It reads as a stain on her sweater. Could the core/AO spot on the bean be
 removed or softened? C will re-render 35-43 with --force after the change.
+
+**Revision 2026-12-16 (critic v1 fixes):**
+- G2 (6): the daisy chain is round his neck ON the cut 556 (`garland.drop` 1 from 556) and settles `garland.swing` 1 -> -0.5 (558) -> 0.15 (560) -> 0 (564). Pearl's beak is just empty above him. No drop in shot 5.
+- G6b (34): the head ALONE scans. The body drawing `scan_centre` never changes. The head layer reads `head_yaw` (0 -> -1 in_out 3193-3205, held, -1 -> 1 in_out 3217-3241); draw the scan_left / scan_right heads as its extremes. The scan_l1..l3 / scan_r1..r3 requests are withdrawn.
+- 55: `eye.look` 0 -> 1 (5182-5192, then held: pupils on the lens) and `head_yaw` stepped 0.2 / 0.4 / 0.6 / 0.8 / 1.0 on 5194 / 5196 / 5199 / 5202 / 5206 (1 = full front).
+- Life: every dy loop (breath, bobs) is now 5-8 px at 1080 wide. Every lizard drawing reads `tail.swing` (-1..1, 150 f) and `tongue` (0 / 1 / 2) for idle flicks. crowd / flock / newflock read `shuffle` (saw 0-1, 90 f: heads bob, a wing fluffs) and, where keyed, `pulse` (0-1-0 over 18 f: one visible head bob / fluff). New idle blinks and flicks: see `life_added` in work/choreo/selfcheck_full.json.
+- Camera: every shot drifts >= 1.05 px a frame, so a 2 s shot pushes to about 1.22-1.26. Frame the plates for the end scale (see the motion_notes camera line per shot).

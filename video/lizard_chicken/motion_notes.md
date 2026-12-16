@@ -556,7 +556,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 ## Batch A - Artist A: shots 1, 2, 3, 8, 10, 12, 13, 19, 20, 21, 28, 29, 30, 53, 54, 55
 
-### Shot 1   frames 0-114   "A lizard pulled a drowning chicken"   camera push the hook's faster push 1.0 -> 1.09989 about [560, 820] (5.26 %/s)
+### Shot 1   frames 0-114   "A lizard pulled a drowning chicken"   camera push the hook's faster push 1.0 -> 1.19789 about [560, 820] (10.42 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -574,7 +574,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard surface_jaws_34FL -> heave_up_34FL (latched), dy, sheets saw; goldie hang_flap_wet reads wing (sign = up/down) -> hang_relief_wet reads swing; splash ring saw; bg water, hyacinth
 
-### Shot 2   frames 115-260   "out of the river while hundreds of chickens"   camera pull 1.12878 -> 1.0 about [540, 900] (5.33 %/s)
+### Shot 2   frames 115-260   "out of the river while hundreds of chickens"   camera pull 1.25513 -> 1.0 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -591,7 +591,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rescue_pose reads dy (step bob), sheets saw; goldie hang_relief_wet reads swing, blink; crowd pecking_200 reads peck saw -> awed_turned (latched), dy; bg water
 
-### Shot 3   frames 261-328   "watched."   camera push 1.0 -> 1.05775 about [520, 760] (5.17 %/s)
+### Shot 3   frames 261-328   "watched."   camera push 1.0 -> 1.11441 about [520, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -608,7 +608,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard profile_eye_side reads eye.slide 0-1 (the pupil slides from forward to sideways), drips saw -> profile_curl (latched), dy; goldie hang_feet_edge swing; crowd dy
 
-### Shot 8   frames 736-867   "sitting on a rock beside them."   camera push R_CAM opens at 1.0 every visit and creeps in 1.0 -> 1.11669 about [540, 960] (5.34 %/s)
+### Shot 8   frames 736-867   "sitting on a rock beside them."   camera push R_CAM opens at 1.0 every visit and creeps in 1.0 -> 1.23118 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -625,7 +625,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_climb_top -> rock_sit_public (latched), dy, tongue (0 in, 1 out, 2 fork), membrane 0-1; flock dy; rock back_pile0; bg water, reeds
 
-### Shot 10   frames 920-1032   "us, they said."   camera pull 1.09524 -> 1.0 about [540, 720] (5.1 %/s)
+### Shot 10   frames 920-1032   "us, they said."   camera pull 1.18869 -> 1.0 about [540, 720] (10.11 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -645,7 +645,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_close_public -> private_tongue_out -> ADD private_tongue_fork -> ADD private_tongue_flick (latched, alternating) -> public_snap, dy; dot corner_asleep -> one_eye_open -> corner_asleep, dy; bg stars
 
-### Shot 12   frames 1142-1238   "missing."   camera push R_CAM creeps in from 1.0 1.0 -> 1.08552 about [540, 960] (5.34 %/s)
+### Shot 12   frames 1142-1238   "missing."   camera push R_CAM creeps in from 1.0 1.0 -> 1.16942 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -661,7 +661,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** rock back_pile1 reads feather.rock (-1..1, the one feather's rock about its quill); lizard rock_bask_eyes_shut dy, tongue; flock dy; bg water, reeds
 
-### Shot 13   frames 1239-1327   "Every night, the lizard"   camera push R_CAM creeps in from 1.0 1.0 -> 1.07839 about [540, 960] (5.34 %/s)
+### Shot 13   frames 1239-1327   "Every night, the lizard"   camera push R_CAM creeps in from 1.0 1.0 -> 1.1553 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -678,7 +678,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_private reads tongue -> rock_lower_far (latched), dy; flock dy; rock back_pile1; bg water, reeds
 
-### Shot 19   frames 1776-1870   "another wet chicken."   camera pull 1.08349 -> 1.0 about [540, 900] (5.33 %/s)
+### Shot 19   frames 1776-1870   "another wet chicken."   camera pull 1.1654 -> 1.0 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -695,7 +695,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rescue_pose (identical to 2: dy step bob, sheets saw); rusty hang_wet_furious reads swing, drip saw; crowd ADD watch_120 -> cheer_120 (latched), dy; bg water
 
-### Shot 20   frames 1871-1950   "Another rescue."   camera push 1.0 -> 1.07016 about [540, 900] (5.33 %/s)
+### Shot 20   frames 1871-1950   "Another rescue."   camera push 1.0 -> 1.139 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -712,7 +712,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rescue_pose (identical); blackhen hang_wet_dazed reads swing; crowd ADD watch_80 -> cheer_80 (latched), dy; bg water
 
-### Shot 21   frames 1951-2075   "Another reason to trust him."   camera pull 1.11013 -> 1.0 about [540, 900] (5.33 %/s)
+### Shot 21   frames 1951-2075   "Another reason to trust him."   camera pull 1.21818 -> 1.0 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -730,7 +730,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rescue_pose (identical) reads lift px (-6 = 6 px up on the hoist) and wobble px; speckled hang_wet swing; crowd ADD watch_25 -> cheer_25 -> hoist_four_wobble (latched), dy, wobble sign; bg water
 
-### Shot 28   frames 2693-2797   "The lizard didn't answer."   QUIET   camera push 1.0 -> 1.08621 about [520, 660] (4.97 %/s)
+### Shot 28   frames 2693-2797   "The lizard didn't answer."   QUIET   camera push 1.0 -> 1.17079 about [520, 660] (9.85 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -745,7 +745,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_close_public -> private_still (latched), dy; bg stars
 
-### Shot 29   frames 2798-2860   "He ate the last"   QUIET   camera push 'locked' for the kill: the slowest creep 1.0 -> 1.05478 about [540, 860] (5.3 %/s)
+### Shot 29   frames 2798-2860   "He ate the last"   QUIET   camera push 'locked' for the kill: the slowest creep 1.0 -> 1.10852 about [540, 860] (10.5 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -765,7 +765,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard loom_jaws_open -> ADD anticip_jaws_wide -> strike_clamp (latched, no settle); goldie rock_look_up -> in_jaws; burst none -> feathers_blood (blood whole on the strike frame) reads burst.t 0-1 for the feathers' drawn outward paths; bg stars
 
-### Shot 30   frames 2861-2942   "chicken."   camera pull 1.07206 -> 1.0 about [540, 1000] (5.34 %/s)
+### Shot 30   frames 2861-2942   "chicken."   camera pull 1.14276 -> 1.0 about [540, 1000] (10.57 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -783,7 +783,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** feather golden_fall reads fall 0-1 + sway -1..1 (its drawn path, keyed every frame) -> ADD none; rock back_pile12_close -> back_pile13 (latched); lizard chin_edge dy; bg water
 
-### Shot 53   frames 4935-5046   "The chickens never looked at who was"   QUIET   camera push 1.0 -> 1.09572 about [540, 760] (5.17 %/s)
+### Shot 53   frames 4935-5046   "The chickens never looked at who was"   QUIET   camera push 1.0 -> 1.18963 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -799,7 +799,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_public_front -> rock_sit_public_chin_high (latched), dy; newflock front_facing_river dy; bg water, reeds
 
-### Shot 54   frames 5047-5166   "sitting on the rock."   QUIET   camera special the payoff push: +0.08 in_out 5047-5136 (still 30 f before the cut) on top of a linear creep 1.0 -> 1.180408 about [540, 700] (None %/s)
+### Shot 54   frames 5047-5166   "sitting on the rock."   QUIET   camera special the payoff push: +0.08 in_out 5047-5136 (still 30 f before the cut) on top of a linear creep 1.0 -> 1.278921 about [540, 700] (None %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -809,35 +809,35 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 | frame | who | what |
 |---|---|---|
-| 5081 | camera + light | QUIET. The payoff push 1.00 -> about 1.18 (an in_out +0.08 that settles at 5136, 30 f before the cut, on a linear creep that never stops); 'ROCK' (S 5084, Editor 5081): `glint` latched 5081, `glint_glow` 5081-5095 |
+| 5081 | camera + light | QUIET. The payoff push 1.00 -> about 1.279 (an in_out +0.08 that settles at 5136, 30 f before the cut, on a linear creep that never stops); 'ROCK' (S 5084, Editor 5081): `glint` latched 5081, `glint_glow` 5081-5095 |
 
 **Swap frames (B first on screen):** none
 
 **Reads:** lizard rock_sit_public_look_down dy; newflock heads_bottom_edge dy; newrock front_newpile3; st['light']['glint'], ['glint_glow']; camera keyed every frame; bg water, reeds
 
-### Shot 55   frames 5167-5254   "Now you will."   QUIET   camera push 'locked' for the look: the slowest creep toward his eyes 1.0 -> 1.07502 about [540, 760] (5.17 %/s)
+### Shot 55   frames 5167-5254   "Now you will."   QUIET   camera push the slow creep toward his eyes 1.0 -> 1.14863 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
-| lizard | `close_34FL_look_flock` | close three-quarter, looking at the flock off left; `pupil` 0-1 = the eyes slide to the lens |
+| lizard | `close_34FL_look_flock` | close three-quarter, looking at the flock off left; `eye.look` 0-1 = the eyes slide from the flock to the lens |
 | lizard | `eyes_to_lens` | the head still, the eyes on the lens |
 | lizard | `turn_1` **ADD** | ADD: the head turning to the lens, drawing 1 of 4 (the eyes stay on the lens) |
 | lizard | `turn_2` **ADD** | ADD: the head turning to the lens, drawing 2 of 4 (the eyes stay on the lens) |
 | lizard | `turn_3` **ADD** | ADD: the head turning to the lens, drawing 3 of 4 (the eyes stay on the lens) |
 | lizard | `turn_4` **ADD** | ADD: the head turning to the lens, drawing 4 of 4 (the eyes stay on the lens) |
-| lizard | `look_at_lens` | looking straight at us, the public smile not quite forming |
+| lizard | `look_at_lens` | FRONT: both eyes, pupils centred ON the lens (looking into the camera), the public smile not quite forming |
 
 | frame | who | what |
 |---|---|---|
-| 5192 | lizard | QUIET. 'YOU' (S 5193: y 5189-5192; Editor 5183 = the word start): `pupil` 5182-5192, eyes_to_lens latched 5192; 'WILL' (S 5207): turn_1 5194, turn_2 5196, turn_3 5199, turn_4 5202, look_at_lens 5206; held 49 f to the card: breath 2 px and the camera creep only |
+| 5192 | lizard | QUIET. 'YOU' (S 5193): `eye.look` 5182-5192, eyes_to_lens latched 5192; 'WILL' (S 5207): turn_1 5194, turn_2 5196, turn_3 5199, turn_4 5202, look_at_lens 5206 with `head_yaw` stepped 0.2/0.4/0.6/0.8/1.0 on the same frames and `eye.look` 1 held: a FRONT drawing, both eyes, pupils on the lens (critic M3); held 49 f to the card: breath and the camera creep only |
 
 **Swap frames (B first on screen):** 5192 lizard: close_34FL_look_flock -> eyes_to_lens; 5194 lizard: eyes_to_lens -> turn_1 (stage); 5196 lizard: turn_1 -> turn_2 (stage); 5199 lizard: turn_2 -> turn_3 (stage); 5202 lizard: turn_3 -> turn_4 (stage); 5206 lizard: turn_4 -> look_at_lens
 
-**Reads:** lizard close_34FL_look_flock reads pupil 0-1 -> eyes_to_lens -> ADD turn_1..turn_4 -> look_at_lens (latched), dy
+**Reads:** lizard close_34FL_look_flock reads eye.look 0-1 (pupils from the flock to the lens) -> eyes_to_lens -> ADD turn_1..turn_4 -> look_at_lens (latched; FRONT, both eyes, pupils centred on the lens); head_yaw 0-1 (1 = full front) and eye.look 1 held to the card; dy
 
 ## Batch B - Artist B: shots 4, 5, 6, 7, 9, 11, 14, 15, 16, 17, 18, 22, 23, 24, 25, 26, 27, 31, 32
 
-### Shot 4   frames 329-466   "He set it down safely in front of them,"   camera push 1.0 -> 1.11988 about [500, 820] (5.25 %/s)
+### Shot 4   frames 329-466   "He set it down safely in front of them,"   camera push 1.0 -> 1.2375 about [500, 820] (10.4 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -858,7 +858,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard setdown_hold_34FR_high -> setdown_jaws_open -> tongue_flick_feather -> ADD tongue_fork_in -> ADD setdown_lip_clean (latched, on twos), dy; goldie hang_relief_wet swing -> stand_fluff_adore reads drops 0-1, dy, blink; crowd dy; bg water, reeds
 
-### Shot 5   frames 467-555   "and the chickens called him their"   camera pull 1.07714 -> 1.0 about [540, 820] (5.26 %/s)
+### Shot 5   frames 467-555   "and the chickens called him their"   camera pull 1.15283 -> 1.0 about [540, 820] (10.42 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -876,24 +876,24 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard lifted_start -> crowd_surf (latched), dy; crowd rush_in reads rush saw -> hoist (latched), dy; pearl cheer dy, blink; bg water, reeds
 
-### Shot 6   frames 556-641   "hero."   camera push 1.0 -> 1.0733 about [540, 760] (5.17 %/s)
+### Shot 6   frames 556-641   "hero."   camera push 1.0 -> 1.14521 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
-| lizard | `rock_crowned` | on top of the rock; `garland.drop` 0 = the daisy chain in Pearl's beak above his head, 1 = round his neck; `garland.swing` = its settle |
+| lizard | `rock_crowned` | on top of the rock; `garland.drop` 1 = the daisy chain round his neck (it lands ON the cut); `garland.swing` = its settle (-1..1) |
 | lizard | `rock_crowned_bliss` | chin lifted, eyes shut in bliss, the chain on |
-| pearl | `scratch_O` | scratching the final O, the chain in her beak while `garland.drop` is 0 (then empty-beaked); `scratch` saw = her foot |
+| pearl | `scratch_O` | beak just open above his head (she has just dropped the chain), then scratching the final O; `scratch` saw = her foot |
 | rock | `front_letters_fresh` | the rock's front: HERO fresh in the mud, daisies on top |
 
 | frame | who | what |
 |---|---|---|
-| 556 | lizard + pearl | G2 'HE-ro' (S 570: the h hisses 557-569; Editor and the lead 556 = the word start): `garland.drop` t^2 0 -> 1 556-569 (from the cut), lands 569; `garland.swing` 0 -> 1 -> -0.4 -> 0 569-578; rock_crowned_bliss latched 600 (1.04); Pearl scratches from 571, blink 583 |
+| 556 | lizard + pearl | G2 'HE-ro' (vowel 556 by the Editor and the critic): the chain is ON his neck from the cut 556 (`garland.drop` 1) and settles `garland.swing` 1 -> -0.5 (558) -> 0.15 (560) -> 0 (564); Pearl's beak just empty above him; rock_crowned_bliss latched 600 (1.04); Pearl scratches from 566, blink 578 |
 
 **Swap frames (B first on screen):** 600 lizard: rock_crowned -> rock_crowned_bliss [blend 1.04 -> 1 by 606]
 
-**Reads:** lizard rock_crowned reads garland.drop 0-1 (the chain's drawn fall from Pearl's beak to his neck) and garland.swing (-1..1, the settle) -> rock_crowned_bliss (latched), dy; pearl scratch_O holds the chain in her beak while garland.drop == 0, reads scratch saw, blink; rock static; bg dust
+**Reads:** lizard rock_crowned reads garland.drop (1 = round his neck) and garland.swing (-1..1, the landing settle) -> rock_crowned_bliss (latched), dy; pearl scratch_O (beak empty) reads scratch saw, blink; rock static; bg dust
 
-### Shot 7   frames 642-735   "That night, they saw the lizard"   camera pull 1.08006 -> 1.0 about [500, 760] (5.16 %/s)
+### Shot 7   frames 642-735   "That night, they saw the lizard"   camera pull 1.1586 -> 1.0 about [500, 760] (10.23 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -909,7 +909,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** flock log_row_settle -> log_row_look_left (latched), dy; goldie roost_34FL dy, blink; bg stars
 
-### Shot 9   frames 868-919   "He's watching over"   camera push 1.0 -> 1.04301 about [520, 700] (5.06 %/s)
+### Shot 9   frames 868-919   "He's watching over"   camera push 1.0 -> 1.08522 about [520, 700] (10.03 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -925,7 +925,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** pearl roost_ots_lean reads lids 0-1, dy; dot dy; lizard rock_sit_public_far dy; bg stars
 
-### Shot 11   frames 1033-1141   "By morning, one chicken was"   camera push 1.0 -> 1.09297 about [500, 760] (5.16 %/s)
+### Shot 11   frames 1033-1141   "By morning, one chicken was"   camera push 1.0 -> 1.18418 about [500, 760] (10.23 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -941,7 +941,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** dot wake_34F_high reads pupil 0-1 -> turn_to_gap (latched), dy, blink; flock stretch; bg mist
 
-### Shot 14   frames 1328-1390   "took one,"   camera push 1.0 -> 1.05507 about [540, 900] (5.33 %/s)
+### Shot 14   frames 1328-1390   "took one,"   camera push 1.0 -> 1.10909 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -958,7 +958,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** hen speckled_asleep (dy) -> gone, which reads feather.fall 0-1 + feather.turn -1..1 (the feather's drawn path); snout snout_profile_edge reads enter 0-1 -> gone; bg stars
 
-### Shot 15   frames 1391-1492   "and no one blamed him."   camera push 1.0 -> 1.0897 about [540, 900] (5.33 %/s)
+### Shot 15   frames 1391-1492   "and no one blamed him."   camera push 1.0 -> 1.17771 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -978,7 +978,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** flock edge_search_150 reads peck saw -> glare_frog (latched), dy; frog pad_sit reads throat saw -> eyes_round -> sink (latched) reads sink 0-1; lizard rock_bask_eyes_shut_far -> bask_tail_sweep, dy; bg water, reeds
 
-### Shot 16   frames 1493-1578   "Whenever the chickens started asking"   camera pull 1.07327 -> 1.0 about [520, 760] (5.17 %/s)
+### Shot 16   frames 1493-1578   "Whenever the chickens started asking"   camera pull 1.14515 -> 1.0 about [520, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -994,7 +994,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** dot stand_34FR reads pupil 0-1 -> turn_to_rock (latched), dy, blink; flock peck saw; bg clouds
 
-### Shot 17   frames 1579-1672   "where their friends had gone,"   camera push 1.0 -> 1.07486 about [540, 600] (4.83 %/s)
+### Shot 17   frames 1579-1672   "where their friends had gone,"   camera push 1.0 -> 1.1483 about [540, 600] (9.57 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1012,7 +1012,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** flock yard_120_gaps_high reads peck -> yard_turning (latched), dy; dot high_turned dy, blink; lizard edge_head_eyes_shut -> eye_open_slit (latched), dy; bg clouds
 
-### Shot 18   frames 1673-1775   "the lizard came back from the river with"   camera push 1.0 -> 1.0821 about [540, 600] (4.83 %/s)
+### Shot 18   frames 1673-1775   "the lizard came back from the river with"   camera push 1.0 -> 1.16265 about [540, 600] (9.57 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1028,7 +1028,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** flock ots_four_to_rock -> whip_to_river (latched), dy; splash reeds_burst reads burst 0-1; bg water, reeds
 
-### Shot 22   frames 2076-2174   "He did this, night after"   QUIET   camera push R_CAM creeps in from 1.0 1.0 -> 1.0873 about [540, 960] (5.34 %/s)
+### Shot 22   frames 2076-2174   "He did this, night after"   QUIET   camera push R_CAM creeps in from 1.0 1.0 -> 1.17295 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1042,13 +1042,13 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 | frame | who | what |
 |---|---|---|
-| 2135 | night + rock + flock | QUIET. 'NIGHT' (S 2136): n2 + back_pile7 + log_row_12 latched on ONE frame 2135; no tongue flicks in the montage (played cold) |
+| 2135 | night + rock + flock | QUIET. 'NIGHT' (S 2136): n2 + back_pile7 + log_row_12 latched on ONE frame 2135 |
 
 **Swap frames (B first on screen):** 2135 flock: log_row_handful -> log_row_12; 2135 night: n1 -> n2; 2135 rock: back_pile6 -> back_pile7
 
 **Reads:** night n1 -> n2 (latched light state); rock back_pile6 -> back_pile7; flock log_row_handful -> log_row_12 (dy); lizard rock_sit_public dy; bg water, reeds
 
-### Shot 23   frames 2175-2265   "night, until only"   QUIET   camera push R_CAM creeps in from 1.0 1.0 -> 1.08017 about [540, 960] (5.34 %/s)
+### Shot 23   frames 2175-2265   "night, until only"   QUIET   camera push R_CAM creeps in from 1.0 1.0 -> 1.15883 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1068,7 +1068,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** night n3 -> n4; rock back_pile9 -> back_pile11; flock log_row_4 -> log_row_2 (dy); lizard rock_sit_public dy; bg water, reeds
 
-### Shot 24   frames 2266-2398   "one chicken was left."   camera push 1.0 -> 1.11142 about [400, 760] (5.06 %/s)
+### Shot 24   frames 2266-2398   "one chicken was left."   camera push 1.0 -> 1.22074 about [400, 760] (10.03 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1084,7 +1084,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** goldie roost_alone_34FR reads pupil 0-1 -> turn_along_log (latched), dy, blink; lizard rock_sit_public_far dy; bg stars, water
 
-### Shot 25   frames 2399-2530   "The last chicken looked up and asked,"   QUIET   camera pull 1.11135 -> 1.0 about [520, 720] (5.1 %/s)
+### Shot 25   frames 2399-2530   "The last chicken looked up and asked,"   QUIET   camera pull 1.22061 -> 1.0 about [520, 720] (10.1 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1099,7 +1099,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** goldie roost_34FL_low reads pupil 0-1 -> look_up_rock (latched), dy, blink; bg stars, moon haze
 
-### Shot 26   frames 2531-2597   "do you know where my friends"   QUIET   camera push 1.0 -> 1.05569 about [540, 700] (5.06 %/s)
+### Shot 26   frames 2531-2597   "do you know where my friends"   QUIET   camera push 1.0 -> 1.11033 about [540, 700] (10.03 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1114,7 +1114,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** goldie ots_ask reads mouth (mid / open / shut: a small beak opening), dy, blink; lizard rock_look_down_public dy; bg stars
 
-### Shot 27   frames 2598-2692   "went?"   QUIET   camera push 'locked' for the silence: the slowest creep 1.0 -> 1.08106 about [540, 760] (5.17 %/s)
+### Shot 27   frames 2598-2692   "went?"   QUIET   camera push 'locked' for the silence: the slowest creep 1.0 -> 1.16059 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1129,7 +1129,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** goldie close_34FR_up reads mouth -> tilt_wait (latched), dy, blink; bg stars
 
-### Shot 31   frames 2943-3025   "Then he crawled off through"   camera pull 1.07153 -> 1.0 about [540, 800] (5.23 %/s)
+### Shot 31   frames 2943-3025   "Then he crawled off through"   camera pull 1.14172 -> 1.0 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1144,7 +1144,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard crawl_stride_a reads adv 0-1 (slide toward the lens), dy, fern 0-1 -> crawl_stride_b (latched); bg ferns
 
-### Shot 32   frames 3026-3099   "the forest and"   camera push 1.0 -> 1.06136 about [600, 700] (5.04 %/s)
+### Shot 32   frames 3026-3099   "the forest and"   camera push 1.0 -> 1.12156 about [600, 700] (9.99 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1160,7 +1160,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 ## Batch C - Artist C: shots 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52
 
-### Shot 33   frames 3100-3174   "waited for the next"   camera pull 1.06455 -> 1.0 about [540, 800] (5.23 %/s)
+### Shot 33   frames 3100-3174   "waited for the next"   camera pull 1.12789 -> 1.0 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1177,30 +1177,22 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_public_front dy, tongue; newhen peck (peck saw) -> admire_fluff (latched), dy, blink; newflock peck saw; bg water, reeds
 
-### Shot 34   frames 3175-3290   "drowning chicken."   camera push 'locked': the slowest creep, the scan is the move 1.0 -> 1.10032 about [540, 800] (5.23 %/s)
+### Shot 34   frames 3175-3290   "drowning chicken."   camera push 'locked': the slow creep, the scan is the move 1.0 -> 1.19875 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
-| lizard | `scan_centre` | looking out over the river like a lifeguard |
-| lizard | `scan_l1` **ADD** | ADD: the scan left, drawing 1 of 4 |
-| lizard | `scan_l2` **ADD** | ADD: the scan left, drawing 2 of 4 |
-| lizard | `scan_l3` **ADD** | ADD: the scan left, drawing 3 of 4 |
-| lizard | `scan_left` | the head turned left across the water (4 of 4) |
-| lizard | `scan_r1` **ADD** | ADD: the scan right, drawing 1 of 4 (r1 passes the centre) |
-| lizard | `scan_r2` **ADD** | ADD: the scan right, drawing 2 of 4 (r1 passes the centre) |
-| lizard | `scan_r3` **ADD** | ADD: the scan right, drawing 3 of 4 (r1 passes the centre) |
-| lizard | `scan_right` | the head turned right (4 of 4) |
+| lizard | `scan_centre` | looking out over the river like a lifeguard; the BODY stays put; `head_yaw` -1 = the head turned left across the water (the scan_left head), +1 = right (the scan_right head), 0 = centre |
 | newhen | `ots_look_up` | lower left, looking up at him |
 
 | frame | who | what |
 |---|---|---|
-| 3193 | lizard | COLD. G6b: scan_l1 3193, scan_l2 3197, scan_l3 3201, scan_left 3205 ('CHICK-en' S 3206; 'DROWN-ing' S 3180 is 5 f after the cut); hold 20 f; scan_r1 3229, r2 3233, r3 3237, scan_right 3241; hold 50 f to the cut |
+| 3193 | lizard | COLD. G6b, head only (critic): `head_yaw` 0 -> -1 3193-3205 ('CHICK-en' S 3206), hold 12 f, -1 -> 1 3217-3241, hold 50 f to the cut. The body drawing never changes |
 
-**Swap frames (B first on screen):** 3193 lizard: scan_centre -> scan_l1 (stage); 3197 lizard: scan_l1 -> scan_l2 (stage); 3201 lizard: scan_l2 -> scan_l3 (stage); 3205 lizard: scan_l3 -> scan_left; 3229 lizard: scan_left -> scan_r1 (stage); 3233 lizard: scan_r1 -> scan_r2 (stage); 3237 lizard: scan_r2 -> scan_r3 (stage); 3241 lizard: scan_r3 -> scan_right
+**Swap frames (B first on screen):** none
 
-**Reads:** lizard scan_centre -> ADD scan_l1..l3 -> scan_left -> ADD scan_r1..r3 -> scan_right (latched, on fours), dy; newhen ots_look_up dy, blink; bg water, reeds
+**Reads:** lizard scan_centre: the BODY fixed, the head layer reads head_yaw -1..1 (draw the scan_left / scan_right heads as the extremes; rotate / swap the head layer only), dy; newhen ots_look_up dy, blink; bg water, reeds
 
-### Shot 35   frames 3291-3421   "Psychologists have a name for this."   QUIET   camera push 1.0 -> 1.1121 about [540, 760] (5.17 %/s)
+### Shot 35   frames 3291-3421   "Psychologists have a name for this."   QUIET   camera push 1.0 -> 1.22209 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1215,7 +1207,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** protector wall_sit_34FL dy, blink; you stand_look_up_34BR dy, blink; st['light']['lamp'] (0/1 state), ['lamp_glow'] 0-1; bg leaves
 
-### Shot 36   frames 3422-3541   "Betrayal blindness."   QUIET   camera pull 1.10381 -> 1.0 about [540, 800] (5.23 %/s)
+### Shot 36   frames 3422-3541   "Betrayal blindness."   QUIET   camera pull 1.20566 -> 1.0 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1232,7 +1224,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** protector wall_sit_34FR dy, blink; you stand_look_up_34FL -> lean_eyes_closed (latched), dy, blink; shadow lizard_shadow_wall STILL; tag via shotutil.tag; bg leaves
 
-### Shot 37   frames 3542-3609   "When we depend on someone"   QUIET   camera push 1.0 -> 1.05778 about [540, 760] (5.17 %/s)
+### Shot 37   frames 3542-3609   "When we depend on someone"   QUIET   camera push 1.0 -> 1.11446 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1247,7 +1239,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** protector walk_34FL and you walk_hold_sleeve_34FL read walk 0-1 (slide along the pavement) + dy bob, blink; tag; bg rain, puddles
 
-### Shot 38   frames 3610-3688   "to keep us safe,"   QUIET   camera pull 1.06726 -> 1.0 about [540, 760] (5.17 %/s)
+### Shot 38   frames 3610-3688   "to keep us safe,"   QUIET   camera pull 1.13326 -> 1.0 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1263,7 +1255,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** protector umbrella_hold dy, blink; you under_umbrella -> tuck_smile (latched), dy, blink; tag carried; bg rain, drops
 
-### Shot 39   frames 3689-3784   "we often can't see that they're"   QUIET   camera push 1.0 -> 1.07945 about [520, 680] (5.02 %/s)
+### Shot 39   frames 3689-3784   "we often can't see that they're"   QUIET   camera push 1.0 -> 1.15741 about [520, 680] (9.94 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1279,7 +1271,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** you umbrella_close_34FR dy, blink; shadow none -> tail_on_wall (latched) reads tail.x 0-1; tag carried; bg rain, wall
 
-### Shot 40   frames 3785-3876   "the one hurting us."   QUIET   camera push 1.0 -> 1.08082 about [540, 900] (5.33 %/s)
+### Shot 40   frames 3785-3876   "the one hurting us."   QUIET   camera push 1.0 -> 1.16012 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1296,7 +1288,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** protector, you umbrella_high_view dy; shadow lizard_shadow_ground -> lizard_shadow_lower (latched); tag fades from 3849; bg rain, puddles
 
-### Shot 41   frames 3877-3959   "It happens in homes,"   QUIET   camera push 1.0 -> 1.07071 about [540, 760] (5.17 %/s)
+### Shot 41   frames 3877-3959   "It happens in homes,"   QUIET   camera push 1.0 -> 1.14009 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1312,7 +1304,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** you window_34FL dy, blink; shadow none -> lizard_shadow_curtain (latched); st['light']['lamp'], ['lamp_glow']; tag; bg curtain, street
 
-### Shot 42   frames 3960-4028   "in offices,"   QUIET   camera pull 1.05864 -> 1.0 about [540, 760] (5.17 %/s)
+### Shot 42   frames 3960-4028   "in offices,"   QUIET   camera pull 1.11617 -> 1.0 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1327,7 +1319,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** you desk_look_up_34FR dy, blink; shadow lizard_shadow_frosted static; tag carried; bg lanyard, light
 
-### Shot 43   frames 4029-4145   "even in whole countries."   QUIET   camera push 1.0 -> 1.10003 about [540, 760] (5.17 %/s)
+### Shot 43   frames 4029-4145   "even in whole countries."   QUIET   camera push 1.0 -> 1.19817 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1343,7 +1335,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** crowd steps_look_up dy; shadow none -> lizard_shadow_building (latched); st['light']['flood'], ['flood_glow']; bg sky, birds
 
-### Shot 44   frames 4146-4249   "They don't need to fight you."   QUIET   camera push 1.0 -> 1.08878 about [560, 760] (5.17 %/s)
+### Shot 44   frames 4146-4249   "They don't need to fight you."   QUIET   camera push 1.0 -> 1.17589 about [560, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1358,7 +1350,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_lie_public_34FR reads membrane 0-1 (the pale lid sliding across the eye from the front corner), dy; newflock peck saw; bg water, reeds
 
-### Shot 45   frames 4250-4355   "They only need you to believe they're"   QUIET   camera pull 1.0916 -> 1.0 about [540, 800] (5.23 %/s)
+### Shot 45   frames 4250-4355   "They only need you to believe they're"   QUIET   camera pull 1.18147 -> 1.0 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1374,7 +1366,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_lie_top_view dy; newflock ring_roost -> ring_roost_tuck (latched), dy; bg water, reeds
 
-### Shot 46   frames 4356-4440   "protecting you."   QUIET   camera push 1.0 -> 1.07088 about [540, 700] (5.06 %/s)
+### Shot 46   frames 4356-4440   "protecting you."   QUIET   camera push 1.0 -> 1.14041 about [540, 700] (10.03 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1389,7 +1381,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_public_low dy; newflock asleep_heap dy; bg moon, stars
 
-### Shot 47   frames 4441-4545   "Then they take your safety,"   QUIET   camera push NR_CAM creeps in from 1.0 1.0 -> 1.09264 about [540, 960] (5.34 %/s)
+### Shot 47   frames 4441-4545   "Then they take your safety,"   QUIET   camera push NR_CAM creeps in from 1.0 1.0 -> 1.18354 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1406,7 +1398,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_public dy; newflock behind_asleep dy; newrock back_newpile0 reads feather.fall 0-1 + feather.sway -> back_newpile1 (latched); tag; bg water, reeds
 
-### Shot 48   frames 4546-4603   "your freedom,"   QUIET   camera push 1.0 -> 1.04915 about [540, 760] (5.17 %/s)
+### Shot 48   frames 4546-4603   "your freedom,"   QUIET   camera push 1.0 -> 1.09738 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1423,7 +1415,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** gate ajar -> ADD swinging -> shut (latched); newhen gate_peek dy, blink; tag carried; bg bamboo
 
-### Shot 49   frames 4604-4698   "your self-worth, and"   QUIET   camera pull 1.08349 -> 1.0 about [540, 900] (5.33 %/s)
+### Shot 49   frames 4604-4698   "your self-worth, and"   QUIET   camera pull 1.1654 -> 1.0 about [540, 900] (10.56 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1440,7 +1432,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** newhen2 drink_profile reads drink, blink; reflection clear -> ADD broken -> gone (latched, never faded); tag carried; bg water
 
-### Shot 50   frames 4699-4793   "nobody looks at them."   QUIET   camera push NR_CAM creeps in from 1.0 1.0 -> 1.08373 about [540, 960] (5.34 %/s)
+### Shot 50   frames 4699-4793   "nobody looks at them."   QUIET   camera push NR_CAM creeps in from 1.0 1.0 -> 1.16589 about [540, 960] (10.59 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1457,7 +1449,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** lizard rock_sit_public_eyes_half -> eye_slide_flock (latched) reads pupil 0-1, dy; newflock log_facing_river dy; newrock back_newpile2; bg water, reeds
 
-### Shot 51   frames 4794-4846   "We even run to"   QUIET   camera push 1.0 -> 1.04536 about [540, 800] (5.23 %/s)
+### Shot 51   frames 4794-4846   "We even run to"   QUIET   camera push 1.0 -> 1.08987 about [540, 800] (10.37 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1473,7 +1465,7 @@ From `work/choreo/make_beats_full.py` (+ `check_full.py`), which writes `beats_f
 
 **Reads:** newhen startle -> run_right (latched) reads run 0-1, dy; splash fish_jump reads jump 0-1 (the arc), rings saw; bg water, reeds
 
-### Shot 52   frames 4847-4934   "them for help."   QUIET   camera pull 1.07502 -> 1.0 about [540, 760] (5.17 %/s)
+### Shot 52   frames 4847-4934   "them for help."   QUIET   camera pull 1.14863 -> 1.0 about [540, 760] (10.25 %/s)
 
 | actor | drawing | what |
 |---|---|---|
@@ -1504,26 +1496,22 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 - shot 21: crowd `watch_25`
 - shot 29: lizard `anticip_jaws_wide`
 - shot 30: feather `none`
-- shot 34: lizard `scan_r1`
-- shot 34: lizard `scan_l1`
-- shot 34: lizard `scan_r2`
-- shot 34: lizard `scan_l3`
-- shot 34: lizard `scan_l2`
-- shot 34: lizard `scan_r3`
 - shot 48: gate `swinging`
 - shot 49: reflection `broken`
-- shot 55: lizard `turn_2`
-- shot 55: lizard `turn_3`
 - shot 55: lizard `turn_1`
 - shot 55: lizard `turn_4`
+- shot 55: lizard `turn_3`
+- shot 55: lizard `turn_2`
 
 ## Changes from the Director's plan
 
 - Every beat moved from the Director's word-start frames to 1 f before the stressed vowel read on the voice. Vowels later than the frames the plan or the lead gave: 'pulled' 42 (37), 'HUN-dreds' 203 (191), 'safely' 381 (368), 'called' 519 (513), 'HE-ro' 570 (556), 'saw' 705 (699), 'said' 969 (962), 'BLAMED' 1426 (1418), 'friends' 1614 (1605), 'un-TIL' 2242 (2232), 'crawled' 2988 (2980), 'HURT-ing' 3815 (3803), 'HOMES' 3919 (3907), 'COUN-tries' 4077 (4067), 'LOOKED' 5001 (4994), 'YOU' 5193 (5183), 'WILL' 5207 (5199).
 - G1: the eye slide in 3 starts ON the cut 261 (the lead's frame) as a pupil slide (`eye.slide` 0 -> 1, 5 f) and lands 266, 1 f before 'WATCHED' (267).
-- G2: the daisy chain falls from the cut 556 (t^2) and lands 569, 1 f before the vowel of 'HE-ro' (570; 556-569 is the h).
+- G2 (critic v1): the daisy chain is round his neck ON the cut 556 (the Editor's and the critic's vowel of 'HE-ro') and settles in 8 f; the giver Pearl is in frame, beak just empty.
 - G5: the rescue pose is complete at each cut (1776, 1871, 1951: the copy); the beat the lead asked for 0-3 f before the three vowels of 'a-NOTH-er' is the crowd's cheer erupting (ADD watch_120/80/25 -> cheer_120/80/25) at 1780, 1874, 1955.
-- G6b: the scan left on fours from 3193 (the lead's 'about 3191') landing 3205, 1 f before 'CHICK-en' (3206); the scan right 3229-3241.
+- G6b (critic v1): the head alone scans (`head_yaw` 0 -> -1 in_out 3193-3205, 1 f before 'CHICK-en' 3206; -1 -> 1 3217-3241); the body drawing never changes.
+- 55 (critic v1): look_at_lens is a FRONT drawing, both eyes; `eye.look` 1 (pupils on the lens) from 5192 and `head_yaw` 0.2-1.0 stepped with the turn drawings.
+- Life pass (critic v1): dy loops 5-8 px, camera >= 1.05 px a frame, tail sway on every lizard drawing, group shuffle, and an idle flick / blink / pulse in every stretch over 60 f (29 excepted: the frozen kill).
 - 29: NO 1 f bump on the strike (the lead: no shake); the feather burst and the blood are latched on 2814 with the strike.
 - 44: the slow blink is the nictitating-membrane sweep (`membrane` channel), not a 3 f blink; the lizard has no 3 f blinks anywhere. A second sweep in 8 (the first night).
 - R_CAM (8, 12, 13, 22, 23), NR_CAM (47, 50) and the Director's locked shots (14, 27, 29, 34, 55) creep in from 1.0 at >= 0.5 px a frame (the lead's drift rule).
@@ -1535,7 +1523,7 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 |---|---|---|---|---|---|---|---|
 | 2 | G1 | crowd | hundreds | 202 | 203 | - | 1 |
 | 3 | G1 | lizard | watched. | 266 | 267 | - | 1 |
-| 6 | G2 | lizard | hero. | 569 | 570 | 556 | 1 / -13 |
+| 6 | G2 | lizard | hero. | 556 | 556 | 556 | 0 / 0 |
 | 10 | G3 | lizard | said. | 968 | 969 | - | 1 |
 | 10 | G3 | lizard |  | 1000 | - | - | (no word: free) |
 | 15 | G4b | flock | blamed | 1425 | 1426 | 1418 | 1 / -7 |
@@ -1556,7 +1544,7 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 | 20 | safely | 367 | 381 | - | SAFE-ly: s 369-380, ei 381 (the Director's 368 = word start + 1) |
 | 24 | them, | 428 | 432 | - | THEM: hedge: th 428-431, e 432 (weak, unstressed line end) |
 | 28 | called | 512 | 519 | - | CALLED: k closure 512-515, burst 516-517, a 519 |
-| 31 | hero. | 556 | 570 | 556 | HE-ro: 'their' to 556, h 557-569 (13 f of breathy hiss), e 570 (Editor 556 = the word start) |
+| 31 | hero. | 556 | 556 | 556 | HE-ro: the Editor and the critic set the vowel = the word frame 556 (the h opens straight into it; my band reading put a breathy onset to 569). The chain lands ON the cut 556 |
 | 35 | saw | 697 | 705 | - | SAW: s 696-704, aw 705 |
 | 41 | rock | 779 | 782 | 779 | ROCK: 'a' 777-779, r 780-781, o 782 (Editor 779) |
 | 49 | said. | 960 | 969 | - | SAID: s 961-968, e 969 (the lead's 'about 962' = the word start) |
@@ -1615,7 +1603,7 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 | 4 | them, | 432 |  | beat | 431 | 431 | 429-432 |  | the stuck golden feather: the tongue flicks it in, 3 drawings on twos, then the lip clean (the first feather, a plant) |
 | 5 | called | 519 |  | beat | 518 | 518 | 516-519 |  | the hoist: the lizard rides the carpet of hens on 'CALLED' (wind-up 6 f, latch, 1.06 -> 1 over 8 f) |
 | 5 | called | 519 |  | beat | 518 | 518 | 516-519 |  | the carpet of hens, the same frame |
-| 6 | hero. | 570 | 556 | gag | 569 | 569 | 567-570 | G2 | G2: the daisy chain drops from Pearl's beak (t^2 from the cut 556) and lands round his neck 1 f before 'HE-ro' (570); a 1-0.4-0 swing settles it in 9 f |
+| 6 | hero. | 556 | 556 | gag | 556 | 556 | 553-556 | G2 | G2: the daisy chain lands round his neck ON the cut 556 ('HE-ro', vowel 556), Pearl's beak just empty above him; the chain settles 1 -> -0.5 -> 0.15 -> 0 in 8 f |
 | 6 |  | None |  | free | 600 | 600 | 599-601 |  | he lifts his chin and shuts his eyes in bliss (latch, 1.04 -> 1 over 6 f; the Director's 600, after the word) |
 | 7 | saw | 705 |  | beat | 704 | 704 | 702-705 |  | every head lifts and turns left toward the rock on 'SAW' (one latched frame, no overshoot) |
 | 8 | rock | 782 | 779 | beat | 779 | 779 | 779-779 |  | he settles flat on the rock on 'ROCK' (latched, no overshoot) |
@@ -1654,8 +1642,8 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 | 30 |  | None |  | free | 2891 | 2891 | 2890-2892 |  | her golden feather lands on top of the pile (drawn path keyed every frame, no pop); back_pile13 latched on the landing frame |
 | 31 | crawled | 2988 |  | beat | 2987 | 2987 | 2985-2988 |  | the next stride latched on 'CRAWLED' (no overshoot); a fern bends over the dead garland (12 f) |
 | 33 | next | 3153 | 3152 | beat | 3150 | 3150 | 3150-3152 |  | the new speckled grey hen looks up and fluffs, admiring, on 'NEXT' (latched, no overshoot) |
-| 34 | chicken. | 3206 |  | gag | 3205 | 3205 | 3203-3206 | G6b | G6b: the lifeguard scan left in 4 drawings on fours from 3193 (the lead's 'about 3191'), the head fully left 1 f before 'CHICK-en' (3206); no overshoot |
-| 34 |  | None |  | free | 3241 | 3241 | 3240-3242 |  | after 20 f at the left, the scan right (4 drawings on fours 3229-3241); hold into the breath before 'Psychologists' |
+| 34 | chicken. | 3206 |  | gag | 3205 | 3205 | 3203-3206 | G6b | G6b: the head alone scans left (`head_yaw` 0 -> -1 in_out 3193-3205; the body stays put), fully left 1 f before 'CHICK-en' (3206); no overshoot |
+| 34 |  | None |  | free | 3241 | 3241 | 3240-3242 |  | after 12 f at the left, the head scans across to the right (`head_yaw` -1 -> 1 in_out 3217-3241); held into the breath before 'Psychologists' |
 | 35 | name | 3352 | 3352 | beat | 3351 | 3351 | 3349-3352 |  | the street lamp behind the wall comes on (latched state, warm pool eased 14 f) |
 | 36 | blindness. | 3468 | 3465 | beat | 3465 | 3465 | 3465-3465 |  | YOU closes her eyes and leans her head on his arm on 'BLIND-ness' (latched, no overshoot) |
 | 36 |  | None |  | free | 3432 | 3432 | 3431-3433 |  | source tag 'Freyd, 1996' slides in from the left edge (10 f, out_cubic) from the lead's frame 3422 |
@@ -1677,5 +1665,5 @@ Frames 5255-5440: the standard UNLEARN card; no beats.
 | 52 | help. | 4873 |  | beat | 4872 | 4872 | 4870-4873 |  | he lifts his head over her, chin up, on 'HELP' (latched, no overshoot) |
 | 53 | looked | 5001 |  | beat | 5000 | 5000 | 4998-5001 |  | he raises his head on the rock, chin high, on 'LOOKED' (latched, no overshoot) |
 | 54 | rock. | 5084 | 5081 | beat | 5081 | 5081 | 5081-5081 |  | the first cold light catches the pile's feather edges on 'ROCK' (latched state, glint eased 14 f) |
-| 55 | you | 5193 | 5183 | beat | 5192 | 5192 | 5190-5193 |  | his eyes slide slowly to the lens (10 f in_out) and rest there 1 f before 'YOU' (5193); the head still |
-| 55 | will. | 5207 |  | beat | 5206 | 5206 | 5204-5207 |  | the head turn lands 1 f before 'WILL' (5207): 4 turn drawings spaced 2-2-3-3-4 f (slowing into the look), then held: no blink, no tongue, breath only |
+| 55 | you | 5193 | 5183 | beat | 5192 | 5192 | 5190-5193 |  | his eyes slide slowly to the lens (`eye.look` 10 f in_out) and rest there 1 f before 'YOU' (5193); the head still |
+| 55 | will. | 5207 |  | beat | 5206 | 5206 | 5204-5207 |  | the head turn lands FRONT 1 f before 'WILL' (5207): `head_yaw` 0.2-0.4-0.6-0.8-1.0 with the 4 turn drawings spaced 2-2-3-3-4 f (slowing); `eye.look` 1 = pupils centred on the lens, both eyes; then held: no blink, no tongue, breath and drift only |

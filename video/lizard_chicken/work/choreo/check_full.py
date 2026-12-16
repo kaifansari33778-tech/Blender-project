@@ -88,7 +88,9 @@ for sid in ALL:
     n = frames_in.get(sid, 0); d = drift.get(sid, [0])
     shot_stats[sid] = dict(frames=n, still_pct=round(100 * still.get(sid, 0) / max(1, n), 1), camera_only_pct=round(100 * camonly.get(sid, 0) / max(1, n), 1),
                            drift_min_px=round(min(d), 3), drift_mean_px=round(float(np.mean(d)), 3), cam=CAMS.get(sid))
-drift_low = {k: v["drift_min_px"] for k, v in shot_stats.items() if v["drift_min_px"] < 0.5}
+drift_low = {k: v["drift_min_px"] for k, v in shot_stats.items() if v["drift_min_px"] < 1.0}
+hold_gaps = {sid: [(a_, b_) for a_, b_ in zip(events(sid), events(sid)[1:]) if b_ - a_ > 60] for sid in ALL}
+hold_gaps = {k: v for k, v in hold_gaps.items() if v}
 still_high = {k: v["still_pct"] for k, v in shot_stats.items() if v["still_pct"] > 21}
 camonly_high = {k: v["camera_only_pct"] for k, v in shot_stats.items() if v["camera_only_pct"] > 21}
 
@@ -119,7 +121,7 @@ for sid, sh in ALL.items():
             for t in CHANGES + MOVES:
                 if t["sid"] == sid and t["actor"] == aid and t.get("kind") != "travel" and t["start"] - 3 <= bk["f"] <= t.get("end", t["L"]) + 3: blink_bad.append((sid, aid, bk["f"], "inside a move"))
 breath_bad = [(sid, L_["target"], L_["amp"], L_["period"]) for sid, sh in ALL.items() for L_ in sh.get("loops", []) if L_["channel"] == "dy" and "breath" in L_.get("why", "")
-              and L_["f1"] > L_["f0"] and not (2.0 <= L_["amp"] <= 3.0 and 108 <= L_["period"] <= 300)]
+              and L_["f1"] > L_["f0"] and not (5.0 <= L_["amp"] <= 8.0 and 108 <= L_["period"] <= 300)]
 edge = []
 for t in CHANGES + MOVES:
     if t["actor"] == "light" or (t["sid"], t["actor"]) in EXEMPT: continue
@@ -151,8 +153,8 @@ report = dict(shots=len(ALL), missing_shots=missing, beats=len(BEATS), changes=l
               ghost_frames=ghosts[:40], ghost_count=len(ghosts), pop_backs=pops[:40], latch_breaks=latch_bad[:40], overshoot_in_quiet=quiet_over[:20], overshoot_swaps_in_calm=quiet_swaps_over,
               windups_in_quiet=windups_quiet, shake_frames=shaken[:10], size_keys_on_actors=size_keys, px_steps_over_8=pxsteps[:40], light_ramps_fall_back=light_back[:20],
               edge_moves=edge, edge_exempt={f"{k[0]} {k[1]}": v for k, v in EXEMPT.items()}, blinks_on_noblink_faces=blink_face[:20], blinks_badly_placed=blink_bad,
-              breath_out_of_range=breath_bad, drift_under_0_5px=drift_low, still_over_21pct=still_high, camera_only_over_21pct=camonly_high, accents_under_60f=close_accents,
-              r_cam_first_frames=rcam, lizard_3f_blinks=lizard_blinks, drawings_added=ids_add, gag_table=gag_table, shot_stats=shot_stats, landings=land)
+              breath_out_of_range=breath_bad, drift_under_1px=drift_low, still_over_21pct=still_high, camera_only_over_21pct=camonly_high, accents_under_60f=close_accents,
+              r_cam_first_frames=rcam, holds_over_60f_without_event=hold_gaps, life_added=LIFE_ADDED, lizard_3f_blinks=lizard_blinks, drawings_added=ids_add, gag_table=gag_table, shot_stats=shot_stats, landings=land)
 json.dump(report, open(os.path.join(HERE, "selfcheck_full.json"), "w", encoding="utf-8"), indent=1, default=str)
 print(json.dumps({k: v for k, v in report.items() if k not in ("landings", "shot_stats", "drawings_added", "gag_table", "edge_exempt")}, indent=0, default=str, ensure_ascii=False))
 print("GAGS key vs vowel:"); [print("  ", g) for g in gag_table]

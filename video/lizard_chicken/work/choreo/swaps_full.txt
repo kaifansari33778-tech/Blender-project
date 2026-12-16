@@ -34,7 +34,7 @@
 31: 2987 lizard: crawl_stride_a -> crawl_stride_b
 32: none (held drawings; layer moves, loops and the camera only)
 33: 3150 newhen: peck -> admire_fluff
-34: 3193 lizard: scan_centre -> scan_l1 (stage); 3197 lizard: scan_l1 -> scan_l2 (stage); 3201 lizard: scan_l2 -> scan_l3 (stage); 3205 lizard: scan_l3 -> scan_left; 3229 lizard: scan_left -> scan_r1 (stage); 3233 lizard: scan_r1 -> scan_r2 (stage); 3237 lizard: scan_r2 -> scan_r3 (stage); 3241 lizard: scan_r3 -> scan_right
+34: none (held drawings; layer moves, loops and the camera only)
 35: none (held drawings; layer moves, loops and the camera only)
 36: 3465 you: stand_look_up_34FL -> lean_eyes_closed
 37: none (held drawings; layer moves, loops and the camera only)

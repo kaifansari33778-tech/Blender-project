@@ -82,7 +82,7 @@
     {
      "f": 114,
      "ease": "linear",
-     "scale": 1.099888,
+     "scale": 1.197892,
      "cx": 560,
      "cy": 820
     }
@@ -162,6 +162,13 @@
        "blend": 1.0,
        "ease": "in_out_cubic"
       }
+     ],
+     "blinks": [
+      {
+       "f": 78,
+       "frames": 3,
+       "half": false
+      }
      ]
     },
     "splash": {
@@ -193,7 +200,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 120.0,
      "f0": 50,
      "f1": 115,
@@ -248,6 +255,17 @@
      "f0": 0,
      "f1": 115,
      "why": "hyacinth leaves bob"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 0,
+     "f1": 115,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 1.1
     }
    ],
    "f0": 0,
@@ -270,7 +288,7 @@
    "camera": [
     {
      "f": 115,
-     "scale": 1.128782,
+     "scale": 1.255134,
      "cx": 540,
      "cy": 900
     },
@@ -351,7 +369,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 40,
      "f0": 115,
      "f1": 261,
@@ -402,11 +420,32 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120,
      "f0": 209,
      "f1": 261,
      "why": "the turned crowd breathes"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 115,
+     "f1": 261,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 2.2
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 115,
+     "f1": 261,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 115,
@@ -436,7 +475,7 @@
     {
      "f": 328,
      "ease": "linear",
-     "scale": 1.057751,
+     "scale": 1.114412,
      "cx": 520,
      "cy": 760
     }
@@ -513,7 +552,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 261,
      "f1": 329,
@@ -543,11 +582,32 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 60,
      "f0": 261,
      "f1": 329,
      "why": "the soft crowd sways, adoring"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 261,
+     "f1": 329,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 3.3000000000000003
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 261,
+     "f1": 329,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 261,
@@ -584,7 +644,7 @@
     {
      "f": 466,
      "ease": "linear",
-     "scale": 1.119879,
+     "scale": 1.237496,
      "cx": 500,
      "cy": 820
     }
@@ -819,7 +879,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 329,
      "f1": 378,
@@ -830,7 +890,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 130.0,
      "f0": 437,
      "f1": 467,
@@ -850,7 +910,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 389,
      "f1": 467,
@@ -860,7 +920,7 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120,
      "f0": 329,
      "f1": 467,
@@ -885,6 +945,27 @@
      "f0": 329,
      "f1": 467,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 329,
+     "f1": 467,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 4.4
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 329,
+     "f1": 467,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 329,
@@ -915,7 +996,7 @@
    "camera": [
     {
      "f": 467,
-     "scale": 1.077142,
+     "scale": 1.152828,
      "cx": 540,
      "cy": 820
     },
@@ -1055,7 +1136,7 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 12,
      "f0": 527,
      "f1": 556,
@@ -1065,7 +1146,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 12,
      "f0": 527,
      "f1": 556,
@@ -1075,7 +1156,7 @@
      "target": "actor:pearl",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 16.0,
      "f0": 467,
      "f1": 556,
@@ -1100,6 +1181,27 @@
      "f0": 467,
      "f1": 556,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 467,
+     "f1": 556,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 5.5
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 467,
+     "f1": 556,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 467,
@@ -1137,7 +1239,7 @@
     {
      "f": 641,
      "ease": "linear",
-     "scale": 1.073298,
+     "scale": 1.145214,
      "cx": 540,
      "cy": 760
     }
@@ -1152,92 +1254,21 @@
        "drawing": "rock_crowned",
        "drawing_b": "rock_crowned",
        "blend": 0.0,
-       "garland.drop": 0.0,
-       "garland.swing": 0.0
-      },
-      {
-       "f": 556,
-       "garland.drop": 0.0,
-       "ease": "linear",
-       "why": "the chain drops from Pearl's beak over his head (gravity t^2), from the cut"
-      },
-      {
-       "f": 557,
-       "garland.drop": 0.00592,
-       "ease": "linear"
+       "garland.drop": 1.0,
+       "garland.swing": 1.0
       },
       {
        "f": 558,
-       "garland.drop": 0.02367,
-       "ease": "linear"
-      },
-      {
-       "f": 559,
-       "garland.drop": 0.05325,
-       "ease": "linear"
-      },
-      {
-       "f": 560,
-       "garland.drop": 0.09467,
-       "ease": "linear"
-      },
-      {
-       "f": 561,
-       "garland.drop": 0.14793,
-       "ease": "linear"
-      },
-      {
-       "f": 562,
-       "garland.drop": 0.21302,
-       "ease": "linear"
-      },
-      {
-       "f": 563,
-       "garland.drop": 0.28994,
-       "ease": "linear"
-      },
-      {
-       "f": 564,
-       "garland.drop": 0.3787,
-       "ease": "linear"
-      },
-      {
-       "f": 565,
-       "garland.drop": 0.47929,
-       "ease": "linear"
-      },
-      {
-       "f": 566,
-       "garland.drop": 0.59172,
-       "ease": "linear"
-      },
-      {
-       "f": 567,
-       "garland.drop": 0.71598,
-       "ease": "linear"
-      },
-      {
-       "f": 568,
-       "garland.drop": 0.85207,
-       "ease": "linear"
-      },
-      {
-       "f": 569,
-       "garland.drop": 1.0,
-       "ease": "linear"
-      },
-      {
-       "f": 571,
-       "garland.swing": 1.0,
+       "garland.swing": -0.5,
        "ease": "out_cubic"
       },
       {
-       "f": 574,
-       "garland.swing": -0.4,
+       "f": 560,
+       "garland.swing": 0.15,
        "ease": "in_out_cubic"
       },
       {
-       "f": 578,
+       "f": 564,
        "garland.swing": 0.0,
        "ease": "in_out_cubic"
       },
@@ -1274,7 +1305,7 @@
      ],
      "blinks": [
       {
-       "f": 583,
+       "f": 578,
        "frames": 3,
        "half": false
       }
@@ -1300,7 +1331,7 @@
      "kind": "saw",
      "amp": 1.0,
      "period": 16,
-     "f0": 571,
+     "f0": 566,
      "f1": 642,
      "why": "Pearl scratches the O (8 f a stroke)"
     },
@@ -1308,17 +1339,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 0.0,
-     "period": 120,
-     "f0": 579,
-     "f1": 579,
-     "why": "(too short for a breath)"
-    },
-    {
-     "target": "actor:lizard",
-     "channel": "dy",
-     "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 130.0,
      "f0": 607,
      "f1": 642,
@@ -1333,6 +1354,17 @@
      "f0": 556,
      "f1": 642,
      "why": "sunlit dust over the mud"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 556,
+     "f1": 642,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 6.6000000000000005
     }
    ],
    "f0": 556,
@@ -1340,15 +1372,15 @@
    "quiet": false,
    "marks": [
     {
-     "f": 569,
+     "f": 556,
      "actor": "lizard",
      "ch": "garland.drop",
      "word": "hero.",
-     "S": 570,
+     "S": 556,
      "editor_vowel": 556,
      "rule": "gag",
      "gag": "G2",
-     "what": "G2: the daisy chain drops from Pearl's beak (t^2 from the cut 556) and lands round his neck 1 f before 'HE-ro' (570); a 1-0.4-0 swing settles it in 9 f"
+     "what": "G2: the daisy chain lands round his neck ON the cut 556 ('HE-ro', vowel 556), Pearl's beak just empty above him; the chain settles 1 -> -0.5 -> 0.15 -> 0 in 8 f"
     },
     {
      "f": 600,
@@ -1363,7 +1395,7 @@
    "camera": [
     {
      "f": 642,
-     "scale": 1.080055,
+     "scale": 1.1586,
      "cx": 500,
      "cy": 760
     },
@@ -1426,7 +1458,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 642,
      "f1": 736,
@@ -1436,7 +1468,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 40.0,
      "f0": 642,
      "f1": 702,
@@ -1447,7 +1479,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 705,
      "f1": 736,
@@ -1462,6 +1494,16 @@
      "f0": 642,
      "f1": 736,
      "why": "stars"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 642,
+     "f1": 736,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 642,
@@ -1490,7 +1532,7 @@
     {
      "f": 867,
      "ease": "linear",
-     "scale": 1.116693,
+     "scale": 1.231185,
      "cx": 540,
      "cy": 960
     }
@@ -1593,7 +1635,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 780,
      "f1": 868,
@@ -1603,7 +1645,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 736,
      "f1": 868,
@@ -1628,6 +1670,27 @@
      "f0": 736,
      "f1": 868,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 736,
+     "f1": 868,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 8.8
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 736,
+     "f1": 868,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 736,
@@ -1657,7 +1720,7 @@
     {
      "f": 919,
      "ease": "linear",
-     "scale": 1.043013,
+     "scale": 1.085215,
      "cx": 520,
      "cy": 700
     }
@@ -1716,7 +1779,7 @@
      "target": "actor:pearl",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 868,
      "f1": 920,
@@ -1726,7 +1789,7 @@
      "target": "actor:dot",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 868,
      "f1": 920,
@@ -1737,7 +1800,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 868,
      "f1": 920,
@@ -1752,6 +1815,17 @@
      "f0": 868,
      "f1": 920,
      "why": "stars"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 868,
+     "f1": 920,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 9.9
     }
    ],
    "f0": 868,
@@ -1762,7 +1836,7 @@
    "camera": [
     {
      "f": 920,
-     "scale": 1.095244,
+     "scale": 1.188692,
      "cx": 540,
      "cy": 720
     },
@@ -1917,7 +1991,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 130.0,
      "f0": 920,
      "f1": 966,
@@ -1928,7 +2002,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 130.0,
      "f0": 1001,
      "f1": 1033,
@@ -1938,7 +2012,7 @@
      "target": "actor:dot",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 920,
      "f1": 1033,
@@ -1953,6 +2027,17 @@
      "f0": 920,
      "f1": 1033,
      "why": "stars"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 920,
+     "f1": 1033,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 11.0
     }
    ],
    "f0": 920,
@@ -1997,7 +2082,7 @@
     {
      "f": 1141,
      "ease": "linear",
-     "scale": 1.092968,
+     "scale": 1.184181,
      "cx": 500,
      "cy": 760
     }
@@ -2064,7 +2149,7 @@
      "target": "actor:dot",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1033,
      "f1": 1142,
@@ -2089,6 +2174,16 @@
      "f0": 1033,
      "f1": 1142,
      "why": "dawn mist drifts over the river"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1033,
+     "f1": 1142,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1033,
@@ -2117,7 +2212,7 @@
     {
      "f": 1238,
      "ease": "linear",
-     "scale": 1.085516,
+     "scale": 1.169418,
      "cx": 540,
      "cy": 960
     }
@@ -2207,7 +2302,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 1142,
      "f1": 1239,
@@ -2217,7 +2312,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1142,
      "f1": 1239,
@@ -2242,6 +2337,27 @@
      "f0": 1142,
      "f1": 1239,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1142,
+     "f1": 1239,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 13.200000000000001
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1142,
+     "f1": 1239,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1142,
@@ -2268,7 +2384,7 @@
     {
      "f": 1327,
      "ease": "linear",
-     "scale": 1.078389,
+     "scale": 1.1553,
      "cx": 540,
      "cy": 960
     }
@@ -2351,7 +2467,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 1239,
      "f1": 1301,
@@ -2362,7 +2478,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 1239,
      "f1": 1328,
@@ -2387,6 +2503,27 @@
      "f0": 1239,
      "f1": 1328,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1239,
+     "f1": 1328,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 14.3
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1239,
+     "f1": 1328,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1239,
@@ -2415,7 +2552,7 @@
     {
      "f": 1390,
      "ease": "linear",
-     "scale": 1.055065,
+     "scale": 1.109092,
      "cx": 540,
      "cy": 900
     }
@@ -2719,7 +2856,7 @@
     {
      "f": 1492,
      "ease": "linear",
-     "scale": 1.089703,
+     "scale": 1.177714,
      "cx": 540,
      "cy": 900
     }
@@ -2845,7 +2982,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1434,
      "f1": 1493,
@@ -2865,7 +3002,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 1391,
      "f1": 1493,
@@ -2890,6 +3027,27 @@
      "f0": 1391,
      "f1": 1493,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1391,
+     "f1": 1493,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1391,
+     "f1": 1493,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 16.5
     }
    ],
    "f0": 1391,
@@ -2931,7 +3089,7 @@
    "camera": [
     {
      "f": 1493,
-     "scale": 1.073266,
+     "scale": 1.14515,
      "cx": 520,
      "cy": 760
     },
@@ -3010,7 +3168,7 @@
      "target": "actor:dot",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1493,
      "f1": 1579,
@@ -3035,6 +3193,16 @@
      "f0": 1493,
      "f1": 1579,
      "why": "overcast clouds"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1493,
+     "f1": 1579,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1493,
@@ -3063,7 +3231,7 @@
     {
      "f": 1672,
      "ease": "linear",
-     "scale": 1.074856,
+     "scale": 1.148299,
      "cx": 540,
      "cy": 600
     }
@@ -3154,7 +3322,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1614,
      "f1": 1673,
@@ -3164,7 +3332,7 @@
      "target": "actor:dot",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 1579,
      "f1": 1673,
@@ -3174,7 +3342,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 1579,
      "f1": 1673,
@@ -3189,6 +3357,27 @@
      "f0": 1579,
      "f1": 1673,
      "why": "clouds"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1579,
+     "f1": 1673,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1579,
+     "f1": 1673,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 18.700000000000003
     }
    ],
    "f0": 1579,
@@ -3226,7 +3415,7 @@
     {
      "f": 1775,
      "ease": "linear",
-     "scale": 1.0821,
+     "scale": 1.16265,
      "cx": 540,
      "cy": 600
     }
@@ -3240,7 +3429,23 @@
        "f": 1673,
        "drawing": "ots_four_to_rock",
        "drawing_b": "ots_four_to_rock",
-       "blend": 0.0
+       "blend": 0.0,
+       "pulse": 0.0
+      },
+      {
+       "f": 1700,
+       "pulse": 0.0
+      },
+      {
+       "f": 1708,
+       "pulse": 1.0,
+       "ease": "in_out_cubic",
+       "why": "idle pulse: a head bob / fluff / settle (life pass)"
+      },
+      {
+       "f": 1718,
+       "pulse": 0.0,
+       "ease": "in_out_cubic"
       },
       {
        "f": 1746,
@@ -3407,7 +3612,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 1673,
      "f1": 1745,
@@ -3443,6 +3648,16 @@
      "f0": 1673,
      "f1": 1776,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1673,
+     "f1": 1776,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1673,
@@ -3464,7 +3679,7 @@
    "camera": [
     {
      "f": 1776,
-     "scale": 1.083486,
+     "scale": 1.165397,
      "cx": 540,
      "cy": 900
     },
@@ -3499,6 +3714,13 @@
        "drawing": "hang_wet_furious",
        "drawing_b": "hang_wet_furious",
        "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 1825,
+       "frames": 3,
+       "half": false
       }
      ]
     },
@@ -3538,7 +3760,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 40,
      "f0": 1776,
      "f1": 1871,
@@ -3579,7 +3801,7 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 14,
      "f0": 1787,
      "f1": 1871,
@@ -3594,6 +3816,27 @@
      "f0": 1776,
      "f1": 1871,
      "why": "drips off her"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1776,
+     "f1": 1871,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 20.900000000000002
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1776,
+     "f1": 1871,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1776,
@@ -3624,7 +3867,7 @@
     {
      "f": 1950,
      "ease": "linear",
-     "scale": 1.070164,
+     "scale": 1.139004,
      "cx": 540,
      "cy": 900
     }
@@ -3663,7 +3906,8 @@
        "f": 1871,
        "drawing": "watch_80",
        "drawing_b": "watch_80",
-       "blend": 0.0
+       "blend": 0.0,
+       "pulse": 0.0
       },
       {
        "f": 1873,
@@ -3682,6 +3926,21 @@
        "f": 1880,
        "blend": 1.0,
        "ease": "in_out_cubic"
+      },
+      {
+       "f": 1904,
+       "pulse": 0.0
+      },
+      {
+       "f": 1912,
+       "pulse": 1.0,
+       "ease": "in_out_cubic",
+       "why": "idle pulse: a head bob / fluff / settle (life pass)"
+      },
+      {
+       "f": 1922,
+       "pulse": 0.0,
+       "ease": "in_out_cubic"
       }
      ]
     }
@@ -3691,7 +3950,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 40,
      "f0": 1871,
      "f1": 1951,
@@ -3732,11 +3991,32 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 14,
      "f0": 1881,
      "f1": 1951,
      "why": "the cheer bob (7 f a bounce)"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1871,
+     "f1": 1951,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 22.0
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1871,
+     "f1": 1951,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1871,
@@ -3760,7 +4040,7 @@
    "camera": [
     {
      "f": 1951,
-     "scale": 1.110131,
+     "scale": 1.218183,
      "cx": 540,
      "cy": 900
     },
@@ -3805,6 +4085,13 @@
        "drawing": "hang_wet",
        "drawing_b": "hang_wet",
        "blend": 0.0
+      }
+     ],
+     "blinks": [
+      {
+       "f": 2042,
+       "frames": 3,
+       "half": false
       }
      ]
     },
@@ -3877,7 +4164,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 40,
      "f0": 1951,
      "f1": 2076,
@@ -3918,7 +4205,7 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 13.0,
      "f0": 1962,
      "f1": 2001,
@@ -3945,6 +4232,27 @@
      "f1": 2076,
      "why": "he wobbles 1.5 px with the four",
      "phase": 0.7853981633974483
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 1951,
+     "f1": 2076,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 23.1
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 1951,
+     "f1": 2076,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 1951,
@@ -3986,7 +4294,7 @@
     {
      "f": 2174,
      "ease": "linear",
-     "scale": 1.087297,
+     "scale": 1.172948,
      "cx": 540,
      "cy": 960
     }
@@ -4085,7 +4393,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 2076,
      "f1": 2175,
@@ -4095,7 +4403,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 2076,
      "f1": 2175,
@@ -4120,6 +4428,27 @@
      "f0": 2076,
      "f1": 2175,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 2076,
+     "f1": 2175,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2076,
+     "f1": 2175,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 24.200000000000003
     }
    ],
    "f0": 2076,
@@ -4166,7 +4495,7 @@
     {
      "f": 2265,
      "ease": "linear",
-     "scale": 1.080171,
+     "scale": 1.158829,
      "cx": 540,
      "cy": 960
     }
@@ -4255,7 +4584,29 @@
        "f": 2175,
        "drawing": "rock_sit_public",
        "drawing_b": "rock_sit_public",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
+      },
+      {
+       "f": 2205,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 2207,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 2209,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2211,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     }
@@ -4265,7 +4616,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 2175,
      "f1": 2266,
@@ -4275,7 +4626,7 @@
      "target": "actor:flock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 2175,
      "f1": 2266,
@@ -4300,6 +4651,27 @@
      "f0": 2175,
      "f1": 2266,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:flock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 2175,
+     "f1": 2266,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2175,
+     "f1": 2266,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 25.3
     }
    ],
    "f0": 2175,
@@ -4346,7 +4718,7 @@
     {
      "f": 2398,
      "ease": "linear",
-     "scale": 1.111419,
+     "scale": 1.220737,
      "cx": 400,
      "cy": 760
     }
@@ -4418,7 +4790,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 2266,
      "f1": 2399,
@@ -4428,7 +4800,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 2266,
      "f1": 2399,
@@ -4463,6 +4835,17 @@
      "f0": 2266,
      "f1": 2399,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2266,
+     "f1": 2399,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 26.400000000000002
     }
    ],
    "f0": 2266,
@@ -4484,7 +4867,7 @@
    "camera": [
     {
      "f": 2399,
-     "scale": 1.111353,
+     "scale": 1.220606,
      "cx": 520,
      "cy": 720
     },
@@ -4551,7 +4934,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 2399,
      "f1": 2531,
@@ -4604,7 +4987,7 @@
     {
      "f": 2597,
      "ease": "linear",
-     "scale": 1.055688,
+     "scale": 1.110326,
      "cx": 540,
      "cy": 700
     }
@@ -4693,7 +5076,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 2531,
      "f1": 2598,
@@ -4703,7 +5086,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 2531,
      "f1": 2598,
@@ -4718,6 +5101,17 @@
      "f0": 2531,
      "f1": 2598,
      "why": "stars"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2531,
+     "f1": 2598,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 28.6
     }
    ],
    "f0": 2531,
@@ -4735,7 +5129,7 @@
     {
      "f": 2692,
      "ease": "linear",
-     "scale": 1.081059,
+     "scale": 1.160589,
      "cx": 540,
      "cy": 760
     }
@@ -4797,7 +5191,7 @@
      "target": "actor:goldie",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 2598,
      "f1": 2693,
@@ -4838,7 +5232,7 @@
     {
      "f": 2797,
      "ease": "linear",
-     "scale": 1.086209,
+     "scale": 1.170792,
      "cx": 520,
      "cy": 660
     }
@@ -4852,7 +5246,8 @@
        "f": 2693,
        "drawing": "rock_close_public",
        "drawing_b": "rock_close_public",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
       },
       {
        "f": 2722,
@@ -4866,6 +5261,27 @@
        "blend": 1.0,
        "ease": "step",
        "why": "'DID-n't': the public face is simply gone"
+      },
+      {
+       "f": 2757,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 2759,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 2761,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 2763,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     }
@@ -4875,7 +5291,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 2693,
      "f1": 2798,
@@ -4890,6 +5306,17 @@
      "f0": 2693,
      "f1": 2798,
      "why": "stars"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2693,
+     "f1": 2798,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 30.800000000000004
     }
    ],
    "f0": 2693,
@@ -4919,7 +5346,7 @@
     {
      "f": 2860,
      "ease": "linear",
-     "scale": 1.054777,
+     "scale": 1.10852,
      "cx": 540,
      "cy": 860
     }
@@ -5309,7 +5736,7 @@
    "camera": [
     {
      "f": 2861,
-     "scale": 1.072059,
+     "scale": 1.142758,
      "cx": 540,
      "cy": 1000
     },
@@ -5571,7 +5998,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 2861,
      "f1": 2943,
@@ -5586,6 +6013,17 @@
      "f0": 2861,
      "f1": 2943,
      "why": "the river at the hollow's edge"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2861,
+     "f1": 2943,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 33.0
     }
    ],
    "f0": 2861,
@@ -5605,7 +6043,7 @@
    "camera": [
     {
      "f": 2943,
-     "scale": 1.071534,
+     "scale": 1.141717,
      "cx": 540,
      "cy": 800
     },
@@ -6076,7 +6514,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 30.0,
      "f0": 2943,
      "f1": 2986,
@@ -6087,7 +6525,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 30.0,
      "f0": 2988,
      "f1": 3026,
@@ -6102,6 +6540,17 @@
      "f0": 2943,
      "f1": 3026,
      "why": "ferns sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 2943,
+     "f1": 3026,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 34.1
     }
    ],
    "f0": 2943,
@@ -6130,7 +6579,7 @@
     {
      "f": 3099,
      "ease": "linear",
-     "scale": 1.061358,
+     "scale": 1.121557,
      "cx": 600,
      "cy": 700
     }
@@ -6145,7 +6594,8 @@
        "drawing": "crawl_top",
        "drawing_b": "crawl_top",
        "blend": 0.0,
-       "cross": 0.0
+       "cross": 0.0,
+       "tongue": 0.0
       },
       {
        "f": 3026,
@@ -6324,6 +6774,12 @@
        "ease": "linear"
       },
       {
+       "f": 3060,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
        "f": 3061,
        "cross": 0.47945,
        "ease": "linear"
@@ -6332,6 +6788,11 @@
        "f": 3062,
        "cross": 0.49315,
        "ease": "linear"
+      },
+      {
+       "f": 3062,
+       "tongue": 2.0,
+       "ease": "step"
       },
       {
        "f": 3063,
@@ -6344,6 +6805,11 @@
        "ease": "linear"
       },
       {
+       "f": 3064,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
        "f": 3065,
        "cross": 0.53425,
        "ease": "linear"
@@ -6352,6 +6818,11 @@
        "f": 3066,
        "cross": 0.54795,
        "ease": "linear"
+      },
+      {
+       "f": 3066,
+       "tongue": 0.0,
+       "ease": "step"
       },
       {
        "f": 3067,
@@ -6536,7 +7007,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 30.0,
      "f0": 3026,
      "f1": 3100,
@@ -6561,7 +7032,7 @@
    "camera": [
     {
      "f": 3100,
-     "scale": 1.064555,
+     "scale": 1.127891,
      "cx": 540,
      "cy": 800
     },
@@ -6658,7 +7129,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 3100,
      "f1": 3175,
@@ -6678,7 +7149,7 @@
      "target": "actor:newhen",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 3151,
      "f1": 3175,
@@ -6713,6 +7184,27 @@
      "f0": 3100,
      "f1": 3175,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 3100,
+     "f1": 3175,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 36.300000000000004
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 3100,
+     "f1": 3175,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 3100,
@@ -6742,7 +7234,7 @@
     {
      "f": 3290,
      "ease": "linear",
-     "scale": 1.100321,
+     "scale": 1.19875,
      "cx": 540,
      "cy": 800
     }
@@ -6756,105 +7248,28 @@
        "f": 3175,
        "drawing": "scan_centre",
        "drawing_b": "scan_centre",
-       "blend": 0.0
-      },
-      {
-       "f": 3192,
-       "drawing": "scan_centre",
-       "drawing_b": "scan_l1",
        "blend": 0.0,
-       "ease": "step"
+       "head_yaw": 0.0
       },
       {
        "f": 3193,
-       "blend": 1.0,
-       "ease": "step",
-       "why": "the scan left, 4 drawings on fours, eyes first"
-      },
-      {
-       "f": 3196,
-       "drawing": "scan_l1",
-       "drawing_b": "scan_l2",
-       "blend": 0.0,
-       "ease": "step"
-      },
-      {
-       "f": 3197,
-       "blend": 1.0,
-       "ease": "step"
-      },
-      {
-       "f": 3200,
-       "drawing": "scan_l2",
-       "drawing_b": "scan_l3",
-       "blend": 0.0,
-       "ease": "step"
-      },
-      {
-       "f": 3201,
-       "blend": 1.0,
-       "ease": "step"
-      },
-      {
-       "f": 3204,
-       "drawing": "scan_l3",
-       "drawing_b": "scan_left",
-       "blend": 0.0,
-       "ease": "step"
+       "head_yaw": 0.0
       },
       {
        "f": 3205,
-       "blend": 1.0,
-       "ease": "step"
+       "head_yaw": -1.0,
+       "ease": "in_out_cubic",
+       "why": "the head alone scans left (12 f), eyes first"
       },
       {
-       "f": 3228,
-       "drawing": "scan_left",
-       "drawing_b": "scan_r1",
-       "blend": 0.0,
-       "ease": "step"
-      },
-      {
-       "f": 3229,
-       "blend": 1.0,
-       "ease": "step",
-       "why": "after a 20 f hold, the scan right"
-      },
-      {
-       "f": 3232,
-       "drawing": "scan_r1",
-       "drawing_b": "scan_r2",
-       "blend": 0.0,
-       "ease": "step"
-      },
-      {
-       "f": 3233,
-       "blend": 1.0,
-       "ease": "step"
-      },
-      {
-       "f": 3236,
-       "drawing": "scan_r2",
-       "drawing_b": "scan_r3",
-       "blend": 0.0,
-       "ease": "step"
-      },
-      {
-       "f": 3237,
-       "blend": 1.0,
-       "ease": "step"
-      },
-      {
-       "f": 3240,
-       "drawing": "scan_r3",
-       "drawing_b": "scan_right",
-       "blend": 0.0,
-       "ease": "step"
+       "f": 3217,
+       "head_yaw": -1.0
       },
       {
        "f": 3241,
-       "blend": 1.0,
-       "ease": "step"
+       "head_yaw": 1.0,
+       "ease": "in_out_cubic",
+       "why": "after a 12 f hold, the head scans across to the right (24 f)"
       }
      ]
     },
@@ -6888,7 +7303,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 3175,
      "f1": 3291,
@@ -6898,7 +7313,7 @@
      "target": "actor:newhen",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 3175,
      "f1": 3291,
@@ -6923,6 +7338,17 @@
      "f0": 3175,
      "f1": 3291,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 3175,
+     "f1": 3291,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 37.400000000000006
     }
    ],
    "f0": 3175,
@@ -6932,19 +7358,19 @@
     {
      "f": 3205,
      "actor": "lizard",
-     "to": "scan_left",
+     "ch": "head_yaw",
      "word": "chicken.",
      "S": 3206,
      "rule": "gag",
      "gag": "G6b",
-     "what": "G6b: the lifeguard scan left in 4 drawings on fours from 3193 (the lead's 'about 3191'), the head fully left 1 f before 'CHICK-en' (3206); no overshoot"
+     "what": "G6b: the head alone scans left (`head_yaw` 0 -> -1 in_out 3193-3205; the body stays put), fully left 1 f before 'CHICK-en' (3206); no overshoot"
     },
     {
      "f": 3241,
      "actor": "lizard",
-     "to": "scan_right",
+     "ch": "head_yaw",
      "rule": "free",
-     "what": "after 20 f at the left, the scan right (4 drawings on fours 3229-3241); hold into the breath before 'Psychologists'"
+     "what": "after 12 f at the left, the head scans across to the right (`head_yaw` -1 -> 1 in_out 3217-3241); held into the breath before 'Psychologists'"
     }
    ]
   },
@@ -6959,7 +7385,7 @@
     {
      "f": 3421,
      "ease": "linear",
-     "scale": 1.112103,
+     "scale": 1.222092,
      "cx": 540,
      "cy": 760
     }
@@ -7004,6 +7430,11 @@
        "f": 3331,
        "frames": 3,
        "half": false
+      },
+      {
+       "f": 3391,
+       "frames": 3,
+       "half": false
       }
      ]
     },
@@ -7032,7 +7463,7 @@
      "target": "actor:protector",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 3291,
      "f1": 3422,
@@ -7042,7 +7473,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3291,
      "f1": 3422,
@@ -7080,7 +7511,7 @@
    "camera": [
     {
      "f": 3422,
-     "scale": 1.103811,
+     "scale": 1.205663,
      "cx": 540,
      "cy": 800
     },
@@ -7183,7 +7614,7 @@
      "target": "actor:protector",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 3422,
      "f1": 3542,
@@ -7193,7 +7624,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3422,
      "f1": 3542,
@@ -7243,7 +7674,7 @@
     {
      "f": 3609,
      "ease": "linear",
-     "scale": 1.057776,
+     "scale": 1.114463,
      "cx": 540,
      "cy": 760
     }
@@ -7986,7 +8417,7 @@
      "target": "actor:protector",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 34.0,
      "f0": 3542,
      "f1": 3610,
@@ -7996,7 +8427,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 30.0,
      "f0": 3542,
      "f1": 3610,
@@ -8039,7 +8470,7 @@
    "camera": [
     {
      "f": 3610,
-     "scale": 1.067262,
+     "scale": 1.133255,
      "cx": 540,
      "cy": 760
     },
@@ -8121,7 +8552,7 @@
      "target": "actor:protector",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 140.0,
      "f0": 3610,
      "f1": 3689,
@@ -8131,7 +8562,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3610,
      "f1": 3689,
@@ -8184,7 +8615,7 @@
     {
      "f": 3784,
      "ease": "linear",
-     "scale": 1.079454,
+     "scale": 1.15741,
      "cx": 520,
      "cy": 680
     }
@@ -8263,7 +8694,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3689,
      "f1": 3785,
@@ -8316,7 +8747,7 @@
     {
      "f": 3876,
      "ease": "linear",
-     "scale": 1.080822,
+     "scale": 1.160118,
      "cx": 540,
      "cy": 900
     }
@@ -8347,7 +8778,23 @@
        "f": 3785,
        "drawing": "umbrella_high_view",
        "drawing_b": "umbrella_high_view",
-       "blend": 0.0
+       "blend": 0.0,
+       "pulse": 0.0
+      },
+      {
+       "f": 3837,
+       "pulse": 0.0
+      },
+      {
+       "f": 3845,
+       "pulse": 1.0,
+       "ease": "in_out_cubic",
+       "why": "idle pulse: a head bob / fluff / settle (life pass)"
+      },
+      {
+       "f": 3855,
+       "pulse": 0.0,
+       "ease": "in_out_cubic"
       }
      ]
     },
@@ -8394,7 +8841,7 @@
      "target": "actor:protector",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 3785,
      "f1": 3877,
@@ -8404,7 +8851,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3785,
      "f1": 3877,
@@ -8459,7 +8906,7 @@
     {
      "f": 3959,
      "ease": "linear",
-     "scale": 1.070711,
+     "scale": 1.140089,
      "cx": 540,
      "cy": 760
     }
@@ -8554,7 +9001,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3877,
      "f1": 3960,
@@ -8607,7 +9054,7 @@
    "camera": [
     {
      "f": 3960,
-     "scale": 1.058639,
+     "scale": 1.116171,
      "cx": 540,
      "cy": 760
     },
@@ -8669,7 +9116,7 @@
      "target": "actor:you",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 125.0,
      "f0": 3960,
      "f1": 4029,
@@ -8711,7 +9158,7 @@
     {
      "f": 4145,
      "ease": "linear",
-     "scale": 1.100031,
+     "scale": 1.198174,
      "cx": 540,
      "cy": 760
     }
@@ -8748,7 +9195,23 @@
        "f": 4029,
        "drawing": "steps_look_up",
        "drawing_b": "steps_look_up",
-       "blend": 0.0
+       "blend": 0.0,
+       "pulse": 0.0
+      },
+      {
+       "f": 4103,
+       "pulse": 0.0
+      },
+      {
+       "f": 4111,
+       "pulse": 1.0,
+       "ease": "in_out_cubic",
+       "why": "idle pulse: a head bob / fluff / settle (life pass)"
+      },
+      {
+       "f": 4121,
+       "pulse": 0.0,
+       "ease": "in_out_cubic"
       }
      ]
     },
@@ -8783,7 +9246,7 @@
      "target": "actor:crowd",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 4029,
      "f1": 4146,
@@ -8808,6 +9271,16 @@
      "f0": 4029,
      "f1": 4146,
      "why": "far birds over the roof"
+    },
+    {
+     "target": "actor:crowd",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4029,
+     "f1": 4146,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4029,
@@ -8837,7 +9310,7 @@
     {
      "f": 4249,
      "ease": "linear",
-     "scale": 1.088781,
+     "scale": 1.175887,
      "cx": 560,
      "cy": 760
     }
@@ -8893,7 +9366,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 145.0,
      "f0": 4146,
      "f1": 4250,
@@ -8928,6 +9401,27 @@
      "f0": 4146,
      "f1": 4250,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4146,
+     "f1": 4250,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 48.400000000000006
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4146,
+     "f1": 4250,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4146,
@@ -8950,7 +9444,7 @@
    "camera": [
     {
      "f": 4250,
-     "scale": 1.091598,
+     "scale": 1.181467,
      "cx": 540,
      "cy": 800
     },
@@ -8971,7 +9465,29 @@
        "f": 4250,
        "drawing": "rock_lie_top_view",
        "drawing_b": "rock_lie_top_view",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
+      },
+      {
+       "f": 4283,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 4285,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 4287,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 4289,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     },
@@ -9006,7 +9522,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 145.0,
      "f0": 4250,
      "f1": 4356,
@@ -9016,7 +9532,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120,
      "f0": 4250,
      "f1": 4356,
@@ -9041,6 +9557,27 @@
      "f0": 4250,
      "f1": 4356,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4250,
+     "f1": 4356,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 49.50000000000001
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4250,
+     "f1": 4356,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4250,
@@ -9069,7 +9606,7 @@
     {
      "f": 4440,
      "ease": "linear",
-     "scale": 1.070876,
+     "scale": 1.140415,
      "cx": 540,
      "cy": 700
     }
@@ -9083,7 +9620,29 @@
        "f": 4356,
        "drawing": "rock_sit_public_low",
        "drawing_b": "rock_sit_public_low",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
+      },
+      {
+       "f": 4395,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 4397,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 4399,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 4401,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     },
@@ -9105,7 +9664,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 4356,
      "f1": 4441,
@@ -9115,7 +9674,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 4356,
      "f1": 4441,
@@ -9140,6 +9699,27 @@
      "f0": 4356,
      "f1": 4441,
      "why": "stars"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4356,
+     "f1": 4441,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 50.6
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4356,
+     "f1": 4441,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4356,
@@ -9157,7 +9737,7 @@
     {
      "f": 4545,
      "ease": "linear",
-     "scale": 1.092642,
+     "scale": 1.183536,
      "cx": 540,
      "cy": 960
     }
@@ -9356,7 +9936,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 4441,
      "f1": 4546,
@@ -9366,7 +9946,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 130.0,
      "f0": 4441,
      "f1": 4546,
@@ -9391,6 +9971,27 @@
      "f0": 4441,
      "f1": 4546,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4441,
+     "f1": 4546,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 51.7
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4441,
+     "f1": 4546,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4441,
@@ -9426,7 +10027,7 @@
     {
      "f": 4603,
      "ease": "linear",
-     "scale": 1.049153,
+     "scale": 1.097379,
      "cx": 540,
      "cy": 760
     }
@@ -9506,7 +10107,7 @@
      "target": "actor:newhen",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 4546,
      "f1": 4604,
@@ -9543,7 +10144,7 @@
    "camera": [
     {
      "f": 4604,
-     "scale": 1.083486,
+     "scale": 1.165397,
      "cx": 540,
      "cy": 900
     },
@@ -9582,6 +10183,11 @@
      "blinks": [
       {
        "f": 4622,
+       "frames": 3,
+       "half": false
+      },
+      {
+       "f": 4666,
        "frames": 3,
        "half": false
       }
@@ -9674,7 +10280,7 @@
     {
      "f": 4793,
      "ease": "linear",
-     "scale": 1.083734,
+     "scale": 1.165888,
      "cx": 540,
      "cy": 960
     }
@@ -9746,7 +10352,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 4699,
      "f1": 4794,
@@ -9756,7 +10362,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 4699,
      "f1": 4794,
@@ -9781,6 +10387,27 @@
      "f0": 4699,
      "f1": 4794,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4699,
+     "f1": 4794,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 55.00000000000001
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4699,
+     "f1": 4794,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4699,
@@ -9809,7 +10436,7 @@
     {
      "f": 4846,
      "ease": "linear",
-     "scale": 1.045363,
+     "scale": 1.08987,
      "cx": 540,
      "cy": 800
     }
@@ -9966,7 +10593,7 @@
      "target": "actor:newhen",
      "channel": "dy",
      "kind": "sine",
-     "amp": 3.0,
+     "amp": 7.2,
      "period": 10.0,
      "f0": 4814,
      "f1": 4847,
@@ -10013,7 +10640,7 @@
    "camera": [
     {
      "f": 4847,
-     "scale": 1.075023,
+     "scale": 1.148631,
      "cx": 540,
      "cy": 760
     },
@@ -10034,7 +10661,8 @@
        "f": 4847,
        "drawing": "rock_foot_close_public",
        "drawing_b": "rock_foot_close_public",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
       },
       {
        "f": 4871,
@@ -10048,6 +10676,27 @@
        "blend": 1.0,
        "ease": "step",
        "why": "'HELP'"
+      },
+      {
+       "f": 4900,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 4902,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 4904,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 4906,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     },
@@ -10076,7 +10725,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 4847,
      "f1": 4935,
@@ -10086,7 +10735,7 @@
      "target": "actor:newhen",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 4847,
      "f1": 4935,
@@ -10111,6 +10760,17 @@
      "f0": 4847,
      "f1": 4935,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4847,
+     "f1": 4935,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 57.2
     }
    ],
    "f0": 4847,
@@ -10139,7 +10799,7 @@
     {
      "f": 5046,
      "ease": "linear",
-     "scale": 1.095719,
+     "scale": 1.189632,
      "cx": 540,
      "cy": 760
     }
@@ -10153,7 +10813,29 @@
        "f": 4935,
        "drawing": "rock_sit_public_front",
        "drawing_b": "rock_sit_public_front",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
+      },
+      {
+       "f": 4964,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 4966,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 4968,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 4970,
+       "tongue": 0.0,
+       "ease": "step"
       },
       {
        "f": 4999,
@@ -10188,7 +10870,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 4935,
      "f1": 5047,
@@ -10198,7 +10880,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 4935,
      "f1": 5047,
@@ -10223,6 +10905,27 @@
      "f0": 4935,
      "f1": 5047,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 4935,
+     "f1": 5047,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 58.300000000000004
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 4935,
+     "f1": 5047,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 4935,
@@ -10251,833 +10954,833 @@
     {
      "f": 5048,
      "ease": "linear",
-     "scale": 1.000844,
+     "scale": 1.001672,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5049,
      "ease": "linear",
-     "scale": 1.001691,
+     "scale": 1.003347,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5050,
      "ease": "linear",
-     "scale": 1.002544,
+     "scale": 1.005027,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5051,
      "ease": "linear",
-     "scale": 1.003404,
+     "scale": 1.006715,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5052,
      "ease": "linear",
-     "scale": 1.004276,
+     "scale": 1.008415,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5053,
      "ease": "linear",
-     "scale": 1.005161,
+     "scale": 1.010128,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5054,
      "ease": "linear",
-     "scale": 1.006062,
+     "scale": 1.011857,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5055,
      "ease": "linear",
-     "scale": 1.006983,
+     "scale": 1.013605,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5056,
      "ease": "linear",
-     "scale": 1.007925,
+     "scale": 1.015375,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5057,
      "ease": "linear",
-     "scale": 1.008892,
+     "scale": 1.01717,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5058,
      "ease": "linear",
-     "scale": 1.009886,
+     "scale": 1.018992,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5059,
      "ease": "linear",
-     "scale": 1.01091,
+     "scale": 1.020844,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5060,
      "ease": "linear",
-     "scale": 1.011966,
+     "scale": 1.022728,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5061,
      "ease": "linear",
-     "scale": 1.013058,
+     "scale": 1.024648,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5062,
      "ease": "linear",
-     "scale": 1.014188,
+     "scale": 1.026606,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5063,
      "ease": "linear",
-     "scale": 1.015359,
+     "scale": 1.028605,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5064,
      "ease": "linear",
-     "scale": 1.016574,
+     "scale": 1.030647,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5065,
      "ease": "linear",
-     "scale": 1.017835,
+     "scale": 1.032736,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5066,
      "ease": "linear",
-     "scale": 1.019145,
+     "scale": 1.034874,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5067,
      "ease": "linear",
-     "scale": 1.020507,
+     "scale": 1.037063,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5068,
      "ease": "linear",
-     "scale": 1.021923,
+     "scale": 1.039307,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5069,
      "ease": "linear",
-     "scale": 1.023396,
+     "scale": 1.041609,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5070,
      "ease": "linear",
-     "scale": 1.024929,
+     "scale": 1.04397,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5071,
      "ease": "linear",
-     "scale": 1.026525,
+     "scale": 1.046394,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5072,
      "ease": "linear",
-     "scale": 1.028187,
+     "scale": 1.048883,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5073,
      "ease": "linear",
-     "scale": 1.029916,
+     "scale": 1.05144,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5074,
      "ease": "linear",
-     "scale": 1.031716,
+     "scale": 1.054068,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5075,
      "ease": "linear",
-     "scale": 1.03359,
+     "scale": 1.056769,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5076,
      "ease": "linear",
-     "scale": 1.03554,
+     "scale": 1.059547,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5077,
      "ease": "linear",
-     "scale": 1.037569,
+     "scale": 1.062404,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5078,
      "ease": "linear",
-     "scale": 1.039679,
+     "scale": 1.065343,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5079,
      "ease": "linear",
-     "scale": 1.041874,
+     "scale": 1.068365,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5080,
      "ease": "linear",
-     "scale": 1.044157,
+     "scale": 1.071476,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5081,
      "ease": "linear",
-     "scale": 1.046529,
+     "scale": 1.074675,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5082,
      "ease": "linear",
-     "scale": 1.048994,
+     "scale": 1.077968,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5083,
      "ease": "linear",
-     "scale": 1.051554,
+     "scale": 1.081356,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5084,
      "ease": "linear",
-     "scale": 1.054212,
+     "scale": 1.084842,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5085,
      "ease": "linear",
-     "scale": 1.056971,
+     "scale": 1.088429,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5086,
      "ease": "linear",
-     "scale": 1.059833,
+     "scale": 1.092119,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5087,
      "ease": "linear",
-     "scale": 1.062801,
+     "scale": 1.095915,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5088,
      "ease": "linear",
-     "scale": 1.065879,
+     "scale": 1.09982,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5089,
      "ease": "linear",
-     "scale": 1.069068,
+     "scale": 1.103837,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5090,
      "ease": "linear",
-     "scale": 1.072372,
+     "scale": 1.107969,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5091,
      "ease": "linear",
-     "scale": 1.075792,
+     "scale": 1.112217,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5092,
      "ease": "linear",
-     "scale": 1.079303,
+     "scale": 1.116555,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5093,
      "ease": "linear",
-     "scale": 1.082723,
+     "scale": 1.120804,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5094,
      "ease": "linear",
-     "scale": 1.086027,
+     "scale": 1.124935,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5095,
      "ease": "linear",
-     "scale": 1.089216,
+     "scale": 1.128952,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5096,
      "ease": "linear",
-     "scale": 1.092293,
+     "scale": 1.132858,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5097,
      "ease": "linear",
-     "scale": 1.095262,
+     "scale": 1.136654,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5098,
      "ease": "linear",
-     "scale": 1.098124,
+     "scale": 1.140344,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5099,
      "ease": "linear",
-     "scale": 1.100883,
+     "scale": 1.143931,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5100,
      "ease": "linear",
-     "scale": 1.103541,
+     "scale": 1.147417,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5101,
      "ease": "linear",
-     "scale": 1.106101,
+     "scale": 1.150805,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5102,
      "ease": "linear",
-     "scale": 1.108566,
+     "scale": 1.154097,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5103,
      "ease": "linear",
-     "scale": 1.110938,
+     "scale": 1.157297,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5104,
      "ease": "linear",
-     "scale": 1.11322,
+     "scale": 1.160407,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5105,
      "ease": "linear",
-     "scale": 1.115415,
+     "scale": 1.16343,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5106,
      "ease": "linear",
-     "scale": 1.117526,
+     "scale": 1.166369,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5107,
      "ease": "linear",
-     "scale": 1.119555,
+     "scale": 1.169226,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5108,
      "ease": "linear",
-     "scale": 1.121505,
+     "scale": 1.172003,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5109,
      "ease": "linear",
-     "scale": 1.123379,
+     "scale": 1.174705,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5110,
      "ease": "linear",
-     "scale": 1.125179,
+     "scale": 1.177333,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5111,
      "ease": "linear",
-     "scale": 1.126908,
+     "scale": 1.17989,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5112,
      "ease": "linear",
-     "scale": 1.12857,
+     "scale": 1.182379,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5113,
      "ease": "linear",
-     "scale": 1.130165,
+     "scale": 1.184803,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5114,
      "ease": "linear",
-     "scale": 1.131699,
+     "scale": 1.187164,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5115,
      "ease": "linear",
-     "scale": 1.133172,
+     "scale": 1.189465,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5116,
      "ease": "linear",
-     "scale": 1.134588,
+     "scale": 1.191709,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5117,
      "ease": "linear",
-     "scale": 1.13595,
+     "scale": 1.193899,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5118,
      "ease": "linear",
-     "scale": 1.13726,
+     "scale": 1.196037,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5119,
      "ease": "linear",
-     "scale": 1.138521,
+     "scale": 1.198125,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5120,
      "ease": "linear",
-     "scale": 1.139735,
+     "scale": 1.200168,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5121,
      "ease": "linear",
-     "scale": 1.140906,
+     "scale": 1.202167,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5122,
      "ease": "linear",
-     "scale": 1.142037,
+     "scale": 1.204125,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5123,
      "ease": "linear",
-     "scale": 1.143129,
+     "scale": 1.206045,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5124,
      "ease": "linear",
-     "scale": 1.144185,
+     "scale": 1.207929,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5125,
      "ease": "linear",
-     "scale": 1.145209,
+     "scale": 1.209781,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5126,
      "ease": "linear",
-     "scale": 1.146203,
+     "scale": 1.211603,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5127,
      "ease": "linear",
-     "scale": 1.14717,
+     "scale": 1.213397,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5128,
      "ease": "linear",
-     "scale": 1.148112,
+     "scale": 1.215168,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5129,
      "ease": "linear",
-     "scale": 1.149033,
+     "scale": 1.216916,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5130,
      "ease": "linear",
-     "scale": 1.149934,
+     "scale": 1.218645,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5131,
      "ease": "linear",
-     "scale": 1.150819,
+     "scale": 1.220358,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5132,
      "ease": "linear",
-     "scale": 1.151691,
+     "scale": 1.222057,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5133,
      "ease": "linear",
-     "scale": 1.152551,
+     "scale": 1.223746,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5134,
      "ease": "linear",
-     "scale": 1.153404,
+     "scale": 1.225426,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5135,
      "ease": "linear",
-     "scale": 1.154251,
+     "scale": 1.227101,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5136,
      "ease": "linear",
-     "scale": 1.155095,
+     "scale": 1.228773,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5137,
      "ease": "linear",
-     "scale": 1.155939,
+     "scale": 1.230444,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5138,
      "ease": "linear",
-     "scale": 1.156782,
+     "scale": 1.232116,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5139,
      "ease": "linear",
-     "scale": 1.157626,
+     "scale": 1.233788,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5140,
      "ease": "linear",
-     "scale": 1.15847,
+     "scale": 1.235459,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5141,
      "ease": "linear",
-     "scale": 1.159314,
+     "scale": 1.237131,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5142,
      "ease": "linear",
-     "scale": 1.160157,
+     "scale": 1.238802,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5143,
      "ease": "linear",
-     "scale": 1.161001,
+     "scale": 1.240474,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5144,
      "ease": "linear",
-     "scale": 1.161845,
+     "scale": 1.242146,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5145,
      "ease": "linear",
-     "scale": 1.162689,
+     "scale": 1.243817,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5146,
      "ease": "linear",
-     "scale": 1.163532,
+     "scale": 1.245489,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5147,
      "ease": "linear",
-     "scale": 1.164376,
+     "scale": 1.24716,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5148,
      "ease": "linear",
-     "scale": 1.16522,
+     "scale": 1.248832,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5149,
      "ease": "linear",
-     "scale": 1.166064,
+     "scale": 1.250504,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5150,
      "ease": "linear",
-     "scale": 1.166908,
+     "scale": 1.252175,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5151,
      "ease": "linear",
-     "scale": 1.167751,
+     "scale": 1.253847,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5152,
      "ease": "linear",
-     "scale": 1.168595,
+     "scale": 1.255519,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5153,
      "ease": "linear",
-     "scale": 1.169439,
+     "scale": 1.25719,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5154,
      "ease": "linear",
-     "scale": 1.170283,
+     "scale": 1.258862,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5155,
      "ease": "linear",
-     "scale": 1.171126,
+     "scale": 1.260533,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5156,
      "ease": "linear",
-     "scale": 1.17197,
+     "scale": 1.262205,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5157,
      "ease": "linear",
-     "scale": 1.172814,
+     "scale": 1.263877,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5158,
      "ease": "linear",
-     "scale": 1.173658,
+     "scale": 1.265548,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5159,
      "ease": "linear",
-     "scale": 1.174501,
+     "scale": 1.26722,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5160,
      "ease": "linear",
-     "scale": 1.175345,
+     "scale": 1.268891,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5161,
      "ease": "linear",
-     "scale": 1.176189,
+     "scale": 1.270563,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5162,
      "ease": "linear",
-     "scale": 1.177033,
+     "scale": 1.272235,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5163,
      "ease": "linear",
-     "scale": 1.177876,
+     "scale": 1.273906,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5164,
      "ease": "linear",
-     "scale": 1.17872,
+     "scale": 1.275578,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5165,
      "ease": "linear",
-     "scale": 1.179564,
+     "scale": 1.277249,
      "cx": 540,
      "cy": 700
     },
     {
      "f": 5166,
      "ease": "linear",
-     "scale": 1.180408,
+     "scale": 1.278921,
      "cx": 540,
      "cy": 700
     }
@@ -11114,7 +11817,29 @@
        "f": 5047,
        "drawing": "rock_sit_public_look_down",
        "drawing_b": "rock_sit_public_look_down",
-       "blend": 0.0
+       "blend": 0.0,
+       "tongue": 0.0
+      },
+      {
+       "f": 5121,
+       "tongue": 1.0,
+       "ease": "step",
+       "why": "idle tongue flick (life pass)"
+      },
+      {
+       "f": 5123,
+       "tongue": 2.0,
+       "ease": "step"
+      },
+      {
+       "f": 5125,
+       "tongue": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 5127,
+       "tongue": 0.0,
+       "ease": "step"
       }
      ]
     },
@@ -11148,7 +11873,7 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.5,
+     "amp": 6.0,
      "period": 145.0,
      "f0": 5047,
      "f1": 5167,
@@ -11158,7 +11883,7 @@
      "target": "actor:newflock",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 120.0,
      "f0": 5047,
      "f1": 5167,
@@ -11183,6 +11908,27 @@
      "f0": 5047,
      "f1": 5167,
      "why": "reeds sway"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 5047,
+     "f1": 5167,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 59.400000000000006
+    },
+    {
+     "target": "actor:newflock",
+     "channel": "shuffle",
+     "kind": "saw",
+     "amp": 1.0,
+     "period": 90,
+     "f0": 5047,
+     "f1": 5167,
+     "why": "the group shuffles: heads bob, a wing fluffs (idle life)"
     }
    ],
    "f0": 5047,
@@ -11212,7 +11958,7 @@
     {
      "f": 5254,
      "ease": "linear",
-     "scale": 1.075023,
+     "scale": 1.148631,
      "cx": 540,
      "cy": 760
     }
@@ -11227,11 +11973,12 @@
        "drawing": "close_34FL_look_flock",
        "drawing_b": "close_34FL_look_flock",
        "blend": 0.0,
-       "pupil": 0.0
+       "eye.look": 0.0,
+       "head_yaw": 0.0
       },
       {
        "f": 5182,
-       "pupil": 0.0
+       "eye.look": 0.0
       },
       {
        "f": 5191,
@@ -11242,7 +11989,7 @@
       },
       {
        "f": 5192,
-       "pupil": 1.0,
+       "eye.look": 1.0,
        "ease": "in_out_cubic",
        "why": "his eyes slide to the lens, slowly (10 f in_out)"
       },
@@ -11266,6 +12013,11 @@
        "why": "'WILL': the head turns, slowing into the look"
       },
       {
+       "f": 5194,
+       "head_yaw": 0.2,
+       "ease": "step"
+      },
+      {
        "f": 5195,
        "drawing": "turn_1",
        "drawing_b": "turn_2",
@@ -11275,6 +12027,11 @@
       {
        "f": 5196,
        "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 5196,
+       "head_yaw": 0.4,
        "ease": "step"
       },
       {
@@ -11290,6 +12047,11 @@
        "ease": "step"
       },
       {
+       "f": 5199,
+       "head_yaw": 0.6,
+       "ease": "step"
+      },
+      {
        "f": 5201,
        "drawing": "turn_3",
        "drawing_b": "turn_4",
@@ -11299,6 +12061,11 @@
       {
        "f": 5202,
        "blend": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 5202,
+       "head_yaw": 0.8,
        "ease": "step"
       },
       {
@@ -11312,6 +12079,15 @@
        "f": 5206,
        "blend": 1.0,
        "ease": "step"
+      },
+      {
+       "f": 5206,
+       "head_yaw": 1.0,
+       "ease": "step"
+      },
+      {
+       "f": 5206,
+       "eye.look": 1.0
       }
      ]
     }
@@ -11321,11 +12097,22 @@
      "target": "actor:lizard",
      "channel": "dy",
      "kind": "sine",
-     "amp": 2.0,
+     "amp": 5.0,
      "period": 140.0,
      "f0": 5167,
      "f1": 5255,
      "why": "breath (smooth px), period 140.0 f"
+    },
+    {
+     "target": "actor:lizard",
+     "channel": "tail.swing",
+     "kind": "sine",
+     "amp": 1.0,
+     "period": 150,
+     "f0": 5167,
+     "f1": 5255,
+     "why": "the lizard's slow tail sway (idle life)",
+     "phase": 60.50000000000001
     }
    ],
    "f0": 5167,
@@ -11340,7 +12127,7 @@
      "S": 5193,
      "editor_vowel": 5183,
      "rule": "beat",
-     "what": "his eyes slide slowly to the lens (10 f in_out) and rest there 1 f before 'YOU' (5193); the head still"
+     "what": "his eyes slide slowly to the lens (`eye.look` 10 f in_out) and rest there 1 f before 'YOU' (5193); the head still"
     },
     {
      "f": 5206,
@@ -11349,7 +12136,7 @@
      "word": "will.",
      "S": 5207,
      "rule": "beat",
-     "what": "the head turn lands 1 f before 'WILL' (5207): 4 turn drawings spaced 2-2-3-3-4 f (slowing into the look), then held: no blink, no tongue, breath only"
+     "what": "the head turn lands FRONT 1 f before 'WILL' (5207): `head_yaw` 0.2-0.4-0.6-0.8-1.0 with the 4 turn drawings spaced 2-2-3-3-4 f (slowing); `eye.look` 1 = pupils centred on the lens, both eyes; then held: no blink, no tongue, breath and drift only"
     }
    ]
   }

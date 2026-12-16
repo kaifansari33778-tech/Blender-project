@@ -50,7 +50,7 @@ OV = {
     20: (381, "SAFE-ly: s 369-380, ei 381 (the Director's 368 = word start + 1)"),
     24: (432, "THEM: hedge: th 428-431, e 432 (weak, unstressed line end)"),
     28: (519, "CALLED: k closure 512-515, burst 516-517, a 519"),
-    31: (570, "HE-ro: 'their' to 556, h 557-569 (13 f of breathy hiss), e 570 (Editor 556 = the word start)"),
+    31: (556, "HE-ro: the Editor and the critic set the vowel = the word frame 556 (the h opens straight into it; my band reading put a breathy onset to 569). The chain lands ON the cut 556"),
     35: (705, "SAW: s 696-704, aw 705"),
     41: (782, "ROCK: 'a' 777-779, r 780-781, o 782 (Editor 779)"),
     49: (969, "SAID: s 961-968, e 969 (the lead's 'about 962' = the word start)"),
@@ -246,7 +246,7 @@ def tag_carry(sid, oid):
 # ---------------------------------------------------------------- camera: drift >= 0.5 px a frame (mean displacement of a 55 x 97 grid)
 GX, GY = np.meshgrid(np.linspace(0, 1080, 55), np.linspace(0, 1920, 97))
 def mean_dist(cx, cy): return float(np.hypot(GX - cx, GY - cy).mean())
-DRIFT_PX = 0.53
+DRIFT_PX = 1.05            # critic v1: >= 1 px a frame (was 0.53)
 CAMS = {}
 def cam(sid, direction=None, about=None, z_start=None, span=None, keys=None, note_=""):
     """linear zoom drift: 'push' (z up from z_start or 1.0) or 'pull' (down to 1.0); rate so the mean picture point moves >= DRIFT_PX a frame.
@@ -367,22 +367,21 @@ def s5():
     need(sid, "lizard lifted_start -> crowd_surf (latched), dy; crowd rush_in reads rush saw -> hoist (latched), dy; pearl cheer dy, blink; bg water, reeds")
 
 def s6():
-    sid = "6"; f0, f1 = fr(sid); L = G(31); Lb = 600
-    la, lb = st("rock_crowned", "lizard", "on top of the rock; `garland.drop` 0 = the daisy chain in Pearl's beak above his head, 1 = round his neck; `garland.swing` = its settle"), \
+    sid = "6"; f0, f1 = fr(sid); s_(31); L = f0; Lb = 600
+    la, lb = st("rock_crowned", "lizard", "on top of the rock; `garland.drop` 1 = the daisy chain round his neck (it lands ON the cut); `garland.swing` = its settle (-1..1)"), \
         st("rock_crowned_bliss", "lizard", "chin lifted, eyes shut in bliss, the chain on")
-    liz = [hold(f0, la, **{"garland.drop": 0.0, "garland.swing": 0.0})] + \
-        perframe(sid, "lizard", "garland.drop", f0, L, lambda t: t * t, why="the chain drops from Pearl's beak over his head (gravity t^2), from the cut", kind="fall") + \
-        [K(L + 2, ease="out_cubic", **{"garland.swing": 1.0}), K(L + 5, ease="in_out_cubic", **{"garland.swing": -0.4}), K(L + 9, ease="in_out_cubic", **{"garland.swing": 0.0})] + \
-        swap(sid, "lizard", Lb, la, lb, over=OV_S, sn=6, why="bliss")
-    exempt(sid, "lizard", "the chain is falling from the cut (the lead's 556) and lands 1 f before 'HE-ro' (570): one drop across the opening")
-    beat(sid, 31, L, "lizard", "chan", "G2: the daisy chain drops from Pearl's beak (t^2 from the cut 556) and lands round his neck 1 f before 'HE-ro' (570); a 1-0.4-0 swing settles it in 9 f", "gag", ch="garland.drop", v=1.0, gag="G2")
+    liz = [hold(f0, la, **{"garland.drop": 1.0, "garland.swing": 1.0}), K(f0 + 2, ease="out_cubic", **{"garland.swing": -0.5}), K(f0 + 4, ease="in_out_cubic", **{"garland.swing": 0.15}),
+           K(f0 + 8, ease="in_out_cubic", **{"garland.swing": 0.0})] + swap(sid, "lizard", Lb, la, lb, over=OV_S, sn=6, why="bliss")
+    MOVES.append(dict(sid=sid, actor="lizard", ch="garland.swing", start=f0, L=f0 + 8, kind="settle", why="the chain's landing settle"))
+    exempt(sid, "lizard", "G2 (critic M4, option a): the chain lands ON the cut 556 = the vowel of 'HE-ro'; the 4-8 f settle starts there")
+    beat(sid, 31, L, "lizard", "chan", "G2: the daisy chain lands round his neck ON the cut 556 ('HE-ro', vowel 556), Pearl's beak just empty above him; the chain settles 1 -> -0.5 -> 0.15 -> 0 in 8 f", "gag", ch="garland.drop", v=1.0, gag="G2")
     beat(sid, None, Lb, "lizard", "swap", "he lifts his chin and shuts his eyes in bliss (latch, 1.04 -> 1 over 6 f; the Director's 600, after the word)", "free", target=lb)
-    shot(sid, camera=cam(sid, "push"), actors={"lizard": A(f0, liz), "pearl": A(f0, [hold(f0, st("scratch_O", "pearl", "scratching the final O, the chain in her beak while `garland.drop` is 0 (then empty-beaked); `scratch` saw = her foot"))], blinks=[L + 14]),
+    shot(sid, camera=cam(sid, "push"), actors={"lizard": A(f0, liz), "pearl": A(f0, [hold(f0, st("scratch_O", "pearl", "beak just open above his head (she has just dropped the chain), then scratching the final O; `scratch` saw = her foot"))], blinks=[f0 + 22]),
          "rock": A(f0, [hold(f0, st("front_letters_fresh", "rock", "the rock's front: HERO fresh in the mud, daisies on top"))])},
-         loops=[saw("actor:pearl", "scratch", L + 2, f1, 16, "Pearl scratches the O (8 f a stroke)"), breath("lizard", L + 10, Lb - 2, 2.0, 120), breath("lizard", Lb + 7, f1, 2.5, 130),
+         loops=[saw("actor:pearl", "scratch", f0 + 10, f1, 16, "Pearl scratches the O (8 f a stroke)"), breath("lizard", Lb + 7, f1, 2.5, 130),
                 saw("bg:dust", "drift", f0, f1, 90, "sunlit dust over the mud")])
-    note(sid, f0, "lizard + pearl", f"G2 'HE-ro' (S {S(31)}: the h hisses 557-569; Editor and the lead 556 = the word start): `garland.drop` t^2 0 -> 1 {f0}-{L} (from the cut), lands {L}; `garland.swing` 0 -> 1 -> -0.4 -> 0 {L}-{L + 9}; rock_crowned_bliss latched {Lb} (1.04); Pearl scratches from {L + 2}, blink {L + 14}")
-    need(sid, "lizard rock_crowned reads garland.drop 0-1 (the chain's drawn fall from Pearl's beak to his neck) and garland.swing (-1..1, the settle) -> rock_crowned_bliss (latched), dy; pearl scratch_O holds the chain in her beak while garland.drop == 0, reads scratch saw, blink; rock static; bg dust")
+    note(sid, f0, "lizard + pearl", f"G2 'HE-ro' (vowel {S(31)} by the Editor and the critic): the chain is ON his neck from the cut {f0} (`garland.drop` 1) and settles `garland.swing` 1 -> -0.5 ({f0 + 2}) -> 0.15 ({f0 + 4}) -> 0 ({f0 + 8}); Pearl's beak just empty above him; rock_crowned_bliss latched {Lb} (1.04); Pearl scratches from {f0 + 10}, blink {f0 + 22}")
+    need(sid, "lizard rock_crowned reads garland.drop (1 = round his neck) and garland.swing (-1..1, the landing settle) -> rock_crowned_bliss (latched), dy; pearl scratch_O (beak empty) reads scratch saw, blink; rock static; bg dust")
 
 # ====================================================================== THE ROCK, NIGHTS 7-13 (cold: no overshoot)
 def s7():
@@ -595,7 +594,7 @@ def s22():
             "lizard": A(f0, [hold(f0, st("rock_sit_public", "lizard", "on the rock, belly 2, garland brown"))])}
     for a_, t_ in (("night", nb), ("rock", rb), ("flock", fb)): beat(sid, 98, L, a_, "swap", f"a new night in one frame on 'NIGHT' (latched, no overshoot): {t_}", "beat", target=t_)
     shot(sid, camera=cam(sid, "push", note_="R_CAM creeps in from 1.0"), actors=acts, loops=[breath("lizard", f0, f1, 2.5, 140), breath("flock", f0, f1, 2.0, 120)] + RIVER(f0, f1))
-    note(sid, L, "night + rock + flock", f"QUIET. 'NIGHT' (S {S(98)}): n2 + back_pile7 + log_row_12 latched on ONE frame {L}; no tongue flicks in the montage (played cold)")
+    note(sid, L, "night + rock + flock", f"QUIET. 'NIGHT' (S {S(98)}): n2 + back_pile7 + log_row_12 latched on ONE frame {L}")
     need(sid, "night n1 -> n2 (latched light state); rock back_pile6 -> back_pile7; flock log_row_handful -> log_row_12 (dy); lizard rock_sit_public dy; bg water, reeds")
 
 def s23():
@@ -738,21 +737,18 @@ def s33():
     need(sid, "lizard rock_sit_public_front dy, tongue; newhen peck (peck saw) -> admire_fluff (latched), dy, blink; newflock peck saw; bg water, reeds")
 
 def s34():
-    sid = "34"; f0, f1 = fr(sid); L = G(143)
-    left = [st("scan_centre", "lizard", "looking out over the river like a lifeguard")] + [st(f"scan_l{k}", "lizard", f"ADD: the scan left, drawing {k} of 4") for k in (1, 2, 3)] + \
-        [st("scan_left", "lizard", "the head turned left across the water (4 of 4)")]
-    right = [st(f"scan_r{k}", "lizard", f"ADD: the scan right, drawing {k} of 4 (r1 passes the centre)") for k in (1, 2, 3)] + [st("scan_right", "lizard", "the head turned right (4 of 4)")]
-    FL = [L - 12, L - 8, L - 4, L]; Lr = L + 24; FR = [Lr, Lr + 4, Lr + 8, Lr + 12]
-    liz = [hold(f0, left[0])] + seq(sid, "lizard", FL, left, why="the scan left, 4 drawings on fours, eyes first", kind="scan") + \
-        seq(sid, "lizard", FR, [left[-1]] + right, why="after a 20 f hold, the scan right", kind="scan")
-    beat(sid, 143, L, "lizard", "swap", f"G6b: the lifeguard scan left in 4 drawings on fours from {FL[0]} (the lead's 'about 3191'), the head fully left 1 f before 'CHICK-en' (3206); no overshoot", "gag", target="scan_left", gag="G6b")
-    beat(sid, None, FR[-1], "lizard", "swap", f"after 20 f at the left, the scan right (4 drawings on fours {FR[0]}-{FR[-1]}); hold into the breath before 'Psychologists'", "free", target="scan_right")
+    sid = "34"; f0, f1 = fr(sid); L = G(143); Lr = L + 36
+    liz = [hold(f0, st("scan_centre", "lizard", "looking out over the river like a lifeguard; the BODY stays put; `head_yaw` -1 = the head turned left across the water (the scan_left head), +1 = right (the scan_right head), 0 = centre"), head_yaw=0.0)] + \
+        chan(sid, "lizard", "head_yaw", L - 12, L, 0.0, -1.0, ease="in_out_cubic", why="the head alone scans left (12 f), eyes first", kind="scan") + \
+        chan(sid, "lizard", "head_yaw", Lr - 24, Lr, -1.0, 1.0, ease="in_out_cubic", why="after a 12 f hold, the head scans across to the right (24 f)", kind="scan")
+    beat(sid, 143, L, "lizard", "chan", f"G6b: the head alone scans left (`head_yaw` 0 -> -1 in_out {L - 12}-{L}; the body stays put), fully left 1 f before 'CHICK-en' (3206); no overshoot", "gag", ch="head_yaw", v=-1.0, gag="G6b")
+    beat(sid, None, Lr, "lizard", "chan", f"after 12 f at the left, the head scans across to the right (`head_yaw` -1 -> 1 in_out {Lr - 24}-{Lr}); held into the breath before 'Psychologists'", "free", ch="head_yaw", v=1.0)
     USED.add(142)
-    shot(sid, camera=cam(sid, "push", note_="'locked': the slowest creep, the scan is the move"), actors={"lizard": A(f0, liz),
+    shot(sid, camera=cam(sid, "push", note_="'locked': the slow creep, the scan is the move"), actors={"lizard": A(f0, liz),
          "newhen": A(f0, [hold(f0, st("ots_look_up", "newhen", "lower left, looking up at him"))], blinks=[f0 + 30, 3262])},
          loops=[breath("lizard", f0, f1, 2.5, 140), breath("newhen", f0, f1, 2.0, 120)] + RIVER(f0, f1))
-    note(sid, FL[0], "lizard", f"COLD. G6b: scan_l1 {FL[0]}, scan_l2 {FL[1]}, scan_l3 {FL[2]}, scan_left {FL[3]} ('CHICK-en' S {S(143)}; 'DROWN-ing' S {S(142)} is 5 f after the cut); hold 20 f; scan_r1 {FR[0]}, r2 {FR[1]}, r3 {FR[2]}, scan_right {FR[3]}; hold {f1 - FR[3]} f to the cut")
-    need(sid, "lizard scan_centre -> ADD scan_l1..l3 -> scan_left -> ADD scan_r1..r3 -> scan_right (latched, on fours), dy; newhen ots_look_up dy, blink; bg water, reeds")
+    note(sid, L - 12, "lizard", f"COLD. G6b, head only (critic): `head_yaw` 0 -> -1 {L - 12}-{L} ('CHICK-en' S {S(143)}), hold 12 f, -1 -> 1 {Lr - 24}-{Lr}, hold {f1 - Lr} f to the cut. The body drawing never changes")
+    need(sid, "lizard scan_centre: the BODY fixed, the head layer reads head_yaw -1..1 (draw the scan_left / scan_right heads as the extremes; rotate / swap the head layer only), dy; newhen ots_look_up dy, blink; bg water, reeds")
 
 # ====================================================================== THE LESSON 35-43 (QUIET)
 def lamp(sid, L, name, why):
@@ -986,20 +982,86 @@ def s54():
 
 def s55():
     sid = "55"; f0, f1 = fr(sid); Le = G(229); Lw = G(230)
-    la, le = st("close_34FL_look_flock", "lizard", "close three-quarter, looking at the flock off left; `pupil` 0-1 = the eyes slide to the lens"), st("eyes_to_lens", "lizard", "the head still, the eyes on the lens")
+    la, le = st("close_34FL_look_flock", "lizard", "close three-quarter, looking at the flock off left; `eye.look` 0-1 = the eyes slide from the flock to the lens"), st("eyes_to_lens", "lizard", "the head still, the eyes on the lens")
     turns = [st(f"turn_{k}", "lizard", f"ADD: the head turning to the lens, drawing {k} of 4 (the eyes stay on the lens)") for k in (1, 2, 3, 4)]
-    lb = st("look_at_lens", "lizard", "looking straight at us, the public smile not quite forming")
-    FT = [Le + 2, Le + 4, Le + 7, Le + 10, Lw]
-    liz = [hold(f0, la, pupil=0.0)] + chan(sid, "lizard", "pupil", Le - 10, Le, 0.0, 1.0, why="his eyes slide to the lens, slowly (10 f in_out)", kind="eyes") + \
-        swap(sid, "lizard", Le, la, le, why="'YOU': the eyes on the lens") + seq(sid, "lizard", FT, [le] + turns + [lb], why="'WILL': the head turns, slowing into the look", kind="turn")
-    beat(sid, 229, Le, "lizard", "swap", "his eyes slide slowly to the lens (10 f in_out) and rest there 1 f before 'YOU' (5193); the head still", "beat", target=le)
-    beat(sid, 230, Lw, "lizard", "swap", "the head turn lands 1 f before 'WILL' (5207): 4 turn drawings spaced 2-2-3-3-4 f (slowing into the look), then held: no blink, no tongue, breath only", "beat", target=lb)
-    shot(sid, camera=cam(sid, "push", note_="'locked' for the look: the slowest creep toward his eyes"), actors={"lizard": A(f0, liz)}, loops=[breath("lizard", f0, f1, 2.0, 140)])
-    note(sid, Le, "lizard", f"QUIET. 'YOU' (S {S(229)}: y 5189-5192; Editor 5183 = the word start): `pupil` {Le - 10}-{Le}, eyes_to_lens latched {Le}; 'WILL' (S {S(230)}): turn_1 {FT[0]}, turn_2 {FT[1]}, turn_3 {FT[2]}, turn_4 {FT[3]}, look_at_lens {FT[4]}; held {f1 - Lw} f to the card: breath 2 px and the camera creep only")
-    need(sid, "lizard close_34FL_look_flock reads pupil 0-1 -> eyes_to_lens -> ADD turn_1..turn_4 -> look_at_lens (latched), dy")
+    lb = st("look_at_lens", "lizard", "FRONT: both eyes, pupils centred ON the lens (looking into the camera), the public smile not quite forming")
+    FT = [Le + 2, Le + 4, Le + 7, Le + 10, Lw]; YAW = [0.2, 0.4, 0.6, 0.8, 1.0]
+    liz = [hold(f0, la, **{"eye.look": 0.0, "head_yaw": 0.0})] + chan(sid, "lizard", "eye.look", Le - 10, Le, 0.0, 1.0, why="his eyes slide to the lens, slowly (10 f in_out)", kind="eyes") + \
+        swap(sid, "lizard", Le, la, le, why="'YOU': the eyes on the lens") + seq(sid, "lizard", FT, [le] + turns + [lb], why="'WILL': the head turns, slowing into the look", kind="turn") + \
+        [K(f, ease="step", head_yaw=y) for f, y in zip(FT, YAW)] + [K(Lw, **{"eye.look": 1.0})]
+    beat(sid, 229, Le, "lizard", "swap", "his eyes slide slowly to the lens (`eye.look` 10 f in_out) and rest there 1 f before 'YOU' (5193); the head still", "beat", target=le)
+    beat(sid, 230, Lw, "lizard", "swap", "the head turn lands FRONT 1 f before 'WILL' (5207): `head_yaw` 0.2-0.4-0.6-0.8-1.0 with the 4 turn drawings spaced 2-2-3-3-4 f (slowing); `eye.look` 1 = pupils centred on the lens, both eyes; then held: no blink, no tongue, breath and drift only", "beat", target=lb)
+    shot(sid, camera=cam(sid, "push", note_="the slow creep toward his eyes"), actors={"lizard": A(f0, liz)}, loops=[breath("lizard", f0, f1, 2.0, 140)])
+    note(sid, Le, "lizard", f"QUIET. 'YOU' (S {S(229)}): `eye.look` {Le - 10}-{Le}, eyes_to_lens latched {Le}; 'WILL' (S {S(230)}): turn_1 {FT[0]}, turn_2 {FT[1]}, turn_3 {FT[2]}, turn_4 {FT[3]}, look_at_lens {FT[4]} with `head_yaw` stepped 0.2/0.4/0.6/0.8/1.0 on the same frames and `eye.look` 1 held: a FRONT drawing, both eyes, pupils on the lens (critic M3); held {f1 - Lw} f to the card: breath and the camera creep only")
+    need(sid, "lizard close_34FL_look_flock reads eye.look 0-1 (pupils from the flock to the lens) -> eyes_to_lens -> ADD turn_1..turn_4 -> look_at_lens (latched; FRONT, both eyes, pupils centred on the lens); head_yaw 0-1 (1 = full front) and eye.look 1 held to the card; dy")
 
 FUNCS = [globals()["s%d" % k] for k in range(1, 56)]
 for fn in FUNCS: fn()
+
+# ---------------------------------------------------------------- LIFE PASS (critic v1: 64.6% still frames, breath invisible at phone size)
+# 1) every dy loop (breath, bobs) at least 5 px, at most 8 px at 1080 wide (rescue bob identical in 2/19-21 since all get the same factor);
+# 2) the lizard's tail sways on every lizard drawing (`tail.swing` -1..1, 150 f); groups shuffle (`shuffle` saw, 90 f);
+# 3) no stretch over 60 f in any shot without an event: a tongue flick (lizard), a 3 f blink (hens, people), or a group shuffle pulse.
+NO_TONGUE = {"surface_jaws_34FL", "heave_up_34FL", "rescue_pose", "setdown_hold_34FR_high", "loom_jaws_open", "anticip_jaws_wide", "strike_clamp", "chin_edge",
+             "rock_bask_eyes_shut", "rock_bask_eyes_shut_far", "bask_tail_sweep", "edge_head_eyes_shut", "private_tongue_out", "private_tongue_fork", "private_tongue_flick",
+             "tongue_flick_feather", "tongue_fork_in", "rock_crowned_bliss", "profile_eye_side", "profile_curl", "lifted_start", "crowd_surf"}
+NOBLINK_L = {"hang_flap_wet", "awed_turned", "glare_frog", "eyes_round", "sink", "corner_asleep", "speckled_asleep", "log_row_asleep", "lean_eyes_closed", "asleep_heap",
+             "behind_asleep", "hang_wet_dazed", "startle", "run_right", "whip_to_river", "rock_look_up", "in_jaws", "ring_roost_tuck", "cheer_120", "cheer_80", "cheer_25",
+             "hoist_four_wobble", "hoist", "rush_in", "one_eye_open", "gone", "pecking_200", "front_row_soft", "front_rows_awed", "watch_120", "watch_80", "watch_25",
+             "log_row_wake_gap", "yard_120_gaps", "yard_120_gaps_high", "yard_turning", "ots_four_to_rock", "edge_search_150", "glare_frog", "log_row_facing", "log_row_facing_gap",
+             "log_row_settle", "log_row_look_left", "log_row_handful", "log_row_12", "log_row_4", "log_row_2", "peck_bank", "peck_round_rock", "ring_roost", "log_facing_river",
+             "front_facing_river", "heads_bottom_edge", "steps_look_up", "umbrella_high_view", "cheer"}
+GROUPS = {"crowd", "flock", "newflock"}
+NOLIFE = {"shadow", "rock", "newrock", "night", "burst", "feather", "splash", "gate", "reflection", "snout", "frog"}
+LIFE_ADDED = []
+for sid, sh in shots.items():
+    for L_ in sh.get("loops", []):
+        if L_["channel"] == "dy" and L_["amp"] > 0: L_["amp"] = round(min(8.0, max(5.0, L_["amp"] * 2.4)), 2)
+    f0, f1 = SHOT[sid]["f0"], SHOT[sid]["f1"]
+    if sid == "29": continue                        # the kill: every loop frozen before the strike, by design
+    for aid in sh["actors"]:
+        if aid == "lizard" and not any(L_["target"] == "actor:lizard" and L_["channel"] == "tail.swing" for L_ in sh["loops"]):
+            sh["loops"].append(loop("actor:lizard", "tail.swing", f0, f1, 1.0, 150, phase=1.1 * int(sid), why="the lizard's slow tail sway (idle life)"))
+        if aid in GROUPS: sh["loops"].append(saw("actor:" + aid, "shuffle", f0, f1, 90, "the group shuffles: heads bob, a wing fluffs (idle life)"))
+def drawing_at(sid, aid, f):
+    d = shots[sid]["actors"][aid]["keys"][0].get("drawing")
+    for t_ in sorted([c for c in CHANGES if c["sid"] == sid and c["actor"] == aid], key=lambda c: c["L"]):
+        if t_["L"] <= f: d = t_["b"]
+    return d
+def events(sid):
+    ev = {SHOT[sid]["f0"], SHOT[sid]["f1"]}
+    ev |= {c["L"] for c in CHANGES if c["sid"] == sid}
+    for m in MOVES:
+        if m["sid"] == sid and m.get("kind") != "travel": ev |= set(range(m["start"], m.get("end", m["L"]) + 1, 1))
+    for aid, A_ in shots[sid]["actors"].items(): ev |= {b_["f"] for b_ in A_.get("blinks", [])}
+    return sorted(ev)
+def busy(sid, aid, f):
+    return any(m["sid"] == sid and m["actor"] == aid and m.get("kind") != "travel" and m["start"] - 4 <= f <= m.get("end", m["L"]) + 4 for m in MOVES + CHANGES) or \
+        any(abs(b_["f"] - f) < 20 for b_ in shots[sid]["actors"][aid].get("blinks", []))
+for sid in ORDER:
+    if sid not in shots or sid in ("29",): continue
+    hold_end = 5206 if sid == "55" else None
+    for _ in range(12):
+        ev = events(sid); gaps = [(a_, b_) for a_, b_ in zip(ev, ev[1:]) if b_ - a_ > 60 and not (hold_end and a_ >= hold_end)]
+        if not gaps: break
+        a_, b_ = max(gaps, key=lambda g: g[1] - g[0]); f = (a_ + b_) // 2; done = False
+        acts = shots[sid]["actors"]
+        if "lizard" in acts and drawing_at(sid, "lizard", f) not in NO_TONGUE and not busy(sid, "lizard", f) and sid != "55":
+            ks = acts["lizard"]["keys"]; ks[0].setdefault("tongue", 0.0)
+            ks += flick(sid, f - 3, why="idle tongue flick (life pass)"); ks.sort(key=lambda k: k["f"]); LIFE_ADDED.append((sid, "lizard", "tongue flick", f - 3)); done = True
+        if not done:
+            for aid in acts:
+                if aid in ("lizard",) or aid in GROUPS or aid in NOLIFE: continue
+                if drawing_at(sid, aid, f) in NOBLINK_L or busy(sid, aid, f): continue
+                acts[aid].setdefault("blinks", []).append(dict(f=int(f), frames=3, half=False)); acts[aid]["blinks"].sort(key=lambda b: b["f"])
+                LIFE_ADDED.append((sid, aid, "blink", f)); done = True; break
+        if not done:
+            g = next((x for x in acts if x in GROUPS), None) or next((x for x in acts if x not in NOLIFE and x != "lizard"), None) or next(iter(acts))
+            ch = "pulse"
+            acts[g]["keys"][0].setdefault(ch, 0.0)
+            acts[g]["keys"] += [K(f - 8, **{ch: 0.0}), K(f, ease="in_out_cubic", why="idle pulse: a head bob / fluff / settle (life pass)", **{ch: 1.0}), K(f + 10, ease="in_out_cubic", **{ch: 0.0})]
+            acts[g]["keys"].sort(key=lambda k: k["f"])
+            MOVES.append(dict(sid=sid, actor=g, ch=ch, start=f - 8, L=f, end=f + 10, kind="idle", why="idle pulse (life pass)")); LIFE_ADDED.append((sid, g, "pulse", f))
 
 for b in BEATS:
     shots[b["sid"]].setdefault("marks", []).append({k: v for k, v in dict(f=b["L"], actor=b["actor"], to=b["target"], ch=b["ch"], word=WORDS[b["word"]]["w"] if b["word"] else None,
@@ -1019,9 +1081,11 @@ json.dump(dict(meta=meta, shots=ALL), open(os.path.join(ROOT, "beats_full.json")
 CHANGES_FROM_PLAN = [
     "Every beat moved from the Director's word-start frames to 1 f before the stressed vowel read on the voice. Vowels later than the frames the plan or the lead gave: 'pulled' 42 (37), 'HUN-dreds' 203 (191), 'safely' 381 (368), 'called' 519 (513), 'HE-ro' 570 (556), 'saw' 705 (699), 'said' 969 (962), 'BLAMED' 1426 (1418), 'friends' 1614 (1605), 'un-TIL' 2242 (2232), 'crawled' 2988 (2980), 'HURT-ing' 3815 (3803), 'HOMES' 3919 (3907), 'COUN-tries' 4077 (4067), 'LOOKED' 5001 (4994), 'YOU' 5193 (5183), 'WILL' 5207 (5199).",
     "G1: the eye slide in 3 starts ON the cut 261 (the lead's frame) as a pupil slide (`eye.slide` 0 -> 1, 5 f) and lands 266, 1 f before 'WATCHED' (267).",
-    "G2: the daisy chain falls from the cut 556 (t^2) and lands 569, 1 f before the vowel of 'HE-ro' (570; 556-569 is the h).",
+    "G2 (critic v1): the daisy chain is round his neck ON the cut 556 (the Editor's and the critic's vowel of 'HE-ro') and settles in 8 f; the giver Pearl is in frame, beak just empty.",
     "G5: the rescue pose is complete at each cut (1776, 1871, 1951: the copy); the beat the lead asked for 0-3 f before the three vowels of 'a-NOTH-er' is the crowd's cheer erupting (ADD watch_120/80/25 -> cheer_120/80/25) at 1780, 1874, 1955.",
-    "G6b: the scan left on fours from 3193 (the lead's 'about 3191') landing 3205, 1 f before 'CHICK-en' (3206); the scan right 3229-3241.",
+    "G6b (critic v1): the head alone scans (`head_yaw` 0 -> -1 in_out 3193-3205, 1 f before 'CHICK-en' 3206; -1 -> 1 3217-3241); the body drawing never changes.",
+    "55 (critic v1): look_at_lens is a FRONT drawing, both eyes; `eye.look` 1 (pupils on the lens) from 5192 and `head_yaw` 0.2-1.0 stepped with the turn drawings.",
+    "Life pass (critic v1): dy loops 5-8 px, camera >= 1.05 px a frame, tail sway on every lizard drawing, group shuffle, and an idle flick / blink / pulse in every stretch over 60 f (29 excepted: the frozen kill).",
     "29: NO 1 f bump on the strike (the lead: no shake); the feather burst and the blood are latched on 2814 with the strike.",
     "44: the slow blink is the nictitating-membrane sweep (`membrane` channel), not a 3 f blink; the lizard has no 3 f blinks anywhere. A second sweep in 8 (the first night).",
     "R_CAM (8, 12, 13, 22, 23), NR_CAM (47, 50) and the Director's locked shots (14, 27, 29, 34, 55) creep in from 1.0 at >= 0.5 px a frame (the lead's drift rule).",
