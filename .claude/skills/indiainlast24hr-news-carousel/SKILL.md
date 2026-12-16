@@ -1,6 +1,6 @@
 ---
 name: indiainlast24hr-news-carousel
-description: Daily Indian news roundup carousel for @indiainlast24hr: people list, torn paper cover, slides, CTA prompts. Use when Moied pastes news headlines with links.
+description: Daily Indian news roundup carousel for @indiainlast24hr: people list, torn paper cover, slides, CTA prompts, news script. Use when Moied pastes news headlines with links.
 ---
 
 # @indiainlast24hr Daily News Carousel
@@ -36,30 +36,44 @@ Deliver ALL slides at once, in his original order.
 ### Step 4. CTA (only when he says "cta", "CAT", "now cta")
 One prompt.
 
-### Step 5. Script (when he says "script", "post script", "make the script")
-The text he types onto the images. See SCRIPT below.
+### News script (when he asks for the "news script" or "today's headlines")
+Write the day's stories in exactly this layout, his headlines word for word in CAPS, in his original order. The short label is a 2 to 4 word summary in CAPS. Location is the city and state where the story happened (city and country if abroad, or just "India" for nationwide stories). This template is his own format and is the ONE place the long dash after the slide number is allowed.
 
-### Step 6. Caption (only when asked)
-See Captions below.
+```
+# TODAY'S HEADLINES
 
-If he says "whole process" after picking people, deliver cover, slides, CTA, script and caption in one reply.
+---
+
+COVER
+
+TODAY'S HEADLINES
+
+---
+
+SLIDE 1 — SHORT LABEL
+
+FULL HEADLINE IN CAPS EXACTLY AS HE GAVE IT
+
+City, State
+
+---
+```
+
+Repeat the SLIDE block for every story, each followed by ---. If you are unsure of a location (e.g. where a deal was signed), say so in one line under the script.
+
+### Accuracy check (when he asks "is everything accurate", "recheck")
+Confirm the headlines are word for word and in his order, then list in short bullets every fact you could not confirm or that conflicts with other reporting, and any link whose URL is about a different story than the headline. Say plainly if you could not open his links and ask for screenshots.
 
 Then he may ask fixes on any single slide. Fix only what he asks, return that slide only, full prompt.
 
-If he asks a QUESTION about a slide (e.g. "are we using X as the main person?"), ANSWER ONLY. Do not regenerate the prompt unless he asks for it. He got angry when a whole prompt was dumped in reply to a yes or no question.
-
-If he says a headline is the same story as a previous day's, point it out in the people list and ask whether to swap it.
-
-If he asks who is more famous between two people, answer in two or three lines with a clear pick and why (national recognition, his audience).
-
 ## Universal prompt rules
 - Every prompt is ONE continuous line inside a code block. No line breaks inside.
-- Never use em dash or en dash anywhere in output (prompts, slide lines, captions). Use periods or commas. Only exception: the "SLIDE N — TITLE" lines in the SCRIPT format.
+- Never use em dash or en dash anywhere in output. Use periods or commas.
 - Keep prompts short and clean, under 10k characters. No needless texture or palette essays.
 - 1:1 square format always.
 - End every prompt with "No text, no overlays." (cover: "No text, no overlays, no logos anywhere.")
 - Serious composed natural expressions unless the story demands otherwise.
-- Realistic, grounded, editorial. Never cartoonish, never money raining from the sky, never fantasy glow. Slides and CTA use the documentary press photo opener by default (see SLIDES); the cover keeps the torn paper collage style.
+- Realistic, grounded, editorial. Never cartoonish, never money raining from the sky, never fantasy glow. If he says "more realistic", switch to the documentary press photo opener (see below).
 - Famous people: "Full Name exactly as shown in the reference image" plus short clothing description (e.g. Modi: white beard and white hair, rimless glasses, cream kurta with dark Nehru jacket). Do not invent faces.
 - If he says the generator fails on references and he will only upload a reference for one person, write "ONLY ONE REFERENCE IMAGE IS PROVIDED AND IT IS FOR [NAME] ONLY. All other heroes are generated from their real public appearance." and describe the others by name, role and look, without "reference image" wording.
 - Unknown or private people (victims, accused, soldiers, workers): NEVER a close-up invented face. Show them from behind, at a distance, faces turned away or covered. A news page cannot show fake faces as real people.
@@ -72,14 +86,13 @@ If he asks who is more famous between two people, answer in two or three lines w
 
 Structure (always in this order):
 1. Opener: "Photobashed editorial news collage shot on Canon EOS R5, 1:1 square format."
-2. HEROES on the RIGHT and CENTER, BIG and DOMINANT, solid opaque, chest up, close together and overlapping, never small sideline figures. ALWAYS a dynamic STAGGERED arrangement at different heights and depths, never standing in a straight line: biggest hero FRONT RIGHT AND LOWER (closest to camera), second HIGHER UP behind his shoulder with head near the top edge, third at MIDDLE HEIGHT toward center, fourth LOWER toward center. Write the position labels in caps in the prompt:
+2. HEROES on the RIGHT and CENTER, BIG and DOMINANT, solid opaque, chest up, close together and overlapping, never small sideline figures:
    - 3 heroes: biggest ~45%, second ~35%, third ~30%, together ~65% of frame.
    - 4 heroes: ~42%, ~32%, ~28%, ~28%, together ~70%.
-   - Make sure every face is FULLY VISIBLE. If one gets hidden, rewrite as a staggered side by side row with only shoulders overlapping, each in its own clear space, heads at similar height.
+   - NEVER put the heroes in a single straight row. Arrange them as a staggered scattered cluster at different heights and depths on the right and center: one big at FRONT RIGHT with head near the top edge, one set HIGHER in the frame and slightly behind, one positioned LOWER in the frame and in front. Overlapping at the shoulders, a bit random, but all on the same right and center side.
+   - Make sure every face is FULLY VISIBLE and unobstructed in that staggered layout.
    - Indian tricolour ghosted at 10% opacity behind the biggest hero. Foreign leaders get their own flag ghosted behind them.
-   - The highest placed hero's head reaches near the top edge.
-   - Brand signatures: if he asks, a founder can get their company logo ghosted at ~20% behind them (e.g. Flipkart logo behind Sachin Bansal). Then the closing line becomes "No text, no overlays, no other logos anywhere except the [Brand] logo behind [Name]."
-   - If the generator fails on one person's face: remove anything near the face (bandages, props), say "his face copied precisely from the reference photo with the same facial structure", describe key features, "face turned directly toward the camera, clearly lit and fully unobstructed with nothing overlapping his face", and tell him to upload one clear front facing photo.
+   - Biggest hero's head reaches near the top edge.
    - Controversial villains (terror chiefs, fugitives) get "darker moodier lighting on him".
 3. LEFT 30 to 35% AND BEHIND THE HEROES: 4 to 5 large overlapping torn paper edged photo scenes on different depth planes (FRONT LEFT, OVERLAPPING UPPER LEFT, OVERLAPPING LOWER LEFT, DEEPER LAYER behind heroes, DEEPEST BACK), bleeding into one continuous seamless world. Use the most dramatic, brutal, controversial stories of the day as actual realistic depictions of what happened. Scenes LARGE and clearly visible, not thin strips.
 4. "Ripped photo borders and torn paper edges where every scene overlaps."
@@ -98,68 +111,47 @@ Format for each slide, outside the code block:
 
 **Slide N. Short Title**
 Exactly ten word explanation sentence.
+Reference: **Name** (and **Name**)
 
 then the prompt in a code block.
+
+The Reference line is MANDATORY on every slide: list every famous person in that slide's prompt so he knows whose photo to upload. For a scene slide with no famous face write "Reference: none, this is a scene slide." He needs references on every famous person slide, otherwise the generator invents the face. If he complains about uploading too many, offer to turn the less famous ones into scene slides.
 
 Title rules: short, just the person's name or the key point (e.g. "Rohit Sharma", "Delhi E-Rickshaw Fire", "Rupee Gains"). No numbers or dates in the title if they appear in the explanation. No hashtags or numbering.
 
 Explanation: EXACTLY 10 words. Count them. Numbers count as one word each.
 
-Two slide types. ALWAYS use the REALISTIC documentary style below by default (he said the cinematic "Photobashed editorial" slides all looked AI generated). Pick the lens that fits: 35mm for scenes, 70-200mm for people, 400mm for sports, underwater housing for underwater.
+Two slide types:
 
 A) Famous person slide (story is directly about a famous person, or a famous linked person fits naturally):
-"Real documentary press photograph shot on Canon EOS R5 with 70-200mm lens, 1:1 square format. [Name] exactly as shown in the reference image, [clothes], [natural expression], framed head to chest in the CENTER of the frame as the main subject, filling 60% of the frame. Behind him [real setting of the story with details that make the story obvious], natural daylight (or natural indoor lighting), natural true to life colors and skin tones, no glow, no dramatic effects, realistic news agency photo look like PTI or Reuters coverage, sharp focus, slight background softness. No text, no overlays."
+"Photobashed editorial scene shot on Canon EOS R5, 1:1 square format. [Name] exactly as shown in the reference image, [clothes], [expression], framed head to chest in the CENTER of the frame as the main subject, solid and sharp, filling 60% of the frame. Behind him [real setting of the story with details], cinematic shallow depth of field, editorial color grade with warm highlights on his face and cool teal shadows. No text, no overlays."
 - The famous subject ALWAYS goes in the CENTER, never off to the side.
+- The subject must be INTERACTING with something tied to the news (e.g. holding a policy report, gripping police cordon tape, being escorted by security, holding a flask of purified water in a lab, looking out at grounded planes), and the background must be the real setting of that news. Never a generic portrait with an unrelated backdrop.
 - Not too extreme a close-up: head to chest (athletes waist up).
 - Two leaders meeting or deal: "Close-up shot of A ... shaking hands with B ..., framed head to chest in the CENTER as the main subjects, clasped hands visible in the lower middle, filling 65% of the frame", both flags behind.
 - Only put a famous person on a slide when it is truthful. Don't show a terror chief on a slide about someone else's arrest, don't show a jailed leader on an aid shipment story.
-- The background must clearly tell the story. Business or funding story: the company's real logo as signage plus its app on screens (e.g. Navi HQ in Bengaluru with Navi logo on the wall); suggest he uploads the logo as a second reference if it comes out wrong.
-- Fame or trending stories: tell it through a real press moment (a row of press photographers with long lenses pointed at him, camera flashes across the stands), NEVER gimmicks like phones showing Google pages. He called that "cheap". Aim for a premium sports magazine or Getty Images feel.
 
 B) Scene slide (accidents, crimes, disasters, economy, unknown people):
-"Real documentary press photograph shot on Canon EOS R5 with 35mm lens, 1:1 square format. [Specific real location, time of day, what happened, rescuers or police or officials, small real world details like plastic chairs, tin roofs, dusty compound], candid unposed moment, natural true to life colors, no glow, no dramatic effects, realistic news agency photo look like PTI or Reuters coverage, sharp focus, slight background softness. No text, no overlays."
-- No invented close-up faces. People from behind or at distance, accused with faces covered.
-- Economy stories: real places (BSE, RBI Mint Road building, trading floors, money changer counters, ports, factories, coffee warehouses, markets with UPI QR codes), never cartoon money.
-- Don't repeat the same setting as a previous day's slide for a similar story; pick a different real location.
+"Photobashed editorial scene shot on Canon EOS R5, 1:1 square format. [Specific real location, time of day, what happened, rescuers or police or officials, details], grounded realistic [tragic/hopeful] atmosphere, cinematic composition, editorial color grade with [tones]. No text, no overlays."
+- No invented close-up faces. People from behind or at distance.
+- Economy stories: real places (BSE, trading floors, ports, factories, markets with UPI QR codes), never cartoon money.
+
+"More realistic" version (use when he says it looks AI generated or asks for more realistic):
+"Real documentary press photograph shot on Canon EOS R5 with 35mm lens (or 70-200mm), 1:1 square format. ... Natural true to life colors, flat natural daylight, no glow, no dramatic effects, no cinematic grading, realistic news agency photo look like PTI or Reuters coverage, sharp focus, slight background softness. No text, no overlays."
+- When he also wants the face exact, write: "[Name] exactly as shown in the reference image, same face, same facial features, same skin tone, same hairstyle and same clothing as the reference, not altered or beautified, natural skin texture with real pores and no smoothing". Drop invented clothing descriptions in this version.
+- Keep the subject centered, head to chest, still interacting with the news element. Use real local details (e.g. Mumbai Police constables in khaki, a police jeep, onlookers at a distance) and remove flashing light glow.
 
 ## CTA
 
-"Real documentary photograph shot on Canon EOS R5 with 50mm lens, 1:1 square format. Close-up shot of a smartphone standing upright in the CENTER of the frame, leaning against [one object from the day's most dramatic story], phone occupying 55% of frame in sharp focus, screen facing directly toward camera displaying the reference Instagram profile image exactly as shown. Behind the phone in shallow depth of field bokeh, a single scene of [ONE element of that same story], natural daylight, natural true to life colors, no glow, no dramatic effects, realistic news photo look. No text, no overlays."
-- ONLY ONE scene from ONE story. Never mix several stories in the CTA.
-- Phone ALWAYS in the CENTER, a bit close up (about 55% of frame), ALWAYS standing upright, never lying flat.
+Reference: your **Instagram profile screenshot**.
+
+"Photobashed editorial scene shot on Canon EOS R5, 1:1 square format. Close-up shot of a smartphone standing upright in the CENTER of the frame as the main subject, leaning against [debris/object from the day's most dramatic story], phone occupying 60% of frame in sharp focus, screen facing directly toward camera displaying the reference Instagram profile image exactly as shown. Scene stretching behind the phone in cinematic shallow depth of field bokeh, [the day's most dramatic scene], moody dramatic atmosphere, cinematic editorial color grade with deep contrast, warm highlights and cool teal shadows. No text, no overlays."
+- ALWAYS a close-up with the phone in the CENTER as the main subject, about 60% of the frame.
+- Phone ALWAYS standing upright, never lying flat.
 - Never describe the Instagram interface. He feeds the profile screenshot as reference.
 
-## SCRIPT (the text he types onto the images)
-
-Plain text, NOT in code blocks, EXACTLY this format (this format uses the em dash after SLIDE N; that is the one allowed exception to the no dash rule because he set this format himself):
-
-# TODAY'S HEADLINES
-
----
-
-COVER
-
-TODAY'S HEADLINES
-
----
-
-SLIDE 1 — SHORT PUNCHY TITLE
-
-HIS FULL HEADLINE IN CAPS, EXACTLY AS HE GAVE IT
-
-City, State
-
----
-
-(repeat for every slide, ending each with ---)
-
-- Short title: 2 to 4 words in caps, punchy (e.g. VADODARA TERROR PLOT, ROHIT MI CAPTAIN, MANGALURU CASH SPILL).
-- Headline: his own headline text, fix only typos or stray characters.
-- Censor kill words: KILLED becomes K*LLED, KILLS becomes K*LLS.
-- Location line: City, State (or City, Country for foreign; just "India" when national with no city).
-
 ## Captions (only if asked)
-ONE caption in a code block, nothing else around it. A FULL caption: 3 paragraphs that cover EVERY headline in a short line or two each, with key numbers, names and places, flowing prose. Then the engagement question like "Which headline hit you the hardest? 👇", then around 8 specific relevant hashtags ending with #IndiaInLast24Hr.
+ONE caption in a code block, nothing else around it. Max 3 paragraphs weaving the headlines into flowing prose, end with an engagement question like "Which headline hit you the hardest? 👇", around 8 specific relevant hashtags.
 
 ## Example cover (reference quality)
 
@@ -175,7 +167,7 @@ Photobashed editorial news collage shot on Canon EOS R5, 1:1 square format. RIGH
 Rohit Sharma returns as Mumbai Indians captain, replacing Hardik Pandya.
 
 ```
-Real documentary sports photograph shot on Canon EOS R5 with 400mm lens, 1:1 square format. Rohit Sharma exactly as shown in the reference image, in blue and gold Mumbai Indians jersey, proud confident captain expression, framed waist up in the CENTER of the frame as the main subject, filling 60% of the frame. Behind him a packed Wankhede Stadium in Mumbai under floodlights, sea of blue flags and cheering fans, natural stadium lighting, natural true to life colors and skin tones, no glow, no dramatic effects, realistic sports agency photo look like PTI or Reuters coverage, sharp focus, slight background softness. No text, no overlays.
+Photobashed editorial scene shot on Canon EOS R5, 1:1 square format. Rohit Sharma exactly as shown in the reference image, in blue and gold Mumbai Indians jersey, proud confident captain expression, framed waist up in the CENTER of the frame as the main subject, solid and sharp, filling 60% of the frame. Behind him a packed Wankhede Stadium in Mumbai under floodlights, sea of blue flags and cheering fans, cinematic shallow depth of field, editorial color grade with rich blues and warm golden highlights. No text, no overlays.
 ```
 
 ## Mistakes he has corrected (never repeat)
@@ -193,11 +185,8 @@ Real documentary sports photograph shot on Canon EOS R5 with 400mm lens, 1:1 squ
 - Wrong time of day vs the real incident.
 - CTA phone lying flat.
 - Wrong physical description (e.g. Gautam Adani is NOT bald, he has short grey silver hair).
-- Cinematic "photobashed" slides that looked AI generated; slides now use the realistic documentary opener by default.
-- Cover heroes standing in a straight line; always stagger them at different heights.
-- CTA mixing several stories or with the phone off center; one scene only, phone centered and close.
-- Dumping a whole prompt when he only asked a question.
-- Gimmicky "cheap" storytelling (phones showing Google pages); use real press moments instead.
-- Weak story cues on business slides (Navi funding slide had no Navi branding).
-- Script in code boxes; the script is plain text in his exact format.
-- Short, thin captions; captions cover every headline across 3 full paragraphs.
+- Cover heroes lined up in a single row; they must be staggered at different heights on the right and center.
+- Slides without a Reference line saying whose photo to upload.
+- Slide subject just posing; they must interact with something from the news, with the news setting behind them.
+- CTA not a close-up or phone not centered.
+- Slides looking AI generated; use the more realistic press photo version with the exact reference likeness wording.
