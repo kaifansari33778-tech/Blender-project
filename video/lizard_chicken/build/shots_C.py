@@ -108,13 +108,51 @@ def fig_shadow(alpha_mask, quad, alpha=.55, blur=4.0, col=(.07, .06, .1)):
     q = Plane(); q.rgb[:] = np.array(col, np.float32) * m[..., None]; q.a = m.astype(np.float32); return q
 
 class Shot:
-    """states {name: builder() -> build dict}; pick(f, st) -> name; a full-frame picture per state, one grade per shot (ref state)"""
-    def __init__(self, name, states, ref, pick, fixed=None, median=34.0, live=None, drift=(0, -3)):
-        self.B = CU.ShotBake(name, states, ref=ref, fixed=fixed, median=median)
-        self.pick, self.live, self.drift = pick, live, drift
+    """states {name: builder() -> build dict}; pick(f, st) -> name; a full-frame picture per state, one grade per shot (ref state).
+    life: the figures (the build's keep mask) are also kept as a sprite cut from the SAME finished picture and redrawn over it with a
+    small vertical stretch about their feet from the actors' dy (breath, bobs) and pulse channels: the stretch is never below 1, so the
+    sprite always covers the figure it was cut from (no double edge)."""
+    def __init__(self, name, states, ref, pick, fixed=None, median=34.0, live=None, drift=(0, -3), life=True, amp=8.0, pulse_px=14.0,
+                 box=(70, 230, 1010, 1580)):
+        self.B = CU.ShotBake(name, states, ref=ref, fixed=fixed, median=median, box=box)
+        self.pick, self.live, self.drift, self.life, self.amp, self.pulse_px = pick, live, drift, life, amp, pulse_px
+        self.name, self.sprites, self._st = name, {}, {}
+    def _built(self, state):
+        if state not in self._st: self._st[state] = self.B.b[state]()
+        return self._st[state]
+    def item(self, state):
+        if state in self.B.items: return self.B.items[state]
+        B = self.B; prm, bk = B.cal(); bl = [float(x) for x in bk]
+        def make():
+            return CU.finish_state(self._built(state), prm, bk, B.keep, B.knee)
+        it = CU.KP.kept("%s_%s" % (B.name, state), make, B.v, list(prm), bl, B._src(), repr(B.extra)); B.items[state] = it
+        if self.life:
+            def cut():
+                st_ = self._built(state); img = CU.finish_state(st_, prm, bk, B.keep, B.knee)
+                m = np.clip(np.asarray(st_.get("keep"), np.float32), 0, 1); m = cv2.GaussianBlur(m, (0, 0), .8)
+                return LC.sprite_of(img, m, pad=3)
+            self.sprites[state] = CU.KP.kept("%s_%s_life" % (B.name, state), cut, B.v, list(prm), bl, B._src(), repr(B.extra), "life1")
+        self._st.pop(state, None)
+        return it
+    def stretch(self, st):
+        acts = (st.get("actors") or {}).values()
+        dys = [float(a.get("dy") or 0.0) for a in acts if a.get("dy")]
+        dy = dys[0] if dys else 0.0
+        pl = max([float(a.get("pulse") or 0.0) for a in acts] + [0.0])
+        return max(0.0, self.amp + max(-self.amp, min(self.amp, dy))) + self.pulse_px * pl
     def __call__(self, c, f, st):
+        s = self.pick(f, st); A = st.get("actors") or {}
+        tg = int(round(float((A.get("lizard") or {}).get("tongue") or 0)))
+        if tg and "%s_t%d" % (s, min(tg, 2)) in self.B.b: s = "%s_t%d" % (s, min(tg, 2))
+        for an, a in A.items():
+            if a.get("blink") and "%s_bl_%s" % (s, an) in self.B.b: s = "%s_bl_%s" % (s, an)
         with U.cam(c, st, self.drift):
-            LC.put(c, self.B.item(self.pick(f, st)))
+            LC.put(c, self.item(s))
+            if self.life and s in self.sprites and st.get("actors"):
+                img, (x0, y0) = self.sprites[s]; h = float(img.height()); px = self.stretch(st)
+                if h > 8 and px > .25:
+                    yb = y0 + h; c.save(); c.translate(0, yb); c.scale(1.0, (h + px) / h); c.translate(0, -yb)
+                    c.drawImage(img, x0, y0, LC.LIN); c.restore()
             if self.live: self.live(c, f, st)
         tag(c, st, f)
 
@@ -128,7 +166,8 @@ def s35(lamp, bp=False, by=False):
                                      eyes="closed" if bp else "open", look=(-.35, .35)))
     yf, ya = fig(lambda p: person(p, s, "you", 330, 905, 102, yaw=62, pose="look_up", eyes="closed" if by else "open", look=(.45, -.5)))
     return build(layers_of(s["back"], s["front"], pf, yf), s["L"], figs=[pf, yf], keep=np.maximum(pf.a, yf.a), shade=COOL_BAND)
-S35 = Shot("s35", {"off": lambda: s35(False), "off_bp": lambda: s35(False, bp=True), "on": lambda: s35(True), "on_by": lambda: s35(True, by=True)},
+S35 = Shot("s35", {"off": lambda: s35(False), "off_bp": lambda: s35(False, bp=True), "on": lambda: s35(True), "on_by": lambda: s35(True, by=True),
+            "on_bl_protector": lambda: s35(True, bp=True)},
            "on", lambda f, st: ("on" if f >= SWAP["s35_lamp"] else "off") + ("_bp" if 3331 <= f < 3334 else "_by" if 3361 <= f < 3364 else ""))
 
 # ---------------------------------------------------------------------------------------- 36 WALL_SHADOW (BETRAYAL / BLINDNESS, the lizard on the wall)
@@ -240,13 +279,19 @@ CROWD43 = [(170, 1100, 34, 20), (420, 1085, 32, 12), (680, 1090, 33, -15), (900,
 def s43(flood=False):
     s = set_of(C.building, flood=flood)
     def crowd(p):
+        for x, y, r, yaw in CROWD43:   # contact shadows on the treads: they stand ON the steps (and give the pushed frame its darkest darks)
+            p.flat(ellipse(x + r * .5, y + 4, r * 1.9, r * .45), "#08080a")
         for i, (x, y, r, yaw) in enumerate(CROWD43):
             person(p, s, "plain", x, y - 6.2 * r + 2.2 * r, r, yaw=yaw, pose="look_up", look=(0, -.7), pitch=15)
     cf, _ = fig(crowd)
     lay = [s["back"]]
     if flood: lay.append((shadow_plane([(120, 280), (960, 280), (960, 1050), (120, 1050)], alpha=.6, blur=5, pose="climb", yaw=-90,
                                        clip=fullm_box(70, 300, 1010, 1050)), {}))
-    return build(layers_of(*lay, s["front"], cf), s["L"], figs=[cf], keep=cf.a, shade=COOL_BAND)
+    L43 = dict(s["L"]); L43["glow"] = [((g[0], 860, 560) if g[2] > 500 else (g[0], min(g[1], 980), g[2])) + tuple(g[3:]) for g in s["L"].get("glow", [])]   # the flood glow off the caption treads
+    L43["vig"] = .34
+    L43["haze"] = [(700, 1000) + tuple(h[2:]) for h in s["L"].get("haze", [])]
+    L43["core"] = [(g[0], min(g[1], 980)) + tuple(g[2:]) for g in s["L"].get("core", [])]
+    return build(layers_of(*lay, s["front"], cf), L43, figs=[cf], keep=cf.a, shade=(1110, 1530, (.3, .32, .44), .9, .5))   # pale treads (the band at the end of the push) under the caption: a dark cool band
 def fullm_box(x0, y0, x1, y1):
     m = np.zeros((H, W), np.float32); m[y0:y1, x0:x1] = 1; return m
 S43 = Shot("s43", {"dusk": lambda: s43(), "flood": lambda: s43(True)}, "flood", lambda f, st: "flood" if f >= SWAP["s43_flood"] else "dusk")
@@ -352,28 +397,31 @@ def flock_pl(R, n, region, pose="peck", seed=0, s_far=50.0, s_near=120.0, face="
 NEWROW = ["brown", "red", "speckle", "black", "white", "brown", "gold", "red", "brown", "black", "speckle", "brown"]
 
 # ---------------------------------------------------------------------------------------- 33 NEW_ARRIVE (a new bend, a new flock; one new hen admires him)
+OLIVE = np.array([1.32, 1.38, 1.12], np.float32)   # morning plates: lift his skin to the olive brown-grey of 44-52
 def s33(admire=False):
     R = plate("NEW_ARRIVE", "morning", cy=880)
     fl, _ = flock_pl(R, 14, (40, 930, 1040, 1230), pose="peck", seed=33, s_far=60, s_near=120)
-    lz, _ = liz(R, 610, 620, 330, pose="rock_sit", yaw=-25, face="public", garland="dead", belly=2)
+    lz, _ = liz(R, 610, 620, 330, k=.25, pose="rock_sit", yaw=-25, face="public", garland="dead", belly=2)
+    lz.rgb *= OLIVE   # the same target look as 34 and 44-52
     hn, _ = hens(R, [("speckle", 200, 1110, 250, 50, "stand", "awed", dict(look=(.6, -.9)))] if admire else
                     [("speckle", 200, 1160, 250, 60, "peck", "calm")])
     return scene(R, [fl, lz, hn], seed=33, core=[(610, 620, 420, "#fff0d0", .12)], shade=(1250, 1500, (.6, .64, .78), .5, .3))
 S33 = Shot("s33", {"peck": lambda: s33(), "admire": lambda: s33(True)}, "peck", lambda f, st: "admire" if f >= 3150 else "peck")
 
 # ---------------------------------------------------------------------------------------- 34 SCAN (the lifeguard scan; cold, not funny)
-SCAN34 = [(3193, -25), (3197, -50), (3201, -75), (3205, -95), (3229, -55), (3233, -10), (3237, 35), (3241, 75)]
-def s34(hy=0):
+SCAN34 = [i / 4.0 for i in range(-4, 5)]   # the head_yaw channel (-1 left .. 1 right) latched in quarter drawings; the body never moves
+def yaw34(v): return -25.0 + v * 85.0
+def s34(v=0.0):
+    hy = yaw34(v)
     R = plate("SCAN", "morning", cy=700)
-    lz, _ = liz(R, 590, 650, 380, pose="rock_sit", yaw=hy if hy else 10, face="scan" if hy else "public", garland="dead", belly=2)
+    lz, _ = liz(R, 680, 660, 340, k=.25, pose="rock_sit", yaw=35, head_yaw=hy, face="scan" if v else "public", garland="dead", belly=2)
+    lz.rgb *= OLIVE   # the olive-and-rings target look (as 44-52): a fuller front fill, never a black blob on the black rock
     hn, _ = hens(R, [("speckle", 190, 1170, 280, 150, "stand", "look_up", dict(look=(.4, -.9)))])
-    return scene(R, [lz, hn], extra_back=rock_detail(R, 900, 34), seed=34, core=[(590, 650, 460, "#fff0d0", .12)], shade=(1250, 1500, (.6, .64, .78), .5, .3))
+    return scene(R, [lz, hn], extra_back=rock_detail(R, 900, 34), seed=34, core=[(680, 660, 460, "#fff0d0", .16)], shade=(1250, 1500, (.6, .64, .78), .5, .3))
 def pick34(f, st):
-    hy = 0
-    for fr, v in SCAN34:
-        if f >= fr: hy = v
-    return "h%d" % hy
-S34 = Shot("s34", {"h%d" % v: (lambda v=v: s34(v)) for v in [0] + [v for _, v in SCAN34]}, "h0", pick34)
+    v = float(((st.get("actors") or {}).get("lizard") or {}).get("head_yaw") or 0.0)
+    return "h%+d" % int(round(max(-1, min(1, v)) * 4))
+S34 = Shot("s34", {"h%+d" % int(v * 4): (lambda v=v: s34(v)) for v in SCAN34}, "h+0", pick34)
 
 # ---------------------------------------------------------------------------------------- 44 STILL_LOW (he never moves; one slow blink)
 def s44(shut=False):
@@ -384,28 +432,29 @@ def s44(shut=False):
 S44 = Shot("s44", {"open": lambda: s44(), "shut": lambda: s44(True)}, "open", lambda f, st: "shut" if 4198 <= f < 4201 else "open")
 
 # ---------------------------------------------------------------------------------------- 45 ROOST_FOOT (they bed down round the rock; one tucks against his tail)
-def s45(tuck=False):
+def s45(tuck=False, tongue=0):
     R = plate("STILL_LOW", "late_dusk", cy=780)
-    lz, la = liz(R, 560, 660, 330, pose="rock_bask", yaw=25, face="public", garland="fresh2", belly=1)
+    lz, la = liz(R, 560, 660, 330, pose="rock_bask", yaw=25, face="public", garland="fresh2", belly=1, tongue=tongue)
     ring = [(NEWROW[i], x, y, 210, -60 if x > 540 else 60, "sit", "sleep" if i % 2 else "calm")
             for i, (x, y) in enumerate([(120, 1060), (330, 1100), (560, 1120), (790, 1100), (980, 1060)])]
     if tuck: ring.append(("red", 930, 880, 190, -70, "sit", "sleep"))
     hn, _ = hens(R, ring)
     return scene(R, [lz, hn], extra_back=ground_tufts(1150, 45), seed=45, core=[(560, 660, 420, "#ffe0c0", .1)], shade=(1250, 1500, (.5, .54, .74), .55, .3))
-S45 = Shot("s45", {"ring": lambda: s45(), "tuck": lambda: s45(True)}, "ring", lambda f, st: "tuck" if f >= 4322 else "ring")
+S45 = Shot("s45", {"ring": lambda: s45(), "tuck": lambda: s45(True), "ring_t1": lambda: s45(False, 1), "ring_t2": lambda: s45(False, 2),
+                   "tuck_t1": lambda: s45(True, 1), "tuck_t2": lambda: s45(True, 2)}, "ring", lambda f, st: "tuck" if f >= 4322 else "ring")
 
 # ---------------------------------------------------------------------------------------- 46 MOON_GUARD (PROTECTING: the guardian against the moon)
-def s46():
+def s46(tongue=0):
     R = plate("MOON_GUARD", "night", cy=780)
     sky = (np.asarray(R.get("mat"), np.float32) == 0).astype(np.float32) if R.get("mat") is not None else None
     tp = R["pts"].get("new_top", (585, 897))
-    lz, _ = liz(R, float(tp[0]) - 40, float(tp[1]) - 250, 250, pose="rock_sit", yaw=-20, pitch=-6, head_pitch=-12, face="public", garland="fresh2", belly=1)
+    lz, _ = liz(R, float(tp[0]) - 40, float(tp[1]) - 250, 250, pose="rock_sit", yaw=-20, pitch=-6, head_pitch=-12, face="public", garland="fresh2", belly=1, tongue=tongue)
     heap = [(NEWROW[i], 120 + i * 120, 1210 + (i % 2) * 70, 190, 60 if i % 2 else -60, "sit", "sleep") for i in range(8)]
     hn, _ = hens(R, heap, k=1.15)
     return scene(R, [lz, hn], extra_back=lambda q: C.moon_disc(q, float(tp[0]) - 20, float(tp[1]) - 300, 165, clip=sky),
                  glows=[(float(tp[0]) - 20, float(tp[1]) - 300, 520, "#c8d8f8", .35, 1.6)],
-                 seed=46, shade=(1200, 1520, (.3, .34, .56), .85, .8))
-S46 = Shot("s46", {"guard": s46}, "guard", lambda f, st: "guard")
+                 seed=46, shade=(1150, 1560, (.2, .22, .42), .95, .8))   # the pushed band (scale 1.14) and the frame's darkest darks
+S46 = Shot("s46", {"guard": s46, "guard_t1": lambda: s46(1), "guard_t2": lambda: s46(2)}, "guard", lambda f, st: "guard")
 
 # ---------------------------------------------------------------------------------------- 47 / 50 NR_CAM (A's frozen lens: the new rock's back)
 def nr(tod, new_pile, eye="public"):
@@ -458,17 +507,17 @@ def s48(t=0.0):
                 if k % 9 == 0: c.drawOval(skia.Rect(x - 14 * sc, y - 7 * sc, x + 14 * sc, y + 7 * sc), C.skp("#8a8478", .9))
         m = (np.asarray(R["mat"]) != 0).astype(np.float32) if R.get("mat") is not None else None
         C.sk(q, dr)
-    return scene(R, [hn, gt], extra_back=slats, seed=48, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+    return scene(R, [hn, gt], extra_back=slats, seed=48, keep=hn.a, shade=(1250, 1500, (.42, .46, .66), .7, .5))
 S48 = Shot("s48", {"ajar": lambda: s48(0.0), "swing": lambda: s48(.55), "shut": lambda: s48(1.0)}, "ajar",
            lambda f, st: "shut" if f >= 4565 else "swing" if f >= 4561 else "ajar", drift=(0, 0))
 def shot48(c, f, st):
     S48(c, f, dict(st, camera=dict(st.get("camera") or {}, scale=1.0, cx=540, cy=960)))   # held still: the straw shimmered under the push
 
 # ---------------------------------------------------------------------------------------- 49 REFLECT (her reflection breaks and is gone; she still drinks)
-def s49(state="clear"):
+def s49(state="clear", blink=False):
     R = plate("REFLECT", "night", cy=820)
     wl = 905                                                         # the waterline under her beak
-    hp, ha = hens(R, [("red", 520, wl - 140, 330, -90, "peck", "calm")])
+    hp, ha = hens(R, [("red", 520, wl - 140, 330, -90, "peck", "sleep" if blink else "calm")])
     refl = Plane()
     if state != "gone":
         m = np.flipud(hp.a)[None, ...][0]; rgb = np.flipud(hp.rgb)
@@ -489,8 +538,9 @@ def s49(state="clear"):
                 for i, rr in enumerate((60, 120, 190)):
                     c.drawOval(skia.Rect(460 - rr, wl + 30 - rr * .2, 460 + rr, wl + 30 + rr * .2), C.skp("#c8d8f0", .55 - i * .12, stroke=4))
             C.sk(q, rings)
-    return scene(R, [refl, hp], extra_back=ex, seed=49, shade=(1250, 1500, (.42, .46, .66), .7, .5))
-S49 = Shot("s49", {"clear": lambda: s49("clear"), "broken": lambda: s49("broken"), "gone": lambda: s49("gone")}, "clear",
+    return scene(R, [refl, hp], extra_back=ex, seed=49, keep=hp.a, shade=(1250, 1500, (.42, .46, .66), .7, .5))
+S49 = Shot("s49", {"clear": lambda: s49("clear"), "broken": lambda: s49("broken"), "gone": lambda: s49("gone"),
+                   "gone_bl_newhen2": lambda: s49("gone", True), "broken_bl_newhen2": lambda: s49("broken", True)}, "clear",
            lambda f, st: "gone" if f >= 4634 else "broken" if f >= 4620 else "clear")
 
 # ---------------------------------------------------------------------------------------- 51 REEDS_RUN (a fish jumps; she runs to the rock)
@@ -504,13 +554,14 @@ def s51(run=False):
 S51 = Shot("s51", {"startle": lambda: s51(), "run": lambda: s51(True)}, "startle", lambda f, st: "run" if f >= 4813 else "startle")
 
 # ---------------------------------------------------------------------------------------- 52 CHIN_TUCK (she tucks under his chin; he lifts it over her)
-def s52(up=False):
+def s52(up=False, tongue=0):
     R = plate("CHIN_TUCK", "bluehour", cy=700)
-    lz, _ = liz(R, 600, 640, 300, pose="chin_tuck", yaw=30, face="public", garland="fresh2", belly=1,
+    lz, _ = liz(R, 600, 640, 300, pose="chin_tuck", yaw=30, face="public", garland="fresh2", belly=1, tongue=tongue,
                 **(dict(head_pitch=-22, lid=.45) if up else {}))
     hn, _ = hens(R, [("speckle", 470, 940, 270, 40, "sit", "relief")])
     return scene(R, [lz, hn], extra_back=rock_detail(R, 820, 52), seed=52, shade=(1250, 1500, (.42, .46, .66), .7, .5))
-S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
+S52 = Shot("s52", {"tuck": lambda: s52(), "up": lambda: s52(True), "tuck_t1": lambda: s52(False, 1), "tuck_t2": lambda: s52(False, 2),
+                   "up_t1": lambda: s52(True, 1), "up_t2": lambda: s52(True, 2)}, "tuck", lambda f, st: "up" if f >= 4872 else "tuck")
 
 SHOTS = {33: S33, 34: S34, 35: S35, 36: S36, 37: S37, 38: S38, 39: shot39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45,
          46: S46, 47: shot47, 48: shot48, 49: S49, 50: shot50, 51: S51, 52: S52}
