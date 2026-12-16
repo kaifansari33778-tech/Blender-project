@@ -1,0 +1,30 @@
+FILE 1080x1920 60.00 fps constant=True h264 yuv420p bt709/tv 90.68 s audio=True 48000 Hz 2 ch
+
+measure                                     ours   reference range   verdict
+Cuts a minute                               39.0      7.6 to   16.1   OUT: pace of cuts
+Typical shot (s)                             1.6      3.6 to    8.3   OUT: pace of cuts
+Longest shot (s)                             3.1      7.4 to   15.7   OUT: a shot may be overstaying
+First cut at (s)                             1.9      1.2 to    9.1   in range
+Frames fully still (%)                      64.6      9.2 to   21.1   OUT: too dead or too busy
+Longest full stillness (s)                   1.6      1.2 to    4.2   in range
+Picture changing per moving frame (%)        1.6      3.6 to    5.8   OUT: too little or too much moves at once
+Colour strength (0-100)                     33.0     23.0 to   42.6   in range
+Brightness (0-100)                          38.4     48.3 to   65.2   OUT: too dark or washed
+Dark line and black (%)                     29.8      3.5 to   23.2   OUT: outline weight
+Flat colour (%)                             78.3     70.1 to   80.3   in range
+Colour changes between seconds (%)          14.4      8.5 to   12.7   OUT: colour variety from shot to shot
+Frames with a caption (%)                   93.1     94.1 to   98.9   edge
+Caption capital height (px)                 41.0     42.0 to   42.0   edge
+Caption top (y)                           1321.0   1321.0 to 1321.0   in range
+Two-line captions (%)                        6.5     27.2 to   35.4   OUT: caption chunking
+Three-line captions (%)                      0.0      0.0 to    6.2   in range
+Enlarged caption words (%)                   6.4      2.9 to   12.9   in range
+Red caption words (%)                       10.9      0.7 to    3.2   OUT: emphasis use
+Loudness (LUFS)                            -14.0    -16.3 to  -14.9   edge
+Loudness range (LU)                          2.9      0.9 to    2.0   OUT: evenness
+True peak (dB)                              -2.4     -2.4 to    0.1   in range
+Voice starts at (s)                          0.0      0.0 to    0.1   edge
+Quietest moments below voice (dB)           72.9     11.5 to   16.8   OUT: the reference has a music bed; ours is voice only by rule
+Longest silent gap (s)                       1.3      0.0 to    0.1   OUT: dead air
+
+13 measures out of range. In range does not mean good: numbers cannot see drawing, appeal, humour, clarity or truth, and nothing here was heard.
