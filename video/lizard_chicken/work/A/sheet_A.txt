@@ -1,16 +1,16 @@
 shot 1 (0-115): blacks p0.5 worst 12.5, flat worst 0.006, black rows 0, ghosts [], pops []
-shot 2 (115-261): blacks p0.5 worst 7.5, flat worst 0.011, black rows 0, ghosts [], pops []
+shot 2 (115-261): blacks p0.5 worst 7.4, flat worst 0.011, black rows 0, ghosts [], pops []
 shot 3 (261-329): blacks p0.5 worst 5.3, flat worst 0.034, black rows 0, ghosts [], pops []
-shot 8 (736-868): blacks p0.5 worst 5.0, flat worst 0.011, black rows 0, ghosts [(739, 0.46, 3398), (740, 0.46, 2720), (741, 0.5, 2488), (742, 0.5, 2834), (743, 0.5, 2603), (744, 0.5, 2374)], pops []
+shot 8 (736-868): blacks p0.5 worst 5.0, flat worst 0.010, black rows 0, ghosts [(739, 0.46, 3425), (740, 0.47, 2739), (741, 0.5, 2482), (742, 0.5, 2892), (743, 0.5, 2614), (744, 0.5, 2382)], pops []
 shot 10 (920-1033): blacks p0.5 worst 6.9, flat worst 0.026, black rows 0, ghosts [], pops []
 shot 12 (1142-1239): blacks p0.5 worst 3.0, flat worst 0.006, black rows 0, ghosts [(1145, 0.45, 1923), (1146, 0.45, 1565), (1195, 0.58, 1796), (1196, 0.58, 2032), (1197, 0.59, 1859), (1198, 0.4, 1744)], pops [] red field worst luma 46.1 r-b 8.3
 shot 13 (1239-1328): blacks p0.5 worst 7.3, flat worst 0.032, black rows 0, ghosts [(1242, 0.49, 3889), (1243, 0.49, 3337), (1244, 0.47, 2952), (1245, 0.48, 3046), (1246, 0.49, 2761), (1247, 0.5, 2755)], pops []
 shot 19 (1776-1871): blacks p0.5 worst 4.5, flat worst 0.038, black rows 0, ghosts [], pops []
 shot 20 (1871-1951): blacks p0.5 worst 4.3, flat worst 0.028, black rows 0, ghosts [], pops []
-shot 21 (1951-2076): blacks p0.5 worst 5.9, flat worst 0.020, black rows 0, ghosts [], pops []
+shot 21 (1951-2076): blacks p0.5 worst 5.7, flat worst 0.020, black rows 0, ghosts [], pops []
 shot 28 (2693-2798): blacks p0.5 worst 7.3, flat worst 0.026, black rows 0, ghosts [], pops []
 shot 29 (2798-2861): blacks p0.5 worst 7.9, flat worst 0.018, black rows 0, ghosts [], pops []
 shot 30 (2861-2943): blacks p0.5 worst 5.0, flat worst 0.020, black rows 0, ghosts [], pops []
-shot 53 (4935-5047): blacks p0.5 worst 5.4, flat worst 0.005, black rows 0, ghosts [(4938, 0.48, 3822), (4939, 0.53, 3822), (4940, 0.54, 3763), (4941, 0.53, 3992), (4942, 0.49, 3662), (4943, 0.49, 3476)], pops []
-shot 54 (5047-5167): blacks p0.5 worst 5.7, flat worst 0.007, black rows 0, ghosts [(5050, 0.47, 4944), (5051, 0.48, 4610), (5052, 0.51, 4352), (5053, 0.52, 4425), (5054, 0.52, 4155), (5055, 0.52, 4336)], pops [] red field worst luma 65.9 r-b 2.1
+shot 53 (4935-5047): blacks p0.5 worst 5.4, flat worst 0.005, black rows 0, ghosts [(4938, 0.48, 3848), (4939, 0.53, 3822), (4940, 0.55, 3717), (4941, 0.53, 3957), (4942, 0.49, 3603), (4943, 0.49, 3368)], pops []
+shot 54 (5047-5167): blacks p0.5 worst 5.5, flat worst 0.007, black rows 0, ghosts [(5050, 0.47, 4856), (5051, 0.48, 4519), (5052, 0.51, 4290), (5053, 0.52, 4316), (5054, 0.51, 4032), (5055, 0.52, 4217)], pops [] red field worst luma 62.0 r-b -0.2
 shot 55 (5167-5255): blacks p0.5 worst 5.5, flat worst 0.037, black rows 0, ghosts [], pops []

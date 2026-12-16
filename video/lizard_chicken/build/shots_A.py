@@ -448,7 +448,7 @@ S8 = r_shot(8, "night", 0, ROW_FULL, "look", REF8, 32)
 def shot8(c, f, st):
     sit = swap(st, "lizard", "rock_sit", 778, f)
     stt = ("night", "rock_settle" if sit else "climb", "public", "fresh", 0, 0, ROW_FULL, "look", False, False)
-    frame(c, st, S8, [("liz", stt, dict(dy=ch(st, "lizard", "dy")))])
+    frame(c, st, S8, [("liz", stt, dict(dy=ch(st, "lizard", "dy") + (0 if sit else -80)))])   # the climbing hind claw clear of the band
 REF12 = ("dawn", "rock_bask", "shut", "fresh", 1, 1, ROW_GAP, "look", False, False)
 S12 = r_shot(12, "dawn", 1, ROW_GAP, "look", REF12, 38, fg=.72)
 def shot12(c, f, st):
