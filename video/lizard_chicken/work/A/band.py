@@ -25,7 +25,8 @@ for sid in ids:
                 ldy = A.LAYER_DY.get(int(S.n), {}).get(nm)
                 if ldy: kw["dy"] = kw.get("dy", 0) + ldy
                 s2 = skia.Surface(1080, 1920); c = s2.getCanvas(); c.clear(skia.ColorTRANSPARENT)
-                with A.SL.camera(c, st2): A.put(c, S.layer(nm, it[1]), **kw)
+                with A.SL.camera(c, st2):
+                    A.own_lens(c, int(S.n)); A.put(c, S.layer(nm, it[1]), **kw)
                 a = s2.makeImageSnapshot().toarray()[..., 3]
                 n = int((a[1290:1440] > 127).sum())
                 if n > worst.get(nm, (-1,))[0]: worst[nm] = (n, f, a)

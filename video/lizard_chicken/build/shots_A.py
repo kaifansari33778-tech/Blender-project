@@ -126,6 +126,19 @@ class Shot:
         return KP.kept("s%s_%s_%s" % (self.n, nm, hashlib.sha1(repr(stt).encode()).hexdigest()[:10]), mk, self.src, self.prm(), repr(stt),
                        repr(self.keep.get(nm)), repr(self.toe), _layer_v)
 
+def lift_fig(pl, g=.55, lo=.1, hi=.2):
+    """B's lift (shots_B.lift_fig): the figure's painted colours lifted by a gamma, the ink (below lo) left dark - the same grey-brown
+    lizard with lit yellow spot rows in every artist's shots"""
+    a = np.maximum(pl.a, 1e-4)[..., None]; st = np.clip(pl.rgb / a, 0, 1)
+    y = st @ np.float32([.299, .587, .114]); w = np.clip((y - lo) / (hi - lo), 0, 1)[..., None]
+    pl.rgb[:] = (st * (1 - w) + st ** g * w) * np.clip(pl.a, 0, 1)[..., None]; return pl
+def liz_draw(p, *a, **kw):
+    """LC.lizard drawn on its own plane, lifted to the shared grey-brown, then laid over p (the cast's defaults untouched)"""
+    if kw.get("silhouette") is not None: return LC.lizard(p, *a, **kw)
+    q = Plane(); an = LC.lizard(q, *a, **kw); lift_fig(q)
+    p.rgb[:] = q.rgb + p.rgb * (1 - q.a[..., None]); p.a[:] = q.a + p.a * (1 - q.a)
+    return an
+
 def put(c, item, dx=0.0, dy=0.0, alpha=1.0, scale=1.0, about=None, rot=0.0):
     return LC.put(c, item, dx, dy, alpha, scale, about, rot)
 
@@ -162,7 +175,7 @@ def water_detail(img, y0, seed=0, lit=(.8, .85, .9), dk=(.02, .03, .05), n=700, 
 SHADE_COL = {12: (.22, .36, .85)}
 _RL = dict(liz=-50, hen=-50, jaw=-50, sheets=-50, hoist=-50)
 LAYER_DY = {2: _RL, 19: _RL, 20: _RL, 21: _RL, 8: dict(liz=-40), 53: dict(hens=-45), 54: dict(hens=-60)}
-FOOT_LIFT = {1: (1500, .15), 2: (1500, .13), 30: (1560, .16)}
+FOOT_LIFT = {1: (1500, .15), 2: (1500, .15), 19: (1500, .15), 20: (1500, .15), 21: (1500, .13), 30: (1560, .16)}
 def foot_lift(c, lift):
     """the frame's last rows (under the safe box) rise toward the shot's cool shade colour: a row gradient, so the black foot is never
     one flat field (the edge-row lift of the rules, done as one smooth ramp)"""
@@ -171,11 +184,17 @@ def foot_lift(c, lift):
     sh = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, H)],
                                         [skia.Color4f(0, 0, 0, 1).toColor(), skia.Color4f(k * .55, k * .7, k, 1).toColor()])
     c.drawRect(skia.Rect.MakeLTRB(-60, y0, W + 60, H + 60), skia.Paint(Shader=sh, BlendMode=skia.BlendMode.kPlus))
+LENS = {8: (1.55, 520.0, 470.0)}
+def own_lens(c, n):
+    """a shot's own tighter lens over a shared camera's picture (8: R_CAM stays for B's 22-23)"""
+    if n in LENS:
+        k, cx, cy = LENS[n]; c.translate(540 - cx * k + (cx - 540) * 0, 760 - cy * k); c.scale(k, k)
 def frame(c, st, S, items, bump=(0, 0), shade=None):
     """the finished bg under the beats' camera, then the kept items [(layer, state, {dx, dy, rot, about, scale})]"""
     st2 = st
     if bump != (0, 0): st2 = dict(st); st2["shake"] = bump
     with SL.camera(c, st2):
+        own_lens(c, int(S.n))
         img, _ = S.bg()
         c.drawImageRect(img, skia.Rect.MakeLTRB(-30, -50, W + 30, H + 50), LIN)
         c.drawImage(img, 0, 0, LIN)
@@ -203,15 +222,15 @@ def under(dst_img, p):
     return D.compose([(p, {})], base=dst_img)
 
 # ====================================================================== shared drawings
-def hen_hang(q, a, kind, s, face, wet=1.0, pose="hang", yaw=-30, swing=0.0, L=LF, rd=(1, -.3), **kw):
+def hen_hang(q, a, kind, s, face, wet=1.0, pose="hang", yaw=-30, swing=0.0, L=LF, rd=(1, -.3), drop=0.0, dx=0.0, **kw):
     """a hen hanging from his jaws by her back feathers: her 'back' anchor on the jaw hold"""
     jx, jy = a["jaw_hold"]
     f = 1 if yaw >= 0 else -1; k = min(1.0, abs(math.sin(math.radians(yaw))))
-    x = jx + f * .05 * k * s + swing * s * .15; y = jy + .3 * s - s * .04
+    x = jx + f * .05 * k * s + swing * s * .15 + dx; y = jy + .3 * s - s * .04 + drop
     return LC.hen(kind, q, x, y, s, yaw, 0, L, rd, pose=pose, face=face, wet=wet, **kw)
 
 # ---------------------------------------------------------------- SHOT 1: WATERLINE: he surfaces with Goldie in his jaws; on 'pulled' the heave
-P1 = dict(x=500.0, y=900.0, s=430.0, yaw=-35.0, pitch=0.0)
+P1 = dict(x=600.0, y=820.0, s=420.0, yaw=-62.0, pitch=0.0)   # three-quarter profile: the long monitor snout reads (lead review)
 WATER_Y1 = 1185.0
 def s1_bg(): return rw_plate("WL_golden", "WATERLINE", "golden")["img"]
 def _cut_water(pls, y0):
@@ -222,30 +241,36 @@ def _cut_water(pls, y0):
 def s1_liz(stt):
     heave, = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    p = Plane(); dy = -220 if heave else 0
-    LC.lizard(p, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
-    return tinted(_cut_water([p], WATER_Y1), (1.7, 1.65, 1.55))
+    p = Plane(); dy = -300 if heave else -110
+    liz_draw(p, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
+    return tinted(_cut_water([p], WATER_Y1), (1.12, 1.1, 1.05))
 def s1_hen(stt):
     heave, wing = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    tmp = Plane(); dy = -220 if heave else 0
-    a = LC.lizard(tmp, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
+    tmp = Plane(); dy = -300 if heave else -110
+    a = liz_draw(tmp, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     p = Plane()
-    if heave: hen_hang(p, a, "goldie", 340, "relief", 1.0, "hang", yaw=-25, rd=rd)
-    else: hen_hang(p, a, "goldie", 340, "panic", 1.0, "flap_up" if wing > 0 else "flap_down", yaw=-25, rd=rd, beak=.7)
-    return _cut_water([p], WATER_Y1 + (0 if heave else 30))
+    if heave: hen_hang(p, a, "goldie", 330, "relief", 1.0, "hang", yaw=-25, rd=rd, drop=95, dx=-70)
+    else: hen_hang(p, a, "goldie", 330, "panic", 1.0, "flap_up" if wing > 0 else "flap_down", yaw=-25, rd=rd, beak=.8, drop=95, dx=-70)
+    jx, jy = a["jaw_hold"]           # her back feathers pinched in his jaws: a tuft from the jaw line down into her ruff
+    for k_, ang in enumerate((100, 80, 118)):
+        LC.feather(p, jx - 40 + k_ * 22, jy + 34, 70, ang, "goldie_ruff", LF, rd, curl=.2, lace=False)
+    # a rim of warm light round her (the sun behind): she separates from his dark head at phone size
+    rim = Plane(); m = cv2.dilate((p.a > .5).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(np.float32)
+    m = cv2.GaussianBlur(m, (0, 0), 2.5); rim.a[:] = m * .95; rim.rgb[:] = rim.a[..., None] * np.array([1.0, .9, .62], np.float32)
+    return _cut_water([rim, p], WATER_Y1 + (0 if heave else 30))
 def s1_jaw(stt):
     """his upper jaw redrawn over her back feathers (the pinch reads as IN his jaws)"""
     heave, = stt
     pl = rw_plate("WL_golden", "WATERLINE", "golden"); rd = rd_to((P1["x"], P1["y"]), pl["sun"])
-    p = Plane(); dy = -220 if heave else 0
-    a = LC.lizard(Plane(), P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
+    p = Plane(); dy = -300 if heave else -110
+    a = liz_draw(Plane(), P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     full = Plane()
-    LC.lizard(full, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
+    liz_draw(full, P1["x"], P1["y"] + dy, P1["s"], P1["yaw"], P1["pitch"], LF, rd, pose="swim", face="public", wet=1.0)
     jx, jy = a["jaw_hold"]; hx, hy = a["hinge"]; sx_, sy_ = a["snout"]
     m = rast_poly([(hx - 20, hy - 60), (sx_ + 20, sy_ - 60), (sx_ + 20, jy + 10), (hx - 20, jy + 10)])
     full.rgb *= m[..., None]; full.a *= m
-    return tinted([full], (1.7, 1.65, 1.55))
+    return tinted([full], (1.12, 1.1, 1.05))
 def rast_poly(pts):
     m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.array(pts, np.int32)], 1)
     return cv2.GaussianBlur(m.astype(np.float32), (0, 0), 2)
@@ -287,7 +312,7 @@ def rl_plate(tod): return rw_plate("RL_" + tod, "RESCUE_LOW", tod)
 def rescue_liz(tod, garland="none", lift=0.0):
     pl = rl_plate(tod); R = dict(LC.RESCUE_POSE); rd = rd_to((R["x"], R["y"]), pl["sun"])
     R["y"] -= lift
-    p = Plane(); a = LC.lizard(p, L=LF, rd=rd, garland=garland, **R)
+    p = Plane(); a = liz_draw(p, L=LF, rd=rd, garland=garland, **R)
     return p, a, rd
 def rl_liz(stt):
     tod, garland, lift = stt
@@ -355,9 +380,9 @@ def shot2(c, f, st):
              ("jaw", ("golden", "none"), dict(dy=dy)), ("sheets", ("golden", ph), dict(dy=dy))]
     frame(c, st, S2, items)
 
-S19 = rl_shot(19, "dawn_warm", 42, ("dawn_warm", 120, "cheer", ("dot", 220, 880, 150, "awed", "stand")), ("dawn_warm", "rusty", 140, "furious", 0.0), "wilting")
-S20 = rl_shot(20, "dusk", 40, ("dusk", 80, "cheer", None), ("dusk", "blackhen", 140, "dazed", 0.0), "wilting")
-S21 = rl_shot(21, "moon", 32, ("moon", 25, "cheer", None), ("moon", "speckled", 140, "calm", 0.0), "wilting", hoist=True)
+S19 = rl_shot(19, "dawn_warm", 42, ("dawn_warm", 120, "cheer", ("dot", 220, 880, 150, "awed", "stand")), ("dawn_warm", "rusty", 290, "furious", 0.0), "wilting")
+S20 = rl_shot(20, "dusk", 40, ("dusk", 80, "cheer", None), ("dusk", "blackhen", 290, "dazed", 0.0), "wilting")
+S21 = rl_shot(21, "moon", 32, ("moon", 25, "cheer", None), ("moon", "speckled", 290, "calm", 0.0), "wilting", hoist=True)
 def rescue_again(c, f, st, S, tod, kind, face, n, front=None, hoist_f=None, cheer_f=None):
     dy = ch(st, "lizard", "dy"); sw = round(ch(st, kind if act(st, kind) else "hen", "swing") * 2) / 2
     ph = int((f - st["f0"]) // 4) % 6
@@ -367,7 +392,7 @@ def rescue_again(c, f, st, S, tod, kind, face, n, front=None, hoist_f=None, chee
     if hoist: wob = (f // 4) % 2; lift = 10.0 + 3 * wob
     cheer = swap(st, "crowd", "cheer", cheer_f or st["f0"], f)
     items = [("crowd", (tod, n, "cheer" if cheer else "awed", front)), ("liz", (tod, "wilting", 0.0), dict(dy=dy - lift)),
-             ("hen", (tod, kind, 195, face, sw), dict(dy=dy - lift)), ("jaw", (tod, "wilting"), dict(dy=dy - lift)), ("sheets", (tod, ph), dict(dy=dy - lift)),
+             ("hen", (tod, kind, 290, face, sw), dict(dy=dy - lift)), ("jaw", (tod, "wilting"), dict(dy=dy - lift)), ("sheets", (tod, ph), dict(dy=dy - lift)),
              ("hoist", (tod, wob)) if hoist else None]
     frame(c, st, S, items)
 def shot19(c, f, st): rescue_again(c, f, st, S19, "dawn_warm", "rusty", "furious", 120, ("dot", 220, 880, 150, "awed", "stand"), cheer_f=1779)
@@ -386,7 +411,7 @@ def s3_crowd(stt):
 def s3_liz(stt):
     curl, = stt
     pl = s3_plate(); rd = rd_to((P3["x"], P3["y"]), pl["sun"]); p = Plane()
-    LC.lizard(p, P3["x"], P3["y"], P3["s"], P3["yaw"], P3["pitch"], LF, rd, pose="swim", face="scan", wet=.6,
+    liz_draw(p, P3["x"], P3["y"], P3["s"], P3["yaw"], P3["pitch"], LF, rd, pose="swim", face="scan", wet=.6,
               look=(-.75, .05), lid=(.42 if curl else .3), smile=(1.25 if curl else .45),
               holds=lambda q, a: hen_hang(q, a, "goldie", 260, "relief", .6, "hang", yaw=60, rd=rd))
     return [p]
@@ -410,7 +435,7 @@ def r_liz(stt):
     if pose == "climb": kw.update(x=520.0, y=700.0, yaw=150.0, head_yaw=-50.0)
     if pose == "set_down": kw.update(x=650.0, y=760.0, head_yaw=-55.0)
     if sil:
-        a = LC.lizard(p, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, silhouette=((.05, .055, .08), 1.0), **kw)
+        a = liz_draw(p, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, silhouette=((.05, .055, .08), 1.0), **kw)
         sh = np.roll(np.roll(p.a, 7, 0), 3, 1)
         rim = np.clip(p.a - sh, 0, 1)
         rim = cv2.GaussianBlur(rim, (0, 0), 1.2)
@@ -426,7 +451,7 @@ def r_liz(stt):
         ex, ey, er = a.get("eye", (0, 0, 0))
         if er: p2.flat(ellipse(ex, ey, er * .45, er * .3), "#c8a040", alpha=.9)
         return [p2, q]
-    LC.lizard(p, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, **kw)
+    liz_draw(p, L=LF, rd=rd, pose=pose, face=face, garland=garland, belly=belly, **kw)
     return tinted([p], pl["tint"])
 def sky_lift(img, tod, y1=640):
     """the night sky keeps its blue: a gradient from deep blue at the top to the plate at y1 (never flat black)"""
@@ -474,7 +499,7 @@ def rc_liz(stt):
     pl = rc_plate(); rd = rd_to((PC["x"], PC["y"]), pl["sun"]); p = Plane()
     kw = dict(PC)
     if face == "private": kw.update(y=PC["y"] + 30, pitch=0.0)
-    LC.lizard(p, L=LF, rd=rd, pose="rock_sit", face=face, tongue=tongue, garland=garland, belly=belly, catch=catch, **kw)
+    liz_draw(p, L=LF, rd=rd, pose="rock_sit", face=face, tongue=tongue, garland=garland, belly=belly, catch=catch, **kw)
     return tinted([p], pl["tint"])
 def rc_dot(stt):
     face, = stt
@@ -513,14 +538,14 @@ def k_liz(stt):
     kind, = stt
     pl = k_plate(); rd = rd_to((400, 600), pl["sun"]); p = Plane()
     if kind == "loom":
-        LC.lizard(p, 330, 560, 430, 52, 2, LF, rd, pose="loom", face="private", jaw=.85, belly=2, garland="brown")
+        liz_draw(p, 330, 560, 430, 52, 2, LF, rd, pose="loom", face="private", jaw=.85, belly=2, garland="brown")
     elif kind == "wide":
-        LC.lizard(p, 310, 520, 430, 52, 2, LF, rd, pose="loom", face="private", jaw=1.05, belly=2, garland="brown", head_pitch=8)
+        liz_draw(p, 310, 520, 430, 52, 2, LF, rd, pose="loom", face="private", jaw=1.05, belly=2, garland="brown", head_pitch=8)
     else:
         def held(q, a):
             jx, jy = a["jaw_hold"]
             LC.goldie(q, jx + 30, jy + 20, 300, -40, 0, LF, rd, pose="flap_up", face="panic")
-        LC.lizard(p, 520, 800, 430, 40, 2, LF, rd, pose="strike", face="private", jaw=.22, belly=2, garland="brown", holds=held)
+        liz_draw(p, 520, 800, 430, 40, 2, LF, rd, pose="strike", face="private", jaw=.22, belly=2, garland="brown", holds=held)
     return tinted([p], pl["tint"])
 def k_hen(stt):
     pl = k_plate(); rd = rd_to((720, 900), pl["sun"]); p = Plane()
@@ -605,7 +630,7 @@ def pc_feather(stt):
     return tinted([p], [min(1, v * 1.35) for v in pl["tint"]])
 def pc_chin(stt):
     pl = pc_plate(); rd = rd_to((540, 300), pl["sun"]); p = Plane()
-    LC.lizard(p, 600, 40, 560, -20, 70, LF, rd, pose="rock_sit", face="private", garland="brown", belly=2, head_pitch=-25)
+    liz_draw(p, 600, 40, 560, -20, 70, LF, rd, pose="rock_sit", face="private", garland="brown", belly=2, head_pitch=-25)
     return tinted([p], pl["tint"])
 S30 = Shot(30, lambda: np.clip(pc_bg() * 1.0 + np.array([.03, .035, .05], np.float32), 0, 1), dict(pile=pc_pile, feather=pc_feather, chin=pc_chin), lambda: L_of(pc_plate(), 0.0), dict(pile=(12, False), chin=0),
            median=32, keep=dict(pile=.6, feather=.7, chin=.5))
@@ -636,7 +661,7 @@ def nw_liz(stt):
     top = pl["rock"].get("top", [540, 880])
     rd = rd_to(top, pl["sun"]); p = Plane()
     s = 230.0 if which == "wide" else 290.0
-    LC.lizard(p, top[0] - 20, top[1] - s * .95, s, -28, 6, LF, rd, pose=("chin_tuck" if chin else "rock_sit"), face="public", garland="fresh2",
+    liz_draw(p, top[0] - 20, top[1] - s * .95, s, -28, 6, LF, rd, pose=("chin_tuck" if chin else "rock_sit"), face="public", garland="fresh2",
               belly=1, head_pitch=(-14 if which == "push" else 0))
     return tinted([p], pl["tint"])
 def nw_hens(stt):
@@ -679,10 +704,11 @@ def lt_liz(stt):
     name, = stt
     yaw, look, face = TURN55[name]
     pl = lt_plate(); rd = rd_to((540, 640), pl["sun"]); p = Plane()
-    hy = dict(turn_2=6.0, turn_3=12.0, turn_4=18.0, look_at_lens=24.0).get(name, 0.0)    # the head comes round to the lens ahead of the body
-    if name == "look_at_lens": look = (0.0, 0.0)
-    LC.lizard(p, 560, 650, 430, yaw, 4, LF, rd, pose="lens_turn", face=face, look=look, garland="fresh2", belly=1, head_yaw=hy,
-              smile=(.45 if name == "look_at_lens" else None), lid=(.24 if face == "lens" else None))
+    hy = dict(turn_2=-8.0, turn_3=-14.0, turn_4=-18.0, look_at_lens=-20.0).get(name, 0.0)    # only three-quarter: the long snout stays (a monitor, not a frog)
+    hp = dict(turn_1=-6.0, turn_2=-12.0, turn_3=-17.0, turn_4=-20.0, look_at_lens=-22.0).get(name, 0.0)
+    if name == "look_at_lens": look = (.7, .15); face = "private"
+    liz_draw(p, 600, 640, 500, yaw, 4, LF, rd, pose="lens_turn", face=face, look=look, garland="fresh2", belly=1, head_yaw=hy, head_pitch=hp,
+              smile=(-.35 if name == "look_at_lens" else None), lid=(.24 if face == "lens" else .34 if name == "look_at_lens" else None))
     return tinted([p], pl["tint"])
 S55 = Shot(55, lt_bg, dict(liz=lt_liz), lambda: L_of(lt_plate(), .12, (.8, .88, 1)), dict(liz=("look_flock",)), median=34, keep=dict(liz=.5))
 def shot55(c, f, st):
