@@ -1,0 +1,316 @@
+{
+ "videos": {
+  "IQSpWEA1BL4": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 60.0,
+   "cfr": true,
+   "pix": "yuv420p",
+   "colour": "bt709/tv",
+   "codec": "av1",
+   "duration": 70.844082,
+   "audio": true,
+   "a_rate": 44100,
+   "a_ch": 2,
+   "frames": 4247,
+   "shots": 19,
+   "shots_per_min": 16.105486225570992,
+   "shot_median_s": 3.5833333333333335,
+   "shot_longest_s": 8.0,
+   "first_cut_s": 2.1333333333333333,
+   "still_frames_pct": 9.915214319359396,
+   "longest_still_s": 1.1833333333333333,
+   "moving_area_pct": 5.773801955729824,
+   "big_moves_per_min": 121.63880386154932,
+   "saturation": 36.46188854943386,
+   "brightness": 48.56311643691122,
+   "dark_line_pct": 21.8882164514867,
+   "flat_fill_pct": 70.05619787158707,
+   "hue_changes_pct": 8.51063829787234,
+   "caption_frames_pct": 97.1731448763251,
+   "cap_height_px": 42.0,
+   "caption_top_y": 1321.0,
+   "two_line_pct": 28.000000000000004,
+   "three_line_pct": 2.181818181818182,
+   "big_caption_pct": 7.967032967032966,
+   "red_word_pct": 2.5454545454545454,
+   "loudness_lufs": -15.9,
+   "loudness_range_lu": 2.0,
+   "true_peak_db": -0.6,
+   "voice_starts_s": 0.04,
+   "floor_below_voice_db": 15.687851356714205,
+   "silent_gaps": 0,
+   "longest_silent_gap_s": 0.0
+  },
+  "2IoM5KZNTvQ": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 60.0,
+   "cfr": true,
+   "pix": "yuv420p",
+   "colour": "bt709/tv",
+   "codec": "av1",
+   "duration": 80.085624,
+   "audio": true,
+   "a_rate": 44100,
+   "a_ch": 2,
+   "frames": 4801,
+   "shots": 20,
+   "shots_per_min": 14.996875650906063,
+   "shot_median_s": 3.85,
+   "shot_longest_s": 7.366666666666666,
+   "first_cut_s": 1.2,
+   "still_frames_pct": 21.145833333333332,
+   "longest_still_s": 2.216666666666667,
+   "moving_area_pct": 5.121461279987669,
+   "big_moves_per_min": 112.47656738179546,
+   "saturation": 34.78362943003288,
+   "brightness": 48.319759866506985,
+   "dark_line_pct": 23.162342563837132,
+   "flat_fill_pct": 71.76066570665185,
+   "hue_changes_pct": 10.625,
+   "caption_frames_pct": 94.0625,
+   "cap_height_px": 42.0,
+   "caption_top_y": 1321.0,
+   "two_line_pct": 27.242524916943523,
+   "three_line_pct": 0.33222591362126247,
+   "big_caption_pct": 2.857142857142857,
+   "red_word_pct": 0.6644518272425249,
+   "loudness_lufs": -16.3,
+   "loudness_range_lu": 1.2,
+   "true_peak_db": -2.4,
+   "voice_starts_s": 0.05,
+   "floor_below_voice_db": 16.833037443553877,
+   "silent_gaps": 1,
+   "longest_silent_gap_s": 0.15
+  },
+  "Rt6JZNOGlwU": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 60.0,
+   "cfr": true,
+   "pix": "yuv420p",
+   "colour": "bt709/tv",
+   "codec": "av1",
+   "duration": 94.621315,
+   "audio": true,
+   "a_rate": 44100,
+   "a_ch": 2,
+   "frames": 5673,
+   "shots": 12,
+   "shots_per_min": 7.615018508725543,
+   "shot_median_s": 8.341666666666667,
+   "shot_longest_s": 15.716666666666667,
+   "first_cut_s": 9.083333333333334,
+   "still_frames_pct": 20.02820874471086,
+   "longest_still_s": 4.216666666666667,
+   "moving_area_pct": 3.646918429538384,
+   "big_moves_per_min": 51.295610787942884,
+   "saturation": 42.58967606925811,
+   "brightness": 65.248902792111,
+   "dark_line_pct": 3.528335160818713,
+   "flat_fill_pct": 80.28328984122317,
+   "hue_changes_pct": 10.052910052910052,
+   "caption_frames_pct": 98.94179894179894,
+   "cap_height_px": 42.0,
+   "caption_top_y": 1321.0,
+   "two_line_pct": 32.0855614973262,
+   "three_line_pct": 0.0,
+   "big_caption_pct": 3.643724696356275,
+   "red_word_pct": 2.406417112299465,
+   "loudness_lufs": -15.4,
+   "loudness_range_lu": 0.9,
+   "true_peak_db": 0.1,
+   "voice_starts_s": 0.04,
+   "floor_below_voice_db": 12.877190134823893,
+   "silent_gaps": 0,
+   "longest_silent_gap_s": 0.0
+  },
+  "vEt2gMQmBJo": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 60.0,
+   "cfr": true,
+   "pix": "yuv420p",
+   "colour": "bt709/tv",
+   "codec": "av1",
+   "duration": 94.714195,
+   "audio": true,
+   "a_rate": 44100,
+   "a_ch": 2,
+   "frames": 5680,
+   "shots": 20,
+   "shots_per_min": 12.676056338028168,
+   "shot_median_s": 4.133333333333333,
+   "shot_longest_s": 11.083333333333334,
+   "first_cut_s": 3.3,
+   "still_frames_pct": 9.209367846451839,
+   "longest_still_s": 1.2,
+   "moving_area_pct": 5.216277081444288,
+   "big_moves_per_min": 117.46478873239437,
+   "saturation": 22.96145059339526,
+   "brightness": 51.545417454993704,
+   "dark_line_pct": 11.153481359649124,
+   "flat_fill_pct": 74.46743604822112,
+   "hue_changes_pct": 12.698412698412698,
+   "caption_frames_pct": 97.62532981530343,
+   "cap_height_px": 42.0,
+   "caption_top_y": 1321.0,
+   "two_line_pct": 35.4054054054054,
+   "three_line_pct": 6.216216216216217,
+   "big_caption_pct": 5.839416058394161,
+   "red_word_pct": 3.2432432432432434,
+   "loudness_lufs": -14.9,
+   "loudness_range_lu": 1.4,
+   "true_peak_db": -1.1,
+   "voice_starts_s": 0.04,
+   "floor_below_voice_db": 13.414390238185932,
+   "silent_gaps": 0,
+   "longest_silent_gap_s": 0.0
+  },
+  "gnhlnzT18s8": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 60.0,
+   "cfr": true,
+   "pix": "yuv420p",
+   "colour": "bt709/tv",
+   "codec": "av1",
+   "duration": 83.684717,
+   "audio": true,
+   "a_rate": 44100,
+   "a_ch": 2,
+   "frames": 5017,
+   "shots": 18,
+   "shots_per_min": 12.916085309946183,
+   "shot_median_s": 4.191666666666666,
+   "shot_longest_s": 9.483333333333333,
+   "first_cut_s": 1.4166666666666667,
+   "still_frames_pct": 15.07177033492823,
+   "longest_still_s": 2.05,
+   "moving_area_pct": 5.409657802834782,
+   "big_moves_per_min": 100.33884791708192,
+   "saturation": 35.48282595445586,
+   "brightness": 57.39334543423851,
+   "dark_line_pct": 12.993727265211641,
+   "flat_fill_pct": 74.27842968542166,
+   "hue_changes_pct": 11.976047904191617,
+   "caption_frames_pct": 95.20958083832335,
+   "cap_height_px": 42.0,
+   "caption_top_y": 1321.0,
+   "two_line_pct": 31.761006289308174,
+   "three_line_pct": 5.660377358490567,
+   "big_caption_pct": 12.854030501089325,
+   "red_word_pct": 2.20125786163522,
+   "loudness_lufs": -16.2,
+   "loudness_range_lu": 1.2,
+   "true_peak_db": -0.6,
+   "voice_starts_s": 0.04,
+   "floor_below_voice_db": 11.50636629825997,
+   "silent_gaps": 0,
+   "longest_silent_gap_s": 0.0
+  }
+ },
+ "ranges": {
+  "shots_per_min": [
+   7.615018508725543,
+   16.105486225570992
+  ],
+  "shot_median_s": [
+   3.5833333333333335,
+   8.341666666666667
+  ],
+  "shot_longest_s": [
+   7.366666666666666,
+   15.716666666666667
+  ],
+  "first_cut_s": [
+   1.2,
+   9.083333333333334
+  ],
+  "still_frames_pct": [
+   9.209367846451839,
+   21.145833333333332
+  ],
+  "longest_still_s": [
+   1.1833333333333333,
+   4.216666666666667
+  ],
+  "moving_area_pct": [
+   3.646918429538384,
+   5.773801955729824
+  ],
+  "saturation": [
+   22.96145059339526,
+   42.58967606925811
+  ],
+  "brightness": [
+   48.319759866506985,
+   65.248902792111
+  ],
+  "dark_line_pct": [
+   3.528335160818713,
+   23.162342563837132
+  ],
+  "flat_fill_pct": [
+   70.05619787158707,
+   80.28328984122317
+  ],
+  "hue_changes_pct": [
+   8.51063829787234,
+   12.698412698412698
+  ],
+  "caption_frames_pct": [
+   94.0625,
+   98.94179894179894
+  ],
+  "cap_height_px": [
+   42.0,
+   42.0
+  ],
+  "caption_top_y": [
+   1321.0,
+   1321.0
+  ],
+  "two_line_pct": [
+   27.242524916943523,
+   35.4054054054054
+  ],
+  "three_line_pct": [
+   0.0,
+   6.216216216216217
+  ],
+  "big_caption_pct": [
+   2.857142857142857,
+   12.854030501089325
+  ],
+  "red_word_pct": [
+   0.6644518272425249,
+   3.2432432432432434
+  ],
+  "loudness_lufs": [
+   -16.3,
+   -14.9
+  ],
+  "loudness_range_lu": [
+   0.9,
+   2.0
+  ],
+  "true_peak_db": [
+   -2.4,
+   0.1
+  ],
+  "voice_starts_s": [
+   0.04,
+   0.05
+  ],
+  "floor_below_voice_db": [
+   11.50636629825997,
+   16.833037443553877
+  ],
+  "longest_silent_gap_s": [
+   0.0,
+   0.15
+  ]
+ }
+}
