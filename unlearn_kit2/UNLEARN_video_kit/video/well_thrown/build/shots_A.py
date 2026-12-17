@@ -129,7 +129,7 @@ def s1_father(stt):
     return [clip_plane(p, keep)]
 S1 = Shot(1, s1_bg, dict(father=s1_father, ring_top=s1_ring_top, boy=s1_boy, dark=s1_dark, ring_front=s1_ring_front), s1_light,
           dict(father=(0, False), ring_top=0, boy=("o", False), dark=0.0, ring_front=0), median=34, ver="7")
-def descent(lf): return tw(lf, 100, 130)                                  # 0 = at the rim, 1 = deep; starts on "lowered"
+def descent(lf): return tw(lf, 95, 95)                                  # 0 = at the rim, 1 = deep; starts on "lowered"
 def shot1(c, f, st):
     lf = st["lf"]; d = descent(lf)
     lean = qz(30 * d, 3)
@@ -232,8 +232,8 @@ def s4_father(stt):
 S4 = Shot(4, s4_bg, dict(rope=s4_rope, father=s4_father), s4_light, dict(rope=False, father=(0.0, False)), median=30, ver="4")
 def shot4(c, f, st):
     lf = st["lf"]
-    hand_t = qz(tw(lf, 140, 10), .1)
-    cut = lf >= 152
+    hand_t = qz(tw(lf, 18, 10), .1)
+    cut = lf >= 30
     items = [("rope", cut), ("father", (hand_t, blink_on(st, "fa", f, st["f0"], 60)), dict(dy=breath(f, 3, 90)))]
     frame(c, st, S4, items, drift=(-14, 30), live=lambda c: motes(c, f, (40, 100, 1040, 1500), 18, 5, col=(.8, .85, 1), k=.4))
 
@@ -261,9 +261,9 @@ def s5_hands(_):
 S5 = Shot(5, s5_bg, dict(father=s5_father, fsleeves=s5_fsleeves, son=s5_son, hands=s5_hands), s5_light, dict(father=0, fsleeves=0, son=0, hands=0), median=46, ver="4")
 def shot5(c, f, st):
     lf = st["lf"]
-    lift = 40 * tw(lf, 150, 14)
+    lift = 40 * tw(lf, 4, 16)
     items = [("father", 0, dict(dy=breath(f, 3, 80))), ("fsleeves", 0, dict(dy=-lift * .5 + breath(f, 3, 80))), ("son", 0, dict(dy=-lift + breath(f, 3, 70))), ("hands", 0, dict(dy=-lift + breath(f, 3, 70)))]
     frame(c, st, S5, items, drift=(-18, -24), live=lambda c: motes(c, f, (40, 200, 1040, 1300), 30, 6, col=(1, .9, .6)))
 
 
-SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
+SHOTS = {1: shot1, 4: shot2, 7: shot3, 24: shot4, 32: shot5}

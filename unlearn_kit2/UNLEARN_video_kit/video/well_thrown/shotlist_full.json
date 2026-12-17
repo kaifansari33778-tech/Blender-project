@@ -5,82 +5,290 @@
   {
    "id": 1,
    "f0": 0,
-   "f1": 245,
-   "idea": "SAMPLE: high angle into the well, the boy on the rope, the father leaning over, lantern on the rim",
+   "f1": 193,
+   "idea": "high angle into the well: the father lowers the boy",
    "zoom_from": 1.0,
    "zoom_to": 1.05
-  },
-  {
-   "id": 91,
-   "f0": 245,
-   "f1": 468,
-   "idea": "placeholder (sample stage)",
-   "zoom_from": 1.0,
-   "zoom_to": 1.0
   },
   {
    "id": 2,
-   "f0": 468,
-   "f1": 583,
-   "idea": "SAMPLE: the mother begs, over the father's shoulder, torch behind",
+   "f0": 193,
+   "f1": 361,
+   "idea": "from the bottom looking up: the father at the rim, leaves",
    "zoom_from": 1.0,
    "zoom_to": 1.04
-  },
-  {
-   "id": 92,
-   "f0": 583,
-   "f1": 834,
-   "idea": "placeholder (sample stage)",
-   "zoom_from": 1.0,
-   "zoom_to": 1.0
   },
   {
    "id": 3,
-   "f0": 834,
-   "f1": 1053,
-   "idea": "SAMPLE: You monster! low angle, shouting villager pointing, the mob with torches",
-   "zoom_from": 1.0,
-   "zoom_to": 1.05
-  },
-  {
-   "id": 93,
-   "f0": 1053,
-   "f1": 2781,
-   "idea": "placeholder (sample stage)",
-   "zoom_from": 1.0,
-   "zoom_to": 1.0
-  },
-  {
-   "id": 4,
-   "f0": 2781,
-   "f1": 2982,
-   "idea": "SAMPLE: the father from below in moonlight, knife on the taut rope",
-   "zoom_from": 1.0,
-   "zoom_to": 1.05
-  },
-  {
-   "id": 94,
-   "f0": 2982,
-   "f1": 3616,
-   "idea": "placeholder (sample stage)",
-   "zoom_from": 1.0,
-   "zoom_to": 1.0
-  },
-  {
-   "id": 5,
-   "f0": 3616,
-   "f1": 3894,
-   "idea": "SAMPLE: sunrise, the father lifts and hugs his son",
+   "f0": 361,
+   "f1": 468,
+   "idea": "the boy alone at the bottom, only ten",
    "zoom_from": 1.0,
    "zoom_to": 1.04
   },
   {
-   "id": 95,
-   "f0": 3894,
-   "f1": 4557,
-   "idea": "placeholder (sample stage)",
+   "id": 4,
+   "f0": 468,
+   "f1": 628,
+   "idea": "the mother begs, over the father's shoulder",
    "zoom_from": 1.0,
-   "zoom_to": 1.0
+   "zoom_to": 1.04
+  },
+  {
+   "id": 5,
+   "f0": 628,
+   "f1": 699,
+   "idea": "he wouldn't listen: the father turns away",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 6,
+   "f0": 699,
+   "f1": 834,
+   "idea": "the village gathers round the well",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 7,
+   "f0": 834,
+   "f1": 960,
+   "idea": "You monster! the shouting villager, the mob",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 8,
+   "f0": 960,
+   "f1": 1053,
+   "idea": "That's your own child! a woman points",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 9,
+   "f0": 1053,
+   "f1": 1201,
+   "idea": "the father drags the board over the well (above)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 10,
+   "f0": 1201,
+   "f1": 1312,
+   "idea": "and said only this: the father faces them",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 11,
+   "f0": 1312,
+   "f1": 1403,
+   "idea": "Hide your children: low angle, finger up",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 12,
+   "f0": 1403,
+   "f1": 1479,
+   "idea": "Dangerous days: the father and the dark hills",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 13,
+   "f0": 1479,
+   "f1": 1588,
+   "idea": "lost his mind: two villagers, the cuckoo finger",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 14,
+   "f0": 1588,
+   "f1": 1734,
+   "idea": "first night: bread dropped into the dark (above)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 15,
+   "f0": 1734,
+   "f1": 1843,
+   "idea": "feeding fish: bread rains on the boy (below)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 16,
+   "f0": 1843,
+   "f1": 1969,
+   "idea": "second night: the board shut, the boy looks up",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 17,
+   "f0": 1969,
+   "f1": 2098,
+   "idea": "Father, please let me out! close, shouting up",
+   "zoom_from": 1.0,
+   "zoom_to": 1.06
+  },
+  {
+   "id": 18,
+   "f0": 2098,
+   "f1": 2247,
+   "idea": "not a sound: the father kneels, finger at lips",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 19,
+   "f0": 2247,
+   "f1": 2413,
+   "idea": "the mother screams",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 20,
+   "f0": 2413,
+   "f1": 2481,
+   "idea": "you're a butcher! she points",
+   "zoom_from": 1.02,
+   "zoom_to": 1.08
+  },
+  {
+   "id": 21,
+   "f0": 2481,
+   "f1": 2640,
+   "idea": "third night: she creeps out with a rope",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 22,
+   "f0": 2640,
+   "f1": 2781,
+   "idea": "the boy climbs (above)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 23,
+   "f0": 2781,
+   "f1": 2903,
+   "idea": "the father steps out of the dark",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 24,
+   "f0": 2903,
+   "f1": 2982,
+   "idea": "and cut it: the knife through the rope",
+   "zoom_from": 1.04,
+   "zoom_to": 1.12
+  },
+  {
+   "id": 25,
+   "f0": 2982,
+   "f1": 3055,
+   "idea": "that same night: the boy back at the bottom",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 26,
+   "f0": 3055,
+   "f1": 3196,
+   "idea": "horsemen across the moon",
+   "zoom_from": 1.0,
+   "zoom_to": 1.03
+  },
+  {
+   "id": 27,
+   "f0": 3196,
+   "f1": 3295,
+   "idea": "screams: the village burns",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 28,
+   "f0": 3295,
+   "f1": 3407,
+   "idea": "by morning: the emptied village at dawn",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 29,
+   "f0": 3407,
+   "f1": 3525,
+   "idea": "every young boy: the grieving",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 30,
+   "f0": 3525,
+   "f1": 3616,
+   "idea": "but one: the boy under the board, dawn slits",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 31,
+   "f0": 3616,
+   "f1": 3797,
+   "idea": "the board pulled away, light floods in",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 32,
+   "f0": 3797,
+   "f1": 3923,
+   "idea": "lifted into the light: the hug",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 33,
+   "f0": 3923,
+   "f1": 4059,
+   "idea": "the mother finally understood",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 34,
+   "f0": 4059,
+   "f1": 4181,
+   "idea": "not all strictness is love: the father",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 35,
+   "f0": 4181,
+   "f1": 4375,
+   "idea": "the no you hated: finger wag, the son sulks",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 36,
+   "f0": 4375,
+   "f1": 4557,
+   "idea": "a shield: the father, arms out, riders far behind",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
   }
  ]
 }

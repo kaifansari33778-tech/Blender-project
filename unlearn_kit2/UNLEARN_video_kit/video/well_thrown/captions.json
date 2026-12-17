@@ -458,14 +458,14 @@
 {
 "n": 14,
 "sentence": 4,
-"text": "HE WOULDN'T LISTEN",
-"n_words": 3,
+"text": "HE WOULDN'T",
+"n_words": 2,
 "emphasis": [],
 "in": 628,
-"out": 699,
+"out": 648,
 "lines": [
 {
-"text": "HE WOULDN'T LISTEN",
+"text": "HE WOULDN'T",
 "scale": 1.0,
 "words": [
 {
@@ -481,7 +481,24 @@
 "frame": 633,
 "t0": 10.56,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 15,
+"sentence": 4,
+"text": "LISTEN",
+"n_words": 1,
+"emphasis": [],
+"in": 648,
+"out": 699,
+"lines": [
+{
+"text": "LISTEN",
+"scale": 1.0,
+"words": [
 {
 "i": 36,
 "text": "LISTEN",
@@ -494,7 +511,7 @@
 ]
 },
 {
-"n": 15,
+"n": 16,
 "sentence": 5,
 "text": "SOON",
 "n_words": 1,
@@ -518,7 +535,7 @@
 ]
 },
 {
-"n": 16,
+"n": 17,
 "sentence": 5,
 "text": "THE WHOLE VILLAGE",
 "n_words": 3,
@@ -556,7 +573,7 @@
 ]
 },
 {
-"n": 17,
+"n": 18,
 "sentence": 5,
 "text": "HAD GATHERED",
 "n_words": 2,
@@ -587,7 +604,7 @@
 ]
 },
 {
-"n": 18,
+"n": 19,
 "sentence": 6,
 "text": "SOMEONE SHOUTED",
 "n_words": 2,
@@ -618,7 +635,7 @@
 ]
 },
 {
-"n": 19,
+"n": 20,
 "sentence": 6,
 "text": "YOU MONSTER",
 "n_words": 2,
@@ -649,7 +666,7 @@
 ]
 },
 {
-"n": 20,
+"n": 21,
 "sentence": 7,
 "text": "THAT'S YOUR OWN",
 "n_words": 3,
@@ -687,7 +704,7 @@
 ]
 },
 {
-"n": 21,
+"n": 22,
 "sentence": 7,
 "text": "CHILD",
 "n_words": 1,
@@ -711,16 +728,16 @@
 ]
 },
 {
-"n": 22,
+"n": 23,
 "sentence": 8,
-"text": "THE FATHER DRAGGED",
-"n_words": 3,
+"text": "THE FATHER",
+"n_words": 2,
 "emphasis": [],
 "in": 1053,
-"out": 1111,
+"out": 1086,
 "lines": [
 {
-"text": "THE FATHER DRAGGED",
+"text": "THE FATHER",
 "scale": 1.0,
 "words": [
 {
@@ -736,31 +753,31 @@
 "frame": 1068,
 "t0": 17.82,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 24,
+"sentence": 8,
+"text": "DRAGGED A WOODEN",
+"n_words": 3,
+"emphasis": [],
+"in": 1086,
+"out": 1137,
+"lines": [
+{
+"text": "DRAGGED A WOODEN",
+"scale": 1.0,
+"words": [
 {
 "i": 53,
 "text": "DRAGGED",
 "frame": 1086,
 "t0": 18.12,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 23,
-"sentence": 8,
-"text": "A WOODEN BOARD",
-"n_words": 3,
-"emphasis": [],
-"in": 1111,
-"out": 1157,
-"lines": [
-{
-"text": "A WOODEN BOARD",
-"scale": 1.0,
-"words": [
 {
 "i": 54,
 "text": "A",
@@ -774,31 +791,31 @@
 "frame": 1121,
 "t0": 18.7,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 25,
+"sentence": 8,
+"text": "BOARD OVER THE",
+"n_words": 3,
+"emphasis": [],
+"in": 1137,
+"out": 1183,
+"lines": [
+{
+"text": "BOARD OVER THE",
+"scale": 1.0,
+"words": [
 {
 "i": 56,
 "text": "BOARD",
 "frame": 1137,
 "t0": 18.96,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 24,
-"sentence": 8,
-"text": "OVER THE WELL",
-"n_words": 3,
-"emphasis": [],
-"in": 1157,
-"out": 1201,
-"lines": [
-{
-"text": "OVER THE WELL",
-"scale": 1.0,
-"words": [
 {
 "i": 57,
 "text": "OVER",
@@ -812,31 +829,31 @@
 "frame": 1174,
 "t0": 19.58,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 26,
+"sentence": 8,
+"text": "WELL AND SAID",
+"n_words": 3,
+"emphasis": [],
+"in": 1183,
+"out": 1236,
+"lines": [
+{
+"text": "WELL AND SAID",
+"scale": 1.0,
+"words": [
 {
 "i": 59,
 "text": "WELL",
 "frame": 1183,
 "t0": 19.74,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 25,
-"sentence": 8,
-"text": "AND SAID ONLY",
-"n_words": 3,
-"emphasis": [],
-"in": 1201,
-"out": 1259,
-"lines": [
-{
-"text": "AND SAID ONLY",
-"scale": 1.0,
-"words": [
 {
 "i": 60,
 "text": "AND",
@@ -850,31 +867,31 @@
 "frame": 1224,
 "t0": 20.42,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 27,
+"sentence": 8,
+"text": "ONLY THIS",
+"n_words": 2,
+"emphasis": [],
+"in": 1236,
+"out": 1312,
+"lines": [
+{
+"text": "ONLY THIS",
+"scale": 1.0,
+"words": [
 {
 "i": 62,
 "text": "ONLY",
 "frame": 1236,
 "t0": 20.62,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 26,
-"sentence": 8,
-"text": "THIS",
-"n_words": 1,
-"emphasis": [],
-"in": 1259,
-"out": 1312,
-"lines": [
-{
-"text": "THIS",
-"scale": 1.0,
-"words": [
 {
 "i": 63,
 "text": "THIS",
@@ -887,16 +904,16 @@
 ]
 },
 {
-"n": 27,
+"n": 28,
 "sentence": 8,
-"text": "HIDE YOUR CHILDREN",
-"n_words": 3,
+"text": "HIDE YOUR",
+"n_words": 2,
 "emphasis": [],
 "in": 1312,
-"out": 1403,
+"out": 1332,
 "lines": [
 {
-"text": "HIDE YOUR CHILDREN",
+"text": "HIDE YOUR",
 "scale": 1.0,
 "words": [
 {
@@ -912,7 +929,24 @@
 "frame": 1319,
 "t0": 22.0,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 29,
+"sentence": 8,
+"text": "CHILDREN",
+"n_words": 1,
+"emphasis": [],
+"in": 1332,
+"out": 1403,
+"lines": [
+{
+"text": "CHILDREN",
+"scale": 1.0,
+"words": [
 {
 "i": 66,
 "text": "CHILDREN",
@@ -925,16 +959,16 @@
 ]
 },
 {
-"n": 28,
+"n": 30,
 "sentence": 9,
-"text": "DANGEROUS DAYS ARE",
-"n_words": 3,
+"text": "DANGEROUS DAYS",
+"n_words": 2,
 "emphasis": [],
 "in": 1403,
-"out": 1440,
+"out": 1425,
 "lines": [
 {
-"text": "DANGEROUS DAYS ARE",
+"text": "DANGEROUS DAYS",
 "scale": 1.0,
 "words": [
 {
@@ -942,7 +976,7 @@
 "text": "DANGEROUS",
 "frame": 1403,
 "t0": 23.4,
-"red": false
+"red": true
 },
 {
 "i": 68,
@@ -950,31 +984,31 @@
 "frame": 1404,
 "t0": 23.4,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 31,
+"sentence": 9,
+"text": "ARE COMING",
+"n_words": 2,
+"emphasis": [],
+"in": 1425,
+"out": 1479,
+"lines": [
+{
+"text": "ARE COMING",
+"scale": 1.0,
+"words": [
 {
 "i": 69,
 "text": "ARE",
 "frame": 1425,
 "t0": 23.76,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 29,
-"sentence": 9,
-"text": "COMING",
-"n_words": 1,
-"emphasis": [],
-"in": 1440,
-"out": 1479,
-"lines": [
-{
-"text": "COMING",
-"scale": 1.0,
-"words": [
 {
 "i": 70,
 "text": "COMING",
@@ -987,7 +1021,7 @@
 ]
 },
 {
-"n": 30,
+"n": 32,
 "sentence": 10,
 "text": "THEY THOUGHT HE'D",
 "n_words": 3,
@@ -1025,7 +1059,7 @@
 ]
 },
 {
-"n": 31,
+"n": 33,
 "sentence": 10,
 "text": "LOST HIS MIND",
 "n_words": 3,
@@ -1063,7 +1097,7 @@
 ]
 },
 {
-"n": 32,
+"n": 34,
 "sentence": 11,
 "text": "THE FIRST NIGHT",
 "n_words": 3,
@@ -1101,7 +1135,7 @@
 ]
 },
 {
-"n": 33,
+"n": 35,
 "sentence": 11,
 "text": "HE DROPPED BREAD",
 "n_words": 3,
@@ -1139,7 +1173,7 @@
 ]
 },
 {
-"n": 34,
+"n": 36,
 "sentence": 11,
 "text": "INTO THE DARK",
 "n_words": 3,
@@ -1177,7 +1211,7 @@
 ]
 },
 {
-"n": 35,
+"n": 37,
 "sentence": 11,
 "text": "LIKE HE WAS",
 "n_words": 3,
@@ -1215,7 +1249,7 @@
 ]
 },
 {
-"n": 36,
+"n": 38,
 "sentence": 11,
 "text": "FEEDING FISH",
 "n_words": 2,
@@ -1246,7 +1280,7 @@
 ]
 },
 {
-"n": 37,
+"n": 39,
 "sentence": 12,
 "text": "THE SECOND NIGHT",
 "n_words": 3,
@@ -1284,7 +1318,7 @@
 ]
 },
 {
-"n": 38,
+"n": 40,
 "sentence": 12,
 "text": "THE BOY CRIED",
 "n_words": 3,
@@ -1322,7 +1356,7 @@
 ]
 },
 {
-"n": 39,
+"n": 41,
 "sentence": 12,
 "text": "FATHER",
 "n_words": 1,
@@ -1346,7 +1380,7 @@
 ]
 },
 {
-"n": 40,
+"n": 42,
 "sentence": 12,
 "text": "PLEASE LET ME",
 "n_words": 3,
@@ -1384,7 +1418,7 @@
 ]
 },
 {
-"n": 41,
+"n": 43,
 "sentence": 12,
 "text": "OUT",
 "n_words": 1,
@@ -1408,16 +1442,16 @@
 ]
 },
 {
-"n": 42,
+"n": 44,
 "sentence": 13,
-"text": "THE FATHER WHISPERED",
-"n_words": 3,
+"text": "THE FATHER",
+"n_words": 2,
 "emphasis": [],
 "in": 2098,
-"out": 2179,
+"out": 2127,
 "lines": [
 {
-"text": "THE FATHER WHISPERED",
+"text": "THE FATHER",
 "scale": 1.0,
 "words": [
 {
@@ -1433,7 +1467,24 @@
 "frame": 2110,
 "t0": 35.18,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 45,
+"sentence": 13,
+"text": "WHISPERED",
+"n_words": 1,
+"emphasis": [],
+"in": 2127,
+"out": 2179,
+"lines": [
+{
+"text": "WHISPERED",
+"scale": 1.0,
+"words": [
 {
 "i": 104,
 "text": "WHISPERED",
@@ -1446,7 +1497,7 @@
 ]
 },
 {
-"n": 43,
+"n": 46,
 "sentence": 13,
 "text": "NOT A SOUND",
 "n_words": 3,
@@ -1484,16 +1535,16 @@
 ]
 },
 {
-"n": 44,
+"n": 47,
 "sentence": 14,
-"text": "HIS MOTHER SCREAMED",
-"n_words": 3,
+"text": "HIS MOTHER",
+"n_words": 2,
 "emphasis": [],
 "in": 2247,
-"out": 2346,
+"out": 2274,
 "lines": [
 {
-"text": "HIS MOTHER SCREAMED",
+"text": "HIS MOTHER",
 "scale": 1.0,
 "words": [
 {
@@ -1509,7 +1560,24 @@
 "frame": 2255,
 "t0": 37.6,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 48,
+"sentence": 14,
+"text": "SCREAMED",
+"n_words": 1,
+"emphasis": [],
+"in": 2274,
+"out": 2346,
+"lines": [
+{
+"text": "SCREAMED",
+"scale": 1.0,
+"words": [
 {
 "i": 110,
 "text": "SCREAMED",
@@ -1522,7 +1590,7 @@
 ]
 },
 {
-"n": 45,
+"n": 49,
 "sentence": 14,
 "text": "YOU'RE NOT A",
 "n_words": 3,
@@ -1560,7 +1628,7 @@
 ]
 },
 {
-"n": 46,
+"n": 50,
 "sentence": 14,
 "text": "FATHER",
 "n_words": 1,
@@ -1584,7 +1652,7 @@
 ]
 },
 {
-"n": 47,
+"n": 51,
 "sentence": 14,
 "text": "YOU'RE A BUTCHER",
 "n_words": 3,
@@ -1622,7 +1690,7 @@
 ]
 },
 {
-"n": 48,
+"n": 52,
 "sentence": 15,
 "text": "THE THIRD NIGHT",
 "n_words": 3,
@@ -1660,7 +1728,7 @@
 ]
 },
 {
-"n": 49,
+"n": 53,
 "sentence": 15,
 "text": "SHE CREPT OUT",
 "n_words": 3,
@@ -1698,7 +1766,7 @@
 ]
 },
 {
-"n": 50,
+"n": 54,
 "sentence": 15,
 "text": "WITH A ROPE",
 "n_words": 3,
@@ -1736,7 +1804,7 @@
 ]
 },
 {
-"n": 51,
+"n": 55,
 "sentence": 16,
 "text": "THE BOY GRABBED",
 "n_words": 3,
@@ -1774,7 +1842,7 @@
 ]
 },
 {
-"n": 52,
+"n": 56,
 "sentence": 16,
 "text": "IT AND BEGAN",
 "n_words": 3,
@@ -1812,7 +1880,7 @@
 ]
 },
 {
-"n": 53,
+"n": 57,
 "sentence": 16,
 "text": "TO CLIMB",
 "n_words": 2,
@@ -1843,7 +1911,7 @@
 ]
 },
 {
-"n": 54,
+"n": 58,
 "sentence": 17,
 "text": "THEN HIS FATHER",
 "n_words": 3,
@@ -1881,7 +1949,7 @@
 ]
 },
 {
-"n": 55,
+"n": 59,
 "sentence": 17,
 "text": "STEPPED OUT OF",
 "n_words": 3,
@@ -1919,7 +1987,7 @@
 ]
 },
 {
-"n": 56,
+"n": 60,
 "sentence": 17,
 "text": "THE DARK AND",
 "n_words": 3,
@@ -1957,7 +2025,7 @@
 ]
 },
 {
-"n": 57,
+"n": 61,
 "sentence": 17,
 "text": "CUT IT",
 "n_words": 2,
@@ -1988,7 +2056,7 @@
 ]
 },
 {
-"n": 58,
+"n": 62,
 "sentence": 18,
 "text": "THAT SAME NIGHT",
 "n_words": 3,
@@ -2026,16 +2094,16 @@
 ]
 },
 {
-"n": 59,
+"n": 63,
 "sentence": 18,
-"text": "HORSEMEN CAME DOWN",
-"n_words": 3,
+"text": "HORSEMEN CAME",
+"n_words": 2,
 "emphasis": [],
 "in": 3055,
-"out": 3108,
+"out": 3091,
 "lines": [
 {
-"text": "HORSEMEN CAME DOWN",
+"text": "HORSEMEN CAME",
 "scale": 1.0,
 "words": [
 {
@@ -2043,7 +2111,7 @@
 "text": "HORSEMEN",
 "frame": 3055,
 "t0": 50.94,
-"red": false
+"red": true
 },
 {
 "i": 150,
@@ -2051,31 +2119,31 @@
 "frame": 3075,
 "t0": 51.26,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 64,
+"sentence": 18,
+"text": "DOWN FROM THE",
+"n_words": 3,
+"emphasis": [],
+"in": 3091,
+"out": 3129,
+"lines": [
+{
+"text": "DOWN FROM THE",
+"scale": 1.0,
+"words": [
 {
 "i": 151,
 "text": "DOWN",
 "frame": 3091,
 "t0": 51.54,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 60,
-"sentence": 18,
-"text": "FROM THE HILLS",
-"n_words": 3,
-"emphasis": [],
-"in": 3108,
-"out": 3196,
-"lines": [
-{
-"text": "FROM THE HILLS",
-"scale": 1.0,
-"words": [
 {
 "i": 152,
 "text": "FROM",
@@ -2089,7 +2157,24 @@
 "frame": 3119,
 "t0": 52.0,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 65,
+"sentence": 18,
+"text": "HILLS",
+"n_words": 1,
+"emphasis": [],
+"in": 3129,
+"out": 3196,
+"lines": [
+{
+"text": "HILLS",
+"scale": 1.0,
+"words": [
 {
 "i": 154,
 "text": "HILLS",
@@ -2102,16 +2187,16 @@
 ]
 },
 {
-"n": 61,
+"n": 66,
 "sentence": 19,
-"text": "SCREAMS FILLED THE",
-"n_words": 3,
+"text": "SCREAMS FILLED",
+"n_words": 2,
 "emphasis": [],
 "in": 3196,
-"out": 3252,
+"out": 3239,
 "lines": [
 {
-"text": "SCREAMS FILLED THE",
+"text": "SCREAMS FILLED",
 "scale": 1.0,
 "words": [
 {
@@ -2127,31 +2212,31 @@
 "frame": 3220,
 "t0": 53.68,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 67,
+"sentence": 19,
+"text": "THE VILLAGE",
+"n_words": 2,
+"emphasis": [],
+"in": 3239,
+"out": 3295,
+"lines": [
+{
+"text": "THE VILLAGE",
+"scale": 1.0,
+"words": [
 {
 "i": 157,
 "text": "THE",
 "frame": 3239,
 "t0": 54.0,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 62,
-"sentence": 19,
-"text": "VILLAGE",
-"n_words": 1,
-"emphasis": [],
-"in": 3252,
-"out": 3295,
-"lines": [
-{
-"text": "VILLAGE",
-"scale": 1.0,
-"words": [
 {
 "i": 158,
 "text": "VILLAGE",
@@ -2164,7 +2249,7 @@
 ]
 },
 {
-"n": 63,
+"n": 68,
 "sentence": 20,
 "text": "BY MORNING",
 "n_words": 2,
@@ -2195,7 +2280,7 @@
 ]
 },
 {
-"n": 64,
+"n": 69,
 "sentence": 20,
 "text": "THE RAIDERS HAD",
 "n_words": 3,
@@ -2233,7 +2318,7 @@
 ]
 },
 {
-"n": 65,
+"n": 70,
 "sentence": 20,
 "text": "TAKEN EVERY YOUNG",
 "n_words": 3,
@@ -2271,7 +2356,7 @@
 ]
 },
 {
-"n": 66,
+"n": 71,
 "sentence": 20,
 "text": "BOY",
 "n_words": 1,
@@ -2295,7 +2380,7 @@
 ]
 },
 {
-"n": 67,
+"n": 72,
 "sentence": 20,
 "text": "EVERY BOY BUT",
 "n_words": 3,
@@ -2333,7 +2418,7 @@
 ]
 },
 {
-"n": 68,
+"n": 73,
 "sentence": 20,
 "text": "ONE",
 "n_words": 1,
@@ -2357,7 +2442,7 @@
 ]
 },
 {
-"n": 69,
+"n": 74,
 "sentence": 21,
 "text": "THE FATHER PULLED",
 "n_words": 3,
@@ -2395,7 +2480,7 @@
 ]
 },
 {
-"n": 70,
+"n": 75,
 "sentence": 21,
 "text": "AWAY THE BOARD",
 "n_words": 3,
@@ -2433,7 +2518,7 @@
 ]
 },
 {
-"n": 71,
+"n": 76,
 "sentence": 21,
 "text": "REACHED DOWN AND",
 "n_words": 3,
@@ -2471,7 +2556,7 @@
 ]
 },
 {
-"n": 72,
+"n": 77,
 "sentence": 21,
 "text": "LIFTED HIS SON",
 "n_words": 3,
@@ -2509,7 +2594,7 @@
 ]
 },
 {
-"n": 73,
+"n": 78,
 "sentence": 21,
 "text": "INTO THE LIGHT",
 "n_words": 3,
@@ -2547,7 +2632,7 @@
 ]
 },
 {
-"n": 74,
+"n": 79,
 "sentence": 21,
 "text": "AND HIS MOTHER",
 "n_words": 3,
@@ -2585,16 +2670,16 @@
 ]
 },
 {
-"n": 75,
+"n": 80,
 "sentence": 21,
-"text": "FINALLY UNDERSTOOD",
-"n_words": 2,
+"text": "FINALLY",
+"n_words": 1,
 "emphasis": [],
 "in": 3953,
-"out": 4059,
+"out": 3990,
 "lines": [
 {
-"text": "FINALLY UNDERSTOOD",
+"text": "FINALLY",
 "scale": 1.0,
 "words": [
 {
@@ -2603,7 +2688,24 @@
 "frame": 3953,
 "t0": 65.9,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 81,
+"sentence": 21,
+"text": "UNDERSTOOD",
+"n_words": 1,
+"emphasis": [],
+"in": 3990,
+"out": 4059,
+"lines": [
+{
+"text": "UNDERSTOOD",
+"scale": 1.0,
+"words": [
 {
 "i": 191,
 "text": "UNDERSTOOD",
@@ -2616,16 +2718,16 @@
 ]
 },
 {
-"n": 76,
+"n": 82,
 "sentence": 22,
-"text": "NOT ALL STRICTNESS",
-"n_words": 3,
+"text": "NOT ALL",
+"n_words": 2,
 "emphasis": [],
 "in": 4059,
-"out": 4132,
+"out": 4090,
 "lines": [
 {
-"text": "NOT ALL STRICTNESS",
+"text": "NOT ALL",
 "scale": 1.0,
 "words": [
 {
@@ -2641,38 +2743,55 @@
 "frame": 4073,
 "t0": 67.9,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 83,
+"sentence": 22,
+"text": "STRICTNESS IS",
+"n_words": 2,
+"emphasis": [],
+"in": 4090,
+"out": 4147,
+"lines": [
+{
+"text": "STRICTNESS IS",
+"scale": 1.0,
+"words": [
 {
 "i": 194,
 "text": "STRICTNESS",
 "frame": 4090,
 "t0": 68.18,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 77,
-"sentence": 22,
-"text": "IS LOVE",
-"n_words": 2,
-"emphasis": [],
-"in": 4132,
-"out": 4181,
-"lines": [
-{
-"text": "IS LOVE",
-"scale": 1.0,
-"words": [
 {
 "i": 195,
 "text": "IS",
 "frame": 4132,
 "t0": 68.88,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 84,
+"sentence": 22,
+"text": "LOVE",
+"n_words": 1,
+"emphasis": [],
+"in": 4147,
+"out": 4181,
+"lines": [
+{
+"text": "LOVE",
+"scale": 1.0,
+"words": [
 {
 "i": 196,
 "text": "LOVE",
@@ -2685,7 +2804,7 @@
 ]
 },
 {
-"n": 78,
+"n": 85,
 "sentence": 22,
 "text": "BUT SOMETIMES THE",
 "n_words": 3,
@@ -2723,7 +2842,7 @@
 ]
 },
 {
-"n": 79,
+"n": 86,
 "sentence": 22,
 "text": "NO YOU HATED",
 "n_words": 3,
@@ -2761,7 +2880,7 @@
 ]
 },
 {
-"n": 80,
+"n": 87,
 "sentence": 22,
 "text": "MOST WAS A",
 "n_words": 3,
@@ -2799,7 +2918,7 @@
 ]
 },
 {
-"n": 81,
+"n": 88,
 "sentence": 22,
 "text": "SHIELD AGAINST A",
 "n_words": 3,
@@ -2837,16 +2956,16 @@
 ]
 },
 {
-"n": 82,
+"n": 89,
 "sentence": 22,
-"text": "DANGER YOU COULDN'T",
-"n_words": 3,
+"text": "DANGER YOU",
+"n_words": 2,
 "emphasis": [],
 "in": 4445,
-"out": 4513,
+"out": 4487,
 "lines": [
 {
-"text": "DANGER YOU COULDN'T",
+"text": "DANGER YOU",
 "scale": 1.0,
 "words": [
 {
@@ -2862,31 +2981,31 @@
 "frame": 4464,
 "t0": 74.42,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 90,
+"sentence": 22,
+"text": "COULDN'T SEE",
+"n_words": 2,
+"emphasis": [],
+"in": 4487,
+"out": 4557,
+"lines": [
+{
+"text": "COULDN'T SEE",
+"scale": 1.0,
+"words": [
 {
 "i": 211,
 "text": "COULDN'T",
 "frame": 4487,
 "t0": 74.8,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 83,
-"sentence": 22,
-"text": "SEE",
-"n_words": 1,
-"emphasis": [],
-"in": 4513,
-"out": 4557,
-"lines": [
-{
-"text": "SEE",
-"scale": 1.0,
-"words": [
 {
 "i": 212,
 "text": "SEE",
@@ -2899,16 +3018,16 @@
 ]
 },
 {
-"n": 84,
+"n": 91,
 "sentence": 23,
-"text": "FOLLOW UNLEARN FOR",
-"n_words": 3,
+"text": "FOLLOW UNLEARN",
+"n_words": 2,
 "emphasis": [],
 "in": 4557,
-"out": 4625,
+"out": 4606,
 "lines": [
 {
-"text": "FOLLOW UNLEARN FOR",
+"text": "FOLLOW UNLEARN",
 "scale": 1.0,
 "words": [
 {
@@ -2924,31 +3043,31 @@
 "frame": 4571,
 "t0": 76.2,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 92,
+"sentence": 23,
+"text": "FOR MORE STORIES",
+"n_words": 3,
+"emphasis": [],
+"in": 4606,
+"out": 4659,
+"lines": [
+{
+"text": "FOR MORE STORIES",
+"scale": 1.0,
+"words": [
 {
 "i": 215,
 "text": "FOR",
 "frame": 4606,
 "t0": 76.78,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 85,
-"sentence": 23,
-"text": "MORE STORIES LIKE",
-"n_words": 3,
-"emphasis": [],
-"in": 4625,
-"out": 4674,
-"lines": [
-{
-"text": "MORE STORIES LIKE",
-"scale": 1.0,
-"words": [
 {
 "i": 216,
 "text": "MORE",
@@ -2962,31 +3081,31 @@
 "frame": 4638,
 "t0": 77.32,
 "red": false
+}
+]
+}
+]
 },
+{
+"n": 93,
+"sentence": 23,
+"text": "LIKE THIS",
+"n_words": 2,
+"emphasis": [],
+"in": 4659,
+"out": 4742,
+"lines": [
+{
+"text": "LIKE THIS",
+"scale": 1.0,
+"words": [
 {
 "i": 218,
 "text": "LIKE",
 "frame": 4659,
 "t0": 77.66,
 "red": false
-}
-]
-}
-]
 },
-{
-"n": 86,
-"sentence": 23,
-"text": "THIS",
-"n_words": 1,
-"emphasis": [],
-"in": 4674,
-"out": 4742,
-"lines": [
-{
-"text": "THIS",
-"scale": 1.0,
-"words": [
 {
 "i": 219,
 "text": "THIS",
