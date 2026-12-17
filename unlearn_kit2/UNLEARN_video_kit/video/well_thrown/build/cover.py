@@ -10,18 +10,46 @@ import shots_B as B
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "cover.png")
 FONT = os.path.join(ROOT, "..", "..", "agents", "artist", "kit", "ArchivoBlack-Regular.ttf")
-L, RD = (-.5, -.5, .7), (-1, -.7, 0)
+
+
+LANT = (150, 330)                                              # the lantern he holds high: the hard key light
+L, RD = (-.6, -.6, .52), (.25, -1, 0)                          # key from the lantern (upper left), cold moon rim from behind and above
+HX, HY, HR = 580, 640, 175
+
+
+def sky_plate():
+    img = CS.sky("#05061a", "#1e1c44", "#5a2a3a", .55)
+    p = Plane(); CS.stars(p, 90, 5, 900)
+    p.flat(ellipse(HX + 20, HY - 40, 330, 330), "#fff0d0", alpha=.16, blur=40)              # the moon right behind his head: a halo
+    p.flat(ellipse(HX + 20, HY - 40, 250, 250), "#f6ecd8")
+    for k in range(6): p.flat(ellipse(HX + 20 + math.cos(k) * 120, HY - 40 + math.sin(k * 1.7) * 110, 30 + k * 6, 22 + k * 4), "#d8ccb8", alpha=.5)
+    rng = np.random.default_rng(2)
+    for j, (base, col) in enumerate(zip((1080, 1170, 1270), ("#241c38", "#151026", "#0a0712"))):
+        xs = np.linspace(-80, 1160, 13); ys = [base + rng.uniform(-40, 40) - 70 * math.sin(x / 260 + j) for x in xs]
+        p.flat(spline(list(zip(xs, ys)) + [(1160, 1980), (-80, 1980)], t=.25), col)
+    img = D.compose([(p, {})], base=img)
+    sf = skia.Surface(W, H); c = sf.getCanvas(); c.clear(skia.ColorTRANSPARENT)
+    for x0, y0, s_, ph in B.RIDERS[:4]: B.horse(c, 330 + x0 * .32, 1120 + y0 * .01, s_ * .3, 30, ph, col=(.03, .02, .05), rim=(1, .75, .5))
+    hz = sf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType).astype(np.float32) / 255
+    return img * (1 - hz[..., 3:4]) + hz[..., :3] * hz[..., 3:4]
 
 
 def picture():
-    bg = B.vbg((0, .5, -2), (-.5, 3.6, 10), well_at=(2.2, 6), blur=2.4)()
-    fa = CS.figure("father", 420, 640, 340, 22, -22, SP(brows="angry", lid=.45, look=(.5, .35), mouth="flat", iris="#3a2418"), L, RD)
-    boy = CS.figure("son", 790, 1150, 240, -24, -10, SP(brows="worried", lid=0, look=(-.55, -.6), mouth="o", marks=("sweat",), iris="#4a3020"), L, RD, cry=1.1)
-    img = D.compose([(p, {}) for p in (fa, boy)], base=bg)
-    Lt = dict(glow=[(140, 300, 900, (.75, .8, 1), .5, 1.8), (980, 1500, 700, (1, .6, .28), .45, 1.8)], core=[(140, 300, 200, (.75, .8, 1), .4)],
-              bloom=(.8, .4, (1, .85, .7)), vig=.34, sat=1.02, vig_col=(.04, .02, .08))
+    """worm's-eye view: the father stands tall against the moon, lantern thrust high, his other arm flung out to shield
+    the boy who peeks from behind his robe; raiders' torches on the far ridge; a dutch tilt"""
+    bg = sky_plate()
+    boy = CS.figure("son", 905, 1170, 115, -30, -24, SP(brows="worried", lid=0, look=(-.6, -.6), mouth="o", marks=("sweat",), iris="#4a3020"), L, RD, cry=.8)
+    def hold(p, h): CS.lantern(p, h[0], h[1] - 10, 170, L, RD)
+    fa = CS.figure("father", HX, HY, HR, 14, -36, SP(brows="angry", lid=.3, look=(-.15, .5), mouth="grit", iris="#3a2418"), L, RD,
+                   arms=[dict(side=-1, hand=LANT, bend=.18, hold_over=hold), dict(side=1, hand=(900, 1020), bend=-.12)])
+    img = D.compose([(p, {}) for p in (boy, fa)], base=bg)
+    Lt = dict(core=[(LANT[0], LANT[1] + 110, 220, (1, .8, .45), .8)],
+              glow=[(LANT[0], LANT[1] + 110, 900, (1, .62, .28), .6, 1.7), (HX + 20, HY - 40, 600, (.75, .8, 1), .3, 1.8)],
+              bloom=(.82, .28, (1, .82, .6)), vig=.45, sat=1.08, vig_col=(.02, .01, .05))
     lit = G.light_pass(img, Lt)
-    return np.clip(G.finish(img, Lt, G.grade_params(lit, 34), None, .9), 0, 1)
+    img = np.clip(G.finish(img, Lt, G.grade_params(lit, 28), None, .95), 0, 1)
+    M = cv2.getRotationMatrix2D((W / 2, H / 2), -7, 1.13)                                     # dutch tilt
+    return cv2.warpAffine(img.astype(np.float32), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def title(img):

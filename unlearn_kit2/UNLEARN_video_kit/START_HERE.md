@@ -56,3 +56,5 @@ Do the work yourself: no extra agents, research rounds, study files or long plan
 
 ## Cover
 1080x1920, drawn separately in code, never a frame from the video. Dramatic low or high angle, main character huge, most of the cast, particles, one hard light. Title = the lesson in 2 to 5 words, low, outlined, with no colour band behind it, never over a face.
+
+User rule (2026-12-17), every cover: a DYNAMIC camera angle (strong low or high angle, a slight dutch tilt is fine), the main character STANDING in a strong, clear pose (a full gesture, not a passive chest-up portrait), and perfect light: one hard key with deep form shading on the character, a coloured rim from behind, glow and particles. Check it at 270x480 before sending.
