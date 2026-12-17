@@ -8,21 +8,41 @@ Alternates:
 - Why This Father Hid His Son in a Dry Well 🤯 #shorts #storytime #motivation (74)
 
 ## YouTube description
-He lowered his own 10-year-old son into a dry well… and covered it with a board. 😳
+He lowered his own 10-year-old son into a dry well… and covered it with a wooden board. 😳
 
-The whole village called him a monster. His wife screamed that he was a butcher. When the boy tried to climb out, his father cut the rope.
+The whole village called him a monster. His wife screamed that he was a butcher. Every night the boy begged to be let out, and every night his father answered with one thing: "Not a sound." When the mother crept out with a rope and the boy began to climb, his father stepped out of the dark… and cut it.
 
-Then, that same night, horsemen came down from the hills. By morning, every young boy in the village was gone… every boy but one.
+Then, that same night, horsemen came down from the hills. By morning, the raiders had taken every young boy in the village… every boy but one.
 
-💡 The lesson: not all strictness is love. But sometimes the "no" you hated most was a shield against a danger you couldn't see.
+💡 THE LESSON
+Not all strictness is love. But sometimes the "no" you hated most was a shield against a danger you couldn't see. Before you judge a hard decision, ask what the person making it can see that you can't.
+
+⏱️ CHAPTERS
+0:00 A father lowers his son into a dry well
+0:07 The mother begs him to stop
+0:11 The village gathers: "You monster!"
+0:17 The board over the well: "Hide your children"
+0:26 The first night: bread into the dark
+0:30 The second night: "Father, please let me out!"
+0:41 The third night: the rope… and the knife
+0:49 The horsemen come down from the hills
+0:54 Morning: every boy but one
+1:00 Into the light
+1:07 What this story teaches
+
+📚 SOURCE
+This is a retelling of a traditional moral parable that is widely shared online and in storytelling circles. Its original author and country of origin are unknown, and it is told here as a parable, not as a documented historical event. Script retold, narrated and animated by Unlearn.
+
+🎨 ABOUT THIS VIDEO
+Every frame is hand-built in code: characters, village, lighting and animation. No stock footage, no AI-generated images. Voice: the Unlearn narrator. No music.
 
 👇 Comment below: was there a "no" from your parents you only understood years later?
 
-🔔 Follow Unlearn for more short stories that change how you think.
+🔔 Follow Unlearn for short stories and parables that make you rethink what you were taught. New stories every week.
 
-story about a strict father, father and son story, parenting lesson, moral story, life lesson story, animated short story, motivational story, storytime
+Keywords: strict father story, father and son story, dry well parable, moral story, parenting lesson, life lesson, animated parable, short story with a moral, motivational story, storytime
 
-#shorts #storytime #parenting #fatherandson #lifelessons #moralstory #motivation #unlearn
+#shorts #storytime #parenting #fatherandson #lifelessons #moralstory #parable #motivation #strictparents #familylove #animatedstory #wisdom #unlearn
 
 ## Instagram caption
 He lowered his own son into a dry well… and the whole village called him a monster. 😳
