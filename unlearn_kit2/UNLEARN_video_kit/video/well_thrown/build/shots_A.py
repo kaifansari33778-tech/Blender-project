@@ -34,22 +34,46 @@ def straw(p, seed, box, n=40, col="#c8a050"):
     for _ in range(n):
         x, y = rng.uniform(x0, x1), rng.uniform(y0, y1); a = rng.uniform(0, math.pi); l = rng.uniform(20, 46)
         p.stroke([(x, y), (x + l * math.cos(a), y + l * math.sin(a) * .5)], 4, 3, col, alpha=.8, taper=(0, .4))
+VP = (WX + 15, WY + 120)                                 # where the shaft's bottom sits on screen: under the near rim, as when you peer down a real well
+def ring_at(i):
+    """ring i of the shaft (0 = the rim's inner edge): centre and radii in perspective"""
+    s = 1 / (1 + .21 * i)
+    return VP[0] + (WX - VP[0]) * s, VP[1] + (WY - VP[1]) * s, IRX * s, IRY * s, s
 def s1_bg():
     p = Plane("#1a1420"); cobbles(p, 1, lit_x=150)
     straw(p, 2, (40, 900, 420, 1180)); straw(p, 3, (760, 1150, 1060, 1400), 30)
     p.flat(ellipse(WX, WY + 20, ORX + 50, ORY + 40), "#0a060c", blur=22, alpha=.85)
-    p.flat(ellipse(WX, WY, IRX, IRY), "#04020a")
-    rng = np.random.default_rng(5)
-    for k in range(0, 6):                                  # the far inner wall: rows of rough blocks going down, darker with depth
-        s = 1 - k * .1; cy = WY + 40 - k * 40; s2 = s - .1
-        ts = np.linspace(math.pi, math.pi * 2, 12 - k)
+    p.flat(ellipse(WX, WY, IRX, IRY), "#020106")
+    rng = np.random.default_rng(5); NR = 17
+    fx, fy, frx, fry, _ = ring_at(NR)                      # the dry floor, far down: cracked earth and a few stones, barely lit
+    p.flat(ellipse(fx, fy, frx, fry), "#2a2018"); p.flat(ellipse(fx - frx * .2, fy - fry * .2, frx * .5, fry * .4), "#4a3a2a", blur=8, alpha=.7)
+    for k in range(5): p.flat(ellipse(fx + rng.uniform(-.6, .6) * frx, fy + rng.uniform(-.5, .5) * fry, 7, 4), "#5a4a3a", alpha=.8)
+    for k in range(4):
+        x0 = fx + rng.uniform(-.5, .5) * frx; p.stroke([(x0, fy - fry * .3), (x0 + rng.uniform(-14, 14), fy + fry * .3)], 2, 1, "#120c08", taper=(0, 0))
+    for i in range(NR - 1, -1, -1):                        # courses of rough blocks, deepest first; each row darker than the one above
+        cx0, cy0, rx0, ry0, s0 = ring_at(i); cx1, cy1, rx1, ry1, s1 = ring_at(i + 1)
+        n = 20; off = (i % 2) * .5
+        ts = [(math.pi * 2) * (j + off + rng.uniform(-.12, .12)) / n for j in range(n + 1)]
+        light = math.exp(-.26 * i)
         for t0, t1 in zip(ts[:-1], ts[1:]):
-            q = [(WX + IRX * s * math.cos(t0), cy - 40 + IRY * s * math.sin(t0)), (WX + IRX * s * math.cos(t1), cy - 40 + IRY * s * math.sin(t1)),
-                 (WX + IRX * s2 * math.cos(t1), cy - 80 + IRY * s2 * math.sin(t1)), (WX + IRX * s2 * math.cos(t0), cy - 80 + IRY * s2 * math.sin(t0))]
-            c = mix(mix("#7a6874", "#5a4a58", rng.uniform(0, 1)), "#05030a", min(1, k / 5.2) ** .8)
-            p.flat(poly(q), c); p.ink(poly(q), max(2, 5 - k))
-            if rng.random() < .25 and k < 3: p.flat(ellipse((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2 - 6, 22, 7), "#4a6a3a", alpha=.8)    # moss
-    p.flat(ellipse(WX, WY - 150, IRX * .45, IRY * .35), "#000000", alpha=.9, blur=30)
+            q = [(cx0 + rx0 * math.cos(t0), cy0 + ry0 * math.sin(t0)), (cx0 + rx0 * math.cos(t1), cy0 + ry0 * math.sin(t1)),
+                 (cx1 + rx1 * math.cos(t1), cy1 + ry1 * math.sin(t1)), (cx1 + rx1 * math.cos(t0), cy1 + ry1 * math.sin(t0))]
+            tm = (t0 + t1) / 2
+            side = .55 + .45 * max(0, math.cos(tm))      # the lantern is at the left rim, so its light lands on the right-hand wall
+            base = mix("#6a5866", "#8a7470", rng.uniform(0, 1))
+            c = mix("#030208", base, min(1, light * side * rng.uniform(.85, 1.1)))
+            p.flat(poly(q), c); p.ink(poly(q), max(1, 5 * s0))
+            if i < 5 and rng.random() < .2: p.flat(ellipse((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2, 20 * s0, 6 * s0), "#4a6a3a", alpha=.75 * light)
+    for k in range(5):                                     # roots hanging down the far wall
+        t = math.pi * rng.uniform(1.15, 1.85); x0, y0 = WX + IRX * math.cos(t) * .98, WY + IRY * math.sin(t) * .98
+        pts = [(x0, y0)]
+        for j in range(1, 6):
+            cx, cy, rx, ry, _ = ring_at(j * .7); pts.append((cx + rx * math.cos(t) * .97 + rng.uniform(-6, 6), cy + ry * math.sin(t) * .97))
+        p.stroke(pts, 7, 2, "#2a1c14", taper=(0, 1))
+    hz = np.zeros((H, W), np.float32)                      # haze: the deep middle sinks into darkness
+    cv2.ellipse(hz, (int(VP[0]), int(VP[1] - 60)), (int(IRX * .55), int(IRY * .55)), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+    hz = cv2.GaussianBlur(hz, (0, 0), 50) * .55
+    p.rgb *= (1 - hz[..., None])
     return D.compose([(p, {})], base=None)
 def s1_light(): return dict(glow=[(170, 1270, 760, (1, .62, .28), .6, 1.8)], bloom=(.8, .35, (1, .8, .55)), vig=.3, sat=1.0, vig_col=(.06, .04, .10))
 def ring(top):
@@ -91,9 +115,10 @@ def s1_boy(stt):
     sp = SP(eyes="closed" if bl else "open", lid=0, look=(.3, -.7), brows="worried", mouth=face, marks=("sweat",), iris="#4a3020")
     hx, hy, r = BOY1
     p = CS.figure("son", hx, hy, r, -15, 30, sp, L1, RD1, cry=.6 if face == "open" else 0, arms=[dict(side=-1, hand=BOY_HANDS[0], bend=-.3), dict(side=1, hand=BOY_HANDS[1], bend=.3)])
-    return [clip_plane(p, hole_mask(WX, WY, IRX - 4, IRY - 4))]
+    fade = np.clip((hy + r * 1.5 - np.arange(H, dtype=np.float32)) / (r * .9), 0, 1)[:, None] * np.ones((1, W), np.float32)   # the body melts into the dark below
+    return [clip_plane(p, fade * hole_mask(WX, WY, IRX - 4, IRY - 4))]
 def s1_dark(d):
-    p = P(1.0); p.flat(ellipse(WX, WY, IRX, IRY), "#04020a", alpha=d * .7)
+    p = P(1.0); p.flat(ellipse(VP[0], VP[1] - 70, IRX * .42, IRY * .42), "#04020a", alpha=d * .75, blur=40)
     return [p]
 def s1_father(stt):
     lean, bl = stt
@@ -103,24 +128,28 @@ def s1_father(stt):
     keep = 1 - hole_mask(WX, WY, ORX, ORY); keep[:WY - ORY] = 1
     return [clip_plane(p, keep)]
 S1 = Shot(1, s1_bg, dict(father=s1_father, ring_top=s1_ring_top, boy=s1_boy, dark=s1_dark, ring_front=s1_ring_front), s1_light,
-          dict(father=(0, False), ring_top=0, boy=("o", False), dark=0.0, ring_front=0), median=34, ver="5")
+          dict(father=(0, False), ring_top=0, boy=("o", False), dark=0.0, ring_front=0), median=34, ver="7")
 def descent(lf): return tw(lf, 100, 130)                                  # 0 = at the rim, 1 = deep; starts on "lowered"
 def shot1(c, f, st):
     lf = st["lf"]; d = descent(lf)
     lean = qz(30 * d, 3)
-    sc = 1 - .42 * d
+    sc = .9 * (1 - .68 * d)
     rot = 5 * math.sin(lf * .07) * (1 - .5 * d)                                # the boy swings on the rope
     face = "open" if 40 < lf < 120 else "o"
     hand_mid = ((BOY_HANDS[0][0] + BOY_HANDS[1][0]) / 2, (BOY_HANDS[0][1] + BOY_HANDS[1][1]) / 2)
-    dy = 30 * d
-    hx2, hy2 = hand_mid[0], hand_mid[1] + dy
+    dy = 0
+    hx2, hy2 = VP[0] + (hand_mid[0] - VP[0]) * sc, VP[1] + (hand_mid[1] - VP[1]) * sc
     items = [("father", (lean, blink_on(st, "fa", f, st["f0"], 70))), ("ring_top", 0),
-             ("boy", (face, False), dict(scale=sc, about=hand_mid, dy=dy, rot=rot)), ("dark", qz(d, .1)), ("ring_front", 0)]
+             ("boy", (face, False), dict(scale=sc, about=VP, rot=rot)), ("dark", qz(d, .1)), ("ring_front", 0)]
     def live(c):
-        top = (478, 1120 + lean * 1.4); mid = (hx2, hy2 - 40)
+        top = (478, 1120 + lean * 1.4); mid = (hx2, hy2 - 12 * sc)
         pa = skia.Path(); pa.moveTo(*top); pa.quadTo(top[0] + 4, (top[1] + mid[1]) / 2, *mid)
         for w, col in ((24, (.13, .09, .1)), (13, (.69, .54, .32))):
             c.drawPath(pa, skia.Paint(AntiAlias=True, Color=skia.Color4f(*col, 1), Style=skia.Paint.kStroke_Style, StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap))
+        for k in range(6):                                                      # grit falling down the shaft
+            ph = ((f * .012 + k * .173) % 1); x0 = 420 + k * 45; y0 = 1300
+            x, y = x0 + (VP[0] - x0) * ph, y0 + (VP[1] - 60 - y0) * ph
+            c.drawCircle(x, y, 3 * (1 - ph) + 1, skia.Paint(AntiAlias=True, Color=skia.Color4f(.85, .7, .5, .6 * (1 - ph))))
         CS.flame(c, 130, 1290, 36, f); motes(c, f, (40, 900, 700, 1500), 20, 1, col=(1, .8, .5))
     frame(c, st, S1, items, drift=(-10, 26), live=live)
 
