@@ -230,24 +230,35 @@ def draw_eagle(c, x, y, s, pose="dive", flip=1, roll=0.0, face="fierce", flap=0.
         cel(c, wing, col, E_SH, lw, gloss=.5, deco=cov)
         c.restore()
         if side < 0:     # body after the far wing
-            # tail fan (white)
-            tl = skia.Path(); tb = S(0, -.9) if pose == "dive" else S(0, -1.0)
+            # tail fan: white tapered feathers
+            from cast_chars import spl as _spl, limb as _lp, U as _U
+            tb = S(0, -.8)
+            fs = []
             for j in range(5):
-                a = math.radians(70 + j * 10) if pose == "dive" else math.radians(-110 + j * 10)
-                fp = skia.Path(); ex = tb[0] + math.cos(a) * .9 * s; ey = tb[1] - math.sin(a) * .9 * s * (1 if pose == "dive" else -1)
-                fp.addPath(ell_path((tb[0] + ex) / 2, (tb[1] + ey) / 2, .5 * s, .13 * s, math.degrees(math.atan2(ey - tb[1], ex - tb[0]))))
-                cel(c, fp, E_WHITE, E_WHITE_SH, lw * .7, gloss=0)
-            bd = ell_path(*S(0, -.1), .62 * s, 1.05 * s, 10 if pose == "dive" else 0)
+                a = math.radians((60 + j * 15) if pose == "dive" else (-120 + j * 15)); L = .95 * s
+                tip = (tb[0] + math.cos(a) * L, tb[1] - math.sin(a) * L * (1 if pose == "dive" else -1))
+                fs.append(_lp([tb, ((tb[0] + tip[0]) / 2, (tb[1] + tip[1]) / 2), tip], [.06 * s, .15 * s, .07 * s], cap=1.4))
+            cel(c, _U(*fs), E_WHITE, E_WHITE_SH, lw * .8, gloss=0, k=.25)
+            for fp in fs[1:]: c.save(); c.clipPath(_U(*fs), doAntiAlias=True); c.drawPath(fp, stroke(INKP, lw * .45)); c.restore()
+            rot = math.radians(12 if pose == "dive" else 0)
+            R_ = lambda u, v: S(u * math.cos(rot) - v * math.sin(rot), u * math.sin(rot) + v * math.cos(rot))
+            bc = [(-.28, 1.0), (.18, 1.02), (.55, .62), (.62, 0), (.48, -.58), (.36, -.86), (.24, -.7), (.1, -.96), (-.04, -.74), (-.2, -.96), (-.32, -.72), (-.5, -.56), (-.62, 0), (-.56, .62)]
+            bd = _spl([R_(*p) for p in bc], t=.8)
             def chest(cc):
-                for j in range(14):
-                    u, v = (j % 4 - 1.5) * .26, .3 - (j // 4) * .3
-                    p = skia.Path(); a0, b0 = S(u, v); p.moveTo(a0 - .1 * s, b0); p.quadTo(a0, b0 + .1 * s, a0 + .1 * s, b0); cc.drawPath(p, stroke(mix(E_DK, E_SH, .5), lw * .5))
-            cel(c, bd, E_DK, E_SH, lw, gloss=.6, deco=chest)
+                for j in range(16):
+                    u, v = (j % 4 - 1.5) * .25 + (.12 if (j // 4) % 2 else 0), .35 - (j // 4) * .28
+                    a0, b0 = R_(u, v); p = skia.Path(); p.moveTo(a0 - .1 * s, b0); p.quadTo(a0, b0 + .1 * s, a0 + .1 * s, b0); cc.drawPath(p, stroke(mix(E_DK, E_SH, .55), lw * .5))
+            cel(c, bd, E_DK, E_SH, lw, gloss=.5, deco=chest, k=.26)
             # legs + yellow feet + black talons, thrown forward/down
             for j, du in enumerate((-.22, .22)):
                 hip = S(du, -.55)
                 foot = S(-.9 + du * .6, -1.45) if pose == "dive" else S(du * 1.2, -1.6)
-                th = _limb(c, hip, ((hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2), .22 * s, .16 * s, mix(E_DK, E_LT, .4), E_SH, lw)
+                knee = ((hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2)
+                tr = _lp([hip, knee], [.2 * s, .17 * s])
+                dx_, dy_ = knee[0] - hip[0], knee[1] - hip[1]; dd = math.hypot(dx_, dy_) or 1; nx_, ny_ = -dy_ / dd, dx_ / dd
+                jag = [_spl([(knee[0] + nx_ * k_ * .16 * s - dx_ / dd * .02 * s, knee[1] + ny_ * k_ * .16 * s - dy_ / dd * .02 * s), (knee[0] + nx_ * (k_ * .16 + .06) * s, knee[1] + ny_ * (k_ * .16 + .06) * s),
+                              (knee[0] + nx_ * k_ * .16 * s + dx_ / dd * .14 * s, knee[1] + ny_ * k_ * .16 * s + dy_ / dd * .14 * s)], t=.5) for k_ in (-1, 0, 1)]
+                cel(c, _U(tr, *jag), mix(E_DK, E_LT, .35), E_SH, lw, gloss=0, k=.3)
                 _limb(c, ((hip[0] + foot[0]) / 2, (hip[1] + foot[1]) / 2), foot, .1 * s, .09 * s, BEAK, BEAK_SH, lw)
                 for t in range(4):
                     a = math.radians(-150 + t * 55 + (30 if pose != "dive" else 0)); tx, ty = foot[0] + math.cos(a) * .26 * s, foot[1] + math.sin(a) * .26 * s
@@ -257,19 +268,26 @@ def draw_eagle(c, x, y, s, pose="dive", flip=1, roll=0.0, face="fierce", flap=0.
                 m = c.getTotalMatrix(); q = m.mapXY(*foot); info.setdefault("talons", []).append((q.fX, q.fY))
     # head: white, a fierce brow ridge, yellow eye, hooked beak
     hc = S(-.5, 1.15) if pose == "dive" else S(-.35, 1.2)
-    hd = ell_path(hc[0], hc[1], .46 * s, .4 * s, -20)
-    nape = skia.Path(); nape.moveTo(hc[0] + .3 * s, hc[1] - .2 * s); nape.lineTo(hc[0] + .55 * s, hc[1] + .4 * s); nape.lineTo(hc[0] + .1 * s, hc[1] + .45 * s); nape.close()
-    cel(c, skia.Op(hd, nape, skia.PathOp.kUnion_PathOp), E_WHITE, E_WHITE_SH, lw, gloss=.6)
+    from cast_chars import spl as _spl, eye as _eye
+    H_ = lambda u, v: (hc[0] + u * s, hc[1] - v * s)
+    head_pts = [(.48, .08), (.42, .34), (.14, .46), (-.18, .4), (-.38, .2), (-.42, -.05), (-.3, -.25), (-.05, -.36), (.18, -.36), (.3, -.58), (.36, -.34), (.5, -.52), (.52, -.24), (.66, -.3), (.6, -.06)]
+    hd = _spl([H_(*p) for p in head_pts], t=.85)
+    cel(c, hd, E_WHITE, E_WHITE_SH, lw, gloss=.5, k=.24)
     bk = skia.Path(); b0 = (hc[0] - .32 * s, hc[1] - .1 * s); bk.moveTo(b0[0] + .05 * s, b0[1] - .17 * s); bk.quadTo(b0[0] - .5 * s, b0[1] - .2 * s, b0[0] - .5 * s, b0[1] + .25 * s)
     bk.quadTo(b0[0] - .42 * s, b0[1] + .1 * s, b0[0] - .28 * s, b0[1] + .1 * s); bk.lineTo(b0[0] + .05 * s, b0[1] + .12 * s); bk.close()
     cel(c, bk, BEAK, BEAK_SH, lw, gloss=.8)
     c.drawLine(b0[0] - .35 * s, b0[1] + .02 * s, b0[0] + .05 * s, b0[1] + .03 * s, stroke(INKP, lw * .7))
-    ex, ey = hc[0] - .1 * s, hc[1] - .12 * s
-    c.drawCircle(ex, ey, .1 * s, fill("#ffd23a")); c.drawCircle(ex - .015 * s, ey, .055 * s, fill("#1a1010")); c.drawCircle(ex - .04 * s, ey - .03 * s, .02 * s, fill("#ffffff"))
-    c.drawCircle(ex, ey, .1 * s, stroke(INKP, lw * .7))
-    br = skia.Path(); br.moveTo(ex - .22 * s, ey - .02 * s); br.quadTo(ex, ey - .2 * s, ex + .2 * s, ey - .2 * s); br.lineTo(ex + .2 * s, ey - .12 * s); br.quadTo(ex, ey - .1 * s, ex - .22 * s, ey - .02 * s); br.close()
-    c.drawPath(br, fill(E_WHITE_SH)); c.drawPath(br, stroke(INKP, lw * .9))
+    ex, ey = hc[0] - .1 * s, hc[1] - .1 * s
+    _eye(c, ex, ey, .12 * s, .085 * s, -8, (-.4, 0), .32, E_WHITE, lw * .7, .9, .15, iris="#1a1010", iris_r=.5, ring="#ffc020", flipx=-1)
+    br = _spl([(ex - .26 * s, ey - .04 * s), (ex - .05 * s, ey - .17 * s), (ex + .24 * s, ey - .2 * s), (ex + .3 * s, ey - .12 * s), (ex + .02 * s, ey - .09 * s), (ex - .2 * s, ey + .01 * s)], t=.7)
+    cel(c, br, mix(E_WHITE, E_WHITE_SH, .5), E_WHITE_SH, lw * .8, gloss=0, k=.3)
     m = c.getTotalMatrix(); q = m.mapXY(*hc); info["head"] = (q.fX, q.fY)
     c.restore()
     _F.LIGHT[:] = _l; _F.RIM["dir"] = _r
     return info
+
+
+# ---- the redesigned one-silhouette mouse (cast_chars) replaces the ellipse mouse everywhere
+from cast_chars import draw_mouse as _new_mouse
+MOUSE_K = .66        # the new model is drawn bigger per unit than the old one
+def draw_mouse(c, x, y, s, *a, **k): return _new_mouse(c, x, y, s * MOUSE_K, *a, **k)

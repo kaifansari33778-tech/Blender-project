@@ -185,11 +185,33 @@ def bow(c, x, y, s, ang=0.0):
     c.drawCircle(0, 0, s * .2, fill(col4(STRING))); c.drawCircle(0, 0, s * .2, stroke(INKP, max(3, s * .1)))
     c.restore()
 
+def _frog_face(face):
+    """old frog2d faces (names or dicts) -> the redesigned frog's faces"""
+    import cast_chars as CC
+    alias = dict(jeer="shout", cheer="happy", smug="calm_smile", pity="hopeless")
+    if isinstance(face, str): return CC.FFACES.get(alias.get(face, face), CC.FFACES["calm"])
+    f = dict(CC.FFACES["calm"]); o = dict(face)
+    if o.get("lid") is not None: f["lid"] = o["lid"]
+    f["tilt"] = o.get("tilt", 0) / 40.0 if abs(o.get("tilt", 0)) > 1.5 else o.get("tilt", 0)
+    f["low"] = o.get("low", 0); lk = o.get("look", (0, 0)); f["look"] = (lk[0], -lk[1])
+    mo = o.get("mouth", "line"); op = o.get("open", 0)
+    if mo == "open": mo = "open_smile" if o.get("corners", 0) > .3 else "scream"
+    if mo == "smile" and op > .3: mo = "open_smile"
+    f["mouth"] = mo; f["open"] = op; f["sweat"] = o.get("sweat", False)
+    return f
+
 def frog(c, x, y, s, pose="sit", yaw=0.0, pitch=0.0, face="calm", roll=0.0, sac=0.0):
-    info = F.draw_frog(c, x, y, s, "frog2", pose, yaw=yaw, pitch=pitch, face=face, roll=roll, sac=sac)
-    V = F.View(x, y, s, yaw, pitch, roll); pp = F.pose_pts(pose, F.SP["frog2"])
-    info["an1"] = tuple(map(float, V.p(pp["an1"]))); info["an-1"] = tuple(map(float, V.p(pp["an-1"])))
-    return info
+    """the redesigned one-silhouette frog (cast_chars), placed like the old frog2d one:
+    yaw sign gives facing, jump frogs keep their old centre and turn about it by roll"""
+    import cast_chars as CC
+    fl = -1 if yaw < 0 else 1; f = _frog_face(face)
+    if pose == "sit":
+        return CC.draw_frog(c, x, y, s * 1.05, "sit", face=f, flip=fl, roll=roll, sac=sac)
+    s2 = s * .8; r = math.radians(roll); cr, sr = math.cos(r), math.sin(r)
+    rot = lambda u, v: (u * cr - v * sr, u * sr + v * cr)
+    ox, oy = rot(0, -.75 * s); cx, cy = x + ox, y + oy             # where the old jump frog's middle was
+    qx, qy = rot(-fl * .55 * s2, -.1 * s2)
+    return CC.draw_frog(c, cx - qx, cy - qy + .5 * s2, s2, "jump", face=f, flip=fl, roll=roll, sac=sac)
 
 
 # ---------------------------------------------------------------------------------------------------- people: ball heads + MITTEN hands
