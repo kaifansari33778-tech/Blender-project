@@ -58,3 +58,5 @@ Do the work yourself: no extra agents, research rounds, study files or long plan
 1080x1920, drawn separately in code, never a frame from the video. Dramatic low or high angle, main character huge, most of the cast, particles, one hard light. Title = the lesson in 2 to 5 words, low, outlined, with no colour band behind it, never over a face.
 
 User rule (2026-12-17), every cover: a DYNAMIC camera angle (strong low or high angle, a slight dutch tilt is fine), the main character STANDING in a strong, clear pose (a full gesture, not a passive chest-up portrait), and perfect light: one hard key with deep form shading on the character, a coloured rim from behind, glow and particles. Check it at 270x480 before sending.
+
+User rule (2026-12-17), cover title and hero: the title sits in the MIDDLE of the cover (around the centre line, still never over a face) and says the video's lesson in plain words anyone gets at a glance (e.g. "SOMETIMES STRICT = LOVE"), never a cryptic phrase. The cover hero may be built just for the cover, not copied from a frame: a richer design (layered clothes, cloak, belt, boots, props from the story), full body, in the dynamic angle.
