@@ -44,7 +44,7 @@ MFACES = {
 }
 
 
-def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None):
+def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None, paws=0.0):
     f = dict(MFACES[face]) if isinstance(face, str) else dict(face)
     if look is not None: f["look"] = look
     lw = float(np.clip(s * .045, 3.0, 9.0))
@@ -72,6 +72,8 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
     else:                     # "dangle": hanging from the talons by the shoulders, everything hanging down
         body = (0, .8, .5, .76, 4); head = (.12, 1.62, 12); arm_n = ((.3, 1.2), (.62, .72)); arm_f = ((-.15, 1.2), (-.42, .78))
         haunch = (-.05, .35); foot = (.05, -.35, -80); tail = [(-.3, .2), (-.45, -.4), (-.3, -1.0), (-.55, -1.5)]
+    if paws:                                                                # the paws working: near up, far down
+        arm_n = (arm_n[0], (arm_n[1][0] + .04 * paws, arm_n[1][1] + .1 * paws)); arm_f = (arm_f[0], (arm_f[1][0] - .04 * paws, arm_f[1][1] - .08 * paws))
     # the tail (behind everything)
     pts = [P(*t) for t in tail]; pa = skia.Path(); pa.moveTo(*pts[0]); pa.cubicTo(*pts[1], *pts[2], *pts[3])
     c.drawPath(pa, stroke(INKP, s * .13 + lw)); c.drawPath(pa, stroke(PINK, s * .13))
@@ -201,6 +203,9 @@ def draw_eagle(c, x, y, s, pose="dive", flip=1, roll=0.0, face="fierce", flap=0.
     c.save(); c.translate(x, y)
     if roll: c.rotate(roll)
     if flip < 0: c.scale(-1, 1)
+    import frog2d as _F
+    _l, _r = _F.LIGHT.copy(), _F.RIM["dir"].copy()
+    if flip < 0: _F.LIGHT[0] *= -1; _F.RIM["dir"] = _r * np.array([-1, 1])
     S = lambda u, v: (u * s, -v * s)
     info = {}
     elev = 62.0 if pose == "dive" else 8 + 40 * flap
@@ -266,4 +271,5 @@ def draw_eagle(c, x, y, s, pose="dive", flip=1, roll=0.0, face="fierce", flap=0.
     c.drawPath(br, fill(E_WHITE_SH)); c.drawPath(br, stroke(INKP, lw * .9))
     m = c.getTotalMatrix(); q = m.mapXY(*hc); info["head"] = (q.fX, q.fY)
     c.restore()
+    _F.LIGHT[:] = _l; _F.RIM["dir"] = _r
     return info

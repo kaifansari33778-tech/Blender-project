@@ -5,8 +5,16 @@
   {
    "id": 1,
    "f0": 0,
-   "f1": 147,
+   "f1": 81,
    "idea": "pond bank: the mouse ties a red string from its ankle to the frog's ankle",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 45,
+   "f0": 81,
+   "f1": 147,
+   "idea": "close on the knot: the bow pulled tight between the frog's ankle and the mouse's",
    "zoom_from": 1.0,
    "zoom_to": 1.05
   },

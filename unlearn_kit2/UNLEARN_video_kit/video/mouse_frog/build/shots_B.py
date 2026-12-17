@@ -1,6 +1,6 @@
 """shots_B.py - mouse_frog: every shot that is not a sample. Each shot: a place (cast_story, inked 2D), one cast layer drawn with skia
 (animals) or with the kit's people + mitten hands, a few quantised states for its motion."""
-import hashlib, inspect
+import hashlib, inspect, re
 from shotkit import *
 import cast_story as CS
 from cast_story import plane_of, bg_of
@@ -17,10 +17,23 @@ def _src(f):
     try: return inspect.getsource(f)
     except (OSError, TypeError): return repr(f)
 
+def sun_of(bgdraw):
+    """the shot's sun and rim colour, read from its place"""
+    src = _src(bgdraw)
+    if "underwater" in src: return ((250, -200), "#d8f6ff")
+    if "deep" in src: return ((540, -400), "#b8ecff")
+    m = re.search(r"water_low\(c, \d+, \((\d+), (\d+)\)\)", src)
+    if m: return ((int(m.group(1)), int(m.group(2))), "#fff0c0")
+    if "street" in src: return ((880, 560), "#ffd8a0")
+    if "dream" in src or "split_bg" in src: return ((540, 700), "#ffe6cc")
+    if "sky_high" in src: return ((900, 150), "#fff6dc")
+    if "rocks" in src: return ((880, 200), "#fff0c8")
+    return ((820, 330), "#fff0c0")
+
 def mk(n, bgdraw, draw, L, ref, median=60, people=False):
     """draw(c, *state) paints the cast with skia; people=True: draw(*state) returns kit Planes"""
     ver = hashlib.sha1((_src(draw) + _src(bgdraw)).encode()).hexdigest()[:10]
-    lay = (lambda stt: draw(*stt)) if people else (lambda stt: [plane_of(lambda c: draw(c, *stt))])
+    lay = (lambda stt: draw(*stt)) if people else (lambda stt: [plane_of(lambda c: draw(c, *stt), light=sun_of(bgdraw))])
     return Shot(n, lambda: bg_of(bgdraw), dict(cast=lay), L, dict(cast=ref), median=median, ver=ver)
 
 def run(S, state, drift=(20, 0), live=None, move=None):
@@ -48,15 +61,16 @@ POND = CS.pond_bank
 
 # ------------------------------------------------------------------ 2: the mouse hugs the frog: friendship
 def d2(c, bl):
-    fr = CS.frog(c, 400, 1250, 245, "sit", yaw=30, face=frog_face("weary", bl))
-    mx, my, ms = 720, 1256, 290
+    CS.shadow(c, 330, 1252, 200); CS.shadow(c, 740, 1258, 230)
+    fr = CS.frog(c, 330, 1250, 240, "sit", yaw=30, face=frog_face("weary", bl))
+    mx, my, ms = 740, 1256, 290
     CS.string(c, [fr["an1"], (fr["an1"][0] + 90, 1262), (mx - .02 * ms, my - .06 * ms)])
     CS.bow(c, fr["an1"][0] + 60, 1248, 34, -6)
     A.draw_mouse(c, mx, my, ms, "sit", "happy", flip=-1, look=(-.4, 0))
 S2 = mk(2, POND, d2, DAY, (False,), 66)
 def live2(c, f, lf):
     for k in range(3):
-        t = (lf * .9 + k * 40) % 120; CS.heart(c, 540 + 60 * math.sin(k * 2 + lf * .05) + (k - 1) * 120, 700 - t * 2.2, 26 + 6 * k)
+        t = (lf * .9 + k * 40) % 120; CS.heart(c, 560 + 40 * math.sin(k * 2 + lf * .05) + (k - 1) * 70, 640 - t * 2.2, 26 + 6 * k)
 shot2 = run(S2, lambda lf, f, st: (blink(st, f),), (-16, 6), live2)
 
 
@@ -74,6 +88,7 @@ shot3 = run(S3, lambda lf, f, st: (False,), (0, -24), live3)
 
 # ------------------------------------------------------------------ 4: the daydream: life together forever
 def d4(c, bl):
+    CS.shadow(c, 390, 1142, 180); CS.shadow(c, 690, 1150, 210)
     CS.frog(c, 390, 1140, 220, "sit", yaw=30, face=frog_face("calm_smile", bl))
     A.draw_mouse(c, 690, 1148, 260, "sit", "happy", flip=-1, look=(-.5, .2))
     CS.heart(c, 540, 760, 60)
@@ -85,6 +100,7 @@ shot4 = run(S4, lambda lf, f, st: (blink(st, f),), (18, 0), live4)
 
 # ------------------------------------------------------------------ 5: the frog sees the pond
 def d5(c, sac):
+    CS.shadow(c, 900, 1172, 120); CS.shadow(c, 380, 1292, 270)
     A.draw_mouse(c, 900, 1170, 150, "sit", "happy", flip=-1, look=(-.6, .2))
     CS.frog(c, 380, 1290, 330, "sit", yaw=48, face="wide", sac=sac)
 S5 = mk(5, POND, d5, DAY, (0.0,), 64)
@@ -371,6 +387,7 @@ shot44 = run(S44, lambda lf, f, st: (False,), (0, 16), move=lambda lf, f: dict(d
 
 # ------------------------------------------------------------------ 35-38: nobody is the bad guy
 def d35(c, bl):
+    CS.shadow(c, 360, 1242, 200); CS.shadow(c, 740, 1248, 210)
     CS.frog(c, 360, 1240, 240, "sit", yaw=10, face=frog_face("calm", bl))
     A.draw_mouse(c, 740, 1246, 260, "sit", "calm", flip=-1, look=(0, 0))
 S35 = mk(35, POND, d35, DAY, (False,), 64)
@@ -383,6 +400,7 @@ S36 = mk(36, lambda c: CS.water_low(c, 1000, (760, 300)), d36, DAY, (False,), 62
 shot36 = run(S36, lambda lf, f, st: (blink(st, f),), (0, -14))
 
 def d37(c):
+    CS.shadow(c, 560, 1262, 270)
     mi = A.draw_mouse(c, 560, 1260, 340, "sit", "grin", flip=1, look=(.2, .3))
     CS.acorn(c, mi["paw_n"][0] + 30, mi["paw_n"][1] - 40, 90)
 S37 = mk(37, POND, d37, DAY, (), 64)

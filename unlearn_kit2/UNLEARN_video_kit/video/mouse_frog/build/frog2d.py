@@ -97,14 +97,28 @@ def ellipsoid(c, r, rx=0.0, ry=0.0):
     return np.asarray(c, float), (rot_y(ry) @ rot_x(rx)) @ np.diag(r)
 
 # ---------------------------------------------------------------- the cel part
+RIM = dict(on=False, dir=np.array([.85, -.53]), col="#fff2c8", a=250)    # the back light's rim: set per shot by cast_story.light_from
+FORM = dict(on=True)
+
 def cel(c, path, col, sh, lw, gloss=1.0, deco=None, ink=True, k=.32, r=None, dot=True):
     c.drawPath(path, fill(col))
     b = path.getBounds(); rr = r or .5 * min(b.width(), b.height())
     c.save(); c.clipPath(path, doAntiAlias=True)
+    if FORM["on"] and isinstance(sh, str):          # volume: lit side a touch warmer, far side sinks toward the shade colour
+        cx, cy = b.centerX(), b.centerY(); R = max(b.width(), b.height()) * .6
+        g = skia.GradientShader.MakeLinear([(cx + LIGHT[0] * R, cy + LIGHT[1] * R), (cx - LIGHT[0] * R, cy - LIGHT[1] * R)],
+                                           [C("#fff4dc", 60), C("#fff4dc", 0), C(sh, 0), C(sh, 120)], [0, .38, .6, 1])
+        c.drawRect(b.makeOutset(4, 4), skia.Paint(AntiAlias=True, Shader=g))
     moved = skia.Path(path); moved.offset(LIGHT[0] * rr * k * 2, LIGHT[1] * rr * k * 2)
     shade = skia.Op(path, moved, skia.PathOp.kDifference_PathOp)
     if shade: c.drawPath(shade, fill(sh))
     if deco: deco(c)
+    if RIM["on"]:                                    # the rim: a bright crescent on the edge that faces the back light
+        w = min(rr * .22, max(4.0, lw * 2.3)); d = RIM["dir"]
+        mv = skia.Path(path); mv.offset(-d[0] * w, -d[1] * w)
+        rim = skia.Op(path, mv, skia.PathOp.kDifference_PathOp)
+        if rim:
+            c.drawPath(rim, skia.Paint(AntiAlias=True, Color=C(RIM["col"], RIM["a"]), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(.8, w * .12))))
     if gloss > 0:
         cx, cy = b.centerX() + LIGHT[0] * b.width() * .24, b.centerY() + LIGHT[1] * b.height() * .26
         gw, gh = rr * .32 * gloss, rr * .11 * gloss

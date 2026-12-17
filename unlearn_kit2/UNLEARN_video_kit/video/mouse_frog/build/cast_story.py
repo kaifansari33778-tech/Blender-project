@@ -15,15 +15,43 @@ SKIN, SKIN_SH = "#fbf6ee", "#c9b8b0"
 # ---------------------------------------------------------------------------------------------------- skia -> the kit
 def _surf(): return skia.Surface.MakeRaster(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType))
 
-def plane_of(draw, ink_k=1.3):
-    """a layer drawn with skia, as a kit Plane (premultiplied)"""
-    s = _surf(); c = s.getCanvas(); c.clear(skia.Color4f(0, 0, 0, 0)); draw(c)
+def light_from(sun=(820, 330), col="#fff0c4", at=(540, 1100)):
+    """point every character's shading at this shot's sun: the shade side away from it, a rim on the edge that faces it"""
+    dx, dy = sun[0] - at[0], sun[1] - at[1]; n = math.hypot(dx, dy) or 1; dx, dy = dx / n, dy / n
+    sx = 1.0 if dx >= 0 else -1.0
+    F.LIGHT[:] = (sx * .55, -.83)
+    F.RIM["dir"] = np.array([sx * max(.55, abs(dx)), min(-.35, dy)]); F.RIM["dir"] /= np.linalg.norm(F.RIM["dir"])
+    F.RIM["col"] = col; F.RIM["on"] = True
+
+def plane_of(draw, ink_k=1.3, light=None):
+    """a layer drawn with skia, as a kit Plane (premultiplied). light: (sun, rim colour) -> back-lit characters"""
+    s = _surf(); c = s.getCanvas(); c.clear(skia.Color4f(0, 0, 0, 0))
+    if light: light_from(*light)
+    try: draw(c)
+    finally: F.RIM["on"] = False; F.LIGHT[:] = (-.55, -.83)
     a = s.toarray().astype(np.float32) / 255.0
     p = Plane(); p.ink_k = ink_k; p.rgb = np.ascontiguousarray(a[..., :3]); p.a = np.ascontiguousarray(a[..., 3]); return p
 
 def bg_of(draw):
-    s = _surf(); c = s.getCanvas(); c.clear(skia.Color(0, 0, 0)); draw(c)
+    s = _surf(); c = s.getCanvas(); c.clear(skia.Color(0, 0, 0)); F.RIM["on"] = False; draw(c)
     return np.ascontiguousarray(s.toarray()[..., :3].astype(np.float32) / 255.0)
+
+def shadow(c, x, y, w, h=None, a=110):
+    """a soft contact shadow on the ground"""
+    h = h or w * .16
+    c.drawPath(ell_path(x, y, w, h, 0), skia.Paint(AntiAlias=True, Color=skia.Color(30, 40, 20, a), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, h * .45)))
+
+def godrays(c, sun, n=9, length=1500, col="#fff6d8", a=34, seed=0):
+    """soft sun rays fanning down from the sun"""
+    r = random.Random(seed)
+    for k in range(n):
+        ang = math.radians(r.uniform(40, 140)); half = math.radians(r.uniform(2, 5))
+        p = polyp([sun, (sun[0] + math.cos(ang - half) * length, sun[1] + math.sin(ang - half) * length), (sun[0] + math.cos(ang + half) * length, sun[1] + math.sin(ang + half) * length)])
+        c.drawPath(p, skia.Paint(AntiAlias=True, Color=col4(col, int(a * r.uniform(.5, 1.2))), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)))
+
+def haze(c, y0, y1, col="#fff4e0", a=90):
+    p = skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, y0), (0, y1)], [col4(col, 0), col4(col, a), col4(col, 0)], [0, .55, 1]))
+    c.drawRect(skia.Rect.MakeLTRB(0, y0, W, y1), p)
 
 
 # ---------------------------------------------------------------------------------------------------- drawing bits (all inked)
@@ -140,7 +168,10 @@ def bubbles(c, pts, lw=3):
 # ---------------------------------------------------------------------------------------------------- the string
 def string(c, pts, w=7, slack=True):
     pa = smooth(pts)
-    c.drawPath(pa, stroke(INKP, w + 6)); c.drawPath(pa, stroke(col4(STRING), w)); c.drawPath(pa, stroke(col4("#ff9a8a", 160), max(1.5, w * .3)))
+    c.drawPath(pa, stroke(INKP, w + 6)); c.drawPath(pa, stroke(col4(STRING), w))
+    tw_ = stroke(col4(STRING_SH, 200), w * .9, skia.Paint.kButt_Cap); tw_.setPathEffect(skia.DashPathEffect.Make([max(2, w * .35), max(3, w * .55)], 0))
+    c.drawPath(pa, tw_)                                                          # the twist of the thread
+    hl = stroke(col4("#ffb8a8", 200), max(1.5, w * .25)); c.drawPath(pa, hl)
     return pa
 
 def bow(c, x, y, s, ang=0.0):
@@ -214,6 +245,7 @@ def pond_bank(c, sun=(820, 330), water_y=880, bank_y=1150):
     for j, (x, w, h) in enumerate(((140, 260, 160), (420, 300, 200), (760, 340, 180), (1020, 260, 150))):
         shape(c, ell_path(x, water_y - h * .3, w * .6, h * .55, 0), "#9ac08a", "#6a9070", 5, k=.2)
     tree_row(c, water_y + 6, -40, 1120, 74, "#4e8a4a", "#2e5a36", 6, seed=4)
+    haze(c, water_y - 160, water_y + 20, a=110); godrays(c, sun, seed=1)
     vgrad(c, water_y, bank_y + 60, [(0, "#7ec8d8"), (.5, "#4aa0be"), (1, "#2e7a9e")])
     c.drawLine(0, water_y, W, water_y, stroke(INKP, 6))
     for k in range(7):
@@ -263,6 +295,7 @@ def water_low(c, horizon=1080, sun=(560, 330)):
         t = math.radians(a); c.drawLine(sun[0] + math.cos(t) * 130, sun[1] + math.sin(t) * 130, sun[0] + math.cos(t) * 190, sun[1] + math.sin(t) * 190, stroke(col4("#fff2b0", 200), 10))
     cloud(c, 140, 620, 260, 70, seed=11); cloud(c, 960, 520, 240, 70, seed=12)
     tree_row(c, horizon, -40, 1120, 46, "#4e8a4a", "#2e5a36", 6, seed=13)
+    haze(c, horizon - 140, horizon + 10, a=120); godrays(c, sun, n=11, seed=2)
     vgrad(c, horizon, H, [(0, "#8ad0e0"), (.3, "#4aa0be"), (1, "#1e6488")])
     c.drawLine(0, horizon, W, horizon, stroke(INKP, 6))
     for k in range(14):
@@ -306,6 +339,7 @@ def street(c, horizon=1020):
                     r_ = skia.Rect.MakeXYWH(wx, wy, 26, 36); cc.drawRect(r_, fill(col4("#ffe6a8" if (i * 7 + j * 3 + k) % 5 == 0 else "#6a4a5a"))); cc.drawRect(r_, stroke(INKP, 2.5))
         shape(c, b, col, F.mix(col, "#3a2a40", .5), 6, deco=wins, k=.12)
     tree_row(c, horizon + 10, -40, 1120, 70, "#6a9a4a", "#3a5a34", 7, seed=51)
+    haze(c, horizon - 300, horizon + 40, "#ffe0b0", 120); godrays(c, (880, 560), n=10, col="#ffe8b8", a=40, seed=3)
     shape(c, polyp([(-20, horizon), (1100, horizon), (1100, H + 10), (-20, H + 10)]), "#c8b8a0", "#8a7a6a", 8, k=.1,
           deco=lambda cc: [cc.drawLine(-20, horizon + 30 + i * i * 9, 1100, horizon + 30 + i * i * 9, stroke(col4("#8a7a6a"), 3)) for i in range(1, 12)])
     for x in (90, 990):
@@ -332,6 +366,7 @@ def dream(c):
     vgrad(c, 0, H, [(0, "#f08aa8"), (.45, "#ffc89a"), (.7, "#fff0c0"), (1, "#fff0c0")])
     rgrad(c, 540, 900, 520, "#fff6d0", 0, 255); c.drawCircle(540, 900, 120, fill(col4("#fffbe8"))); c.drawCircle(540, 900, 120, stroke(col4("#e8a070"), 6))
     for k, (x, y, w, h) in enumerate(((200, 330, 300, 80), (860, 250, 280, 70), (780, 620, 220, 56))): cloud(c, x, y, w, h, "#fff4f4", "#f0b8c8", seed=60 + k)
+    godrays(c, (540, 900), n=12, col="#fff0d0", a=40, seed=4)
     shape(c, smooth([(-40, 1250), (300, 1120), (700, 1110), (1120, 1220), (1120, 1960), (-40, 1960)], close=True), "#9ad070", "#5e9a4a", 8, k=.12)
     for x, y in ((120, 1400), (300, 1600), (850, 1450), (960, 1700), (600, 1800)): flower(c, x, y, 22, "#ffd0e0", "#ffc83a", 4)
 

@@ -4,6 +4,7 @@ import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = [
     (1, 1, 1.00, 1.05, "pond bank: the mouse ties a red string from its ankle to the frog's ankle"),
+    (45, 6, 1.00, 1.05, "close on the knot: the bow pulled tight between the frog's ankle and the mouse's"),
     (2, 10, 1.00, 1.04, "the mouse hugs the frog, the bow between them: friendship"),
     (3, 14, 1.00, 1.05, "close: the mouse dreamy, never apart"),
     (4, 21, 1.00, 1.04, "a daydream: the two of them sharing life on the bank"),

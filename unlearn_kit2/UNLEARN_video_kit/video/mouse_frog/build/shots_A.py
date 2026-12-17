@@ -8,26 +8,57 @@ LIT = dict(glow=[], bloom=(.86, .22, (1, .92, .75)), vig=.14, sat=1.0, vig_col=(
 def light(*glows, vig=.14, bloom=.22): return dict(LIT, glow=list(glows), vig=vig, bloom=(.86, bloom, (1, .92, .75)))
 
 
-# ------------------------------------------------------------------ 1: the pond bank, the mouse ties the string, the frog looks down at it
+# ------------------------------------------------------------------ 1: the pond bank: the mouse ties the string, paws working, the frog looks down puzzled
+DAYSUN = ((820, 330), "#fff0c0")
+FOCUS = dict(lid=.38, tilt=10, look=(-.7, -.9), mouth="smile", open=0, squint=.25)
+def tie_knot(c, fr_an, mi_an, bowp, form, size, tug):
+    """the string wrapped round both ankles and drawn into a bow between the mouse's paws; form 0..1 = the bow being made"""
+    for (x, y), r in ((fr_an, size * .42), (mi_an, size * .36)):              # a loop round each ankle
+        e = CS.ell_path(x, y, r * .45, r, 10); c.drawPath(e, CS.stroke(CS.INKP, 13)); c.drawPath(e, CS.stroke(CS.col4(CS.STRING), 7))
+    CS.string(c, [fr_an, ((fr_an[0] + bowp[0]) / 2, (fr_an[1] + bowp[1]) / 2 + 16 - tug * 10), bowp])
+    CS.string(c, [mi_an, ((mi_an[0] + bowp[0]) / 2, (mi_an[1] + bowp[1]) / 2 + 16 - tug * 10), bowp])
+    CS.bow(c, *bowp, size * (.35 + .65 * form), -8 + tug * 6)
 def s1_bg(): return bg_of(CS.pond_bank)
 def s1_cast(stt):
-    tug, bl = stt
+    paws, form, bl = stt
     def d(c):
-        fr = CS.frog(c, 300, 1250, 255, "sit", yaw=38, face="calm" if not bl else dict(CS.F.face_of("calm"), lid=1.0))
-        mi = dict(x=790, y=1258, s=305)
-        # string from the frog's near ankle to the bow at the mouse's paws, then back to the mouse's ankle (drawn under the mouse)
-        bowp = (mi["x"] - .88 * mi["s"], mi["y"] - .3 * mi["s"] + tug * 6)
-        an = fr["an1"]
-        CS.string(c, [an, ((an[0] + bowp[0]) / 2, (an[1] + bowp[1]) / 2 + 14), bowp])
-        CS.string(c, [bowp, (bowp[0] + 70, mi["y"] - 18), (mi["x"] - .02 * mi["s"], mi["y"] - .06 * mi["s"])])
-        A.draw_mouse(c, mi["x"], mi["y"], mi["s"], "tie", "grin", flip=-1, look=(-.6, -.8))
-        CS.bow(c, *bowp, 44 + tug * 4, -8)
-    return [plane_of(d)]
-S1 = Shot(1, s1_bg, dict(cast=s1_cast), light((820, 330, 700, (1, .9, .6), .35, 1.8)), dict(cast=(0, False)), median=66)
+        CS.shadow(c, 300, 1252, 210); CS.shadow(c, 790, 1260, 240)
+        fr = CS.frog(c, 300, 1250, 255, "sit", yaw=38, face=dict(CS.F.face_of("calm", look=(.5, -.6)), lid=1.0 if bl else .25))
+        mx, my, ms = 790, 1258, 305
+        bowp = (mx - .9 * ms, my - .36 * ms - paws * 8)
+        mi_an = (mx - .02 * ms + (-1) * .2 * ms, my - .05 * ms)
+        A.draw_mouse(c, mx, my, ms, "tie", FOCUS, flip=-1, paws=paws)
+        tie_knot(c, fr["an1"], mi_an, bowp, form, 46, abs(paws))
+        for k in range(3):                                                     # little action ticks by the busy paws
+            a = math.radians(200 + k * 35); x0, y0 = bowp[0] + math.cos(a) * 70, bowp[1] + math.sin(a) * 70
+            c.drawLine(x0, y0, x0 + math.cos(a) * 26, y0 + math.sin(a) * 26, CS.stroke(CS.INKP, 5))
+    return [plane_of(d, light=DAYSUN)]
+S1 = Shot(1, s1_bg, dict(cast=s1_cast), light((820, 330, 700, (1, .9, .6), .35, 1.8)), dict(cast=(0, 1.0, False)), median=64, ver="2")
 def shot1(c, f, st):
-    lf = st["lf"]; tug = qz(abs(math.sin(lf * .12)) if lf < 90 else 1.0, .25)
-    frame(c, st, S1, [("cast", (tug, blink_on(st, "frog", f, st["f0"], 70)), dict(dy=breath(f, 2, 120)))], drift=(-22, -8),
+    lf = st["lf"]; paws = qz(math.sin(lf * .45), .5); form = qz(tw(lf, 0, 70), .125)
+    frame(c, st, S1, [("cast", (paws, form, blink_on(st, "frog", f, st["f0"], 50)), dict(dy=breath(f, 2, 120)))], drift=(-22, -8),
           live=lambda c: motes(c, f, (60, 300, 1020, 1100), 18, 1, col=(1, .95, .7)))
+
+
+# ------------------------------------------------------------------ 45: close on the knot: both faces, the bow pulled tight between the two ankles
+def s45_cast(stt):
+    pull, bl = stt
+    def d(c):
+        CS.shadow(c, 240, 1262, 330); CS.shadow(c, 1000, 1266, 360)
+        fr = CS.frog(c, 240, 1260, 400, "sit", yaw=40, face=dict(CS.F.face_of("calm", look=(.6, -.7)), lid=1.0 if bl else .2))
+        mx, my, ms = 1070, 1262, 470
+        A.draw_mouse(c, mx, my, ms, "tie", dict(FOCUS, look=(-.6, -.6), mouth="smile", open=.5 * pull), flip=-1, paws=-1 + 2 * pull)
+        bowp = (mx - .93 * ms, my - .36 * ms - 10)
+        mi_an = (mx - .25 * ms, my - .05 * ms)
+        tie_knot(c, fr["an1"], mi_an, bowp, .75 + .25 * pull, 118, pull)
+        if pull > .7:                                                          # the snap of it pulled tight
+            for k in range(6):
+                a = math.radians(k * 60 + 15); c.drawLine(bowp[0] + math.cos(a) * 140, bowp[1] + math.sin(a) * 140, bowp[0] + math.cos(a) * 185, bowp[1] + math.sin(a) * 185, CS.stroke(CS.INKP, 7))
+    return [plane_of(d, light=DAYSUN)]
+S45 = Shot(45, s1_bg, dict(cast=s45_cast), light((820, 330, 700, (1, .9, .6), .35, 1.8)), dict(cast=(1.0, False)), median=62, ver="1")
+def shot45(c, f, st):
+    lf = st["lf"]; pull = qz(keyed(lf, [(0, 0), (14, .3), (24, .1), (40, 1.0)]), .1)
+    frame(c, st, S45, [("cast", (pull, blink_on(st, "frog", f, st["f0"], 52)), dict(dy=breath(f, 2, 120)))], drift=(10, -12), cover=1.05)
 
 
 # ------------------------------------------------------------------ 9: split waterline: the frog happy on top, the mouse drowning under it
@@ -43,7 +74,7 @@ def s9_cast(stt):
         A.draw_mouse(c, mx, my, ms, "swim", "panic", flip=1, roll=kick * 6, look=(.2, .9))   # over the string again: the string goes behind
         CS.bubbles(c, [(mi["nose"][0] + 20, mi["nose"][1] - 60, 16), (mi["nose"][0] - 10, mi["nose"][1] - 130, 11), (mi["nose"][0] + 30, mi["nose"][1] - 190, 8),
                        (mi["head"][0] - 90, mi["head"][1] - 200, 10), (mi["paw_n"][0], mi["paw_n"][1] - 50, 9)])
-    return [plane_of(d)]
+    return [plane_of(d, light=((250, -200), "#d8f6ff"))]
 def s9_veil(_):
     def d(c):
         c.drawRect(skia.Rect.MakeLTRB(0, SURF9 + 4, W, SURF9 + 90), skia.Paint(Color=skia.Color(60, 170, 205, 90)))
@@ -66,11 +97,11 @@ def s17_mouse(_):
         CS.string(c, [(420, 1192), (470, 1230), (520, 1300)], w=6)
         c.drawLine(60, 1190, 640, 1190, CS.stroke(CS.col4("#e8fbff"), 6))
         for rx in (200, 260): CS.ripple(c, 330, 1192, rx, rx * .14, a=230, w=5)
-    return [plane_of(d)]
+    return [plane_of(d, light=((760, 300), "#fff0c0"))]
 def s17_eagle(stt):
     reach, = stt
     def d(c): A.draw_eagle(c, 700 - reach * 30, 470 + reach * 70, 225, "dive", flip=1, roll=-14)
-    return [plane_of(d)]
+    return [plane_of(d, light=((760, 300), "#fff0c0"))]
 S17 = Shot(17, s17_bg, dict(mouse=s17_mouse, eagle=s17_eagle), light((760, 300, 900, (1, .9, .6), .45, 1.6), vig=.16, bloom=.3), dict(mouse=0, eagle=(1.0,)), median=60)
 def shot17(c, f, st):
     lf = st["lf"]; reach = qz(tw(lf, 0, 40), .1)
@@ -95,7 +126,7 @@ def s20_cast(stt):
                 c.drawPath(cl, CS.stroke(CS.INKP, 13)); c.drawPath(cl, CS.stroke(CS.col4("#3a3438"), 8))
         fr = CS.frog(c, fx, fy, 135, "jump", yaw=-90, roll=-90 + sw * 12, face="shout")
         CS.string(c, [mi["ankle"], ((mi["ankle"][0] + fr["an1"][0]) / 2 + 10, (mi["ankle"][1] + fr["an1"][1]) / 2), fr["an1"]])
-    return [plane_of(d)]
+    return [plane_of(d, light=((900, 150), "#fff6dc"))]
 S20 = Shot(20, s20_bg, dict(cast=s20_cast), light((900, 200, 800, (1, .95, .8), .25, 1.8), vig=.16), dict(cast=(.5, 0)), median=60)
 def shot20(c, f, st):
     lf = st["lf"]; flap = qz(.5 + .5 * math.sin(lf * .16), .125); sw = qz(math.sin(lf * .07), .25)
@@ -138,4 +169,4 @@ def shot32(c, f, st):
                        ("string", (pull,), {})], drift=(16, -8))
 
 
-SHOTS = {1: shot1, 9: shot9, 17: shot17, 20: shot20, 32: shot32}
+SHOTS = {1: shot1, 45: shot45, 9: shot9, 17: shot17, 20: shot20, 32: shot32}
