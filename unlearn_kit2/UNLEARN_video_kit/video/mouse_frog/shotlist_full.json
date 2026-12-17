@@ -1,0 +1,334 @@
+{
+ "total_frames": 4946,
+ "end_card_from": 4759,
+ "shots": [
+  {
+   "id": 1,
+   "f0": 0,
+   "f1": 147,
+   "idea": "pond bank: the mouse ties a red string from its ankle to the frog's ankle",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 2,
+   "f0": 147,
+   "f1": 252,
+   "idea": "the mouse hugs the frog, the bow between them: friendship",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 3,
+   "f0": 252,
+   "f1": 418,
+   "idea": "close: the mouse dreamy, never apart",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 4,
+   "f0": 418,
+   "f1": 574,
+   "idea": "a daydream: the two of them sharing life on the bank",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 5,
+   "f0": 574,
+   "f1": 723,
+   "idea": "the frog sees the pond, eyes wide",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 6,
+   "f0": 723,
+   "f1": 768,
+   "idea": "the frog leaps, the string snaps taut",
+   "zoom_from": 1.0,
+   "zoom_to": 1.03
+  },
+  {
+   "id": 7,
+   "f0": 768,
+   "f1": 945,
+   "idea": "the frog swims round, happy and free",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 8,
+   "f0": 945,
+   "f1": 1003,
+   "idea": "the frog at home among the lily pads",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 9,
+   "f0": 1003,
+   "f1": 1117,
+   "idea": "split waterline: frog happy on top, the mouse drowning below",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 10,
+   "f0": 1117,
+   "f1": 1169,
+   "idea": "the mouse kicks",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 11,
+   "f0": 1169,
+   "f1": 1218,
+   "idea": "the mouse fights",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 12,
+   "f0": 1218,
+   "f1": 1351,
+   "idea": "every bit of strength: straining close-up",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 13,
+   "f0": 1351,
+   "f1": 1540,
+   "idea": "never made for deep water: the mouse tiny in the deep",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 14,
+   "f0": 1540,
+   "f1": 1651,
+   "idea": "the mouse goes still",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 15,
+   "f0": 1651,
+   "f1": 1754,
+   "idea": "it floats up to the surface",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 16,
+   "f0": 1754,
+   "f1": 1893,
+   "idea": "high above, the eagle soars",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 17,
+   "f0": 1893,
+   "f1": 2063,
+   "idea": "low at the water: the eagle dives, talons at the limp mouse",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 18,
+   "f0": 2063,
+   "f1": 2181,
+   "idea": "the string, still tied, runs down into the water",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 19,
+   "f0": 2181,
+   "f1": 2313,
+   "idea": "the frog ripped out of the water",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 20,
+   "f0": 2313,
+   "f1": 2418,
+   "idea": "high in the sky: eagle, mouse, the frog dangling on the string",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 21,
+   "f0": 2418,
+   "f1": 2473,
+   "idea": "the frog twists",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 22,
+   "f0": 2473,
+   "f1": 2530,
+   "idea": "the frog pulls",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 23,
+   "f0": 2530,
+   "f1": 2628,
+   "idea": "it cannot break free",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 24,
+   "f0": 2628,
+   "f1": 2718,
+   "idea": "in the end",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 25,
+   "f0": 2718,
+   "f1": 2830,
+   "idea": "both fall onto the rocks below",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 26,
+   "f0": 2830,
+   "f1": 2944,
+   "idea": "you might think the eagle killed them",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 27,
+   "f0": 2944,
+   "f1": 2994,
+   "idea": "it didn't",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 28,
+   "f0": 2994,
+   "f1": 3057,
+   "idea": "the string did: the red string on the rocks",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 29,
+   "f0": 3057,
+   "f1": 3157,
+   "idea": "two lives tied together",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 30,
+   "f0": 3157,
+   "f1": 3301,
+   "idea": "never meant to live the same way",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 31,
+   "f0": 3301,
+   "f1": 3393,
+   "idea": "we do this all the time",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 32,
+   "f0": 3393,
+   "f1": 3520,
+   "idea": "a man's wrist tied by the red string to someone pulling away",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 33,
+   "f0": 3520,
+   "f1": 3720,
+   "idea": "friendships, places",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 34,
+   "f0": 3720,
+   "f1": 3928,
+   "idea": "the tighter we hold, the harder to breathe",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 35,
+   "f0": 3928,
+   "f1": 4053,
+   "idea": "nobody has to be the bad guy",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 36,
+   "f0": 4053,
+   "f1": 4149,
+   "idea": "the frog wasn't evil",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 37,
+   "f0": 4149,
+   "f1": 4245,
+   "idea": "the mouse wasn't weak",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 38,
+   "f0": 4245,
+   "f1": 4395,
+   "idea": "they just didn't belong in the same water",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 39,
+   "f0": 4395,
+   "f1": 4545,
+   "idea": "if you have to tie a knot to keep someone",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 40,
+   "f0": 4545,
+   "f1": 4633,
+   "idea": "let go of the string",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 41,
+   "f0": 4633,
+   "f1": 4759,
+   "idea": "find the people you can breathe with",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  }
+ ]
+}
