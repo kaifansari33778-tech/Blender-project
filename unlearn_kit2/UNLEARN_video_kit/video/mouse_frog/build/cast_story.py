@@ -311,3 +311,62 @@ def street(c, horizon=1020):
     for x in (90, 990):
         shape(c, polyp([(x - 9, horizon + 120), (x - 9, horizon - 420), (x + 9, horizon - 420), (x + 9, horizon + 120)]), "#3a3a48", "#1a1a24", 5)
         shape(c, ell_path(x, horizon - 440, 34, 26, 0), "#fff0b0", "#e8b860", 5, gloss=.6)
+
+
+# ---------------------------------------------------------------------------------------------------- more for the full video
+LOOKS["dev"] = dict(top="shirt", col="#7ab87a", sh="#3a6a44", cuff="#7ab87a", cuff_sh="#3a6a44", hair="short", hair_col="#1e1410", hair_sh="#080404", w=1.04,
+                    legs="#4a3a30", beard="#2a1c14")
+
+def deep(c, dark=.45):
+    """deep water, no surface: the teal fades to near black, faint rays from above"""
+    vgrad(c, 0, H, [(0, "#2a8ab0"), (.45, "#145a7e"), (1, "#061a2c")])
+    for x, w in ((200, 120), (520, 160), (860, 110)):
+        c.drawPath(polyp([(x - w * .5, -10), (x + w * .5, -10), (x + w * 1.6 - 160, H), (x - w * .3 - 160, H)]), fill(col4("#bff0ff", 26)))
+    for k, x in enumerate((40, 120, 980, 1050)):
+        h = 520 + (k * 131) % 300; pts = [(x + 30 * math.sin(t * 3 + k), H + 20 - t * h) for t in np.linspace(0, 1, 7)]
+        rib = smooth(pts); c.drawPath(rib, stroke(INKP, 28)); c.drawPath(rib, stroke(col4("#2e6a4a"), 20))
+    c.drawRect(skia.Rect.MakeLTRB(0, 0, W, H), fill(col4("#020a14", int(255 * dark * .5))))
+
+def dream(c):
+    """the mouse's daydream: a soft sunset, a round hill, inked clouds"""
+    vgrad(c, 0, H, [(0, "#f08aa8"), (.45, "#ffc89a"), (.7, "#fff0c0"), (1, "#fff0c0")])
+    rgrad(c, 540, 900, 520, "#fff6d0", 0, 255); c.drawCircle(540, 900, 120, fill(col4("#fffbe8"))); c.drawCircle(540, 900, 120, stroke(col4("#e8a070"), 6))
+    for k, (x, y, w, h) in enumerate(((200, 330, 300, 80), (860, 250, 280, 70), (780, 620, 220, 56))): cloud(c, x, y, w, h, "#fff4f4", "#f0b8c8", seed=60 + k)
+    shape(c, smooth([(-40, 1250), (300, 1120), (700, 1110), (1120, 1220), (1120, 1960), (-40, 1960)], close=True), "#9ad070", "#5e9a4a", 8, k=.12)
+    for x, y in ((120, 1400), (300, 1600), (850, 1450), (960, 1700), (600, 1800)): flower(c, x, y, 22, "#ffd0e0", "#ffc83a", 4)
+
+def heart(c, x, y, s, col="#ff5a78"):
+    p = skia.Path(); p.moveTo(x, y + s * .9); p.cubicTo(x - s * 1.3, y, x - s * .7, y - s * 1.0, x, y - s * .35); p.cubicTo(x + s * .7, y - s * 1.0, x + s * 1.3, y, x, y + s * .9); p.close()
+    shape(c, p, col, "#b02a48", max(3, s * .12), gloss=.8, k=.25)
+
+def acorn(c, x, y, s):
+    shape(c, ell_path(x, y + s * .25, s * .5, s * .62, 0), "#c88a4a", "#8a5226", max(3, s * .1), gloss=.8)
+    cap = skia.Path().addArc(skia.Rect.MakeLTRB(x - s * .6, y - s * .45, x + s * .6, y + s * .35), 180, 180); cap.close()
+    shape(c, cap, "#7a5232", "#43281a", max(3, s * .1), deco=lambda cc: [cc.drawLine(x - s * .5 + j * s * .2, y - s * .1, x - s * .4 + j * s * .2, y - s * .3, stroke(INKP, 2)) for j in range(5)])
+    c.drawLine(x, y - s * .45, x + s * .1, y - s * .7, stroke(INKP, s * .12))
+
+def splash(c, x, y, s, seed=0):
+    r = random.Random(seed)
+    crown = skia.Path(); crown.moveTo(x - s, y)
+    for j in range(7):
+        t = j / 6; px = x - s + 2 * s * t; crown.lineTo(px - s * .08, y - s * (.4 + .5 * math.sin(math.pi * t)) * r.uniform(.6, 1.1)); crown.lineTo(px + s * .12, y - s * .15)
+    crown.lineTo(x + s, y); crown.close()
+    shape(c, crown, "#d8f4ff", "#7ac0e0", 5, k=.2)
+    for j in range(9):
+        a = math.radians(r.uniform(200, 340)); d = s * r.uniform(.9, 1.7); rr = s * r.uniform(.05, .1)
+        dx, dy = x + math.cos(a) * d, y + math.sin(a) * d * 1.1
+        shape(c, ell_path(dx, dy, rr, rr * 1.4, math.degrees(a) + 90), "#d8f4ff", "#7ac0e0", 3, k=.2)
+
+def frog_in_water(c, x, y, s, surf, **kw):
+    """a frog swimming: crisp above the surface, faint and blue below it, ripple rings at the waterline"""
+    c.saveLayerAlpha(None, 110); c.clipRect(skia.Rect.MakeLTRB(0, surf, W, H)); info = frog(c, x, y, s, **kw); c.restore()
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, W, surf + 3)); info = frog(c, x, y, s, **kw); c.restore()
+    for k, rx in enumerate((s * 1.3, s * 1.75)): ripple(c, x, surf, rx, rx * .16, a=230 - k * 60, w=5)
+    return info
+
+def tangle(c, x, y, w, h, seed=0, n=4):
+    """a red loop wrapped round something (a wrist, a chest): front arcs only, inked"""
+    for j in range(n):
+        yy = y - h / 2 + h * (j + .5) / n
+        pa = skia.Path(); pa.moveTo(x - w / 2, yy - 6); pa.quadTo(x, yy + 22, x + w / 2, yy + 6)
+        c.drawPath(pa, stroke(INKP, 16)); c.drawPath(pa, stroke(col4(STRING), 9)); c.drawPath(pa, stroke(col4("#ff9a8a", 160), 3))

@@ -37,14 +37,14 @@
   {
    "id": 5,
    "f0": 574,
-   "f1": 723,
+   "f1": 714,
    "idea": "the frog sees the pond, eyes wide",
    "zoom_from": 1.0,
    "zoom_to": 1.05
   },
   {
    "id": 6,
-   "f0": 723,
+   "f0": 714,
    "f1": 768,
    "idea": "the frog leaps, the string snaps taut",
    "zoom_from": 1.0,
@@ -101,10 +101,18 @@
   {
    "id": 13,
    "f0": 1351,
-   "f1": 1540,
+   "f1": 1469,
    "idea": "never made for deep water: the mouse tiny in the deep",
    "zoom_from": 1.0,
    "zoom_to": 1.04
+  },
+  {
+   "id": 42,
+   "f0": 1469,
+   "f1": 1540,
+   "idea": "deep water: darker, the mouse sinking, bubbles rising",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
   },
   {
    "id": 14,
@@ -261,18 +269,34 @@
   {
    "id": 33,
    "f0": 3520,
-   "f1": 3720,
+   "f1": 3573,
    "idea": "friendships, places",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 43,
+   "f0": 3573,
+   "f1": 3720,
+   "idea": "places that were never right: tied to a lamp post",
    "zoom_from": 1.0,
    "zoom_to": 1.04
   },
   {
    "id": 34,
    "f0": 3720,
-   "f1": 3928,
+   "f1": 3815,
    "idea": "the tighter we hold, the harder to breathe",
    "zoom_from": 1.0,
    "zoom_to": 1.04
+  },
+  {
+   "id": 44,
+   "f0": 3815,
+   "f1": 3928,
+   "idea": "harder to breathe: the string round his chest",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
   },
   {
    "id": 35,

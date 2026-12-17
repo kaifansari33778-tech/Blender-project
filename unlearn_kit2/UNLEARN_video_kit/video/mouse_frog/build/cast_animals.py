@@ -57,6 +57,9 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
     if pose == "sit":
         body = (0, .78, .56, .72, -12); head = (.28, 1.62, 0); arm_n = ((.3, 1.12), (.62, .9)); arm_f = ((.05, 1.15), (.4, .95))
         haunch = (-.18, .45); foot = (.22, .06, 0); tail = [(-.5, .2), (-1.25, .02), (-1.55, .55), (-1.95, .3)]
+    elif pose == "stand":    # up on its hind legs, leaning back, both paws gripping a rope at the chest
+        body = (0, 1.05, .5, .8, 8); head = (.12, 1.98, -8); arm_n = ((.28, 1.4), (.78, 1.28)); arm_f = ((.02, 1.42), (.66, 1.22))
+        haunch = (-.08, .5); foot = (.3, .06, 0); tail = [(-.4, .4), (-1.0, .3), (-1.3, .9), (-1.7, .7)]
     elif pose == "tie":      # sitting, leaning forward, both paws down at a knot in front of its feet
         body = (.05, .74, .56, .7, -26); head = (.42, 1.45, 16); arm_n = ((.38, 1.02), (.95, .32)); arm_f = ((.14, 1.05), (.8, .38))
         haunch = (-.18, .45); foot = (.3, .06, 0); tail = [(-.5, .2), (-1.25, .02), (-1.55, .55), (-1.95, .3)]
@@ -92,7 +95,7 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
     bd = E(bx, by, ba, bb, bang)
     def belly(cc): cc.drawPath(E(bx + .2, by - .05, ba * .55, bb * .78, bang), fill(BELLY)); cc.drawPath(E(bx + .3, by - .25, ba * .3, bb * .35, bang), fill(BELLY_SH, 120))
     cel(c, bd, FUR, FUR_SH, lw, gloss=.7, deco=belly)
-    cel(c, hp, FUR, FUR_SH, lw, gloss=0) if pose in ("sit", "tie") else None
+    cel(c, hp, FUR, FUR_SH, lw, gloss=0) if pose in ("sit", "tie", "stand") else None
     # the head: skull + snout as one shape
     c.save(); c.rotate(-hang * flip, *P(hx, hy))
     sk = E(hx, hy, .56, .5); sn = E(hx + .5, hy - .1, .36, .26, 8)
