@@ -1,0 +1,86 @@
+{
+ "total_frames": 4742,
+ "end_card_from": 4557,
+ "shots": [
+  {
+   "id": 1,
+   "f0": 0,
+   "f1": 245,
+   "idea": "SAMPLE: high angle into the well, the boy on the rope, the father leaning over, lantern on the rim",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 91,
+   "f0": 245,
+   "f1": 468,
+   "idea": "placeholder (sample stage)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.0
+  },
+  {
+   "id": 2,
+   "f0": 468,
+   "f1": 583,
+   "idea": "SAMPLE: the mother begs, over the father's shoulder, torch behind",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 92,
+   "f0": 583,
+   "f1": 834,
+   "idea": "placeholder (sample stage)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.0
+  },
+  {
+   "id": 3,
+   "f0": 834,
+   "f1": 1053,
+   "idea": "SAMPLE: You monster! low angle, shouting villager pointing, the mob with torches",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 93,
+   "f0": 1053,
+   "f1": 2781,
+   "idea": "placeholder (sample stage)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.0
+  },
+  {
+   "id": 4,
+   "f0": 2781,
+   "f1": 2982,
+   "idea": "SAMPLE: the father from below in moonlight, knife on the taut rope",
+   "zoom_from": 1.0,
+   "zoom_to": 1.05
+  },
+  {
+   "id": 94,
+   "f0": 2982,
+   "f1": 3616,
+   "idea": "placeholder (sample stage)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.0
+  },
+  {
+   "id": 5,
+   "f0": 3616,
+   "f1": 3894,
+   "idea": "SAMPLE: sunrise, the father lifts and hugs his son",
+   "zoom_from": 1.0,
+   "zoom_to": 1.04
+  },
+  {
+   "id": 95,
+   "f0": 3894,
+   "f1": 4557,
+   "idea": "placeholder (sample stage)",
+   "zoom_from": 1.0,
+   "zoom_to": 1.0
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+"""shots_A.py - well_thrown. Sample frames first: 1 hook (into the well), 2 the mother begs, 3 'You monster!', 4 he cuts the rope, 5 into the light."""
+from shotkit import *
+import cast_story as CS
+
+NIGHT_RIM = "#bfc8ff"
+
+
+def clip_plane(p, m):
+    p.rgb *= m[..., None]; p.a *= m; return p
+
+
+def hole_mask(cx, cy, rx, ry):
+    m = np.zeros((H, W), np.float32); cv2.ellipse(m, (int(cx), int(cy)), (int(rx), int(ry)), 0, 0, 360, 1.0, -1, cv2.LINE_AA); return m
+
+
+# ------------------------------------------------------------------ 1: high angle down into the well. The boy dangling inside, the father above leaning over, a lantern on the rim
+L1, RD1 = (-.55, -.25, .78), (-1, -.4, 0)
+WX, WY, ORX, ORY, IRX, IRY = 540, 1560, 600, 420, 450, 300
+def cobbles(p, seed, y0=0, y1=H, col="#3a3044", alt="#463a4e", lit_x=None):
+    """round cobblestones in perspective: small and dark far away (top), big and lit near the lantern"""
+    rng = np.random.default_rng(seed); y = y0 - 10
+    while y < y1:
+        k = .35 + .65 * (y / H); h = 34 + 70 * k * k; x = -rng.uniform(0, h)
+        while x < W + 40:
+            w = rng.uniform(.9, 1.5) * h * (1.2 + .4 * k); c = col if rng.random() < .55 else alt
+            c = mix(c, "#120c16", (1 - k) * .6)
+            if lit_x is not None: c = mix(c, "#8a6a58", max(0, 1 - math.hypot(x - lit_x, (y - 1250) * 1.4) / 650) * .6)
+            sh = ellipse(x + w / 2, y + h / 2, w / 2 - 4, h / 2 - 4)
+            p.flat(sh, c); p.flat(ellipse(x + w / 2 - w * .12, y + h / 2 - h * .14, w * .22, h * .14), "#ffffff", alpha=.08); p.ink(sh, 2 + 3 * k); x += w + rng.uniform(2, 10)
+        y += h * .82
+def s1_bg():
+    p = Plane("#1a1420"); cobbles(p, 1, lit_x=150)
+    p.flat(ellipse(WX, WY + 20, ORX + 50, ORY + 40), "#0a060c", blur=22, alpha=.85)
+    p.flat(ellipse(WX, WY, IRX, IRY), "#04020a")
+    for k in range(0, 5):                                  # the far inner wall, lit by the lantern, courses going down
+        s = 1 - k * .12; cy = WY + 40 - k * 46
+        band = [(WX + IRX * s * math.cos(t), cy - 40 + IRY * s * math.sin(t)) for t in np.linspace(math.pi, math.pi * 2, 40)]
+        band2 = [(WX + IRX * (s - .12) * math.cos(t), cy - 86 + IRY * (s - .12) * math.sin(t)) for t in np.linspace(math.pi * 2, math.pi, 40)]
+        p.flat(poly(band + band2), mix("#6a5866", "#06040a", k / 4.2))
+        p.stroke(band, 5, 5, "#140c14", taper=(0, 0))
+        for t in np.linspace(math.pi * 1.08, math.pi * 1.92, 9 - k):
+            x0, y0 = WX + IRX * s * math.cos(t), cy - 40 + IRY * s * math.sin(t); p.stroke([(x0, y0), (x0 + (WX - x0) * .1, y0 - 40)], 4, 4, "#140c14", taper=(0, 0))
+    return D.compose([(p, {})], base=None)
+def s1_light(): return dict(glow=[(170, 1270, 760, (1, .62, .28), .6, 1.8)], bloom=(.8, .35, (1, .8, .55)), vig=.3, sat=1.0, vig_col=(.06, .04, .10))
+def ring(top):
+    p = P(1.2)
+    m = np.clip(hole_mask(WX, WY, ORX, ORY) - hole_mask(WX, WY, IRX, IRY), 0, 1)
+    half = np.zeros((H, W), np.float32)
+    if top: half[:WY] = 1
+    else: half[WY:] = 1
+    m = m * half
+    p.rgb[:] = D.C("#8a7a7c"); p.a[:] = m; p.rgb *= p.a[..., None]
+    for t in np.linspace(0, 2 * math.pi, 28, endpoint=False):
+        p.stroke([(WX + IRX * math.cos(t), WY + IRY * math.sin(t)), (WX + ORX * math.cos(t), WY + ORY * math.sin(t))], 5, 5, "#2a1e26", clip=m, taper=(0, 0))
+    p.stroke([(WX + (IRX + ORX) / 2 * math.cos(t), WY + (IRY + ORY) / 2 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 90)], 4, 4, "#5a4a52", clip=m, taper=(0, 0))
+    p.flat(ellipse(WX + 520, WY, 560, 520), "#2a2030", alpha=.6, clip=m, blur=40)          # the side away from the lantern
+    t0, t1 = (math.pi, 2 * math.pi) if top else (0, math.pi)
+    p.stroke([(WX + ORX * math.cos(t), WY + ORY * math.sin(t)) for t in np.linspace(t0, t1, 60)], 10, 10, INK_W, taper=(0, 0))
+    p.stroke([(WX + IRX * math.cos(t), WY + IRY * math.sin(t)) for t in np.linspace(t0, t1, 60)], 8, 8, INK_W, taper=(0, 0))
+    if not top: CS.lantern(p, 130, 1150, 200, L1, RD1)
+    return [p]
+def s1_ring_top(_): return ring(True)
+def s1_ring_front(_): return ring(False)
+def s1_boy(stt):
+    sw, bl = stt
+    sp = SP(eyes="closed" if bl else "open", lid=0, look=(.3, -.7), brows="worried", mouth="o", marks=("sweat",), iris="#4a3020")
+    hx, hy, r = 520 + sw, 1640, 140
+    p = CS.figure("son", hx, hy, r, -15, 30, sp, L1, RD1, arms=[dict(side=-1, hand=(hx - 70, hy - 270), bend=-.3), dict(side=1, hand=(hx + 30, hy - 290), bend=.3)])
+    q = P(1.2); CS.rope(q, [(hx - 25, hy - 330), (hx - 25, hy - 230)], 12)
+    mm = hole_mask(WX, WY, IRX - 4, IRY - 4)
+    return [clip_plane(q, mm), clip_plane(p, mm)]
+def s1_father(stt):
+    lean, bl = stt
+    sp = SP(eyes="closed" if bl else "open", lid=.35, look=(-.3, .75), brows="angry", mouth="frown", iris="#3a2418")
+    hx, hy, r = 650, 760 + lean, 225
+    p = CS.figure("father", hx, hy, r, -30, 34, sp, L1, RD1, arms=[dict(side=-1, hand=(470, 1200 + lean), bend=.22), dict(side=1, hand=(535, 1265 + lean), bend=.12)])
+    q = P(1.2); CS.rope(q, [(495, 1150 + lean), (495, 1320)], 12)
+    keep = 1 - hole_mask(WX, WY, ORX, ORY); keep[:WY - ORY] = 1
+    return [clip_plane(q, keep), clip_plane(p, keep)]
+S1 = Shot(1, s1_bg, dict(ring_top=s1_ring_top, father=s1_father, boy=s1_boy, ring_front=s1_ring_front), s1_light, dict(ring_top=0, father=(0, False), boy=(0, False), ring_front=0), median=34, ver="4")
+def shot1(c, f, st):
+    lf = st["lf"]
+    lean = qz(16 * tw(lf, 60, 14), 2)
+    sw = qz(6 * math.sin(lf * .05), 2)
+    items = [("father", (lean, blink_on(st, "fa", f, st["f0"], 70))), ("ring_top", 0), ("boy", (sw, False), dict(dy=lean * 1.2)), ("ring_front", 0)]
+    def live(c):
+        CS.flame(c, 130, 1290, 36, f); motes(c, f, (40, 900, 700, 1500), 20, 1, col=(1, .8, .5))
+    frame(c, st, S1, items, drift=(-10, 26), live=live)
+
+
+# ------------------------------------------------------------------ 2: the mother begs; over the father's shoulder, low, a torch on a pole behind her
+L2, RD2 = (-.6, -.4, .7), (-1, -.5, 0)
+def s2_bg(): return cv2.GaussianBlur(CS.village(Cam((1.5, 1.2, -3), (-1.5, 2.6, 10), f=820), well_at=(-1.6, 9)), (0, 0), 1.6)
+def s2_light(): return dict(glow=[(90, 640, 700, (1, .6, .28), .55, 1.8)], bloom=(.8, .35, (1, .8, .55)), vig=.28, sat=1.0, vig_col=(.06, .04, .12))
+def s2_mother(stt):
+    talk, bl = stt
+    sp = SP(eyes="closed" if bl else "open", lid=0, look=(.6, -.25), brows="worried", mouth=talk, iris="#4a2a18")
+    hx, hy, r = 380, 860, 215
+    return [CS.figure("mother", hx, hy, r, 30, -10, sp, L2, RD2, cry=1.0,
+                      arms=[dict(side=1, hand=(500, 1150), bend=-.3), dict(side=-1, hand=(420, 1185), bend=.35)])]
+def s2_father(_):
+    sp = SP(mouth="flat", brows="angry", lid=.35, look=(-.4, 0))
+    return [CS.figure("father", 900, 900, 300, -114, -4, sp, L2, RD2)]
+def s2_pole(_):
+    p = P(1.0); CS.torch(p, 95, 700, 260, L2, RD2); return [p]
+S2 = Shot(2, s2_bg, dict(pole=s2_pole, mother=s2_mother, father=s2_father), s2_light, dict(pole=0, mother=("open", False), father=0), median=36, ver="4")
+def shot2(c, f, st):
+    lf = st["lf"]
+    talk = ["open", "o", "talk", "open"][(lf // 6) % 4] if 20 < lf < 200 else "frown"
+    items = [("pole", 0), ("mother", (talk, blink_on(st, "mo", f, st["f0"], 90)), dict(dy=breath(f, 4, 60))), ("father", 0, dict(dy=breath(f, 2, 100), dx=lf * .05))]
+    def live(c): CS.flame(c, 95, 455, 60, f); motes(c, f, (40, 200, 700, 1100), 24, 2, col=(1, .8, .5))
+    frame(c, st, S2, items, drift=(22, -12), live=live)
+
+
+# ------------------------------------------------------------------ 3: "You monster!" low angle, the shouting villager pointing, the mob with torches behind
+L3, RD3 = (.55, -.45, .7), (1, -.5, 0)
+def s3_bg(): return cv2.GaussianBlur(CS.village(Cam((0, .6, -6), (1, 3.6, 10), f=760), well_at=(5, 7)), (0, 0), 1.8)
+def s3_light(): return dict(glow=[(900, 520, 800, (1, .6, .26), .6, 1.8), (200, 560, 500, (1, .55, .25), .35, 2.0)], bloom=(.8, .35, (1, .8, .55)), vig=.26, sat=1.02, vig_col=(.08, .04, .10))
+MOB = (("woman1", 860, 640, 120, -20, "angry", "grit", -1), ("man2", 210, 610, 125, 22, "angry", "open", 1), ("man3", 640, 560, 110, 5, "angry", "grit", 1))
+def s3_mob(_):
+    out = []
+    for who, hx, hy, r, yaw, br, mo, side in MOB:
+        tx = hx + side * r * 1.35
+        q = P(1.0); CS.torch(q, tx, hy + r * .5, r * 1.5, L3, RD3)
+        out += [q, CS.figure(who, hx, hy, r, yaw, -10, SP(mouth=mo, brows=br, lid=.1, look=(.2, 0)), L3, RD3, arms=[dict(side=side, hand=(tx, hy + r * .75), bend=-.2 * side)])]
+    return out
+def s3_man(stt):
+    point, talk, bl = stt
+    sp = SP(eyes="closed" if bl else "open", lid=.15, look=(-.8, -.1), brows="angry", mouth=talk, marks=("sweat",), iris="#3a2418")
+    hx, hy, r = 540, 930, 240
+    hand = arc_hand((hx - r * 1.0, hy + r * 1.5), 270, lin(-80, -122, point))
+    tq = P(1.0); CS.torch(tq, 930, 1200, 300, L3, RD3)
+    return [tq, CS.figure("man1", hx, hy, r, -30, -14, sp, L3, RD3, arms=[dict(side=-1, hand=hand, bend=lin(-.12, .05, point)), dict(side=1, hand=(930, 1235), bend=-.25)])]
+S3 = Shot(3, s3_bg, dict(mob=s3_mob, man=s3_man), s3_light, dict(mob=0, man=(1.0, "open", False)), median=36, ver="4")
+def shot3(c, f, st):
+    lf = st["lf"]
+    point = qz(tw(lf, 60, 12), .1)
+    talk = ["open", "grit", "open", "talk"][(lf // 6) % 4] if 60 < lf < 110 else ("open" if lf >= 110 else "grit")
+    items = [("mob", 0, dict(dy=breath(f, 3, 50))), ("man", (point, talk, False), dict(dy=breath(f, 3, 70)))]
+    def live(c):
+        CS.flame(c, 930, 1200 - 300 * 1.15, 80, f, 1); motes(c, f, (40, 150, 1040, 1100), 40, 4, col=(1, .7, .35), vy=-.9)
+        for who, hx, hy, r, yaw, br, mo, side in MOB:
+            tx = hx + side * r * 1.35; CS.flame(c, tx, hy + r * .5 - r * 1.5 * 1.15, r * .38, f, hx)
+    frame(c, st, S3, items, drift=(-20, 18), live=live)
+
+
+# ------------------------------------------------------------------ 4: "...and cut it." The father close, from below, moonlight from the left, the knife through the rope
+L4, RD4 = (-.55, -.55, .65), (-1, -.7, 0)
+def s4_bg():
+    img = CS.village(Cam((0, .4, -1), (-1, 3.4, 10), f=700), well_at=(1.2, 3.5))
+    return cv2.GaussianBlur(cv2.flip(img, 1) * .6, (0, 0), 2.0)
+def s4_light(): return dict(glow=[(100, 220, 700, (.7, .75, 1), .4, 1.8)], bloom=(.7, .3, (.8, .85, 1)), vig=.36, sat=.95, vig_col=(.02, .02, .08))
+def s4_rope(stt):
+    p = P(1.0)
+    if not stt: CS.rope(p, [(150, 1980), (232, -40)], 16)
+    else:
+        CS.rope(p, [(170, 1980), (196, 1300), (180, 800)], 16)     # the lower end drops into the well
+        CS.rope(p, [(262, -40), (240, 420), (250, 520)], 16)
+    return [p]
+def s4_father(stt):
+    hand_t, bl = stt
+    sp = SP(eyes="closed" if bl else "open", lid=.45, look=(-.5, -.25), brows="angry", mouth="grit", iris="#3a2418")
+    hx, hy, r = 750, 860, 280
+    kh = (lin(300, 268, hand_t), lin(760, 700, hand_t))
+    return [CS.figure("father", hx, hy, r, -26, -18, sp, L4, RD4, arms=[dict(side=-1, hand=kh, bend=-.32, hold_over=lambda p, h: CS.knife(p, h[0] + 5, h[1], 190, 180, L4, RD4))])]
+S4 = Shot(4, s4_bg, dict(rope=s4_rope, father=s4_father), s4_light, dict(rope=False, father=(0.0, False)), median=30, ver="4")
+def shot4(c, f, st):
+    lf = st["lf"]
+    hand_t = qz(tw(lf, 140, 10), .1)
+    cut = lf >= 152
+    items = [("rope", cut), ("father", (hand_t, blink_on(st, "fa", f, st["f0"], 60)), dict(dy=breath(f, 3, 90)))]
+    frame(c, st, S4, items, drift=(-14, 30), live=lambda c: motes(c, f, (40, 100, 1040, 1500), 18, 5, col=(.8, .85, 1), k=.4))
+
+
+# ------------------------------------------------------------------ 5: sunrise. The father lifts his son out and hugs him, both crying with relief
+L5, RD5 = (-.6, -.45, .7), (-1, -.6, 0)
+def s5_bg(): return cv2.GaussianBlur(CS.village(Cam((1, 1.4, -2), (-.5, 2.2, 10), f=800), mood="dawn", well_at=(2.5, 5), board=False, damage=True), (0, 0), 1.6)
+def s5_light(): return dict(core=[(330, 700, 220, (1, .85, .55), .5)], glow=[(330, 700, 1000, (1, .7, .4), .5, 1.8)], bloom=(.8, .4, (1, .82, .6)), vig=.2, sat=1.02, vig_col=(.08, .05, .12))
+def s5_father(_):
+    sp = SP(eyes="happy", lid=0, brows="worried", mouth="smile", iris="#3a2418")
+    return [CS.figure("father", 380, 660, 215, 28, -6, sp, L5, RD5, cry=1.1)]
+def s5_son(_):
+    sp = SP(eyes="happy", lid=0, brows="worried", mouth="laugh", iris="#4a3020")
+    hx, hy, r = 680, 960, 180
+    return [CS.figure("son", hx, hy, r, -22, -8, sp, L5, RD5, cry=1.0, arms=[dict(side=1, hand=(900, 760), bend=-.3)])]
+def s5_fsleeves(_):
+    p = P(1.3); lk = CS.LOOKS["father"]; r = 215
+    G.sleeve(p, (380 - r * .9, 660 + r * 1.5), (520, 1190), lk, L5, RD5, r * .30, ink=ink_for(r), bend=-.2)
+    G.sleeve(p, (380 + r * .9, 660 + r * 1.5), (860, 1195), lk, L5, RD5, r * .30, ink=ink_for(r), bend=.1)
+    return [p]
+def s5_hands(_):
+    p = P(1.3); lk = CS.LOOKS["father"]
+    CS.ball_hand(p, 520, 1190, 62, L5, RD5, lk["cuff"], lk["cuff_sh"], ang=200); CS.ball_hand(p, 860, 1195, 62, L5, RD5, lk["cuff"], lk["cuff_sh"], ang=-20)
+    return [p]
+S5 = Shot(5, s5_bg, dict(father=s5_father, fsleeves=s5_fsleeves, son=s5_son, hands=s5_hands), s5_light, dict(father=0, fsleeves=0, son=0, hands=0), median=46, ver="4")
+def shot5(c, f, st):
+    lf = st["lf"]
+    lift = 40 * tw(lf, 150, 14)
+    items = [("father", 0, dict(dy=breath(f, 3, 80))), ("fsleeves", 0, dict(dy=-lift * .5 + breath(f, 3, 80))), ("son", 0, dict(dy=-lift + breath(f, 3, 70))), ("hands", 0, dict(dy=-lift + breath(f, 3, 70)))]
+    frame(c, st, S5, items, drift=(-18, -24), live=lambda c: motes(c, f, (40, 200, 1040, 1300), 30, 6, col=(1, .9, .6)))
+
+
+SHOTS = {1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5}
