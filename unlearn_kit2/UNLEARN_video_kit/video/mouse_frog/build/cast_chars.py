@@ -58,6 +58,20 @@ def tstroke(c, pts, w0, w1, col=None):
     c.drawPath(limb(pts, list(np.linspace(w0 / 2, w1 / 2, len(pts))), cap=.6), fill(col or INKP))
 
 
+def _lerp(a, b, t):
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)): return a + (b - a) * t
+    if isinstance(a, (list, tuple)): return type(a)(_lerp(x, y, t) for x, y in zip(a, b))
+    if isinstance(a, dict): return {k: _lerp(a.get(k, b.get(k)), b.get(k, a.get(k)), t) for k in set(a) | set(b)}
+    return a if t < .5 else b
+
+def resolve(table, pose):
+    """a pose is a name, a dict, or (a, b, t): the in-between of two key drawings of the same family, t 0..1"""
+    if isinstance(pose, str): return table[pose]
+    if isinstance(pose, dict): return pose
+    a, b, t = pose
+    return _lerp(resolve(table, a), resolve(table, b), t)
+
+
 # ---------------------------------------------------------------------------------------------------- eyes (shared)
 def eye(c, cx, cy, w, h, ang, look, lid, lid_col, lw, brow_tilt=0.0, low=0.0, iris="#2a1a16", iris_r=.62, ring=None, flipx=1):
     """an almond/egg eye: flattened on the nose side, a big iris with two highlights, an upper lid in the skin colour whose
@@ -137,7 +151,7 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
     if look is not None: f["look"] = look
     if "tilt" in f and abs(f["tilt"]) > 1.5: f["tilt"] = f["tilt"] / 40.0          # old-style degrees
     if "squint" in f and "low" not in f: f["low"] = f["squint"]
-    P = MPOSE[pose]; lw = float(np.clip(s * .042, 3.0, 9.0))
+    P = resolve(MPOSE, pose); lw = float(np.clip(s * .042, 3.0, 9.0))
     M = Frame(x, y, s, flip, roll, pivot=(0, .9)); info = {}
     an = dict(P); arm_n = list(P["arm_n"]); arm_f = list(P["arm_f"])
     if paws:
@@ -165,6 +179,8 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
     c.drawPath(tp, stroke(INKP, s * .1 + lw)); c.drawPath(tp, stroke(PINK, s * .1)); c.drawPath(tp, stroke(mix(PINK, PINK_SH, .5), s * .03))
     cel(c, ear_f, mix(FUR, FUR_SH, .3), FUR_SH, lw, gloss=0); soft(c, inner_ear(.22, .4, .95), ear_f, mix(PINK, PINK_SH, .45))
     cel(c, an_f, mix(FUR, FUR_SH, .35), FUR_SH, lw, gloss=0); _paw(c, M, armf[-1], armf[-2], s, lw, mix(PINK, PINK_SH, .3), PINK_SH)
+    back = P.get("arm_back", 0) > .5
+    if back: cel(c, an_n, mix(FUR, FUR_SH, .15), FUR_SH, lw, gloss=.3, k=.3); _paw(c, M, armn[-1], armn[-2], s, lw, mix(PINK, PINK_SH, .15), PINK_SH)
     cel(c, U(thigh_f, foot(legf, 1)), mix(FUR, FUR_SH, .3), FUR_SH, lw, gloss=0)
     # --- the silhouette: body + head + near ear + near thigh as ONE shape, inked once
     sil = U(body, head, ear_n, thigh_n)
@@ -222,7 +238,7 @@ def draw_mouse(c, x, y, s, pose="sit", face="happy", flip=1, roll=0.0, look=None
         c.drawPath(dp, fill("#8fd0ff")); c.drawPath(dp, stroke(INKP, lw * .6))
     info["head"] = M(hx, hy)
     # --- near arm + paw in front
-    cel(c, an_n, FUR, FUR_SH, lw, gloss=.4, k=.3); _paw(c, M, armn[-1], armn[-2], s, lw, PINK, PINK_SH)
+    if not back: cel(c, an_n, FUR, FUR_SH, lw, gloss=.4, k=.3); _paw(c, M, armn[-1], armn[-2], s, lw, PINK, PINK_SH)
     info["paw_n"] = armn[-1]; info["paw_f"] = armf[-1]
     return info
 
@@ -241,7 +257,7 @@ FFACES = {
     "shout":      dict(lid=0, tilt=-.5, look=(0, .2), mouth="scream", open=1.0, sweat=True),
     "weary":      dict(lid=.55, tilt=-.1, look=(.4, .3), mouth="line", open=0),
     "wide":       dict(lid=0, tilt=-.35, look=(.5, -.1), mouth="o", open=.5),
-    "look_up":    dict(lid=0, tilt=-.2, look=(.3, -.8), mouth="line", open=0),
+    "look_up":    dict(lid=0, tilt=-.2, look=(.3, .8), mouth="line", open=0),
 }
 
 FPOSE = {
@@ -250,7 +266,7 @@ FPOSE = {
         domes=[((.06, 1.0), .24), ((.48, 1.02), .19)], eyes=[(.06, 1.12, .17, .16), (.5, 1.13, .12, .14)],
         mouth=[(.86, .72), (.58, .67), (.28, .72), (.04, .82)], belly=[(.2, .06), (.36, .34), (.5, .5), (.72, .6), (.44, .66), (.12, .5), (.02, .2)],
         arm_n=[(.22, .5), (.38, .28), (.32, .05)], arm_f=[(.52, .48), (.62, .27), (.6, .05)],
-        leg_n=[(-.6, .3), (.08, .3), (-.34, .1), (.22, .02)], leg_f=[(-.35, .3), (.3, .28), (-.02, .08), (.5, .02)], pivot=(0, .55)),
+        leg_n=[(-.6, .3), (.08, .3), (-.34, .1), (.22, .02)], leg_f=[(-.35, .3), (.3, .28), (-.02, .08), (.5, .02)], pivot=(0, .55), fold=1),
     "jump": dict(
         body=[(-.95, .4), (-.75, .66), (-.3, .8), (.15, .84), (.55, .78), (.9, .58), (.92, .46), (.7, .34), (.35, .22), (-.2, .2), (-.7, .26)],
         domes=[((.2, .86), .2), ((.48, .85), .16)], eyes=[(.2, .96, .14, .13), (.5, .95, .1, .11)],
@@ -274,14 +290,14 @@ def _webfoot(c, ankle, toe, s, lw, col, sh, n=3, spread=.5, L=.22):
 def draw_frog(c, x, y, s, pose="sit", face="calm", flip=1, roll=0.0, look=None, sac=0.0):
     f = dict(FFACES[face]) if isinstance(face, str) else dict(face)
     if look is not None: f["look"] = look
-    P = FPOSE[pose]; lw = float(np.clip(s * .04, 3.0, 9.0)); M = Frame(x, y, s, flip, roll, pivot=P["pivot"]); info = {}
+    P = resolve(FPOSE, pose); lw = float(np.clip(s * .04, 3.0, 9.0)); M = Frame(x, y, s, flip, roll, pivot=P["pivot"]); info = {}
     body = spl(M.pts(P["body"]))
     domes = []
     for (u, v), r in P["domes"]:
         domes.append(spl(M.pts([(u - r * 1.1, v - r * .2), (u - r * .85, v + r * .7), (u - r * .1, v + r * 1.08), (u + r * .7, v + r * .85), (u + r * 1.05, v - r * .1)])))
     legn, legf = M.pts(P["leg_n"]), M.pts(P["leg_f"])
     armn, armf = M.pts(P["arm_n"]), M.pts(P["arm_f"])
-    big = pose == "sit"
+    big = P.get("fold", 0) > .5
     thigh = lambda L, k: limb(L[:3], [(.26 if big else .2) * s * k, .14 * s * k, .07 * s * k])
     # far side first: far leg + foot, far arm + hand
     _webfoot(c, legf[2], legf[3], s, lw, mix(GRN, GRN_SH, .35), GRN_SH, spread=.42)
@@ -343,4 +359,217 @@ def draw_frog(c, x, y, s, pose="sit", face="calm", flip=1, roll=0.0, look=None, 
     cel(c, limb(armn, [.1 * s, .075 * s, .06 * s]), GRN, GRN_SH, lw, gloss=.3)
     _webfoot(c, armn[2], (armn[2][0] + (armn[2][0] - armn[1][0]) * .25, armn[2][1] + (armn[2][1] - armn[1][1]) * .25), s, lw, GRN, GRN_SH, spread=.6, L=.13)
     info["head"] = M(.25, .9); info["head_r"] = .4 * s
+    return info
+
+
+# ==================================================================================================== the pose library
+# every shot gets its own key drawings; keys of one family blend (resolve((a, b, t))) for the in-betweens
+def _mp(base, **kw):
+    d = dict(MPOSE[base]); d.update(kw); return d
+_SIT_LEGS = dict(leg_n=MPOSE["sit"]["leg_n"], leg_f=MPOSE["sit"]["leg_f"], tail=MPOSE["sit"]["tail"])
+MPOSE.update({
+    # on the bank
+    "tie_a":   _mp("tie", arm_n=[(.35, 1.0), (.66, .72), (.98, .46)], arm_f=[(.15, 1.02), (.46, .58), (.74, .32)]),
+    "tie_b":   _mp("tie", arm_n=[(.35, 1.0), (.58, .6), (.84, .3)], arm_f=[(.15, 1.02), (.56, .7), (.9, .5)], head=(.5, 1.38, 22)),
+    "tug":     _mp("tie", lean=-8, head=(.36, 1.5, 4), arm_n=[(.35, 1.02), (.5, .76), (.28, .74)], arm_f=[(.15, 1.04), (.3, .78), (.1, .76)]),
+    "hug_a":   _mp("sit", lean=-12, head=(.4, 1.52, 6), arm_n=[(.28, 1.08), (.62, 1.05), (.9, 1.1)], arm_f=[(.08, 1.1), (.5, 1.2), (.82, 1.25)]),
+    "hug_b":   _mp("sit", lean=-22, head=(.52, 1.46, 14), arm_n=[(.28, 1.08), (.72, 1.0), (1.02, .86)], arm_f=[(.08, 1.1), (.62, 1.12), (.98, 1.0)]),
+    "clasp":   _mp("sit", lean=-4, head=(.3, 1.6, -10), arm_n=[(.28, 1.08), (.44, .8), (.6, .98)], arm_f=[(.08, 1.1), (.36, .82), (.54, 1.0)]),
+    "hold":    _mp("sit", lean=-2, head=(.3, 1.6, -4), arm_n=[(.28, 1.08), (.5, .82), (.7, .96)], arm_f=[(.08, 1.1), (.4, .84), (.6, .98)]),
+    "look_dn": _mp("sit", lean=-16, head=(.46, 1.4, 26), arm_n=[(.28, 1.06), (.6, .78), (.78, .6)], arm_f=[(.08, 1.08), (.38, .8), (.6, .66)]),
+    # in the water
+    "kick_a":  _mp("swim", arm_back=1, arm_n=[(-.1, 1.15), (-.5, 1.5), (-.8, 1.95)], arm_f=[(.25, 1.15), (.65, 1.45), (.85, 1.9)],
+                   leg_n=[(-.15, .4), (.25, .05), (-.05, -.4), (.2, -.62)], leg_f=[(.1, .4), (-.15, .0), (-.4, -.3), (-.28, -.55)]),
+    "kick_b":  _mp("swim", arm_n=[(-.1, 1.15), (-.62, 1.1), (-1.0, 1.3)], arm_f=[(.25, 1.15), (.75, 1.05), (1.1, 1.22)],
+                   leg_n=[(-.15, .4), (-.2, -.05), (-.45, -.38), (-.3, -.6)], leg_f=[(.1, .4), (.42, .02), (.35, -.42), (.6, -.6)]),
+    "fight_a": _mp("swim", arm_back=1, lean=-6, head=(.26, 1.62, 26), arm_n=[(.0, 1.15), (-.12, 1.62), (-.02, 2.1)], arm_f=[(.1, 1.15), (.05, 1.6), (.16, 2.06)],
+                   leg_n=[(-.15, .4), (.2, .1), (.0, -.3), (.25, -.45)], leg_f=[(.1, .4), (-.1, .05), (-.3, -.3), (-.1, -.5)]),
+    "fight_b": _mp("swim", arm_back=1, lean=4, head=(.24, 1.66, 30), arm_n=[(.0, 1.15), (-.3, 1.42), (-.2, 1.84)], arm_f=[(.1, 1.15), (-.18, 1.44), (-.06, 1.86)],
+                   leg_n=[(-.15, .4), (-.1, .0), (-.35, -.3), (-.2, -.55)], leg_f=[(.1, .4), (.4, .1), (.35, -.35), (.6, -.5)]),
+    "sink":    _mp("swim", arm_back=1, lean=-4, head=(.24, 1.6, 10), arm_n=[(-.05, 1.15), (-.32, 1.52), (-.42, 1.92)], arm_f=[(.05, 1.15), (-.18, 1.55), (-.2, 1.95)],
+                   leg_n=[(-.15, .4), (-.05, .0), (-.1, -.35), (.1, -.5)], leg_f=[(.1, .4), (.2, .0), (.2, -.36), (.42, -.48)]),
+    "float":   _mp("limp", arm_back=1, arm_n=[(.05, 1.05), (-.2, 1.32), (-.3, 1.6)], arm_f=[(.0, 1.05), (-.35, 1.25), (-.5, 1.48)]),
+    # in the sky
+    "dangle_b": _mp("dangle", arm_n=[(.3, 1.15), (.65, 1.0), (.9, 1.12)], arm_f=[(-.15, 1.15), (-.5, 1.0), (-.72, 1.14)],
+                    leg_n=[(-.05, .4), (.25, .05), (.15, -.3), (.4, -.42)], leg_f=[(.15, .4), (.0, .05), (-.05, -.3), (.15, -.45)]),
+    "fall":    _mp("dangle", lean=-8, head=(.18, 1.6, -14), arm_n=[(.3, 1.15), (.6, 1.05), (.98, 1.25)], arm_f=[(-.15, 1.15), (-.55, 1.42), (-.8, 1.72)],
+                   leg_n=[(-.05, .4), (.3, .1), (.5, -.2), (.75, -.2)], leg_f=[(.15, .4), (-.15, .1), (-.4, -.15), (-.6, -.1)]),
+})
+for k in ("hug_a", "hug_b", "clasp", "hold", "look_dn"): MPOSE[k].update(_SIT_LEGS)
+
+def _fp(base, **kw):
+    d = dict(FPOSE[base]); d.update(kw); return d
+FPOSE.update({
+    "crouch": _fp("sit", body=[(u * 1.04 + .04, v * .84) for u, v in FPOSE["sit"]["body"]],
+                  domes=[((.1, .86), .24), ((.52, .88), .19)], eyes=[(.1, .98, .17, .16), (.54, .99, .12, .14)],
+                  mouth=[(.9, .6), (.62, .56), (.32, .6), (.08, .7)], belly=[(u + .04, v * .84) for u, v in FPOSE["sit"]["belly"]],
+                  arm_n=[(.3, .42), (.5, .24), (.52, .04)], arm_f=[(.6, .4), (.72, .22), (.74, .04)]),
+    "sit_up": _fp("sit", arm_n=[(.22, .5), (.42, .34), (.5, .18)], arm_f=[(.52, .48), (.7, .36), (.76, .2)]),
+    "swim_tuck": _fp("jump", leg_n=[(-.72, .36), (-.2, .12), (-.82, .1), (-1.25, .2)], leg_f=[(-.68, .52), (-.15, .9), (-.75, .95), (-1.15, 1.05)],
+                     arm_n=[(.42, .32), (.62, .12), (.95, .02)], arm_f=[(.55, .36), (.85, .22), (1.15, .18)]),
+    "stroke": _fp("jump", arm_n=[(.42, .32), (.2, .08), (-.15, .06)], arm_f=[(.55, .36), (.35, .14), (.05, .12)]),
+    "flail":  _fp("jump", arm_n=[(.42, .32), (.55, -.15), (.85, -.42)], arm_f=[(.55, .36), (.85, .78), (1.15, 1.0)],
+                  leg_n=[(-.75, .38), (-1.2, .25), (-1.65, .05), (-2.1, -.05)], leg_f=[(-.7, .5), (-1.15, .85), (-1.55, 1.05), (-2.0, 1.25)]),
+    "curl":   _fp("jump", arm_n=[(.42, .32), (.05, .05), (-.45, .0)], arm_f=[(.55, .36), (.15, .2), (-.35, .18)],
+                  leg_n=[(-.75, .38), (-1.2, .55), (-1.7, .42), (-2.25, .5)], leg_f=[(-.7, .5), (-.4, .9), (-.95, 1.0), (-1.3, 1.25)]),
+})
+
+
+# ---------------------------------------------------------------------------------------------------- front views (close-ups)
+MFRONT = {   # arms: (shoulder, elbow, wrist) for the right side (x>0); mirrored for the left. head tilt in degrees
+    "sit":    dict(arm=[(.3, 1.0), (.44, .7), (.16, .64)], tilt=0),
+    "clasp":  dict(arm=[(.3, 1.0), (.42, .78), (.05, .96)], tilt=-8),
+    "strain": dict(arm=[(.3, 1.02), (.78, 1.3), (1.12, 1.78)], tilt=0),
+    "hug":    dict(arm=[(.3, 1.0), (.72, 1.0), (.9, 1.24)], tilt=6),
+    "hold":   dict(arm=[(.3, 1.0), (.46, .76), (.14, .92)], tilt=-4),
+    "swim_up":  dict(arm=[(.3, 1.02), (.78, 1.3), (1.12, 1.78)], tilt=0, dangle=1),          # underwater: reaching up, legs kicking
+    "swim_dn":  dict(arm=[(.3, 1.02), (.84, 1.08), (1.18, 1.3)], tilt=4, dangle=1),
+    "limp":     dict(arm=[(.3, 1.0), (.56, .66), (.62, .3)], tilt=14, dangle=1),
+}
+
+def draw_mouse_front(c, x, y, s, pose="sit", face="happy", roll=0.0, look=None):
+    f = dict(MFACES[face]) if isinstance(face, str) else dict(face)
+    if look is not None: f["look"] = look
+    if "tilt" in f and abs(f["tilt"]) > 1.5: f["tilt"] = f["tilt"] / 40.0
+    if "squint" in f and "low" not in f: f["low"] = f["squint"]
+    P = resolve(MFRONT, pose); lw = float(np.clip(s * .042, 3.0, 9.0)); info = {}
+    M = Frame(x, y, s, 1, roll, pivot=(0, .8)); ht = math.radians(P.get("tilt", 0))
+    hx, hy = 0, 1.62
+    H = lambda u, v: M(hx + u * math.cos(ht) - v * math.sin(ht), hy + u * math.sin(ht) + v * math.cos(ht))
+    sym = lambda pts: pts + [(-u, v) for u, v in pts[::-1]]
+    body = spl(M.pts(sym([(0, .02), (.36, .04), (.56, .3), (.52, .7), (.36, 1.02), (.2, 1.18)])))
+    head = spl([H(u, v) for u, v in sym([(0, .52), (.34, .48), (.56, .26), (.66, -.02), (.58, -.2), (.4, -.36), (.18, -.46)])])
+    def ear(sd):
+        pts = [(.36, .3), (.42, .62), (.64, .86), (.94, .82), (1.06, .56), (.96, .28), (.72, .1), (.5, .12)]
+        return spl([H(sd * u, v) for u, v in pts])
+    def ear_in(sd):
+        pts = [(.48, .34), (.54, .58), (.7, .74), (.9, .7), (.96, .52), (.88, .32), (.7, .2), (.56, .22)]
+        return spl([H(sd * u, v) for u, v in pts])
+    tail = spl(M.pts([(.4, .1), (.9, .05), (1.2, .3), (1.35, .7), (1.25, 1.0)]), closed=False)
+    c.drawPath(tail, stroke(INKP, s * .09 + lw)); c.drawPath(tail, stroke(PINK, s * .09))
+    arms = []
+    for sd in (1, -1):
+        A_ = [M(sd * u, v) for u, v in P["arm"]]; arms.append(A_)
+    dg = P.get("dangle", 0); kk = P.get("kick", 0)
+    if dg > .5:
+        legs = [limb([M(sd * .26, .3), M(sd * (.3 + .05 * kk * sd), -.02 + .08 * kk * sd), M(sd * .26, -.32 + .12 * kk * sd)], [.18 * s, .12 * s, .07 * s]) for sd in (1, -1)]
+        feet = [limb([M(sd * .26, -.32 + .12 * kk * sd), M(sd * .34, -.5 + .12 * kk * sd)], [.075 * s, .07 * s]) for sd in (1, -1)]
+    else:
+        legs = [limb([M(sd * .3, .32), M(sd * .42, .14), M(sd * .5, .04)], [.2 * s, .14 * s, .08 * s]) for sd in (1, -1)]
+        feet = [limb([M(sd * .44, .05), M(sd * .66, .02)], [.08 * s, .075 * s]) for sd in (1, -1)]
+    for sd in (1, -1):
+        e = ear(sd); cel(c, e, FUR, FUR_SH, lw, gloss=.3, k=.26, deco=lambda cc, sd=sd, e=e: soft(cc, ear_in(sd), e, PINK))
+    sil = U(body, head, *legs)
+    def deco(cc):
+        soft(cc, spl(M.pts(sym([(0, .1), (.28, .16), (.36, .5), (.26, .86), (0, .96)]))), body, BELLY)
+        soft(cc, spl([H(u, v) for u, v in sym([(0, -.08), (.2, -.1), (.28, -.26), (.16, -.42), (0, -.45)])]), head, BELLY)
+        for sd in (1, -1): cc.drawCircle(*H(sd * .4, -.16), .09 * s, fill("#ff8a9a", 90))
+    cel(c, sil, FUR, FUR_SH, lw, gloss=.6, deco=deco, k=.26)
+    for L in legs: inner(c, L, body, lw * .6)
+    for ft in feet: cel(c, ft, PINK, PINK_SH, lw * .8, gloss=0, k=.25)
+    info["ankle"] = M(.28, -.3) if dg > .5 else M(.46, .1); info["head"] = H(0, 0)
+    lk = f.get("look", (0, 0)); lid = f.get("lid", 0); tilt = f.get("tilt", 0); low = f.get("low", 0)
+    for sd in (1, -1):
+        ex, ey = H(sd * .22, .08)
+        eye(c, ex, ey, .13 * s, .18 * s, roll + math.degrees(ht), (lk[0] * sd, lk[1]), lid, FUR, lw * .85, tilt * sd, low, flipx=sd)
+        a, m_, b = H(sd * .1, .3 - tilt * .05), H(sd * .22, .33), H(sd * .36, .3 + tilt * .05)
+        tstroke(c, [a, m_, b], lw * 1.2, lw * .6)
+    nose = H(0, -.2); info["nose"] = nose
+    np_ = spl([(nose[0] - .08 * s, nose[1] - .02 * s), (nose[0], nose[1] - .06 * s), (nose[0] + .08 * s, nose[1] - .02 * s), (nose[0], nose[1] + .06 * s)])
+    for sd in (1, -1):
+        for dv in (-.04, .03, .1):
+            tstroke(c, [H(sd * .14, -.22 + dv * .3), H(sd * .5, -.18 + dv), H(sd * .8, -.16 + dv * 1.6)], max(2, lw * .4), .8)
+    cel(c, np_, "#e5607a", "#a83a56", lw * .7, gloss=.9, k=.2)
+    mo = f.get("mouth", "smile"); op = f.get("open", 0)
+    m0, m1, mid = H(-.16, -.32), H(.16, -.32), H(0, -.34)
+    if mo in ("scream", "o", "open_smile", "grit") and op > .1:
+        h = (.05 + .17 * op) * s
+        if mo == "o": mp = spl([(mid[0] - .05 * s, mid[1]), (mid[0], mid[1] - h * .3), (mid[0] + .05 * s, mid[1]), (mid[0], mid[1] + h)])
+        else: mp = spl([m0, (mid[0], mid[1] + (.02 if mo == "open_smile" else -.02) * s), m1, (m1[0] - .03 * s, m1[1] + h * .7), (mid[0], mid[1] + h), (m0[0] + .03 * s, m0[1] + h * .7)])
+        c.drawPath(mp, fill("#5a1a24")); c.save(); c.clipPath(mp, doAntiAlias=True)
+        c.drawPath(spl([(mid[0] - .1 * s, mid[1] + h * 1.1), (mid[0], mid[1] + h * .5), (mid[0] + .1 * s, mid[1] + h * 1.1)]), fill("#e8707e"))
+        if mo != "o":
+            for d in (-.03, .03): c.drawRect(skia.Rect.MakeXYWH(mid[0] + d * s - .028 * s, mid[1] - .01 * s, .056 * s, .07 * s), fill("#ffffff"))
+        if mo == "grit": c.drawLine(m0[0], mid[1] + h * .4, m1[0], mid[1] + h * .4, stroke(INKP, lw * .5))
+        c.restore(); c.drawPath(mp, stroke(INKP, lw * .8))
+    else:
+        k = {"smile": .06, "line": 0, "frown": -.06}.get(mo, 0)
+        tstroke(c, [m0, H(-.08, -.36 - k), mid], lw * .8, lw * .6); tstroke(c, [mid, H(.08, -.36 - k), m1], lw * .6, lw * .8)
+        tstroke(c, [H(0, -.26), mid], lw * .6, lw * .6)
+        if mo == "smile":
+            for d in (-.028, .028):
+                r = skia.Rect.MakeXYWH(mid[0] + d * s - .026 * s, mid[1] + .005 * s, .052 * s, .06 * s); c.drawRect(r, fill("#ffffff")); c.drawRect(r, stroke(INKP, 1.5))
+    if f.get("sweat"):
+        sx, sy = H(.62, .3); dp = spl([(sx, sy - .13 * s), (sx + .06 * s, sy), (sx, sy + .05 * s), (sx - .06 * s, sy)])
+        c.drawPath(dp, fill("#8fd0ff")); c.drawPath(dp, stroke(INKP, lw * .6))
+    for sd, A_ in zip((1, -1), arms):
+        cel(c, limb(A_, [.1 * s, .08 * s, .065 * s]), FUR, FUR_SH, lw, gloss=.4, k=.3)
+        _paw(c, M, A_[-1], A_[-2], s, lw, PINK, PINK_SH)
+    info["paw_n"] = arms[0][-1]; info["paw_f"] = arms[1][-1]
+    return info
+
+
+FFRONT = {
+    "sit":   dict(arm=[(.34, .5), (.5, .26), (.44, .04)], hand=.0, mouth=0),
+    "proud": dict(arm=[(.34, .5), (.62, .38), (.6, .12)], hand=.3, mouth=0),
+    "lean":  dict(arm=[(.34, .5), (.42, .3), (.3, .06)], hand=-.2, mouth=0),
+}
+
+def draw_frog_front(c, x, y, s, pose="sit", face="calm", roll=0.0, look=None, sac=0.0):
+    f = dict(FFACES[face]) if isinstance(face, str) else dict(face)
+    if look is not None: f["look"] = look
+    P = resolve(FFRONT, pose); lw = float(np.clip(s * .04, 3.0, 9.0)); info = {}
+    M = Frame(x, y, s, 1, roll, pivot=(0, .5))
+    sym = lambda pts: pts + [(-u, v) for u, v in pts[::-1]]
+    body = spl(M.pts(sym([(0, .02), (.42, .04), (.68, .2), (.74, .46), (.62, .72), (.36, .86), (0, .9)])))
+    domes = [spl(M.pts([(sd * .2, .82), (sd * .2, 1.02), (sd * .34, 1.16), (sd * .52, 1.14), (sd * .62, .98), (sd * .6, .82)])) for sd in (1, -1)]
+    thighs = [spl(M.pts([(sd * .5, .08), (sd * .5, .36), (sd * .7, .52), (sd * .92, .44), (sd * .98, .22), (sd * .86, .06)])) for sd in (1, -1)]
+    for sd in (1, -1):
+        _webfoot(c, M(sd * .8, .1), M(sd * .98, .02), s, lw, mix(GRN, GRN_SH, .2), GRN_SH, spread=.5, L=.18)
+    sil = U(body, *domes, *thighs)
+    def deco(cc):
+        soft(cc, spl(M.pts(sym([(0, .06), (.3, .1), (.42, .3), (.36, .5), (0, .56)]))), body, CREAM)
+        import random
+        r = random.Random(5)
+        for k in range(8):
+            u, v = r.uniform(-.6, .6), r.uniform(.6, .86); rr = r.uniform(.04, .08) * s; cx_, cy_ = M(u, v)
+            if abs(u) < .14: continue
+            soft(cc, spl([(cx_ + rr * math.cos(a) * r.uniform(.7, 1.2), cy_ + rr * math.sin(a) * r.uniform(.6, 1.1)) for a in np.linspace(0, 2 * math.pi, 7)[:-1]]), sil, GRN_DK, 200)
+        for sd in (1, -1): soft(cc, spl(M.pts([(sd * .62, .3), (sd * .78, .4), (sd * .88, .3), (sd * .74, .22)])), sil, GRN_DK, 170)
+    cel(c, sil, GRN, GRN_SH, lw, gloss=.7, deco=deco, k=.24)
+    for t_ in thighs: inner(c, t_, body, lw * .6)
+    if sac > 0:
+        sc = M(0, .42); sp_ = spl([(sc[0] - .22 * s, sc[1]), (sc[0], sc[1] - .12 * s * sac), (sc[0] + .22 * s, sc[1]), (sc[0], sc[1] + .2 * s * sac)])
+        cel(c, sp_, "#f6eecc", CREAM_SH, lw * .8, gloss=.8)
+    lk = f.get("look", (0, 0)); lid = f.get("lid", .2) or 0; tilt = f.get("tilt", 0); tilt = tilt / 40 if abs(tilt) > 1.5 else tilt
+    eyes = []
+    for sd in (1, -1):
+        ex, ey = M(sd * .41, .98); eyes.append(((ex, ey), .15 * s))
+        eye(c, ex, ey, .15 * s, .15 * s, roll, (lk[0] * sd, lk[1]), lid, GRN, lw * .85, tilt * sd, f.get("low", 0), iris="#160c0a", iris_r=.5, ring=GOLD, flipx=sd)
+    info["eyes"] = eyes
+    mo = f.get("mouth", "line"); op = f.get("open", 0)
+    L = M.pts([(-.56, .64), (-.3, .6), (0, .59), (.3, .6), (.56, .64)])
+    if mo in ("open_smile", "scream", "o", "grit") and op > .1:
+        h = (.05 + .2 * op) * s; w_ = .6 if mo == "o" else 1.0
+        lo = [(q[0], q[1] + h * math.sin(math.pi * i / 4)) for i, q in enumerate(L)]
+        mpth = spl(L + lo[::-1]); c.drawPath(mpth, fill("#5a1a24"))
+        c.save(); c.clipPath(mpth, doAntiAlias=True); mid = L[2]
+        c.drawPath(spl([(mid[0] - .25 * s, mid[1] + h * 1.2), (mid[0], mid[1] + h * .45), (mid[0] + .25 * s, mid[1] + h * 1.2)]), fill("#e86a7a")); c.restore()
+        c.drawPath(mpth, stroke(INKP, lw * .9))
+    else:
+        bend = {"smile": -.06, "frown": .05}.get(mo, 0) * s
+        L = [(q[0], q[1] + bend * math.sin(math.pi * i / 4)) for i, q in enumerate(L)]
+        c.drawPath(spl(L, closed=False), stroke(INKP, lw * .9))
+        for e, sd in ((L[0], -1), (L[-1], 1)):
+            c.drawPath(spl([(e[0] - sd * .03 * s, e[1] - .04 * s), e, (e[0] - sd * .02 * s, e[1] + .03 * s)], closed=False), stroke(INKP, lw * .7))
+    info["mouth"] = L[2]
+    for sd in (1, -1): c.drawCircle(*M(sd * .07, .74), .02 * s, fill(INKP))
+    if f.get("sweat"):
+        sx, sy = M(.7, .9); dp = spl([(sx, sy - .12 * s), (sx + .05 * s, sy), (sx, sy + .04 * s), (sx - .05 * s, sy)])
+        c.drawPath(dp, fill("#8fd0ff")); c.drawPath(dp, stroke(INKP, lw * .6))
+    for sd in (1, -1):
+        A_ = [M(sd * u, v) for u, v in P["arm"]]
+        cel(c, limb(A_, [.1 * s, .08 * s, .065 * s]), GRN, GRN_SH, lw, gloss=.3)
+        _webfoot(c, A_[2], (A_[2][0] + sd * .06 * s, A_[2][1] + .03 * s), s, lw, GRN, GRN_SH, spread=.6, L=.12)
+    info["an1"] = M(.84, .12); info["an-1"] = M(-.84, .12); info["head"] = M(0, .8); info["head_r"] = .5 * s
     return info

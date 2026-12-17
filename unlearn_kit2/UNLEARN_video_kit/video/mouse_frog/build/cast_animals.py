@@ -291,3 +291,5 @@ def draw_eagle(c, x, y, s, pose="dive", flip=1, roll=0.0, face="fierce", flap=0.
 from cast_chars import draw_mouse as _new_mouse
 MOUSE_K = .66        # the new model is drawn bigger per unit than the old one
 def draw_mouse(c, x, y, s, *a, **k): return _new_mouse(c, x, y, s * MOUSE_K, *a, **k)
+from cast_chars import draw_mouse_front as _new_mouse_front
+def draw_mouse_front(c, x, y, s, *a, **k): return _new_mouse_front(c, x, y, s * MOUSE_K, *a, **k)

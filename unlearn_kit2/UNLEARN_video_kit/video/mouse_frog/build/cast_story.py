@@ -193,25 +193,30 @@ def _frog_face(face):
     f = dict(CC.FFACES["calm"]); o = dict(face)
     if o.get("lid") is not None: f["lid"] = o["lid"]
     f["tilt"] = o.get("tilt", 0) / 40.0 if abs(o.get("tilt", 0)) > 1.5 else o.get("tilt", 0)
-    f["low"] = o.get("low", 0); lk = o.get("look", (0, 0)); f["look"] = (lk[0], -lk[1])
+    f["low"] = o.get("low", 0); f["look"] = tuple(o.get("look", (0, 0)))
     mo = o.get("mouth", "line"); op = o.get("open", 0)
     if mo == "open": mo = "open_smile" if o.get("corners", 0) > .3 else "scream"
     if mo == "smile" and op > .3: mo = "open_smile"
     f["mouth"] = mo; f["open"] = op; f["sweat"] = o.get("sweat", False)
     return f
 
-def frog(c, x, y, s, pose="sit", yaw=0.0, pitch=0.0, face="calm", roll=0.0, sac=0.0):
-    """the redesigned one-silhouette frog (cast_chars), placed like the old frog2d one:
-    yaw sign gives facing, jump frogs keep their old centre and turn about it by roll"""
+SIT_FAM = ("sit", "crouch", "sit_up")
+def frog(c, x, y, s, pose="sit", yaw=0.0, pitch=0.0, face="calm", roll=0.0, sac=0.0, front=None):
+    """the redesigned one-silhouette frog (cast_chars). front="sit"|"proud"|"lean": the front view (close-ups).
+    Side: yaw sign gives facing; sit-family poses stand on (x, y); jump-family frogs keep the old centre and turn about it by roll.
+    pose may be (a, b, t): the in-between of two key drawings of one family."""
     import cast_chars as CC
-    fl = -1 if yaw < 0 else 1; f = _frog_face(face)
-    if pose == "sit":
-        return CC.draw_frog(c, x, y, s * 1.05, "sit", face=f, flip=fl, roll=roll, sac=sac)
+    f = _frog_face(face)
+    if front is not None: return CC.draw_frog_front(c, x, y, s, front, face=f, roll=roll, sac=sac)
+    fl = -1 if yaw < 0 else 1
+    fam = pose if isinstance(pose, str) else pose[0]
+    if fam in SIT_FAM:
+        return CC.draw_frog(c, x, y, s * 1.05, pose, face=f, flip=fl, roll=roll, sac=sac)
     s2 = s * .8; r = math.radians(roll); cr, sr = math.cos(r), math.sin(r)
     rot = lambda u, v: (u * cr - v * sr, u * sr + v * cr)
     ox, oy = rot(0, -.75 * s); cx, cy = x + ox, y + oy             # where the old jump frog's middle was
     qx, qy = rot(-fl * .55 * s2, -.1 * s2)
-    return CC.draw_frog(c, cx - qx, cy - qy + .5 * s2, s2, "jump", face=f, flip=fl, roll=roll, sac=sac)
+    return CC.draw_frog(c, cx - qx, cy - qy + .5 * s2, s2, pose, face=f, flip=fl, roll=roll, sac=sac)
 
 
 # ---------------------------------------------------------------------------------------------------- people: ball heads + MITTEN hands
