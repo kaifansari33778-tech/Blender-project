@@ -52,7 +52,7 @@ TODAY'S HEADLINES
 
 SLIDE 1 — SHORT LABEL
 
-FULL HEADLINE IN CAPS, ONE LINE, 14 TO 20 WORDS
+FULL HEADLINE IN CAPS, ONE LINE, 12 TO 16 WORDS
 
 City, State
 
@@ -62,7 +62,7 @@ City, State
 Repeat the SLIDE block for every story, each followed by ---. If you are unsure of a location (e.g. where a deal was signed), say so in one line under the script.
 
 HEADLINE LENGTH AND STYLE (locked, he approved this exact style on Dec 18):
-- Do NOT just copy his short pasted headline. Research every story first (web search if links are blocked) and rewrite each headline as ONE full line in CAPS, about 14 to 20 words.
+- Do NOT just copy his short pasted headline. Research every story first (web search if links are blocked) and rewrite each headline as ONE full line in CAPS, about 12 to 16 words (he said 18 to 20 is too big).
 - Structure: WHO did WHAT + the key number or detail, then a comma and one short context clause (consequence, reaction, or extra fact). E.g. "DEATH TOLL IN ASANSOL COAL MINE BLAST RISES TO 33, NEARLY 30 MINERS STILL TRAPPED UNDERGROUND".
 - Too short (just his pasted words, under ~10 words) = he gets angry for missing context. Too long (two clauses of detail, names of every official, 25+ words) = he gets angry for too big. Stay in the middle.
 - Every fact must be confirmed: correct toll, correct agency (e.g. Rajasthan Police, not Mumbai Police), correct place (venue city, not "India" when a city is known), correct nature of the case (theft vs smuggling).
