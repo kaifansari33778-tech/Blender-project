@@ -312,8 +312,8 @@ S24 = mk(24, CS.sky_high, d24, SKY, (0.0,), 60)
 shot24 = run(S24, lambda lf, f, st: (qz(tw(lf, 0, 80), .05),), (0, 30), B.speed)
 
 def d25(c, t):
-    mi = A.draw_mouse(c, 470, 540 + t * 260, 200, "fall", "panic", flip=1, roll=160 + t * 30)
-    fr = CS.frog(c, 640, 380 + t * 260, 180, "flail", yaw=-90, roll=-120 - t * 30, face="shout")
+    mi = A.draw_mouse(c, 250, 560 + t * 300, 220, "fall", "panic", flip=1, roll=-10 + t * 15)
+    fr = CS.frog(c, 900, 380 + t * 300, 170, "flail", yaw=-90, roll=-50 - t * 20, face="shout")
     CS.string(c, [mi["ankle"], ((mi["ankle"][0] + fr["an1"][0]) / 2, (mi["ankle"][1] + fr["an1"][1]) / 2 - 20), fr["an1"]])
 S25 = mk(25, CS.rocks_place, d25, DAY, (0.0,), 60)
 shot25 = run(S25, lambda lf, f, st: (qz(tw(lf, 0, 100), .05),), (0, 40), B.live25)
