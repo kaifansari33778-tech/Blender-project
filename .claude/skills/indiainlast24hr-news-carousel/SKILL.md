@@ -66,6 +66,7 @@ HEADLINE LENGTH AND STYLE (locked, he approved this exact style on Dec 18):
 - Structure: WHO did WHAT + the key number or detail, then a comma and one short context clause (consequence, reaction, or extra fact). E.g. "DEATH TOLL IN ASANSOL COAL MINE BLAST RISES TO 33, NEARLY 30 MINERS STILL TRAPPED UNDERGROUND".
 - Too short (just his pasted words, under ~10 words) = he gets angry for missing context. Too long (two clauses of detail, names of every official, 25+ words) = he gets angry for too big. Stay in the middle.
 - Every fact must be confirmed: correct toll, correct agency (e.g. Rajasthan Police, not Mumbai Police), correct place (venue city, not "India" when a city is known), correct nature of the case (theft vs smuggling).
+- BEFORE giving the script, verify every number, name, place and claim in each headline against his link and at least one other news outlet. Never add an extra claim (e.g. "first time in two years") that is not in his link. He said: "everything should be correct, because this is news".
 - Censor violent words: KILLED becomes K*LLED.
 - Output it as plain text, NOT in a code block, with no extra notes after it unless a fact is truly unconfirmed (one line max).
 
